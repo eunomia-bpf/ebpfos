@@ -12,10 +12,10 @@ Conventions of this document:
 
 | Group | Use cases |
 |---|---|
-| A. Changes eBPF cannot express today | 14 (A1-A14) |
-| B. Several services at once with different versions | 7 (B1-B7; B7 has no record) |
+| A. Changes eBPF cannot express today | 16 (A1-A16) |
+| B. Several services at once with different versions | 9 (B1-B9; B7 has no record) |
 | C. Per-service fast paths | 12 (C1-C12) |
-| D. Mechanism and cost | 6 (D1-D6) |
+| D. Mechanism and cost | 9 (D1-D9) |
 
 
 ## Group A. Changes eBPF cannot express today
@@ -1517,6 +1517,654 @@ python3 -m tools.eval.workloads.realtime --tree /workspaces/store/trees/edit-loo
 
 Committed configuration: `ttwu-config.json` in `scheduler-scopes-20261130/`.
 
+### A15. Whole upstream v7.2 fair scheduling class
+
+**Problem.** Selecting a different upstream fair scheduling implementation for one service on a stock kernel requires changing the machine's kernel.
+
+**Change and scope.** The complete v7.2 fair.c logic is compiled over frozen 7.1.8 headers with the 11 statements/declarations/initializers recorded in adaptations.md. The package replaces 62 Native text targets, with 64 program members and 0 operations-table rows; selection is machine-wide or for `/sys/fs/cgroup/nginx-wakeup`. The frozen rq, dl_rq, cfs_rq and sched_entity layouts remain in use.
+
+**Setup.** Kernel `c6426300d8`, retained Native image, one guest with 4 vCPUs and 2048 MiB, host CPUs 0-3, snapshot-backed workload-data.ext4, PostgreSQL c16/j4, wrk t4/c32 and Redis 32 clients. Timed windows use 5-second warmup and 40-second measurements; generated controller segments are 70 seconds. Windows a/d select Native with the component resident, b selects the fair component machine-wide, and c selects it for nginx's cgroup.
+
+**Recorded runs.**
+
+#### Earlier timed cohort 3408
+
+Command: `python3 experiments/final-real-applications/sched-upstream-20261202/applications.py cohort`. Code/configuration commit ffa93e945688919e9201e121dcd297a8446fc69a was pushed before submission. Job 3408, trial 1796206408023274938; Pueue start 2026-12-02T10:13:30.514994510Z, end 2026-12-02T10:16:32.303920836Z, return code 1. Raw directory: /workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort. Foreground Pueue waits were used. This is the earlier cohort; job 3417 is recorded separately below.
+
+The retained run-command.json.gz records Native bzImage, 4 vCPUs, 2048 MiB, QEMU KVM/host CPU and the existing workload-data.ext4 input with snapshot=on. pinning.json records vCPU 0/1/2/3 on host CPU 0/1/2/3 respectively. run-memory.json.gz records free_mib_before 22450, reserve_mib 12288, guest_mib 3072, waited_seconds 0, peak_rss_kib 789508 and configured_ram_mib 2048. host-contention.jsonl retains 131 measured samples. No placement/contention cause is inferred.
+
+The full run-serial.log.gz records the retained map_create dependency loaded trusted (program id 7, JIT length 12890) with linked 1, followed by CASE_REALTIME_START. It then records:
+
+```text
+BUG: unable to handle page fault for address: 00000000c0000000
+#PF: supervisor write access in kernel mode
+#PF: error_code(0x0002) - not-present page
+Oops: Oops: 0002 [#1] SMP
+CPU: 1 UID: 0 PID: 133 Comm: nginx
+RIP: 0010:bpf_operations_set_put+0xa/0x40
+RDI: 00000000c0000000
+Call Trace:
+ <IRQ>
+ operations_owner_rcu+0x2a/0x40
+ rcu_core+0x281/0x520
+ handle_softirqs+0xe5/0x2d0
+ do_softirq+0x3a/0x50
+ </IRQ>
+Kernel panic - not syncing: Fatal exception in interrupt
+```
+
+The full register dump, task stack, flags, kernel version and code bytes remain in the compressed serial file (4154 bytes decoded). The callback serial.log has 855 bytes and omits the final fault chunk; the canonical QEMU transcript above supplies that tail. The serial records 1 BUG line, 1 Oops line and 1 Kernel panic line. The root cause and active selection/window at the fault are not determined by the retained output. No cause is assigned to a particular scheduler statement, host condition or service cgroup.
+
+The guest did not emit RT_COMPONENT_COMPLETE. The worker raised `RuntimeError: run guest incomplete`. No run-output.tar.gz, exported run/ directory, image-link receipt, controller markers or fair-result.json exists for this cohort. Therefore no per-window requests/s, p50, p99, completed count, client-error count, CAL/request, RES/request, per-window host metrics, data-check result, scheduler publication/restoration count or switch interval was exported. Empty cells in applications.csv mean not exported, not zero; each planned window remains listed.
+
+| Planned window | PostgreSQL TPS / p99 ms | nginx requests/s / p99 ms | Redis SET requests/s / p99 ms | Redis GET requests/s / p99 ms | Client/data/publication result |
+|---|---|---|---|---|---|
+| a original | not exported | not exported | not exported | not exported | not exported |
+| b machine-wide fair component | not exported | not exported | not exported | not exported | not exported |
+| c fair component for nginx cgroup | not exported | not exported | not exported | not exported | not exported |
+| d original | not exported | not exported | not exported | not exported | not exported |
+
+
+#### Production and correctness checks
+
+Host syntax-only compilation of unadapted v7.2 fair.c returned 1 with 88 errors and 4 warnings; with the recorded 11 adaptations it returned 0. Host producer --dry-run returned 0 (guest false). The 11 statements/declarations/initializers are listed in the linked adaptations.md.
+
+Code commit 8384aa133ac37cf9fcb134494255902037d305e2, job 3405, trial 1796205028378336724. source.py completed with 64 entries and a forward zero-fuzz patch application. The job returned 1 afterward because component.py tried package/entries.json; the producer's authoritative metadata is bound/entries.json. The follow-up reads that file and copies the existing runner's entry metadata beside the package without recompiling. The initial worker log, producer.log, objects and queue receipt remain.
+
+The package operations.tsv has zero rows. Native fair_sched_class and its frozen layout remain the operations table; its method text entries are replaced. One of the 65 requested targets, __sched_balance_update_blocked_averages, has no separate prepared program. Its source definition is identical in frozen and proposed fair.c; both corresponding caller definitions are included in the proposed translation unit. The exact emitted target list is retained in bound/entries.json. The subsequent live-entry and loaded-tier observations are recorded below; auto is the producer metadata label.
+
+
+Host metadata follow-up: bb4f01808b read bound/entries.json and completed the 62-text-target live check, then its summary used an absent function key and returned 1. The correction reads target instead. The subsequent metadata command returned 0: 64 entries, 62 text targets, 0 operation rows, 64 requested auto tiers, 0 live-entry refusals; separate requested target __sched_balance_update_blocked_averages is absent as recorded above. Package object bytes total 2795040. No code or component recompilation was used by these metadata reads.
+
+Commit bab37d8a90917faf1d8ae6580b9fd0bf0e89042d; trial 1796205772677788062; raw /workspaces/store/trees/edit-loop-native/raw/sched-upstream/correctness. Job return code 1, guest launch rc 0, loader rc 1. Image-link returned -22 before publication_attempted: linked/restored entries 0/0, operations 0/0, loaded verified/trusted 0/0, publication/restoration error fields 0/0. The before and post-loader-exit client groups each recorded PostgreSQL 20/0, HTTP 20/0, Redis 40/0 (completed/errors); all client rc and both pg_amcheck rc were 0. The global client group did not execute. Full serial WARNING/BUG/Oops matches: 0. The result file records these facts; no component execution is claimed.
+
+Code 5d358f6185d003b8c4e1c6e822cd9905518095ad; job 3407; trial 1796206037745949892; raw /workspaces/store/trees/edit-loop-native/raw/sched-upstream/correctness-2. Queue receipt return code 0, guest launch 0, loader 0. Published/restored entries 62/62, operations 0/0, publication/restoration errors 0/0, refused 0, pipeline_bugs 0. Actual loaded tier: verified 0, trusted 64. The receipt's separate function_counts says verified 64/trusted 0; it is not the runtime loaded tier. Trusted/compat execution provides isolation and does not establish static verification.
+
+| Correctness phase | PostgreSQL completed/errors | HTTP completed/errors | Redis completed/errors | pg_amcheck rc | Client rc (PG/HTTP/Redis) |
+|---|---:|---:|---:|---:|---|
+| before publication | 20/0 | 20/0 | 40/0 | 0 | 0/0/0 |
+| published machine-wide | 20/0 | 20/0 | 40/0 | 0 | 0/0/0 |
+| restored | 20/0 | 20/0 | 40/0 | 0 | 0/0/0 |
+
+The complete serial log has 0 WARNING/BUG/Oops matches. The package's 62 text targets were accepted by live_entries.py with 0 refusals. nginx is selected for the scoped window from its completed body checks, without a rate/latency-based choice. The measured publication control interval is 35217197914 ns; final detach is 476460 ns. They are loader control intervals, not application pause measurements. Raw stdout also retains program_id_lookup results: 62 return 0 and the two non-text-only programs return -2 after detach; no retirement claim is made.
+
+
+#### Serial comparison for all three application runs
+
+The same diagnostic search was applied to the complete QEMU transcripts and available exported kernel logs for jobs 3406, 3407 and 3408. The expression is WARNING: / BUG: / Oops: / Kernel panic. Each transcript also has one Redis user-process `# WARNING Memory overcommit must be enabled!` message; no sysctl was changed.
+
+| Job | Full serial decoded bytes | Kernel diagnostic lines in serial | Exported kernel-log bytes | Kernel diagnostic lines in kernel log | Redis overcommit warning lines |
+|---|---:|---:|---:|---:|---:|
+| 3406 | 40201 | 0 | 14125 | 0 | 1 |
+| 3407 | 51717 | 0 | 14057 | 0 | 1 |
+| 3408 | 4154 | 3 | not exported | not exported | 1 |
+
+The 3407 counts and tier distinctions above are unchanged. applications.csv retains the 3406/3407 correctness groups and all four planned 3408 windows with job id and code commit. Raw logs remain at their separate paths; none of these runs is removed.
+
+#### Release source observations
+
+Files were retrieved from the upstream stable repository, for example [v7.2 fair.c](https://raw.githubusercontent.com/gregkh/linux/v7.2/kernel/sched/fair.c), [v7.2 sched.h](https://raw.githubusercontent.com/gregkh/linux/v7.2/kernel/sched/sched.h), and [v7.2-rc1 sched.h](https://raw.githubusercontent.com/gregkh/linux/v7.2-rc1/kernel/sched/sched.h). Each raw file remains in /workspaces/store/trees/edit-loop-native/raw/sched-upstream/discovery or the layout run directories below. These are flat source inputs, not another kernel checkout or build.
+
+| Release | fair.c bytes | Comparison to frozen fair.c |
+|---|---:|---|
+| v7.1.9 | 395006 | identical |
+| v7.1.10 | 395006 | identical |
+| v7.1.11 | 395006 | identical |
+| v7.1.12 | 395006 | identical |
+| v7.1.13 | 395006 | identical |
+| v7.2-rc1 | 429745 | differs |
+| v7.2 | 429768 | differs |
+
+The v7.1.14, v7.1.15 and v7.1.16 raw fair.c URLs returned HTTP 404. No source content is claimed for them. This is a record of the candidates examined, not a statement about every upstream release.
+
+#### Host layout comparison
+
+The probe reuses the frozen kernel/sched/.fair.o.cmd compiler flags and generated configuration through the existing frontend_command helper. It includes the frozen sched.h, then declares the complete upstream rq and dl_rq records with release_ names; rq's nested dl_rq uses the upstream declaration. Remaining nested dependencies retain frozen types. It compiles an ordinary x86 host object with DWARF, not a kernel or component. This isolates a concrete run-queue layout change; it does not establish a complete upstream ABI match.
+
+pahole reads Native BTF and the probe DWARF. Frozen rq and dl_rq in the probe have the same top-level member offset/size sequences as Native BTF: 56/56 and 10/10 rows respectively. Both selected releases have identical cfs_rq and sched_entity declarations to the frozen source. Native sizes for those records are 256 and 256 bytes. CONFIG_SCHED_CACHE is not defined in the frozen configuration; the additional rq cache fields in the upstream header do not enter this probe. The unconditional new dl_rq.curr pointer does.
+
+| Field or size, bytes | Native image | v7.2-rc1 probe | v7.2 probe |
+|---|---:|---:|---:|
+| sizeof(dl_rq) | 104 | 112 | 112 |
+| dl_rq.curr | absent | 48 | 48 |
+| dl_rq.pushable_dl_tasks_root | 48 | 56 | 56 |
+| dl_rq.running_bw | 64 | 72 | 72 |
+| sizeof(rq) | 3136 | 3136 | 3136 |
+| rq.fair_server | 2152 | 2160 | 2160 |
+| rq.nr_uninterruptible | 2424 | 2432 | 2432 |
+| rq.dl_server | 2432 | 2440 | 2440 |
+| rq.next_balance | 2456 | 2464 | 2464 |
+| rq.prev_mm | 2464 | 2472 | 2472 |
+| rq.clock_task | 2496 | 2496 | 2496 |
+
+The outer rq size stays the same because later alignment absorbs the eight bytes; the intervening member offsets change. The retained declarations.patch also records the upstream sched_class interface change: balance loses its prev argument and pick_next_task is removed. At this initial host-layout checkpoint no adapter had been added and no partial scheduler replacement had been substituted.
+
+#### Commands and retained runs
+
+All commands ran through the coordinator's Workspace shell transport. These short host probes were not queue submissions; job id is host-shell. Raw root R = /workspaces/store/trees/edit-loop-native/raw/sched-upstream. Code commits were pushed before compilation.
+
+| Run | Code commit | Raw directory under R | Recorded outcome |
+|---|---|---|---|
+| host preparation | before ade4cf980e | layout-v7.2 | prepare-only returned 0, guest false |
+| host compile | ade4cf980e | layout-v7.2 | compiler returned 1: expected semicolon after struct at layout.c:297; the declaration extractor omitted rq's trailing alignment attribute and semicolon |
+| host compile and layout dumps | 0171c1e9a6 | layout-v7.2-aligned | compiler returned 0; all 9 pahole commands returned 0 |
+| host compile and layout dumps | 6fd22895de | layout-v7.2-rc1 | compiler returned 0; all 9 pahole commands returned 0 |
+
+The first aligned run used the same dump labels for the image and frozen probe. The later-completing write occupied those files. The image rq/dl_rq BTF dumps were then read separately into image-rq.txt/image-dl_rq.txt in that directory; both returned 0. Commit 6fd22895de separates all image/probe names. Earlier compile logs and objects remain. No application cohort was repeated.
+
+pahole v1.25 prints Unknown kind 17 diagnostics for Native BTF declaration tags. Those stderr files remain alongside stdout; no diagnostics were used as scheduler runtime observations. The exact layout counterexample above also has the frozen-header probe comparison beside image BTF. These initial host-layout probes recorded no scheduler runtime state, serial warnings, BUG, Oops, publication or client-error observations.
+
+Reproduce the host comparison from the committed script, choosing a fresh output directory to preserve each run:
+
+```sh
+python3 experiments/final-real-applications/sched-upstream-20261202/layout.py \
+  --tree /workspaces/store/trees/edit-loop-native \
+  --release v7.2-rc1 \
+  --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/layout-v7.2-rc1
+```
+
+Use --prepare-only for the host preparation command; --release v7.2 selects the other examined declaration set. preparation.json records the complete compiler command, source URLs, kernel commit and build flags. result.json records every pahole command and return code. Source declarations and all layout text remain in each raw directory; results.csv carries each numeric comparison with code commit and host-shell job identity.
+
+#### Producer definition records
+
+The proposed translation unit produced 126 lowering records in raw/sched-upstream/component-v7.2/component/compiled/compilation.json, with stage counts {"compiled": 126}. That file retains each definition name and its producer result. The bound entry list has 64 entries and 64 unique targets; package/functions.tsv has 64 member rows. These are distinct stages from the 614 requested names in config.json. The final Native-bound package has 62 text targets and 0 operations-table rows. Actual 3407 loading/publication numbers, including the trusted execution tier, are recorded separately above.
+
+#### Subset runs
+
+Code: 2eb4cb886a50fed61cfa9ddcb01e21136f7cbae7. Kernel c6426300d83284b1a41d6fc039ca20944912e017, Native image and workload disk unchanged. Each queued run used applications.py subset, the existing four-window controller and service setup, with finite clients instead of measured clients. Window order: a Native, b machine-wide component, c component for /sys/fs/cgroup/nginx-wakeup, d Native. The generated controller segment is 70 seconds (5 + 40 + 25); the earlier description of 75 seconds above does not match the generated command. No application throughput or latency is measured by these checks.
+
+Only image.tsv and functions.tsv rows are filtered. Both non-text members, cpu_util and update_cfs_rq_load_avg, remain in every package. operations.tsv has 0 rows and retains the source bytes. The two 62-target packages have image.tsv, functions.tsv and operations.tsv byte-identical to the existing source package. All eight host prepare-only commands returned 0 before submission, with 0 live-entry refusals.
+
+Raw root S = /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs. Each subset directory holds subset.json, subset-result.json, run-serial.log.gz and exported run/ files. S/submissions.jsonl retains every job's request, trial path and function names. The diagnostic expression applied to the full QEMU transcript is WARNING: / BUG: / Oops: / Kernel panic; the Redis user-process overcommit message is excluded.
+
+| Job | Subset | Text targets | Published/restored entries | Loaded verified/trusted | Queue/loader rc | RT_COMPONENT_COMPLETE count | Serial diagnostic lines | Serial bytes |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| 3409 | half-0 | 31 | 31/31 | 0/33 | 0/0 | 1 | 0 | 63349 |
+| 3410 | half-1 | 31 | 31/31 | 0/33 | 0/0 | 1 | 0 | 63089 |
+| 3411 | half-0-0 | 15 | 15/15 | 0/17 | 0/0 | 1 | 0 | 47909 |
+| 3412 | half-0-1 | 16 | 16/16 | 0/18 | 0/0 | 1 | 0 | 47289 |
+| 3413 | half-1-0 | 15 | 15/15 | 0/17 | 0/0 | 1 | 0 | 49565 |
+| 3414 | half-1-1 | 16 | 16/16 | 0/18 | 0/0 | 1 | 0 | 47477 |
+| 3415 | full-0 | 62 | 62/62 | 0/64 | 0/0 | 1 | 0 | 95262 |
+| 3416 | full-1 | 62 | 62/62 | 0/64 | 0/0 | 1 | 0 | 95178 |
+
+For every job and each of its four windows (32 windows total): PostgreSQL completed/errors 20/0, HTTP 20/0, Redis 40/0; client rc PG/HTTP/Redis 0/0/0; window launch rc 0; pg_amcheck rc 0; nginx byte comparison rc 0; Redis checked/bad 20/0 and DBSIZE 20. Guest launch rc 0, publication/restoration errors 0/0 and ended-before-window-finished count 0 in every run. Loaded trusted/compat execution supplies isolation, not static verification.
+
+Function sets (lexicographic split):
+
+- half-0-0: `__dequeue_entity`, `__enqueue_entity`, `__update_idle_core`, `active_load_balance_cpu_stop`, `arch_asym_cpu_priority`, `attach_entity_load_avg`, `avg_vruntime`, `can_migrate_task`, `choose_idle_cpu`, `dequeue_entities`, `dequeue_task_fair`, `detach_entity_load_avg`, `detach_task`, `enqueue_task_fair`, `entity_lag`.
+- half-0-1: `fair_server_pick_task`, `get_rr_interval_fair`, `hrtick_start_fair`, `migrate_task_rq_fair`, `min_vruntime_cb_rotate`, `need_active_balance`, `pick_next_entity`, `pick_next_task_fair`, `pick_task_fair`, `place_entity`, `post_init_entity_util_avg`, `preempt_sync`, `print_cfs_stats`, `prio_changed_fair`, `put_prev_task_fair`, `remove_entity_load_avg`.
+- half-1-0: `requeue_delayed_entity`, `reweight_task_fair`, `rq_offline_fair`, `rq_online_fair`, `sched_balance_find_dst_cpu`, `sched_balance_rq`, `sched_balance_trigger`, `sched_use_asym_prio`, `select_idle_core`, `select_task_rq_fair`, `set_cpus_allowed_fair`, `set_next_buddy`, `set_next_task_fair`, `set_task_max_allowed_capacity`, `switched_from_fair`.
+- half-1-1: `switched_to_fair`, `switching_from_fair`, `task_dead_fair`, `task_fork_fair`, `task_tick_fair`, `update_curr`, `update_curr_fair`, `update_deadline`, `update_group_capacity`, `update_load_avg`, `update_protect_slice`, `update_se`, `vruntime_eligible`, `wakeup_preempt_fair`, `yield_task_fair`, `yield_to_task_fair`.
+
+3409 half-0 = half-0-0 union half-0-1. 3410 half-1 = half-1-0 union half-1-1. 3415 full-0 and 3416 full-1 each contain all four listed sets, 62 text targets, 64 image rows and 64 function rows; omitted functions: 0.
+
+Eight runs emitted completion markers; halt count 0. No function or small group was isolated. Job 3408 on ffa93e945688919e9201e121dcd297a8446fc69a remains recorded above with 1 BUG, 1 Oops and 1 Kernel panic line, no completion marker and no exported application windows. The coordinator subsequently requested one timed four-window cohort using the complete package after these eight check runs; the original 3408 output and all eight check outputs remain.
+
+#### Timed cohort after subset runs: job 3417
+
+Code/configuration commit 7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c; job 3417; trial 1796210359392090925. The coordinator requested this one timed cohort after all eight checks above emitted completion markers, including both 62-target runs. Earlier job 3408 remains a separate halted cohort with no exported windows. No function is omitted from the 62-target package.
+
+Command: `python3 experiments/final-real-applications/sched-upstream-20261202/applications.py cohort --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets`. Host prepare-only rc 0, files 1534, live-entry refusals 0. Generated after-map-create.sh, launch-prepared.sh, win.sh and check.sh were byte-identical to job 3408 before submission. Same frozen Native kernel/image, disk snapshot, 4 vCPUs, 2048 MiB, host CPUs 0/1/2/3, 5-second warmup and 40-second measurements; generated controller segments 70 seconds. Windows a/d select Native execution while the loaded component graph remains resident; b selects the complete fair component machine-wide; c selects it for nginx cgroup.
+
+Pueue start 2026-12-02T11:19:20.126575121Z, end 2026-12-02T11:25:03.708005414Z, receipt rc 0; guest launch/loader rc 0/0. Full serial decoded bytes 1007329; RT_COMPONENT_COMPLETE count 1; WARNING/BUG/Oops/Kernel panic diagnostic lines 0.
+
+All following tables are job 3417, commit 7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c. Original precision is retained. Rate is TPS for PostgreSQL and requests/s for HTTP and each Redis operation. The PostgreSQL operation value SELECT in the metric rows is the inherited runner label; the guest win.sh invokes the default pgbench transaction without -S, as recorded in the original TPC-B-like setup. Redis p50/p99 and rate retain the existing runner aggregation; p99_max_ms and rounds are listed separately.
+
+| window | service | operation | requests | rate | p50_ms | p99_ms | p99_max_ms | rounds | seconds | errors | rc |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| a | postgres | SELECT | 17118.0 | 429.953011 | 27.262 | 174.939 |  |  | 40.080000000000005 | 0 | 0 |
+| a | nginx | HTTP | 759371 | 18943.36 | 1.59 | 6.8 |  |  | 40.1 | 0 | 0 |
+| a | redis | SET | 90000 | 4218.6176310368855 | 6.6994444444444445 | 16.623 | 22.143 | 9 | 40.419999999999995 | 0 | 0 |
+| a | redis | GET | 90000 | 4843.6574827388185 | 5.462111111111111 | 16.372333333333334 | 30.271 | 9 | 40.419999999999995 | 0 | 0 |
+| b | postgres | SELECT | 16194.0 | 405.149872 | 29.21 | 177.659 |  |  | 40.06999999999999 | 0 | 0 |
+| b | nginx | HTTP | 747626 | 18650.5 | 1.62 | 6.65 |  |  | 40.099999999999994 | 0 | 0 |
+| b | redis | SET | 90000 | 4122.389955710697 | 6.6932222222222215 | 17.30655555555556 | 22.751 | 9 | 40.879999999999995 | 0 | 0 |
+| b | redis | GET | 90000 | 4777.070245268738 | 5.689666666666667 | 15.493222222222222 | 18.767 | 9 | 40.879999999999995 | 0 | 0 |
+| c | postgres | SELECT | 16423.0 | 410.503418 | 29.052 | 169.189 |  |  | 40.06 | 0 | 0 |
+| c | nginx | HTTP | 749319 | 18693.35 | 1.61 | 6.72 |  |  | 40.10000000000002 | 0 | 0 |
+| c | redis | SET | 90000 | 4318.616846565301 | 6.456777777777777 | 16.715444444444444 | 21.583 | 9 | 40.16 | 0 | 0 |
+| c | redis | GET | 90000 | 4715.003326182076 | 5.979444444444444 | 15.581222222222221 | 19.423 | 9 | 40.16 | 0 | 0 |
+| d | postgres | SELECT | 15751.0 | 393.757222 | 29.526 | 180.363 |  |  | 40.06 | 0 | 0 |
+| d | nginx | HTTP | 797456 | 19889.26 | 1.49 | 6.58 |  |  | 40.110000000000014 | 0 | 0 |
+| d | redis | SET | 90000 | 4189.551567465996 | 6.563444444444444 | 17.490555555555556 | 23.727 | 9 | 40.370000000000005 | 0 | 0 |
+| d | redis | GET | 90000 | 4846.525744720356 | 5.586555555555556 | 14.819444444444445 | 17.887 | 9 | 40.370000000000005 | 0 | 0 |
+
+CAL/RES fields use the existing runner interrupt differences and each client request denominator.
+
+| window | service | operation | cal_delta | cal_per_request | res_delta | res_per_request |
+|---|---|---|---|---|---|---|
+| a | postgres | SELECT | 468678 | 27.37924991237294 | 33 | 0.001927795303189625 |
+| a | nginx | HTTP | 468830 | 0.6173925525204412 | 33 | 4.345701903285746e-05 |
+| a | redis | SET | 469386 | 5.2154 | 35 | 0.00038888888888888887 |
+| a | redis | GET | 469386 | 5.2154 | 35 | 0.00038888888888888887 |
+| b | postgres | SELECT | 443334 | 27.376435716932196 | 28 | 0.0017290354452266271 |
+| b | nginx | HTTP | 443674 | 0.5934437807138864 | 29 | 3.8789448200035846e-05 |
+| b | redis | SET | 447593 | 4.973255555555555 | 35 | 0.00038888888888888887 |
+| b | redis | GET | 447593 | 4.973255555555555 | 35 | 0.00038888888888888887 |
+| c | postgres | SELECT | 471241 | 28.6939657796992 | 28 | 0.001704926018388845 |
+| c | nginx | HTTP | 471578 | 0.6293421093019128 | 28 | 3.736726280796296e-05 |
+| c | redis | SET | 471974 | 5.2441555555555555 | 29 | 0.0003222222222222222 |
+| c | redis | GET | 471974 | 5.2441555555555555 | 29 | 0.0003222222222222222 |
+| d | postgres | SELECT | 469915 | 29.833978794997144 | 32 | 0.0020316170401879245 |
+| d | nginx | HTTP | 470425 | 0.5899071547521118 | 34 | 4.26355811480508e-05 |
+| d | redis | SET | 472168 | 5.246311111111111 | 36 | 0.0004 |
+| d | redis | GET | 472168 | 5.246311111111111 | 36 | 0.0004 |
+
+| Window | Guest start/end s | Launch/nginx-bytes/pg_amcheck rc | Redis checked/bad | Redis DBSIZE | Ended-before-finished | Host load1 max | Host wait ms | Samples | Sample span s |
+|---|---|---|---|---:|---|---:|---:|---:|---:|
+| a | 58.21/98.63 | 0/0/0 | 50/0 | 63158 | 0 | 4.8 | 28.02234 | 35 | 38.794307098 |
+| b | 129.03/169.91 | 0/0/0 | 50/0 | 63158 | 0 | 4.34 | 29.9435 | 35 | 38.911892689 |
+| c | 198.51/238.67 | 0/0/0 | 50/0 | 63158 | 0 | 4.05 | 29.21361 | 35 | 39.077222162 |
+| d | 268.5/308.87 | 0/0/0 | 50/0 | 63158 | 0 | 7.32 | 67.31889 | 35 | 38.879553242 |
+
+pg_amcheck stderr is empty in a; b/c/d each retain the notice that extension amcheck already exists. No error is inferred from that notice.
+
+Publication and controller fields (job 3417, commit 7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c):
+
+```json
+{
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 62,
+    "restored_entries": 62,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 64
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "operations_tables": [],
+    "function_counts": {
+      "verified": 64,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "controller": {
+    "selection_scope": {
+      "cgroup": null,
+      "cgroup_id": null,
+      "scoped_predicate_cgroup": "/sys/fs/cgroup/nginx-wakeup",
+      "scoped_predicate_cgroup_id": 28,
+      "policy_sequence": [
+        "image",
+        "global",
+        "scoped",
+        "image"
+      ]
+    },
+    "functions": 62,
+    "operations": 0,
+    "transitions": [
+      {
+        "index": 1,
+        "selection": 1,
+        "begin_ns": 117837477271,
+        "end_ns": 117837512011,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 2,
+        "selection": 2,
+        "begin_ns": 187838443014,
+        "end_ns": 187838492055,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 3,
+        "selection": 0,
+        "begin_ns": 257839490170,
+        "end_ns": 257839534281,
+        "returncode": 0,
+        "errno": 0
+      }
+    ],
+    "selections": [
+      {
+        "segment": 0,
+        "variant": "image",
+        "returncode": 0,
+        "epoch": 2,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 165
+      },
+      {
+        "segment": 1,
+        "variant": "global",
+        "returncode": 0,
+        "epoch": 3,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 166
+      },
+      {
+        "segment": 2,
+        "variant": "scoped",
+        "returncode": 0,
+        "epoch": 4,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 167
+      },
+      {
+        "segment": 3,
+        "variant": "image",
+        "returncode": 0,
+        "epoch": 5,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 165
+      }
+    ],
+    "component_loads": 1,
+    "policy_loads": 3,
+    "image_only_control": false,
+    "segments": 4,
+    "detach_returncode": 0,
+    "detach_errno": 0,
+    "resident_during_baseline": {
+      "function_program_count": 62,
+      "operations_map_count": 0,
+      "reclamation_claim": false
+    }
+  },
+  "retained": {
+    "version": "fair/v7.2-frozen-8384aa133a",
+    "policy": "whole loaded version; stored-address census incomplete",
+    "bytes_jited": 121702,
+    "bytes_memlock": 294912,
+    "memory_complete": true,
+    "released_programs": 0,
+    "stored_address_selection": null,
+    "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+    "holder_pid": 869,
+    "acquired_ns": 47785593607,
+    "release": "guest shutdown; no object teardown claimed",
+    "holder_rss_bytes": 17813504,
+    "program_count": 64,
+    "held_program_ref_count": 64
+  }
+}
+```
+
+Actual loaded tier is verified 0 / trusted 64. The separate function_counts verified 64 / trusted 0 / native 0 is retained as metadata, not substituted for that loaded tier. Trusted/compat execution supplies isolation, not static verification. Retained JIT/memlock fields exclude shared maps/BTF, allocator overhead and holder RSS; released_programs 0 is not an object teardown result.
+
+Resource observations (same job and commit; no samples excluded):
+
+```json
+{
+  "run_memory": {
+    "free_mib_before": 22538,
+    "reserve_mib": 12288,
+    "guest_mib": 3072,
+    "waited_seconds": 0,
+    "peak_rss_kib": 817592,
+    "configured_ram_mib": 2048
+  },
+  "pinning": [
+    {
+      "vcpu": 0,
+      "tid": 1774139,
+      "host_cpus": [
+        0
+      ]
+    },
+    {
+      "vcpu": 1,
+      "tid": 1774140,
+      "host_cpus": [
+        1
+      ]
+    },
+    {
+      "vcpu": 2,
+      "tid": 1774141,
+      "host_cpus": [
+        2
+      ]
+    },
+    {
+      "vcpu": 3,
+      "tid": 1774142,
+      "host_cpus": [
+        3
+      ]
+    }
+  ],
+  "contention": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": null,
+    "host_samples": 273,
+    "host_load1_max": 7.32,
+    "host_window_seconds": 316.791559161,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 1774139,
+        "runtime_ns": 213485130706,
+        "runqueue_wait_ns": 1185872820,
+        "timeslices": 118557,
+        "sampled_span_seconds": 316.791559161,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 316.791559161,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 1774140,
+        "runtime_ns": 245745618921,
+        "runqueue_wait_ns": 726447769,
+        "timeslices": 81572,
+        "sampled_span_seconds": 316.791559161,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 316.791559161,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 1774141,
+        "runtime_ns": 213303893106,
+        "runqueue_wait_ns": 1000246720,
+        "timeslices": 120500,
+        "sampled_span_seconds": 316.791559161,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 316.791559161,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 1774142,
+        "runtime_ns": 213161694876,
+        "runqueue_wait_ns": 935276910,
+        "timeslices": 118289,
+        "sampled_span_seconds": 316.791559161,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 316.791559161,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 3847.844219
+  }
+}
+```
+
+All raw numbers, per-program records, held references, controller markers, serial output and exported client logs remain under /workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets. submission.json binds job 3417 to commit 7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c and its exact request; fair-result.json contains the complete runner result, fair-metrics.csv all 16 metric rows, and run/ the original output files. applications.csv appends the 16 application rows with job id and commit, preserving the earlier 3408 not_exported rows.
+
+Recorded outcomes: job 3408 completion markers 0 and diagnostic lines 3; checks 3409-3416 completion markers 8 and diagnostic lines 0; timed job 3417 completion markers 1 and diagnostic lines 0, client error sum 0 across 16 metric rows. No function was omitted or isolated. The 3408 halt cause remains undetermined; no additional cohort was submitted after 3417.
+
+**Records.** [analysis](../../experiments/final-real-applications/sched-upstream-20261202/analysis.md), [adaptations](../../experiments/final-real-applications/sched-upstream-20261202/adaptations.md), [layout results.csv](../../experiments/final-real-applications/sched-upstream-20261202/results.csv), [all application rows](../../experiments/final-real-applications/sched-upstream-20261202/applications.csv), [config](../../experiments/final-real-applications/sched-upstream-20261202/config.json). The subset submissions.jsonl under the recorded raw root retains every check's exact function list and command.
+
+**Reproduce.** Commands from the record and its producer/application scripts:
+
+```sh
+python3 experiments/final-real-applications/sched-upstream-20261202/component.py --dry-run
+python3 experiments/final-real-applications/sched-upstream-20261202/component.py
+python3 experiments/final-real-applications/sched-upstream-20261202/applications.py correctness --prepare-only
+python3 experiments/final-real-applications/sched-upstream-20261202/applications.py correctness
+python3 experiments/final-real-applications/sched-upstream-20261202/applications.py cohort --prepare-only
+python3 experiments/final-real-applications/sched-upstream-20261202/applications.py cohort
+python3 experiments/final-real-applications/sched-upstream-20261202/applications.py cohort --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+```
+
+The eight subset-check request commands retained in submissions.jsonl (function lists copied without alteration):
+
+```sh
+# Job 3409
+/usr/bin/python3 experiments/final-real-applications/sched-upstream-20261202/applications.py subset --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs/half-0 --functions __dequeue_entity __enqueue_entity __update_idle_core active_load_balance_cpu_stop arch_asym_cpu_priority attach_entity_load_avg avg_vruntime can_migrate_task choose_idle_cpu dequeue_entities dequeue_task_fair detach_entity_load_avg detach_task enqueue_task_fair entity_lag fair_server_pick_task get_rr_interval_fair hrtick_start_fair migrate_task_rq_fair min_vruntime_cb_rotate need_active_balance pick_next_entity pick_next_task_fair pick_task_fair place_entity post_init_entity_util_avg preempt_sync print_cfs_stats prio_changed_fair put_prev_task_fair remove_entity_load_avg
+# Job 3410
+/usr/bin/python3 experiments/final-real-applications/sched-upstream-20261202/applications.py subset --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs/half-1 --functions requeue_delayed_entity reweight_task_fair rq_offline_fair rq_online_fair sched_balance_find_dst_cpu sched_balance_rq sched_balance_trigger sched_use_asym_prio select_idle_core select_task_rq_fair set_cpus_allowed_fair set_next_buddy set_next_task_fair set_task_max_allowed_capacity switched_from_fair switched_to_fair switching_from_fair task_dead_fair task_fork_fair task_tick_fair update_curr update_curr_fair update_deadline update_group_capacity update_load_avg update_protect_slice update_se vruntime_eligible wakeup_preempt_fair yield_task_fair yield_to_task_fair
+# Job 3411
+/usr/bin/python3 experiments/final-real-applications/sched-upstream-20261202/applications.py subset --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs/half-0-0 --functions __dequeue_entity __enqueue_entity __update_idle_core active_load_balance_cpu_stop arch_asym_cpu_priority attach_entity_load_avg avg_vruntime can_migrate_task choose_idle_cpu dequeue_entities dequeue_task_fair detach_entity_load_avg detach_task enqueue_task_fair entity_lag
+# Job 3412
+/usr/bin/python3 experiments/final-real-applications/sched-upstream-20261202/applications.py subset --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs/half-0-1 --functions fair_server_pick_task get_rr_interval_fair hrtick_start_fair migrate_task_rq_fair min_vruntime_cb_rotate need_active_balance pick_next_entity pick_next_task_fair pick_task_fair place_entity post_init_entity_util_avg preempt_sync print_cfs_stats prio_changed_fair put_prev_task_fair remove_entity_load_avg
+# Job 3413
+/usr/bin/python3 experiments/final-real-applications/sched-upstream-20261202/applications.py subset --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs/half-1-0 --functions requeue_delayed_entity reweight_task_fair rq_offline_fair rq_online_fair sched_balance_find_dst_cpu sched_balance_rq sched_balance_trigger sched_use_asym_prio select_idle_core select_task_rq_fair set_cpus_allowed_fair set_next_buddy set_next_task_fair set_task_max_allowed_capacity switched_from_fair
+# Job 3414
+/usr/bin/python3 experiments/final-real-applications/sched-upstream-20261202/applications.py subset --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs/half-1-1 --functions switched_to_fair switching_from_fair task_dead_fair task_fork_fair task_tick_fair update_curr update_curr_fair update_deadline update_group_capacity update_load_avg update_protect_slice update_se vruntime_eligible wakeup_preempt_fair yield_task_fair yield_to_task_fair
+# Job 3415
+/usr/bin/python3 experiments/final-real-applications/sched-upstream-20261202/applications.py subset --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs/full-0 --functions __dequeue_entity __enqueue_entity __update_idle_core active_load_balance_cpu_stop arch_asym_cpu_priority attach_entity_load_avg avg_vruntime can_migrate_task choose_idle_cpu dequeue_entities dequeue_task_fair detach_entity_load_avg detach_task enqueue_task_fair entity_lag fair_server_pick_task get_rr_interval_fair hrtick_start_fair migrate_task_rq_fair min_vruntime_cb_rotate need_active_balance pick_next_entity pick_next_task_fair pick_task_fair place_entity post_init_entity_util_avg preempt_sync print_cfs_stats prio_changed_fair put_prev_task_fair remove_entity_load_avg requeue_delayed_entity reweight_task_fair rq_offline_fair rq_online_fair sched_balance_find_dst_cpu sched_balance_rq sched_balance_trigger sched_use_asym_prio select_idle_core select_task_rq_fair set_cpus_allowed_fair set_next_buddy set_next_task_fair set_task_max_allowed_capacity switched_from_fair switched_to_fair switching_from_fair task_dead_fair task_fork_fair task_tick_fair update_curr update_curr_fair update_deadline update_group_capacity update_load_avg update_protect_slice update_se vruntime_eligible wakeup_preempt_fair yield_task_fair yield_to_task_fair
+# Job 3416
+/usr/bin/python3 experiments/final-real-applications/sched-upstream-20261202/applications.py subset --out /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs/full-1 --functions __dequeue_entity __enqueue_entity __update_idle_core active_load_balance_cpu_stop arch_asym_cpu_priority attach_entity_load_avg avg_vruntime can_migrate_task choose_idle_cpu dequeue_entities dequeue_task_fair detach_entity_load_avg detach_task enqueue_task_fair entity_lag fair_server_pick_task get_rr_interval_fair hrtick_start_fair migrate_task_rq_fair min_vruntime_cb_rotate need_active_balance pick_next_entity pick_next_task_fair pick_task_fair place_entity post_init_entity_util_avg preempt_sync print_cfs_stats prio_changed_fair put_prev_task_fair remove_entity_load_avg requeue_delayed_entity reweight_task_fair rq_offline_fair rq_online_fair sched_balance_find_dst_cpu sched_balance_rq sched_balance_trigger sched_use_asym_prio select_idle_core select_task_rq_fair set_cpus_allowed_fair set_next_buddy set_next_task_fair set_task_max_allowed_capacity switched_from_fair switched_to_fair switching_from_fair task_dead_fair task_fork_fair task_tick_fair update_curr update_curr_fair update_deadline update_group_capacity update_load_avg update_protect_slice update_se vruntime_eligible wakeup_preempt_fair yield_task_fair yield_to_task_fair
+```
+
+### A16. 7-Zip under Wine with a process-scoped mmap_min_addr
+
+**Problem.** The machine minimum can prevent an unchanged Windows executable from loading under Wine; lowering that minimum machine-wide also changes the peer's mapping policy.
+
+**Change and scope.** The existing cap_mmap_addr component relaxes the minimum for the selected Wine process tree while an unprivileged peer keeps the machine setting. The application is unchanged 7-Zip 16.04 x64/7za.exe.
+
+**Setup.** Kernel `c6426300d8`, retained Native image, 4 vCPUs and 2048 MiB. The comparison is Native (`machine-off`) and Native plus the scoped component (`process-on`). The recorded machine minimum is 8388608 bytes, application ImageBase and peer mapping request 4194304 bytes. The cohort runs seven boots per arm. It measures neither page zero nor the default 4096-byte setting.
+
+**Recorded runs.** Preparation and application input, followed by both preflights and the cohort:
+
+| Observed item | Value |
+|---|---:|
+| Ubuntu wine64 archive candidate | 9.0~repack-4build3 |
+| Wine files in retained compilation root /usr/lib/wine | 0 |
+| Host dry-run exit status | 0 |
+| Host MemAvailable, GiB reported by free -g | 22 |
+| Application preflight boots | 0 |
+| Cohort boots | 0 |
+
+
+Job3418 returned0 and produced a4294967296-byte workload volume,4689 installed files and424 source files.
+
+#### Application input and command
+
+7-Zip16.04 x64 standalone console, published2016-10-04. Download: https://www.7-zip.org/a/7z1604-extra.7z ; source: https://www.7-zip.org/a/7z1604-src.7z ; member:x64/7za.exe. The preparation helper extracts the member with the prebuilt Linux7zz23.01 from https://www.7-zip.org/a/7z2301-linux-x64.tar.xz . No application is compiled or modified.
+
+| PE observation | Value |
+|---|---:|
+| File bytes | 1075712 |
+| Machine | 34404 |
+| ImageBase | 4194304 |
+| Characteristics | 35 |
+| Base relocation directory RVA | 0 |
+| Base relocation directory bytes | 0 |
+| Configured machine mmap_min_addr | 8388608 |
+| Peer requested mapping address | 4194304 |
+
+Each boot initializes one Wine prefix at4096, records seed/wineserver wait exit statuses, then sets the machine minimum to8388608 before the application. The selected process launches Windows7za.exe to create a7z archive, test it, and extract its contents to stdout for byte comparison. The input is4096 repetitions of `case1-wine-7zip-16.04\n`. The first two operations check the program's `Everything is Ok` output; extraction checks every byte. A separately started unprivileged peer waits for the selected wrapper's signal and acknowledges its mapping observation before the wrapper exits and the scoped publication is restored. New Wine processes launch from that wrapper after the seed server wait has returned.
+
+Host dry run: both generated shells parsed,21 staged files per arm,4vCPU,2048MiB,0 guest boots. Raw Windows stdout/stderr and per-operation statuses are retained per boot. Failure attribution is limited to the recorded stderr; the experiment does not assume which startup mapping produced an error.
+
+```sh
+python3 -m tools.eval.scopes.runner --tree /workspaces/store/trees/edit-loop-native --raw /workspaces/repository/results/case1-wine-20261202-preflight --image native --arms machine-off,process-on --boots 1 --wine-data-disk /workspaces/store/apps/wine-20261202/workload-data.ext4 --wine-config experiments/case1-per-process-config/wine-20261202/config.json wine
+```
+
+The cohort uses the same command with `--boots 7` and a new raw directory `results/case1-wine-20261202-cohort`. Each cohort arm runs once. Its boot rows contain application exit/output checks, peer address/result/errno, publication/restoration entries and the loader's tier counts.
+
+
+#### Preflight job3419
+
+Code81c4515c18, trial1796212836883989560, worker returncode0. Both boot rows record `RuntimeError: run guest incomplete`. Their raw directories and exception text are retained in [preflight-3419/results.csv](../../experiments/case1-per-process-config/wine-20261202/preflight-3419/results.csv); the two serial transcripts are beside it. No boot is removed.
+
+| Arm | Boots attempted | Console inactivity seconds | Recovered application JSON files | Recovered peer JSON files | Recovered publication JSON files |
+|---|---:|---:|---:|---:|---:|
+| machine-off | 1 | 600 | 0 | 0 | 0 |
+| process-on | 1 | 600 | 0 | 0 | 0 |
+
+Each serial transcript prints CASE_REALTIME_START followed by `guest console inactive for 600s`. Program exit/output, peer mmap and publication/restoration/tier fields are absent from the recovered files; no zeros are substituted for those fields.
+
+Host readelf observation on the retained input's usr/bin/python3.12: ELF Type EXEC, first LOAD virtual address0x400000. The job3419 launch command sets8388608 before invoking setpriv followed by Python. The next preflight moves the uid change into the loaded Python controller: setgroups([]), setgid(65534), setuid(65534), before Wine execution or the peer mmap. Wine64 and wineserver64 are PIE executables. The application, input bytes, machine setting, component, peer request, kernel and boot image are unchanged. This is a new preflight directory; the two job3419 boot directories remain.
+
+
+#### Preflight job3420
+
+Code4c0ef091f0, trial1796214498845835963, worker returncode0,2boots. Per-boot and per-operation numbers are in [preflight-3420/results.csv](../../experiments/case1-per-process-config/wine-20261202/preflight-3420/results.csv). Both boot records name the retained Native image,4vCPU and2048MiB. Machine readbacks before/after the application are8388608/8388608 in both boots; application and peer UIDs are65534. Both seed exit statuses and both seed wineserver wait statuses are0.
+
+| Arm | Archive/test/extract exit statuses | Output checks | Extracted bytes | Extracted byte match | Peer mapped/errno | Published/restored entries | Actual verified/trusted programs |
+|---|---|---|---:|---:|---|---|---|
+| machine-off | 24/24/24 | 0/0/0 | 0 | 0 | 0/1 | 0/0 | 0/0 |
+| process-on | 0/0/0 | 1/1/1 | 90112 | 1 | 0/1 | 1/1 | 0/1 |
+
+Machine-arm stderr (71bytes for each of the3commands) is preserved as emitted:
+
+```text
+wine: failed to create main module for L"Z:\\7za.exe", status c0000018
+```
+
+Scoped archive and test stdout both contain `Everything is Ok`; the archive is250bytes, its input90112bytes. Extraction stdout is90112bytes and equals every byte of the source pattern. All3scoped stderr streams contain0bytes. The peer requests4194304 in both boots. Its start/finish timestamps lie between the selected wrapper's start/finish timestamps in both records; the peer acknowledgment precedes wrapper exit and restoration.
+
+The scoped publication receipt records returncode0, publication_error0, restoration_error0, linked_entries1 and restored_entries1. Its loaded_programs is verified0/trusted1, and the loaded copy records execution_tier=trusted. The receipt also retains the separate function label tier=verified and function_counts.verified=1. The table reports the actual execution/load tier; the verifier log includes `trusted kernel tier: safety proof skipped` and processed0instructions. These observations do not establish a normal-verifier proof.
+
+The original program stdout/stderr, QEMU arguments and full publication receipt are retained alongside each arm's wine-results.json in preflight-3420. The2job3419 boot records remain beside these2new boot records. The cohort command keeps the same application, input, machine setting, component and image, with7boots per arm and a new raw directory.
+
+
+#### Cohort job3421
+
+Job3421, trial1796215000685235966, submitted commit00bed7f9d64f852774cebcdbc4d435d593326f90, worker returncode0. The single cohort contains14boots:7machine-off and7process-on. [cohort-3421/results.csv](../../experiments/case1-per-process-config/wine-20261202/cohort-3421/results.csv) records every boot with job/trial/run_commit, command statuses, output checks, mapping result/errno, publication/restoration counts, actual tiers and raw paths. [cohort-3421/job.json](../../experiments/case1-per-process-config/wine-20261202/cohort-3421/job.json) retains the submitted command. Each arm/boot directory retains its original Windows stdout/stderr, wine-results.json and QEMU arguments; the scoped directories also retain publication.json.gz.
+
+All14QEMU argument records select the retained Native image, enable KVM, use4vCPU and2048MiB. The14machine readbacks before/after remain8388608/8388608. The14selected and14peer UIDs are65534. All14seed exits,14seed server-wait exits and14selected server-wait exits are0. The Windows input is90112bytes per boot. The peer requests4194304 in all14boots.
+
+| Arm | Boot | Archive/test/extract exits | Output checks | Extracted bytes | Peer mapped/errno | Published/restored entries | Actual verified/trusted |
+|---|---|---|---|---:|---|---|---|
+| machine-off | boot-00 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-01 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-02 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-03 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-04 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-05 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-06 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| process-on | boot-00 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-01 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-02 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-03 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-04 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-05 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-06 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+
+The machine arm does not invoke publication; its0/0entry counts are the unbound control, and its tier fields remain empty in the CSV. The21machine-arm commands return24 and their output checks are0. The21scoped commands return0 and their output checks are1. Each of the7scoped extraction streams contains90112bytes equal to the complete input pattern, totaling630784extracted bytes. All42command statuses agree between the boot CSV and guest JSON; the raw output checks are retained for all42commands.
+
+Machine-arm stderr is retained without rewriting. The first boot/first command emits:
+
+```text
+wine: failed to create main module for L"Z:\\7za.exe", status c0000018
+```
+
+All14peer mappings return mapped0/errno1. The14peer start/finish intervals lie within their selected wrappers' intervals. Each scoped peer acknowledgment occurs before wrapper exit; the loader restores after wrapper exit. Each of7scoped receipts records publication_returncode0, publication_error0, restoration_error0, linked_entries1, restored_entries1 and loaded_programs verified0/trusted1. Across the7scoped boots:7entry publications,7entry restorations,0verified and7trusted program loads. Each loaded copy records execution_tier=trusted; the receipt's separate function label remains tier=verified. The verifier log records safety proof skipped and processed0instructions. These are trusted execution counts, not normal-verifier proof counts.
+
+The job3419 and3420records remain. This is one14boot cohort with no rerun. The recorded machine setting is8388608 and the Windows ImageBase4194304; these observations do not cover the default4096setting, page zero or DOS/Win16. No throughput or performance ratio is reported.
+
+The14selected_boot_image observations are identical: Native path /workspaces/store/trees/edit-loop-native/inputs/native.bzImage,5006336bytes,mtime_ns1795538530625405583. [Result reconciliation](../../experiments/case1-per-process-config/wine-20261202/cohort-3421/result-review.md) records14/14boot rows,42/42command statuses compared,0omitted boots and0artifact byte differences. The recorded CSV also retains the boot image size and mtime per boot.
+
+**Records.** [analysis](../../experiments/case1-per-process-config/wine-20261202/analysis.md), [jobs.csv](../../experiments/case1-per-process-config/wine-20261202/jobs.csv), [preflight 3419](../../experiments/case1-per-process-config/wine-20261202/preflight-3419/results.csv), [preflight 3420](../../experiments/case1-per-process-config/wine-20261202/preflight-3420/results.csv), [cohort 3421](../../experiments/case1-per-process-config/wine-20261202/cohort-3421/results.csv), [configuration](../../experiments/case1-per-process-config/wine-20261202/config.json).
+
+**Reproduce.** The preflight command is reproduced above; the cohort job records this command, using the same scope runner:
+
+```sh
+python3 -m tools.eval.scopes.runner --tree /workspaces/store/trees/edit-loop-native --raw /workspaces/repository/results/case1-wine-20261202-cohort --image native --arms machine-off,process-on --boots 7 --wine-data-disk /workspaces/store/apps/wine-20261202/workload-data.ext4 --wine-config experiments/case1-per-process-config/wine-20261202/config.json wine
+```
+
 ## Group B. Several services at once with different versions
 
 A stock kernel gives every process on the machine the same ext4, slab allocator, scheduler and wake-up code. In this group several services run in one guest at the same time and each one is given its own version of one kernel function, or the machine receives one version, or nothing is published; the windows are listed side by side. All guests boot the frozen Native image (kernel `c6426300d8`).
@@ -2054,6 +2702,412 @@ Cohort 3155:
 ### B7. Composition with the allocator (compose-alloc)
 
 No record folder, result or job named compose-alloc exists in the repository at commit `8ed2c3db6c` (searched `experiments/` and `docs/` for `compose-alloc`).
+
+### B8. One scoped-zeroing guest and two Native guests
+
+**Problem.** Using separate virtual machines to give PostgreSQL another kernel setting also separates it from nginx and Redis, with guest memory, startup and setting-change costs.
+
+**Change and scope.** Arm A uses one Native guest plus the two-entry slab-free-zeroing component (`kmem_cache_free` and `kfree`) for `/sys/fs/cgroup/database`. Arm B uses two Native guests: PostgreSQL with init_on_free=1, and nginx/Redis with init_on_free=0. Native init_on_free covers additional paths beyond the two component entries.
+
+**Setup.** Kernel `c6426300d8`; A has 8 vCPUs/4096 MiB and B has two 4-vCPU/2048-MiB guests. Three A/B pairs in A,B,A,B,A,B order, requested 30-second windows and 5-second PostgreSQL warmup. PostgreSQL uses scale 1, seed 42, prepared simple-update, 256 clients and 8 threads. The network clients use four workers per HTTP side, four Redis writers and four readers, and 1000 keys per worker. The same frozen ext4 workload input backs writable snapshots. B restarts its PostgreSQL guest from init_on_free=0 to 1.
+
+**Recorded runs.** Jobs 3426 and 3429 retain the original window and continuation, all six planned windows and all 14 boot observations:
+
+#### Job 3426 checkpoint
+
+Job 3426, trial 1796220283995561279, submitted commit 5d869bb3cd7f925d3bf304806eba4faacd31cd20, worker returncode 1. The first A window and three B boot attempts remain in results-3426.csv and the tree raw directory. The cohort has six planned application windows; A0 has five application rows. B0, A1, B1, A2 and B2 have no application measurements in job 3426.
+
+| A0 application | requests | throughput /s (PG TPS) | p50 ms | p99 ms | maximum ms |
+|---|---:|---:|---:|---:|---:|
+| PostgreSQL | 276803 | 9087.544193 | 21.017 | 105.029 | 1534.308 |
+| nginx selected | 38592 | 1284.921330 | 2.571894 | 9.729583 | 1190.324891 |
+| nginx peer | 35198 | 1171.918040 | 2.858865 | 11.788336 | 270.369202 |
+| Redis SET | 35227 | 1172.883595 | 2.380370 | 18.287811 | 243.711665 |
+| Redis GET | 35419 | 1179.276239 | 2.354199 | 18.196920 | 239.280832 |
+
+A0 host network window 30.034523584 s; PostgreSQL guest-realtime window 30.459604281 s. A0 loading/publication-to-child-ready 0.353165685 s. QEMU startup to host-received service-ready 13.138882102 s; guest service marker 8.617310599 s. Window QEMU RSS mean 981304.945455 KiB, sampled maximum 1037724 KiB, 55 samples. Lifetime sampled RSS maximum 1037996 KiB, 111 samples. These are QEMU-only RSS values, not the wrapper group's RSS.
+
+A0 pgbench/amcheck returncodes 0/0; 8000 Redis keys compared, mismatches 0, client errors 0, HTTP continuity errors 0, replication full/partial increments 0/0/0. Actual loaded-program receipt: 0 verified, 2 trusted; 2 entries published and 2 restored; publication/restoration errors 0/0. The separate descriptive function_counts field prints verified=2. Both receipt fields are retained. Guest launch.rc is 1: cleanup's Python subprocess could not find the standalone su executable. The benchmark and publication rows remain as recorded.
+
+B0 disabled PG boot has ready recorded at guest 8.718655154 s and a service-ready line at guest 8.606782598 s prefixed by terminal control bytes; no host service-ready timestamp was parsed. Its cleanup also records missing su. The enabled PG boot records init_on_free=1 and heap free:on, then initdb returns the message that /data/pg/data exists and is not empty; launch.rc is 1 and no service-ready event is recorded. B0's setting-change time remains unrecorded. The neighbour boot's host/guest service-ready times are 6.605061434/3.679689574 s. Individual lifetime QEMU RSS maxima are 353412 KiB (PG off, 22 samples), 2165464 KiB (PG on, 90 samples), and 228688 KiB (neighbours, 371 samples). Full series and host loadavg are retained.
+
+The continuation keeps A0 and all boot outputs, skips the existing A0 window and proceeds only through the five unmeasured application windows. It uses the existing B0 data snapshot, records its next enabled boot separately and leaves the first setting-change endpoint absent. PostgreSQL cleanup calls /bin/busybox su explicitly, initialized-cluster detection uses PG_VERSION, the prepared marker is synced, and serial marker parsing handles the recorded prefix. No measured window is repeated. The original CSV, queue request, receipt and A0 loader/returncode files remain alongside the current results CSV. Host shell/payload dry run is recorded before continuation submission.
+
+Raw: /workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort. Kernel and images remain c6426300d8 and the retained tree inputs. The Native boot knob covers more paths than the two-entry component. The continuation observations are listed below.
+
+
+#### Recorded A/B windows (jobs 3426 and 3429)
+
+Job 3426 submitted/executed 5d869bb3cd7f925d3bf304806eba4faacd31cd20, trial 1796220283995561279, returncode 1. Job 3429 submitted/executed 597e0c884848d0a41e2f5126b2d6c91be1a918ce, trial 1796221513346581775, returncode 1. A0 belongs to 3426; all other planned windows belong to 3429. Five windows have 25 application rows. B2 records ConnectionRefusedError(111, 'Connection refused') before an application window. Its five planned application rows remain blank, not zero. No new run was submitted. All 14 boot observations and the original 3426 results remain.
+
+Throughput/s (PostgreSQL TPS) / p99 ms; per-request p50/max/counts and exact window durations are in applications.csv.
+
+| Window | Job | PostgreSQL | nginx selected | nginx peer | Redis SET | Redis GET |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0-A | 3426 | 9087.54 / 105.029 | 1284.92 / 9.730 | 1171.92 / 11.788 | 1172.88 / 18.288 | 1179.28 / 18.197 |
+| 0-B | 3429 | 5852.50 / 354.068 | 1185.21 / 10.060 | 1168.49 / 10.405 | 1407.72 / 10.137 | 1410.29 / 10.215 |
+| 1-A | 3429 | 7419.38 / 96.539 | 1074.38 / 13.410 | 973.27 / 17.661 | 1029.78 / 21.229 | 1034.07 / 20.867 |
+| 1-B | 3429 | 3922.43 / 264.745 | 1019.68 / 11.715 | 1017.25 / 11.743 | 1196.94 / 12.082 | 1194.77 / 12.114 |
+| 2-A | 3429 | 3457.12 / 412.913 | 790.27 / 23.688 | 568.71 / 28.957 | 440.01 / 50.940 | 443.51 / 50.767 |
+| 2-B | 3429 | — / — | — / — | — / — | — / — | — / — |
+
+Window QEMU RSS means in MiB, host QEMU-start to service-ready seconds, PostgreSQL setting-change seconds:
+
+| Window | Job | Individual RSS mean MiB | Simultaneous total mean MiB | Boot to service-ready s | Setting change s |
+| --- | --- | --- | --- | --- | --- |
+| 0-A | 3426 | all: 958.31 | 958.31 | all: 13.139 | 0.353 |
+| 0-B | 3429 | neighbours-continuation: 228.99; postgres-on-continuation: 2118.23 | 2347.21 | neighbours-continuation: 5.633; postgres-on-continuation: 50.655 | — |
+| 1-A | 3429 | all: 934.71 | 934.71 | all: 14.138 | 0.303 |
+| 1-B | 3429 | neighbours: 236.24; postgres-on: 2116.36 | 2352.60 | neighbours: 8.115; postgres-on: 66.789 | 71.288 |
+| 2-A | 3429 | all: 879.38 | 879.38 | all: 38.655 | 1.028 |
+| 2-B | 3429 | — | — | neighbours: 11.078; postgres-on: 167.157 | 170.592 |
+
+Every recorded boot, including preliminary, initial and continuation boots. Host service-ready and the serial marker use their recorded distinct clocks; a blank host endpoint stays blank. Lifetime RSS is the maximum sampled individual QEMU RSS, not a sum of separate peaks.
+
+| Window | Guest | Job | Host ready s | Serial guest ready s | Lifetime RSS max MiB | Launch rc | PG rc | amcheck rc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0-A | all | 3426 | 13.139 | 8.617 | 1013.67 | 1 | 0 | 0 |
+| 0-B | neighbours | 3426 | 6.605 | 3.680 | 223.33 | — | — | — |
+| 0-B | neighbours-continuation | 3429 | 5.633 | 2.981 | 232.91 | 0 | — | — |
+| 0-B | postgres-off | 3426 | — | 8.607 | 345.13 | 1 | — | — |
+| 0-B | postgres-on | 3426 | — | — | 2114.71 | 1 | — | — |
+| 0-B | postgres-on-continuation | 3429 | 50.655 | 5.480 | 2121.92 | 0 | 0 | 0 |
+| 1-A | all | 3429 | 14.138 | 8.581 | 1003.54 | 0 | 0 | 0 |
+| 1-B | neighbours | 3429 | 8.115 | 4.292 | 236.77 | 0 | — | — |
+| 1-B | postgres-off | 3429 | 22.174 | 18.470 | 325.89 | 0 | — | — |
+| 1-B | postgres-on | 3429 | 66.789 | 6.269 | 2124.68 | 0 | 0 | 0 |
+| 2-A | all | 3429 | 38.655 | 19.274 | 923.41 | 0 | 0 | 0 |
+| 2-B | neighbours | 3429 | 11.078 | 5.105 | 232.09 | — | — | — |
+| 2-B | postgres-off | 3429 | 28.304 | 16.931 | 333.52 | 0 | — | — |
+| 2-B | postgres-on | 3429 | 167.157 | 10.255 | 2116.65 | 0 | — | — |
+
+A uses one 8-vCPU/4096-MiB Native guest plus the two-entry slab-zeroing component scoped to PostgreSQL. B uses two Native 4-vCPU/2048-MiB guests, PG init_on_free=1 and neighbours init_on_free=0. Native and images remain frozen. Full init_on_free covers additional paths beyond the component. A's interval includes component load/publication and child startup; B's interval includes shutdown, evidence export, payload preparation, QEMU relaunch and service startup. UART polling is 0.5 seconds. B0's original setting-change endpoint is absent and is not reconstructed from continuation boot time. B2's 170.59221022948623-second setting-change interval remains despite its absent application window.
+
+A0's window-RSS raw summary rows carry 597e0c8848 because 3429 recomputed those summaries from the retained time series; the measurement itself belongs to job 3426 / 5d869bb3cd. window-resources.csv preserves the original_summary_run_commit and records the measurement job separately. results.csv and results-3429.csv retain every original summary value and run_commit string. The committed CSV copies normalize line endings; the original raw CSV remains in the tree. qemu-rss.jsonl.gz retains the full sample series.
+
+A0/A1/A2 each record 2 trusted and 0 verified loaded programs, 2 published/restored entries, publication/restoration error 0/0. Arena compat isolation is not verification. The descriptive function_counts.verified=2 is retained separately. The five measured windows each record pgbench/amcheck 0/0, 8000 Redis keys, mismatches 0, client/HTTP errors 0/0, replication increments 0/0/0. A0 cleanup launch.rc=1 and the B0 initial boot errors remain in the checkpoint above and guest-observations.json. B2 neighbours' serial transcript records console inactivity for 180s; the client controller records connection refusal. No execution condition is inferred from those records.
+
+The 6-window tables contain all planned rows, 5 application windows and the B2 missing measurements. Receipts, requests and worker logs for both jobs and both run records are committed alongside the tables. Large transaction/request logs remain at the raw path above.
+
+#### applications.csv at recorded CSV precision
+
+| job | window | application | side | requests | throughput | median_ms | p99_ms | max_ms | seconds | requested_seconds | completions_after_end | observation |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3426 | 0-A | postgres | selected | 276803 | 9087.544192839805 | 21.017 | 105.029 | 1534.308 | 30.459604281 | 30.0 |  | recorded |
+| 3426 | 0-A | http | selected | 38592 | 1284.9213303528068 | 2.5718935 | 9.729583 | 1190.324891 | 30.034523583948612 | 30.0 | 4 | recorded |
+| 3426 | 0-A | http | peer | 35198 | 1171.918039639254 | 2.8588645 | 11.788336 | 270.369202 | 30.034523583948612 | 30.0 | 4 | recorded |
+| 3426 | 0-A | redis | selected | 35227 | 1172.8835951580204 | 2.38037 | 18.287811 | 243.711665 | 30.034523583948612 | 30.0 | 4 | recorded |
+| 3426 | 0-A | redis-get | selected | 35419 | 1179.2762385926114 | 2.354199 | 18.19692 | 239.280832 | 30.034523583948612 | 30.0 | 4 | recorded |
+| 3429 | 0-B | postgres | selected | 176334 | 5852.495869693739 | 30.607 | 354.068 | 1650.876 | 30.129709431 | 30.0 |  | recorded |
+| 3429 | 0-B | http | selected | 36002 | 1185.2094132484006 | 2.89683 | 10.059626 | 26.236659 | 30.37606653943658 | 30.0 | 4 | recorded |
+| 3429 | 0-B | http | peer | 35494 | 1168.4857206221523 | 2.9287605 | 10.404983 | 31.221951 | 30.37606653943658 | 30.0 | 4 | recorded |
+| 3429 | 0-B | redis | selected | 42761 | 1407.7201188799193 | 2.25703 | 10.137327 | 21.060852 | 30.37606653943658 | 30.0 | 4 | recorded |
+| 3429 | 0-B | redis-get | selected | 42839 | 1410.2879299524534 | 2.24524 | 10.214859 | 22.76885 | 30.37606653943658 | 30.0 | 4 | recorded |
+| 3429 | 1-A | postgres | selected | 224807 | 7419.3785304767125 | 21.4 | 96.539 | 5504.673 | 30.299977158 | 30.0 |  | recorded |
+| 3429 | 1-A | http | selected | 32570 | 1074.3752592914989 | 2.7930375 | 13.410039 | 1162.65597 | 30.31529227644205 | 30.0 | 4 | recorded |
+| 3429 | 1-A | http | peer | 29505 | 973.2711705678745 | 2.990547 | 17.660953 | 1109.01581 | 30.31529227644205 | 30.0 | 4 | recorded |
+| 3429 | 1-A | redis | selected | 31218 | 1029.7773056359229 | 2.489905 | 21.229313 | 537.654848 | 30.31529227644205 | 30.0 | 4 | recorded |
+| 3429 | 1-A | redis-get | selected | 31348 | 1034.0655704104975 | 2.4557795 | 20.867334 | 696.839022 | 30.31529227644205 | 30.0 | 4 | recorded |
+| 3429 | 1-B | postgres | selected | 119395 | 3922.4317758544953 | 49.296 | 264.745 | 1016.907 | 30.439025284 | 30.0 |  | recorded |
+| 3429 | 1-B | http | selected | 30995 | 1019.6829499023403 | 3.372264 | 11.714738 | 48.340331 | 30.396703213453293 | 30.0 | 4 | recorded |
+| 3429 | 1-B | http | peer | 30921 | 1017.2484753647448 | 3.398594 | 11.742768 | 29.532498 | 30.396703213453293 | 30.0 | 4 | recorded |
+| 3429 | 1-B | redis | selected | 36383 | 1196.9390148829439 | 2.666769 | 12.082476 | 62.294448 | 30.396703213453293 | 30.0 | 4 | recorded |
+| 3429 | 1-B | redis-get | selected | 36317 | 1194.767726781845 | 2.661649 | 12.113826 | 60.806305 | 30.396703213453293 | 30.0 | 4 | recorded |
+| 3429 | 2-A | postgres | selected | 104129 | 3457.1161041335204 | 38.36 | 412.913 | 3461.119 | 30.120191762 | 30.0 |  | recorded |
+| 3429 | 2-A | http | selected | 23941 | 790.2679774852429 | 3.289662 | 23.688216 | 1842.508635 | 30.294786935672164 | 30.0 | 4 | recorded |
+| 3429 | 2-A | http | peer | 17229 | 568.7117072842926 | 5.008789 | 28.956543 | 1840.87006 | 30.294786935672164 | 30.0 | 4 | recorded |
+| 3429 | 2-A | redis | selected | 13330 | 440.0096963317442 | 4.620501 | 50.94024 | 1743.858472 | 30.294786935672164 | 30.0 | 4 | recorded |
+| 3429 | 2-A | redis-get | selected | 13436 | 443.5086481555375 | 4.5200735 | 50.766567 | 1743.119676 | 30.294786935672164 | 30.0 | 4 | recorded |
+| 3429 | 2-B | postgres | selected |  |  |  |  |  |  |  |  | no application window; client-control.json records ConnectionRefusedError(111, 'Connection refused') |
+| 3429 | 2-B | http | selected |  |  |  |  |  |  |  |  | no application window; client-control.json records ConnectionRefusedError(111, 'Connection refused') |
+| 3429 | 2-B | http | peer |  |  |  |  |  |  |  |  | no application window; client-control.json records ConnectionRefusedError(111, 'Connection refused') |
+| 3429 | 2-B | redis | selected |  |  |  |  |  |  |  |  | no application window; client-control.json records ConnectionRefusedError(111, 'Connection refused') |
+| 3429 | 2-B | redis-get | selected |  |  |  |  |  |  |  |  | no application window; client-control.json records ConnectionRefusedError(111, 'Connection refused') |
+
+#### setting-changes.csv at recorded CSV precision
+
+| job | window | seconds | interval | observation | begin_host_monotonic | end_host_monotonic |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3426 | 0-A | 0.353165685 | image-link start to published child ready |  |  |  |
+| 3429 | 0-B |  | shutdown request through export/relaunch to service-ready | first setting-change attempt has no service-ready endpoint; continuation records boot time separately |  |  |
+| 3429 | 1-A | 0.302612875 | image-link start to published child ready |  |  |  |
+| 3429 | 1-B | 71.28818975016475 | shutdown request through export/relaunch to service-ready |  | 10697096.030488018 | 10697167.318677768 |
+| 3429 | 2-A | 1.02788647 | image-link start to published child ready |  |  |  |
+| 3429 | 2-B | 170.59221022948623 | shutdown request through export/relaunch to service-ready |  | 10697352.204443326 | 10697522.796653556 |
+
+#### window-resources.csv at recorded CSV precision
+
+| job | window | mean_rss_kib | peak_rss_kib | samples | original_summary_run_commit | observation |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3426 | 0-A | 981304.9454545454 | 1037724 | 55 | 597e0c884848d0a41e2f5126b2d6c91be1a918ce | recorded window |
+| 3429 | 0-B | 2403546.588235294 | 2407600 | 51 | 597e0c884848d0a41e2f5126b2d6c91be1a918ce | recorded window |
+| 3429 | 1-A | 957142.1428571428 | 1023424 | 56 | 597e0c884848d0a41e2f5126b2d6c91be1a918ce | recorded window |
+| 3429 | 1-B | 2409059.5102040814 | 2409636 | 49 | 597e0c884848d0a41e2f5126b2d6c91be1a918ce | recorded window |
+| 3429 | 2-A | 900481.220338983 | 944496 | 59 | 597e0c884848d0a41e2f5126b2d6c91be1a918ce | recorded window |
+| 3429 | 2-B |  |  |  |  | no application window |
+
+#### boots.csv at recorded CSV precision
+
+| job | window | boot | host_boot_to_service_seconds | guest_service_seconds | serial_service_seconds | lifetime_mean_rss_kib | lifetime_peak_rss_kib | lifetime_samples | window_mean_rss_kib | window_peak_rss_kib | window_samples | launch_rc | pgbench_rc | amcheck_rc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3426 | 0-A | all | 13.138882102444768 | 8.617310599 | 8.617310599 | 797089.2252252252 | 1037996 | 111 | 981304.9454545454 | 1037724 | 55 | 1 | 0 | 0 |
+| 3426 | 0-B | neighbours | 6.605061434209347 | 3.679689574 | 3.679689574 | 226391.7088948787 | 228688 | 371 |  |  |  |  |  |  |
+| 3429 | 0-B | neighbours-continuation | 5.633306549862027 | 2.980608285 | 2.980608285 | 226179.08379888267 | 238504 | 179 | 234482.27450980392 | 238504 | 51 | 0 |  |  |
+| 3426 | 0-B | postgres-off |  |  | 8.606782598 | 224959.45454545456 | 353412 | 22 |  |  |  | 1 |  |  |
+| 3426 | 0-B | postgres-on |  |  |  | 1198467.822222222 | 2165464 | 90 |  |  |  | 1 |  |  |
+| 3429 | 0-B | postgres-on-continuation | 50.654795311391354 | 5.479811776 | 5.479811776 | 1684343.005780347 | 2172844 | 173 | 2169064.31372549 | 2169096 | 51 | 0 | 0 | 0 |
+| 3429 | 1-A | all | 14.138192426413298 | 8.5814591 | 8.5814591 | 767925.6896551724 | 1027624 | 116 | 957142.1428571428 | 1023424 | 56 | 0 | 0 | 0 |
+| 3429 | 1-B | neighbours | 8.115014839917421 | 4.291729001 | 4.291729001 | 233654.05323193915 | 242448 | 263 | 241905.6326530612 | 242448 | 49 | 0 |  |  |
+| 3429 | 1-B | postgres-off | 22.174163796007633 | 18.469887575 | 18.469887575 | 259737.36170212767 | 333708 | 47 |  |  |  | 0 |  |  |
+| 3429 | 1-B | postgres-on | 66.78868106752634 | 6.268833083 | 6.268833083 | 1649428.5953488373 | 2175672 | 215 | 2167153.8775510206 | 2167188 | 49 | 0 | 0 | 0 |
+| 3429 | 2-A | all | 38.65517674945295 | 19.273534025 | 19.273534025 | 617231.6774193548 | 945568 | 186 | 900481.220338983 | 944496 | 59 | 0 | 0 | 0 |
+| 3429 | 2-B | neighbours | 11.078144613653421 | 5.104907838 | 5.104907838 | 232959.34564643799 | 237664 | 379 |  |  |  |  |  |  |
+| 3429 | 2-B | postgres-off | 28.303869012743235 | 16.930806248 | 16.930806248 | 204793.40350877194 | 341524 | 57 |  |  |  | 0 |  |  |
+| 3429 | 2-B | postgres-on | 167.15665628574789 | 10.254558746 | 10.254558746 | 1267889.5857988165 | 2167448 | 338 |  |  |  | 0 |  |  |
+
+**Records.** [analysis.md](../../experiments/final-real-applications/vm-compare-20261202/analysis.md), [plan.md](../../experiments/final-real-applications/vm-compare-20261202/plan.md), [result-review.md](../../experiments/final-real-applications/vm-compare-20261202/result-review.md), [applications.csv](../../experiments/final-real-applications/vm-compare-20261202/applications.csv), [boots.csv](../../experiments/final-real-applications/vm-compare-20261202/boots.csv), [setting-changes.csv](../../experiments/final-real-applications/vm-compare-20261202/setting-changes.csv), [window-resources.csv](../../experiments/final-real-applications/vm-compare-20261202/window-resources.csv), [results-3426.csv](../../experiments/final-real-applications/vm-compare-20261202/results-3426.csv), [results-3429.csv](../../experiments/final-real-applications/vm-compare-20261202/results-3429.csv), [guest-observations.json](../../experiments/final-real-applications/vm-compare-20261202/guest-observations.json), [request-3426.json](../../experiments/final-real-applications/vm-compare-20261202/request-3426.json), [receipt-3426.json](../../experiments/final-real-applications/vm-compare-20261202/receipt-3426.json), [request-3429.json](../../experiments/final-real-applications/vm-compare-20261202/request-3429.json), [receipt-3429.json](../../experiments/final-real-applications/vm-compare-20261202/receipt-3429.json).
+
+**Reproduce.** The plan's host preview and the two recorded request commands (3429 resumes only the unmeasured windows):
+
+```sh
+python3 experiments/final-real-applications/vm-compare-20261202/run.py --dry-run
+python3 experiments/final-real-applications/vm-compare-20261202/run.py --run-commit 5d869bb3cd7f925d3bf304806eba4faacd31cd20
+python3 experiments/final-real-applications/vm-compare-20261202/run.py --run-commit 597e0c884848d0a41e2f5126b2d6c91be1a918ce
+```
+
+The runner uses `experiments/final-real-applications/vm-compare-20261202/guest.py`; `record.py` copies the retained observations into the linked records.
+
+### B9. Fair-class switches under PostgreSQL, Redis and nginx load
+
+**Problem.** Application latency, throughput and memory during a live kernel-component switch require observations while the applications keep running; switch-control timings alone do not record application pauses.
+
+**Change and scope.** Machine-wide selection/restoration of the complete fair v7.2 component from job 3417, alongside the existing M10 A/B check for nginx's cgroup. M10 observes `filemap_splice_read` and `splice_folio_into_pipe`; it does not observe every scheduler operation.
+
+**Setup.** Frozen Native kernel `c6426300d8` in both arms, 4 vCPUs and 6144 MiB per boot, one Native memory boot and one Native-plus-component cohort. PostgreSQL runs the default TPC-B-like transaction; nginx serves the existing 4096-byte page with sendfile; Redis SET/GET use separate clients. Both measured windows are 410 seconds. The component arm schedules 200 alternating fair updates at 2-second deadlines and 4000 M10 updates in their recorded interval. Near/away request groups use actual update brackets expanded by 100 ms. The component remains resident during its Native-selection periods.
+
+**Recorded runs.** Job 3424 returned 0, client compilation returncodes 0/0, component preparation 64 records/62 text entries/64 IR inputs, reported source commit `08f0b24c4a01bff9a5eb672794f2339190437ada`. That preparation used an AOT binding. The recorded guest cohort uses the existing Native package. Host-only preparations:
+
+| Host invocation | Python syntax rc | Redis make -n rc | wrk make -n rc | component entries | text entries | retained IR files | guest boots |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 14-dry.sh | 0 | 0 | 0 | 64 | 62 | 64 | 0 |
+| 15-dry.sh | 0 | 0 | 0 | 64 | 62 | 64 | 0 |
+| 16-record.sh | 0 | 0 | 0 | 64 | 62 | 64 | 0 |
+
+| Host invocation | Arm | Files | Shell rc | vCPUs | MiB | Planned seconds | Guest boots |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 27-native.sh | native | 1541 | 0 | 4 | 6144 | 410 | 0 |
+| 27-native.sh | native-component | 1547 | 0 | 4 | 6144 | 410 | 0 |
+| 29-read.sh | native | 1541 | 0 | 4 | 6144 | 410 | 0 |
+| 29-read.sh | native-component | 1547 | 0 | 4 | 6144 | 410 | 0 |
+
+Job 3430 returned 0. Source guest job 3431 used `f9ef488cd6e49641e606fbe43fa0672255238e7c` and returned 1 after both arms exported their output; summarize.py raised `AttributeError: 'int' object has no attribute 'startswith'` at the inner gzip reader. The original serial matcher selected 5/38 lines; the subsequent scan selected 1/1 Redis warning lines. The gzip prefix check read 3 lines from each of 14 files, 42 lines total. The original traceback and matcher output remain in job-3431/. These prefix counts are not request counts.
+
+| Exported observation | native | native-component |
+|---|---:|---:|
+| Scheduled measurement seconds | 410 | 410 |
+| Launch / driver returncode | 0 / 0 | 0 / 0 |
+| PostgreSQL / nginx / Redis SET / Redis GET returncode | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| Client gzip returncode, nginx / Redis SET / Redis GET | 0 / 0 / 0 | 0 / 0 / 0 |
+| Main publication / restoration records | 0 / 0 | 100 / 100 |
+| Main update returncode 0 | 0 | 200 |
+| M10 controller transitions / returncode | absent | 4000 / 0 |
+| Memory records | 203 | 406 |
+| Request/transaction series files | 7 | 7 |
+| Series stored bytes | 59165300 | 64769375 |
+| pg_amcheck / nginx byte-check returncode | 0 / 0 | 0 / 0 |
+| Redis checked / bad lengths | 50 / 0 | 50 / 0 |
+| Redis DBSIZE | 99986 | 99996 |
+| Original serial matcher selected lines | 5 | 38 |
+
+采集作业3431，代码 f9ef488cd6e49641e606fbe43fa0672255238e7c；离线汇总作业3433，代码 e1dfac805325fd24ebfb7e566e247b72f5f1ae5a。3431作业返回1，两个guest的driver返回0；3433作业返回0，M10子读器返回1（ModuleNotFoundError: No module named runtime）。原始输出分别保存在job-3431/、job-3433/，完整receipt、traceback和旧筛选输出保留。
+
+每臂四vCPU、配置内存6144 MiB，计划窗口410 s。两臂使用冻结Native内核c6426300d83284b1a41d6fc039ca20944912e017。组件臂使用job 3417的完整fair v7.2包，并采集nginx cgroup的原M10两函数A/B检查。
+
+#### 延迟和吞吐
+
+near按请求完成时间落入实际更新syscall bracket前后各100 ms的并集归类；并集40.134311695 s，away 369.865688305 s。near含发布与恢复；away同时含组件选中和恢复阶段。Native是独立boot的完整410 s，没有实际切换。吞吐为该组请求数除以该组时长。百分位沿用3433的nearest-rank值，单位ms。Redis延迟为原客户端首次读事件延迟，完成时间另记；PG完成时间使用wall/monotonic插值，采样括号最大宽度Native/组件为908021/199194 ns。
+
+| 臂 | 客户端 | 窗口 | 请求数 | 请求/s | p50 ms | p95 ms | p99 ms | p99.9 ms | 已解析错误计数 |
+|---|---|---|---|---|---|---|---|---|---|
+| Native | PostgreSQL | 整体 | 121456 | 296.234146 | 35.909 | 153.448 | 280.758 | 623.664 | 0 |
+| Native | nginx | 整体 | 6127625 | 14945.426829 | 1.139 | 6.117 | 12.931 | 29.987 | 165 |
+| Native | Redis SET | 整体 | 885497 | 2159.748780 | 11.68 | 33.17 | 57.053 | 187.204 | 0 |
+| Native | Redis GET | 整体 | 885792 | 2160.468293 | 11.668 | 33.182 | 57.166 | 195.137 | 0 |
+| Native＋组件 | PostgreSQL | near | 13571 | 338.139597 | 33.831 | 133.32 | 217.815 | 394.278 | 0 |
+| Native＋组件 | PostgreSQL | away | 127102 | 343.643663 | 33.291 | 127.055 | 218.22 | 433.229 | 0 |
+| Native＋组件 | nginx | near | 631465 | 15733.794186 | 1.372 | 5.71 | 8.553 | 16.41 | 16 |
+| Native＋组件 | nginx | away | 5907637 | 15972.384535 | 1.358 | 5.628 | 8.25 | 14.162 | 183 |
+| Native＋组件 | Redis SET | near | 99565 | 2480.795005 | 11.789 | 22.255 | 34.246 | 68.514 | 0 |
+| Native＋组件 | Redis SET | away | 935641 | 2529.677744 | 11.559 | 21.602 | 32.972 | 76.668 | 0 |
+| Native＋组件 | Redis GET | near | 99959 | 2490.612042 | 11.738 | 22.117 | 33.747 | 70.357 | 0 |
+| Native＋组件 | Redis GET | away | 937398 | 2534.428117 | 11.532 | 21.533 | 32.641 | 72.689 | 0 |
+
+NGINX最后一列为CSV解析所得状态值≥400的计数；原wrk输出单独列出。未为解析失败的行填补延迟。Native/组件的NGINX CSV原始记录数为6161414/6575912；原wrk完成数为6161414/6575910。
+
+#### 客户端记录和错误输出
+
+| 臂 | 客户端 | 原始记录 | 测量区间请求 | 解析失败行 | 区间前 | 区间后 | 已解析错误 | 客户端rc |
+|---|---|---|---|---|---|---|---|---|
+| Native | PostgreSQL | 121584 | 121456 | 0 | 0 | 128 | 0 | 0 |
+| Native | nginx | 6161414 | 6127625 | 19242 | 6276 | 8271 | 165 | 0 |
+| Native | Redis SET | 886137 | 885497 | 0 | 0 | 640 | 0 | 0 |
+| Native | Redis GET | 886461 | 885792 | 0 | 0 | 669 | 0 | 0 |
+| Native＋组件 | PostgreSQL | 140807 | 140673 | 0 | 0 | 134 | 0 | 0 |
+| Native＋组件 | nginx | 6575912 | 6539102 | 21048 | 6661 | 9101 | 199 | 0 |
+| Native＋组件 | Redis SET | 1035852 | 1035206 | 0 | 0 | 646 | 0 | 0 |
+| Native＋组件 | Redis GET | 1037862 | 1037357 | 0 | 0 | 505 | 0 | 0 |
+
+| 原客户端输出 | Native | Native＋组件 |
+|---|---|---|
+| pgbench failed transactions | 0 | 0 |
+| wrk socket connect/read/write/timeout | 0 / 0 / 0 / 32 | 未打印该字段 |
+| nginx/SET/GET gzip rc | 0 / 0 / 0 | 0 / 0 / 0 |
+| Redis SET issued/finished/outstanding | 886167 / 886137 / 30 | 1035883 / 1035852 / 31 |
+| Redis GET issued/finished/outstanding | 886490 / 886461 / 29 | 1037891 / 1037862 / 29 |
+| pg_amcheck rc | 0 | 0 |
+| nginx字节检查rc | 0 | 0 |
+| Redis sampled/bad lengths | 50 / 0 | 50 / 0 |
+| Redis DBSIZE | 99986 | 99996 |
+
+#### 发布与恢复时间
+
+| 动作 | 记录数 | 非零返回码 | p50 ms | p95 ms | p99 ms | p99.9 ms |
+|---|---|---|---|---|---|---|
+| 发布 | 100 | 0 | 0.210485 | 4.303398 | 5.745438 | 12.2386 |
+| 恢复 | 100 | 0 | 0.214744 | 2.070132 | 2.647454 | 14.498446 |
+
+这200条时间是驻留图上的策略更新syscall bracket；初始加载见原始fair transaction receipt。它们不是全CPU quiescent pause。所有时间戳、deadline和迟到量见job-3433/native-component/transitions.csv。
+
+| 加载输出 | verified | trusted | 发布入口 | 恢复入口 | 发布错误 | 恢复错误 |
+|---|---|---|---|---|---|---|
+| fair | 0 | 64 | 62 | 62 | 0 | 0 |
+| A | 0 | 2 | 2 | 2 | 0 | 0 |
+| B | 0 | 2 | 2 | 2 | 0 | 0 |
+
+这里的trusted/compat执行提供隔离，不提供静态验证；零个verified程序不改写为静态验证通过。
+
+#### 内存
+
+MemTotal、MemAvailable、Slab、VmallocUsed单位均为KiB。全部203/406条快照保存在两个臂的memory.csv，下面保留加载、第一次发布/恢复和末次恢复的阶段。第一次策略发布之前fair图已驻留。不同boot或不同加载阶段的MemAvailable差值不单独归因为fair组件。
+
+| 臂 | 事件 | 序号 | 选择 | MemTotal | MemAvailable | Slab | VmallocUsed |
+|---|---|---|---|---|---|---|---|
+| Native | applications-warm-before-component-load | — | — | 6093064 | 5639260 | 12272 | 1072 |
+| Native | measured-start | — | — | 6093064 | 5614964 | 12316 | 1072 |
+| Native | native-boundary | 1 | — | 6093064 | 5581084 | 14192 | 1072 |
+| Native | native-boundary | 2 | — | 6093064 | 5579340 | 14312 | 1072 |
+| Native | native-boundary | 200 | — | 6093064 | 5474824 | 17376 | 1072 |
+| Native | applications-completed | — | — | 6093064 | 5551264 | 15900 | 1072 |
+| Native＋组件 | applications-warm-before-component-load | — | — | 6093064 | 5489380 | 14820 | 5228 |
+| Native＋组件 | m10-loaded-before-fair-load | — | — | 6093064 | 5482616 | 15252 | 5436 |
+| Native＋组件 | measured-start | — | — | 6093064 | 5416920 | 20332 | 6092 |
+| Native＋组件 | loaded-before-first-publication | — | 0 | 6093064 | 5416920 | 20332 | 6092 |
+| Native＋组件 | before-update | 1 | 0 | 6093064 | 5368684 | 22272 | 6092 |
+| Native＋组件 | after-update | 1 | 1 | 6093064 | 5368684 | 22272 | 6092 |
+| Native＋组件 | before-update | 2 | 1 | 6093064 | 5347068 | 23000 | 6092 |
+| Native＋组件 | after-update | 2 | 0 | 6093064 | 5347068 | 22696 | 6092 |
+| Native＋组件 | before-update | 200 | 1 | 6093064 | 4875824 | 27348 | 6100 |
+| Native＋组件 | after-update | 200 | 0 | 6093064 | 4875824 | 27348 | 6100 |
+| Native＋组件 | measured-end | — | 0 | 6093064 | 4860860 | 27072 | 6100 |
+| Native＋组件 | applications-completed | — | — | 6093064 | 4943124 | 25580 | 6096 |
+
+| fair运行时字段 | Native | Native＋组件 |
+|---|---|---|
+| JIT代码bytes | 未记录fair载入 | 121702 |
+| 逻辑map键值容量bytes | 未记录fair载入 | 731 |
+| 程序memlock bytes | 未记录fair载入 | 294912 |
+| map memlock bytes | 未记录fair载入 | 7712 |
+
+| ELF输入包 | 对象数 | SHF_ALLOC代码bytes | SHF_ALLOC数据bytes |
+|---|---|---|---|
+| fair | 64 | 76248 | 895 |
+| m10-A | 2 | 10040 | 217 |
+| m10-B | 2 | 10040 | 217 |
+| map-create | 1 | 8640 | 136 |
+
+ELF段、JIT代码、map逻辑容量和memlock是独立字段；未将其加总成物理驻留内存。上述ELF表是输入包；Native臂未发布这些实验组件。
+
+#### 串口WARNING / BUG / Oops
+
+| 臂 | WARNING行 | BUG行 | Oops行 | Kernel panic行 |
+|---|---|---|---|---|
+| native | 1 | 0 | 0 | 0 |
+| native-component | 1 | 0 | 0 | 0 |
+
+native：
+
+> 141:C 02 Dec 2026 14:31:28.911 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+
+native-component：
+
+> 142:C 02 Dec 2026 14:58:56.858 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+
+筛选范围为保存的UART文本；主机附加的归档编码块按显式framing排除，其前一版本筛选输出仍保存在job-3431/。这些行中WARNING来自Redis进程输出。
+
+#### M10版本一致性计数
+
+3433的原M10子读器返回1和traceback保持原样。离线解码作业3434返回0，读器调用代码8ee0877ae61a12e37284ea5d46da898e7ad27eac；输入仍为3431采集的同一四CPU trace，没有新的guest、客户端或切换。
+
+| 3434计数字段 | 值 |
+|---|---|
+| cancelled_selected_work | 43820 |
+| orphan_work_end | 1 |
+| replaced_pending_work | 2567895 |
+| orphan_outer_exit | 1 |
+| entry_events | 2446254 |
+| other_scope_entries | 0 |
+| unknown_scope_entries | 0 |
+| unfinished_operations | 0 |
+| unfinished_transitions | 0 |
+| unfinished_work | 0 |
+| unfinished_selected_work | 0 |
+| closed_operations | 1223127 |
+| paired_selected_operations | 1223127 |
+| mixed_selected_operations | 0 |
+| closed_without_inner | 0 |
+| transitions | 4000 |
+| successful_transitions | 4000 |
+| failed_transitions | 0 |
+| operations_spanning_transition | 218 |
+| deferred_completed_after_switch | 3519 |
+| operation_owned_deferred_after_switch | 162 |
+| completed_origin_work | 135068 |
+
+| 完整选中操作的版本集合 | 操作数 |
+|---|---|
+| (2,) | 612483 |
+| (1,) | 610644 |
+
+| 捕获字段 | 值 |
+|---|---|
+| CPU快照数 | 4 |
+| 丢失计数合计 | 0 |
+| coverage原字段 | open |
+| open_reasons原字段 | orphan_outer_exit:1 |
+
+| M10策略选择 | 记录数 | median ms | p95 ms | p99 ms | max ms |
+|---|---|---|---|---|---|
+| 1 | 2000 | 0.23 | 1.518 | 3.722 | 15.665 |
+| 2 | 2000 | 0.228 | 1.31 | 2.954 | 24.238 |
+
+这些操作只覆盖nginx cgroup中filemap_splice_read和splice_folio_into_pipe。M10窗口和200次fair切换记录分别保留。M10选择1/2不是主fair的发布/恢复。解析器未观测全CPU quiescent pause或回调的版本继承决定；相应原字段均为open。以上有限记录不等同于全部scheduler操作的一致性保证。
+
+#### 表项及文件
+
+每客户端每臂100 ms表均4100行；八张表合计32800行，其请求数之和与各自measured_requests相同。组件臂四张单次切换表各200行，共800行。内存203＋406＝609行。near＋away时长为410秒。
+
+完整应用百分位、吞吐、错误、原客户端输出、内存和串口文本位于job-3433/；原3431输出位于job-3431/；M10全部计数和捕获丢失字段位于job-3434/。244836339 bytes的逐操作记录、83319606 bytes的完成工作记录及其余原始解码数据保留在job-3434/raw-outputs.json所列持久路径。所有原有作业和输出保留，未重跑cohort。
+
+**Records.** [analysis.md](../../experiments/final-real-applications/switch-under-load-20261202/analysis.md), [results-3431-3433.md](../../experiments/final-real-applications/switch-under-load-20261202/results-3431-3433.md), [config.json](../../experiments/final-real-applications/switch-under-load-20261202/config.json), [preparation-3424.json](../../experiments/final-real-applications/switch-under-load-20261202/preparation-3424.json), [job-3431/windows.csv](../../experiments/final-real-applications/switch-under-load-20261202/job-3431/windows.csv), [job-3431/series.csv](../../experiments/final-real-applications/switch-under-load-20261202/job-3431/series.csv), [job-3431/native-component-transitions.csv](../../experiments/final-real-applications/switch-under-load-20261202/job-3431/native-component-transitions.csv), [job-3433/latency-throughput.csv](../../experiments/final-real-applications/switch-under-load-20261202/job-3433/latency-throughput.csv), [job-3433/client-records.csv](../../experiments/final-real-applications/switch-under-load-20261202/job-3433/client-records.csv), [job-3433/result.json](../../experiments/final-real-applications/switch-under-load-20261202/job-3433/result.json), [job-3434/counts.csv](../../experiments/final-real-applications/switch-under-load-20261202/job-3434/counts.csv), [job-3434/summary.json](../../experiments/final-real-applications/switch-under-load-20261202/job-3434/summary.json), [job-3434/version-counts.json](../../experiments/final-real-applications/switch-under-load-20261202/job-3434/version-counts.json), [job-3434/raw-outputs.json](../../experiments/final-real-applications/switch-under-load-20261202/job-3434/raw-outputs.json). The full 100 ms, per-switch and memory tables are retained at the paths in result.json and the raw-output record.
+
+**Reproduce.** Recorded preparation, guest and offline-reader commands; guest.py supplies the client barrier and switch schedule, and request_log.h the client records:
+
+```sh
+python3 experiments/final-real-applications/switch-under-load-20261202/prepare.py
+python3 experiments/final-real-applications/switch-under-load-20261202/run.py
+python3 experiments/final-real-applications/switch-under-load-20261202/summarize.py --out /workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-gzip-mode-20261202
+python3 -m verifier.tools.componentizer.effects.switch_records --input /workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/cohort/native-component/run/witness.trace-parts.json.gz --trace-stats /workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/cohort/native-component/run/trace-stats/after --expected-cpus 4 --out /workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202
+```
 
 ## Group C. Per-service fast paths
 
@@ -3476,3 +4530,244 @@ Committed: `publish-image.sh`, `mini-plan.py`, `run-mini.sh`, `summarize.py`, `s
 **Records.** [m2-busybox-set README](../../experiments/m2-busybox-set/README.md), [STATUS.md](../../experiments/m2-busybox-set/STATUS.md), [CORE.md](../../experiments/m2-busybox-set/CORE.md), [MILESTONE.md](../../experiments/m2-busybox-set/MILESTONE.md); prototypes under [experiments/proto](../../experiments/proto/README.md) (typed-global contexts, the ACPI argument-local prefix boundary, the boolean-dispatch study) record construction boundaries and execution oracles and carry no application result.
 
 **Reproduce.** `python3 experiments/proto/archive/typed-memory/typed-global-call-contexts/report.py` (from the proto README); BusyBox reports are generated by the committed scripts named in `STATUS.md`.
+
+### D7. LTP and kselftest on the final image
+
+**Problem.** Final-image correctness needs paired Native/AOT item results, including differing results and every exit status.
+
+**Change and scope.** Run the retained LTP and kselftest lists on the two frozen images; this is a whole-image comparison with no scoped component publication.
+
+**Setup.** Kernel `c6426300d8`, rung `04-isolation`, 4 vCPUs and 2048 MiB; one Native and one AOT execution per suite. Per-item timeouts are 60 seconds for LTP and 40 seconds for kselftest.
+
+**Recorded runs.**
+
+| Suite | Job | Execution commit | Items | Native pass | Native fail | Native skip | AOT pass | AOT fail | AOT skip | Same | Different | Unpaired |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| kselftest | 3428 | 2c43bb60605d69288264cb75cb0a4c8a0ff1024c | 125 | 69 | 50 | 6 | 68 | 51 | 6 | 124 | 1 | 0 |
+| LTP | 3427 | 7705edbe7da311bf3a828f4d68f80a0ab72ccb11 | 214 | 199 | 8 | 7 | 199 | 8 | 7 | 214 | 0 | 0 |
+
+| Suite | Item | Job | Native status | Native rc | AOT status | AOT rc | Native verdict lines | AOT verdict lines |
+| --- | --- | ---: | --- | ---: | --- | ---: | ---: | ---: |
+| kselftest | x86__mov_ss_trap_64 | 3428 | pass | 0 | fail | 143 | 0 | 0 |
+
+| Suite | rc | Native items | AOT items |
+| --- | ---: | ---: | ---: |
+| kselftest | 0 | 69 | 68 |
+| kselftest | 1 | 37 | 37 |
+| kselftest | 4 | 6 | 6 |
+| kselftest | 134 | 1 | 1 |
+| kselftest | 139 | 3 | 3 |
+| kselftest | 143 | 9 | 10 |
+| LTP | 0 | 199 | 199 |
+| LTP | 1 | 1 | 1 |
+| LTP | 2 | 6 | 6 |
+| LTP | 32 | 7 | 7 |
+| LTP | 139 | 1 | 1 |
+
+| Suite | pass rc | skip rc | fail rc |
+| --- | --- | --- | --- |
+| kselftest | 0 | 4 | 1, 134, 139, 143 |
+| LTP | 0 | 32 | 1, 2, 139 |
+
+| Parameter | LTP | kselftest |
+| --- | --- | --- |
+| Kernel gitlink | c6426300d83284b1a41d6fc039ca20944912e017 | c6426300d83284b1a41d6fc039ca20944912e017 |
+| Rung | 04-isolation | 04-isolation |
+| Queue class | kvm | kvm |
+| Trial | 1796220441256933439 | 1796220442334055795 |
+| Native executions | 1 | 1 |
+| AOT executions | 1 | 1 |
+| QEMU RAM MiB | 2048 | 2048 |
+| QEMU vCPUs | 4 | 4 |
+| Per-item timeout seconds | 60 | 40 |
+| Queue return code | 0 | 0 |
+| Runner return code | 0 | 0 |
+| Compared items | 214 | 125 |
+| Archive return codes checked | 428 | 250 |
+| Archive verdict lists checked | 428 | 250 |
+
+| Image | Recorded bytes | Recorded mtime |
+| --- | ---: | --- |
+| Native | 5006336 | 2026-11-24T16:42:10+00:00 |
+| AOT | 6685696 | 2026-11-21T07:14:55+00:00 |
+
+| Suite | Per-item CSV | Differences CSV | Counts | Execution, queue receipts, commands, guest records |
+| --- | --- | --- | --- | --- |
+| kselftest | [125 items](../../experiments/correctness/final-image-ltp-kselftest-20261202/kselftest/results.csv) | [1 item](../../experiments/correctness/final-image-ltp-kselftest-20261202/kselftest/differences.csv) | [summary](../../experiments/correctness/final-image-ltp-kselftest-20261202/kselftest/summary.json) | [execution](../../experiments/correctness/final-image-ltp-kselftest-20261202/kselftest/execution.json) |
+| LTP | [214 items](../../experiments/correctness/final-image-ltp-kselftest-20261202/ltp/results.csv) | [0 items](../../experiments/correctness/final-image-ltp-kselftest-20261202/ltp/differences.csv) | [summary](../../experiments/correctness/final-image-ltp-kselftest-20261202/ltp/summary.json) | [execution](../../experiments/correctness/final-image-ltp-kselftest-20261202/ltp/execution.json) |
+
+| Suite | Raw directory | Native archive bytes | AOT archive bytes |
+| --- | --- | ---: | ---: |
+| kselftest | /workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202 | 50737 | 209158 |
+| LTP | /workspaces/store/trees/edit-loop-native/raw/final-image-ltp-20261202 | 38923 | 38906 |
+
+| Preparation job | Return code | LTP selected | kselftest selected | kselftest missing | LTP host dry-run rc | kselftest host dry-run rc |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3423 | 1 | 214 | 92 | 33 | | |
+| 3425 | 0 | 214 | 125 | 0 | 0 | 0 |
+
+| Record | File |
+| --- | --- |
+| Aggregate counts | [summary.csv](../../experiments/correctness/final-image-ltp-kselftest-20261202/summary.csv) |
+| All differing items | [differences.csv](../../experiments/correctness/final-image-ltp-kselftest-20261202/differences.csv) |
+| Preparation | [preparation.json](../../experiments/correctness/final-image-ltp-kselftest-20261202/preparation.json) |
+| Run submissions | [runs.json](../../experiments/correctness/final-image-ltp-kselftest-20261202/runs.json) |
+| Parameters and test input preparation | [config.json](../../experiments/correctness/final-image-ltp-kselftest-20261202/config.json) |
+| Original 214-item list | [ltp-items.txt](../../experiments/correctness/final-image-ltp-kselftest-20261202/ltp-items.txt) |
+| Original 125-item list | [kselftest-items.txt](../../experiments/correctness/final-image-ltp-kselftest-20261202/kselftest-items.txt) |
+
+#### x86__mov_ss_trap_64
+
+| Job | Arm | rc | Output bytes | EFLAGS.RF=0 lines | EFLAGS.RF=1 lines | Output |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 3428 | Native | 0 | 964 | 6 | 1 | [gzip](../../experiments/correctness/final-image-ltp-kselftest-20261202/movss-3428-native.out.gz) |
+| 3428 | AOT | 143 | 53272678 | 1268383 | 0 | [gzip](../../experiments/correctness/final-image-ltp-kselftest-20261202/movss-3428-aot.out.gz) |
+
+| Record | File |
+| --- | --- |
+| Definition/section/object mapping | [CSV](../../experiments/correctness/final-image-ltp-kselftest-20261202/movss-definitions.csv) |
+| Native component preparation | [script](../../experiments/correctness/final-image-ltp-kselftest-20261202/movss-prepare.py) |
+| Host dry run, guest executions 0 | [JSON](../../experiments/correctness/final-image-ltp-kselftest-20261202/movss-dry-run.json) |
+
+| Source | Definition | Statement |
+| --- | --- | --- |
+| arch/x86/kernel/hw_breakpoint.c:563 | hw_breakpoint_handler | args->regs->flags \|= X86_EFLAGS_RF |
+| arch/x86/kernel/hw_breakpoint.c:587 | hw_breakpoint_exceptions_notify | return hw_breakpoint_handler(data) |
+
+**Records.** [analysis.md](../../experiments/correctness/final-image-ltp-kselftest-20261202/analysis.md), [summary.csv](../../experiments/correctness/final-image-ltp-kselftest-20261202/summary.csv), [differences.csv](../../experiments/correctness/final-image-ltp-kselftest-20261202/differences.csv), [runs.json](../../experiments/correctness/final-image-ltp-kselftest-20261202/runs.json), [preparation.json](../../experiments/correctness/final-image-ltp-kselftest-20261202/preparation.json), [config.json](../../experiments/correctness/final-image-ltp-kselftest-20261202/config.json).
+
+**Reproduce.** Commands and script paths in the records:
+
+```sh
+python3 experiments/correctness/final-image-ltp-kselftest-20261202/prepare.py
+python3 experiments/correctness/final-image-ltp-kselftest-20261202/prepare.py kselftest
+python3 experiments/correctness/final-image-ltp-kselftest-20261202/run.py dry-run
+python3 experiments/correctness/final-image-ltp-kselftest-20261202/run.py ltp
+python3 experiments/correctness/final-image-ltp-kselftest-20261202/run.py kselftest
+```
+
+### D8. Verifier option A-E counts for isolation and file systems
+
+**Problem.** The number of verified functions alone does not record which verifier options each function uses.
+
+**Change and scope.** Count option-use notes in retained verbose verifier logs, separately for the loaded program and the entry. The frozen verifier emits A-E notes; option F is unrecorded.
+
+**Setup.** The records cover the every-tenth samples of the 04-isolation and 03-filesystems censuses, log level 15. Census log-level-zero entries and complete, rejected, infrastructure and incomplete records remain separate.
+
+**Recorded runs.**
+
+Counts of verified functions per option, from retained logs only.
+
+Command: `python3 experiments/verified-share-options/count_options.py [CSV_DIRECTORY]`
+
+Logs read:
+
+- `/workspaces/store/trees/edit-loop-native/raw/option-use-filesystems-log15-20261202/options/03-filesystems-1899/verified-01.csv` (job 3435; replay script commit `485660bfff`)
+- `experiments/verifier/census-option-reliance-20261122/04-log15/verified-01.csv` (job 1971 verbose replay at log level 15 of the every-tenth sorted sample of census 1802; host reader 1977; raw `/workspaces/store/trees/edit-loop-native/raw/option-use-log15-20261122`)
+- `experiments/verifier/census-option-reliance-20261122/{04-isolation-1802,03-filesystems-1899}/summary.json` (`verified_log_levels`)
+- `/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z/entries.csv`
+
+Stored log level of verified entries in the censuses:
+
+| Configuration | Verified entries | Log level 0 | Entries with option notes |
+|---|---:|---:|---:|
+| 04-isolation census 1802 | 20,980 | 20,980 | 0 |
+| 03-filesystems census 1899 | 20,539 | 20,539 | 0 |
+| post1100 census (job 1101) | 22,099 | 22,099 | 0 |
+
+Option records (verbose log, level 15) exist for 2,089 of the 20,980 verified entries of 04-isolation census 1802 (the every-tenth sample; 9 further sample entries ended with a full 16 MiB log and keep unknown option sets). The frozen verifier emits use notes for A-E only.
+
+| Configuration | Sample | Complete | Exporter verified | Rejected | Load infrastructure | Incomplete | Jobs | Script commit |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| 04-isolation | 2,098 | 2,089 | 2,098 | 0 | 0 | 9 | 1971, 1977 | 5fea444705 |
+| 03-filesystems | 2,054 | 1,985 | 1,991 | 24 | 37 | 8 | 3435 | 485660bfff |
+
+Option counts among complete records (loaded program / entry):
+
+| Configuration | A | B | C | D | E | none of A-E |
+|---|---:|---:|---:|---:|---:|---:|
+| 04-isolation | 306 / 291 | 829 / 797 | 1,529 / 1,484 | 1,529 / 1,484 | 247 / 187 | 370 / 402 |
+| 03-filesystems | 322 / 303 | 767 / 736 | 1,444 / 1,391 | 1,444 / 1,391 | 215 / 170 | 370 / 408 |
+
+F: unrecorded.
+
+Number of A-E options per function (loaded program / entry):
+
+| Configuration | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| 04-isolation | 370 / 402 | 144 / 155 | 814 / 814 | 451 / 469 | 235 / 192 | 75 / 57 |
+| 03-filesystems | 370 / 408 | 125 / 137 | 765 / 759 | 428 / 438 | 232 / 193 | 65 / 50 |
+
+**Records.** [README.md](../../experiments/verified-share-options/README.md), [count_options.py](../../experiments/verified-share-options/count_options.py), [prepare_filesystems.py](../../experiments/verified-share-options/prepare_filesystems.py), [replay_filesystems.sh](../../experiments/verified-share-options/replay_filesystems.sh).
+
+**Reproduce.** Commands and script paths in the records:
+
+```sh
+python3 experiments/verified-share-options/count_options.py
+python3 experiments/verified-share-options/count_options.py /workspaces/store/trees/edit-loop-native/raw/option-use-filesystems-log15-20261202/options/03-filesystems-1899
+bash experiments/verified-share-options/replay_filesystems.sh
+```
+
+### D9. Registered BPF run statistics on Native and AOT images
+
+**Problem.** An execution-coverage observation needs a stated counter interface and population; registered-program counters may leave total executed definitions unrecorded.
+
+**Change and scope.** Enable kernel.bpf_stats_enabled and enumerate registered BPF programs on each frozen Native/AOT workload arm. Counter observations apply to registered programs; complete static-AOT/direct-call execution totals remain unknown.
+
+**Setup.** Kernel `c6426300d8`, rung `04-isolation`, 4 vCPUs and 2048 MiB, one Native/AOT pair for nginx, PostgreSQL, Redis and LLVM. Job 3422 used commit `802d00d7122705dd8e1c5908a384b094ef7205c2`.
+
+**Recorded runs.**
+
+Job 3422; queue returncode 0. Submitted and recorded runtime commit: `802d00d7122705dd8e1c5908a384b094ef7205c2`.
+
+Kernel `c6426300d8`; rung `04-isolation`; 2,048 MiB; 4 guest vCPUs; one Native/AOT pair per workload. Commands and parameters are in [plan.json](../../experiments/correctness/executed-bpfstats-20261202/plan.json) and [executions.json](../../experiments/correctness/executed-bpfstats-20261202/executions.json). Queue records are [request.json](../../experiments/correctness/executed-bpfstats-20261202/request.json) and [receipt.json](../../experiments/correctness/executed-bpfstats-20261202/receipt.json).
+
+Census: 31,692 definitions. Running eBPF set: 31,691 names, from the census joined to `replacement=jit` in the frozen AOT ELF tier table. Each arm retains 42,236 program-to-function mapping rows from the export manifest.
+
+`kernel.bpf_stats_enabled=1`; enumeration uses BPF_PROG_GET_NEXT_ID, BPF_PROG_GET_FD_BY_ID and BPF_OBJ_GET_INFO_BY_FD. Program names join to manifest program names truncated to 15 bytes; a unique candidate supplies the definition name. Cumulative counters reduce by maximum per program per guest. Definition counts and unions use distinct names; snapshots are not summed as independent execution counts.
+
+| Workload | Image | Snapshots | Registered programs | run_cnt sum | run_time_ns sum | Definitions with run_cnt > 0 | Share of 31,691 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| nginx | native | 32 | 0 | 0 | 0 | 0 | 0.000% |
+| nginx | aot | 31 | 0 | 0 | 0 | 0 | 0.000% |
+| postgres | native | 39 | 0 | 0 | 0 | 0 | 0.000% |
+| postgres | aot | 37 | 0 | 0 | 0 | 0 | 0.000% |
+| redis | native | 69 | 0 | 0 | 0 | 0 | 0.000% |
+| redis | aot | 74 | 0 | 0 | 0 | 0 | 0.000% |
+| llvm | native | 227 | 0 | 0 | 0 | 0 | 0.000% |
+| llvm | aot | 220 | 0 | 0 | 0 | 0 | 0.000% |
+| union | native | 367 | 0 | 0 | 0 | 0 | 0.000% |
+| union | aot | 362 | 0 | 0 | 0 | 0 | 0.000% |
+
+All 8 arms: stats-enable rc 0; collector rc 0; enumeration errors 0; positive mapping ambiguities 0. Every retained snapshot has an empty registered-program array. Registered-program counter totals above are sums over these arrays. Complete executed-definition totals, including static AOT bodies and direct calls outside those counters, remain `null` (unknown). The 0.000% column is the share observed through this counter interface.
+
+The service observation window includes setup, warmup, measurement and teardown. The LLVM window includes compilation setup and build. Raw snapshots, enable/collector status and per-program/definition CSVs are in each `<workload>-<image>/` directory; per-arm mapping tables are retained as gzip JSON. [results.csv](../../experiments/correctness/executed-bpfstats-20261202/results.csv), [results.json](../../experiments/correctness/executed-bpfstats-20261202/results.json), [union.json](../../experiments/correctness/executed-bpfstats-20261202/union.json) and [union-definitions.csv](../../experiments/correctness/executed-bpfstats-20261202/union-definitions.csv) retain the reductions.
+
+| Workload metric | Unit | Native | AOT |
+| --- | --- | ---: | ---: |
+| nginx.requests | requests/s | 37460.98 | 30171.55 |
+| nginx.p99 | ms | 12.23 | 8.52 |
+| postgres.transactions | transactions/s | 1890.930373 | 1771.31118 |
+| postgres.latency | ms | 8.461 | 9.033 |
+| postgres.p99 | ms | 38.128 | 41.447 |
+| redis.set | requests/s | 28519.28 | 26437.54 |
+| redis.set.p99 | ms | 5.967 | 6.183 |
+| redis.get | requests/s | 33271.23 | 30472.94 |
+| redis.get.p99 | ms | 3.831 | 4.351 |
+| llvm.wall_ns | ns | 253240680368 | 252514076794 |
+| llvm.library_bytes | bytes | 9835288 | 9835288 |
+| llvm.returncode | rc | 0 | 0 |
+| llvm.elf_returncode | rc | 0 | 0 |
+| llvm.validation_returncode | rc | 0 | 0 |
+
+Nginx request error counters: 0 in both arms. LLVM target: `LLVMCore`, parallelism 4; library size 9,835,288 bytes in both arms. Service metrics and LLVM measurements remain in the copied per-arm metrics and workload result files. No cohort was rerun for this reduction.
+
+**Records.** [analysis.md](../../experiments/correctness/executed-bpfstats-20261202/analysis.md), [plan.json](../../experiments/correctness/executed-bpfstats-20261202/plan.json), [executions.json](../../experiments/correctness/executed-bpfstats-20261202/executions.json), [request.json](../../experiments/correctness/executed-bpfstats-20261202/request.json), [receipt.json](../../experiments/correctness/executed-bpfstats-20261202/receipt.json), [results.csv](../../experiments/correctness/executed-bpfstats-20261202/results.csv), [results.json](../../experiments/correctness/executed-bpfstats-20261202/results.json), [union.json](../../experiments/correctness/executed-bpfstats-20261202/union.json), [llvm-results.csv](../../experiments/correctness/executed-bpfstats-20261202/llvm-results.csv).
+
+**Reproduce.** Commands and script paths in the records:
+
+```sh
+python3 experiments/correctness/executed-bpfstats-20261202/run.py --dry-run
+python3 experiments/correctness/executed-bpfstats-20261202/run.py --commit 802d00d7122705dd8e1c5908a384b094ef7205c2
+python3 experiments/correctness/executed-bpfstats-20261202/run.py --report-only
+```
