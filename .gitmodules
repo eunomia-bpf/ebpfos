@@ -3,3 +3,7 @@
 	url = https://github.com/eunomia-bpf/ebpfos-linux.git
 	branch = ebpfos/v7.1.8
 	shallow = true
+[submodule "paper"]
+	path = paper
+	url = https://github.com/yunwei37/ebpfos-paper.git
+	branch = main

@@ -126,7 +126,8 @@ A component is built against the catalog and type information of the kernel it r
 [Scopes and rollback](docs/scopes-and-rollback.md) ·
 [Developer guide](docs/dev/README.md) ·
 [Evaluation and data](docs/evaluation/README.md) ·
-[Release notes](tools/release/RELEASE-NOTES.md)
+[Release notes](tools/release/RELEASE-NOTES.md) ·
+[Paper](https://github.com/yunwei37/ebpfos-paper)
 
 Questions and problem reports go to [GitHub issues](https://github.com/eunomia-bpf/ebpfos/issues); changes follow [CONTRIBUTING.md](CONTRIBUTING.md), and results are recorded as described in [docs/dev/recording-results.md](docs/dev/recording-results.md).
 Security issues go to the private contact in [SECURITY.md](SECURITY.md).
