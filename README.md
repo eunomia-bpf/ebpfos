@@ -96,7 +96,7 @@ The release page also carries the kernel images alone (`ebpfos-image-x86_64.tar.
 [bbr-local-port](examples/bbr-local-port/README.md) (congestion control by port),
 [pg-wakeup](examples/pg-wakeup/README.md) (a scheduler decision for one service: 34,113.83 → 40,502.67 TPS),
 [apache-fastpath](examples/apache-fastpath/README.md) (verified HTTP fast path: 13.45×) and
-[unbound-fastpath](examples/unbound-fastpath/README.md) (verified DNS fast path: 0.60× in its example run).
+[unbound-fastpath](examples/unbound-fastpath/README.md) (verified DNS fast path: 3× lower mean latency in the single-guest example; 11.6× throughput in the co-located cohort).
 The executable checks are in [runtime/tests/test_examples.py](runtime/tests/test_examples.py).
 
 ## Build from source
@@ -126,8 +126,7 @@ A component is built against the catalog and type information of the kernel it r
 [Scopes and rollback](docs/scopes-and-rollback.md) ·
 [Developer guide](docs/dev/README.md) ·
 [Evaluation and data](docs/evaluation/README.md) ·
-[Release notes](tools/release/RELEASE-NOTES.md) ·
-[Paper](https://github.com/yunwei37/ebpfos-paper)
+[Release notes](tools/release/RELEASE-NOTES.md)
 
 Questions and problem reports go to [GitHub issues](https://github.com/eunomia-bpf/ebpfos/issues); changes follow [CONTRIBUTING.md](CONTRIBUTING.md), and results are recorded as described in [docs/dev/recording-results.md](docs/dev/recording-results.md).
 Security issues go to the private contact in [SECURITY.md](SECURITY.md).

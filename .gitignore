@@ -28,3 +28,7 @@ __pycache__/
 /build/
 /ebpfos.egg-info/
 /.venv/
+
+# Private companion repositories kept outside the public checkout.
+/paper/
+/references/academic-writing-skills/

@@ -42,10 +42,11 @@ jobs:
       - name: Fetch the pinned kernel source
         run: git submodule update --init --depth 1 kernel
       - name: Install toolchain packages
-        run: >-
-          sudo apt-get update && sudo apt-get install -y
-          clang-18 llvm-18-dev llvm-18-tools libclang-18-dev lld-18 cmake ninja-build
-          libedit-dev libelf-dev libzstd-dev zlib1g-dev libbpf-dev pahole xz-utils busybox-static
+        run: |
+          sudo apt-get update && sudo apt-get install -y \
+            clang clang-18 llvm llvm-18 llvm-18-dev llvm-18-tools libclang-18-dev lld lld-18 cmake ninja-build \
+            libdw-dev libedit-dev libelf-dev libzstd-dev zlib1g-dev libbpf-dev pahole xz-utils busybox-static
+          echo "/usr/lib/llvm-18/bin" >> "$GITHUB_PATH"
       - name: Install command and test dependencies
         run: |
           python3 -m venv .venv

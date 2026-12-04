@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run tree targets from the one shared checkout and its kernel submodule.
- one kernel version, one worktree,
+#  one kernel version, one worktree,
 # one image and one base per Workspace; no new worktree, clone or snapshot.
 # Commit before submitting: a tree job builds what the checkout holds when it
 # starts. Nothing is locked here: producers rename their outputs into place.
@@ -23,7 +23,7 @@ if [ "${1:-}" = --function-events ]; then
 fi
 # A command-line make variable expands dollars; retain the path as data.
 function_events_make=$(printf '%s' "$function_events" | sed 's/\$/$$/g')
-shared=/workspaces/repository
+shared=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 
 
 # No lock. Maintainer, 2026-11-14: an

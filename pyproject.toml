@@ -7,7 +7,7 @@ name = "ebpfos"
 version = "0.1.0"
 description = "Build and publish scoped eBPFOS components"
 requires-python = ">=3.12"
-dependencies = ["pyelftools"]
+dependencies = ["pyelftools", "numpy"]
 
 [project.scripts]
 ebpfos = "runtime.cli:main"
