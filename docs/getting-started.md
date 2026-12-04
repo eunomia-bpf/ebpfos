@@ -19,11 +19,11 @@ Installing the Python command does not create a kernel or a component bundle.
 
 ## Choose your build inputs
 
-Check the [release downloads](https://github.com/eunomia-bpf/ebpfos/releases)
-for a matching bundle. The bundle and packaged example are still being
-prepared; until they are available, follow the [developer build guide](dev/building.md).
-The committed interfaces are `ebpfos fetch` and `ebpfos vm`; their `--help`
-output describes the download, image, memory, and output options.
+Fetch the prebuilt release bundle from [release downloads](https://github.com/eunomia-bpf/ebpfos/releases)
+with `ebpfos --bundle "$BUNDLE" fetch` (see the [quick start](../README.md#quick-start)
+and [examples](../examples/README.md)), or build from source following the
+[developer build guide](dev/building.md). Run `ebpfos fetch --help` and
+`ebpfos vm --help` for download, image, memory, and output options.
 
 ## Work inside the matching guest
 

@@ -2425,7 +2425,8 @@ def qualify_stage_make(work):
         unit = pool/str(number); unit.mkdir()
         value = (40*1024 if number == 16 else 256)*1024
         (unit/'memory.json').write_text(json.dumps(dict(peak_rss_kib=value, stages={'old':value})))
-    assert memory_workers(16, root=pool, available_mib=27*1024, job_budget_mib=20*1024) == 16
+    cpus = min(16, os.cpu_count() or 1)
+    assert memory_workers(16, root=pool, available_mib=27*1024, job_budget_mib=20*1024) == cpus
     model = json.loads((pool/'memory-plan.json').read_text())
     assert model['median_peak_rss_kib'] == 256*1024 and model['recorded_units'] == 17
     assert memory_workers(1000, root=pool, available_mib=1024*1024,
@@ -2445,7 +2446,7 @@ def qualify_stage_make(work):
     active = peak = 0
     for value in ledger.read_text().splitlines():
         active += int(value);peak = max(peak, active)
-    assert active == 0 and peak == 16
+    assert active == 0 and peak == cpus
     # Actual subprocesses obey heterogeneous previous costs, rather than a
     # single worst-case cost. New units receive the measured median.
     from concurrent.futures import ThreadPoolExecutor

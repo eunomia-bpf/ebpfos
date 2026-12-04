@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run tree targets from the one shared checkout and its kernel submodule.
-#  one kernel version, one worktree,
+# one kernel version, one worktree,
 # one image and one base per Workspace; no new worktree, clone or snapshot.
 # Commit before submitting: a tree job builds what the checkout holds when it
 # starts. Nothing is locked here: producers rename their outputs into place.
