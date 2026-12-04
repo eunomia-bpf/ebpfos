@@ -42,4 +42,15 @@ so you can pass it to `ebpfos rollback`. Read the component's load output and
 verifier logs separately: publication success alone does not establish a
 verified tier.
 
+## Drive the commands from an agent
+
+`ebpfos mcp` is a Model Context Protocol server on standard input and output.
+Its tools `fetch`, `component_build`, `publish`, `list` and `rollback` take
+the same arguments as the commands and run them as the same user, so start it
+where you would run the commands. Each call returns the command's exit status,
+the JSON it printed and its other output. `--bundle`, `--state` and `--pins`
+given to `ebpfos mcp` apply to every call. The output shapes are not a stable
+interface yet, and the server keeps no history beyond the live publications
+that `list` reads.
+
 If setup fails, use [troubleshooting](troubleshooting.md).

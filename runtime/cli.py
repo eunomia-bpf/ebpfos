@@ -332,6 +332,129 @@ def rollback(args):
         output(dict(rolled_back=record['id']))
 
 
+# Agent tools over the subcommands above. Each call runs one subcommand in a child process, so
+# the compiler output that `component build` inherits never reaches the protocol stream, and
+# returns the JSON value the subcommand printed. The tier is read from the load output and the
+# verifier logs, as for the command; nothing here keeps a history of publications.
+TOOLS = {
+    'fetch': ('Download the release bundle to --bundle and check member sizes.',
+              dict(url=('string', 'release archive URL; defaults to the v0.1.0 release')), []),
+    'component_build': ('Build one component version from file.c:function against the bundle.',
+              dict(target=('string', 'existing file.c:function'),
+                   component=('string', 'catalog component ID when selection is ambiguous'),
+                   catalog=('string', 'catalog path; defaults to the bundle catalog'),
+                   out=('string', 'new output directory'),
+                   cflag=('array', 'extra clang flags')), ['target']),
+    'publish': ('Load and publish one built component for a scope; returns the publication ID for rollback.',
+              dict(component=('string', 'component directory from component_build'),
+                   scope=('string', 'global, pid, cgroup or object'),
+                   pid=('integer', 'process for scope pid'),
+                   cgroup=('string', 'cgroup directory for scope cgroup or object'),
+                   module=('string', 'kernel module'),
+                   library=('string', 'component library; defaults to the bundle library')),
+              ['component', 'scope']),
+    'list': ('List live publications with their kernel links, or the components of a catalog.',
+              dict(catalog=('string', 'catalog path to list instead of publications')), []),
+    'rollback': ('Detach a publication and restore the original code; defaults to the most recent.',
+              dict(publication=('string', 'publication ID')), []),
+}
+
+
+POSITIONAL = {'component_build': 'target', 'publish': 'component', 'rollback': 'publication'}
+
+
+def tool_arguments(args, name, values):
+    command, positional = ['--bundle', str(args.bundle)]+(['component', 'build'] if name == 'component_build' else [name]), []
+    for key, value in values.items():
+        if key not in TOOLS[name][1]:
+            raise ValueError('unknown argument for '+name+': '+key)
+        if value is None:
+            continue
+        if key == POSITIONAL.get(name):
+            positional = ['--', str(value)]
+        else:
+            for item in (value if isinstance(value, list) else [value]):
+                command.append('--'+key+'='+str(item))
+    if name in ('publish', 'list', 'rollback'):
+        command += ['--state', str(args.state)]
+    if name == 'publish':
+        command += ['--pins', str(args.pins)]
+    return command+positional
+
+
+def call_tool(args, name, values):
+    if not isinstance(name, str) or name not in TOOLS:
+        raise ValueError('unknown tool: '+str(name))
+    if not isinstance(values, dict):
+        raise ValueError('arguments must be an object')
+    missing = [key for key in TOOLS[name][2] if key not in values]
+    if missing:
+        raise ValueError('missing argument: '+', '.join(missing))
+    root = str(Path(__file__).resolve().parent.parent)
+    environment = dict(os.environ, PYTHONPATH=os.pathsep.join(
+        [root]+([os.environ['PYTHONPATH']] if os.environ.get('PYTHONPATH') else [])))
+    child = subprocess.run([sys.executable, '-c', 'import sys\nfrom runtime.cli import main\nsys.exit(main())',
+                            *tool_arguments(args, name, values)],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, env=environment)
+    lines = child.stdout.rstrip('\n').split('\n')
+    try:
+        result = json.loads(lines[-1])
+        lines.pop()
+    except ValueError:
+        result = None
+    log = ('\n'.join(lines)+'\n'+child.stderr).strip()[-4000:]
+    content = dict(returncode=child.returncode, result=result, log=log)
+    return dict(content=[dict(type='text', text=json.dumps(content, sort_keys=True))],
+                structuredContent=content, isError=child.returncode != 0)
+
+
+PROTOCOLS = ('2025-06-18', '2025-03-26', '2024-11-05')
+
+
+def mcp(args):
+    """A Model Context Protocol server on stdin/stdout, one JSON-RPC message per line."""
+    tools = [dict(name=name, description=description, inputSchema=dict(type='object',
+                  properties={key: dict(type=kind, description=text, **({'items': {'type': 'string'}}
+                                                                         if kind == 'array' else {}))
+                              for key, (kind, text) in properties.items()},
+                  required=required, additionalProperties=False))
+             for name, (description, properties, required) in TOOLS.items()]
+    for line in sys.stdin:
+        if not line.strip():
+            continue
+        try:
+            message = json.loads(line)
+        except ValueError:
+            output(dict(jsonrpc='2.0', id=None, error=dict(code=-32700, message='parse error')))
+            continue
+        if not isinstance(message, dict):
+            output(dict(jsonrpc='2.0', id=None, error=dict(code=-32600, message='invalid request')))
+            continue
+        if 'id' not in message or 'method' not in message:
+            continue  # notifications, including notifications/initialized, and responses
+        method, params = message.get('method'), message.get('params')
+        params = params if isinstance(params, dict) else {}
+        reply = dict(jsonrpc='2.0', id=message['id'])
+        if method == 'initialize':
+            version = params.get('protocolVersion')
+            reply['result'] = dict(protocolVersion=version if version in PROTOCOLS else PROTOCOLS[0],
+                                   capabilities=dict(tools={}),
+                                   serverInfo=dict(name='ebpfos', version='0.1.0'))
+        elif method == 'ping':
+            reply['result'] = {}
+        elif method == 'tools/list':
+            reply['result'] = dict(tools=tools)
+        elif method == 'tools/call':
+            try:
+                reply['result'] = call_tool(args, params.get('name'), params.get('arguments') or {})
+            except ValueError as error:
+                reply['error'] = dict(code=-32602, message=str(error))
+        else:
+            reply['error'] = dict(code=-32601, message='method not found: '+str(method))
+        output(reply)
+        sys.stdout.flush()
+
+
 def parser():
     result = argparse.ArgumentParser(prog='ebpfos')
     result.add_argument('--bundle', type=Path, default=DEFAULT_BUNDLE,
@@ -375,9 +498,13 @@ def parser():
     command = commands.add_parser('rollback', help='detach a publication, restoring the original')
     command.add_argument('publication', nargs='?', help='publication ID; defaults to the most recent')
     command.set_defaults(handler=rollback)
-    for name in ('publish', 'list', 'rollback'):
+    command = commands.add_parser('mcp', help='serve fetch, component build, publish, list and rollback '
+                                  'as Model Context Protocol tools on stdin/stdout')
+    command.set_defaults(handler=mcp)
+    for name in ('publish', 'list', 'rollback', 'mcp'):
         commands.choices[name].add_argument('--state', type=Path, default=Path('/run/ebpfos'))
-    commands.choices['publish'].add_argument('--pins', type=Path, default=Path('/sys/fs/bpf/ebpfos'))
+    for name in ('publish', 'mcp'):
+        commands.choices[name].add_argument('--pins', type=Path, default=Path('/sys/fs/bpf/ebpfos'))
     return result
 
 

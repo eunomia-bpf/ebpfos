@@ -74,3 +74,59 @@ def test_publish_image_dry_run_checks_the_plan_on_the_host(tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)['members'] == 2
     (plan/'object-0_0.o').unlink()
     assert main(arguments) == 1
+
+
+def serve(bundle, *requests):
+    import subprocess, sys
+    lines = ''.join(json.dumps(request)+'\n' for request in requests)
+    server = subprocess.run([sys.executable, '-c', 'import sys\nfrom runtime.cli import main\nsys.exit(main())',
+                             '--bundle', str(bundle), 'mcp', '--state', str(bundle.parent/'state')],
+                            input=lines, capture_output=True, text=True, check=True,
+                            cwd=Path(__file__).resolve().parents[2])
+    return [json.loads(line) for line in server.stdout.splitlines()]
+
+
+def test_mcp_tools_return_the_subcommand_json(tmp_path):
+    source = tmp_path/'release.tar.gz'
+    archive(source)
+    destination = tmp_path/'bundle'
+    call = dict(name='fetch', arguments=dict(url=source.as_uri()))
+    replies = serve(destination,
+        dict(jsonrpc='2.0', id=1, method='initialize', params=dict(protocolVersion='2025-06-18')),
+        dict(jsonrpc='2.0', method='notifications/initialized'),
+        dict(jsonrpc='2.0', id=2, method='tools/list'),
+        dict(jsonrpc='2.0', id=3, method='tools/call', params=call),
+        dict(jsonrpc='2.0', id=4, method='tools/call', params=call),
+        dict(jsonrpc='2.0', id=5, method='tools/call', params=dict(name='vm', arguments={})),
+        dict(jsonrpc='2.0', id=6, method='tools/call', params=dict(name=['fetch'])),
+        [1])
+    assert [reply['id'] for reply in replies] == [1, 2, 3, 4, 5, 6, None]
+    assert replies[0]['result']['protocolVersion'] == '2025-06-18'
+    assert [tool['name'] for tool in replies[1]['result']['tools']] == [
+        'fetch', 'component_build', 'publish', 'list', 'rollback']
+    fetched = replies[2]['result']
+    assert not fetched['isError']
+    assert fetched['structuredContent']['result'] == dict(bundle=str(destination), files=1)
+    assert json.loads(fetched['content'][0]['text']) == fetched['structuredContent']
+    refused = replies[3]['result']
+    assert refused['isError'] and refused['structuredContent']['returncode'] == 1
+    assert 'bundle destination exists' in refused['structuredContent']['log']
+    assert replies[4]['error']['code'] == -32602
+    assert replies[5]['error']['code'] == -32602
+    assert replies[6]['error']['code'] == -32600
+
+
+def test_mcp_arguments_map_to_the_command_line(tmp_path):
+    from runtime.cli import parser, tool_arguments
+    args = parser().parse_args(['--bundle', str(tmp_path), 'mcp', '--state', 's', '--pins', 'p'])
+    assert tool_arguments(args, 'publish', dict(component='c', scope='pid', pid=7)) == [
+        '--bundle', str(tmp_path), 'publish', '--scope=pid', '--pid=7', '--state', 's', '--pins', 'p', '--', 'c']
+    assert tool_arguments(args, 'component_build', dict(target='a.c:f', component='x', cflag=['-DA', '-DB'])) == [
+        '--bundle', str(tmp_path), 'component', 'build', '--component=x', '--cflag=-DA', '--cflag=-DB', '--', 'a.c:f']
+    assert tool_arguments(args, 'rollback', dict(publication='id')) == [
+        '--bundle', str(tmp_path), 'rollback', '--state', 's', '--', 'id']
+    for name, values in [('publish', dict(component='c', scope='global')), ('component_build', dict(target='a.c:f')),
+                         ('rollback', {}), ('list', dict(catalog='k')), ('fetch', dict(url='u'))]:
+        parser().parse_args(tool_arguments(args, name, values))
+    with pytest.raises(ValueError):
+        tool_arguments(args, 'list', dict(scope='global'))
