@@ -49,6 +49,10 @@ def _library(path=None):
         sharing.restype = C.c_int
     lib.rt_component_version_load.argtypes = [pointer, C.c_char_p, C.c_char_p]
     lib.rt_component_version_load.restype = C.c_int
+    policy = getattr(lib, 'rt_component_version_set_policy', None)
+    if policy is not None:
+        policy.argtypes = [pointer, C.c_int]
+        policy.restype = C.c_int
     for name in ('pin', 'unpin'):
         function = getattr(lib, 'rt_component_version_'+name)
         function.argtypes = [pointer, C.c_char_p]
@@ -373,7 +377,9 @@ class ComponentVersion:
                 work=work/name,out=out/(name+'.o'),tool=tool)
         return result
 
-    def __init__(self, component, path, *, library=None, pinned=False):
+    def __init__(self, component, path, *, library=None, pinned=False, policy='livepatch'):
+        if policy not in ('safe', 'livepatch'):
+            raise ValueError('policy must be "safe" or "livepatch"')
         self.component = component
         self.lib = _library(library)
         self.handle = C.c_void_p()
@@ -384,6 +390,13 @@ class ComponentVersion:
         function = self.lib.rt_component_version_reopen if pinned else self.lib.rt_component_version_open
         _check(function(_text(path), names, len(members), roots, len(entries), C.byref(self.handle)))
         try:
+            if policy == 'safe':
+                if pinned:
+                    raise ValueError('a pinned publication cannot change its admission policy')
+                setter = getattr(self.lib, 'rt_component_version_set_policy', None)
+                if setter is None:
+                    raise ValueError('component library predates the safety-policy profiles')
+                _check(setter(self.handle, 1))
             for binding in component.get('entry_bindings', []):
                 target = self.lib.rt_component_version_add_target
                 _check(target(self.handle, _text(binding['function']), _text(binding['target'])))

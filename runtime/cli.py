@@ -278,7 +278,8 @@ def publish(args):
         identity = uuid.uuid4().hex
         args.pins.mkdir(parents=True, exist_ok=True)
         pin = args.pins/identity
-        with ComponentVersion(component, args.component/'version.o', library=lib) as version:
+        with ComponentVersion(component, args.component/'version.o', library=lib,
+                              policy=getattr(args, 'policy', 'livepatch')) as version:
             (args.component/'verifier').mkdir(exist_ok=True)
             version.load(logs=args.component/'verifier', module=args.module)
             with version.bind(scope=args.scope, cgroup=args.cgroup, pid=args.pid, module=args.module) as link:
@@ -368,6 +369,10 @@ def parser():
     command.add_argument('--module')
     command.add_argument('--cgroup', type=Path)
     command.add_argument('--library', type=Path)
+    command.add_argument('--policy', choices=('safe', 'livepatch'), default='livepatch',
+                         help='admission profile of the load: safe enforces the static sleepable, '
+                              'lock/refcount pairing and field-write allowlist checks (verified tier only); '
+                              'livepatch keeps the existing publication behavior')
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
     command.add_argument('--catalog', type=Path)
