@@ -449,8 +449,49 @@ def test_extended_section_indices(tmp_path):
           'resident[1]=29;assert(*fixture_pool.pointer==29);return 0;}\n')
         binary=tmp_path/f'pool-{encoding}-run'
         subprocess.run(['clang-18','-no-pie',source,sidecar,'-o',binary],check=True)
+        # Cross-pool records keep map-local semantics: the loader copies data
+        # sections verbatim (libbpf only relocates sections with instructions),
+        # so a 4- or 8-byte word into another pool holds the offset, not an
+        # image address. One absolute value-0 symbol per binding keeps the
+        # native link S=0 so both widths resolve to the addend alone. A fresh
+        # object isolates this from the resident-pointer fixture above.
+        cross_elf=ELF.empty();cross_elf.header[2]=247
+        strings=cross_elf.add_section('.rodata.strings',b'cross-pool\0payload\0',flags=2,align=1)
+        table=cross_elf.add_section('.rodata.table',struct.pack('<I4xQ',0,0),flags=2,align=8)
+        # The binding's own global is defined in .rodata.aot; the absolute
+        # zero symbol must carry a distinct name to stay one definition.
+        cross_elf.add_section('.BPF.aot.pools',b'.rodata.strings\0fixture_strings\0'
+            b'.rodata.table\0fixture_table\0')
+        cross_elf.add_global('offset_6',strings,6);cross_elf.symbols[-1][1]=0x10
+        cross_elf.add_global('offset_11',strings,11);cross_elf.symbols[-1][1]=0x10
+        cross=(RELA.pack(0,(len(cross_elf.symbols)-2)<<32|3,0)
+               +RELA.pack(8,(len(cross_elf.symbols)-1)<<32|2,0) if encoding==4 else
+               struct.pack('<QQQQ',0,(len(cross_elf.symbols)-2)<<32|3,8,
+                           (len(cross_elf.symbols)-1)<<32|2))
+        cross_elf.add_section(('.rela' if encoding==4 else '.rel')+'.rodata.table',cross,
+                         kind=encoding,link=cross_elf.symtab,info=table,align=8,
+                         entsize=24 if encoding==4 else 16)
+        cross_original=tmp_path/f'cross-{encoding}.o';cross_sidecar=tmp_path/f'cross-{encoding}-native.o'
+        cross_elf.write(cross_original)
+        assert pool(cross_original,tmp_path/f'cross-{encoding}-program.o',cross_sidecar)
+        # Cross-pool semantics by word width: a 4-byte word holds the
+        # offset into the target pool (the consumer adds the pool
+        # base), while an 8-byte word is a pointer the consumer
+        # dereferences, so the native link binds it to the target
+        # pool's global and the value is the pool's address. A fresh
+        # object isolates this from the resident-pointer fixture above.
+        source.write_text('#include <assert.h>\n#include <stdint.h>\n#include <string.h>\n'
+          'extern struct {unsigned low; long wide;} fixture_table;'
+          'extern const char fixture_strings[22];\n'
+          'int main(void){assert(fixture_table.low==6);\n'
+          'assert(fixture_table.wide==(long)(fixture_strings+11));\n'
+          'assert(!strcmp(fixture_strings+fixture_table.low,"pool"));\n'
+          'assert(!strcmp((const char *)fixture_table.wide,"payload"));\n'
+          'assert(!strcmp(fixture_strings+6,"pool"));\n'
+          'assert(!strcmp(fixture_strings+11,"payload"));return 0;}\n')
+        binary=tmp_path/f'cross-{encoding}-run'
+        subprocess.run(['clang-18','-no-pie',source,cross_sidecar,'-o',binary],check=True)
         subprocess.run([binary],check=True)
-
 
 def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path, monkeypatch):
     source = tmp_path/'source.c'

@@ -28,12 +28,12 @@ inline void seedSleepableNames(const llvm::Module &module,
       "wait_event_killable", "wait_event_timeout", "wait_event_interruptible_timeout",
       "__wait_event", "__wait_event_interruptible_timeout", NULL,
   };
-  for (Function &function : const_cast<Module &>(module))
-    if (function.isDeclaration())
-      if (function.getSection() == ".ksyms")
-        for (unsigned i = 0; primitives[i]; ++i)
-          if (nativeEssentialName(function.getName()) == primitives[i])
-            names.insert(primitives[i]);
+  // The closed list seeds every module unconditionally: in native kernel IR
+  // the blocking primitives are plain externs without a .ksyms section, and
+  // the names are real vmlinux functions whatever the caller's origin.
+  // Section-marked .ksyms imports add nothing beyond the list.
+  for (unsigned i = 0; primitives[i]; ++i)
+    names.insert(primitives[i]);
 }
 
 // KF_SLEEPABLE-registered native entries are sleepable by contract. Read the
@@ -106,7 +106,6 @@ inline unsigned markSleepableFunctions(llvm::Module &module) {
         nativeEssentialName(function->getName()).str() :
         nativeImportTarget(*function).str()) > 0;
   };
-
   bool changed = true;
   while (changed) {
     changed = false;
