@@ -20,7 +20,7 @@ eBPFOS compiles Linux's own C source into eBPF components that the kernel's veri
 - **Verified and trusted tiers.** Each component records whether the in-kernel verifier accepted it; a container can run on a view of verified code only.
 - **Rollback.** Detaching a publication restores the earlier selection while applications keep running.
 - **Proved guarantees.** A Lean model of the running system proves four guarantees for these updates (164 files, about 30K lines, 1,704 theorems and lemmas, free of `sorry`).
-- **One command.** `ebpfos fetch`, `component build`, `list`, `publish`, `rollback` and `vm` cover the release bundle, components and guests.
+- **One command.** `ebpfos fetch`, `component build`, `list`, `publish`, `rollback` and `vm` cover the release bundle, components and guests; `ebpfos mcp` offers the first five to agents as tools.
 
 | Kernel configuration | C functions | Run as eBPF | Verified | Replaced and restored live |
 |---|---:|---:|---:|---:|

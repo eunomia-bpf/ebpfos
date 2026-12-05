@@ -17,7 +17,7 @@ python3 -m pip install -e . -r requirements-test.txt
 ebpfos --help
 ```
 
-The help lists `fetch`, `vm`, `component`, `publish`, `list`, and `rollback`.
+The help lists `fetch`, `vm`, `component`, `publish`, `list`, `rollback`, and `mcp`.
 For a kernel image, initialize the pinned source:
 
 ```sh
