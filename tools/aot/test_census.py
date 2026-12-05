@@ -2350,6 +2350,27 @@ def qualify_type_names(work):
     qualify_stage_make(work/'make')
 
 
+
+def _stage_compiler_artifacts():
+    """Locate the compiler tree the stage-edge checks actually read.
+
+    Those checks use abi.so and native.vmlinux as Make prerequisites
+    (make -W), so a host opt binary is not enough. Host CI does not
+    provision this tree. A developer machine may have the well-known
+    path, or set EBPFOS_COMPILER_TREE to the compiler directory.
+    """
+    candidates = []
+    env = os.environ.get("EBPFOS_COMPILER_TREE")
+    if env:
+        candidates.append(Path(env))
+    candidates.append(Path("/workspaces/store/trees/edit-loop-native/compiler"))
+    for compiler in candidates:
+        native = compiler.parent / "inputs" / "native.vmlinux"
+        if compiler.is_dir() and native.is_file() and (compiler / "abi.so").is_file():
+            return compiler, native
+    return None, None
+
+
 def qualify_stage_make(work):
     """Real make/opt edges stop at equal bytes, retain failures, and resume."""
     from tools.aot import lower_unit
@@ -2375,9 +2396,16 @@ def qualify_stage_make(work):
                         'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'
                         'define i64 @body(i64 %x) { %y = add i64 %x, 0\n ret i64 %y }\n')
     subprocess.run(['llvm-as-18', original, '-o', source], check=True)
-    # The fixture borrows the already installed tools; no compiler copy/build.
-    compiler = Path('/workspaces/store/trees/edit-loop-native/compiler')
-    native = compiler.parent/'inputs/native.vmlinux'
+    # Memory-budget make includes $(T)/units/stages.mk. make_rules only
+    # writes those paths into the makefile and the stage recipes; it does
+    # not read the compiler tree. Use the real tree when present, otherwise
+    # the same placeholder paths as main, and gate only the edge make
+    # invocations on the artifacts being present.
+    compiler, native = _stage_compiler_artifacts()
+    have_compiler_tree = compiler is not None
+    if not have_compiler_tree:
+        compiler = Path("/workspaces/store/trees/edit-loop-native/compiler")
+        native = compiler.parent / "inputs" / "native.vmlinux"
     lower_unit.make_rules(work, compiler, native, planned=[
         ('assembly', [], 'verify'), ('kernel-globals', [], 'verify'),
         ('late', ['abi'], 'ebpfos-abi-debug'),
@@ -2502,6 +2530,11 @@ def qualify_stage_make(work):
     with unit_memory_slot(weighted/'after-stale', 'unused'):
         assert len(json.loads((weighted/'memory-active.json').read_text())) == 1
     assert json.loads((weighted/'memory-active.json').read_text()) == {}
+    # Memory-budget checks above are host-portable. The make/opt edges below
+    # need the installed compiler tree and native image; skip them when
+    # those artifacts are absent so the host suite stays green.
+    if not have_compiler_tree:
+        return False
     make = ['make', '--no-print-directory', '-f', work/'units/stages.mk',
             'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native),
             'CONFIG='+str(work/'kernel.config'), 'LAYOUT='+str(layout),
@@ -2583,6 +2616,22 @@ def qualify_stage_make(work):
     (work/'kernel.config').write_text('CONFIG_BPF=y\nCONFIG_SMP=y\n')
     build()
     assert all(stamps()[name] != value for name, value in before_config.items())
+    return True
+
+
+def test_stage_make_edges_run_when_the_compiler_tree_is_present(tmp_path):
+    """Make/opt edge checks need a compiler tree and native.vmlinux.
+
+    Host CI does not provision those artifacts. Set EBPFOS_COMPILER_TREE
+    to the compiler directory (abi.so plus ../inputs/native.vmlinux), or
+    use /workspaces/store/trees/edit-loop-native/compiler.
+    """
+    if _stage_compiler_artifacts()[0] is None:
+        pytest.skip(
+            "stage-edge checks need a compiler directory with abi.so and "
+            "inputs/native.vmlinux (set EBPFOS_COMPILER_TREE)"
+        )
+    assert qualify_stage_make(tmp_path / "make") is True
 
 def qualify_percpu_layout(work):
     """One real source unit lowers identically with two Native CPU layouts."""
@@ -2842,7 +2891,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Run the existing real make/memory controls without rebuilding unrelated compiler tools.')
     parser.add_argument('--memory-controls', type=Path, required=True)
     options = parser.parse_args()
-    qualify_stage_make(options.memory_controls)
+    if not qualify_stage_make(options.memory_controls):
+        raise SystemExit(
+            "stage-edge checks did not run: set EBPFOS_COMPILER_TREE to a "
+            "compiler directory that has abi.so and ../inputs/native.vmlinux"
+        )
 
 
 def test_diagnostics_reader_accepts_plain_and_gzipped_records(tmp_path):
