@@ -449,12 +449,7 @@ def test_extended_section_indices(tmp_path):
           'resident[1]=29;assert(*fixture_pool.pointer==29);return 0;}\n')
         binary=tmp_path/f'pool-{encoding}-run'
         subprocess.run(['clang-18','-no-pie',source,sidecar,'-o',binary],check=True)
-        # Cross-pool records keep map-local semantics: the loader copies data
-        # sections verbatim (libbpf only relocates sections with instructions),
-        # so a 4- or 8-byte word into another pool holds the offset, not an
-        # image address. One absolute value-0 symbol per binding keeps the
-        # native link S=0 so both widths resolve to the addend alone. A fresh
-        # object isolates this from the resident-pointer fixture above.
+        subprocess.run([binary],check=True)
         cross_elf=ELF.empty();cross_elf.header[2]=247
         strings=cross_elf.add_section('.rodata.strings',b'cross-pool\0payload\0',flags=2,align=1)
         table=cross_elf.add_section('.rodata.table',struct.pack('<I4xQ',0,0),flags=2,align=8)
