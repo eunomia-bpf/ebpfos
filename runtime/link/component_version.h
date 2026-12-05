@@ -3,6 +3,7 @@
 #define RT_COMPONENT_VERSION_H
 #include <stddef.h>
 #include <stdint.h>
+#include <linux/bpf.h>
 struct rt_component_version;
 /* Cold installation of compiler-built staged native code. Standard module
  * references prevent removal while any program, link or object retains it. */
@@ -30,6 +31,7 @@ int rt_component_version_add_target(struct rt_component_version *,const char *me
  * Retained Linux objects are never program maps. The previous version must
  * be loaded or reopened from pins; ordinary program/module references retain storage. */
 int rt_component_version_reuse_side_fields(struct rt_component_version *,const struct rt_component_version *);
+int rt_component_version_set_policy(struct rt_component_version *, enum bpf_safety_policy);
 int rt_component_version_load(struct rt_component_version *version, const char *log_directory, const char *module);
 int rt_component_version_pin(struct rt_component_version *version, const char *directory);
 int rt_component_version_unpin(struct rt_component_version *version, const char *directory);
