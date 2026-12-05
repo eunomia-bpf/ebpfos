@@ -2396,6 +2396,20 @@ def qualify_stage_make(work):
                         'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'
                         'define i64 @body(i64 %x) { %y = add i64 %x, 0\n ret i64 %y }\n')
     subprocess.run(['llvm-as-18', original, '-o', source], check=True)
+    # Memory-budget make includes $(T)/units/stages.mk. make_rules only
+    # writes those paths into the makefile and the stage recipes; it does
+    # not read the compiler tree. Use the real tree when present, otherwise
+    # the same placeholder paths as main, and gate only the edge make
+    # invocations on the artifacts being present.
+    compiler, native = _stage_compiler_artifacts()
+    have_compiler_tree = compiler is not None
+    if not have_compiler_tree:
+        compiler = Path("/workspaces/store/trees/edit-loop-native/compiler")
+        native = compiler.parent / "inputs" / "native.vmlinux"
+    lower_unit.make_rules(work, compiler, native, planned=[
+        ('assembly', [], 'verify'), ('kernel-globals', [], 'verify'),
+        ('late', ['abi'], 'ebpfos-abi-debug'),
+        ('type-names', [], 'verify')])
     # A caller's -j24 and even a forged UNIT_JOBS cannot defeat the stage's
     # memory decision. Count actual simultaneously running make children.
     import sys
@@ -2519,13 +2533,8 @@ def qualify_stage_make(work):
     # Memory-budget checks above are host-portable. The make/opt edges below
     # need the installed compiler tree and native image; skip them when
     # those artifacts are absent so the host suite stays green.
-    compiler, native = _stage_compiler_artifacts()
-    if compiler is None:
+    if not have_compiler_tree:
         return False
-    lower_unit.make_rules(work, compiler, native, planned=[
-        ('assembly', [], 'verify'), ('kernel-globals', [], 'verify'),
-        ('late', ['abi'], 'ebpfos-abi-debug'),
-        ('type-names', [], 'verify')])
     make = ['make', '--no-print-directory', '-f', work/'units/stages.mk',
             'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native),
             'CONFIG='+str(work/'kernel.config'), 'LAYOUT='+str(layout),
