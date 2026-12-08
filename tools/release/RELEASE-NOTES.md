@@ -12,7 +12,7 @@ namespaces) of kernel commit `c6426300d83284b1a41d6fc039ca20944912e017`
 (branch `ebpfos/v7.1.8` of eunomia-bpf/ebpfos-linux), built with Ubuntu clang 18.1.3.
 Its build records state:
 
-- 31,692 C function definitions; 31,691 run as eBPF from boot, 1 stays native.
+- 31,692 C function definitions, all 31,692 compiled to eBPF; 31,691 run as eBPF from boot, and 1 stays native (`bpf_ebpfos_x86_wbnoinvd`, an internal `wbnoinvd` wrapper declined at x86 JIT emission because the test CPU lacks `X86_FEATURE_WBNOINVD`).
 - 20,980 of them are verified by the kernel verifier, 10,711 are trusted (no proof checking).
 - The linked text (`.text` and `.init.text`) holds 15,887,114 bytes without the 2 MiB
   alignment gap after the entry code. 15,540,247 bytes (97.8%) are JIT output of

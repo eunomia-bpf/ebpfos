@@ -80,7 +80,7 @@ Arms, jobs and configuration: `arms.csv`, `config.json`, `debug-arm.config` in `
 
 ### A2. Replacing `map_create` and `bpf_ebpfos_x86_wbnoinvd` in a live system
 
-**Problem.** The retained live run (job 1832) returned -524 when replacing functions; a stock kernel offers no function-level replacement to compare against.
+**Problem.** The retained live run (job 1832) returned -524 when replacing functions; a stock kernel offers no function-level replacement to compare against. For `bpf_ebpfos_x86_wbnoinvd`, the function compiles to eBPF, and `-524` (`-ENOTSUPP`) arises at x86 JIT emission because `ebpfos_kop_wbnoinvd_emit_x86` returns `-EOPNOTSUPP` when the test CPU lacks `X86_FEATURE_WBNOINVD`.
 
 **Change and scope.** Per-function live replacement through the component-version route, for single functions (machine scope), diagnosed from saved transactions and re-run in jobs 2018-2021 and 2034-2037; the operations update (2023-11-23) records handles, checks and application windows.
 
