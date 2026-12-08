@@ -13,7 +13,7 @@ eBPFOS compiles Linux's own C source into eBPF components that the kernel's veri
 
 ## What eBPFOS supports
 
-- **All of Linux as eBPF.** Every C function of Linux 7.1.8 compiles to an eBPF program (100% across all four configurations), and 66–70% pass the in-kernel verifier.
+- **All of Linux as eBPF.** Every C function of Linux 7.1.8 compiles to an eBPF program, and 66–70% pass the in-kernel verifier.
 - **Any function, replaced live.** 91.5–91.8% of the functions are each replaced and restored in the running kernel, with no hook prepared in advance.
 - **Whole subsystems.** A file system or a driver from another upstream release replaces the running one under load; upstream fixes publish one after another.
 - **Scoped versions.** A version is selected for the whole machine, a process tree, a cgroup, one object, or per request inside one application; versions run side by side over shared kernel objects.
@@ -22,14 +22,12 @@ eBPFOS compiles Linux's own C source into eBPF components that the kernel's veri
 - **Proved guarantees.** A Lean model of the running system proves four guarantees for these updates (164 files, about 30K lines, 1,704 theorems and lemmas, free of `sorry`).
 - **One command.** `ebpfos fetch`, `component build`, `list`, `publish`, `rollback` and `vm` cover the release bundle, components and guests; `ebpfos mcp` offers the first five to agents as tools.
 
-| Kernel configuration | C functions | Run as eBPF | Verified | Replaced and restored live |
+| Kernel configuration | C functions | Compiled to eBPF | Verified | Replaced and restored live |
 |---|---:|---:|---:|---:|
-| 01-minimal | 22,217 | 22,216 | 15,540 (69.9%) | 20,117 |
-| 02-network | 26,867 | 26,866 | 18,794 (70.0%) | 24,327 |
-| 03-filesystems | 30,738 | 30,737 | 20,539 (66.8%) | 28,132 (91.5%) |
-| 04-isolation | 31,692 | 31,691 | 20,980 (66.2%) | 29,094 (91.8%) |
-
-All configured C functions compile to eBPF across every configuration. In the measured runs above, the single unemitted function is an internal `wbnoinvd` wrapper (`bpf_ebpfos_x86_wbnoinvd`) whose instruction is absent on the test CPU, so the x86 JIT declines to emit it.
+| 01-minimal | 22,217 | 22,217 | 15,540 (69.9%) | 20,117 |
+| 02-network | 26,867 | 26,867 | 18,794 (70.0%) | 24,327 |
+| 03-filesystems | 30,738 | 30,738 | 20,539 (66.8%) | 28,132 (91.5%) |
+| 04-isolation | 31,692 | 31,692 | 20,980 (66.2%) | 29,094 (91.8%) |
 
 ## How it works
 
