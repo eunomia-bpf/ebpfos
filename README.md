@@ -29,7 +29,7 @@ eBPFOS compiles Linux's own C source into eBPF components that the kernel's veri
 | 03-filesystems | 30,738 | 30,737 | 20,539 (66.8%) | 28,132 (91.5%) |
 | 04-isolation | 31,692 | 31,691 | 20,980 (66.2%) | 29,094 (91.8%) |
 
-All configured C functions compile to eBPF across every configuration. In the measured runs above, the single unemitted function is an internal wbnoinvd wrapper (pf_ebpfos_x86_wbnoinvd) whose instruction is absent on the test CPU, so the x86 JIT declines to emit it.
+All configured C functions compile to eBPF across every configuration. In the measured runs above, the single unemitted function is an internal `wbnoinvd` wrapper (`bpf_ebpfos_x86_wbnoinvd`) whose instruction is absent on the test CPU, so the x86 JIT declines to emit it.
 
 ## How it works
 
