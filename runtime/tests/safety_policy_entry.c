@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Safety-policy profile fixtures: B1 sleepable calls, B2 lock pairing and
+ * B3 allowlisted field writes, loaded under both admission profiles.
+ */
+#include <linux/types.h>
+#include <bpf/bpf_helpers.h>
+
+/* Real vmlinux functions, none registered as a kfunc: the component program
+ * reaches them as native calls, and the safe policy's B1/B2 checks read their
+ * names and decl tags from the vmlinux BTF the verifier already holds. */
+/* A native call's pointer arguments resolve their BTF ids in the BTF that
+ * registered the callee, so the fixture declares the lock handle as a plain
+ * word: the B2 pairing check keys on the callee's kernel symbol name and
+ * never inspects the argument shape. */
+extern signed long schedule_timeout(signed long timeout) __ksym;
+extern void console_lock(void) __ksym;
+extern void console_unlock(void) __ksym;
+struct task_struct;
+/* bpf_get_current_task_btf() is the stock helper: a trusted vmlinux
+ * PTR_TO_BTF_ID. */
+/* struct task_struct stays opaque here; the pid field's offset (1104, size 4)
+ * matches the vmlinux BTF row the component.write tag resolves to. */
+#define TASK_PID_OFFSET 1104
+
+#define WRITE_TASK_PID(task) do { \
+ __u32 *pid = (__u32 *)((char *)(task) + TASK_PID_OFFSET); \
+ *pid = 1; \
+} while (0)
+
+#if CASE == 0
+/* B1 negative: a sleepable-tagged native call in a non-sleepable program. */
+SEC("kprobe/finish_task_switch") int policy_b1(void *ctx)
+{
+ return schedule_timeout(1) < 0;
+}
+#elif CASE == 1
+/* B1 positive: the same call in a sleepable program. */
+SEC("syscall") int policy_b1_sleep(void *ctx)
+{
+ return schedule_timeout(1) < 0;
+}
+#elif CASE == 2
+/* B2 cases run as sleepable syscall programs: console_lock is a
+ * mutex (fn:sleepable), so B1 admits it only in a sleepable
+ * program, and B2's pairing checks are what the cases exercise. */
+SEC("syscall") int policy_b2_pair(void *ctx)
+{
+ console_lock();
+ console_unlock();
+ return 0;
+}
+#elif CASE == 3
+/* B2 negative: a second acquire of the same lock. */
+SEC("syscall") int policy_b2_double(void *ctx)
+{
+ console_lock();
+ console_lock();
+ console_unlock();
+ return 0;
+}
+#elif CASE == 4
+/* B2 negative: an unmatched release. */
+SEC("syscall") int policy_b2_unlock(void *ctx)
+{
+ console_unlock();
+ return 0;
+}
+#elif CASE == 5
+/* B2 negative: a lock held at exit. */
+SEC("syscall") int policy_b2_leak(void *ctx)
+{
+ console_lock();
+ return 0;
+}
+#elif CASE == 6
+/* B2 negative: any other call while the lock is held. */
+SEC("syscall") int policy_b2_held(void *ctx)
+{
+ console_lock();
+ bpf_get_current_task_btf();
+ console_unlock();
+ return 0;
+}
+#elif CASE == 7
+/* B3 negative: a shared vmlinux field write without an allowlist row. */
+SEC("kprobe/finish_task_switch") int policy_b3_write(void *ctx)
+{
+ WRITE_TASK_PID(bpf_get_current_task_btf());
+ return 0;
+}
+#elif CASE == 8
+/* B3 positive: the same write with the allowlist row supplied by the
+ * component.write decl tag. */
+__attribute__((btf_decl_tag("component.write/init_task/pid")))
+SEC("kprobe/finish_task_switch") int policy_b3_allowed(void *ctx)
+{
+ WRITE_TASK_PID(bpf_get_current_task_btf());
+ return 0;
+}
+#elif CASE == 9
+/* Control: the identical write program under livepatch loads unchanged. */
+SEC("kprobe/finish_task_switch") int policy_b3_livepatch(void *ctx)
+{
+ WRITE_TASK_PID(bpf_get_current_task_btf());
+ return 0;
+}
+#endif
+char LICENSE[] SEC("license") = "GPL";

@@ -66,15 +66,26 @@ def pool(source, output, sidecar, names=None, namespace=None):
             addend = struct.unpack_from('<q', rel.data, at+16)[0] if width == 24 else \
                 struct.unpack_from('<q' if pointer_bytes == 8 else '<i', image.sections[index].data, offset)[0]
             if target in sections:
-                symbol = sections[target]
+                binding = sections[target]
                 addend += sym[4]
+                if pointer_bytes == 4:
+                    # A 4-byte pool-target word is an index the consumer
+                    # adds to the target pool's base; no 32-bit relocation
+                    # can hold a kernel VA, and no consumer treats the
+                    # word as a pointer. Resolve S to 0 and keep the
+                    # addend, which the final link writes as the offset.
+                    data.add_absolute(binding + '_offset_base', 0)
+                    number = len(data.symbols)-1
+                else:
+                    # An 8-byte pool-target word is a pointer the consumer
+                    # dereferences: bind to the target pool's own global so
+                    # the final link resolves the absolute image address.
+                    data.add_global(binding, 0)
+                    number = len(data.symbols)-1
             else:
-                symbol = image.symbol_name(sym)
-            data.add_global(symbol, 0)
-            records.append(RELA.pack(offset, ((len(data.symbols)-1) << 32) | native_kind, addend))
-            payload = bytearray(data.sections[targets[index]].data)
-            payload[offset:offset+pointer_bytes] = b'\0'*pointer_bytes
-            data.sections[targets[index]].data = bytes(payload)
+                data.add_global(image.symbol_name(sym), 0)
+                number = len(data.symbols)-1
+            records.append(RELA.pack(offset, (number << 32) | native_kind, addend))
         members[index].append(data.add_section('.rela'+data.sections[targets[index]].name, b''.join(records),
                          kind=4, flags=0x200, link=data.symtab, info=targets[index], align=8, entsize=24))
     for index, group in members.items():

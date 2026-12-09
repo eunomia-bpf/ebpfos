@@ -3,21 +3,81 @@
 /* Load actual objects; execute only the explicitly requested fixture objects. */
 #include <bpf/libbpf.h>
 #include <bpf/bpf.h>
+#include <bpf/btf.h>
 #include <errno.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
 #include <sched.h>
 
+/* Resolve component.write/<object>/<field> decl tags on the loaded program
+ * against the vmlinux BTF and register the allowlist rows, the same way the
+ * component loader does before load (runtime/link/component_version.c). */
+static int prepare_write_rows(struct bpf_object *obj, struct bpf_program *program)
+{
+ int error = bpf_object__prepare(obj);
+ if (error)
+  return error;
+ const struct btf *object_btf = bpf_object__btf(obj);
+ if (!object_btf) return 0;
+ const struct bpf_func_info *info = bpf_program__func_info(program);
+ uint32_t count = bpf_program__func_info_cnt(program);
+ struct bpf_ebpfos_field_access rows[16];
+ unsigned used = 0;
+ for (uint32_t id = 1; id < btf__type_cnt(object_btf) && used < 16; ++id) {
+  const struct btf_type *tag = btf__type_by_id(object_btf, id);
+  if (!btf_is_decl_tag(tag) || btf_decl_tag(tag)->component_idx != -1) continue;
+  const char *text = btf__name_by_offset(object_btf, tag->name_off);
+  if (strncmp(text, "component.write/", 16)) continue;
+  uint32_t owner = count;
+  for (uint32_t j = 0; j < count; ++j)
+   if (info[j].type_id == tag->type) owner = j;
+  if (owner == count) continue;
+  const char *split = strchr(text + 16, '/');
+  if (!split || split == text + 16 || !split[1] || strchr(split + 1, '/')) return -EINVAL;
+  static struct btf *native;
+  if (!native) {
+   struct btf *base = btf__load_vmlinux_btf();
+   if (libbpf_get_error(base)) return -EINVAL;
+   native = base;
+  }
+  char name[96];
+  snprintf(name, sizeof(name), "%.*s", (int)(split - text - 16), text + 16);
+  int variable = btf__find_by_name_kind(native, name, BTF_KIND_VAR);
+  if (variable < 0) return variable;
+  const struct btf_type *var = btf__type_by_id(native, variable);
+  int record_id = btf__resolve_type(native, var->type);
+  const struct btf_type *record = record_id > 0 ? btf__type_by_id(native, record_id) : NULL;
+  if (!record || !btf_is_struct(record)) return -EINVAL;
+  unsigned field = btf_vlen(record);
+  for (unsigned j = 0; j < btf_vlen(record); ++j)
+   if (!strcmp(split + 1, btf__name_by_offset(native, btf_members(record)[j].name_off)))
+    field = j;
+  if (field == btf_vlen(record)) return -ENOENT;
+  struct btf_member cell = btf_members(record)[field];
+  int leaf_id = btf__resolve_type(native, cell.type);
+  const struct btf_type *leaf = leaf_id > 0 ? btf__type_by_id(native, leaf_id) : NULL;
+  if (!leaf || !btf_is_int(leaf) || !leaf->size || leaf->size > 8 ||
+      btf_member_bitfield_size(record, field) || btf_member_bit_offset(record, field) % 8)
+   return -EINVAL;
+  rows[used++] = (struct bpf_ebpfos_field_access){
+   .btf_id = record_id, .offset = btf_member_bit_offset(record, field) / 8,
+   .size = leaf->size, .func_info_idx = owner};
+ }
+ return used ? bpf_program__set_ebpfos_field_accesses(program, rows, used) : 0;
+}
+
 int main(int argc, char **argv)
 {
- int execute = 0, component = 1, first = 1;
+ int execute = 0, component = 1, safe = 0, sleepable = 0, trusted = 0, first = 1;
  unsigned iterations = 256;
  int cpu = -1;
  while (first < argc && argv[first][0] == '-') {
   if (!strcmp(argv[first], "--execute")) execute = 1;
   else if (!strcmp(argv[first], "--plain")) component = 0;
+  else if (!strcmp(argv[first], "--safe")) safe = 1;
+  else if (!strcmp(argv[first], "--sleepable")) sleepable = 1;
+  else if (!strcmp(argv[first], "--trusted")) trusted = 1;
   else if (!strcmp(argv[first], "--iterations") && first + 1 < argc)
    iterations = strtoul(argv[++first], NULL, 10);
   else if (!strcmp(argv[first], "--cpu") && first + 1 < argc)
@@ -45,12 +105,29 @@ int main(int argc, char **argv)
   struct bpf_program *program = NULL;
   unsigned runs = 0;
   if (!rc) {
-   bpf_object__for_each_program(program, obj)
-    if (component)
-     bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT);
-   rc = bpf_object__load(obj);
-   program = bpf_object__next_program(obj, NULL);
+  bpf_object__for_each_program(program, obj) {
+   if (component)
+    bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT);
+   if (sleepable)
+    bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_SLEEPABLE);
+   if (trusted)
+    bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_TRUSTED_KERNEL);
+   if (safe) {
+    int error = bpf_program__set_safety_policy(program, 1);
+    if (error) {
+     rc = error;
+     break;
+    }
+    error = prepare_write_rows(obj, program);
+    if (error) {
+     rc = error;
+     break;
+    }
+   }
   }
+  if (!rc)
+   rc = bpf_object__load(obj);
+ }
   if (!rc && execute) {
    struct bpf_map *map;
    int state = -1;

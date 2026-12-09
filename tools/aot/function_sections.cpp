@@ -7,7 +7,7 @@
 #include "../componentizer/plan/runtime_capture.h"
 #include "../componentizer/native_linkage_metadata.h"
 #include "../componentizer/component_link/parameter_debug.h"
-
+#include "../componentizer/whole_kernel/sleepable_tags.h"
 using namespace llvm;
 
 namespace {
@@ -33,6 +33,14 @@ struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
       for (Function &F : M) changed |= component_link::normalizePrivateParameters(F);
     changed |= ebpfos::retainNativeLinkageNames(M);
     return changed ?
+        PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+// B1: emit fn:sleepable decl tags for the safe policy from the final
+// LTO call graph. Shared with the native preparation plugin.
+struct SleepableTags : PassInfoMixin<SleepableTags> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    return ebpfos::sleepable_tags::markSleepableFunctions(M) ?
         PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -75,6 +83,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
             PB.registerFullLinkTimeOptimizationLastEPCallback(
                 [](ModulePassManager &MPM, OptimizationLevel) {
                   MPM.addPass(NativeLinkageNames(true));
+                  // B1: classify blocking reachability for the safe policy
+                  // before the final image IR is captured.
+                  MPM.addPass(SleepableTags());
                 });
             PB.registerOptimizerLastEPCallback(
                 [](ModulePassManager &MPM, OptimizationLevel) {

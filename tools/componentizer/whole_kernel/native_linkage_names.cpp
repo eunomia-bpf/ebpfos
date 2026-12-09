@@ -3,6 +3,7 @@
 #include "../native_linkage_metadata.h"
 #include "../component_link/parameter_debug.h"
 #include "../plan/runtime_capture.h"
+#include "sleepable_tags.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -25,6 +26,15 @@ struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
       changed|=component_link::normalizePrivateParameters(function);
     changed|=ebpfos::retainNativeLinkageNames(module);
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
+  }
+};
+// B1: the safe policy's sleepable classification. Runs at the end of the
+// native LTO pipeline, after inlining decisions are final, so the decl tag
+// on each surviving function body names the blocking reachability it kept.
+struct SleepableTags : PassInfoMixin<SleepableTags> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    return ebpfos::sleepable_tags::markSleepableFunctions(module) ?
+        PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };
 // The eBPF compiler must start from the same configured source as native
@@ -59,12 +69,14 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       builder.registerFullLinkTimeOptimizationLastEPCallback(
         [](ModulePassManager &passes,OptimizationLevel){
           passes.addPass(NativeLinkageNames());
+          passes.addPass(SleepableTags());
           passes.addPass(NativeSource());
         });
       builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,
           ArrayRef<PassBuilder::PipelineElement>) {
         if(name=="wk-native-symbol-names")passes.addPass(NativeSymbolNames());
         else if(name=="wk-native-linkage-names")passes.addPass(NativeLinkageNames());
+        else if(name=="wk-sleepable-tags")passes.addPass(SleepableTags());
         else return false;
         return true;
       });
