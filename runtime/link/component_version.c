@@ -50,6 +50,7 @@ struct rt_component_version {
  size_t count, entry_count;
  struct operations_table *tables;size_t table_count;char *directory;
  char *module,*side_source;
+ enum bpf_safety_policy policy;
 };
 static pthread_once_t handlers_once = PTHREAD_ONCE_INIT;
 static int handler_error;
@@ -187,6 +188,8 @@ int rt_component_version_open(const char *path, const char *const *members, size
   member->program = program;
   if (native) member->kind = 3;
   if (!native) bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT);
+  if (v->policy == BPF_POLICY_SAFE && !native)
+   bpf_program__set_safety_policy(program,BPF_POLICY_SAFE);
  }
  /* A callable entry needs its own program even when another root retains
   * its function body as a subprogram. Table-only entries still publish a
@@ -411,6 +414,17 @@ static int prepare_callable_program(struct bpf_program *program,
  (void)program;
  opts->attach_btf_id = member->field_proto;
  opts->attach_btf_obj_fd = member->field_source;
+ return 0;
+}
+int rt_component_version_set_policy(struct rt_component_version *v, enum bpf_safety_policy policy)
+{
+ if (policy != BPF_POLICY_SAFE && policy != BPF_POLICY_LIVEPATCH) return -EINVAL;
+ v->policy = policy;
+ for (size_t i = 0; i < v->count; ++i) {
+  if (!v->members[i].program || v->members[i].kind == 3) continue;
+  int error = bpf_program__set_safety_policy(v->members[i].program,policy);
+  if (error) return error;
+ }
  return 0;
 }
 int rt_component_version_load(struct rt_component_version *v, const char *logs, const char *module)
