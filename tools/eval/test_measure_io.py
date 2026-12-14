@@ -533,8 +533,9 @@ class MeasurementIOAssertions:
             self.assertEqual(C.string_at(copied.func_info,8),bytes(range(8)))
             self.assertEqual(C.string_at(copied.fd_array,12),struct.pack('<3i',109,110,111))
             self.assertEqual(C.string_at(copied.ebpfos_field_accesses,16),bytes(range(16)))
-            self.assertEqual(trace_loads(['/bin/sh','-c','/bin/true & /bin/true & wait'],plan,root/'trace-control'),0)
-            self.assertEqual(json.loads((root/'trace-control/summary.json').read_text())['captured_loads'],0)
+            self.assertEqual(trace_loads(['/bin/sh','-c','/bin/true & /bin/true & wait'],plan,root/'trace-control',level=0),0)
+            summary = json.loads((root/'trace-control/summary.json').read_text())
+            self.assertEqual((summary['captured_loads'],summary['log_level'],summary['log_bytes']),(0,0,0))
             from tools.aot.elf import ELF
             image=ELF.empty(); image.header[2]=247; image.write(root/'object.o')
             captured=root/'export-run/run'
