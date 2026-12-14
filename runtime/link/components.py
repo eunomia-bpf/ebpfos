@@ -40,7 +40,9 @@ def iter_components(path):
     """Read one catalog component at a time, including compressed image catalogs."""
     path = Path(path)
     opener = gzip.open if path.suffix == '.gz' else open
-    decoder = json.JSONDecoder(object_hook=_catalog_object)
+    # The CLI streams rows. Interning every member for sharing across a
+    # retained whole-image catalog would walk each streamed row a second time.
+    decoder = json.JSONDecoder()
     with opener(path, 'rt', encoding='utf-8') as stream:
         buffer = ''
         ended = False
