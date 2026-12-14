@@ -9,9 +9,7 @@ import subprocess
 
 import pytest
 
-from runtime.tests.fixtures.safety_policy import (
-    build_fixtures, load_profiles, profile_inputs, run_profiles,
-)
+from runtime.tests.fixtures.safety_policy import build_fixtures, profile_inputs, run_profiles
 from tests.toolchain import ROOT
 from runtime.link.component_version import build_library
 from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
@@ -95,10 +93,18 @@ def test_safety_policy_regressions(request, tmp_path):
         for name, needle in checks.items():
             log = logs[policy][name]
             assert needle in log, (policy, name, log[-800:])
+    check_pointer_reads(tmp_path, image, output, files, logs)
+    print(json.dumps(dict(policy_profiles=2, cases=len(REGRESSIONS),
+                          rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
+
+
+def check_pointer_reads(tmp_path, image, output, files, logs):
+    from runtime.tests.fixtures.safety_policy import load_objects
+
     # Reuse the exact same objects without the component flag. The source
     # annotation must have no effect on either ordinary load policy.
-    ordinary = load_profiles(tmp_path/'ordinary', image, output, files,
-                             [('', ' --plain', list(POINTER_READS))], 'ordinary', trusted_control=False)
+    ordinary = load_objects(tmp_path, image, output, files, POINTER_READS,
+                            'ordinary', component=False)
     for policy, records in ordinary.items():
         plain = {}
         for name, (row, log) in records.items():
@@ -118,8 +124,6 @@ def test_safety_policy_regressions(request, tmp_path):
                 claimed = relax and name == 'parent_read_tagged'
                 assert ('relies on verifier option B;' in log) == claimed, log[-800:]
                 assert ('relies on verifier option A;' in log) == (component and not claimed), log[-800:]
-    print(json.dumps(dict(policy_profiles=2, cases=len(REGRESSIONS),
-                          rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
 
 
 def check_nullable_reads(logs, relax, prefix, pointer):

@@ -92,24 +92,6 @@ def _record_commands(record):
     return run
 
 
-def build_contract_objects(tmp_path_factory, pytestconfig, directory, source, cases):
-    work = tmp_path_factory.mktemp(directory)
-    # Module fixtures compile before the guest driver is built. Keep a separate
-    # record so a failed compile survives even when the guest never starts.
-    results = pytestconfig.getoption('--guest-results')
-    output = results/directory if results else work
-    output.mkdir(parents=True, exist_ok=True)
-    run = _record_commands(output/'objects.json')
-    includes = _fixture_includes(libbpf())
-    files = {}
-    for name, (defines, *_) in cases.items():
-        obj = work/f'{name}.o'
-        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
-             *['-D'+flag for flag in defines], '-c', ROOT/'runtime/tests'/source, '-o', obj])
-        files[obj.name] = obj
-    return files
-
-
 def check_inode_argument(log, callee, *, nullable):
     """Follow the acquired inode through the last call in the verification trace."""
     # The earlier liveness dump also contains call instructions.
@@ -130,16 +112,33 @@ def contract_modes(request, tmp_path, directory, objects):
     driver, _ = build_driver(tmp_path, run)
     files = {**objects, 'driver': driver}
     names = [name.removesuffix('.o') for name in objects]
-    for label, flag in [('loads', ''), ('ordinary', ' --plain')]:
-        yield load_profiles(tmp_path/label, image, output, files,
-                            [('', flag, names)], label, trusted_control=False)
+    for label, component in [('loads', True), ('ordinary', False)]:
+        yield load_objects(tmp_path, image, output, files, names, label, component=component)
+
+
+def build_contract_objects(tmp_path_factory, pytestconfig, directory, source, cases):
+    work = tmp_path_factory.mktemp(directory)
+    # Module fixtures compile before the guest driver is built. Keep a separate
+    # record so a failed compile survives even when the guest never starts.
+    results = pytestconfig.getoption('--guest-results')
+    output = results/directory if results else work
+    output.mkdir(parents=True, exist_ok=True)
+    run = _record_commands(output/'objects.json')
+    includes = _fixture_includes(libbpf())
+    files = {}
+    for name, (defines, *_) in cases.items():
+        obj = work/f'{name}.o'
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
+             *['-D'+flag for flag in defines], '-c', ROOT/'runtime/tests'/source, '-o', obj])
+        files[obj.name] = obj
+    return files
 
 
 def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable):
     image, output, run = profile_inputs(request, directory)
     driver, _ = build_driver(tmp_path, run)
     groups = [('', ' --sleepable' if sleepable else '', list(cases))]
-    profiles = load_profiles(tmp_path, image, output, {**objects, 'driver': driver},
+    profiles = _load_profiles(tmp_path, image, output, {**objects, 'driver': driver},
                               groups, 'loads', trusted_control=False)
     for policy, records in profiles.items():
         for name, (row, log) in records.items():
@@ -160,7 +159,7 @@ def run_profiles(tmp_path, image, output, files, cases):
                   if 1 <= case <= 6 or 12 <= case <= 17 or case in (53, 56)]
     plains = [name for name in names if name not in sleepables]
     groups = [('-plain', '', plains), ('-sleep', ' --sleepable', sleepables)]
-    profiles = load_profiles(tmp_path, image, output, files, groups, 'profiles',
+    profiles = _load_profiles(tmp_path, image, output, files, groups, 'profiles',
                               trusted_control='b2_pair' in cases)
     for policy, records in profiles.items():
         results = {}
@@ -180,7 +179,7 @@ def run_profiles(tmp_path, image, output, files, cases):
             for policy, records in profiles.items()}
 
 
-def load_profiles(tmp_path, image, output, files, groups, label, *, trusted_control):
+def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_control):
     launch = 'set -e\n'
     for policy, flag in (('safe', '--safe'), ('livepatch', '')):
         for suffix, extra, group_names in groups:
@@ -223,3 +222,12 @@ def load_profiles(tmp_path, image, output, files, groups, label, *, trusted_cont
                 records[name] = (row, read(f'{policy}-{name}.verifier'))
         profiles[policy] = records
     return profiles
+
+
+def load_objects(tmp_path, image, output, files, names, label, *, component):
+    '''Load only the selected objects under both policies, without executing them.'''
+    selected = {f'{name}.o': files[f'{name}.o'] for name in names}
+    selected['driver'] = files['driver']
+    groups = [('', '' if component else ' --plain', list(names))]
+    return _load_profiles(tmp_path/label, image, output, selected, groups, label,
+                          trusted_control=False)
