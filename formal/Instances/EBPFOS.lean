@@ -9,6 +9,7 @@ import Instances.EBPFOS.ImmediateJIT
 import Instances.EBPFOS.NativeRefinement
 import Instances.EBPFOS.InterleavedCalls
 import Instances.EBPFOS.TypedCalls
+import Instances.EBPFOS.SafeCalls
 import Instances.EBPFOS.TypedFields
 import Core
 import Instances.EBPFOS.Scalar

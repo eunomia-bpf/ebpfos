@@ -150,7 +150,11 @@ directory. An explicit null or empty MCP publication ID is an error.
 of policy. It is `verified`, `trusted`, `native`, `mixed` for different tiers,
 or `null` when information is missing, including with older libraries
 that expose only the program ID and type. See `entry_tiers` for each entry.
-This says nothing about the tiers of its callees. `list` preserves these
-fields for new publications.
+`list` preserves these fields for new publications. A `verified` entry
+does not report its callees' tiers. On kernels with the
+[safe call checks](https://github.com/eunomia-bpf/ebpfos-linux/pull/9),
+an external kernel function can still be denied under `--safe` even when
+its signature matches. Check the verifier log for the target name and see
+the [call boundary tests](testing.md#safe-call-boundary).
 
 If setup fails, use [troubleshooting](troubleshooting.md).
