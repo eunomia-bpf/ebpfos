@@ -328,3 +328,53 @@
  // ALU instructions
  class ALU_RI<BPFOpClass Class, BPFArithOp Opc, int off,
               dag outs, dag ins, string asmstr, list<dag> pattern>
+--- a/llvm/lib/Target/BPF/BPFMIPeephole.cpp
++++ b/llvm/lib/Target/BPF/BPFMIPeephole.cpp
+@@ -303,1 +303,39 @@
++// Keep the branch on the value carried around a shrinking loop. After
++// Y = X >> K, testing X < 2^K is equivalent to Y == 0, but only the
++// latter gives the verifier a nonzero lower bound for Y on fallthrough.
++static bool testShiftedValue(MachineInstr &Br, const BPFInstrInfo &TII) {
++  unsigned Op = Br.getOpcode();
++  bool Is32 = Op == BPF::JULT_ri_32 || Op == BPF::JUGE_ri_32;
++  if (!Is32 && Op != BPF::JULT_ri && Op != BPF::JUGE_ri)
++    return false;
++
++  auto Begin = Br.getParent()->instr_begin();
++  if (Br.getIterator() == Begin)
++    return false;
++  auto Shift = prev_nodbg(Br.getIterator(), Begin);
++  if (Shift == Begin ||
++      Shift->getOpcode() != (Is32 ? BPF::SRL_ri_32 : BPF::SRL_ri))
++    return false;
++  auto Copy = prev_nodbg(Shift, Begin);
++  if (Copy->getOpcode() != (Is32 ? BPF::MOV_rr_32 : BPF::MOV_rr))
++    return false;
++
++  Register X = Br.getOperand(0).getReg();
++  Register Y = Shift->getOperand(0).getReg();
++  int64_t K = Shift->getOperand(2).getImm();
++  if (X == Y || Copy->getOperand(1).getReg() != X ||
++      Copy->getOperand(0).getReg() != Y || Shift->getOperand(1).getReg() != Y ||
++      K <= 0 || K >= 31 || Br.getOperand(1).getImm() != (1LL << K))
++    return false;
++
++  bool Less = Op == BPF::JULT_ri || Op == BPF::JULT_ri_32;
++  Br.setDesc(TII.get(Is32 ? (Less ? BPF::JEQ_ri_32 : BPF::JNE_ri_32)
++                          : (Less ? BPF::JEQ_ri : BPF::JNE_ri)));
++  Shift->getOperand(0).setIsDead(false);
++  Br.getOperand(0).setIsKill(false);
++  Br.getOperand(0).setReg(Y);
++  Br.getOperand(1).setImm(0);
++  return true;
++}
++
+ struct BPFMIPreEmitPeephole : public MachineFunctionPass {
+@@ -332,4 +370,7 @@
+     bool Changed;
+     Changed = eliminateRedundantMov();
++    for (MachineBasicBlock &MBB : MF)
++      for (MachineInstr &Br : MBB.terminators())
++        Changed |= testShiftedValue(Br, *TII);
+     if (SupportGotol)
+       Changed = adjustBranch() || Changed;
