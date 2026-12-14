@@ -4,7 +4,7 @@ import struct
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from runtime.tests.fixtures.safety_policy import build_contract_objects, run_contracts
+from runtime.tests.fixtures.safety_policy import build_contract_objects, contract_modes
 from tools.aot.elf import btf_extensions
 
 # Context argument, instruction displacement, byte width, safe verdict.
@@ -61,8 +61,11 @@ def test_entry_bound_objects(entry_bounds):
 
 @pytest.mark.guest
 def test_entry_bounds(request, tmp_path, entry_bounds):
-    profiles = run_contracts(request, tmp_path, 'entry-bounds', entry_bounds,
-                             CONTRACTS, sleepable=False)
+    for profiles in contract_modes(request, tmp_path, 'entry-bounds', entry_bounds):
+        check_entry_bounds(profiles)
+
+
+def check_entry_bounds(profiles):
     for policy, records in profiles.items():
         for name, (row, log) in records.items():
             assert 'entry_bounds' in log, (policy, name, log[-1200:])
@@ -72,7 +75,10 @@ def test_entry_bounds(request, tmp_path, entry_bounds):
                        line.endswith(f"type STRUCT '{source}'") for line in log.splitlines()), log[-1200:]
             assert f'=trusted_ptr_{target}(' in log, (policy, name, log[-1200:])
             if policy == 'safe' and CONTRACTS[name][1]:
-                assert row['error'] == '-13', (name, row, log[-1200:])
+                assert row['loaded'] == '0' and row['error'] == '-13', (name, row, log[-1200:])
+                assert OUTSIDE in log, (name, log[-1200:])
+            else:
+                assert row['loaded'] == '1' and row['error'] == '0', (name, row, log[-1200:])
             # A successful load alone cannot distinguish a field read from a
             # livepatch probe that returns only scalar bits.
             if policy == 'livepatch' and CONTRACTS[name][1]:

@@ -15,6 +15,20 @@ from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
 from tools.aot.elf import ELF, btf_dump
 from tools.kvm_guest import guest
 
+POINTER_READS = {
+    'optional': (30, '0', '0'),
+    'optional_claimed': (31, '0', '0'),
+    'optional_tagged': (32, '0', '1'),
+    'optional_checked': (33, '1', '1'),
+    'task': (34, '0', '0'),
+    'task_claimed': (35, '0', '0'),
+    'task_tagged': (36, '0', '1'),
+    'task_checked': (37, '1', '1'),
+    'parent_read': (28, '1', '1'),
+    'parent_read_tagged': (29, '1', '1'),
+}
+
+
 # Keep unconditional and conditional lock leaks together. This group can run
 # unchanged across kernels with different boot-time write grants.
 REGRESSIONS = {
@@ -30,8 +44,7 @@ REGRESSIONS = {
     'b2_rcu_pair': (15, '1', '1'),
     'b2_rcu_unlock': (16, '0', '0'),
     'b2_rcu_leak': (17, '0', '0'),
-    'parent_read': (28, '1', '1'),
-    'parent_read_tagged': (29, '1', '1'),
+    **POINTER_READS,
     'b3_wrong_field': (18, '0', '1'),
     'node_color': (22, '1', '1'),
     'parent_color': (23, '0', '1'),
@@ -78,16 +91,54 @@ def test_safety_policy_regressions(request, tmp_path):
         for name, needle in checks.items():
             log = logs[policy][name]
             assert needle in log, (policy, name, log[-800:])
-    # Both safe reads must keep the ordinary probe path.
-    for policy in ('safe', 'livepatch'):
-        for name in ('parent_read', 'parent_read_tagged'):
-            log = logs[policy][name]
-            assert 'untrusted_ptr_task_struct' in log, log[-800:]
-            claimed = policy == 'livepatch' and name == 'parent_read_tagged'
-            assert ('relies on verifier option B;' in log) == claimed, log[-800:]
-            assert ('relies on verifier option A;' in log) != claimed, log[-800:]
+    check_pointer_reads(tmp_path, image, output, files, logs)
     print(json.dumps(dict(policy_profiles=2, cases=len(REGRESSIONS),
                           rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
+
+
+def check_pointer_reads(tmp_path, image, output, files, logs):
+    from runtime.tests.fixtures.safety_policy import load_objects
+
+    # Reuse the exact same objects without the component flag. The source
+    # annotation must have no effect on either ordinary load policy.
+    ordinary = load_objects(tmp_path, image, output, files, POINTER_READS,
+                            'ordinary', component=False)
+    for policy, records in ordinary.items():
+        plain = {}
+        for name, (row, log) in records.items():
+            # Plain programs retain the strict pointer verdict under both policies.
+            _, expected, _ = POINTER_READS[name]
+            assert row['loaded'] == expected, (policy, name, row)
+            assert row['error'] == ('0' if expected == '1' else '-13'), row
+            plain[name] = log
+        for component, traces in [(False, plain), (True, logs[policy])]:
+            relax = component and policy == 'livepatch'
+            check_nullable_reads(traces, relax, 'optional', 'mem_or_null')
+            check_nullable_reads(traces, relax, 'task', 'trusted_ptr_or_null_task_struct')
+            for name in ('parent_read', 'parent_read_tagged'):
+                log = traces[name]
+                kind = 'untrusted_ptr_task_struct' if component else 'rcu_ptr_task_struct'
+                assert f'R1={kind}(' in log, (policy, name, log[-800:])
+                claimed = relax and name == 'parent_read_tagged'
+                assert ('relies on verifier option B;' in log) == claimed, log[-800:]
+                assert ('relies on verifier option A;' in log) == (component and not claimed), log[-800:]
+
+
+def check_nullable_reads(logs, relax, prefix, pointer):
+    """A known non-null caller does not remove the global body's null check."""
+    for suffix in ('', '_claimed', '_tagged', '_checked'):
+        name = prefix + suffix
+        log = logs[name]
+        caller, marker, body = log.partition('Validating read_optional()')
+        assert marker and "('read_optional') is global and assumed valid" in caller, log[-1000:]
+        assert f'R1={pointer}(' in body, body[-800:]
+        relaxed = relax and suffix == '_tagged'
+        assert ('relies on verifier option B;' in body) == relaxed, body[-800:]
+        if relaxed or suffix == '_checked':
+            assert "('read_optional') is safe for any args" in body, body[-800:]
+        else:
+            kind = pointer.removesuffix('task_struct')
+            assert f"invalid mem access '{kind}'" in body, body[-800:]
 
 
 # Each group differs only in its loop declarations. Neither field grant

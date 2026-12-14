@@ -33,12 +33,11 @@ def build_driver(tmp_path, run):
     return driver, includes
 
 
-def parent_read_tag(path):
-    """Match the sole word load of pid to its source coordinate."""
+def read_tag(path, hook):
+    """Match the sole word load to its source coordinate."""
     from tools.aot.elf import ELF, btf_extensions
 
     sections = {s.name: s.data for s in ELF(path, machine=247).sections}
-    hook = 'kprobe/finish_task_switch'
     ext = btf_extensions(sections['.BTF.ext'], sections['.BTF'])
     (_, filename, _, coordinate), = [
         record for kind, section, records in ext
@@ -51,12 +50,16 @@ def build_fixtures(tmp_path, run, cases):
     driver, includes = build_driver(tmp_path, run)
     files = {'driver': driver}
     # Compile the annotated control after its reference object.
-    for name in sorted(cases, key=lambda key: key == 'parent_read_tagged'):
+    sources = {'parent_read_tagged': ('parent_read.o', 'kprobe/finish_task_switch'),
+               'optional_tagged': ('optional.o', '.text'),
+               'task_tagged': ('task.o', '.text')}
+    for name in sorted(cases, key=lambda key: key in sources):
         case, _, _ = cases[name]
         flags = []
-        if name == 'parent_read_tagged':
-            tag = parent_read_tag(files['parent_read.o'])
-            flags.append('-DPARENT_READ_TAG=' + json.dumps(tag))
+        if name in sources:
+            reference, section = sources[name]
+            tag = read_tag(files[reference], section)
+            flags.append('-DREAD_TAG=' + json.dumps(tag))
         obj = tmp_path/f'{name}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks',
              *includes, f'-DCASE={case}', *flags, '-c', ROOT/'runtime/tests/safety_policy_entry.c',
@@ -100,6 +103,30 @@ def _record_commands(record):
         assert result.returncode == 0, commands[-1]
 
     return run
+
+
+def check_inode_argument(log, callee, *, nullable):
+    """Follow the acquired inode through the last call in the verification trace."""
+    # The earlier liveness dump also contains call instructions.
+    trace = log.split('\n0: ', 1)[-1]
+    call = f'call {callee}#'
+    assert trace.count(call) == 1 + (callee == 'igrab'), trace[-1200:]
+    before, _, after = trace.rpartition(call)
+    _, acquired, result = before.partition('call igrab#')
+    assert acquired and 'R0=untrusted_ptr_or_null_inode(' in result, trace[-1200:]
+    kind = 'untrusted_ptr_or_null_inode' if nullable else 'untrusted_ptr_inode'
+    assert f'R1={kind}(' in result, trace[-1200:]
+    return after
+
+
+def contract_modes(request, tmp_path, directory, objects):
+    """Load the same objects twice, varying only the component flag."""
+    image, output, run = profile_inputs(request, directory)
+    driver, _ = build_driver(tmp_path, run)
+    files = {**objects, 'driver': driver}
+    names = [name.removesuffix('.o') for name in objects]
+    for label, component in [('loads', True), ('ordinary', False)]:
+        yield load_objects(tmp_path, image, output, files, names, label, component=component)
 
 
 def build_contract_objects(tmp_path_factory, pytestconfig, directory, source, cases):
@@ -209,3 +236,12 @@ def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_con
                 records[name] = (row, read(f'{policy}-{name}.verifier'))
         profiles[policy] = records
     return profiles
+
+
+def load_objects(tmp_path, image, output, files, names, label, *, component):
+    '''Load only the selected objects under both policies, without executing them.'''
+    selected = {f'{name}.o': files[f'{name}.o'] for name in names}
+    selected['driver'] = files['driver']
+    groups = [('', '' if component else ' --plain', list(names))]
+    return _load_profiles(tmp_path/label, image, output, selected, groups, label,
+                          trusted_control=False)

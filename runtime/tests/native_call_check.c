@@ -138,7 +138,10 @@ int main(int argc, char **argv)
    rc = bpf_object__load(obj);
   if (!rc && execute) {
    struct bpf_map *map;
+   /* The preparation loops leave their iterator at the end. */
+   int fd = bpf_program__fd(bpf_object__next_program(obj, NULL));
    int state = -1;
+   if (fd < 0) return 6;
    bpf_object__for_each_map(map, obj)
     if (bpf_map__value_size(map) == sizeof(uint64_t) && strstr(bpf_map__name(map), ".bss"))
      state = bpf_map__fd(map);
@@ -151,7 +154,7 @@ int main(int argc, char **argv)
     unsigned key = 0;
     if (state >= 0 && bpf_map_update_elem(state, &key, &input, BPF_ANY)) return 5;
     struct bpf_test_run_opts run = { .sz = sizeof(run) };
-    if (bpf_prog_test_run_opts(bpf_program__fd(program), &run)) return 6;
+    if (bpf_prog_test_run_opts(fd, &run)) return 6;
     fprintf(values, "%llu,%u\n", (unsigned long long)input, run.retval);
     runs++;
    }
