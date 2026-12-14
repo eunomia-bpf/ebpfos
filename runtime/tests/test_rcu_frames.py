@@ -30,7 +30,8 @@ CASES = {
 def rcu_frames(tmp_path_factory):
     work = tmp_path_factory.mktemp('rcu-frames')
     library = libbpf()
-    includes = ['-I' + str(library.parent.parent/'uapi'), '-I' + str(ROOT/'kernel/tools/lib'),
+    includes = ['-I' + str(library.parent), '-I' + str(library.parent.parent/'uapi'),
+                '-I' + str(ROOT/'kernel/tools/lib'),
                 '-I' + str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
     files = {'driver': work/'driver'}
     subprocess.run(['cc', '-O2', '-static', *includes, ROOT/'runtime/tests/native_call_check.c',
