@@ -9,7 +9,10 @@ import subprocess
 import pytest
 
 from runtime.tests.fixtures.safety_policy import build_fixtures, profile_inputs, run_profiles
-from tests.toolchain import ROOT, libbpf
+from tests.toolchain import ROOT
+from runtime.link.component_version import build_library
+from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
+from tools.eval.workloads.applications import python_runtime_files, runtime_dependencies
 from tools.kvm_guest import guest
 
 # Keep unconditional and conditional lock leaks together. This group can run
@@ -138,7 +141,135 @@ CASES = {
     'b3_plain_write': (7, '0', '1'),
     'b3_allowlisted_write': (8, '0', '1'),
     'b3_livepatch_write': (9, '0', '1'),
+    'unaudited': (50, '0', '1'),
+    'tail': (51, '0', '1'),
+    'indirect': (52, '0', '1'),
+    'indirect_provider': (53, '1', '1'),
+    'indirect_wrong_hook': (54, '0', '1'),
+    'indirect_sleep': (55, '0', '1'),
+    'indirect_pair': (56, '1', '1'),
 }
+
+
+@pytest.mark.guest
+def test_safe_component_boundary(request, tmp_path):
+    output = request.config.getoption('--guest-results')/'safe-boundary'
+    output.mkdir(parents=True, exist_ok=True)
+    driver = boundary_driver(tmp_path)
+    files = {'libcomponent.so': build_library(tmp_path/'library')}
+    files.update(runtime_dependencies(files, ()))
+    files.update(python_runtime_files())
+    files['boundary'] = driver
+    for path in ('runtime/cli.py', 'runtime/link/component_version.py',
+                 'tools/toolchain/__init__.py', 'tools/common.py'):
+        files[path] = ROOT/path
+    entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
+    cli_cases = ('nested', 'external', 'unlock', 'field', 'unaudited', 'registered')
+    generated_headers = toolchain_path()
+    for variant in ('helper', 'cross_entry', *cli_cases):
+        obj = tmp_path/(variant+'.o')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-D'+variant.upper(),
+                        '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+                        '-I'+str(generated_headers), '-I/usr/include/x86_64-linux-gnu', '-c',
+                        ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
+        files[obj.name] = obj
+        if variant in cli_cases:
+            members = entries if variant == 'nested' else entries + ['nested']
+            # Listing an extern in the catalog supplies no verified body.
+            if variant == 'unaudited':
+                members.append('get_random_u32')
+            catalog = tmp_path/(variant+'.json')
+            catalog.write_text(json.dumps(dict(id='boundary', members=members, entry_points=entries)))
+            files[variant+'/component.json'] = catalog
+    launch = 'set -e\n/boundary --native > /output/native-policy 2> /output/native-policy.err\n'
+    for name, args, variant in [('missing', 'safe 2', 'nested'), ('native', 'livepatch 3', 'unaudited'),
+                                ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
+                                ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper'),
+                                ('listed', 'safe 4', 'cross_entry'), ('mixed', 'safe 4', 'cross_entry'),
+                                ('callback_missing', 'safe 3', 'cross_entry'),
+                                ('both', 'safe 3', 'cross_entry')]:
+        trusted = ' __x64_sys_getsid' if name in ('mixed', 'both') else ''
+        launch += f'/boundary {args} /output/{name}-logs /{variant}.o{trusted} > /output/{name} 2> /output/{name}.err\n'
+    launch += """/bin/busybox mount -t bpf bpf /sys/fs/bpf
+ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
+ids() { /usr/bin/python3.12 -c 'import os; print(os.getpgid(0), os.getsid(0))'; }
+ids > /output/before
+"""
+    for case in cli_cases:
+        launch += f"""/bin/busybox mv /{case}.o /{case}/version.o
+rc=0
+ebpfos publish /{case} --library /libcomponent.so --safe --scope pid --pid $$ > /output/{case} 2> /output/{case}.err || rc=$?
+echo "$rc" > /output/{case}.rc
+/bin/busybox mv /{case}/verifier /output/{case}-logs
+"""
+        if case == 'nested':
+            launch += """ebpfos list > /output/refused-list
+ids > /output/refused-ids
+ebpfos publish /nested --library /libcomponent.so --livepatch --scope pid --pid $$ > /output/retry 2> /output/retry.err
+ids > /output/retry-ids
+ebpfos rollback > /output/retry-rollback
+ids > /output/retry-restored
+"""
+    launch += """ids > /output/published
+ebpfos rollback > /output/rollback 2> /output/rollback.err
+ids > /output/restored
+"""
+    guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
+          files, launch, 'calls', timeout_seconds=240,
+          retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output/'calls'/(name+'.gz')).read_bytes()).decode()
+
+    assert read('native-policy') == 'livepatch=native safe=-22\n', read('native-policy.err')
+    for name in ('missing', 'helper_missing'):
+        missing = read(name)
+        assert 'load=-13' in missing and 'published=' not in missing, (missing, read(name+'.err'))
+        assert missing.count('verified ->') == 2, missing
+        for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
+            assert f'verified -> unlisted: {caller} -> nested' in missing, missing
+    # The CLI must retain both diagnostics from the loader, including the PCs.
+    assert read('nested.rc').strip() == '1' and not read('nested'), read('nested.err')
+    edges = [line for line in read('missing').splitlines() if 'verified ->' in line]
+    assert read('nested.err').count('verified ->') == len(edges)
+    assert all(edge in read('nested.err') for edge in edges), read('nested.err')
+    assert json.loads(read('refused-list')) == []
+    assert read('refused-ids') == read('before') == read('retry-restored')
+    retry = json.loads(read('retry'))
+    assert retry['policy'] == 'livepatch'
+    assert retry['id'] == json.loads(read('retry-rollback'))['rolled_back']
+    assert read('retry-ids').split() == ['63001', '63002']
+    for case, message in [('external', 'sleepable global function __x64_sys_getpgid() called in non-sleepable prog'),
+                          ('unlock', 'without a matching acquire'),
+                          ('field', 'write to non-allowlisted'),
+                          ('unaudited', 'verified -> unverified: get_random_u32')]:
+        assert read(case+'.rc').strip() == '1' and not read(case), read(case+'.err')
+        # One attempt per case, with or without a publication subdirectory.
+        entry, = (output/'calls'/(case+'-logs')).rglob('0.gz')
+        log = gzip.decompress(entry.read_bytes()).decode()
+        assert log.count(message) == (2 if case == 'unaudited' else 1), (log, read(case+'.err'))
+    assert read('registered.rc').strip() == '0', read('registered.err')
+    published = json.loads(read('registered'))
+    assert published['policy'] == 'safe'
+    assert published['entry_tiers'] == dict.fromkeys(entries, 'verified')
+    assert published['id'] == json.loads(read('rollback'))['rolled_back']
+    assert read('published').split() == ['63001', '63002']
+    assert read('before') == read('restored') != read('published')
+    for name in ('mixed', 'callback_missing', 'both'):
+        report = read(name)
+        assert 'load=-13' in report and 'published=' not in report, (report, read(name+'.err'))
+        trusted = name != 'callback_missing'
+        assert report.splitlines().count('safe: trusted entry __x64_sys_getsid') == int(trusted), report
+        edges = [line for line in report.splitlines() if 'verified ->' in line]
+        assert all(line.startswith('safe: __x64_sys_getpgid[') for line in edges), report
+        # Preserve both call sites in nested, even with the same caller and callee.
+        assert len({line.split(']')[0] for line in edges}) == len(edges), report
+        expected = ['trusted: nested -> __x64_sys_getsid'] * 2 + ['trusted: check_sid -> __x64_sys_getsid'] if trusted else []
+        if name != 'mixed':
+            expected.append('unlisted: nested -> check_sid')
+        assert sorted(line.split('verified -> ')[1].split(' (')[0] for line in edges) == sorted(expected), report
+    for name in ('compat', 'closed', 'helper', 'listed', 'native'):
+        assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 
 
 @pytest.mark.guest
@@ -164,6 +295,11 @@ def test_safety_policy_profiles(request, tmp_path):
         'b3_allowlisted_write': 'safe policy: write to non-allowlisted',
         'b3_livepatch_write': 'safe policy: write to non-allowlisted',
         'b3_plain_write': 'safe policy: write to non-allowlisted',
+        'unaudited': 'verified -> unverified: get_random_u32',
+        'tail': 'verified -> unverified: <tail call>',
+        'indirect': 'verified -> unverified: <indirect> get_random_u32',
+        'indirect_wrong_hook': 'verified -> unverified: <indirect> copy_from_kernel_nofault',
+        'indirect_sleep': 'safe policy: sleepable native call schedule_timeout',
     }
     for name, needle in checks.items():
         assert needle in safe_verdicts[name], (name, safe_verdicts[name][-800:])
