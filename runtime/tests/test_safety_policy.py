@@ -66,10 +66,11 @@ def test_set_policy_rejects_invalid_values(artifacts):
 
 def test_policy_fixture_controls(tmp_path):
     """Verify the control pairs survive optimization before guest admission."""
-    from runtime.tests.test_safety_policy_kvm import build_fixtures
+    from runtime.tests.test_safety_policy_kvm import CASES, REGRESSIONS, build_fixtures
     from tools.aot.elf import ELF
 
-    files = build_fixtures(tmp_path, lambda argv: subprocess.run(argv, check=True))
+    files, _ = build_fixtures(tmp_path, lambda argv: subprocess.run(argv, check=True),
+                              CASES | REGRESSIONS)
 
     def sections(name):
         obj = ELF(files[name+'.o'], machine=247)
