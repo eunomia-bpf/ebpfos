@@ -43,12 +43,27 @@ def test_fetch_preserves_destination_boundary(tmp_path,kind):
     assert not (tmp_path/'escape').exists()
 
 
-def test_catalog_streaming_keeps_whole_components(tmp_path):
+def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     rows = [dict(id='one',members=['left','right'],entry_points=['left'],source='x'*90000),
             dict(id='two',members=['third'],entry_points=['third'],source='braces ] } and quote \"')]
     path = tmp_path/'catalog.json.gz'
     path.write_bytes(gzip.compress(json.dumps(dict(image='frozen',components=rows)).encode()))
     assert list(iter_components(path)) == rows
+    # A selected component is sufficient for another edit, even without a full catalog.
+    previous = tmp_path/'previous'
+    previous.mkdir()
+    (previous/'component.json').write_text(json.dumps(rows[0]))
+    assert main(['list', '--catalog', str(previous)]) == 0
+    assert json.loads(capsys.readouterr().out) == rows[:1]
+    (tmp_path/'manifest.json').write_text('{"paths": {}}')
+    source = tmp_path/'edit.c'
+    source.touch()
+    args = ['--bundle', str(tmp_path), 'component', 'build', '--catalog', str(previous)]
+    assert main([*args, str(source)+':right']) == 1
+    assert 'private member of one' in capsys.readouterr().err
+    assert main([*args, str(source)+':left', '--out', str(previous)]) == 1
+    assert 'Use --out with a new directory' in capsys.readouterr().err
+    assert json.loads((previous/'component.json').read_text()) == rows[0]
 
 
 def image_plan(tmp_path):
@@ -72,18 +87,34 @@ def test_publish_image_dry_run_checks_the_plan_on_the_host(tmp_path, capsys):
     arguments = ['--bundle', str(bundle), 'vm', '--image', 'native', '--publish-image', str(plan), '--dry-run']
     assert main(arguments) == 0
     assert json.loads(capsys.readouterr().out)['members'] == 2
+    custom = ['--bundle', str(bundle), 'vm', '--current-cli', '--publish-image', str(plan),
+              '--dry-run', '--kernel-image']
+    assert main([*custom, str(bundle/'native.bzImage')]) == 0
+    assert main([*custom, str(bundle/'absent')]) == 1
+    with pytest.raises(SystemExit):
+        main([*custom, str(bundle/'native.bzImage'), '--image', 'native'])
     (plan/'object-0_0.o').unlink()
     assert main(arguments) == 1
 
 
 def serve(bundle, *requests):
-    import subprocess, sys
-    lines = ''.join(json.dumps(request)+'\n' for request in requests)
-    server = subprocess.run([sys.executable, '-c', 'import sys\nfrom runtime.cli import main\nsys.exit(main())',
-                             '--bundle', str(bundle), 'mcp', '--state', str(bundle.parent/'state')],
-                            input=lines, capture_output=True, text=True, check=True,
-                            cwd=Path(__file__).resolve().parents[2])
-    return [json.loads(line) for line in server.stdout.splitlines()]
+    import select, subprocess, sys
+    command = [sys.executable, '-c', 'import sys\nfrom runtime.cli import main\nsys.exit(main())',
+               '--bundle', str(bundle), 'mcp', '--state', str(bundle.parent/'state')]
+    replies = []
+    with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                          cwd=Path(__file__).resolve().parents[2]) as server:
+        for request in requests:
+            line = request if isinstance(request, str) else json.dumps(request)
+            server.stdin.write(line+'\n')
+            server.stdin.flush()
+            if isinstance(request, dict) and 'id' not in request:
+                continue  # notification
+            assert select.select([server.stdout], [], [], 5)[0], f'no reply to {line}'
+            replies.append(json.loads(server.stdout.readline()))
+        assert not server.communicate(timeout=5)[0]
+    assert server.returncode == 0
+    return replies
 
 
 def test_mcp_tools_return_the_subcommand_json(tmp_path):
@@ -99,11 +130,15 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
         dict(jsonrpc='2.0', id=4, method='tools/call', params=call),
         dict(jsonrpc='2.0', id=5, method='tools/call', params=dict(name='vm', arguments={})),
         dict(jsonrpc='2.0', id=6, method='tools/call', params=dict(name=['fetch'])),
-        [1])
-    assert [reply['id'] for reply in replies] == [1, 2, 3, 4, 5, 6, None]
+        [1], '{', dict(jsonrpc='2.0', id=7, method='ping'))
+    assert [reply['id'] for reply in replies] == [1, 2, 3, 4, 5, 6, None, None, 7]
+    assert replies[7]['error']['code'] == -32700
+    assert replies[8]['result'] == {}
     assert replies[0]['result']['protocolVersion'] == '2025-06-18'
     assert [tool['name'] for tool in replies[1]['result']['tools']] == [
         'fetch', 'component_build', 'publish', 'list', 'rollback']
+    policy = replies[1]['result']['tools'][2]['inputSchema']['properties']['policy']
+    assert policy['enum'] == ['safe', 'livepatch'] and policy['default'] == 'livepatch'
     fetched = replies[2]['result']
     assert not fetched['isError']
     assert fetched['structuredContent']['result'] == dict(bundle=str(destination), files=1)
@@ -115,18 +150,77 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert replies[5]['error']['code'] == -32602
     assert replies[6]['error']['code'] == -32600
 
+    # Only an omitted ID selects the latest publication.
+    invalid = [None, [], '', dict(publication=None), dict(publication=''), dict(publication=42)]
+    replies = serve(destination, *(dict(jsonrpc='2.0', id=i, method='tools/call',
+                                      params=dict(name='rollback', arguments=value))
+                                   for i, value in enumerate(invalid)))
+    assert [r['error']['code'] for r in replies] == [-32602] * len(invalid)
 
-def test_mcp_arguments_map_to_the_command_line(tmp_path):
+
+def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
+    from unittest.mock import MagicMock
+    from runtime.link import component_version
     from runtime.cli import parser, tool_arguments
     args = parser().parse_args(['--bundle', str(tmp_path), 'mcp', '--state', 's', '--pins', 'p'])
     assert tool_arguments(args, 'publish', dict(component='c', scope='pid', pid=7)) == [
         '--bundle', str(tmp_path), 'publish', '--scope=pid', '--pid=7', '--state', 's', '--pins', 'p', '--', 'c']
-    assert tool_arguments(args, 'component_build', dict(target='a.c:f', component='x', cflag=['-DA', '-DB'])) == [
-        '--bundle', str(tmp_path), 'component', 'build', '--component=x', '--cflag=-DA', '--cflag=-DB', '--', 'a.c:f']
+    assert tool_arguments(args, 'component_build', dict(target='a.c:f', component='x', btf='base.btf',
+                                                       cflag=['-DA', '-DB'])) == [
+        '--bundle', str(tmp_path), 'component', 'build', '--component=x', '--btf=base.btf',
+        '--cflag=-DA', '--cflag=-DB', '--', 'a.c:f']
     assert tool_arguments(args, 'rollback', dict(publication='id')) == [
         '--bundle', str(tmp_path), 'rollback', '--state', 's', '--', 'id']
+    cli = parser()
+    publish = ['publish', 'c', '--scope', 'global']
+    assert cli.parse_args(publish).policy == 'livepatch'
+    for name in ('safe', 'livepatch'):
+        assert cli.parse_args([*publish, '--'+name]).policy == name
+        assert cli.parse_args([*publish, '--policy', name]).policy == name
+    for flags in (['--safe', '--livepatch'], ['--livepatch', '--safe'],
+                  ['--policy', 'livepatch', '--safe'], ['--livepatch', '--policy=safe']):
+        with pytest.raises(SystemExit) as error:
+            cli.parse_args([*publish, *flags])
+        assert error.value.code == 2
     for name, values in [('publish', dict(component='c', scope='global')), ('component_build', dict(target='a.c:f')),
                          ('rollback', {}), ('list', dict(catalog='k')), ('fetch', dict(url='u'))]:
         parser().parse_args(tool_arguments(args, name, values))
     with pytest.raises(ValueError):
         tool_arguments(args, 'list', dict(scope='global'))
+    for invalid in ('other', None, [], ['safe', 'livepatch']):
+        with pytest.raises(ValueError, match='policy'):
+            tool_arguments(args, 'publish', dict(component='c', scope='global', policy=invalid))
+
+    args.state, args.pins = tmp_path/'state', tmp_path/'pins'
+    component = dict(id='pair', entry_points=['f', 'g'])
+    (tmp_path/'component.json').write_text(json.dumps(component))
+    ctor = MagicMock()
+    monkeypatch.setattr(component_version, 'ComponentVersion', ctor)
+    version = ctor.return_value.__enter__.return_value
+    version.component = component
+    links = MagicMock()
+    monkeypatch.setattr(component_version, 'ComponentLink', links)
+    link = links.open.return_value.__enter__.return_value
+    link.info.return_value = dict(detached=False)
+
+    def call(name, **values):
+        assert main(tool_arguments(args, name, values)) == 0
+        return json.loads(capsys.readouterr().out)
+
+    for options, reported, expected in [
+        (dict(policy='safe'), ['verified', 'verified'], 'verified'),
+        (dict(policy='livepatch'), ['trusted', 'trusted'], 'trusted'),
+        ({}, ['verified', 'native'], 'mixed'),
+        ({}, ['verified', None], None),
+    ]:
+        version.programs.return_value = [dict(member=name, tier=tier)
+                                         for name, tier in zip(component['entry_points'], reported)]
+        receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='pid', pid=42, **options)
+        assert receipt['entry_tiers'] == dict(zip(component['entry_points'], reported))
+        assert receipt['policy'] == ctor.call_args.kwargs['policy'] == options.get('policy', 'livepatch')
+        assert receipt['tier'] == expected
+        assert receipt['scope'] == 'pid' and receipt['pid'] == 42
+        assert call('list') == [dict(receipt, kernel=dict(detached=False))]
+        assert receipt['rollback'] == dict(publication=receipt['id'])
+        assert call('rollback', **receipt['rollback']) == dict(rolled_back=receipt['id'])
+        assert call('list') == []

@@ -25,7 +25,7 @@ def document(path):
 
 
 def output(value):
-    print(json.dumps(value, sort_keys=True))
+    print(json.dumps(value, sort_keys=True), flush=True)
 
 
 class Bundle:
@@ -161,9 +161,10 @@ def vm(args):
     plan = args.publish_image.resolve() if args.publish_image else None
     if args.dry_run and not plan:
         raise ValueError('--dry-run needs --publish-image')
+    image = args.kernel_image.resolve() if args.kernel_image else bundle.path(args.image)
     if plan:
         summary = plan_check(plan)
-        bundle.path(args.image)
+        image.stat()
         bundle.path('rootfs')
         if args.dry_run:
             output(summary)
@@ -179,19 +180,27 @@ def vm(args):
         files['workspace/'+str(relative)] = path
     for path in (sorted(plan.iterdir()) if plan else []):
         files['plan/'+path.name] = path
+    if args.current_cli:
+        import elftools
+        root = Path(__file__).resolve().parents[1]
+        # Keep the host packages together, separate from the release's Python modules.
+        for package in (root/'runtime', root/'tools', Path(elftools.__file__).parent):
+            for path in package.rglob('*.py'):
+                files['usr/lib/ebpfos-current/'+str(path.relative_to(package.parent))] = path
     out.mkdir(parents=True, exist_ok=True)
     command = args.command if args.command is not None else ('true' if plan else '/bin/busybox sh')
+    setup = SETUP + ('export PYTHONPATH=/usr/lib/ebpfos-current\n' if args.current_cli else '')
     if plan:
-        launch = SETUP+PUBLISH.replace('COMMAND', shlex.quote(command))+'exit "$(cat /output/command.rc)"\n'
+        launch = setup+PUBLISH.replace('COMMAND', shlex.quote(command))+'exit "$(cat /output/command.rc)"\n'
     else:
-        launch = (SETUP +
+        launch = (setup +
             ('/bin/busybox sh -c '+shlex.quote(command)+' > /output/stdout 2> /output/stderr\n'
              if args.command is not None else command+'\n') +
             'status=$?\necho "$status" > /output/command.rc\nexit "$status"\n')
     def console(process, data):
         sys.stdout.write(data.decode(errors='replace'))
         sys.stdout.flush()
-    guest(out/'work', out, bundle.path(args.image), files, launch, 'vm',
+    guest(out/'work', out, image, files, launch, 'vm',
           memory_mib=args.memory, timeout_seconds=args.idle_timeout,
           rootfs=bundle.path('rootfs'), reserve_mib=0,
           interactive=args.command is None and not plan,
@@ -205,8 +214,15 @@ def vm(args):
     return int(gzip.decompress((out/'vm/command.rc.gz').read_bytes()).strip())
 
 
-def build(args):
+def catalog_rows(path):
+    """A previous build directory carries the selected catalog row."""
     from runtime.link.components import iter_components
+    if path.is_dir():
+        return (document(path/'component.json'),)
+    return iter_components(path)
+
+
+def build(args):
     from runtime.link.component_version import ComponentVersion
     source, separator, function = args.target.rpartition(':')
     if not separator or not function or not Path(source).is_file():
@@ -214,7 +230,7 @@ def build(args):
     bundle = Bundle(args.bundle)
     catalog = args.catalog or bundle.path('catalog')
     component, matches, holders = None, 0, []
-    for row in iter_components(catalog):
+    for row in catalog_rows(catalog):
         if function in row['members'] and function not in row['entry_points']:
             holders.append(row['id'])
         selected = row['id'] == args.component if args.component else function in row['entry_points']
@@ -230,7 +246,10 @@ def build(args):
     if function not in component['members']:
         raise ValueError('function is outside the selected component')
     destination = (args.out or Path(Path(source).stem+'.component')).resolve()
-    destination.mkdir()  # Preserve earlier builds, including failed attempts.
+    try:
+        destination.mkdir()
+    except FileExistsError:
+        raise ValueError(f'output already exists: {destination}. Use --out with a new directory') from None
     (destination/'component.json').write_text(json.dumps(component, indent=2)+'\n')
     ir = destination/'source.bc'
     frontend = destination/'frontend.bc'
@@ -244,7 +263,7 @@ def build(args):
     entries.write_text(''.join(name+'\n' for name in component['entry_points']))
     subprocess.run([bundle.path('driver'), '--input', simplified,
         '--entry-list', entries, '--trusted-entry', '--native-export-names',
-        '--btf', bundle.path('btf'), '--out', ir], check=True)
+        '--btf', args.btf or bundle.path('btf'), '--out', ir], check=True)
     ComponentVersion.build(component, ir, work=destination/'build', out=destination/'version.o',
         packager=bundle.path('packager'), codegen=str(bundle.path('codegen')))
     output(dict(component=str(destination), id=component['id'], members=len(component['members'])))
@@ -260,6 +279,16 @@ def state_lock(directory):
 
 def library(args):
     return args.library or Bundle(args.bundle).path('library')
+
+
+def entry_tiers(version):
+    tiers = dict.fromkeys(version.component['entry_points'])
+    try:
+        for program in version.programs():
+            tiers[program['member']] = program.get('tier')
+    except OSError:
+        pass  # Optional metadata must not change the load verdict.
+    return tiers
 
 
 def publish(args):
@@ -278,14 +307,20 @@ def publish(args):
         identity = uuid.uuid4().hex
         args.pins.mkdir(parents=True, exist_ok=True)
         pin = args.pins/identity
-        with ComponentVersion(component, args.component/'version.o', library=lib,
-                              policy=getattr(args, 'policy', 'livepatch')) as version:
+        with ComponentVersion(component, args.component/'version.o', library=lib, policy=args.policy) as version:
             (args.component/'verifier').mkdir(exist_ok=True)
             version.load(logs=args.component/'verifier', module=args.module)
+            tiers = entry_tiers(version)
+            kinds = set(tiers.values())
+            tier = None
+            if kinds and None not in kinds:
+                tier = kinds.pop() if len(kinds) == 1 else 'mixed'
             with version.bind(scope=args.scope, cgroup=args.cgroup, pid=args.pid, module=args.module) as link:
                 try:
                     link.pin(pin)
                     record = dict(id=identity, component=component['id'], scope=args.scope,
+                                  policy=args.policy, tier=tier, entry_tiers=tiers,
+                                  rollback=dict(publication=identity),
                                   pid=args.pid, cgroup=str(args.cgroup) if args.cgroup else None,
                                   pin=str(pin), library=str(lib))
                     (args.state/(identity+'.json')).write_text(json.dumps(record)+'\n')
@@ -298,10 +333,9 @@ def publish(args):
 
 def listing(args):
     if args.catalog:
-        from runtime.link.components import iter_components
         print('[', end='')
         separator = ''
-        for row in iter_components(args.catalog):
+        for row in catalog_rows(args.catalog):
             print(separator+json.dumps(row), end='')
             separator = ','
         print(']')
@@ -321,7 +355,7 @@ def rollback(args):
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
         records = sorted(args.state.glob('*.json'), key=lambda p: p.stat().st_mtime_ns)
-        if args.publication:
+        if args.publication is not None:
             records = [p for p in records if p.stem == args.publication]
         if not records:
             raise ValueError('no matching publication')
@@ -333,21 +367,20 @@ def rollback(args):
         output(dict(rolled_back=record['id']))
 
 
-# Agent tools over the subcommands above. Each call runs one subcommand in a child process, so
-# the compiler output that `component build` inherits never reaches the protocol stream, and
-# returns the JSON value the subcommand printed. The tier is read from the load output and the
-# verifier logs, as for the command; nothing here keeps a history of publications.
+# Run each subcommand in a child so compiler output stays off the protocol stream.
 TOOLS = {
     'fetch': ('Download the release bundle to --bundle and check member sizes.',
               dict(url=('string', 'release archive URL; defaults to the v0.1.0 release')), []),
     'component_build': ('Build one component version from file.c:function against the bundle.',
               dict(target=('string', 'existing file.c:function'),
                    component=('string', 'catalog component ID when selection is ambiguous'),
-                   catalog=('string', 'catalog path; defaults to the bundle catalog'),
+                   catalog=('string', 'catalog file or earlier build directory; defaults to bundle catalog'),
+                   btf=('string', 'BTF of the target kernel; defaults to bundle BTF'),
                    out=('string', 'new output directory'),
                    cflag=('array', 'extra clang flags')), ['target']),
-    'publish': ('Load and publish one built component for a scope; returns the publication ID for rollback.',
+    'publish': ('Publish one component. Pass the returned rollback object as the arguments to rollback.',
               dict(component=('string', 'component directory from component_build'),
+                   policy=('string', 'admission policy, defaults to livepatch'),
                    scope=('string', 'global, pid, cgroup or object'),
                    pid=('integer', 'process for scope pid'),
                    cgroup=('string', 'cgroup directory for scope cgroup or object'),
@@ -355,13 +388,14 @@ TOOLS = {
                    library=('string', 'component library; defaults to the bundle library')),
               ['component', 'scope']),
     'list': ('List live publications with their kernel links, or the components of a catalog.',
-              dict(catalog=('string', 'catalog path to list instead of publications')), []),
+              dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications')), []),
     'rollback': ('Detach a publication and restore the original code; defaults to the most recent.',
               dict(publication=('string', 'publication ID')), []),
 }
 
 
 POSITIONAL = {'component_build': 'target', 'publish': 'component', 'rollback': 'publication'}
+POLICIES = ('safe', 'livepatch')
 
 
 def tool_arguments(args, name, values):
@@ -369,6 +403,10 @@ def tool_arguments(args, name, values):
     for key, value in values.items():
         if key not in TOOLS[name][1]:
             raise ValueError('unknown argument for '+name+': '+key)
+        if key == 'policy' and value not in POLICIES:
+            raise ValueError('policy must be safe or livepatch')
+        if key == 'publication' and (not isinstance(value, str) or not value):
+            raise ValueError('publication must be a nonempty ID')
         if value is None:
             continue
         if key == POSITIONAL.get(name):
@@ -420,6 +458,9 @@ def mcp(args):
                               for key, (kind, text) in properties.items()},
                   required=required, additionalProperties=False))
              for name, (description, properties, required) in TOOLS.items()]
+    for tool in tools:
+        if tool['name'] == 'publish':
+            tool['inputSchema']['properties']['policy'].update(enum=POLICIES, default='livepatch')
     for line in sys.stdin:
         if not line.strip():
             continue
@@ -447,13 +488,12 @@ def mcp(args):
             reply['result'] = dict(tools=tools)
         elif method == 'tools/call':
             try:
-                reply['result'] = call_tool(args, params.get('name'), params.get('arguments') or {})
+                reply['result'] = call_tool(args, params.get('name'), params.get('arguments', {}))
             except ValueError as error:
                 reply['error'] = dict(code=-32602, message=str(error))
         else:
             reply['error'] = dict(code=-32601, message='method not found: '+str(method))
         output(reply)
-        sys.stdout.flush()
 
 
 def parser():
@@ -465,7 +505,12 @@ def parser():
     command.add_argument('--url', default=RELEASE)
     command.set_defaults(handler=fetch)
     command = commands.add_parser('vm', help='boot a four-vCPU KVM guest with current files; return /output')
-    command.add_argument('--image', choices=('aot', 'native'), default='aot')
+    image = command.add_mutually_exclusive_group()
+    image.add_argument('--image', choices=('aot', 'native'), default='aot')
+    image.add_argument('--kernel-image', type=Path, metavar='BZIMAGE',
+                       help='boot a prebuilt kernel with the bundle rootfs')
+    command.add_argument('--current-cli', action='store_true',
+                         help='use the host command and its Python packages in the guest')
     command.add_argument('--memory', type=int, default=2048, metavar='MIB')
     command.add_argument('--out', type=Path, default=Path('output'))
     command.add_argument('--idle-timeout', type=float, default=600)
@@ -479,7 +524,8 @@ def parser():
     command = commands.add_parser('component').add_subparsers(dest='action', required=True).add_parser('build')
     command.add_argument('target', metavar='file.c:function')
     command.add_argument('--component', help='catalog component ID when selection is ambiguous')
-    command.add_argument('--catalog', type=Path)
+    command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
+    command.add_argument('--btf', type=Path, help='target kernel BTF file, defaults to bundle BTF')
     command.add_argument('--out', type=Path)
     command.add_argument('--clang', default='clang-18')
     command.add_argument('--opt', default='opt-18')
@@ -492,13 +538,20 @@ def parser():
     command.add_argument('--module')
     command.add_argument('--cgroup', type=Path)
     command.add_argument('--library', type=Path)
-    command.add_argument('--policy', choices=('safe', 'livepatch'), default='livepatch',
-                         help='admission profile of the load: safe enforces the static sleepable, '
-                              'lock/refcount pairing and field-write allowlist checks (verified tier only); '
-                              'livepatch keeps the existing publication behavior')
+    policy = command.add_mutually_exclusive_group()
+    # Keep the default on the opposite flag so explicit livepatch selections
+    # still count as conflicting arguments on Python 3.12.
+    policy.add_argument('--safe', dest='policy', action='store_const', const='safe', default='livepatch',
+                        help='equivalent to --policy safe')
+    policy.add_argument('--livepatch', dest='policy', action='store_const', const='livepatch',
+                        help='equivalent to --policy livepatch (default)')
+    policy.add_argument('--policy', choices=('safe', 'livepatch'),
+                        help='admission profile of the load: safe enforces the static sleepable, '
+                             'lock/refcount pairing and field-write allowlist checks (verified tier only); '
+                             'livepatch keeps the existing publication behavior')
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
-    command.add_argument('--catalog', type=Path)
+    command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
     command.set_defaults(handler=listing)
     command = commands.add_parser('rollback', help='detach a publication, restoring the original')
     command.add_argument('publication', nargs='?', help='publication ID; defaults to the most recent')
