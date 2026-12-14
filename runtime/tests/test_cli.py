@@ -77,13 +77,23 @@ def test_publish_image_dry_run_checks_the_plan_on_the_host(tmp_path, capsys):
 
 
 def serve(bundle, *requests):
-    import subprocess, sys
-    lines = ''.join(json.dumps(request)+'\n' for request in requests)
-    server = subprocess.run([sys.executable, '-c', 'import sys\nfrom runtime.cli import main\nsys.exit(main())',
-                             '--bundle', str(bundle), 'mcp', '--state', str(bundle.parent/'state')],
-                            input=lines, capture_output=True, text=True, check=True,
-                            cwd=Path(__file__).resolve().parents[2])
-    return [json.loads(line) for line in server.stdout.splitlines()]
+    import select, subprocess, sys
+    command = [sys.executable, '-c', 'import sys\nfrom runtime.cli import main\nsys.exit(main())',
+               '--bundle', str(bundle), 'mcp', '--state', str(bundle.parent/'state')]
+    replies = []
+    with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                          cwd=Path(__file__).resolve().parents[2]) as server:
+        for request in requests:
+            line = request if isinstance(request, str) else json.dumps(request)
+            server.stdin.write(line+'\n')
+            server.stdin.flush()
+            if isinstance(request, dict) and 'id' not in request:
+                continue  # notification
+            assert select.select([server.stdout], [], [], 5)[0], f'no reply to {line}'
+            replies.append(json.loads(server.stdout.readline()))
+        assert not server.communicate(timeout=5)[0]
+    assert server.returncode == 0
+    return replies
 
 
 def test_mcp_tools_return_the_subcommand_json(tmp_path):
@@ -99,8 +109,10 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
         dict(jsonrpc='2.0', id=4, method='tools/call', params=call),
         dict(jsonrpc='2.0', id=5, method='tools/call', params=dict(name='vm', arguments={})),
         dict(jsonrpc='2.0', id=6, method='tools/call', params=dict(name=['fetch'])),
-        [1])
-    assert [reply['id'] for reply in replies] == [1, 2, 3, 4, 5, 6, None]
+        [1], '{', dict(jsonrpc='2.0', id=7, method='ping'))
+    assert [reply['id'] for reply in replies] == [1, 2, 3, 4, 5, 6, None, None, 7]
+    assert replies[7]['error']['code'] == -32700
+    assert replies[8]['result'] == {}
     assert replies[0]['result']['protocolVersion'] == '2025-06-18'
     assert [tool['name'] for tool in replies[1]['result']['tools']] == [
         'fetch', 'component_build', 'publish', 'list', 'rollback']
