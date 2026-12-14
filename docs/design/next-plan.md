@@ -40,12 +40,18 @@ with the kernel verifier serving as the sole safety trust anchor:
    to kernel/operator policy definitions (or statically verified private
    ownership), so a submitted component cannot grant itself write access to
    arbitrary shared fields under `safe`.
+   The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
+   field grants and buffer requirements across forwarding calls.
 5. **B2 lock, RCU, and refcount pairing plus loop/downcast boundaries.**
    Extend `safe`-mode pairing beyond basic locks to cover RCU read-side
    sections, inherited-lock non-release, and reference counts. Constrain
    `protocol-loop` termination assumptions and `container_of` downcasts via
    explicit ops-table / subsystem entry contracts rather than unconstrained
    compiler annotations.
+   The [B2 proof](../../formal/Instances/EBPFOS/SafeFrames.lean) covers
+   non-transferring frames. The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
+   derives the instruction bound for a counted poll and isolates the
+   producer progress assumption needed by an unbounded poll.
 6. **Real-bug negative corpus and KVM regression matrix.**
    Maintain reproducible KVM positive and negative test suites covering
    real Linux defect patterns (sleep-in-atomic, lock leak, double acquire,
