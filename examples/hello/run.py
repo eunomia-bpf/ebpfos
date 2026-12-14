@@ -64,22 +64,19 @@ def invoke(name, **arguments):
 
 
 parser = argparse.ArgumentParser(description='Exercise one getpgid change inside a guest cgroup.')
-mode = parser.add_mutually_exclusive_group()
-mode.add_argument('--mcp', choices=('safe', 'livepatch'), help='publish the prepared component through MCP')
-mode.add_argument('--edit', type=int, metavar='VALUE', help='rebuild for VALUE and publish with --safe')
+parser.add_argument('--mcp', choices=('safe', 'livepatch'), help='use MCP for publication and any edit build')
+parser.add_argument('--edit', type=int, metavar='VALUE', help='rebuild for VALUE and use safe policy by default')
 parser.add_argument('--library', help='path to the matching guest component library')
 args = parser.parse_args()
 
 server = None
-component = Path('syscall.component')
+catalog = 'syscall.component'
+component = Path(catalog)
 results = Path('/output')
 if args.edit is not None:
     work = Path(tempfile.mkdtemp(prefix=f'edit-{args.edit}-'))
     results = results/work.name
-    built = command('component', 'build', 'syscall.c:__x64_sys_getpgid',
-                    '--catalog', str(component), '--btf', '/sys/kernel/btf/vmlinux',
-                    f'--cflag=-DHELLO_RESULT={args.edit}', '--out', str(work/'edited.component'))
-    component = Path(built['component'])
+    component = work/'edited.component'
 elif args.mcp:
     results = results/args.mcp
 if args.mcp or args.edit is not None:
@@ -113,6 +110,17 @@ def sample(phase):
 
 try:
     (group/'cgroup.procs').write_text(str(worker.pid))
+    if args.edit is not None:
+        target = 'syscall.c:__x64_sys_getpgid'
+        btf = '/sys/kernel/btf/vmlinux'
+        flag = f'-DHELLO_RESULT={args.edit}'
+        if args.mcp:
+            built = invoke('component_build', target=target, catalog=catalog,
+                           btf=btf, cflag=[flag], out=str(component))
+        else:
+            built = command('component', 'build', target, '--catalog', catalog,
+                            '--btf', btf, '--cflag='+flag, '--out', str(component))
+        component = Path(built['component'])
     original = sample('original')
     assert original['inside'] >= 0 and original['outside'] >= 0
     if args.mcp:
@@ -133,7 +141,7 @@ try:
             assert publication['policy'] == (args.mcp or 'safe'), publication
             assert publication['tier'] in ('verified', None), publication
             assert publication['entry_tiers'] == {'__x64_sys_getpgid': publication['tier']}
-        if args.mcp:
+        if args.mcp and args.edit is None:
             # A missing value in a supplied handle must leave the publication attached.
             rpc('tools/call', name='rollback', arguments=dict(publication=None), expected_error=-32602)
         listing = listings(publication)
