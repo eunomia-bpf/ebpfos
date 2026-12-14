@@ -148,6 +148,10 @@ Standalone verifier work is indexed by [verifier/README.md](../verifier/README.m
 | Persistent edit loop | `tools/aot/tree.mk`, `tree.py`, `units.mk`, `lower_unit.py` | Alias the sole kernel submodule; select a retained image's kernel after its restoration marker; use Kbuild and the same unit pipeline for make and bounded parallel diagnostic cohorts, with parallelism bounded by available memory. |
 | Formal model | `formal/`; `Core/Transfer.lean`, `Core/X86Program.lean`, `Core/X86Immediate.lean`, `Core/X86Control.lean`, `Core/X86Load.lean`, `Core/X86Store.lean`, `Core/NativeCells.lean`, `Core/ScheduledSelection.lean`, `Core/ThreadScheduling.lean`, `Core/InterleavedCalls.lean`, `Instances/EBPFOS/InterleavedCalls.lean`, `Instances/EBPFOS/NativeRefinement.lean`, `Instances/EBPFOS/ImmediateJIT.lean`, `Instances/EBPFOS/ExitJIT.lean`, `Instances/EBPFOS/NativeFrameJIT.lean`, `Instances/EBPFOS/TypedFields.lean`, `Instances/EBPFOS/BufferedStores.lean`, `Instances/EBPFOS/FieldProgram.lean`, `Instances/EBPFOS/FieldJIT.lean` | Lean models/source instances for typed fields/calls, allocator roots, captured choices, TSO regions/publication, saved ABI frames and logical-thread scheduling. Shared fetched-byte x86 codecs, finite aligned cells and existing TSO queues connect decoded LOAD/STORE effects, forwarding/commit and conditional pointer certificates. The existing TSORegions lens now embeds finite memory/queues into Nat-indexed typed cells with explicit scalar padding; source STORE actions derive both live/fixed selector steps and finite shared type preservation. Fetched LOADs derive full source-register updates, original field/selector steps, saved thread contexts and captured migration while preserving physical CPU FIFOs. STORE scheduling and migration compose with original silent flush executions over any old finite FIFO prefix, retaining the issued value, captured metadata and typed states. Mixed field programs derive every fetch from one initial contiguous image and code/data separation. Original buffered/write guarantees protect code bytes under arbitrary modeled TSO environment interleavings. CPU-indexed native contexts share ONE physical FIFO machine; arbitrary CPUs execute field instructions with finite/infinite whole source register/control/shared-state refinement, per-CPU byte positions and typed states under explicit image/writer/address assumptions. Context migration reuses the existing scheduler swap while physical queues remain fixed; logical-thread continuations and finite/infinite captured live/fixed traces follow the same whole native execution with unchanged captured metadata. FieldJIT reuses the shared codec for source signed16 disp8/disp32 selection; original raw79/7b certificates derive native address/writer facts and erase into those globally scheduled proofs. Ordinary/native-frame returns and explicit finite native/eBPF retirement bridges remain separate from uninstantiated real LLVM/JIT/hardware contracts. Its design and paper have their own owners. |
 
+[`SafeFrames.lean`](../formal/Instances/EBPFOS/SafeFrames.lean) proves
+that a callee preserves borrowed tokens and returns without local lock,
+RCU or reference leaks under the B2 balance check.
+
 [`SafeCalls.lean`](../formal/Instances/EBPFOS/SafeCalls.lean) connects resolved
 call targets and kernel permissions to the existing context and return-stack
 proofs in `Core/ContextTyping.lean`.
@@ -162,6 +166,11 @@ instruction codec and whole-source-image split/fetch proofs. The existing
 them to the same native machine, and derives their relation to actual saved
 logical-thread PCs through original data steps, context migration and infinite
 captured executions. Initial LLVM/ELF/native image binding remains explicit.
+
+[`SafeFields.lean`](../formal/Instances/EBPFOS/SafeFields.lean) connects
+per-call buffer checks and operator grants to the byte effects of the
+certified field reader and writer.
+
 `Core/X86Control.lean` supplies direct e8rel32 bytes; the existing physical
 `Core/X86Store.lean` relation includes CALL's original FIFO store and RET's
 forwarded stack read. Its immediate and flushed return proofs preserve actual

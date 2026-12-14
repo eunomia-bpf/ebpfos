@@ -94,7 +94,7 @@ struct task_struct {
 } __attribute__((preserve_access_index));
 
 #if CASE == 29
-__attribute__((btf_decl_tag(PARENT_READ_TAG)))
+__attribute__((btf_decl_tag(READ_TAG)))
 #endif
 SEC("kprobe/finish_task_switch") int policy_read(void *ctx)
 {
@@ -103,6 +103,48 @@ SEC("kprobe/finish_task_switch") int policy_read(void *ctx)
  if (!parent)
   return 0;
  return parent->pid;
+}
+#elif CASE >= 30 && CASE <= 37
+/* Both callers pass a valid pointer. The global body must still check
+ * its nullable argument, even when the object type is trusted.
+ */
+#if CASE >= 34
+struct task_struct {
+ int pid;
+} __attribute__((preserve_access_index));
+#endif
+
+#if CASE == 31 || CASE == 35
+__attribute__((btf_decl_tag("caller-validated")))
+#elif CASE == 32 || CASE == 36
+__attribute__((btf_decl_tag(READ_TAG)))
+#endif
+#if CASE >= 34
+__noinline int read_optional(struct task_struct *ptr __arg_trusted __arg_nullable)
+#else
+__noinline int read_optional(__u32 *ptr)
+#endif
+{
+#if CASE == 33 || CASE == 37
+ if (!ptr)
+  return 0;
+#endif
+#if CASE >= 34
+ return ptr->pid;
+#else
+ return *ptr;
+#endif
+}
+
+SEC("kprobe/finish_task_switch") int policy_optional(void *ctx)
+{
+#if CASE >= 34
+ return read_optional(bpf_get_current_task_btf());
+#else
+ __u32 value = 1;
+
+ return read_optional(&value);
+#endif
 }
 #elif CASE == 21
 /* Walking real_parent outside RCU does not preserve the helper's trust. */

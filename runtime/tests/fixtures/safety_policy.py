@@ -1,4 +1,4 @@
-"""Compile, load and record paired policy fixtures without executing them."""
+"""Collect paired admission records and run explicit positive controls separately."""
 import csv
 import errno
 import gzip
@@ -33,12 +33,11 @@ def build_driver(tmp_path, run):
     return driver, includes
 
 
-def parent_read_tag(path):
-    """Match the sole word load of pid to its source coordinate."""
+def read_tag(path, hook):
+    """Match the sole word load to its source coordinate."""
     from tools.aot.elf import ELF, btf_extensions
 
     sections = {s.name: s.data for s in ELF(path, machine=247).sections}
-    hook = 'kprobe/finish_task_switch'
     ext = btf_extensions(sections['.BTF.ext'], sections['.BTF'])
     (_, filename, _, coordinate), = [
         record for kind, section, records in ext
@@ -51,12 +50,16 @@ def build_fixtures(tmp_path, run, cases):
     driver, includes = build_driver(tmp_path, run)
     files = {'driver': driver}
     # Compile the annotated control after its reference object.
-    for name in sorted(cases, key=lambda key: key == 'parent_read_tagged'):
+    sources = {'parent_read_tagged': ('parent_read.o', 'kprobe/finish_task_switch'),
+               'optional_tagged': ('optional.o', '.text'),
+               'task_tagged': ('task.o', '.text')}
+    for name in sorted(cases, key=lambda key: key in sources):
         case, _, _ = cases[name]
         flags = []
-        if name == 'parent_read_tagged':
-            tag = parent_read_tag(files['parent_read.o'])
-            flags.append('-DPARENT_READ_TAG=' + json.dumps(tag))
+        if name in sources:
+            reference, section = sources[name]
+            tag = read_tag(files[reference], section)
+            flags.append('-DREAD_TAG=' + json.dumps(tag))
         obj = tmp_path/f'{name}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks',
              *includes, f'-DCASE={case}', *flags, '-c', ROOT/'runtime/tests/safety_policy_entry.c',
@@ -100,6 +103,56 @@ def _record_commands(record):
         assert result.returncode == 0, commands[-1]
 
     return run
+
+
+def loop_declarations(obj):
+    """Keep every loop tag and require attachment to a whole function."""
+    from tools.aot.elf import btf_types
+    from tools.eval.whole_image.subprograms import source_name
+
+    types = btf_types(obj)
+    tags = []
+    for tag in types.values():
+        if tag['kind'] != 17 or not tag['name'].startswith('loop:'):
+            continue
+        target = types[tag['target']]
+        assert target['kind'] == 12 and tag['payload'] == b'\xff' * 4, (obj, tag)
+        tags.append((source_name(target['name']), tag['name']))
+    return sorted(tags)
+
+
+def check_loop_progress(row, log, *, bounded, progress):
+    """Check both the verdict and the use of a protocol progress assumption."""
+    rejected = not bounded and not progress
+    expected = ('0', '-22') if rejected else ('1', '0')
+    assert (row['loaded'], row['error']) == expected, (row, log[-800:])
+    assert ('infinite loop detected' in log) == rejected, (row, log[-800:])
+    assert ('kernel protocol loop state covered' in log) == progress, (row, log[-800:])
+    assert ('relies on verifier option E;' in log) == progress, (row, log[-800:])
+
+
+def check_inode_argument(log, callee, *, nullable):
+    """Follow the acquired inode through the last call in the verification trace."""
+    # The earlier liveness dump also contains call instructions.
+    trace = log.split('\n0: ', 1)[-1]
+    call = f'call {callee}#'
+    assert trace.count(call) == 1 + (callee == 'igrab'), trace[-1200:]
+    before, _, after = trace.rpartition(call)
+    _, acquired, result = before.partition('call igrab#')
+    assert acquired and 'R0=untrusted_ptr_or_null_inode(' in result, trace[-1200:]
+    kind = 'untrusted_ptr_or_null_inode' if nullable else 'untrusted_ptr_inode'
+    assert f'R1={kind}(' in result, trace[-1200:]
+    return after
+
+
+def contract_modes(request, tmp_path, directory, objects):
+    """Load the same objects twice, varying only the component flag."""
+    image, output, run = profile_inputs(request, directory)
+    driver, _ = build_driver(tmp_path, run)
+    files = {**objects, 'driver': driver}
+    names = [name.removesuffix('.o') for name in objects]
+    for label, component in [('loads', True), ('ordinary', False)]:
+        yield load_objects(tmp_path, image, output, files, names, label, component=component)
 
 
 def build_contract_objects(tmp_path_factory, pytestconfig, directory, source, cases):
@@ -209,3 +262,74 @@ def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_con
                 records[name] = (row, read(f'{policy}-{name}.verifier'))
         profiles[policy] = records
     return profiles
+
+
+def load_objects(tmp_path, image, output, files, names, label, *, component):
+    '''Load only the selected objects under both policies, without executing them.'''
+    selected = {f'{name}.o': files[f'{name}.o'] for name in names}
+    selected['driver'] = files['driver']
+    groups = [('', '' if component else ' --plain', list(names))]
+    return _load_profiles(tmp_path/label, image, output, selected, groups, label,
+                          trusted_control=False)
+
+
+def check_readonly_arguments(tmp_path, output, image, files, positive, refusals, *,
+                             livepatch=(), plain_only=(), load_only=None):
+    """Check each compiled case under both policies before running the native controls."""
+    load_only = load_only or {}
+    assert positive.keys().isdisjoint(refusals)
+    assert load_only.keys().isdisjoint(positive.keys() | refusals.keys())
+    cases = {f'case-{i}': i for i in [*positive, *refusals, *load_only]}
+    assert set(cases) == {name[:-2] for name in files if name.startswith('case-')}
+    driver, _ = build_driver(tmp_path, _record_commands(output/'driver.json'))
+    inputs = dict(files, driver=driver)
+    for mode in ('plain', 'component'):
+        profiles = load_objects(tmp_path, image, output, inputs, cases, mode,
+                                component=mode == 'component')
+        for policy, records in profiles.items():
+            for name, (row, log) in records.items():
+                case = cases[name]
+                reject = (case in refusals if policy == 'safe' else
+                          case in livepatch or (mode == 'plain' and case in plain_only))
+                detail = (mode, policy, name, row, log[-1200:])
+                if not reject:
+                    assert row['loaded'] == '1' and row['error'] == '0', detail
+                    if case in load_only:
+                        load_only[case](log)
+                    continue
+                code, *messages = refusals[case]
+                assert row['loaded'] == '0' and int(row['error']) == code, detail
+                for message in messages:
+                    assert any(line.endswith(message) for line in log.splitlines()), detail
+
+    results = {f'case-{i}': value for i, value in positive.items()}
+    check_readonly_execution(tmp_path, output, image, inputs, results)
+
+
+def check_readonly_execution(tmp_path, output, image, files, results):
+    # An accepted load alone must never select a program for execution.
+    objects = [f'{name}.o' for name in results]
+    inputs = {name: files[name] for name in ['driver', *objects]}
+    args = ' '.join('/' + obj for obj in objects)
+    profiles = {'safe': '--safe', 'livepatch': '',
+                'safe-plain': '--safe --plain', 'livepatch-plain': '--plain'}
+    launch = 'set -e\n'
+    for label, flags in profiles.items():
+        launch += (f'/driver {flags} --execute --iterations 1 {args}'
+                   f' > /output/{label}.csv 2> /output/{label}.log\n')
+        for index, name in enumerate(results):
+            launch += (f'mv /output/run-{index}.csv /output/{label}-{name}.csv\n'
+                       f'mv /output/control-{index}.verifier /output/{label}-{name}.verifier\n')
+    guest(tmp_path/'execution', output, Path(image).resolve(), inputs, launch, 'execution',
+          memory_mib=2048, timeout_seconds=240, retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output/'execution'/(name+'.gz')).read_bytes()).decode()
+
+    assert read('launch.rc').strip() == '0', read('kernel.log')[-2000:]
+    for label in profiles:
+        rows = list(csv.DictReader(io.StringIO(read(label+'.csv'))))
+        for row, (name, value) in zip(rows, results.items(), strict=True):
+            assert row == {'object': f'/{name}.o', 'loaded': '1', 'error': '0', 'runs': '1'}, row
+            values = list(csv.DictReader(io.StringIO(read(f'{label}-{name}.csv'))))
+            assert values == [{'input': '0', 'result': str(value)}], (label, name, values)
