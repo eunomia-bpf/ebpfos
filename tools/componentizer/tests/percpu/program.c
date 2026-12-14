@@ -38,8 +38,13 @@ SEC("syscall") int joined(void *ctx)
 		index = (long)cpu;
 #endif
 	unsigned long offset = __per_cpu_offset[index];
-	volatile int *number = (void *)((unsigned long)&cpu_number + offset);
-#ifdef UNCHECKED
+	unsigned long address = (unsigned long)&cpu_number + offset;
+#ifdef INTEGER_GUARD
+	if (!address)
+		return -1;
+#endif
+	volatile int *number = (void *)address;
+#if defined(UNCHECKED) || defined(INTEGER_GUARD)
 	return *number;
 #else
 	return number ? *number : -1;
