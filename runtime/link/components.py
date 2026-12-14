@@ -40,15 +40,24 @@ def iter_components(path):
     """Read one catalog component at a time, including compressed image catalogs."""
     path = Path(path)
     opener = gzip.open if path.suffix == '.gz' else open
-    decoder = json.JSONDecoder(object_hook=_catalog_object)
+    # The CLI streams rows. Interning every member for sharing across a
+    # retained whole-image catalog would walk each streamed row a second time.
+    decoder = json.JSONDecoder()
     with opener(path, 'rt', encoding='utf-8') as stream:
         buffer = ''
         ended = False
-        def fill():
+        def fill(*, in_object=False):
             nonlocal buffer, ended
-            chunk = stream.read(65536)
-            ended = not chunk
-            buffer += chunk
+            chunks = [buffer]
+            while not ended:
+                chunk = stream.read(65536)
+                ended = not chunk
+                chunks.append(chunk)
+                # An incomplete object needs a closing brace. A brace in a
+                # string or nested object only triggers another decode attempt.
+                if not in_object or '}' in chunk:
+                    break
+            buffer = ''.join(chunks)
         def whitespace():
             nonlocal buffer
             buffer = buffer.lstrip()
@@ -70,7 +79,7 @@ def iter_components(path):
                 except json.JSONDecodeError:
                     if ended:
                         raise
-                    fill()
+                    fill(in_object=buffer.startswith('{'))
                 else:
                     buffer = buffer[end:]
                     return item

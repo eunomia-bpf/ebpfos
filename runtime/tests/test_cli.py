@@ -45,7 +45,10 @@ def test_fetch_preserves_destination_boundary(tmp_path,kind):
 
 
 def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch):
-    rows = [dict(id='one',members=['left','right'],entry_points=['left'],source='x'*90000),
+    # Include several chunks without a closing brace, then a quoted brace
+    # and a nested object before the end of the first component.
+    rows = [dict(id='one', members=['left','right'], entry_points=['left'],
+                 source='x'*300000+'}"'+'y'*90000, detail=dict(line=1), tail='z'*90000),
             dict(id='two',members=['third'],entry_points=['third'],source='braces ] } and quote \"')]
     path = tmp_path/'catalog.json.gz'
     path.write_bytes(gzip.compress(json.dumps(dict(image='frozen',components=rows)).encode()))
@@ -57,6 +60,9 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     assert json.loads(capsys.readouterr().out) == rows[:1]
     assert main(['list', '--catalog', str(partial), '--limit', '1', '--summary']) == 0
     assert json.loads(capsys.readouterr().out) == [dict(id='one', entry_points=['left'])]
+    partial.write_text('{"components":['+json.dumps(rows[0])[:-1])
+    with pytest.raises(json.JSONDecodeError):
+        next(iter_components(partial))
     assert main(['list', '--catalog', str(path), '--entry', 'right']) == 0
     assert json.loads(capsys.readouterr().out) == []  # private member
     for flags in (['--summary'], ['--limit', '1'], ['--catalog', str(path), '--limit', '0'],
