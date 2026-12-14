@@ -48,8 +48,15 @@ def test_safety_policy_regressions(request, tmp_path):
             log = logs[policy][name]
             caller, marker, body = log.partition('Validating access_word()')
             assert marker and "('access_word') is global and assumed valid" in caller, log[-1000:]
+            # Check the declared permission even when livepatch allows the store.
+            kind = 'mem' if name == 'writable_store' else 'rdonly_mem'
+            _, argument, verdict = body.partition(f'R1={kind}(sz=8)')
+            assert argument, (policy, name, body[-800:])
             if policy == 'safe' and name == 'readonly_store':
-                assert 'cannot write into' in body, body[-800:]
+                assert 'R1 cannot write into rdonly_mem' in verdict, verdict[-800:]
+            else:
+                success = "('access_word') is safe for any args that match its prototype"
+                assert success in verdict, (policy, name, verdict[-800:])
     common = {
         'b2_rcu_unlock': 'unmatched rcu read unlock',
         'b2_rcu_leak': 'bpf_rcu_read_lock-ed region',
