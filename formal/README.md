@@ -62,7 +62,7 @@ Progress (2026-10-28):
 | 3 | Defined: source write authority, observation-preserving shared-effect independence, coexistence certificates, fixed object bindings, operation-boundary publication, dependency snapshots and quiescent code retirement. `WellFormed` is an initial invariant, not a step premise. |
 | 4 | Proved: core preservation, scope isolation, finite and infinite soundness, write confinement; layout soundness for bijective address changes at a quiescent epoch, direct relocated loads/stores, and exact inverse migration. |
 | 5 | Proved: exact patch rollback; accumulator recovery across arbitrary independent foreign steps; scoped registry preservation, dependency ordering, fixed resolution throughout an installation episode and refusal of stale preparation; joint thread/registry soundness. |
-| 6 | Implemented: [rule/check map](Instances/EBPFOS/README.md) with current code and unmet obligations; a checked tenant-scoped shared-memory plugin instance and unsafe-switch counterexample; GitHub workflow running `lake build --wfail`. CI has not yet been observed running. |
+| 6 | The [rule/check map](Instances/EBPFOS/README.md) lists current checks and unmet obligations. Examples include a tenant-scoped shared-memory plugin, an unsafe switch and the safe call boundary. The [formal workflow](../.github/workflows/formal.yml) runs `lake build --wfail`. |
 
 `Step` deliberately allows unsafe switches. `AdmissibleStep` restricts
 that relation; the reference machine resolves from a snapshot
