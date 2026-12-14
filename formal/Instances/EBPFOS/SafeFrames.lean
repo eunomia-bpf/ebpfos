@@ -1,0 +1,440 @@
+import Instances.EBPFOS.SafeCalls
+
+/-! Frame ownership for the non-transferring safe profile. Each acquisition
+has its own token, including nested RCU readers and references to one object.
+Pairing operations are explicit primitives. Opaque calls must preserve the
+held vector at their boundary, with their internals outside this proof. -/
+namespace Replacement.EBPFOS.SafeCalls.B2
+
+open ContextTyping
+
+/-- Context typing permits declared transfers. B2 requires a frame to
+return exactly its entry tokens, even when the caller would accept a leak. -/
+def balanced (p : Program) : Bool :=
+  p.functions.all fun f => f.before.held == f.after.held
+
+def Keeps (before now : ContextTyping.State) : Prop :=
+  ∀ i, owns before i = true → owns now i = true
+
+/-- Count distinct held tokens of one kind, not just distinct objects. -/
+def depth (p : Program) (s : ContextTyping.State) (kind : ResourceKind) : Nat :=
+  (List.range p.resources.length).countP fun i => resourceIs p.resources i kind && owns s i
+
+theorem depth_mono {a b : ContextTyping.State} (kept : Keeps a b)
+    (p : Program) (kind : ResourceKind) : depth p a kind ≤ depth p b kind := by
+  apply List.countP_mono_left
+  intro i _ hit
+  obtain ⟨ofKind, held⟩ := Bool.and_eq_true_iff.mp hit
+  exact Bool.and_eq_true_iff.mpr ⟨ofKind, kept i held⟩
+
+variable {p : Program} {b : Boundary} {m u : Machine}
+  {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+
+private theorem same_tokens (balance : balanced p = true) {id : Nat} {f : ContextTyping.Function}
+    (fn : p.functions[id]? = some f) : f.before.held = f.after.held :=
+  beq_iff_eq.mp (List.all_eq_true.mp balance f (lookup_member fn))
+
+private theorem width {rs s} (valid : validState rs s = true) :
+    s.held.length = rs.length := by
+  simp only [validState, Bool.and_eq_true, beq_iff_eq] at valid
+  exact valid.1.1
+
+/-- Equal boundaries turn the core intersection check into protection of
+every entry token. Valid state widths rule out truncation by zip. -/
+theorem entry_kept (checked : check p = true) (balance : balanced p = true)
+    (typed : Typed p m) {n : Node} {f : ContextTyping.Function}
+    (found : p.nodes[m.pc]? = some n) (fn : p.functions[n.owner]? = some f) :
+    Keeps f.before m.state := by
+  have guard := checked_inherited_token_continuity checked typed found fn
+  have start := checked_function checked fn
+  simp only [functionOK, Bool.and_eq_true] at start
+  have before := width start.1.1.1.1
+  obtain ⟨⟨current, atPC, state⟩, _⟩ := typed
+  have now := width (Bool.and_eq_true_iff.mp (checked_node checked atPC)).1
+  rw [← state] at now
+  unfold inherited at guard
+  rw [← same_tokens balance fn] at guard
+  intro i held
+  have token : f.before.held[i]? = some true := by
+    cases h : f.before.held[i]? with
+    | none => simp [owns, h] at held
+    | some v => exact congrArg some (by simpa [owns, h] using held)
+  obtain ⟨lt, bit⟩ := List.getElem?_eq_some_iff.mp token
+  have valid : i < m.state.held.length := by omega
+  have bound : i < ((f.before.held.zip f.before.held).zip m.state.held).length := by
+    simp only [List.length_zip]
+    omega
+  have keep := List.all_eq_true.mp guard _ (List.getElem_mem bound)
+  simpa [List.getElem_zip, bit, owns, List.getElem?_eq_getElem valid] using keep
+
+/-- Every suspended caller's continuation records the tokens held at
+the call, by frame typing and balance. Protection composes down the stack. -/
+def Saved (p : Program) (stack : List Frame) (s : ContextTyping.State) : Prop :=
+  ∀ frame ∈ stack, ∀ n, p.nodes[frame.resume]? = some n → Keeps n.before s
+
+private theorem saved_kept (checked : check p = true) (balance : balanced p = true)
+    {pc s stack} (typed : Typed p ⟨pc, s, stack⟩) (here : Located p b pc stack) :
+    Saved p stack s := by
+  induction stack generalizing pc s with
+  | nil => simp [Saved]
+  | cons frame rest ih =>
+    obtain ⟨current, found, _, chain⟩ := here
+    obtain ⟨owner, caller⟩ := chain
+    obtain ⟨f, resume, fn, lookup, state⟩ := typed.2 frame (by simp)
+    have keep : Keeps resume.before s := by
+      have held := entry_kept checked balance typed found (owner.symm ▸ fn :
+        p.functions[current.owner]? = some f)
+      intro i h
+      apply held i
+      simpa [owns, state, same_tokens balance fn] using h
+    have tail : Typed p ⟨frame.resume, resume.before, rest⟩ :=
+      ⟨⟨resume, lookup, rfl⟩, fun fr mem => typed.2 fr (List.mem_cons_of_mem _ mem)⟩
+    intro fr member n atPC
+    rcases List.mem_cons.mp member with rfl | old
+    · have eq := Option.some.inj (atPC.symm.trans lookup)
+      exact eq.symm ▸ keep
+    · have older := ih tail caller fr old n atPC
+      exact fun i h => keep i (older i h)
+
+theorem reached_frames (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    (typed : Typed p m) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    ∀ frame ∈ u.stack, ∃ f caller,
+      p.functions[frame.callee]? = some f ∧ p.nodes[frame.resume]? = some caller ∧
+      caller.before.held = f.before.held ∧ Keeps caller.before u.state ∧
+      ∀ kind, depth p caller.before kind ≤ depth p u.state kind := by
+  have current := checked_execution checked effects typed run
+  have saved := saved_kept checked balance current (execution_located checked safe here run)
+  intro frame member
+  obtain ⟨f, caller, fn, lookup, state⟩ := current.2 frame member
+  have keep := saved frame member caller lookup
+  exact ⟨f, caller, fn, lookup, by rw [state, same_tokens balance fn], keep, depth_mono keep p⟩
+
+private theorem release_clears (s : ContextTyping.State) (token : Nat) :
+    owns (ContextTyping.execute s (.release token)) token = false := by
+  cases bit : s.held[token]? <;>
+    simp [owns, ContextTyping.execute, List.getElem?_set_self', bit]
+
+/-- Moving the released index to the front isolates the one bit that
+changes. The remaining indices do not contain it a second time. -/
+theorem depth_after_release {s : ContextTyping.State} {token : Nat} (held : owns s token = true)
+    (p : Program) (kind : ResourceKind) :
+    depth p s kind = depth p (ContextTyping.execute s (.release token)) kind +
+      if resourceIs p.resources token kind then 1 else 0 := by
+  by_cases bound : token < p.resources.length
+  · have move := List.perm_cons_erase (List.mem_range.mpr bound)
+    unfold depth
+    rw [move.countP_eq, move.countP_eq (fun i => resourceIs p.resources i kind &&
+      owns (ContextTyping.execute s (.release token)) i), List.countP_cons, List.countP_cons]
+    simp only [held, release_clears, Bool.and_true, Bool.and_false,
+      Bool.false_eq_true,
+      ↓reduceIte, Nat.add_zero]
+    apply congrArg (· + _)
+    apply List.countP_congr
+    intro i member
+    have ne := (List.nodup_range.mem_erase_iff.mp member).1
+    simp [owns, ContextTyping.execute, List.getElem?_set_ne ne.symm]
+  · have missing : p.resources[token]? = none := List.getElem?_eq_none (Nat.le_of_not_lt bound)
+    simp only [resourceIs, missing, Option.any_none, Bool.false_eq_true, ↓reduceIte, Nat.add_zero]
+    apply List.countP_congr
+    intro i member
+    have ne : token ≠ i := by
+      rintro rfl
+      exact bound (List.mem_range.mp member)
+    simp [owns, ContextTyping.execute, List.getElem?_set_ne ne]
+
+/-- A release is a real step. Typing the successor protects both the
+current frame's inherited tokens and every suspended caller's tokens. -/
+private theorem release_keeps (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    (typed : Typed p m) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} {token next} (found : p.nodes[u.pc]? = some n)
+    (action : n.action = .primitive (.release token) next) :
+    owns u.state token = true ∧
+    (∀ f, p.functions[n.owner]? = some f →
+      Keeps f.before (ContextTyping.execute u.state (.release token))) ∧
+    Saved p u.stack (ContextTyping.execute u.state (.release token)) := by
+  have atCall := checked_execution checked effects typed run
+  have allowed := checked_primitive_obligations checked atCall found action
+  have step : ContextTyping.Step p native u
+      ⟨next, ContextTyping.execute u.state (.release token), u.stack⟩ := .primitive found action
+  have after := checked_step checked effects atCall step
+  have saved := saved_kept checked balance after
+    (step_located checked safe (execution_located checked safe here run) step)
+  refine ⟨(Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp allowed).1).1, ?_, saved⟩
+  intro f fn
+  obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+  have cont := (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+  obtain ⟨dest, lookup, _⟩ := continues_sound cont
+  have same : dest.owner = n.owner := by
+    simp [continues, lookup] at cont
+    exact cont.1
+  exact entry_kept checked balance after lookup (same.symm ▸ fn)
+
+theorem release_local (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    (typed : Typed p m) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} {token next} (found : p.nodes[u.pc]? = some n)
+    (action : n.action = .primitive (.release token) next) :
+    owns u.state token = true ∧
+    (∀ f, p.functions[n.owner]? = some f → owns f.before token = false) ∧
+    ∀ frame ∈ u.stack, ∀ caller, p.nodes[frame.resume]? = some caller →
+      owns caller.before token = false := by
+  obtain ⟨held, current, saved⟩ :=
+    release_keeps checked balance safe effects typed here run found action
+  have absent (s) (keep : Keeps s (ContextTyping.execute u.state (.release token))) :
+      owns s token = false := by
+    cases h : owns s token with
+    | false => rfl
+    | true =>
+      have remains := keep token h
+      simp [release_clears] at remains
+  exact ⟨held, fun f fn => absent _ (current f fn),
+    fun frame member caller lookup => absent _ (saved frame member caller lookup)⟩
+
+/-- The active depth before a release is strictly above the entry
+depth, including when a callback inherits several nested readers. -/
+theorem release_above_entry (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    (typed : Typed p m) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} {token next} (found : p.nodes[u.pc]? = some n)
+    (action : n.action = .primitive (.release token) next)
+    {kind : ResourceKind} (ofKind : resourceIs p.resources token kind = true) :
+    depth p u.state kind = depth p (ContextTyping.execute u.state (.release token)) kind + 1 ∧
+    (∀ f, p.functions[n.owner]? = some f → depth p f.before kind < depth p u.state kind) ∧
+    ∀ frame ∈ u.stack, ∀ caller, p.nodes[frame.resume]? = some caller →
+      depth p caller.before kind < depth p u.state kind := by
+  obtain ⟨held, current, saved⟩ :=
+    release_keeps checked balance safe effects typed here run found action
+  have delta := depth_after_release held p kind
+  rw [if_pos ofKind] at delta
+  have above (s) (keep : Keeps s (ContextTyping.execute u.state (.release token))) :
+      depth p s kind < depth p u.state kind := by
+    rw [delta]
+    exact Nat.lt_succ_of_le (depth_mono keep p kind)
+  exact ⟨delta, fun f fn => above _ (current f fn),
+    fun frame member caller lookup => above _ (saved frame member caller lookup)⟩
+
+/-- Includes the outermost return. No extra local acquisition can be
+returned, even in exchange for another token of the same kind. -/
+theorem return_exact (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} {f : ContextTyping.Function} (found : p.nodes[u.pc]? = some n)
+    (action : n.action = .ret) (fn : p.functions[n.owner]? = some f) :
+    u.state.held = f.before.held ∧ ∀ kind, depth p u.state kind = depth p f.before kind := by
+  have exit := checked_returns_preserve_obligations checked effects typed run found action fn
+  rw [exit]
+  exact ⟨(same_tokens balance fn).symm, fun kind => by simp [depth, owns, same_tokens balance fn]⟩
+
+/-- A reference to this object exists, regardless of which slot holds it. -/
+def HasRef (p : Program) (s : ContextTyping.State) (object : String) : Prop :=
+  ∃ i, p.resources[i]? = some ⟨object, .reference⟩ ∧ owns s i = true
+
+private theorem primitive_origin {s : ContextTyping.State} {op : Primitive} {object : String}
+    (allowed : permitted p.resources s op = true)
+    (live : HasRef p (ContextTyping.execute s op) object) : HasRef p s object := by
+  obtain ⟨token, ref, now⟩ := live
+  by_cases old : owns s token = true
+  · exact ⟨token, ref, old⟩
+  have basic := (Bool.and_eq_true_iff.mp allowed).1
+  cases op with
+  | acquire t | saveIRQ t | restoreIRQ t | release t =>
+    by_cases eq : t = token
+    · subst t
+      simp [basicPermitted, resourceIs, ref, old] at basic
+    · exact ⟨token, ref, by simpa [owns, ContextTyping.execute, List.getElem?_set_ne eq] using now⟩
+  | getRef t parent =>
+    by_cases eq : t = token
+    · subst t
+      cases src : p.resources[parent]? with
+      | none => simp [basicPermitted, resourceIs, src] at basic
+      | some r =>
+        obtain ⟨name, kind⟩ := r
+        simp [basicPermitted, resourceIs, sameObject, src, ref, old] at basic
+        exact ⟨parent, by rw [src, basic.1.1, basic.1.2], basic.2⟩
+    · exact ⟨token, ref, by simpa [owns, ContextTyping.execute, List.getElem?_set_ne eq] using now⟩
+  | use | sleep | requireIRQ | disableIRQ | enableIRQ => exact ⟨token, ref, now⟩
+
+/-- In the non-transferring profile a retained reference always has a
+same-object predecessor. The statement applies to any finite execution
+suffix, so a different live object cannot revive the last dropped one. -/
+theorem reference_origin (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {object : String} (live : HasRef p u.state object) : HasRef p m.state object := by
+  induction run with
+  | nil => exact live
+  | cons step _ ih =>
+    have later := ih (checked_step checked effects typed step) live
+    cases step with
+    | primitive found action =>
+      exact primitive_origin (checked_primitive_obligations checked typed found action) later
+    | nativeCall found action callee external executed =>
+      obtain ⟨⟨n, lookup, state⟩, _⟩ := typed
+      have same := Option.some.inj (lookup.symm.trans found)
+      have entry := (call_facts (checked_node checked found) action callee).1
+      have before := state.trans (same ▸ entry)
+      have after := effects _ _ _ external before executed
+      obtain ⟨i, ref, bit⟩ := later
+      exact ⟨i, ref, by simpa [owns, before, after, same_tokens balance callee] using bit⟩
+    | call | branch | ret => exact later
+
+/-- The bottom frame's PC is its saved continuation while a callee runs. -/
+private def rootPC : Nat → List Frame → Nat
+  | pc, [] => pc
+  | _, frame :: rest => rootPC frame.resume rest
+
+private def Root (p : Program) (id pc : Nat) (stack : List Frame) : Prop :=
+  ∃ n, p.nodes[rootPC pc stack]? = some n ∧ n.owner = id
+
+private theorem root_continues {id pc stack n next s}
+    (root : Root p id pc stack) (found : p.nodes[pc]? = some n)
+    (cont : continues p n.owner next s = true) : Root p id next stack := by
+  cases stack with
+  | cons => exact root
+  | nil =>
+    obtain ⟨dest, lookup, _⟩ := continues_sound cont
+    have owner : dest.owner = n.owner := by
+      simp [continues, lookup] at cont
+      exact cont.1
+    simp [Root, rootPC, found] at root
+    exact ⟨dest, lookup, owner.trans root⟩
+
+private theorem root_step {id} (checked : check p = true)
+    (root : Root p id m.pc m.stack) (step : ContextTyping.Step p native m u) :
+    Root p id u.pc u.stack := by
+  cases step with
+  | primitive found action =>
+    obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+    exact root_continues root found (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+  | branch found action edge =>
+    obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+    have all := (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+    exact root_continues root found (List.all_eq_true.mp all _ edge)
+  | call found action callee _ | nativeCall found action callee _ _ =>
+    have resume := root_continues root found (call_facts (checked_node checked found) action callee).2
+    exact resume
+  | ret => exact root
+
+private theorem root_location (pc : Nat) (stack : List Frame) :
+    rootPC pc stack = pc ∨ ∃ frame ∈ stack, rootPC pc stack = frame.resume := by
+  induction stack generalizing pc with
+  | nil => exact .inl rfl
+  | cons frame rest ih =>
+    right
+    rcases ih frame.resume with top | ⟨f, mem, bottom⟩
+    · exact ⟨frame, by simp, top⟩
+    · exact ⟨f, List.mem_cons_of_mem _ mem, bottom⟩
+
+/-- Every token borrowed at the outer entry survives while the root
+executes, including time spent in nested calls and after matched returns. -/
+private theorem root_kept (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    (typed : Typed p m) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {id f} (fn : p.functions[id]? = some f) (root : Root p id m.pc m.stack) :
+    Keeps f.before u.state := by
+  have final : Root p id u.pc u.stack := by
+    induction run with
+    | nil => exact root
+    | cons step _ ih =>
+      exact ih (checked_step checked effects typed step) (step_located checked safe here step)
+        (root_step checked root step)
+  obtain ⟨n, found, owner⟩ := final
+  have fn' : p.functions[n.owner]? = some f := owner.symm ▸ fn
+  have current := checked_execution checked effects typed run
+  rcases root_location u.pc u.stack with top | ⟨frame, mem, saved⟩
+  · rw [top] at found
+    exact entry_kept checked balance current found fn'
+  · rw [saved] at found
+    have suspended : Typed p ⟨frame.resume, n.before, []⟩ :=
+      ⟨⟨n, found, rfl⟩, by simp⟩
+    have start := entry_kept checked balance suspended found fn'
+    have keep := saved_kept checked balance current (execution_located checked safe here run)
+    exact fun i h => keep frame mem n found i (start i h)
+
+/-- Counts and token slots can change, but the set of referenced objects
+equals the entry set throughout every checked execution from that entry. -/
+theorem reference_objects (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ u)
+    (object : String) : HasRef p u.state object ↔ HasRef p f.before object := by
+  have before : entry.before = f.before := by
+    simpa [body, found] using (Bool.and_eq_true_iff.mp (checked_function checked fn)).2
+  have typed : Typed p ⟨f.entry, f.before, []⟩ := ⟨⟨entry, found, before.symm⟩, by simp⟩
+  have here : Located p b f.entry [] := ⟨entry, found, owner.symm ▸ tier, trivial⟩
+  have keep := root_kept checked balance safe effects typed here run fn ⟨entry, found, owner⟩
+  refine ⟨reference_origin checked balance effects typed run, ?_⟩
+  rintro ⟨i, ref, held⟩
+  exact ⟨i, ref, keep i held⟩
+
+/- Two RCU tokens, two references to the same object, and a spin lock.
+The second frame can acquire and release its own tokens while borrowing
+the first reader and the original reference. -/
+private def resources : List Resource :=
+  [⟨"rcu", .rcu⟩, ⟨"rcu", .rcu⟩, ⟨"file", .reference⟩,
+   ⟨"file", .reference⟩, ⟨"guard", .spin⟩]
+
+private def held (a b c d e : Bool) : ContextTyping.State :=
+  ⟨.task, true, false, [a, b, c, d, e], []⟩
+
+private def base := held true false true false false
+private def nested := held true true true false false
+private def refs := held true true true true false
+private def locked := held true true true true true
+
+private def paired : Program :=
+  ⟨resources, [⟨base, base, 0, false, false⟩, ⟨base, base, 2, false, false⟩],
+    [⟨0, base, .call 1 1⟩, ⟨0, base, .ret⟩,
+     ⟨1, base, .primitive (.acquire 1) 3⟩, ⟨1, nested, .primitive (.getRef 3 2) 4⟩,
+     ⟨1, refs, .primitive (.acquire 4) 5⟩, ⟨1, locked, .primitive (.release 4) 6⟩,
+     ⟨1, refs, .primitive (.release 3) 7⟩, ⟨1, nested, .primitive (.release 1) 8⟩,
+     ⟨1, base, .ret⟩]⟩
+
+example : check paired = true ∧ balanced paired = true ∧
+    depth paired locked .rcu = 2 ∧ depth paired locked .reference = 2 := by decide
+
+/- The call graph and entry/exit depths still match if the destination
+slot is assigned to a different object. The retain must then fail. -/
+example : check {paired with resources := resources.set 3 ⟨"other", .reference⟩} = false ∧
+    balanced {paired with resources := resources.set 3 ⟨"other", .reference⟩} = true := by decide
+
+/- The whole program returns balanced. Only the callee leaks a local
+obligation, which its caller then discharges. -/
+private def transfer (op : Primitive) (token : Nat) : Program :=
+  let final := ContextTyping.execute base op
+  ⟨resources, [⟨base, base, 0, false, false⟩, ⟨base, final, 3, false, false⟩],
+    [⟨0, base, .call 1 1⟩, ⟨0, final, .primitive (.release token) 2⟩, ⟨0, base, .ret⟩,
+     ⟨1, base, .primitive op 4⟩, ⟨1, final, .ret⟩]⟩
+
+example : check (transfer (.getRef 3 2) 3) = true ∧
+    balanced (transfer (.getRef 3 2) 3) = false := by decide
+example : check (transfer (.acquire 4) 4) = true ∧
+    balanced (transfer (.acquire 4) 4) = false := by decide
+example : check (transfer (.acquire 1) 1) = true ∧
+    balanced (transfer (.acquire 1) 1) = false := by decide
+
+/- Returning a different reader fools a depth-only check. Reacquiring
+the same token instead violates continuity at the intermediate node. -/
+private def dropped := ContextTyping.execute base (.release 0)
+private def replaced (token : Nat) := ContextTyping.execute dropped (.acquire token)
+
+private def replaceReader (token : Nat) : Program :=
+  let final := replaced token
+  ⟨resources, [⟨base, final, 0, false, false⟩],
+    [⟨0, base, .primitive (.release 0) 1⟩,
+     ⟨0, dropped, .primitive (.acquire token) 2⟩, ⟨0, final, .ret⟩]⟩
+
+example : check (replaceReader 1) = true ∧ balanced (replaceReader 1) = false ∧
+    depth (replaceReader 1) base .rcu = depth (replaceReader 1) (replaced 1) .rcu := by decide
+example : balanced (replaceReader 0) = true ∧ check (replaceReader 0) = false := by decide
+
+end Replacement.EBPFOS.SafeCalls.B2

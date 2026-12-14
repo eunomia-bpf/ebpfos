@@ -9,8 +9,11 @@ from pathlib import Path
 
 import pytest
 
+from runtime.tests.fixtures.safety_policy import (
+    build_driver, check_loop_progress, load_objects, loop_declarations, profile_inputs,
+)
 from tests.toolchain import libbpf
-from tools.aot.elf import btf_types
+from tools.aot.elf import ELF
 from tools.kvm_guest import guest
 from tools.eval.whole_image.runtime_scopes import record_runtime_scopes
 from tools.eval.whole_image.subprograms import SUCCESS, source_name
@@ -22,15 +25,9 @@ ROOT = Path(__file__).resolve().parents[2]
 @pytest.mark.function_check
 @pytest.mark.guest
 def test_default_scope_compiler(request, tmp_path):
-    image = request.config.getoption('--kernel-image')
-    output = request.config.getoption('--guest-results')
-    if image is None or output is None:
-        pytest.fail('provide --kernel-image and --guest-results')
-    output = output / 'default-scope-compiler'
-    output.mkdir(parents=True, exist_ok=True)
+    image, output, run = profile_inputs(request, 'default-scope-compiler')
+    driver, includes = build_driver(tmp_path, run)
     library = libbpf()
-    includes = ['-I' + str(library.parent.parent / 'uapi'),
-                '-I' + str(ROOT / 'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
     commands = []
 
     source = ROOT / 'runtime/measure/default_scope_source.bpf.c'
@@ -51,12 +48,19 @@ def test_default_scope_compiler(request, tmp_path):
     run_logged([toolchain.path('test-whole_kernel-batch_driver'), '--input', unit, '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
     run_logged([toolchain.path('test-tests-default_scope_entry'), tmp_path / 'driven.bc', tmp_path / 'plain.bc'], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files = {}
+    code = {}
     for arm, bitcode in [('plain', 'plain.bc'), ('tagged', 'driven.bc')]:
         obj = tmp_path / (arm + '.o')
         run_logged([toolchain.path('test-whole_kernel-bpf_codegen'), tmp_path / bitcode, '-o', obj], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
-        tags = [t['name'] for t in btf_types(obj).values() if t['kind'] == 17 and t['name'] == 'loop:kernel_protocol']
-        assert bool(tags) == (arm == 'tagged')
+        expected = [('wait_flag', 'loop:kernel_protocol')] if arm == 'tagged' else []
+        assert loop_declarations(obj) == expected
+        code[arm] = {s.name: s.data for s in ELF(obj, machine=247).sections
+                     if s.name in ('syscall', '.text')}
         files[obj.name] = obj
+    assert code['plain'] == code['tagged']
+    assert all(code['plain'].get(section) for section in ('syscall', '.text'))
+    check_loop_admission(tmp_path, image, output, {**files, 'driver': driver})
+
     native = tmp_path / 'native.o'
     run_logged(['cc', '-O2', '-DNATIVE_SOURCE', '-c', source, '-o', native], commands=commands, record=output / 'build.json', record_output=True, text=True)
     loader = tmp_path / 'loader'
@@ -88,3 +92,21 @@ def test_default_scope_compiler(request, tmp_path):
     assert caller['admitted'] and caller['verifier_scope_options'] == ['E']
     assert caller['scope_own_runtime_options'] == []
     assert caller['verifier_tier_complete']
+
+
+def check_loop_admission(tmp_path, image, output, files):
+    # The producer runs only in the execution guest. Here the verifier must
+    # distinguish the callee's declaration from implicit component progress.
+    for label, component in [('ordinary', False), ('component', True)]:
+        profiles = load_objects(tmp_path, image, output, files, ['plain', 'tagged'],
+                                label, component=component)
+        for policy, records in profiles.items():
+            for name, (row, log) in records.items():
+                progress = policy == 'livepatch' and (component or name == 'tagged')
+                check_loop_progress(row, log, bounded=False, progress=progress)
+                scope = dict(function='wait_flag')
+                record_runtime_scopes(scope, log)
+                assert not scope['scope_runtime_unmapped']
+                uses = scope['function_verifier_scope_options']
+                owners = {fn for fn, options in uses.items() if 'E' in options}
+                assert owners == ({'wait_flag'} if progress else set()), uses
