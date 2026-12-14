@@ -87,8 +87,6 @@ def test_safe_component_boundary(request, tmp_path):
                  'tools/toolchain/__init__.py', 'tools/common.py'):
         files[path] = ROOT/path
     entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
-    catalog = tmp_path/'component.json'
-    catalog.write_text(json.dumps(dict(id='boundary', members=entries+['nested'], entry_points=entries)))
     cli_cases = ('external', 'unlock', 'field', 'unaudited', 'registered')
     generated_headers = toolchain_path()
     for variant in ('nested', 'helper', 'cross_entry', *cli_cases):
@@ -99,6 +97,12 @@ def test_safe_component_boundary(request, tmp_path):
                         ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
         files[obj.name] = obj
         if variant in cli_cases:
+            members = entries + ['nested']
+            # Listing an extern in the catalog supplies no verified body.
+            if variant == 'unaudited':
+                members.append('get_random_u32')
+            catalog = tmp_path/(variant+'.json')
+            catalog.write_text(json.dumps(dict(id='boundary', members=members, entry_points=entries)))
             files[variant+'/component.json'] = catalog
     launch = 'set -e\n/boundary --native > /output/native-policy 2> /output/native-policy.err\n'
     for name, args, variant in [('missing', 'safe 2', 'nested'), ('native', 'livepatch 3', 'unaudited'),
