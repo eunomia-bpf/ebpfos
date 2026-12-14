@@ -44,9 +44,19 @@ inline llvm::Value *cpuOffsetLoadIndex(llvm::Value *value,
         extension->getSrcTy()->isIntegerTy() && extension->getSrcTy()->getIntegerBitWidth()<=32)
       cpu=extension->getOperand(0);
   if(!cpu->getType()->isIntegerTy())return nullptr;
-  if(cpu->getType()->getIntegerBitWidth()>32 &&
-      (cpu->getType()->getIntegerBitWidth()>64 ||
-       computeKnownBits(cpu,load->getModule()->getDataLayout()).getMaxValue().getActiveBits()>32))return nullptr;
+  unsigned width=cpu->getType()->getIntegerBitWidth();
+  if(width>64)return nullptr;
+  auto fitsIndex=[&](Value *index) {
+    return computeKnownBits(index,load->getModule()->getDataLayout()).getMaxValue().getActiveBits()<=32;
+  };
+  if(width>32 && !fitsIndex(cpu)) {
+    // Known-bits analysis limits recursion through a PHI. A bitmap scan
+    // and its fallback slot can each fit even when the join loses that fact.
+    // Keep the PHI itself so the original edge still chooses the index.
+    auto *join=dyn_cast<PHINode>(cpu);
+    if(!join || !join->getNumIncomingValues() || !all_of(join->incoming_values(),fitsIndex))
+      return nullptr;
+  }
   return cpu;
 }
 inline std::optional<CpuInstanceExpression> cpuInstanceExpression(
