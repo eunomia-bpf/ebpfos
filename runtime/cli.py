@@ -161,10 +161,9 @@ def vm(args):
     plan = args.publish_image.resolve() if args.publish_image else None
     if args.dry_run and not plan:
         raise ValueError('--dry-run needs --publish-image')
-    image = args.kernel_image.resolve() if args.kernel_image else bundle.path(args.image)
     if plan:
         summary = plan_check(plan)
-        image.stat()
+        bundle.path(args.image)
         bundle.path('rootfs')
         if args.dry_run:
             output(summary)
@@ -180,14 +179,6 @@ def vm(args):
         files['workspace/'+str(relative)] = path
     for path in (sorted(plan.iterdir()) if plan else []):
         files['plan/'+path.name] = path
-    if args.current_cli:
-        import elftools
-        for name in ('cli.py', 'link/component_version.py'):
-            files['usr/lib/ebpfos/runtime/'+name] = Path(__file__).resolve().parent/name
-        # The original release ships the compiler but lacks its Python ELF reader.
-        package = Path(elftools.__file__).parent
-        for path in package.rglob('*.py'):
-            files['usr/lib/ebpfos/elftools/'+str(path.relative_to(package))] = path
     out.mkdir(parents=True, exist_ok=True)
     command = args.command if args.command is not None else ('true' if plan else '/bin/busybox sh')
     if plan:
@@ -200,7 +191,7 @@ def vm(args):
     def console(process, data):
         sys.stdout.write(data.decode(errors='replace'))
         sys.stdout.flush()
-    guest(out/'work', out, image, files, launch, 'vm',
+    guest(out/'work', out, bundle.path(args.image), files, launch, 'vm',
           memory_mib=args.memory, timeout_seconds=args.idle_timeout,
           rootfs=bundle.path('rootfs'), reserve_mib=0,
           interactive=args.command is None and not plan,
@@ -484,12 +475,7 @@ def parser():
     command.add_argument('--url', default=RELEASE)
     command.set_defaults(handler=fetch)
     command = commands.add_parser('vm', help='boot a four-vCPU KVM guest with current files; return /output')
-    image = command.add_mutually_exclusive_group()
-    image.add_argument('--image', choices=('aot', 'native'), default='aot')
-    image.add_argument('--kernel-image', type=Path, metavar='BZIMAGE',
-                       help='boot a prebuilt kernel with the bundle rootfs')
-    command.add_argument('--current-cli', action='store_true',
-                         help='use the host command and Python component binding in the guest')
+    command.add_argument('--image', choices=('aot', 'native'), default='aot')
     command.add_argument('--memory', type=int, default=2048, metavar='MIB')
     command.add_argument('--out', type=Path, default=Path('output'))
     command.add_argument('--idle-timeout', type=float, default=600)

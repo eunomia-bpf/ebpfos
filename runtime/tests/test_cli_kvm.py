@@ -28,7 +28,6 @@ import shutil
 from pathlib import Path
 import subprocess
 import sys
-import time
 
 libc = ctypes.CDLL(None)
 libc.syscall.restype = ctypes.c_long
@@ -44,20 +43,13 @@ if sys.argv[1:] == ['worker']:
     raise SystemExit(0)
 
 def command(*arguments):
-    start = time.monotonic_ns()
     result = subprocess.run(['ebpfos', *arguments], text=True, capture_output=True)
-    elapsed = time.monotonic_ns() - start
     with Path('/output/commands.jsonl').open('a') as stream:
-        stream.write(json.dumps(dict(argv=arguments,rc=result.returncode,stdout=result.stdout,
-                                     stderr=result.stderr,elapsed_ns=elapsed))+'\n')
+        stream.write(json.dumps(dict(argv=arguments,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))+'\n')
     assert result.returncode == 0, result.stderr
-    return json.loads(result.stdout.splitlines()[-1])
+    return json.loads(result.stdout)
 
 assert os.cpu_count() == 4
-if sys.argv[1:]:
-    built = command('component','build','syscall.c:__x64_sys_getpgid','--catalog','previous',
-                    '--btf','/sys/kernel/btf/vmlinux','--out','syscall.component')
-    assert built['id'] == json.loads(Path('previous/component.json').read_text())['id']
 assert command('list') == []
 group = Path('/sys/fs/cgroup/ebpfos_cli')
 group.mkdir()
@@ -79,7 +71,7 @@ try:
     (group/'cgroup.procs').write_text(str(worker.pid))
     original = sample('original')
     assert original['inside'] >= 0 and original['outside'] >= 0
-    publication = command('publish','syscall.component','--scope','cgroup','--cgroup',str(group),*sys.argv[1:])
+    publication = command('publish','syscall.component','--scope','cgroup','--cgroup',str(group))
     publications = 1
     listing = command('list')
     assert len(listing) == 1 and listing[0]['id'] == publication['id']
@@ -139,36 +131,31 @@ def prepare(work):
 
 
 @pytest.mark.guest
-def test_incremental_hello(request, tmp_path, monkeypatch):
-    """Build from a saved selection and source using the running guest's BTF."""
-    from runtime.cli import main
+def test_saved_selection_hello(request, tmp_path, monkeypatch):
+    """Rebuild on the host from one row and run the new object in the matching release."""
+    from runtime.cli import Bundle, main
+
     bundle = case_option(request, '--bundle', type=Path)
     previous = case_option(request, '--component', type=Path)
     if not bundle or not previous:
         pytest.skip('supply --bundle and a previous hello --component through --guest-config')
-    bundle = bundle.resolve()
-    policy = case_option(request, '--policy', default='safe')
-    assert policy in ('safe', 'livepatch')
-    image = request.config.getoption('--kernel-image')
-    library = case_option(request, '--library', type=Path)
+    bundle = Bundle(bundle)
     out = request.config.getoption('--guest-results').resolve()
-    vm = ['--bundle', str(bundle), 'vm', '--current-cli', '--out', str(out)]
-    command = 'python3 run.py --policy '+policy
-    if image:
-        vm.extend(['--kernel-image', str(image.resolve())])
-    if library:
-        (tmp_path/'libcomponent.so').symlink_to(library.resolve())
-        command += ' --library ./libcomponent.so'
-    (tmp_path/'previous').mkdir()
-    (tmp_path/'previous/component.json').symlink_to((previous/'component.json').resolve())
-    (tmp_path/'syscall.c').symlink_to(ROOT/'examples/hello/syscall.c')
-    (tmp_path/'run.py').write_text(CONTROLLER)
+    selection = tmp_path/'previous'
+    selection.mkdir()
+    (selection/'component.json').symlink_to((previous/'component.json').resolve())
+    for name in ('syscall.c', 'run.py'):
+        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
     monkeypatch.chdir(tmp_path)
-    assert main([*vm, '--command', command]) == 0
-    commands = gzip.decompress((out/'vm/commands.jsonl.gz').read_bytes()).splitlines()
-    rows = [json.loads(line) for line in commands]
-    assert [row['argv'][0] for row in rows] == ['component','list','publish','list','rollback','list']
-    assert all(row['rc'] == 0 and row['elapsed_ns'] > 0 for row in rows)
+    cli = ['--bundle', str(bundle.root)]
+    assert main([*cli, 'component', 'build', 'syscall.c:__x64_sys_getpgid', '--catalog', 'previous',
+                 '--btf', str(bundle.path('btf')), '--out', 'syscall.component']) == 0
+    assert json.loads(Path('syscall.component/component.json').read_text()) == json.loads(
+        (selection/'component.json').read_text())
+    assert main([*cli, 'vm', '--out', str(out), '--command', 'python3 run.py']) == 0
+    data = json.loads(gzip.decompress((out/'vm/scopes.json.gz').read_bytes()))
+    assert data['publications'] == data['rollbacks'] == 1
+    assert data['observations'][1]['inside'] == 63001
 
 
 @pytest.mark.guest

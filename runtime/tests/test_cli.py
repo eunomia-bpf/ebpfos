@@ -87,13 +87,6 @@ def test_publish_image_dry_run_checks_the_plan_on_the_host(tmp_path, capsys):
     arguments = ['--bundle', str(bundle), 'vm', '--image', 'native', '--publish-image', str(plan), '--dry-run']
     assert main(arguments) == 0
     assert json.loads(capsys.readouterr().out)['members'] == 2
-    custom = ['--bundle', str(bundle), 'vm', '--kernel-image', str(bundle/'native.bzImage'),
-              '--publish-image', str(plan), '--dry-run']
-    assert main(custom) == 0
-    assert json.loads(capsys.readouterr().out)['members'] == 2
-    custom[4] = str(tmp_path/'absent.bzImage')
-    assert main(custom) == 1
-    assert 'absent.bzImage' in capsys.readouterr().err
     (plan/'object-0_0.o').unlink()
     assert main(arguments) == 1
 

@@ -25,25 +25,16 @@ and [examples](../examples/README.md)), or build from source following the
 [developer build guide](dev/building.md). Run `ebpfos fetch --help` and
 `ebpfos vm --help` for download, image, memory, and output options.
 
+For another edit against the same base, keep the first build's
+`component.json` and pass its directory as `--catalog`. See
+[repeating an edit](writing-a-component.md#repeat-an-edit-against-the-same-base)
+for the build command and BTF selection.
+
 ## Work inside the matching guest
 
 Publication changes a running eBPFOS kernel. Run the publication commands
 inside that kernel as root, rather than on an arbitrary host kernel.
 Use a component built from the matching catalog and type information.
-
-If the bundle ships an older command, start the guest with
-`ebpfos --bundle "$BUNDLE" vm --current-cli` from your component directory.
-For that boot the guest uses the host command, its Python component
-binding and the Python ELF reader. By default the native library, compiler,
-BTF and kernel still come from the bundle.
-The option cannot add safe publication to a release without policy support.
-Use a matching policy-capable library and kernel for `--policy safe`.
-
-To boot a separately built kernel with the release userspace, run
-`ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$BZIMAGE"`.
-Start it in a directory containing the source, a catalog for that kernel
-and its matching `libcomponent.so`. See [building against the running
-kernel](writing-a-component.md#build-against-the-running-kernel).
 
 Read [writing a component](writing-a-component.md) for preparation and
 [scopes and rollback](scopes-and-rollback.md) for selecting a test process.
