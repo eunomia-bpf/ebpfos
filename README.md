@@ -68,12 +68,14 @@ Running Linux as linked eBPF costs 1.014× (Redis GET) to 1.142× (nginx) of the
 
 ## Quick start
 
-You need an x86-64 Linux host, Python 3.12 or newer, LLVM 18 (`clang-18`, `opt-18`), QEMU and `/dev/kvm`; the release bundle supplies the prebuilt kernels and guest userspace.
+You need an x86-64 Linux host, Python 3.12 or newer, LLVM 18 (`clang-18`, `opt-18`), QEMU and access to `/dev/kvm`.
+The VM launcher also needs `cpio` and a C compiler (`cc`) with static libc development files.
+The release bundle supplies the prebuilt kernels and guest userspace.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eunomia-bpf/ebpfos.git
 cd ebpfos
-git sparse-checkout set configs runtime tools examples
+git sparse-checkout set configs docs examples runtime tools
 python3 -m venv .venv && . .venv/bin/activate
 python3 -m pip install -e .
 
@@ -101,8 +103,12 @@ The executable checks are in [runtime/tests/test_examples.py](runtime/tests/test
 
 ## Build from source
 
+From the repository root, expand the quick start checkout. Even a build of
+`libcomponent.so` alone configures a target that uses `control.cpp` from the
+livepatch experiment. The top-level `kernel` submodule is already selected.
+
 ```sh
-git sparse-checkout set .devcontainer configs formal runtime scripts tests tools verifier kernel docs examples
+git sparse-checkout set .devcontainer configs docs examples experiments/eval/livepatch-tty-20261024 formal runtime scripts tests tools verifier
 git submodule update --init --depth 1 kernel
 docker build -t ebpfos-dev -f .devcontainer/Dockerfile .
 docker run --rm -it --device=/dev/kvm --mount type=bind,src="$PWD",dst=/src --workdir /src ebpfos-dev bash

@@ -1,11 +1,13 @@
 # Getting started
 
-You need an x86-64 Linux host, Python 3.12 or newer, QEMU, and permission to
-use `/dev/kvm`. Use the pinned eBPFOS kernel and component inputs together.
+Use the [quick start](../README.md#quick-start) to check the host
+dependencies and clone the repository through the `git sparse-checkout`
+step. That checkout is enough when you have a matching prebuilt kernel
+and component library.
 
 ## Install the command
 
-Follow the [light source checkout](../README.md#build-from-source), then:
+In the repository root, install the command in a virtual environment.
 
 ```sh
 python3 -m venv .venv
@@ -65,9 +67,16 @@ Start in the repository root with the current command installed. Set
 eBPFOS kernel with safe policy support and `LIBRARY` to its matching
 `libcomponent.so`. Use absolute paths. The v0.1.0 release supplies the
 guest compiler and userspace. Its original kernel and library predate
-safe publication. If you have the matching source checkout and
-[build dependencies](../CONTRIBUTING.md#test-your-change), you can build
-just the library with `LIBRARY=$(python3 -m tools.toolchain libcomponent.so)`.
+safe publication.
+
+If you only have the kernel image, use its matching source revision.
+Follow the [source checkout](../README.md#build-from-source) through
+the submodule step, install the [build dependencies](../CONTRIBUTING.md#test-your-change)
+and run this from the repository root to build just the library.
+
+```sh
+LIBRARY=$(python3 -m tools.toolchain libcomponent.so)
+```
 
 The guest builds the example in a temporary directory using the running
 kernel's BTF. A previous host build can stay in place.
