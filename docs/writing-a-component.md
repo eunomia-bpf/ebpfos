@@ -52,8 +52,9 @@ Use a new output directory for another build.
 
 ### Retry a failed build
 
-If the command cannot find the BTF file, a required bundle member or a
-compiler executable, correct that path and retry with the same `--out`.
+If the command cannot open the source or BTF file, or cannot find a required
+bundle member or compiler executable, check the path and read permissions.
+Correct the input and retry with the same `--out`.
 The build resolves those inputs before scanning the catalog or creating
 the directory. For a missing BTF file over MCP, read
 `structuredContent.log` and resend `component_build` with the corrected

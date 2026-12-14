@@ -94,6 +94,20 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
 
     # No default BTF is needed when the caller supplies the target file.
     btf.touch()
+    # Simulate denied reads even when the host suite runs as root.
+    real_open = Path.open
+    for denied in (source, btf):
+        def read_input(path, *args, **kwargs):
+            if path == denied:
+                raise PermissionError(f'Permission denied: {path}')
+            return real_open(path, *args, **kwargs)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(Path, 'open', read_input)
+            assert main([*build, '--btf', str(btf)]) == 1
+        assert f'Permission denied: {denied}' in capsys.readouterr().err
+        assert not out.exists()
+
     paths = {key: key for key in ('driver', 'packager', 'codegen')}
     (tmp_path/'manifest.json').write_text(json.dumps(dict(paths=paths)))
     for name in paths:

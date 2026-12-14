@@ -223,6 +223,14 @@ def catalog_rows(path):
     return iter_components(path)
 
 
+def build_input(path, label):
+    if not path.is_file():
+        raise ValueError(f'{label} needs an existing file: {path}')
+    # Surface open errors before reserving the output. The compiler reads the contents.
+    with path.open('rb'):
+        return path
+
+
 def build_tool(name):
     path = shutil.which(str(name))
     if path is None:
@@ -233,19 +241,18 @@ def build_tool(name):
 def build(args):
     from runtime.link.component_version import ComponentVersion
     source, separator, function = args.target.rpartition(':')
-    if not separator or not function or not Path(source).is_file():
+    if not separator or not function or not source:
         raise ValueError('expected an existing file.c:function')
+    source = build_input(Path(source), 'component source')
     bundle = Bundle(args.bundle)
     catalog = args.catalog or bundle.path('catalog')
     # A full image catalog can take longer to scan than the build itself.
     # Resolve paths first, but only create the output after selecting a row.
-    destination = (args.out or Path(Path(source).stem+'.component')).resolve()
+    destination = (args.out or Path(source.stem+'.component')).resolve()
     conflict = f'output already exists: {destination}. Use --out with a new directory'
     if destination.exists():
         raise ValueError(conflict)
-    btf = args.btf or bundle.path('btf')
-    if args.btf and not btf.is_file():
-        raise ValueError(f'--btf needs a target kernel BTF file: {btf}')
+    btf = build_input(args.btf or bundle.path('btf'), '--btf')
     driver = build_tool(bundle.path('driver'))
     packager = build_tool(bundle.path('packager'))
     codegen = build_tool(bundle.path('codegen'))
@@ -278,7 +285,7 @@ def build(args):
     frontend = destination/'frontend.bc'
     subprocess.run([clang, '-target', 'bpf', '-g', '-O1', '-fno-discard-value-names',
         '-Xclang', '-disable-llvm-passes', '-emit-llvm', '-c',
-        str(Path(source).resolve()), '-o', str(frontend), *args.cflag], check=True)
+        str(source.resolve()), '-o', str(frontend), *args.cflag], check=True)
     simplified = destination/'simplified.bc'
     subprocess.run([opt, '-passes=sroa,mem2reg,simplifycfg', str(frontend),
                     '-o', str(simplified)], check=True)
