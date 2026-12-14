@@ -12,12 +12,15 @@ from tools.aot.elf import btf_dump
 from tools.kvm_guest import guest
 
 SEED = 'schedule_preempt_disabled'
+RCU_REJECTION = 'sleepable global function b1_outer() called in rcu_read_lock region'
 CASES = {
     'direct': (['DIRECT'], 'safe policy: sleepable native call ' + SEED),
     'chain': ([], 'sleepable global function b1_outer() called in non-sleepable prog'),
     'clean': (['CLEAN'], None),
     'sleep': (['SLEEP'], None),
-    'rcu': (['SLEEP', 'RCU'], 'sleepable global function b1_outer() called in rcu_read_lock region'),
+    'rcu': (['SLEEP', 'RCU'], RCU_REJECTION),
+    'shared-sleep': (['SLEEP', 'SHARED'], None),
+    'shared-rcu': (['SLEEP', 'SHARED', 'RCU'], RCU_REJECTION),
 }
 
 
@@ -41,17 +44,27 @@ def fixtures(tmp_path_factory):
 
 
 def test_untagged_call_edges(fixtures):
-    for name in CASES:
+    for name, (defines, _) in CASES.items():
         with fixtures[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             assert b'fn:sleepable' not in elf.get_section_by_name('.BTF').data()
             symbols = elf.get_section_by_name('.symtab')
-            targets = [symbols.get_symbol(rel['r_info_sym']).name
-                       for section in elf.iter_sections() if section['sh_type'] == 'SHT_REL'
-                       for rel in section.iter_relocations() if rel['r_info_type'] == 10]
-            assert (SEED in targets) == (name != 'clean'), targets
-            if name != 'direct':
-                assert {'b1_outer', 'b1_leaf'} <= set(targets), targets
+
+            def calls(section):
+                return [symbols.get_symbol(rel['r_info_sym']).name
+                        for rel in elf.get_section_by_name('.rel' + section).iter_relocations()
+                        if rel['r_info_type'] == 10]
+
+            entry = 'syscall' if 'SLEEP' in defines else 'kprobe/finish_task_switch'
+            expected = [SEED] if 'DIRECT' in defines else ['b1_outer']
+            if 'RCU' in defines:
+                expected = ['bpf_rcu_read_lock', *expected, 'bpf_rcu_read_unlock']
+            if 'SHARED' in defines:
+                expected.append('b1_leaf')
+            assert calls(entry) == expected, name
+            if 'DIRECT' not in defines:
+                targets = ['b1_leaf'] if 'CLEAN' in defines else ['b1_leaf', SEED]
+                assert sorted(calls('.text')) == targets, name
 
 
 @pytest.mark.guest
@@ -83,6 +96,7 @@ def test_b1_closure(request, tmp_path, fixtures):
         for name, (_, reason) in CASES.items():
             key = f'{policy}-{name}'
             row, = csv.DictReader(io.StringIO(read(key + '.csv').decode()))
+            assert row['object'] == f'/{name}.o' and row['runs'] == '0', row
             reject = policy == 'safe' and reason is not None
             log = read(key + '.verifier').decode()
             assert row['loaded'] == ('0' if reject else '1'), (key, row, log[-1000:])

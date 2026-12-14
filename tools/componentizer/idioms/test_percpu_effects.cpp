@@ -2,6 +2,8 @@
 // Storage identity, bounds and excluded semantics, using LLVM objects and MC.
 #include "percpu_sources.h"
 #include "percpu_symbol_types.h"
+#include "../native_set/kernel_percpu_storage.h"
+#include "llvm/Support/FileUtilities.h"
 #include "llvm/IR/Verifier.h"
 #include "../component_link/cpu_coordinates.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -43,6 +45,55 @@ int main() {
     x86_effects::bindCpuPointerProducer(module,*slot,types,pointer);
     expect(bool(slot->getMetadata("ebpfos.percpu.pointer-producer"))==(mode<2));
     expect(!slot->getMetadata("ebpfos.percpu.symbol"));
+  }
+  // The image can expose a CPU pointer directly or in a one-field storage
+  // view. Only the immediate pointee's tag qualifies the loaded pointer.
+  {
+    auto *data=btf__new_empty();expect(data);
+    int word=btf__add_int(data,"word",8,0);
+    int cpu=btf__add_ptr(data,btf__add_type_tag(data,"percpu",word));
+    btf__add_var(data,"direct",BTF_VAR_GLOBAL_ALLOCATED,cpu);
+    btf__add_var(data,"plain",BTF_VAR_GLOBAL_ALLOCATED,btf__add_ptr(data,word));
+    btf__add_var(data,"deep",BTF_VAR_GLOBAL_ALLOCATED,btf__add_ptr(data,cpu));
+    int wrapped=btf__add_var(data,"wrapped",BTF_VAR_GLOBAL_ALLOCATED,cpu);
+    btf__add_datasec(data,".data",8);
+    expect(!btf__add_datasec_var_info(data,wrapped,0,8));
+    expect(ebpfos::native_set::describeGlobalStorageViews(data)==1);
+    int fd;SmallString<128> path;
+    expect(!sys::fs::createTemporaryFile("cpu-pointer","btf",fd,path));
+    FileRemover cleanup(path);
+    __u32 size=0;const void *raw=btf__raw_data(data,&size);
+    {raw_fd_ostream out(fd,true);out.write(static_cast<const char *>(raw),size);}
+    btf__free(data);
+    ebpfos::BTF image(path.c_str());expect(image.data);
+    for(StringRef name:{"direct","wrapped","plain","deep"}) {
+      LLVMContext c;Module m("CPU pointer",c);IRBuilder<> b(c);
+      auto *array=ArrayType::get(b.getInt64Ty(),8);
+      auto *table=new GlobalVariable(m,array,false,GlobalValue::ExternalLinkage,nullptr,"__per_cpu_offset");
+      auto *slot=new GlobalVariable(m,b.getPtrTy(),false,GlobalValue::ExternalLinkage,nullptr,name);
+      table->setSection(".ksyms");slot->setSection(".ksyms");
+      auto *f=Function::Create(FunctionType::get(b.getPtrTy(),{b.getInt32Ty()},false),
+          GlobalValue::ExternalLinkage,"instance",m);
+      b.SetInsertPoint(BasicBlock::Create(c,"entry",f));
+      auto *base=b.CreateLoad(b.getPtrTy(),slot,true);
+      auto *offset=b.CreateLoad(b.getInt64Ty(),b.CreateGEP(array,table,{b.getInt32(0),f->getArg(0)}));
+      auto *sum=b.CreateAdd(b.CreatePtrToInt(base,b.getInt64Ty()),offset);
+      auto *address=b.CreateIntToPtr(sum,b.getPtrTy());
+      auto *ret=b.CreateRet(address);
+      SmallPtrSet<GlobalVariable *,1> bound;
+      using ebpfos::native_set::selectKernelCpuInstances;
+      expect(!selectKernelCpuInstances(m,true,image,bound));
+      bound.insert(slot);
+      expect(!selectKernelCpuInstances(m,false,image,bound));
+      bool selected=name=="direct" || name=="wrapped";
+      expect(selectKernelCpuInstances(m,true,image,bound)==unsigned(selected));
+      if(selected) {
+        auto *call=dyn_cast<CallInst>(ret->getReturnValue()->stripPointerCasts());
+        expect(call && call->getArgOperand(0)==base && base->isVolatile());
+        expect(call->getArgOperand(1)==f->getArg(0));
+      } else expect(ret->getReturnValue()==address);
+      expect(!verifyModule(m,&errs()));
+    }
   }
   for (unsigned bits : {8U, 16U, 32U, 64U}) {
     LLVMContext context; Module module("CPU storage", context);
