@@ -45,7 +45,6 @@ def boundary_driver(work):
 def test_safe_policy_is_accepted_on_the_open_path(artifacts):
     work, library = artifacts
     args = ['publish', 'example', '--scope', 'global']
-    assert parser().parse_args(args+['--safe']).policy == 'safe'
     assert parser().parse_args(args+['--policy', 'safe']).policy == 'safe'
     assert parser().parse_args(args).policy == 'livepatch'
     with ComponentVersion(COMPONENT, work/'same.o', library=library, policy='safe') as version:

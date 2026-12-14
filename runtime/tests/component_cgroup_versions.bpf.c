@@ -11,6 +11,11 @@
 #ifdef EXTERNAL
 extern long schedule_timeout(long) __ksym;
 static __attribute__((__noinline__,optnone)) long nested(long value) { return schedule_timeout(value); }
+#elif defined(HELPER)
+static __attribute__((__noinline__,optnone)) long nested(long value)
+{
+ return bpf_ktime_get_ns() ? value : -1;
+}
 #elif defined(NESTED)
 static __attribute__((__noinline__,optnone)) long nested(long value) { return value; }
 #else

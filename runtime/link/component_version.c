@@ -189,6 +189,8 @@ int rt_component_version_open(const char *path, const char *const *members, size
   member->program = program;
   if (native) member->kind = 3;
   if (!native) bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT);
+  if (v->policy == BPF_POLICY_SAFE && !native)
+   bpf_program__set_safety_policy(program,BPF_POLICY_SAFE);
  }
  /* A callable entry needs its own program even when another root retains
   * its function body as a subprogram. Table-only entries still publish a
@@ -480,7 +482,10 @@ static void safe_calls(struct rt_component_version *v, FILE *report, const char 
    if (!call->off && !libbpf_get_error(*base)) target = function_name(*base,call->imm);
    if (call->off == BPF_BTF_SOURCE) target = function_name(types,call->imm);
   } else if (!call->src_reg) {
-   target = call->imm == BPF_FUNC_tail_call ? "<tail call>" : "<helper>";
+   /* The kernel checks helper availability and arguments. Tail calls
+    * transfer execution to another program outside this member list. */
+   if (call->imm != BPF_FUNC_tail_call) continue;
+   target = "<tail call>";
   }
   fprintf(report,"safe: %s[%zu] verified -> %s: %s -> %s (src=%u off=%d imm=%d)\n",
           entry,pc,reason,caller ?: "?",target ?: "<unresolved>",call->src_reg,call->off,call->imm);

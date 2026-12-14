@@ -21,6 +21,7 @@ static void calls(const char *path)
   {.code=BPF_JMP|BPF_EXIT},
   {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.off=BPF_BTF_SOURCE,.imm=outside},
   {.code=BPF_JMP|BPF_CALL|BPF_X},
+  {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_ktime_get_ns},
   {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_tail_call},
  };
  safe_calls(&v,stdout,"root",types,info,2,code,3,&base);
@@ -31,7 +32,7 @@ static void calls(const char *path)
  safe_calls(&v,stdout,"root",types,info,2,code,3,&base);
  bpf_object__close(object);
  v.count = 0;
- safe_calls(&v,stdout,"root",types,info,2,code,6,&base);
+ safe_calls(&v,stdout,"root",types,info,2,code,sizeof(code)/sizeof(*code),&base);
  btf__free(types);
 }
 

@@ -34,7 +34,7 @@ def test_safe_component_boundary(request, tmp_path):
     output.mkdir(parents=True, exist_ok=True)
     driver = boundary_driver(tmp_path)
     files = {'boundary': driver}
-    for variant in ('nested', 'external'):
+    for variant in ('nested', 'external', 'helper'):
         obj = tmp_path/(variant+'.o')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-D'+variant.upper(),
                         '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
@@ -42,10 +42,10 @@ def test_safe_component_boundary(request, tmp_path):
                         ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
         files[obj.name] = obj
     launch = 'set -e\n'
-    for name, args in [('missing', 'safe 2'), ('external', 'safe 3'),
-                       ('compat', 'livepatch 2'), ('closed', 'safe 3')]:
-        obj = 'external.o' if name == 'external' else 'nested.o'
-        launch += f'/boundary {args} /output/{name}-logs /{obj} > /output/{name} 2> /output/{name}.err\n'
+    for name, args, variant in [('missing', 'safe 2', 'nested'), ('external', 'safe 3', 'external'),
+                                ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
+                                ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper')]:
+        launch += f'/boundary {args} /output/{name}-logs /{variant}.o > /output/{name} 2> /output/{name}.err\n'
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
           files, launch, 'calls', timeout_seconds=240,
           retire_staging=True)
@@ -53,14 +53,16 @@ def test_safe_component_boundary(request, tmp_path):
     def read(name):
         return gzip.decompress((output/'calls'/(name+'.gz')).read_bytes()).decode()
 
-    missing = read('missing')
-    assert 'load=-13' in missing and 'published=' not in missing, (missing, read('missing.err'))
-    for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
-        assert f'verified -> unlisted: {caller} -> nested' in missing, missing
+    for name in ('missing', 'helper_missing'):
+        missing = read(name)
+        assert 'load=-13' in missing and 'published=' not in missing, (missing, read(name+'.err'))
+        assert missing.count('verified ->') == 2, missing
+        for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
+            assert f'verified -> unlisted: {caller} -> nested' in missing, missing
     external = read('external')
     assert 'load=-13' in external and 'published=' not in external, (external, read('external.err'))
     assert external.count('verified -> unlisted: nested -> schedule_timeout') == 2, external
-    for name in ('compat', 'closed'):
+    for name in ('compat', 'closed', 'helper'):
         assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 
 

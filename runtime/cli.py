@@ -492,13 +492,10 @@ def parser():
     command.add_argument('--module')
     command.add_argument('--cgroup', type=Path)
     command.add_argument('--library', type=Path)
-    policy = command.add_mutually_exclusive_group()
-    policy.add_argument('--policy', choices=('safe', 'livepatch'), default='livepatch',
-                        help='safe requires calls to stay within verified component members and '
-                             'checks sleepability, lock/refcount pairing and field writes. '
-                             'livepatch keeps the existing publication behavior')
-    policy.add_argument('--safe', dest='policy', action='store_const', const='safe',
-                        help='equivalent to --policy safe')
+    command.add_argument('--policy', choices=('safe', 'livepatch'), default='livepatch',
+                         help='admission profile of the load: safe enforces the static sleepable, '
+                              'lock/refcount pairing and field-write allowlist checks (verified tier only); '
+                              'livepatch keeps the existing publication behavior')
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
     command.add_argument('--catalog', type=Path)
