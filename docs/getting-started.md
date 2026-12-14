@@ -136,6 +136,10 @@ For example, send these arguments to `publish` inside a matching guest:
 {"component":"syscall.component","scope":"cgroup","cgroup":"/sys/fs/cgroup/hello","policy":"safe"}
 ```
 
+Use `tools/list` to discover the allowed scopes and policies in the
+`publish` input schema and the receipt fields in its `outputSchema`.
+Send one scope and one target per publication. An array of scopes or PIDs
+returns JSON-RPC error `-32602`. You can correct the request in the same session.
 The optional `policy` matches `publish --policy` and defaults to `livepatch`.
 An older bundle without policy support rejects `safe`. On success,
 `structuredContent.result` contains the component, scope, selected PID or

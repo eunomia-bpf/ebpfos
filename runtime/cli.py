@@ -458,6 +458,23 @@ TOOLS = {
 
 POSITIONAL = {'component_build': 'target', 'publish': 'component', 'rollback': 'publication'}
 POLICIES = ('safe', 'livepatch')
+SCOPES = ('global', 'pid', 'cgroup', 'object')
+
+
+def publish_output_schema():
+    """Describe the command envelope, including a failed load with no receipt."""
+    tiers = ('verified', 'trusted', 'native', None)
+    handle = dict(type='object', required=['publication'], additionalProperties=False,
+                  properties=dict(publication=dict(type='string', minLength=1)))
+    receipt = dict(id=dict(type='string'), component=dict(type='string'),
+                   scope=dict(enum=SCOPES), pid=dict(type=['integer', 'null']),
+                   cgroup=dict(type=['string', 'null']), policy=dict(enum=POLICIES),
+                   tier=dict(enum=(*tiers, 'mixed')),
+                   entry_tiers=dict(type='object', additionalProperties=dict(enum=tiers)),
+                   rollback=handle)
+    result = dict(type=['object', 'null'], required=list(receipt), properties=receipt)
+    return dict(type='object', required=['returncode', 'result', 'log'],
+                properties=dict(returncode=dict(type='integer'), result=result, log=dict(type='string')))
 
 
 def tool_arguments(args, name, values):
@@ -465,8 +482,15 @@ def tool_arguments(args, name, values):
     for key, value in values.items():
         if key not in TOOLS[name][1]:
             raise ValueError('unknown argument for '+name+': '+key)
-        if key == 'policy' and value not in POLICIES:
-            raise ValueError('policy must be safe or livepatch')
+        if name == 'publish':
+            # Only component_build.cflag can expand into repeated CLI options.
+            kind = TOOLS[name][1][key][0]
+            if type(value) is not (int if kind == 'integer' else str):
+                raise ValueError(f'{key} must be a single {kind} value')
+            if key == 'policy' and value not in POLICIES:
+                raise ValueError('policy must be safe or livepatch')
+            if key == 'scope' and value not in SCOPES:
+                raise ValueError('scope must be one of '+', '.join(SCOPES))
         if key == 'publication' and (not isinstance(value, str) or not value):
             raise ValueError('publication must be a nonempty ID')
         if key in ('offset', 'limit') and type(value) is not int:
@@ -532,7 +556,10 @@ def mcp(args):
              for name, (description, properties, required) in TOOLS.items()]
     for tool in tools:
         if tool['name'] == 'publish':
-            tool['inputSchema']['properties']['policy'].update(enum=POLICIES, default='livepatch')
+            properties = tool['inputSchema']['properties']
+            properties['policy'].update(enum=POLICIES, default='livepatch')
+            properties['scope']['enum'] = SCOPES
+            tool['outputSchema'] = publish_output_schema()
         elif tool['name'] == 'list':
             properties = tool['inputSchema']['properties']
             properties['offset']['minimum'] = 0
@@ -611,7 +638,7 @@ def parser():
     command.set_defaults(handler=build)
     command = commands.add_parser('publish', help='load and publish one complete component')
     command.add_argument('component', type=Path)
-    command.add_argument('--scope', choices=('global', 'pid', 'cgroup', 'object'), required=True)
+    command.add_argument('--scope', choices=SCOPES, required=True)
     command.add_argument('--pid', type=int)
     command.add_argument('--module')
     command.add_argument('--cgroup', type=Path)
@@ -623,7 +650,7 @@ def parser():
                         help='equivalent to --policy safe')
     policy.add_argument('--livepatch', dest='policy', action='store_const', const='livepatch',
                         help='equivalent to --policy livepatch (default)')
-    policy.add_argument('--policy', choices=('safe', 'livepatch'),
+    policy.add_argument('--policy', choices=POLICIES,
                         help='admission profile of the load: safe enforces the static sleepable, '
                              'lock/refcount pairing and field-write allowlist checks (verified tier only); '
                              'livepatch keeps the existing publication behavior')
