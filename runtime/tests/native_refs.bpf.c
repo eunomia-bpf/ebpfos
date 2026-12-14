@@ -3,9 +3,9 @@
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>
 
-struct inode;
-struct file;
-struct dentry;
+struct inode {};
+struct file {};
+struct dentry {};
 
 extern struct dentry *dget_parent(struct dentry *) __ksym;
 extern void dput(struct dentry *) __ksym;
@@ -15,12 +15,12 @@ extern struct file *get_file(struct file *) __ksym;
 extern void fput(struct file *) __ksym;
 
 #ifdef NESTED
-static __noinline void child(struct dentry *d)
+static __noinline void child(struct dentry *object)
 {
 #ifdef LEAK
-	dget_parent(d);
+	dget_parent(object);
 #else
-	struct dentry *parent = dget_parent(d);
+	struct dentry *parent = dget_parent(object);
 
 	if (parent)
 		dput(parent);
@@ -28,50 +28,51 @@ static __noinline void child(struct dentry *d)
 }
 #endif
 
-/* Start from the kernel's typed arguments. Walking current->fs or
- * current->mm would yield an untrusted pointer before the first call.
+/* These unbound entries require a trusted object from their caller.
+ * Test the body under that precondition without publishing the entry.
  */
 #ifdef FILE_REF
-SEC("tp_btf/file_check_and_advance_wb_err")
+typedef struct file object_t;
 #elif defined(INODE)
-SEC("tp_btf/writeback_dirty_inode")
+typedef struct inode object_t;
 #else
-SEC("tp_btf/ext4_unlink_exit")
+typedef struct dentry object_t;
 #endif
-int native_refs(__u64 *ctx)
+
+SEC("component.s/native_refs")
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
+int native_refs(object_t *object __arg_trusted, __u64 skip)
 {
 #ifdef FILE_REF
-	struct file *file = get_file((struct file *)ctx[0]);
+	struct file *file = get_file(object);
 
 	if (file)
 		fput(file);
 #elif defined(INODE)
-	struct inode *inode = igrab((struct inode *)ctx[0]);
+	struct inode *inode = igrab(object);
 
 	if (inode)
 		iput(inode);
 #else
-	struct dentry *d = (struct dentry *)ctx[0];
-
 #ifdef NESTED
-	child(d);
+	child(object);
 #elif defined(UNMATCHED)
-	dput(d);
+	dput(object);
 #else
-	struct dentry *parent = dget_parent(d);
+	struct dentry *parent = dget_parent(object);
 
 	if (!parent)
 		return 0;
 #ifdef CONDITIONAL
-	if (bpf_get_prandom_u32() & 1)
+	if (skip)
 		return 0;
 #endif
 #ifdef WRONG_OBJECT
-	dput(d);
+	dput(object);
 #elif defined(WRONG_FAMILY)
 	iput((struct inode *)parent);
 #elif defined(TWO)
-	struct dentry *second = dget_parent(d);
+	struct dentry *second = dget_parent(object);
 
 	dput(parent);
 #ifndef PARTIAL

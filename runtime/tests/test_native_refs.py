@@ -52,8 +52,9 @@ def test_native_ref_objects(native_refs):
         with native_refs[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             symbols = elf.get_section_by_name('.symtab')
-            event = {'inode': 'writeback_dirty_inode', 'file': 'file_check_and_advance_wb_err'}
-            program = 'tp_btf/' + event.get(name, 'ext4_unlink_exit')
+            program = 'component.s/native_refs'
+            btf = elf.get_section_by_name('.BTF').data()
+            assert b'arg:trusted\0' in btf and b'bpf:stack-args:0:0:0:8\0' in btf, name
             section = '.text' if 'NESTED' in flags else program
             if 'NESTED' in flags:
                 entry = elf.get_section_by_name('.rel' + program)
@@ -101,7 +102,8 @@ def test_native_refs(request, tmp_path, native_refs):
                 # Typed calls reject the invalidated alias or wrong type at
                 # the final release, before the pairing check runs.
                 release = f'call {calls[-1]}#'
-                assert log.count(release) == calls.count(calls[-1]), (row, log[-1200:])
-                assert 'safe policy: incompatible native pointer arg#0' in log.rsplit(release, 1)[1]
+                trace = log.split('\n0: ', 1)[-1]
+                assert trace.count(release) == calls.count(calls[-1]), (row, log[-1200:])
+                assert 'safe policy: incompatible native pointer arg#0' in trace.rsplit(release, 1)[1]
             else:
                 assert row['error'] == '-22' and reason in log, (row, log[-1200:])
