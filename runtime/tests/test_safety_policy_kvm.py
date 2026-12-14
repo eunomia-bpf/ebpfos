@@ -9,7 +9,9 @@ import subprocess
 import pytest
 
 from tests.toolchain import ROOT, libbpf
+from runtime.link.component_version import build_library
 from runtime.tests.test_safety_policy import boundary_driver
+from tools.eval.workloads.applications import python_runtime_files, runtime_dependencies
 from tools.kvm_guest import guest
 from tools.common import run_logged
 
@@ -25,6 +27,8 @@ CASES = {
     'b3_plain_write': (7, '0', '1'),
     'b3_allowlisted_write': (8, '1', '1'),
     'b3_livepatch_write': (9, '0', '1'),
+    'unaudited': (50, '0', '1'),
+    'tail': (51, '0', '1'),
 }
 
 
@@ -33,16 +37,28 @@ def test_safe_component_boundary(request, tmp_path):
     output = request.config.getoption('--guest-results')/'safe-boundary'
     output.mkdir(parents=True, exist_ok=True)
     driver = boundary_driver(tmp_path)
-    files = {'boundary': driver}
-    for variant in ('nested', 'external', 'helper', 'cross_entry'):
+    files = {'libcomponent.so': build_library(tmp_path/'library')}
+    files.update(runtime_dependencies(files, ()))
+    files.update(python_runtime_files())
+    files['boundary'] = driver
+    for path in ('runtime/cli.py', 'runtime/link/component_version.py',
+                 'tools/toolchain/__init__.py', 'tools/common.py'):
+        files[path] = ROOT/path
+    entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
+    catalog = tmp_path/'component.json'
+    catalog.write_text(json.dumps(dict(id='boundary', members=entries+['nested'], entry_points=entries)))
+    cli_cases = ('external', 'unlock', 'field', 'unaudited', 'registered')
+    for variant in ('nested', 'helper', 'cross_entry', *cli_cases):
         obj = tmp_path/(variant+'.o')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-D'+variant.upper(),
                         '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
                         '-I/usr/include/x86_64-linux-gnu', '-c',
                         ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
         files[obj.name] = obj
+        if variant in cli_cases:
+            files[variant+'/component.json'] = catalog
     launch = 'set -e\n'
-    for name, args, variant in [('missing', 'safe 2', 'nested'), ('external', 'safe 3', 'external'),
+    for name, args, variant in [('missing', 'safe 2', 'nested'), ('native', 'livepatch 3', 'unaudited'),
                                 ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
                                 ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper'),
                                 ('listed', 'safe 4', 'cross_entry'), ('mixed', 'safe 4', 'cross_entry'),
@@ -50,6 +66,17 @@ def test_safe_component_boundary(request, tmp_path):
                                 ('both', 'safe 3', 'cross_entry')]:
         trusted = ' __x64_sys_getsid' if name in ('mixed', 'both') else ''
         launch += f'/boundary {args} /output/{name}-logs /{variant}.o{trusted} > /output/{name} 2> /output/{name}.err\n'
+    launch += """/bin/busybox mount -t bpf bpf /sys/fs/bpf
+ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
+"""
+    for case in cli_cases:
+        launch += f"""/bin/busybox mv /{case}.o /{case}/version.o
+rc=0
+ebpfos publish /{case} --library /libcomponent.so --policy safe --scope pid --pid $$ > /output/{case} 2> /output/{case}.err || rc=$?
+echo "$rc" > /output/{case}.rc
+/bin/busybox mv /{case}/verifier /output/{case}-logs
+"""
+    launch += 'ebpfos rollback > /output/rollback 2> /output/rollback.err\n'
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
           files, launch, 'calls', timeout_seconds=240,
           retire_staging=True)
@@ -63,9 +90,15 @@ def test_safe_component_boundary(request, tmp_path):
         assert missing.count('verified ->') == 2, missing
         for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
             assert f'verified -> unlisted: {caller} -> nested' in missing, missing
-    external = read('external')
-    assert 'load=-13' in external and 'published=' not in external, (external, read('external.err'))
-    assert external.count('verified -> unlisted: nested -> schedule_timeout') == 2, external
+    for case, message in [('external', 'sleepable native call schedule_timeout'),
+                          ('unlock', 'without a matching acquire'),
+                          ('field', 'write to non-allowlisted'),
+                          ('unaudited', 'verified -> unverified: get_random_u32')]:
+        assert read(case+'.rc').strip() == '1' and not read(case), read(case+'.err')
+        log = read(case+'-logs/0')
+        assert log.count(message) == (2 if case == 'unaudited' else 1), (log, read(case+'.err'))
+    assert read('registered.rc').strip() == '0', read('registered.err')
+    assert json.loads(read('registered'))['id'] == json.loads(read('rollback'))['rolled_back']
     for name in ('mixed', 'callback_missing', 'both'):
         report = read(name)
         assert 'load=-13' in report and 'published=' not in report, (report, read(name+'.err'))
@@ -79,7 +112,7 @@ def test_safe_component_boundary(request, tmp_path):
         if name != 'mixed':
             expected.append('unlisted: nested -> check_sid')
         assert sorted(line.split('verified -> ')[1].split(' (')[0] for line in edges) == sorted(expected), report
-    for name in ('compat', 'closed', 'helper', 'listed'):
+    for name in ('compat', 'closed', 'helper', 'listed', 'native'):
         assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 
 
@@ -181,9 +214,11 @@ def test_safety_policy_profiles(request, tmp_path):
         'b2_leaked_lock': 'spin_lock-ed region',
         'b2_call_under_lock': 'not allowed while holding a lock',
         'b3_plain_write': 'safe policy: write to non-allowlisted',
+        'unaudited': 'verified -> unverified: get_random_u32',
+        'tail': 'verified -> unverified: <tail call>',
     }
     for name, needle in checks.items():
         assert needle in safe_verdicts[name], (name, safe_verdicts[name][-800:])
     (output/'rejection-messages.json').write_text(
         json.dumps({name: safe_verdicts[name][-2000:] for name in names}, indent=2)+'\n')
-    print(json.dumps(dict(policy_profiles=2, cases=len(CASES), rejections=6)))
+    print(json.dumps(dict(policy_profiles=2, cases=len(CASES), rejections=len(checks))))

@@ -53,9 +53,8 @@ def test_safe_policy_is_accepted_on_the_open_path(artifacts):
     assert not version.handle.value
     report = subprocess.check_output([boundary_driver(work), work/'same.o'], text=True).splitlines()
     assert 'verified -> trusted: root -> leaf' in report.pop(0)
-    assert len(report) == 5
-    for row, edge in zip(report, ('root -> leaf', 'leaf -> outside', 'leaf -> <indirect>',
-                                  'leaf -> <tail call>', 'leaf -> leaf')):
+    assert len(report) == 2
+    for row, edge in zip(report, ('root -> leaf', 'leaf -> leaf')):
         assert 'verified -> unlisted: '+edge in row
 
 

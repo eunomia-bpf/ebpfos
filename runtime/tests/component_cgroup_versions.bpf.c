@@ -23,6 +23,38 @@ static __attribute__((__noinline__,optnone)) long nested(long value)
 #elif defined(EXTERNAL)
 extern long schedule_timeout(long) __ksym;
 static __attribute__((__noinline__,optnone)) long nested(long value) { return schedule_timeout(value); }
+#elif defined(REGISTERED)
+extern void bpf_rcu_read_lock(void) __ksym;
+extern void bpf_rcu_read_unlock(void) __ksym;
+static __attribute__((__noinline__,optnone)) long nested(long value)
+{
+ bpf_rcu_read_lock();
+ bpf_rcu_read_unlock();
+ return value;
+}
+#elif defined(UNLOCK)
+extern void console_unlock(void) __ksym;
+static __attribute__((__noinline__,optnone)) long nested(long value)
+{
+ console_unlock();
+ return value;
+}
+#elif defined(FIELD)
+struct task_struct { int pid; } __attribute__((preserve_access_index));
+static __attribute__((__noinline__,optnone)) long nested(long value)
+{
+ volatile struct task_struct *task = bpf_get_current_task_btf();
+ task->pid = task->pid;
+ return value;
+}
+#elif defined(UNAUDITED)
+extern unsigned int get_random_u32(void) __ksym;
+static __attribute__((__noinline__,optnone)) long nested(long value)
+{
+ get_random_u32();
+ get_random_u32();
+ return value;
+}
 #elif defined(HELPER)
 static __attribute__((__noinline__,optnone)) long nested(long value)
 {

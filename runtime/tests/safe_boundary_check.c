@@ -6,7 +6,7 @@
 /* Exercise the relocated call walk without any host kernel operations. */
 static void calls(const char *path)
 {
- struct btf *types = btf__new_empty(), *base = NULL;
+ struct btf *types = btf__new_empty();
  int word = btf__add_int(types,"int",4,BTF_INT_SIGNED);
  int proto = btf__add_func_proto(types,word);
  int leaf = btf__add_func(types,"leaf",BTF_FUNC_STATIC,proto);
@@ -20,21 +20,22 @@ static void calls(const char *path)
   {.code=BPF_JMP|BPF_EXIT},
   {.code=BPF_JMP|BPF_EXIT},
   {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.off=BPF_BTF_SOURCE,.imm=outside},
+  {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.imm=outside},
   {.code=BPF_JMP|BPF_CALL|BPF_X},
   {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_ktime_get_ns},
   {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_tail_call},
-  {.code=BPF_LD|BPF_DW|BPF_IMM,.src_reg=BPF_PSEUDO_FUNC,.imm=-6},
+  {.code=BPF_LD|BPF_DW|BPF_IMM,.src_reg=BPF_PSEUDO_FUNC,.imm=-7},
   {},
  };
- safe_calls(&v,stdout,"root",types,info,2,code,3,&base);
+ safe_calls(&v,stdout,"root",types,info,2,code,3);
  struct bpf_object *object = bpf_object__open_file(path,NULL);
  assert(object);
  member.program = bpf_object__next_program(object,NULL);
  assert(member.program && !bpf_program__set_flags(member.program,BPF_F_TRUSTED_KERNEL));
- safe_calls(&v,stdout,"root",types,info,2,code,3,&base);
+ safe_calls(&v,stdout,"root",types,info,2,code,3);
  bpf_object__close(object);
  v.count = 0;
- safe_calls(&v,stdout,"root",types,info,2,code,sizeof(code)/sizeof(*code),&base);
+ safe_calls(&v,stdout,"root",types,info,2,code,sizeof(code)/sizeof(*code));
  btf__free(types);
 }
 

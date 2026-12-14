@@ -55,21 +55,19 @@ Before loading any entry, the library reports trusted entries separately and
 inspects relocated calls and callback references in each remaining BPF entry,
 including those in nested subprograms. A local target must start at a recorded
 function boundary and belong to the component's BPF members. A trusted flag,
-native member, extra program or unlisted target
-prevents publication. There is no verified external provider registry here.
-The kernel decides which ordinary helpers the program may use. A tail call
-transfers control to another program, so the library rejects it along with
-unresolved indirect calls and unlisted external functions. An import
-declaration cannot authorize a call.
-
-On refusal the command prints the entry, instruction index, caller and target
-for each offending call. A trusted target means the named member has a
-trusted entry program. The report describes a conflict before load and
-does not establish that a call ran in a different tier. C callers can read
+native member, extra program or unlisted local target prevents publication.
+The loader reports the entry, instruction index, caller and target for each
+conflicting edge. C callers can read
 `rt_component_version_boundary_report(version)` before closing the version.
-Relocation failures can still stop preparation before this report is available.
-Passing the boundary check leaves kernel verification and link creation pending.
-It supplies no guarantee about other publishers or paths outside these programs.
+
+The verifier checks external calls in every safe program, including nested
+functions and callbacks. Registered vmlinux kfuncs need permission for the
+program. Other vmlinux calls require a kernel blocking, lock or reference
+primitive contract. The existing sleepability, pairing and field-write rules
+still apply. A component declaration cannot grant permission. Indirect calls
+and program-array transfers lack a verified target set and are refused.
+The verifier log identifies each rejected call by function and instruction
+index. Relocation or malformed programs can fail before either report.
 
 `rt components load --ir BPF.bc --work WORK --out VERSION.o` packages existing
 compiler-produced BPF IR before loading it. `--prepare-only` builds and inspects

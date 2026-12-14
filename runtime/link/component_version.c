@@ -450,7 +450,7 @@ static const char *function_name(const struct btf *types, uint32_t id)
  * A catalog import or a matching name alone does not establish a provider. */
 static void safe_calls(struct rt_component_version *v, FILE *report, const char *entry,
                        const struct btf *types, const struct bpf_func_info *info, size_t n,
-                       const struct bpf_insn *insns, size_t count, struct btf **base)
+                       const struct bpf_insn *insns, size_t count)
 {
  if (!info || libbpf_get_error(info) || !n || info[0].insn_off) {
   fprintf(report,"safe: %s has no function boundaries\n",entry);
@@ -460,33 +460,22 @@ static void safe_calls(struct rt_component_version *v, FILE *report, const char 
  for (size_t pc = 0; pc < count; ++pc) {
   const struct bpf_insn *call = &insns[pc];
   bool callback = call->code == (BPF_LD | BPF_DW | BPF_IMM) && call->src_reg == BPF_PSEUDO_FUNC;
-  if (!callback && call->code != (BPF_JMP | BPF_CALL) && call->code != (BPF_JMP | BPF_CALL | BPF_X)) continue;
+  /* The verifier owns helper, kfunc and dynamic call admission. */
+  if (!callback && !(call->code == (BPF_JMP | BPF_CALL) && call->src_reg == BPF_PSEUDO_CALL))
+   continue;
   while (owner+1 < n && info[owner+1].insn_off <= pc) ++owner;
   const char *caller = owner ? function_name(types,info[owner].type_id) : entry;
-  const char *target = NULL, *reason = "unlisted";
-  if (!callback && BPF_SRC(call->code) == BPF_X) {
-   target = "<indirect>";
-  } else if (callback || call->src_reg == BPF_PSEUDO_CALL) {
-   int64_t dest = (int64_t)pc + 1 + call->imm;
-   uint32_t at = dest;
-   const struct bpf_func_info *fn = dest >= 0 && (uint64_t)dest < count
-    ? bsearch(&at,info,n,sizeof(*info),compare_offset) : NULL;
-   if (fn) target = function_name(types,fn->type_id);
-   struct member *member = target ? find_member(v,target) : NULL;
-   if (member && member->kind == 3) reason = "native";
-   else if (member && member->program && (bpf_program__flags(member->program) & BPF_F_TRUSTED_KERNEL))
-    reason = "trusted";
-   else if (member && (member->kind == 1 || member->kind == 2)) continue;
-  } else if (call->src_reg == BPF_PSEUDO_KFUNC_CALL) {
-   if (!call->off && !*base) *base = btf__load_vmlinux_btf();
-   if (!call->off && !libbpf_get_error(*base)) target = function_name(*base,call->imm);
-   if (call->off == BPF_BTF_SOURCE) target = function_name(types,call->imm);
-  } else if (!call->src_reg) {
-   /* The kernel checks helper availability and arguments. Tail calls
-    * transfer execution to another program outside this member list. */
-   if (call->imm != BPF_FUNC_tail_call) continue;
-   target = "<tail call>";
-  }
+  int64_t dest = (int64_t)pc + 1 + call->imm;
+  uint32_t at = dest;
+  const struct bpf_func_info *fn = dest >= 0 && (uint64_t)dest < count
+   ? bsearch(&at,info,n,sizeof(*info),compare_offset) : NULL;
+  const char *target = fn ? function_name(types,fn->type_id) : NULL;
+  struct member *member = target ? find_member(v,target) : NULL;
+  const char *reason = "unlisted";
+  if (member && member->kind == 3) reason = "native";
+  else if (member && member->program && (bpf_program__flags(member->program) & BPF_F_TRUSTED_KERNEL))
+   reason = "trusted";
+  else if (member && (member->kind == 1 || member->kind == 2)) continue;
   fprintf(report,"safe: %s[%zu] verified -> %s: %s -> %s (src=%u off=%d imm=%d)\n",
           entry,pc,reason,caller ?: "?",target ?: "<unresolved>",call->src_reg,call->off,call->imm);
  }
@@ -497,7 +486,6 @@ static int safe_boundary(struct rt_component_version *v)
  size_t length = 0;
  FILE *report = open_memstream(&v->boundary_report,&length);
  if (!report) return -errno;
- struct btf *base = NULL;
  struct bpf_program *program;
  bpf_object__for_each_program(program,v->object) {
   const char *entry = rt_component_source(bpf_program__section_name(program));
@@ -514,9 +502,8 @@ static int safe_boundary(struct rt_component_version *v)
   }
   safe_calls(v,report,entry,bpf_object__btf(v->object),bpf_program__func_info(program),
              bpf_program__func_info_cnt(program),bpf_program__insns(program),
-             bpf_program__insn_cnt(program),&base);
+             bpf_program__insn_cnt(program));
  }
- if (!libbpf_get_error(base)) btf__free(base);
  for (size_t i = 0; i < v->count; ++i)
   if (v->members[i].kind == 3) fprintf(report,"safe: native member %s\n",v->members[i].name);
  int failed = ferror(report);

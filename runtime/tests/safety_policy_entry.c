@@ -2,7 +2,7 @@
 /* Safety-policy profile fixtures: B1 sleepable calls, B2 lock pairing and
  * B3 allowlisted field writes, loaded under both admission profiles.
  */
-#include <linux/types.h>
+#include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 
 /* Real vmlinux functions, none registered as a kfunc: the component program
@@ -102,6 +102,24 @@ SEC("kprobe/finish_task_switch") int policy_b3_allowed(void *ctx)
 SEC("kprobe/finish_task_switch") int policy_b3_livepatch(void *ctx)
 {
  WRITE_TASK_PID(bpf_get_current_task_btf());
+ return 0;
+}
+#elif CASE == 50
+extern unsigned int get_random_u32(void) __ksym;
+SEC("kprobe/finish_task_switch") int policy_external(void *ctx)
+{
+ return get_random_u32();
+}
+#elif CASE == 51
+struct {
+ __uint(type, BPF_MAP_TYPE_PROG_ARRAY);
+ __uint(max_entries, 1);
+ __type(key, __u32);
+ __type(value, __u32);
+} targets SEC(".maps");
+SEC("kprobe/finish_task_switch") int policy_tail(void *ctx)
+{
+ bpf_tail_call(ctx, &targets, 0);
  return 0;
 }
 #endif
