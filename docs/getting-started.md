@@ -135,10 +135,16 @@ For example, send these arguments to `publish` inside a matching guest:
 The optional `policy` matches `publish --policy` and defaults to `livepatch`.
 An older bundle without policy support rejects `safe`. On success,
 `structuredContent.result` contains the component, scope, selected PID or
-cgroup, policy and publication ID. Pass its `rollback` object unchanged as
-the arguments to `rollback`. For example, an ID of `abc` gives
-`{"publication":"abc"}`. Omitting the ID selects the latest publication.
-An explicit null or empty ID is an error.
+cgroup, policy and publication ID. Pass its `rollback` object unchanged to
+`list`, then to `rollback`, and finally to `list` again. For example,
+`{"publication":"abc"}` selects just that ID. Expect one link before
+rollback and an empty array afterwards, even if another scope still uses
+the same component.
+
+The CLI equivalents are `ebpfos list --publication abc` and
+`ebpfos rollback abc`. Replace `abc` with your ID. Without an ID, `list`
+returns all publications and `rollback` selects the latest one in the state
+directory. An explicit null or empty MCP publication ID is an error.
 
 `tier` reports what the kernel loaded for the entry programs, independently
 of policy. It is `verified`, `trusted`, `native`, `mixed` for different tiers,

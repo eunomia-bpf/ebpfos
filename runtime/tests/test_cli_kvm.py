@@ -47,8 +47,18 @@ def test_mcp_hello(request, tmp_path, monkeypatch):
                    '--btf /sys/kernel/btf/vmlinux\n')
     legacy = case_option(request, '--legacy', flag=True)
     policies = ['livepatch'] if legacy else ['safe', 'livepatch']
+    # Keep the same component active for another cgroup throughout the example.
+    launch += """mkdir /sys/fs/cgroup/hello
+ebpfos publish syscall.component --scope cgroup --cgroup /sys/fs/cgroup/hello > /output/peer.json
+peer=$(python3 -c 'import json; print(json.load(open("/output/peer.json"))["id"])')
+ebpfos list --publication "$peer" > /output/before.json
+"""
     for policy in policies:
         launch += f'python3 run.py --mcp {policy} > /output/{policy}.json 2> /output/{policy}.err\n'
+    launch += """ebpfos list > /output/after.json
+ebpfos rollback "$peer" > /output/cleanup.json
+ebpfos list > /output/remaining.json
+"""
     if legacy:
         # Request safe explicitly even on releases predating the policy interface.
         call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='publish',
@@ -73,6 +83,20 @@ def test_mcp_hello(request, tmp_path, monkeypatch):
         assert data == json.loads(read(policy+'/scopes.json'))
         assert data['publications'] == data['rollbacks'] == 1
         assert data['observations'][1]['inside'] == 63001
+    peer = json.loads(read('peer.json'))
+    before, = json.loads(read('before.json'))
+    after, = json.loads(read('after.json'))
+    assert before['id'] == after['id'] == peer['id']
+    assert after['kernel']['program_id'] == before['kernel']['program_id']
+    assert not after['kernel']['detached']
+    assert json.loads(read('cleanup.json')) == dict(rolled_back=peer['id'])
+    assert json.loads(read('remaining.json')) == []
+    lookups = [row['request']['params']['arguments'] for row in rows
+               if row['request']['params'].get('name') == 'list']
+    assert lookups == [record['rollback'] for record in publications for _ in range(2)]
+    for record in publications:
+        logs, = out.glob(f"*/{record['policy']}/verifier/*")
+        assert logs.name == record['id'] and (logs/'0.gz').stat().st_size > 0
     if legacy:
         refusal = json.loads(read('refusal.json'))['result']
         assert refusal['isError'] and refusal['structuredContent']['result'] is None

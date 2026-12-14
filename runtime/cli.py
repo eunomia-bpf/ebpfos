@@ -344,6 +344,12 @@ def publish(args):
         output(record)
 
 
+def publication_paths(args):
+    """Match IDs as literal names before reading records or opening their links."""
+    return (path for path in args.state.glob('*.json')
+            if args.publication is None or path.stem == args.publication)
+
+
 def listing(args):
     if args.catalog:
         rows = catalog_rows(args.catalog)
@@ -367,7 +373,7 @@ def listing(args):
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
         records = []
-        for path in sorted(args.state.glob('*.json')):
+        for path in sorted(publication_paths(args)):
             record = document(path)
             with ComponentLink.open(record['pin'], library=record['library']) as link:
                 record['kernel'] = link.info()
@@ -378,9 +384,7 @@ def listing(args):
 def rollback(args):
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
-        records = sorted(args.state.glob('*.json'), key=lambda p: p.stat().st_mtime_ns)
-        if args.publication is not None:
-            records = [p for p in records if p.stem == args.publication]
+        records = sorted(publication_paths(args), key=lambda p: p.stat().st_mtime_ns)
         if not records:
             raise ValueError('no matching publication')
         path = records[-1]
@@ -412,7 +416,8 @@ TOOLS = {
                    library=('string', 'component library; defaults to the bundle library')),
               ['component', 'scope']),
     'list': ('List live publications with their kernel links, or the components of a catalog.',
-              dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications'),
+              dict(publication=('string', 'only this publication ID, as returned in the rollback object'),
+                   catalog=('string', 'catalog file or earlier build directory to list instead of publications'),
                    entry=('string', 'exact catalog entry point to match'),
                    summary=('boolean', 'return only component IDs and entry points for catalog rows'),
                    offset=('integer', 'number of matching catalog rows to skip'),
@@ -595,7 +600,9 @@ def parser():
                              'livepatch keeps the existing publication behavior')
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
-    command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
+    selection = command.add_mutually_exclusive_group()
+    selection.add_argument('--publication', help='only show the link with this publication ID')
+    selection.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
     command.add_argument('--entry', help='only catalog rows with this exact entry point')
     command.add_argument('--summary', action='store_true', help='show only catalog IDs and entry points')
     command.add_argument('--offset', type=int, help='skip this many matching catalog rows')
