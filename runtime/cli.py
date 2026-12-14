@@ -2,6 +2,7 @@
 import argparse
 from contextlib import contextmanager
 import fcntl
+from itertools import islice
 import json
 import os
 from pathlib import Path
@@ -308,8 +309,12 @@ def publish(args):
         args.pins.mkdir(parents=True, exist_ok=True)
         pin = args.pins/identity
         with ComponentVersion(component, args.component/'version.o', library=lib, policy=args.policy) as version:
-            (args.component/'verifier').mkdir(exist_ok=True)
-            version.load(logs=args.component/'verifier', module=args.module)
+            logs = args.component/'verifier'/identity
+            logs.mkdir(mode=0o700, parents=True)
+            try:
+                version.load(logs=logs, module=args.module)
+            except OSError as error:
+                raise OSError(error.errno, f'{error.strerror} (verifier log directory {logs})') from error
             tiers = entry_tiers(version)
             kinds = set(tiers.values())
             tier = None
@@ -321,8 +326,8 @@ def publish(args):
                     record = dict(id=identity, component=component['id'], scope=args.scope,
                                   policy=args.policy, tier=tier, entry_tiers=tiers,
                                   rollback=dict(publication=identity),
-                                  pid=args.pid, cgroup=str(args.cgroup) if args.cgroup else None,
-                                  pin=str(pin), library=str(lib))
+                                  pid=args.pid, cgroup=str(args.cgroup.absolute()) if args.cgroup else None,
+                                  pin=str(pin.absolute()), library=str(lib))
                     (args.state/(identity+'.json')).write_text(json.dumps(record)+'\n')
                 except BaseException:
                     if pin.exists():
@@ -333,13 +338,24 @@ def publish(args):
 
 def listing(args):
     if args.catalog:
+        rows = catalog_rows(args.catalog)
+        if args.entry is not None:
+            rows = (row for row in rows if args.entry in row['entry_points'])
+        start = args.offset or 0
+        if start < 0 or (args.limit is not None and args.limit < 1):
+            raise ValueError('--offset must be nonnegative and --limit must be positive')
+        page = islice(rows, start, None if args.limit is None else start + args.limit)
         print('[', end='')
         separator = ''
-        for row in catalog_rows(args.catalog):
+        for row in page:
+            if args.summary:
+                row = dict(id=row['id'], entry_points=row['entry_points'])
             print(separator+json.dumps(row), end='')
             separator = ','
         print(']')
         return
+    if args.summary or any(value is not None for value in (args.entry, args.offset, args.limit)):
+        raise ValueError('--entry, --offset, --limit and --summary require --catalog')
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
         records = []
@@ -388,7 +404,11 @@ TOOLS = {
                    library=('string', 'component library; defaults to the bundle library')),
               ['component', 'scope']),
     'list': ('List live publications with their kernel links, or the components of a catalog.',
-              dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications')), []),
+              dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications'),
+                   entry=('string', 'exact catalog entry point to match'),
+                   summary=('boolean', 'return only component IDs and entry points for catalog rows'),
+                   offset=('integer', 'number of matching catalog rows to skip'),
+                   limit=('integer', 'maximum number of matching catalog rows to return')), []),
     'rollback': ('Detach a publication and restore the original code; defaults to the most recent.',
               dict(publication=('string', 'publication ID')), []),
 }
@@ -407,6 +427,16 @@ def tool_arguments(args, name, values):
             raise ValueError('policy must be safe or livepatch')
         if key == 'publication' and (not isinstance(value, str) or not value):
             raise ValueError('publication must be a nonempty ID')
+        if key in ('offset', 'limit') and type(value) is not int:
+            raise ValueError(key+' must be an integer')
+        if key == 'entry' and not isinstance(value, str):
+            raise ValueError('entry must be a string')
+        if key == 'summary':
+            if not isinstance(value, bool):
+                raise ValueError('summary must be a boolean')
+            if value:
+                command.append('--summary')
+            continue
         if value is None:
             continue
         if key == POSITIONAL.get(name):
@@ -461,6 +491,10 @@ def mcp(args):
     for tool in tools:
         if tool['name'] == 'publish':
             tool['inputSchema']['properties']['policy'].update(enum=POLICIES, default='livepatch')
+        elif tool['name'] == 'list':
+            properties = tool['inputSchema']['properties']
+            properties['offset']['minimum'] = 0
+            properties['limit']['minimum'] = 1
     for line in sys.stdin:
         if not line.strip():
             continue
@@ -552,6 +586,10 @@ def parser():
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
     command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
+    command.add_argument('--entry', help='only catalog rows with this exact entry point')
+    command.add_argument('--summary', action='store_true', help='show only catalog IDs and entry points')
+    command.add_argument('--offset', type=int, help='skip this many matching catalog rows')
+    command.add_argument('--limit', type=int, help='stop after this many matching catalog rows')
     command.set_defaults(handler=listing)
     command = commands.add_parser('rollback', help='detach a publication, restoring the original')
     command.add_argument('publication', nargs='?', help='publication ID; defaults to the most recent')
