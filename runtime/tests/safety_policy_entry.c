@@ -94,8 +94,7 @@ struct task_struct {
 } __attribute__((preserve_access_index));
 
 #if CASE == 29
-/* BTF encodes line 1, column 17 as (1 << 10) + 17. */
-__attribute__((btf_decl_tag("source:unchecked:" __FILE__ "|1041")))
+__attribute__((btf_decl_tag(PARENT_READ_TAG)))
 #endif
 SEC("kprobe/finish_task_switch") int policy_read(void *ctx)
 {
@@ -103,8 +102,6 @@ SEC("kprobe/finish_task_switch") int policy_read(void *ctx)
 
  if (!parent)
   return 0;
- /* Keep the tagged load at a stable source coordinate. */
-#line 1
  return parent->pid;
 }
 #elif CASE == 21

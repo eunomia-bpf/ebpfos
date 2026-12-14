@@ -85,9 +85,9 @@ def test_set_policy_rejects_invalid_values(artifacts):
 
 def test_policy_fixture_controls(tmp_path):
     """Verify the control pairs survive optimization before guest admission."""
-    from runtime.tests.fixtures.safety_policy import build_fixtures
+    from runtime.tests.fixtures.safety_policy import build_fixtures, parent_read_tag
     from runtime.tests.test_safety_policy_kvm import CASES, REGRESSIONS
-    from tools.aot.elf import ELF, btf_extensions
+    from tools.aot.elf import ELF
 
     files, _ = build_fixtures(tmp_path, lambda argv: subprocess.run(argv, check=True),
                               CASES | REGRESSIONS)
@@ -118,14 +118,8 @@ def test_policy_fixture_controls(tmp_path):
     hook = 'kprobe/finish_task_switch'
     assert bare[hook] == annotated[hook]
     assert b'source:unchecked:' not in bare['.BTF']
-    ext = btf_extensions(annotated['.BTF.ext'], annotated['.BTF'])
-    # The sole word load reads pid. Match its emitted line info exactly.
-    (_, filename, _, coordinate), = [
-        record for kind, section, records in ext
-        if kind == 'line' and section == hook.encode().hex()
-        for record in records if annotated[hook][record[0]] == 0x61]
-    tag = b'source:unchecked:' + bytes.fromhex(filename) + f'|{coordinate}\0'.encode()
-    assert tag in annotated['.BTF'], tag
+    tag = parent_read_tag(files['parent_read_tagged.o'])
+    assert tag.encode() + b'\0' in annotated['.BTF'], tag
 
     provider = sections('indirect_provider')['syscall']
     assert provider == sections('indirect_wrong_hook')['kprobe/finish_task_switch']
