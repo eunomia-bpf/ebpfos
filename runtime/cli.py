@@ -2,6 +2,7 @@
 import argparse
 from contextlib import contextmanager
 import fcntl
+from itertools import islice
 import json
 import os
 from pathlib import Path
@@ -333,13 +334,22 @@ def publish(args):
 
 def listing(args):
     if args.catalog:
+        rows = catalog_rows(args.catalog)
+        if args.entry is not None:
+            rows = (row for row in rows if args.entry in row['entry_points'])
+        start = args.offset or 0
+        if start < 0 or (args.limit is not None and args.limit < 1):
+            raise ValueError('--offset must be nonnegative and --limit must be positive')
+        page = islice(rows, start, None if args.limit is None else start + args.limit)
         print('[', end='')
         separator = ''
-        for row in catalog_rows(args.catalog):
+        for row in page:
             print(separator+json.dumps(row), end='')
             separator = ','
         print(']')
         return
+    if any(value is not None for value in (args.entry, args.offset, args.limit)):
+        raise ValueError('--entry, --offset and --limit require --catalog')
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
         records = []
@@ -388,7 +398,10 @@ TOOLS = {
                    library=('string', 'component library; defaults to the bundle library')),
               ['component', 'scope']),
     'list': ('List live publications with their kernel links, or the components of a catalog.',
-              dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications')), []),
+              dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications'),
+                   entry=('string', 'exact catalog entry point to match'),
+                   offset=('integer', 'number of matching catalog rows to skip'),
+                   limit=('integer', 'maximum number of matching catalog rows to return')), []),
     'rollback': ('Detach a publication and restore the original code; defaults to the most recent.',
               dict(publication=('string', 'publication ID')), []),
 }
@@ -407,6 +420,10 @@ def tool_arguments(args, name, values):
             raise ValueError('policy must be safe or livepatch')
         if key == 'publication' and (not isinstance(value, str) or not value):
             raise ValueError('publication must be a nonempty ID')
+        if key in ('offset', 'limit') and type(value) is not int:
+            raise ValueError(key+' must be an integer')
+        if key == 'entry' and not isinstance(value, str):
+            raise ValueError('entry must be a string')
         if value is None:
             continue
         if key == POSITIONAL.get(name):
@@ -461,6 +478,10 @@ def mcp(args):
     for tool in tools:
         if tool['name'] == 'publish':
             tool['inputSchema']['properties']['policy'].update(enum=POLICIES, default='livepatch')
+        elif tool['name'] == 'list':
+            properties = tool['inputSchema']['properties']
+            properties['offset']['minimum'] = 0
+            properties['limit']['minimum'] = 1
     for line in sys.stdin:
         if not line.strip():
             continue
@@ -552,6 +573,9 @@ def parser():
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
     command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
+    command.add_argument('--entry', help='only catalog rows with this exact entry point')
+    command.add_argument('--offset', type=int, help='skip this many matching catalog rows')
+    command.add_argument('--limit', type=int, help='stop after this many matching catalog rows')
     command.set_defaults(handler=listing)
     command = commands.add_parser('rollback', help='detach a publication, restoring the original')
     command.add_argument('publication', nargs='?', help='publication ID; defaults to the most recent')

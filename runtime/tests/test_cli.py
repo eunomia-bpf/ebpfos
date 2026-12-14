@@ -49,6 +49,17 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     path = tmp_path/'catalog.json.gz'
     path.write_bytes(gzip.compress(json.dumps(dict(image='frozen',components=rows)).encode()))
     assert list(iter_components(path)) == rows
+    # Stop before decoding the next row, even when the first crosses a read boundary.
+    partial = tmp_path/'partial.json'
+    partial.write_text('{"components":['+json.dumps(rows[0])+',')
+    assert main(['list', '--catalog', str(partial), '--limit', '1']) == 0
+    assert json.loads(capsys.readouterr().out) == rows[:1]
+    assert main(['list', '--catalog', str(path), '--entry', 'right']) == 0
+    assert json.loads(capsys.readouterr().out) == []  # private member
+    for flags in (['--limit', '1'], ['--catalog', str(path), '--limit', '0'],
+                  ['--catalog', str(path), '--offset', '-1']):
+        assert main(['list', *flags]) == 1
+        assert not capsys.readouterr().out
     # A selected component is sufficient for another edit, even without a full catalog.
     previous = tmp_path/'previous'
     previous.mkdir()
@@ -149,6 +160,18 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert replies[4]['error']['code'] == -32602
     assert replies[5]['error']['code'] == -32602
     assert replies[6]['error']['code'] == -32600
+
+    catalog = tmp_path/'entries.json.gz'
+    rows = [dict(id=name, entry_points=entries) for name, entries in
+            [('a', ['f']), ('b', ['other']), ('c', ['f', 'g']), ('d', ['f'])]]
+    catalog.write_bytes(gzip.compress(json.dumps(dict(components=rows)).encode()))
+    schema = replies[1]['result']['tools'][3]['inputSchema']['properties']
+    assert schema['limit']['minimum'] == 1 and schema['offset']['minimum'] == 0
+    pages = serve(destination, *(dict(jsonrpc='2.0', id=i, method='tools/call',
+                    params=dict(name='list', arguments=dict(catalog=str(catalog), entry='f', offset=1, limit=n)))
+                    for i, n in enumerate((None, [], True, 1))))
+    assert [r['error']['code'] for r in pages[:3]] == [-32602] * 3
+    assert pages[-1]['result']['structuredContent']['result'] == [rows[2]]
 
     # Only an omitted ID selects the latest publication.
     invalid = [None, [], '', dict(publication=None), dict(publication=''), dict(publication=42)]

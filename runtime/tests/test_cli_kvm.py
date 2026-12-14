@@ -174,10 +174,14 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
                 arguments=dict(target='syscall.c:__x64_sys_getpgid', catalog='catalog.json')))
-    command = f"echo '{json.dumps(call)}' | ebpfos mcp && test -s syscall.component/version.o"
+    lookup = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='list',
+                  arguments=dict(catalog='syscall.component', entry='__x64_sys_getpgid', limit=1)))
+    command = (f"printf '%s\\n' '{json.dumps(call)}' '{json.dumps(lookup)}' | ebpfos mcp"
+               " && test -s syscall.component/version.o")
     assert main([*args, '--command', command]) == 0
-    reply = json.loads(gzip.decompress((out/'vm/stdout.gz').read_bytes()))
+    reply, page = map(json.loads, gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines())
     assert reply['result']['structuredContent']['result']['id'] == 'function:__x64_sys_getpgid'
+    assert page['result']['structuredContent']['result'] == json.loads(Path('catalog.json').read_text())['components']
 
 
 def prepare(work):
