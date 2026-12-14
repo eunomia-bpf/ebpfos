@@ -25,6 +25,12 @@ with the kernel verifier serving as the sole safety trust anchor:
    primitives (`__schedule`, `might_sleep`, `schedule_timeout`, wait/mutex
    primitives): if `f` calls `g` and `g` is sleepable, `f` must be marked
    sleepable or admission fails.
+   The [B1 proof](../../formal/Instances/EBPFOS/SafeSleep.lean) derives this
+   mark from resolved edges even when all local tags are absent. Its
+   [premises](../../formal/Instances/EBPFOS/README.md#static-premises-and-their-checks)
+   include complete target resolution and correct resident blocking facts.
+   The [guest cases](../../runtime/tests/test_b1_closure.py) exercise the
+   kernel separately, including sibling calls inside an RCU read section.
 3. **Bidirectional modular contract verification (`nonnull`, `readonly`, `buf+len`).**
    Treat compiler-inferred argument and buffer-length contracts as untrusted
    hints: verify preconditions at every call site (direct calls and typed
