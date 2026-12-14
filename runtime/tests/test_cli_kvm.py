@@ -131,12 +131,13 @@ try:
     assert original['inside'] >= 0 and original['outside'] >= 0
     # Reopen the link from a different working directory than the publisher.
     publication = command('publish', str(Path('syscall.component').resolve()), '--scope', 'cgroup',
-                          '--cgroup', str(group), '--pins', 'ebpfos', cwd='/sys/fs/bpf')
+                          '--cgroup', 'cgroup/ebpfos_cli', '--pins', 'bpf/ebpfos', cwd='/sys/fs')
     publications = 1
     listing = command('list')
     assert len(listing) == 1 and listing[0]['id'] == publication['id']
     assert listing[0]['pin'] == publication['pin'] == '/sys/fs/bpf/ebpfos/'+publication['id']
-    assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
+    assert listing[0]['scope'] == 'cgroup'
+    assert listing[0]['cgroup'] == publication['cgroup'] == str(group)
     selected = sample('published')
     assert selected['inside'] == 63001
     assert selected['outside'] == original['outside']

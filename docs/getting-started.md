@@ -58,10 +58,12 @@ Replace `PID` with the test process ID. Use one policy option per command.
 
 ## Check what happened
 
-Use the same state directory for publication, listing and rollback. New
-publications record an absolute link path even with a relative `--pins`
-directory. If an older record has a relative `pin`, run `list` and
-`rollback` from the directory where you published it.
+Use the same state directory for publication, listing and rollback.
+New publications record absolute paths for the pinned link and any cgroup.
+This lets other clients distinguish scopes even when two publishers use
+the same relative `--cgroup` name in different directories. If an older
+record has a relative `pin`, run `list` and `rollback` from the directory
+where you published it.
 
 Use `ebpfos list` to read the installed kernel links. Keep the publication ID
 so you can pass it to `ebpfos rollback`. Read the component's load output and

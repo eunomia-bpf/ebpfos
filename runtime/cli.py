@@ -321,7 +321,7 @@ def publish(args):
                     record = dict(id=identity, component=component['id'], scope=args.scope,
                                   policy=args.policy, tier=tier, entry_tiers=tiers,
                                   rollback=dict(publication=identity),
-                                  pid=args.pid, cgroup=str(args.cgroup) if args.cgroup else None,
+                                  pid=args.pid, cgroup=str(args.cgroup.absolute()) if args.cgroup else None,
                                   pin=str(pin.absolute()), library=str(lib))
                     (args.state/(identity+'.json')).write_text(json.dumps(record)+'\n')
                 except BaseException:

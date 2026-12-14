@@ -207,6 +207,16 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         assert main(tool_arguments(args, name, values)) == 0
         return json.loads(capsys.readouterr().out)
 
+    # The optional cgroup on object publications also survives a client changing directories.
+    with monkeypatch.context() as publisher:
+        publisher.chdir(tmp_path)
+        publisher.setattr(args, 'pins', Path('pins'))
+        receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='object', cgroup='leaf')
+    assert receipt['cgroup'] == str(tmp_path/'leaf')
+    assert receipt['pin'] == str(tmp_path/'pins'/receipt['id'])
+    assert call('list') == [dict(receipt, kernel=dict(detached=False))]
+    assert call('rollback', **receipt['rollback']) == dict(rolled_back=receipt['id'])
+
     for options, reported, expected in [
         (dict(policy='safe'), ['verified', 'verified'], 'verified'),
         (dict(policy='livepatch'), ['trusted', 'trusted'], 'trusted'),
