@@ -10,7 +10,8 @@ CASES = {
     'fixed-null': (['FIXED', 'NULL_INPUT'], REJECTION),
     'exact': ([], None),
     'null': (['NULL_INPUT'], REJECTION),
-    'second-null': (['SECOND_NULL'], REJECTION),
+    'second-empty': (['SECOND_DATA=&data'], None),
+    'second-null': (['SECOND_DATA=0'], REJECTION),
     'self-count': (['SELF_COUNT'], 'arg#0 has invalid count contract'),
     'at-max': (['LIMIT="8"'], None),
     'over-max': (['LIMIT="7"'], 'safe policy: unsatisfied argument contract for consume arg#2'),
@@ -43,7 +44,7 @@ def test_contract_objects(contracts):
             targets = [symbols.get_symbol(rel['r_info_sym']).name
                        for section in elf.iter_sections() if section['sh_type'] == 'SHT_REL'
                        for rel in section.iter_relocations() if rel['r_info_type'] == 10]
-            assert targets.count('consume') == (2 if 'SECOND_NULL' in defines else 1)
+            assert targets.count('consume') == (2 if name in ('second-empty', 'second-null') else 1)
             assert set(targets) == ({'consume', 'relay'} if 'FORWARD' in defines else {'consume'})
 
 
@@ -59,10 +60,12 @@ def test_global_contracts(request, tmp_path, contracts):
                 if name == 'different-count':
                     assert 'incompatible forwarded buffer' in log, log[-1200:]
                 if name == 'second-null':
-                    assert summary in log.partition(reason)[0], log[-1200:]
+                    assert log.partition(reason)[0].count(summary) == 1, log[-1200:]
                 if name == 'long':
                     assert 'invalid read from stack' in log, log[-1200:]
             elif name == 'self-count':
                 assert "('consume') in caller context" in log, log[-1200:]
+            elif name in ('second-empty', 'second-null'):
+                assert log.count(summary) == 2, (name, log[-1200:])
             else:
                 assert summary in log, (name, log[-1200:])

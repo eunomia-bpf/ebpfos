@@ -52,10 +52,10 @@ SEC("syscall") int control(void *ctx)
 
 #ifdef NULL_INPUT
 	return CALLEE(0, 1, 0);
-#elif defined(SECOND_NULL)
+#elif defined(SECOND_DATA)
 	int first = CALLEE(&data, 1, sizeof(data));
 
-	return first + CALLEE(0, first, 0);
+	return first + CALLEE(SECOND_DATA, first, 0);
 #elif defined(OVERSIZED)
 	return CALLEE(&data, 1, sizeof(data) + 1);
 #else
