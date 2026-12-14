@@ -219,15 +219,14 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
     selection = tmp_path/'syscall.component'
     selection.mkdir()
     (selection/'component.json').symlink_to((previous/'component.json').resolve())
-    (tmp_path/'libcomponent.so').symlink_to(library.resolve())
     args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--kernel-image',
-            str(image.resolve()), '--out', str(out)]
+            str(image.resolve()), '--library', str(library.resolve()), '--out', str(out)]
     monkeypatch.chdir(tmp_path)
     edits = (63002, 63003)
-    command = ' && '.join(f'python3 run.py --edit {value} --library ./libcomponent.so' for value in edits)
+    command = ' && '.join(f'python3 run.py --edit {value}' for value in edits)
     # The original fixture ignores HELLO_RESULT. It publishes but still returns 63001.
     (tmp_path/'unchanged.c').write_text(SOURCE)
-    command += (' && mv unchanged.c syscall.c && ! python3 run.py --edit 63004 --library ./libcomponent.so'
+    command += (' && mv unchanged.c syscall.c && ! python3 run.py --edit 63004'
                 ' && ebpfos list > /output/remaining.json')
     assert main([*args, '--command', command]) == 0
     assert json.loads(gzip.decompress((out/'vm/remaining.json.gz').read_bytes())) == []
@@ -252,6 +251,7 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
         assert data['publications'] == data['rollbacks'] == 1
         assert '--safe' in publish['argv']
         publication = json.loads(publish['stdout'])
+        assert publication['library'] == '/usr/share/ebpfos/libcomponent.so'
         assert rollback == publication['rollback'] == dict(publication=data['rolled_back'])
         saved = gzip.decompress((out/'vm'/data['output']/'scopes.json.gz').read_bytes())
         assert json.loads(saved)['observations'] == data['observations']

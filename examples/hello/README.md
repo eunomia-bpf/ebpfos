@@ -39,13 +39,12 @@ kernel and library predate safe publication. Run from this folder after the
 first build above, using the current checkout's command.
 
 ```sh
-ln -s "$LIBRARY" libcomponent.so
 OUT=$(mktemp -d)
-ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --out "$OUT" --command 'python3 run.py --edit 63002 --library ./libcomponent.so && python3 run.py --edit 63003 --library ./libcomponent.so'
+ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --library "$LIBRARY" --out "$OUT" --command 'python3 run.py --edit 63002 && python3 run.py --edit 63003'
 gzip -dc "$OUT/vm/commands.jsonl.gz"
 ```
 
-Create the library link once. Both edits run in one boot. Each uses a fresh
+Both edits use the same guest library in one boot. Each uses a fresh
 guest directory to rebuild `syscall.c` from the saved selection in
 `syscall.component/component.json` and the running kernel's BTF. It publishes
 with `--safe`, then uses MCP to list the link and roll back the returned ID.
