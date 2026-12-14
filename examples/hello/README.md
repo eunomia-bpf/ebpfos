@@ -2,6 +2,11 @@
 
 The component changes `getpgid(0)` to 63001 for one cgroup. A peer keeps the original answer; rollback restores both.
 
+With a policy-enabled image and matching library, follow the
+[safe guest quick start](../../docs/getting-started.md#run-hello-with-safe-publication)
+to compile and exercise this example in one boot. The release-only steps
+below use the original publication policy.
+
 Set `BUNDLE="$HOME/.local/share/ebpfos/bundle"` to a new directory for the first download, then reuse it across examples. Install the `ebpfos` command, Python 3.12, LLVM 18 and QEMU with KVM on the host. Run these commands from this folder. The bundle contains the frozen kernels and application dependencies; no kernel build is needed.
 
 ```sh

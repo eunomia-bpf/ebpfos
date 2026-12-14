@@ -43,9 +43,11 @@ This supplies the host's Python sources for `runtime`, `tools` and
 compiler, native library and BTF remain in use. An older library still
 cannot provide newer publication policies.
 
-Use `--kernel-image "$BZIMAGE"` in place of `--image` to boot a prebuilt
-kernel with that userspace. Supply matching build inputs and a compatible
-library before publishing. The kernel option alone does not replace them.
+Use `--kernel-image "$IMAGE"` in place of `--image` to boot a prebuilt
+kernel with that userspace. Add `--library "$LIBRARY"` to replace
+`/usr/share/ebpfos/libcomponent.so` for this boot. Both the CLI and MCP
+use that library by default. The downloaded bundle stays unchanged.
+The guest compiler still needs the matching catalog and BTF.
 
 Read [writing a component](writing-a-component.md) for preparation and
 [scopes and rollback](scopes-and-rollback.md) for selecting a test process.
@@ -55,6 +57,38 @@ On a matching guest with policy support, `ebpfos publish change.component
 --scope pid --pid PID --safe` selects the same policy as `--policy safe`.
 Replace `PID` with the test process ID. Use one policy option per command.
 `--livepatch` and `--policy livepatch` select the default behavior.
+
+## Run hello with safe publication
+
+Start in the repository root with the current command installed. Set
+`BUNDLE` to the fetched release directory, `IMAGE` to a prebuilt x86-64
+eBPFOS kernel with safe policy support and `LIBRARY` to its matching
+`libcomponent.so`. Use absolute paths. The v0.1.0 release supplies the
+guest compiler and userspace. Its original kernel and library predate
+safe publication. If you have the matching source checkout and
+[build dependencies](../CONTRIBUTING.md#test-your-change), you can build
+just the library with `LIBRARY=$(python3 -m tools.toolchain libcomponent.so)`.
+
+The guest builds the example in a temporary directory using the running
+kernel's BTF. A previous host build can stay in place.
+
+```sh
+OUT=$(mktemp -d)
+(
+  cd examples/hello || exit 1
+  ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" \
+    --library "$LIBRARY" --out "$OUT" --command 'set -e
+cd "$(mktemp -d)"
+ebpfos component build /workspace/syscall.c:__x64_sys_getpgid --catalog /workspace/catalog.json --btf /sys/kernel/btf/vmlinux
+python3 /workspace/run.py --mcp safe'
+)
+gzip -dc "$OUT/vm/commands.jsonl.gz"
+```
+
+Look for `63001` inside the selected cgroup and an unchanged peer.
+Both should return to their original values after rollback. The command
+log contains the MCP publication ID, entry tier, live list and rollback
+reply. A policy error calls for checking the image and library pair.
 
 ## Check what happened
 

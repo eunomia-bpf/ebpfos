@@ -16,28 +16,35 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.guest
-def test_mcp_hello(request, tmp_path):
-    """Run with the release or a prebuilt kernel and its matching component library."""
-    from runtime.cli import Bundle, SETUP
-    from tools.kvm_guest import guest
+def test_mcp_hello(request, tmp_path, monkeypatch):
+    """Use the public VM command with a guest build or an existing component."""
+    from runtime.cli import main
 
     path = case_option(request, '--bundle', type=Path)
     component = case_option(request, '--component', type=Path)
-    if not path or not component:
-        pytest.skip('supply --bundle and a built hello --component through --guest-config')
-    bundle = Bundle(path)
-    out = request.config.getoption('--guest-results')
-    out.mkdir(parents=True, exist_ok=True)
-    files = {'usr/lib/ebpfos/'+name: ROOT/name
-             for name in ('runtime/cli.py', 'runtime/link/component_version.py')}
-    files['workspace/run.py'] = ROOT/'examples/hello/run.py'
-    image = request.config.getoption('--kernel-image') or bundle.path('aot')
+    if not path:
+        pytest.skip('supply --bundle through --guest-config')
+    out = request.config.getoption('--guest-results').resolve()
+    args = ['--bundle', str(path.resolve()), 'vm', '--current-cli', '--out', str(out), '--idle-timeout', '180']
+    image = request.config.getoption('--kernel-image')
+    if image:
+        args.extend(['--kernel-image', str(image.resolve())])
     library = case_option(request, '--library', type=Path)
     if library:
-        files['usr/share/ebpfos/libcomponent.so'] = library
-    launch = SETUP+'set -e\n'
-    for name in ('component.json', 'version.o'):
-        files['workspace/syscall.component/'+name] = component/name
+        args.extend(['--library', str(library.resolve())])
+    hello = ROOT/'examples/hello'
+    (tmp_path/'run.py').symlink_to(hello/'run.py')
+    launch = 'set -e\n'
+    if component:
+        previous = tmp_path/'syscall.component'
+        previous.mkdir()
+        for name in ('component.json', 'version.o'):
+            (previous/name).symlink_to((component/name).resolve())
+    else:
+        for name in ('syscall.c', 'catalog.json'):
+            (tmp_path/name).symlink_to(hello/name)
+        launch += ('ebpfos component build syscall.c:__x64_sys_getpgid --catalog catalog.json '
+                   '--btf /sys/kernel/btf/vmlinux\n')
     legacy = case_option(request, '--legacy', flag=True)
     policies = ['livepatch'] if legacy else ['safe', 'livepatch']
     for policy in policies:
@@ -47,18 +54,19 @@ def test_mcp_hello(request, tmp_path):
         call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='publish',
                     arguments=dict(component='syscall.component', scope='pid', pid=1, policy='safe')))
         launch += f"echo '{json.dumps(call)}' | ebpfos mcp > /output/refusal.json\n"
-    guest(tmp_path, out, image, files, launch, 'hello', rootfs=bundle.path('rootfs'),
-          timeout_seconds=180, export_transport='ram')
+    monkeypatch.chdir(tmp_path)
+    status = main([*args, '--command', launch])
 
     def read(name):
-        return gzip.decompress((out/'hello'/(name+'.gz')).read_bytes()).decode()
+        return gzip.decompress((out/'vm'/(name+'.gz')).read_bytes()).decode()
 
-    assert int(read('launch.rc')) == 0, [read(p.stem) for p in (out/'hello').glob('*.err.gz')]
+    assert status == 0, [read(p.stem) for p in (out/'vm').glob('*.err.gz')]
     rows = [json.loads(line) for line in read('commands.jsonl').splitlines()]
     publications = [row['reply']['result']['structuredContent']['result']
                     for row in rows if row['request']['params'].get('name') == 'publish']
     assert [record['policy'] for record in publications] == policies
     for record in publications:
+        assert record['library'] == '/usr/share/ebpfos/libcomponent.so'
         assert record['tier'] == (None if legacy else 'verified')
     for policy in policies:
         data = json.loads(read(policy+'.json'))
