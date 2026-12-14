@@ -120,6 +120,10 @@ def _library(path=None):
     lib.rt_component_link_info.restype = C.c_int
     lib.rt_component_program_info.argtypes = [C.c_int, u32, u32]
     lib.rt_component_program_info.restype = C.c_int
+    info = getattr(lib, 'rt_component_program_info_with_tier', None)
+    if info is not None:
+        info.argtypes = [C.c_int, u32, u32, u32]
+        info.restype = C.c_int
     lib.rt_component_program_type.argtypes = [C.c_uint32]
     lib.rt_component_program_type.restype = C.c_char_p
     lib.rt_component_libbpf_version.restype = C.c_char_p
@@ -454,6 +458,7 @@ class ComponentVersion:
         _check(self.lib.rt_component_version_unpin(self._open(), _text(path)))
 
     def programs(self):
+        info = getattr(self.lib, 'rt_component_program_info_with_tier', None)
         result = []
         for index in range(self.lib.rt_component_version_count(self._open())):
             name = self.lib.rt_component_version_member(self.handle, index).decode()
@@ -463,7 +468,13 @@ class ComponentVersion:
             row = dict(member=name, fd=fd)
             if fd >= 0:
                 identity, kind = C.c_uint32(), C.c_uint32()
-                _check(self.lib.rt_component_program_info(fd, C.byref(identity), C.byref(kind)))
+                if info is None:
+                    _check(self.lib.rt_component_program_info(fd, C.byref(identity), C.byref(kind)))
+                    row['tier'] = None
+                else:
+                    tier = C.c_uint32()
+                    _check(info(fd, C.byref(identity), C.byref(kind), C.byref(tier)))
+                    row['tier'] = {0: 'verified', 1: 'trusted', 2: 'native'}.get(tier.value)
                 row.update(id=identity.value, type=kind.value)
                 row['type_name'] = self.lib.rt_component_program_type(kind.value).decode()
                 row['staged'] = row['type_name'] == 'native'
