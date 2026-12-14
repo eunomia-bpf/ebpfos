@@ -54,49 +54,7 @@ def test_safety_policy_regressions(request, tmp_path):
                           rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
 
 
-CASES = {
-    # name: (case, expected_loaded_safe, expected_loaded_livepatch)
-    'b1_sleepable_plain': (0, '0', '1'),
-    'b1_sleepable_sleep': (1, '1', '1'),
-    'b2_pair': (2, '1', '1'),
-    'b2_double_acquire': (3, '0', '1'),
-    'b2_unmatched_release': (4, '0', '1'),
-    'b2_call_under_lock': (6, '0', '1'),
-    'b3_plain_write': (7, '0', '1'),
-    'b3_allowlisted_write': (8, '0', '1'),
-    'b3_livepatch_write': (9, '0', '1'),
-}
-
-
-@pytest.mark.guest
-def test_safety_policy_profiles(request, tmp_path):
-    """Load each fixture under both profiles and compare the verdicts.
-
-    The safe profile must reject B1 (sleepable call outside a sleepable
-    program), every B2 imbalance and the non-allowlisted B3 write, while
-    the paired controls load. Separate boots vary the granted field.
-    The livepatch profile keeps every existing verdict unchanged.
-    """
-    image, output, run = profile_inputs(request, 'safety-policy')
-    files, includes = build_fixtures(tmp_path, run, CASES)
-    safe_verdicts = run_profiles(tmp_path, image, output, files, CASES)['safe']
-    names = list(CASES)
-    checks = {
-        'b1_sleepable_plain': 'safe policy: sleepable native call',
-        'b2_double_acquire': 'not allowed while holding a lock',
-        'b2_unmatched_release': 'without a matching acquire of the same lock',
-        'b2_call_under_lock': 'not allowed while holding a lock',
-        'b3_livepatch_write': 'safe policy: write to non-allowlisted',
-        'b3_plain_write': 'safe policy: write to non-allowlisted',
-        'b3_allowlisted_write': 'safe policy: write to non-allowlisted',
-    }
-    for name, needle in checks.items():
-        assert needle in safe_verdicts[name], (name, safe_verdicts[name][-800:])
-    (output/'rejection-messages.json').write_text(
-        json.dumps({name: safe_verdicts[name][-2000:] for name in names}, indent=2)+'\n')
-    print(json.dumps(dict(policy_profiles=2, cases=len(CASES),
-                          rejections=sum(safe == '0' for _, safe, _ in CASES.values()))))
-
+def check_write_grants(tmp_path, image, output, files, includes, run):
     # Same image, same tagged object, with a boot-only grant in a load-only guest.
     controls = build_write_controls(tmp_path, includes, run)
     controls.update({name: files[name] for name in ('driver', 'b3_allowlisted_write.o',
@@ -152,9 +110,10 @@ def build_write_controls(tmp_path, includes, run):
 
 
 def test_write_control_metadata(tmp_path):
+    from runtime.tests.test_safety_policy import toolchain_path
     from tools.aot.elf import ELF
 
-    includes = ['-I'+str(libbpf().parent.parent/'uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+    includes = ['-I'+str(toolchain_path().parent/'uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
     files = build_write_controls(tmp_path, includes, lambda argv: subprocess.run(argv, check=True))
     owner, walked, protocol = [{s.name: s.data for s in ELF(files[name], machine=247).sections}
@@ -165,3 +124,47 @@ def test_write_control_metadata(tmp_path):
     assert b'component.write/init_task/pid\0' in owner['.BTF']
     assert b'caller-validated\0' in owner['.BTF']
     assert b'loop:kernel_protocol\0' in protocol['.BTF']
+
+
+CASES = {
+    # name: (case, expected_loaded_safe, expected_loaded_livepatch)
+    'b1_sleepable_plain': (0, '0', '1'),
+    'b1_sleepable_sleep': (1, '1', '1'),
+    'b2_pair': (2, '1', '1'),
+    'b2_double_acquire': (3, '0', '1'),
+    'b2_unmatched_release': (4, '0', '1'),
+    'b2_call_under_lock': (6, '0', '1'),
+    'b3_plain_write': (7, '0', '1'),
+    'b3_allowlisted_write': (8, '0', '1'),
+    'b3_livepatch_write': (9, '0', '1'),
+}
+
+
+@pytest.mark.guest
+def test_safety_policy_profiles(request, tmp_path):
+    """Load each fixture under both profiles and compare the verdicts.
+
+    The safe profile must reject B1 (sleepable call outside a sleepable
+    program), every B2 imbalance and the non-allowlisted B3 write, while
+    the paired controls load. Separate boots vary the granted field.
+    The livepatch profile keeps every existing verdict unchanged.
+    """
+    image, output, run = profile_inputs(request, 'safety-policy')
+    files, includes = build_fixtures(tmp_path, run, CASES)
+    safe_verdicts = run_profiles(tmp_path, image, output, files, CASES)['safe']
+    check_write_grants(tmp_path, image, output, files, includes, run)
+    names = list(CASES)
+    checks = {
+        'b1_sleepable_plain': 'safe policy: sleepable native call',
+        'b2_double_acquire': 'not allowed while holding a lock',
+        'b2_unmatched_release': 'without a matching acquire of the same lock',
+        'b2_call_under_lock': 'not allowed while holding a lock',
+        'b3_allowlisted_write': 'safe policy: write to non-allowlisted',
+        'b3_livepatch_write': 'safe policy: write to non-allowlisted',
+        'b3_plain_write': 'safe policy: write to non-allowlisted',
+    }
+    for name, needle in checks.items():
+        assert needle in safe_verdicts[name], (name, safe_verdicts[name][-800:])
+    (output/'rejection-messages.json').write_text(
+        json.dumps({name: safe_verdicts[name][-2000:] for name in names}, indent=2)+'\n')
+    print(json.dumps(dict(policy_profiles=2, cases=len(CASES), rejections=len(checks))))
