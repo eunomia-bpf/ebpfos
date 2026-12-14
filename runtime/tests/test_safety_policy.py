@@ -62,3 +62,35 @@ def test_set_policy_rejects_invalid_values(artifacts):
         assert setter(version.handle, 7) == -errno.EINVAL
         assert setter(version.handle, 1) == 0
         assert setter(version.handle, 0) == 0
+
+
+def test_policy_fixture_controls(tmp_path):
+    """Verify the control pairs survive optimization before guest admission."""
+    from runtime.tests.fixtures.safety_policy import build_fixtures
+    from runtime.tests.test_safety_policy_kvm import CASES, REGRESSIONS
+    from tools.aot.elf import ELF
+
+    files, _ = build_fixtures(tmp_path, lambda argv: subprocess.run(argv, check=True),
+                              CASES | REGRESSIONS)
+
+    def sections(name):
+        obj = ELF(files[name+'.o'], machine=247)
+        return {section.name: section.data for section in obj.sections}
+
+    tagged = sections('b1_wrapper_tagged')
+    untagged = sections('b1_wrapper_untagged')
+    assert tagged['.text'] and tagged['.text'] == untagged['.text']
+    assert tagged['kprobe/finish_task_switch'] == untagged['kprobe/finish_task_switch']
+    assert b'fn:sleepable\0' in tagged['.BTF']
+    assert b'fn:sleepable\0' not in untagged['.BTF']
+
+    allowed = sections('b3_allowlisted_write')
+    other = sections('b3_wrong_field')
+    assert allowed['kprobe/finish_task_switch'] == other['kprobe/finish_task_switch']
+    assert b'component.write/init_task/pid\0' in allowed['.BTF']
+    assert b'component.write/init_task/tgid\0' in other['.BTF']
+
+    pair = sections('b2_pair')
+    native = sections('native_record')
+    assert pair['syscall'] == native['syscall']
+    assert '.bpf.native' not in pair and native['.bpf.native']

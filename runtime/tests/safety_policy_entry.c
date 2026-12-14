@@ -104,5 +104,65 @@ SEC("kprobe/finish_task_switch") int policy_b3_livepatch(void *ctx)
  WRITE_TASK_PID(bpf_get_current_task_btf());
  return 0;
 }
+#elif CASE == 10 || CASE == 11 || CASE == 12
+/* Keep a real subprogram edge. Only the component wrapper varies its tag.
+ * The base kernel owns schedule_timeout's sleepability. */
+#if CASE == 10
+__attribute__((btf_decl_tag("fn:sleepable")))
+#endif
+static __noinline int wait_once(void)
+{
+ return schedule_timeout(1) < 0;
+}
+#if CASE == 12
+SEC("syscall")
+#else
+SEC("kprobe/finish_task_switch")
+#endif
+int policy_wait(void *ctx)
+{
+ return wait_once();
+}
+#elif CASE == 13 || CASE == 14
+/* A failed operation must drop the lock just like the success path. */
+SEC("syscall") int policy_cleanup(void *ctx)
+{
+ int failed = bpf_get_prandom_u32() & 1;
+
+ console_lock();
+ if (failed) {
+#if CASE == 14
+  console_unlock();
+#endif
+  return -1;
+ }
+ console_unlock();
+ return 0;
+}
+#elif CASE >= 15 && CASE <= 17
+/* The stock RCU kfunc checks apply to both profiles. */
+extern void bpf_rcu_read_lock(void) __ksym;
+extern void bpf_rcu_read_unlock(void) __ksym;
+
+SEC("syscall") int policy_rcu(void *ctx)
+{
+#if CASE != 16
+ bpf_rcu_read_lock();
+#endif
+#if CASE != 17
+ bpf_rcu_read_unlock();
+#endif
+ return 0;
+}
+#elif CASE == 18
+/* A declaration for a different field cannot authorize the pid write. */
+__attribute__((btf_decl_tag("component.write/init_task/tgid")))
+SEC("kprobe/finish_task_switch") int policy_b3_other(void *ctx)
+{
+ WRITE_TASK_PID(bpf_get_current_task_btf());
+ return 0;
+}
+#else
+#error Unknown safety policy fixture
 #endif
 char LICENSE[] SEC("license") = "GPL";
