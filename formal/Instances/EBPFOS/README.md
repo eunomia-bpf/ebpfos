@@ -190,12 +190,22 @@ call, the native ABI. A blocking contract requires a sleepable declaration.
 
 Given a checked program and an initial verified scope including saved returns,
 `execution_in_scope` preserves that scope and `no_trusted_target` excludes
-calls to trusted members. With an initially typed machine and sound native
-effects, `reached_call` also proves the caller meets the callee's context
-and can sleep at each blocking call. Complete target resolution (including
-callbacks), correct membership and kernel facts are premises. These proofs
-do not cover extraction, calls inside native code, later replacements or
-`livepatch`.
+calls to trusted members. Starting at an existing verified node with an
+empty stack, `from_entry` guarantees that every finite execution ends at
+an existing verified node. Each saved frame names the active callee and a
+verified continuation in its caller. `calls_resolve` finds the admitted
+function in the table. `returns_match` proves that a return with a nonempty
+stack can resume the caller and preserve the remaining frames.
+
+With an initially typed machine and sound native effects, `reached_call`
+also proves the caller meets the callee's context and can sleep at each
+blocking call. `NativeEffects.control_without_typing` illustrates why the
+effect premise matters. A native call changes the interrupt flag, so the
+return reaches the right node with the wrong state.
+
+Complete target resolution (including callbacks), correct membership and
+kernel facts are premises. These proofs do not cover extraction, calls
+inside native code, later replacements or `livepatch`.
 
 | Lean premise | Check that must discharge it | Current limit |
 |---|---|---|
