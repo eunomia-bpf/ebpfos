@@ -49,14 +49,18 @@ first build above, using the current checkout's command.
 
 ```sh
 OUT=$(mktemp -d)
-ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --library "$LIBRARY" --out "$OUT" --command 'python3 run.py --edit 63002 && python3 run.py --edit 63003'
+ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --library "$LIBRARY" --out "$OUT" --command 'python3 run.py --edit 63002 && python3 run.py --mcp safe --edit 63003'
 gzip -dc "$OUT/vm/commands.jsonl.gz"
 ```
 
 Both edits use the same guest library in one boot. Each uses a fresh
 guest directory to rebuild `syscall.c` from the saved selection in
-`syscall.component/component.json` and the running kernel's BTF. It publishes
-with `--safe`, then uses MCP to list the link and roll back the returned ID.
+`syscall.component/component.json` and the running kernel's BTF.
+The first edit builds and publishes with the CLI using `--safe`, then uses
+MCP to list the link and roll back the returned ID. The second runs in one
+MCP session. It passes the directory returned by `component_build` to
+`publish` and uses the returned handle for `list`, `rollback` and a final
+`list`. Without `--edit`, `--mcp safe` publishes the prepared object.
 
 The selected worker should return 63002 for the first edit and 63003 for
 the second. The peer keeps its original answer and each rollback restores
