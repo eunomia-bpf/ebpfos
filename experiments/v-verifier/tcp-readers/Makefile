@@ -20,7 +20,7 @@ endif
 endif
 
 .PHONY: all
-all: $(unit)/$(name).o $(if $(undo),$(lib)/bin/tcp-recovery)
+all: $(unit)/$(name).o $(if $(growth),$(lib)/bin/tcp-recovery)
 
 # Inline the retained bodies so the verifier follows the argument from the
 # subsystem context. Do not call the exported native functions as kfuncs.
