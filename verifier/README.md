@@ -78,6 +78,13 @@ checks. The old separate test recipe is retained in
 `archive/tests/legacy-verifier-test.mk`. The standalone build target remains
 local to this directory and connects no check to the image pipeline.
 
+For `test_complete_source.py` and `test_shared_storage.py`, supply
+`--reader` with the absolute path to the prepared `source-effects` binary
+from `make -C verifier obligation-tools`. Use separate `--work` and `--out`
+directories for each case. The complete source control also accepts
+`--kernel-build` for an existing configured build containing
+`lib/.refcount.o.cmd`. It defaults to `.build/kernel-x86_64`.
+
 Standalone effect-comparison commands accept `--cache-root PATH`; the Python
 `checker`, `compare`, scalar `certify` and `SourceBatches` interfaces accept
 `cache_root`. Omission retains `/var/tmp/ebpfos-effects-cache`; the old
