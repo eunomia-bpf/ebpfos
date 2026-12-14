@@ -153,7 +153,8 @@ struct key result(struct object *p) {return (struct key){lookup(p, 0)};}
     subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', cast_source, '-o', cast_ir], check=True)
     for member in ('index', 'other'):
         cast_source.write_text(pair.replace('index', member))
-        subprocess.run([*common, '-c', cast_source, '-o', cast_image], check=True)
+        subprocess.run(['clang-18', '-O1', '-g', '-c', cast_source, '-o', cast_image], check=True)
+        subprocess.run(['pahole', '-J', cast_image], check=True)
         emitted = infer(cast_image, 'ebpfos-btf-native-object-descriptions')
         for name in ('first', 'last', 'result'):
             definition = next(line for line in emitted.splitlines()
