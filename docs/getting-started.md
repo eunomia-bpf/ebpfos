@@ -31,6 +31,13 @@ Publication changes a running eBPFOS kernel. Run the publication commands
 inside that kernel as root, rather than on an arbitrary host kernel.
 Use a component built from the matching catalog and type information.
 
+If the bundle ships an older command, start the guest with
+`ebpfos --bundle "$BUNDLE" vm --current-cli` from your component directory.
+This uses the host command and its Python component binding for that boot.
+The guest keeps the bundle's native library, compiler, BTF and kernel.
+The option cannot add safe publication to a release without policy support.
+Use a matching policy-capable library and kernel for `--policy safe`.
+
 Read [writing a component](writing-a-component.md) for preparation and
 [scopes and rollback](scopes-and-rollback.md) for selecting a test process.
 Start with one small component and a test command whose result you know.

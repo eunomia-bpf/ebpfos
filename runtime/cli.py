@@ -179,6 +179,10 @@ def vm(args):
         files['workspace/'+str(relative)] = path
     for path in (sorted(plan.iterdir()) if plan else []):
         files['plan/'+path.name] = path
+    if args.current_cli:
+        # Keep the release kernel, BTF, native library and compiler together.
+        for name in ('cli.py', 'link/component_version.py'):
+            files['usr/lib/ebpfos/runtime/'+name] = Path(__file__).resolve().parent/name
     out.mkdir(parents=True, exist_ok=True)
     command = args.command if args.command is not None else ('true' if plan else '/bin/busybox sh')
     if plan:
@@ -205,8 +209,15 @@ def vm(args):
     return int(gzip.decompress((out/'vm/command.rc.gz').read_bytes()).strip())
 
 
-def build(args):
+def catalog_rows(path):
+    """A previous build directory carries the selected catalog row."""
     from runtime.link.components import iter_components
+    if path.is_dir():
+        return (document(path/'component.json'),)
+    return iter_components(path)
+
+
+def build(args):
     from runtime.link.component_version import ComponentVersion
     source, separator, function = args.target.rpartition(':')
     if not separator or not function or not Path(source).is_file():
@@ -214,7 +225,7 @@ def build(args):
     bundle = Bundle(args.bundle)
     catalog = args.catalog or bundle.path('catalog')
     component, matches, holders = None, 0, []
-    for row in iter_components(catalog):
+    for row in catalog_rows(catalog):
         if function in row['members'] and function not in row['entry_points']:
             holders.append(row['id'])
         selected = row['id'] == args.component if args.component else function in row['entry_points']
@@ -230,7 +241,10 @@ def build(args):
     if function not in component['members']:
         raise ValueError('function is outside the selected component')
     destination = (args.out or Path(Path(source).stem+'.component')).resolve()
-    destination.mkdir()  # Preserve earlier builds, including failed attempts.
+    try:
+        destination.mkdir()
+    except FileExistsError:
+        raise ValueError(f'output already exists: {destination}. Use --out with a new directory') from None
     (destination/'component.json').write_text(json.dumps(component, indent=2)+'\n')
     ir = destination/'source.bc'
     frontend = destination/'frontend.bc'
@@ -298,10 +312,9 @@ def publish(args):
 
 def listing(args):
     if args.catalog:
-        from runtime.link.components import iter_components
         print('[', end='')
         separator = ''
-        for row in iter_components(args.catalog):
+        for row in catalog_rows(args.catalog):
             print(separator+json.dumps(row), end='')
             separator = ','
         print(']')
@@ -343,7 +356,7 @@ TOOLS = {
     'component_build': ('Build one component version from file.c:function against the bundle.',
               dict(target=('string', 'existing file.c:function'),
                    component=('string', 'catalog component ID when selection is ambiguous'),
-                   catalog=('string', 'catalog path; defaults to the bundle catalog'),
+                   catalog=('string', 'catalog file or earlier build directory; defaults to bundle catalog'),
                    out=('string', 'new output directory'),
                    cflag=('array', 'extra clang flags')), ['target']),
     'publish': ('Load and publish one built component for a scope; returns the publication ID for rollback.',
@@ -355,7 +368,7 @@ TOOLS = {
                    library=('string', 'component library; defaults to the bundle library')),
               ['component', 'scope']),
     'list': ('List live publications with their kernel links, or the components of a catalog.',
-              dict(catalog=('string', 'catalog path to list instead of publications')), []),
+              dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications')), []),
     'rollback': ('Detach a publication and restore the original code; defaults to the most recent.',
               dict(publication=('string', 'publication ID')), []),
 }
@@ -466,6 +479,8 @@ def parser():
     command.set_defaults(handler=fetch)
     command = commands.add_parser('vm', help='boot a four-vCPU KVM guest with current files; return /output')
     command.add_argument('--image', choices=('aot', 'native'), default='aot')
+    command.add_argument('--current-cli', action='store_true',
+                         help='use the host command and Python component binding in the guest')
     command.add_argument('--memory', type=int, default=2048, metavar='MIB')
     command.add_argument('--out', type=Path, default=Path('output'))
     command.add_argument('--idle-timeout', type=float, default=600)
@@ -479,7 +494,7 @@ def parser():
     command = commands.add_parser('component').add_subparsers(dest='action', required=True).add_parser('build')
     command.add_argument('target', metavar='file.c:function')
     command.add_argument('--component', help='catalog component ID when selection is ambiguous')
-    command.add_argument('--catalog', type=Path)
+    command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
     command.add_argument('--out', type=Path)
     command.add_argument('--clang', default='clang-18')
     command.add_argument('--opt', default='opt-18')
@@ -498,7 +513,7 @@ def parser():
                               'livepatch keeps the existing publication behavior')
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
-    command.add_argument('--catalog', type=Path)
+    command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
     command.set_defaults(handler=listing)
     command = commands.add_parser('rollback', help='detach a publication, restoring the original')
     command.add_argument('publication', nargs='?', help='publication ID; defaults to the most recent')
