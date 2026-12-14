@@ -37,6 +37,8 @@ $(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callback
 		-internalize-public-api-list=reader_ops,read_socket,undo_window,grow_window,LICENSE \
 		$(@D)/$(name).bc -o $(@D)/$(name)-body.bc
 	$(symbols) --bindings $(@D)/$(name)-body.bc read_socket $(@D)/$(name)-symbols.tsv
+	# Linked units repeat the same operation metadata. Keep distinct ID/name pairs.
+	LC_ALL=C sort -u -o $(@D)/$(name)-symbols.tsv $(@D)/$(name)-symbols.tsv
 	$(ids) $(image) < $(@D)/$(name)-symbols.tsv > $(@D)/$(name)-bindings.csv
 	$(backend) -mtriple=bpf -mcpu=v4 -filetype=obj -stack-size-section \
 		--koperation-bindings=$(@D)/$(name)-bindings.csv \

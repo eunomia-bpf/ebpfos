@@ -88,8 +88,9 @@ def test_tcp_callbacks(request, tmp_path):
             off, size = refusal
             reason = f'write to non-allowlisted shared field off={off} size={size}'
         cases[name] = ([], reason)
-    profiles = run_contracts(request, tmp_path, 'tcp-readers', objects, cases, sleepable=False,
-                             livepatch_refusals={'cubictcp_acked': "invalid mem access 'untrusted_ptr_or_null_'"})
+    livepatch = {'cubictcp_acked': "invalid mem access 'untrusted_ptr_or_null_'"}
+    profiles = run_contracts(request, tmp_path, 'tcp-readers', objects, cases,
+                             sleepable=False, livepatch_refusals=livepatch)
     for policy, records in profiles.items():
         for name, (_, log) in records.items():
             slot = CASES[name][0]
