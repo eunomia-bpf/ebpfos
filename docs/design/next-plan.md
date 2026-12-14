@@ -19,6 +19,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    ownership tables) is fixed at boot. Under `safe`, dynamically loaded
    components are untrusted inputs: the verifier must reject or ignore
    component-supplied relaxation or privilege annotations.
+   For callback downcasts, the [entry proof](../../formal/Instances/EBPFOS/SafeEntry.lean)
+   requires a resident binding for the table, slot, argument and member
+   offset. The component cannot enlarge the object by changing the load.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel
