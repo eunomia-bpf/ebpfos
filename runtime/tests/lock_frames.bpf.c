@@ -6,7 +6,12 @@
 #ifdef SPIN
 struct bpf_spin_lock guard __hidden SEC(".data.guard");
 #define LOCK() bpf_spin_lock(&guard)
+#ifdef DIFFERENT
+struct bpf_spin_lock other __hidden SEC(".data.other");
+#define UNLOCK() bpf_spin_unlock(&other)
+#else
 #define UNLOCK() bpf_spin_unlock(&guard)
+#endif
 #define ENTRY "tc"
 #else
 extern void console_lock(void) __ksym;
