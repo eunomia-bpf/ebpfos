@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import shutil
 import subprocess
 
 import pytest
@@ -15,7 +16,8 @@ from tools.kvm_guest import case_option
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "examples"
-NAMES = ["hello", "mmap-min-addr", "redis-get", "bbr-local-port", "pg-wakeup", "apache-fastpath", "unbound-fastpath"]
+LOCAL_PACKAGES = ("apache-fastpath", "unbound-fastpath")
+NAMES = ["hello", "mmap-min-addr", "redis-get", "bbr-local-port", "pg-wakeup", *LOCAL_PACKAGES]
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -45,8 +47,8 @@ def test_documented_commands_and_inputs(name):
     catalog = json.loads((directory / "catalog.json").read_text())
     assert catalog["components"]
     assert any(directory.glob("*.c"))
-    package = directory / "package"
-    if package.is_dir():
+    if name in LOCAL_PACKAGES:
+        package = directory / "package"
         targets = set()
         for row in (package / "image.tsv").read_text().splitlines():
             obj, program, target, _, frames = row.split("\t")
@@ -61,24 +63,33 @@ def test_documented_commands_and_inputs(name):
 
 @pytest.mark.guest
 @pytest.mark.parametrize("name", NAMES)
-def test_release_example(request, name):
+def test_release_example(request, name, tmp_path):
     inputs = case_option(request, "--inputs", type=Path)
     bundle = case_option(request, "--bundle", type=Path)
     console = case_option(request, "--console", type=Path)
     if inputs is None or bundle is None or console is None:
         pytest.skip("provide prepared example inputs, installed command and release bundle in --guest-config")
-    output = request.config.getoption("--guest-results") / name
+    output = request.config.getoption("--guest-results").resolve() / name
     output.mkdir(parents=True, exist_ok=True)
-    shell = "sh run.sh" if name in ("bbr-local-port", "pg-wakeup", "apache-fastpath", "unbound-fastpath") else "python3 run.py"
+    case = inputs.resolve() / name
+    if name in LOCAL_PACKAGES:
+        # Only the server and client dependencies come from the staged case.
+        # Old package files or output trees there must not enter this guest.
+        for script in ("run.py", "run.sh"):
+            (tmp_path / script).symlink_to(EXAMPLES / name / script)
+        shutil.copytree(EXAMPLES / name / "package", tmp_path / "package", copy_function=os.symlink)
+        shutil.copytree(case / "payload", tmp_path / "payload", copy_function=os.symlink)
+        case = tmp_path
+    shell = "sh run.sh" if name in ("bbr-local-port", "pg-wakeup", *LOCAL_PACKAGES) else "python3 run.py"
     environment = dict(os.environ, PYTHONPATH=str(ROOT))
     with (output / "console.log").open("w") as log:
         result = subprocess.run(
             [str(console), "--bundle", str(bundle), "vm",
              "--image", "aot" if name == "hello" else "native", "--out", str(output),
              "--idle-timeout", "180", "--command", shell],
-            cwd=inputs / name, env=environment, stdout=log, stderr=subprocess.STDOUT)
+            cwd=case, env=environment, stdout=log, stderr=subprocess.STDOUT)
     assert result.returncode == 0, (output / "console.log").read_text()[-4000:]
     filename = "scopes.json" if name == "hello" else "result.json"
     data = json.loads(gzip.decompress((output / "vm" / (filename + ".gz")).read_bytes()))
     (output / "readback.json").write_text(json.dumps(data, indent=2) + "\n")
-    assert len(data["observations"]) == (2 if name in ("pg-wakeup", "apache-fastpath", "unbound-fastpath") else 3)
+    assert len(data["observations"]) == (2 if name in ("pg-wakeup", *LOCAL_PACKAGES) else 3)
