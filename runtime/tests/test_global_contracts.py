@@ -1,0 +1,71 @@
+"""Check independent global argument contracts against each call site."""
+import pytest
+from elftools.elf.elffile import ELFFile
+
+from runtime.tests.fixtures.safety_policy import build_contract_objects, run_contracts
+
+REJECTION = 'safe policy: unsatisfied argument contract for consume arg#0'
+CASES = {
+    'fixed': (['FIXED'], None),
+    'fixed-null': (['FIXED', 'NULL_INPUT'], REJECTION),
+    'exact': ([], None),
+    'null': (['NULL_INPUT'], REJECTION),
+    'second-empty': (['SECOND_DATA=&data'], None),
+    'second-null': (['SECOND_DATA=0'], REJECTION),
+    'self-count': (['SELF_COUNT'], 'arg#0 has invalid count contract'),
+    'at-max': (['LIMIT="8"'], None),
+    'over-max': (['LIMIT="7"'], 'safe policy: unsatisfied argument contract for consume arg#2'),
+    'long': (['OVERSIZED'], REJECTION),
+    'writable': (['WRITABLE'], None),
+    'forward': (['FORWARD'], None),
+    'different-count': (['FORWARD', 'REPLACE_COUNT'], REJECTION),
+    'readonly': (['FORWARD', 'WRITABLE'], REJECTION),
+}
+
+
+@pytest.fixture(scope='module')
+def contracts(tmp_path_factory):
+    work = tmp_path_factory.mktemp('contracts')
+    return build_contract_objects(work, 'global_contracts.bpf.c', CASES)
+
+
+def test_contract_objects(contracts):
+    for name, (defines, _) in CASES.items():
+        with contracts[f'{name}.o'].open('rb') as stream:
+            elf = ELFFile(stream)
+            btf = elf.get_section_by_name('.BTF').data()
+            assert b'arg:nonnull' in btf
+            size = b'arg:sz:0' if 'SELF_COUNT' in defines else b'arg:sz:2'
+            assert (size in btf) == ('FIXED' not in defines)
+            assert (b'arg:readonly' in btf) == ('WRITABLE' not in defines or 'FORWARD' in defines)
+            if name in ('at-max', 'over-max'):
+                assert (b'arg:max:8' if name == 'at-max' else b'arg:max:7') in btf
+            symbols = elf.get_section_by_name('.symtab')
+            targets = [symbols.get_symbol(rel['r_info_sym']).name
+                       for section in elf.iter_sections() if section['sh_type'] == 'SHT_REL'
+                       for rel in section.iter_relocations() if rel['r_info_type'] == 10]
+            assert targets.count('consume') == (2 if name in ('second-empty', 'second-null') else 1)
+            assert set(targets) == ({'consume', 'relay'} if 'FORWARD' in defines else {'consume'})
+
+
+@pytest.mark.guest
+def test_global_contracts(request, tmp_path, contracts):
+    profiles = run_contracts(request, tmp_path, 'global-contracts', contracts, CASES, sleepable=False)
+    for policy, records in profiles.items():
+        for name, (row, log) in records.items():
+            _, reason = CASES[name]
+            summary = "('consume') is global and assumed valid"
+            if policy == 'safe' and reason:
+                assert row['error'] == '-13', (name, row)
+                if name == 'different-count':
+                    assert 'incompatible forwarded buffer' in log, log[-1200:]
+                if name == 'second-null':
+                    assert log.partition(reason)[0].count(summary) == 1, log[-1200:]
+                if name == 'long':
+                    assert 'invalid read from stack' in log, log[-1200:]
+            elif name == 'self-count':
+                assert "('consume') in caller context" in log, log[-1200:]
+            elif name in ('second-empty', 'second-null'):
+                assert log.count(summary) == 2, (name, log[-1200:])
+            else:
+                assert summary in log, (name, log[-1200:])

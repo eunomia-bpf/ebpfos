@@ -4,6 +4,7 @@ import errno
 import gzip
 import io
 import json
+import subprocess
 from pathlib import Path
 
 from runtime.tests.fixtures.asmjit import make_records
@@ -12,7 +13,7 @@ from tools.kvm_guest import guest
 from tools.common import run_logged
 
 
-def build_fixtures(tmp_path, run, cases):
+def build_driver(tmp_path, run):
     library = libbpf()
     # bpf_helpers.h includes the bpf_helper_defs.h that the libbpf build
     # generates next to the archive; a fresh kernel checkout has none.
@@ -24,6 +25,11 @@ def build_fixtures(tmp_path, run, cases):
     driver = tmp_path/'driver'
     run(['cc', '-O2', '-static', *includes, ROOT/'runtime/tests/native_call_check.c',
          library, '-lelf', '-lz', '-lzstd', '-o', driver])
+    return driver, includes
+
+
+def build_fixtures(tmp_path, run, cases):
+    driver, includes = build_driver(tmp_path, run)
     files = {'driver': driver}
     for name, (case, _, _) in cases.items():
         obj = tmp_path/f'{name}.o'
@@ -56,59 +62,104 @@ def profile_inputs(request, directory):
     return image, output, run
 
 
+def build_contract_objects(work, source, cases):
+    includes = ['-I'+str(libbpf().parent), '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
+                '-I/usr/include/x86_64-linux-gnu']
+    files = {}
+    for name, (defines, _) in cases.items():
+        obj = work/f'{name}.o'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
+                        *['-D'+flag for flag in defines], '-c', ROOT/'runtime/tests'/source,
+                        '-o', obj], check=True)
+        files[obj.name] = obj
+    return files
+
+
+def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable):
+    image, output, run = profile_inputs(request, directory)
+    driver, _ = build_driver(tmp_path, run)
+    groups = [('', ' --sleepable' if sleepable else '', list(cases))]
+    profiles = _load_profiles(tmp_path, image, output, {**objects, 'driver': driver},
+                              groups, 'loads', trusted_control=False)
+    for policy, records in profiles.items():
+        for name, (row, log) in records.items():
+            _, reason = cases[name]
+            reject = policy == 'safe' and reason is not None
+            assert row['loaded'] == ('0' if reject else '1'), (policy, name, row, log[-1200:])
+            if reject:
+                assert int(row['error']) < 0 and reason in log, (name, row, log[-1200:])
+            else:
+                assert row['error'] == '0', row
+    return profiles
+
+
 def run_profiles(tmp_path, image, output, files, cases):
     names = list(cases)
     # The lock and RCU fixtures use sleepable syscall entries.
     sleepables = [name for name, (case, _, _) in cases.items()
                   if 1 <= case <= 6 or 12 <= case <= 17 or case in (53, 56)]
     plains = [name for name in names if name not in sleepables]
+    groups = [('-plain', '', plains), ('-sleep', ' --sleepable', sleepables)]
+    profiles = _load_profiles(tmp_path, image, output, files, groups, 'profiles',
+                              trusted_control='b2_pair' in cases)
+    for policy, records in profiles.items():
+        results = {}
+        for name, (row, _) in records.items():
+            _, safe, livepatch = cases[name]
+            expected = safe if policy == 'safe' else livepatch
+            assert row['loaded'] == expected, (policy, name, row)
+            if expected == '1':
+                assert row['error'] == '0', row
+            elif name == 'native_record':
+                assert int(row['error']) == -errno.EINVAL, row
+            else:
+                assert int(row['error']) < 0, row
+            results[name] = row['loaded']
+        (output/f'{policy}-results.json').write_text(json.dumps(results, indent=2)+'\n')
+    return {policy: {name: log for name, (_, log) in records.items()}
+            for policy, records in profiles.items()}
+
+
+def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_control):
     launch = 'set -e\n'
     for policy, flag in (('safe', '--safe'), ('livepatch', '')):
-        for group, extra, group_names in (
-                ('plain', '', plains), ('sleep', ' --sleepable', sleepables)):
+        for suffix, extra, group_names in groups:
             arguments = ' '.join('/'+name+'.o' for name in group_names)
-            launch += (f'/driver {flag}{extra} {arguments} > /output/{policy}-{group}.csv'
-                       f' 2> /output/{policy}-{group}.log\n'
-                       f'echo $? > /output/{policy}-{group}.rc\n')
+            launch += (f'/driver {flag}{extra} {arguments} > /output/{policy}{suffix}.csv'
+                       f' 2> /output/{policy}{suffix}.log\n'
+                       f'echo $? > /output/{policy}{suffix}.rc\n')
             for index, name in enumerate(group_names):
                 launch += (f'mv /output/control-{index}.verifier'
                            f' /output/{policy}-{name}.verifier\n')
-    if 'b2_pair' in cases:
+    if trusted_control:
         # The control and the trusted request differ only in tier.
         launch += ('/driver --safe --sleepable --trusted /b2_pair.o > /output/safe-trusted.csv'
                    ' 2> /output/safe-trusted.log\n'
                    'echo $? > /output/safe-trusted.rc\n')
-    guest(tmp_path/'guest', output, Path(image).resolve(), files, launch, 'profiles',
+    guest(tmp_path/'guest', output, Path(image).resolve(), files, launch, label,
           memory_mib=2048, timeout_seconds=240, retire_staging=True)
 
     def read(name):
-        return gzip.decompress((output/'profiles'/(name+'.gz')).read_bytes()).decode()
+        return gzip.decompress((output/label/(name+'.gz')).read_bytes()).decode()
 
-    def rows(label, expected):
-        assert read(label+'.rc').strip() == '0', read(label+'.log')
-        data = list(csv.DictReader(io.StringIO(read(label+'.csv'))))
+    assert read('launch.rc').strip() == '0'
+
+    def rows(prefix, expected):
+        assert read(prefix+'.rc').strip() == '0', read(prefix+'.log')
+        data = list(csv.DictReader(io.StringIO(read(prefix+'.csv'))))
         assert [r['object'] for r in data] == [f'/{n}.o' for n in expected], data
         assert all(r['runs'] == '0' for r in data), data
         return data
 
-    for policy in ('safe', 'livepatch'):
-        results = {}
-        for group, members in (('plain', plains), ('sleep', sleepables)):
-            data = rows(f'{policy}-{group}', members)
-            for name, row in zip(members, data, strict=True):
-                _, safe, livepatch = cases[name]
-                expected = safe if policy == 'safe' else livepatch
-                assert row['loaded'] == expected, (policy, name, row)
-                if expected == '1':
-                    assert row['error'] == '0', row
-                elif name == 'native_record':
-                    assert int(row['error']) == -errno.EINVAL, row
-                else:
-                    assert int(row['error']) < 0, row
-                results[name] = row['loaded']
-        (output/f'{policy}-results.json').write_text(json.dumps(results, indent=2)+'\n')
-    if 'b2_pair' in cases:
+    if trusted_control:
         trusted, = rows('safe-trusted', ['b2_pair'])
         assert trusted['loaded'] == '0' and int(trusted['error']) == -errno.EINVAL, trusted
-    return {policy: {name: read(f'{policy}-{name}.verifier') for name in names}
-            for policy in ('safe', 'livepatch')}
+    profiles = {}
+    for policy in ('safe', 'livepatch'):
+        records = {}
+        for suffix, _, members in groups:
+            data = rows(policy + suffix, members)
+            for name, row in zip(members, data, strict=True):
+                records[name] = (row, read(f'{policy}-{name}.verifier'))
+        profiles[policy] = records
+    return profiles
