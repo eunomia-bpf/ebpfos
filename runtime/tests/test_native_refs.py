@@ -7,7 +7,9 @@ import struct
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from runtime.tests.fixtures.safety_policy import build_contract_objects, build_driver, profile_inputs
+from runtime.tests.fixtures.safety_policy import (
+    build_contract_objects, build_driver, check_inode_argument, profile_inputs,
+)
 from tools.kvm_guest import guest
 
 LEAK = 'Unreleased native refcount dget_parent acquired at insn'
@@ -99,6 +101,9 @@ def test_native_refs(request, tmp_path, native_refs):
             assert row['loaded'] == ('0' if reject else '1'), (policy, row, log[-1200:])
             if not reject:
                 assert row['error'] == '0', row
+                if policy == 'safe' and name == 'inode':
+                    # The same guarded release is valid at a sleepable entry.
+                    check_inode_argument(log, 'iput', nullable=False)
             elif reason == INCOMPATIBLE:
                 # Typed calls reject the invalidated alias or wrong type at
                 # the final release, before the pairing check runs.
