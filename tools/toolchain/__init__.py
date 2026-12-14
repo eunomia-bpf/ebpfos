@@ -71,18 +71,23 @@ def configured(source_root=None, kernel_source=None, library=None, *,
         yield work
 
 
+@contextmanager
+def _built_target(name, *, jobs=None, **options):
+    """Keep the selected build locked until the caller finishes staging it."""
+    parallel = dict(jobs=jobs) if jobs is not None else {}
+    with configured(**options, **parallel) as work:
+        sdk = json.loads((work / 'sdk.json').read_text())
+        yield Path(sdk[name]) if name in sdk else _build(name, work, **parallel)
+
+
 def path(name, *, source_root=None, kernel_source=None, library=None,
          library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto',
          jobs=None):
-    """Build with Ninja, then retain the result for callers already using it."""
-    parallel = dict(jobs=jobs) if jobs is not None else {}
-    with configured(source_root, kernel_source, library, library_dir=library_dir,
-                    cxx=cxx, llvm_config=llvm_config, clang_cpp_library=clang_cpp_library,
-                    bpf_source=bpf_source, **parallel) as work:
-        sdk = json.loads((work / 'sdk.json').read_text())
-        if name in sdk:
-            return Path(sdk[name])
-        return _build(name, work, **parallel)
+    """Return the shared path. Use install to retain this build across rebuilds."""
+    with _built_target(name, source_root=source_root, kernel_source=kernel_source, library=library,
+                       library_dir=library_dir, cxx=cxx, llvm_config=llvm_config,
+                       clang_cpp_library=clang_cpp_library, bpf_source=bpf_source, jobs=jobs) as binary:
+        return binary
 
 
 def _build(name, work, *, jobs=None):
@@ -100,11 +105,10 @@ def install(name, output, *, source_root=None, kernel_source=None, library=None,
             library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto',
             jobs=None):
     """Retain the old named output without overwriting a borrowed inode."""
-    binary = path(name, source_root=source_root, kernel_source=kernel_source, library=library,
-                  library_dir=library_dir, cxx=cxx, llvm_config=llvm_config,
-                  clang_cpp_library=clang_cpp_library, bpf_source=bpf_source,
-                  **(dict(jobs=jobs) if jobs is not None else {}))
-    return _install(binary, output)
+    with _built_target(name, source_root=source_root, kernel_source=kernel_source, library=library,
+                       library_dir=library_dir, cxx=cxx, llvm_config=llvm_config,
+                       clang_cpp_library=clang_cpp_library, bpf_source=bpf_source, jobs=jobs) as binary:
+        return _install(binary, output)
 
 
 def _install(binary, output):

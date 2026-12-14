@@ -10,6 +10,7 @@ from statistics import median
 import subprocess
 import tempfile
 
+from runtime.link.component_version import build_library
 from tools import toolchain
 from tools.eval.workloads.applications import runtime_dependencies
 from tools.kvm_guest import guest
@@ -30,7 +31,7 @@ METRICS = {
 
 
 def prepare(work):
-    lib = toolchain.path('libcomponent.so')
+    lib = build_library(work)
     archive = toolchain.path('libbpf')
     includes = ['-I'+str(archive.parent.parent/'uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
