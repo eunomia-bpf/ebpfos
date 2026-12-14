@@ -51,10 +51,11 @@ the existing component-program flag and BTF target information. This adds nothin
 policy as `ComponentVersion(..., policy='safe')`. The default remains
 `livepatch`. Use a matching component library and kernel for safe publication.
 
-Before loading any entry, the library inspects every entry's relocated calls
-and callback references, including those in nested subprograms. A local target
-must start at a recorded function boundary and belong to the component's BPF
-members. A trusted flag, native member, extra program or unlisted target
+Before loading any entry, the library reports trusted entries separately and
+inspects relocated calls and callback references in each remaining BPF entry,
+including those in nested subprograms. A local target must start at a recorded
+function boundary and belong to the component's BPF members. A trusted flag,
+native member, extra program or unlisted target
 prevents publication. There is no verified external provider registry here.
 The kernel decides which ordinary helpers the program may use. A tail call
 transfers control to another program, so the library rejects it along with
@@ -62,7 +63,9 @@ unresolved indirect calls and unlisted external functions. An import
 declaration cannot authorize a call.
 
 On refusal the command prints the entry, instruction index, caller and target
-for each offending call. C callers can read
+for each offending call. A trusted target means the named member has a
+trusted entry program. The report describes a conflict before load and
+does not establish that a call ran in a different tier. C callers can read
 `rt_component_version_boundary_report(version)` before closing the version.
 Relocation failures can still stop preparation before this report is available.
 Passing the boundary check leaves kernel verification and link creation pending.

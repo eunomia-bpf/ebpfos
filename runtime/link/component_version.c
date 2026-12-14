@@ -506,8 +506,12 @@ static int safe_boundary(struct rt_component_version *v)
    fprintf(report,"safe: unlisted or native entry %s\n",bpf_program__section_name(program));
    continue;
   }
-  if (bpf_program__flags(program) & BPF_F_TRUSTED_KERNEL)
-   fprintf(report,"safe: verified -> trusted: entry %s\n",entry);
+  /* The entry and its relocated subprograms share a single load tier.
+   * Its wrapper is not a verified caller when the entry itself is trusted. */
+  if (bpf_program__flags(program) & BPF_F_TRUSTED_KERNEL) {
+   fprintf(report,"safe: trusted entry %s\n",entry);
+   continue;
+  }
   safe_calls(v,report,entry,bpf_object__btf(v->object),bpf_program__func_info(program),
              bpf_program__func_info_cnt(program),bpf_program__insns(program),
              bpf_program__insn_cnt(program),&base);

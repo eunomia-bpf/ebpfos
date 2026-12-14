@@ -66,9 +66,10 @@ def test_safe_component_boundary(request, tmp_path):
     assert external.count('verified -> unlisted: nested -> schedule_timeout') == 2, external
     mixed = read('mixed')
     assert 'load=-13' in mixed and 'published=' not in mixed, (mixed, read('mixed.err'))
-    assert 'verified -> trusted: entry __x64_sys_getsid' in mixed, mixed
-    assert 'verified -> trusted: nested -> __x64_sys_getsid' in mixed, mixed
-    assert mixed.count('verified ->') == 2, mixed
+    assert 'safe: trusted entry __x64_sys_getsid' in mixed.splitlines(), mixed
+    edges = [line for line in mixed.splitlines() if 'verified ->' in line]
+    assert len(edges) == 1 and edges[0].startswith('safe: __x64_sys_getpgid['), mixed
+    assert 'verified -> trusted: nested -> __x64_sys_getsid' in edges[0], mixed
     for name in ('compat', 'closed', 'helper', 'listed'):
         assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 
