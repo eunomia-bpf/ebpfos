@@ -71,7 +71,8 @@ def test_guest(guest_arguments):
             log = gzip.decompress((data / 'joined.verifier.gz').read_bytes())
             assert rows == [dict(route='joined', load_rc='-13', comparisons='0', failures='0')], rows
             if mode == 'bounded':
-                assert re.search(rb'R2=scalar\([^)]*umax=3\b', log), log[-1200:]
+                # Equal 32-bit and 64-bit bounds share one printed value.
+                assert re.search(rb'R2=scalar\([^)]*\bumax=(?:\w+=)*3\b', log), log[-1200:]
             assert b'pointer arithmetic on ptr_or_null_' in log, log[-800:]
             continue
         assert {row['route'] for row in rows} == ({'joined'} if mode == 'joined' else {'existing', 'selected', 'merged'})
