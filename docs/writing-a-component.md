@@ -73,7 +73,11 @@ the bundle's BTF.
 
 In the matching guest, choose a scope with the [publication guide](scopes-and-rollback.md).
 Run your test both inside and outside the selection. Read the load output
-and the component's `verifier/` directory. Check behavior independently of
+and the entry logs in `verifier/<id>/` under the component directory.
+Use the `id` returned by `publish`. If loading fails, the CLI prints the
+attempt's log directory on stderr and MCP reports it in `structuredContent.log`.
+An early failure can leave that directory empty. Publishing the same build
+again or rolling it back leaves earlier logs in place. Check behavior independently of
 whether the load was accepted or the link was installed.
 
 If the guest already ships the matching library, omit `--library`.
