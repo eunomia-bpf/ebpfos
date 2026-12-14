@@ -45,8 +45,8 @@ def test_guest(guest_arguments):
         if mode == 'joined':
             # Preserve the index PHI until the same two passes as the image build.
             normalize = 'mem2reg'
-            plugins = [toolchain.path('tables.so'), toolchain.path('kernel-globals.so')]
-            passes = 'ebpfos-constant-table-loads,ebpfos-native-kernel-globals,default<O2>,verify'
+            plugins += [toolchain.path('tables.so'), toolchain.path('kernel-globals.so')]
+            passes += ',ebpfos-constant-table-loads,ebpfos-native-kernel-globals,default<O2>,verify'
         run_logged(['opt-18', '-passes=' + normalize, work / (mode + '.bc'), '-o', work / (mode + '-normalized.bc')], out / (mode + '-normalize' + '.log.gz'), env=None)
         run_logged(['opt-18', *['-load-pass-plugin=' + str(p) for p in plugins],
                     '-passes=' + passes, work / (mode + '-normalized.bc'), '-o', work / (mode + '-bpf.bc')],
