@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* The TCP subsystem promotes only the socket argument to tcp_sock. */
+#include <linux/types.h>
+#include <bpf/bpf_helpers.h>
+#include <bpf/bpf_tracing.h>
+
+struct sock;
+struct tcp_sock {
+	__u32 snd_cwnd;
+} __attribute__((preserve_access_index));
+
+struct ack_sample {
+	__u32 pkts_acked;
+	__s32 rtt_us;
+	__u32 in_flight;
+};
+
+struct wrapper {
+	__u32 prefix;
+	struct ack_sample sample;
+	__u32 suffix;
+};
+
+struct tcp_congestion_ops {
+	void (*pkts_acked)(struct sock *, const struct ack_sample *);
+};
+
+SEC("struct_ops")
+void BPF_PROG(entry_bounds, struct sock *sk, const struct ack_sample *sample)
+{
+#if defined(TCP)
+	__u32 value = ((struct tcp_sock *)sk)->snd_cwnd;
+#elif defined(INTERIOR)
+	const __u32 *member = &sample->in_flight;
+
+	asm volatile("" : "+r"(member));
+	__u32 value = container_of(member, struct ack_sample, in_flight)->pkts_acked;
+#elif defined(BEFORE)
+	__u32 value = container_of(sample, struct wrapper, sample)->prefix;
+#elif defined(AFTER)
+	__u32 value = container_of(sample, struct wrapper, sample)->suffix;
+#elif defined(CROSS)
+	__u64 value;
+
+	/* Keep this one wide access even when the C type has 4-byte alignment. */
+	asm volatile("%0 = *(u64 *)(%1 + 8)" : "=r"(value) : "r"(sample));
+#else
+	__u32 value = sample->in_flight;
+#endif
+	asm volatile("" : : "r"(value));
+}
+
+SEC(".struct_ops")
+struct tcp_congestion_ops bounds_ops = {
+	.pkts_acked = (void *)entry_bounds,
+};
+
+char LICENSE[] SEC("license") = "GPL";
