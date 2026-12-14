@@ -81,6 +81,19 @@ SEC("syscall") int policy_b2_held(void *ctx)
  console_unlock();
  return 0;
 }
+#elif CASE == 21
+/* Walking real_parent outside RCU does not preserve the helper's trust. */
+struct task_struct {
+ struct task_struct *real_parent;
+} __attribute__((preserve_access_index));
+__attribute__((btf_decl_tag("component.write/init_task/pid")))
+SEC("kprobe/finish_task_switch") int policy_b3_walk(void *ctx)
+{
+ struct task_struct *parent = bpf_get_current_task_btf()->real_parent;
+ if (parent)
+  WRITE_TASK_PID(parent);
+ return 0;
+}
 #elif CASE == 20
 /* A request on the entry does not transfer to a separately checked callee. */
 __noinline int policy_b3_writer(void)

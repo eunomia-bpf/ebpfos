@@ -102,9 +102,10 @@ def test_safety_policy_profiles(request, tmp_path):
     controls.update({name: files[name] for name in ('driver', 'b3_allowlisted_write.o',
                                                    'b3_plain_write.o')})
     launch = ('set -e\n/driver --safe /b3_allowlisted_write.o /b3_plain_write.o '
-              '/other-owner.o /protocol.o > /output/safe.csv 2> /output/safe.log\n'
+              '/other-owner.o /protocol.o /walked.o > /output/safe.csv 2> /output/safe.log\n'
               'mv /output/control-0.verifier /output/requested.verifier\n'
-              '/driver /protocol.o > /output/livepatch.csv 2> /output/livepatch.log\n')
+              'mv /output/control-1.verifier /output/plain.verifier\n'
+              '/driver /protocol.o /walked.o > /output/livepatch.csv 2> /output/livepatch.log\n')
     # A nonempty policy for a different member must not authorize pid.
     for label, field in [('other-field', 'tgid'), ('operator', 'pid')]:
         guest(tmp_path/'guest', output, Path(image).resolve(), controls, launch, label,
@@ -122,22 +123,26 @@ def check_operator_loads(directory, expected):
     data = list(csv.DictReader(io.StringIO(read('safe.csv'))))
     assert [(r['object'], r['loaded'], r['runs']) for r in data] == [
         ('/b3_allowlisted_write.o', expected, '0'), ('/b3_plain_write.o', '0', '0'),
-        ('/other-owner.o', '0', '0'), ('/protocol.o', '0', '0')]
-    denied = ['control-1.verifier', 'control-2.verifier']
+        ('/other-owner.o', '0', '0'), ('/protocol.o', '0', '0'), ('/walked.o', '0', '0')]
+    assert data[-1]['error'] == '-13'
+    assert 'untrusted_ptr_' in read('control-4.verifier')
+    denied = ['plain.verifier', 'control-2.verifier', 'control-4.verifier']
     if expected == '0':
         denied.append('requested.verifier')
     for name in denied:
         log = read(name)
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
     assert 'infinite loop detected' in read('control-3.verifier')
-    live, = csv.DictReader(io.StringIO(read('livepatch.csv')))
-    assert live['loaded'] == '1' and live['runs'] == '0'
+    live = csv.DictReader(io.StringIO(read('livepatch.csv')))
+    assert [(r['object'], r['loaded'], r['runs']) for r in live] == [
+        ('/protocol.o', '1', '0'), ('/walked.o', '1', '0')]
 
 
 def build_write_controls(tmp_path, includes, run):
     files = {}
     for name, source, flag in (
             ('other-owner', 'runtime/tests/safety_policy_entry.c', '-DCASE=20'),
+            ('walked', 'runtime/tests/safety_policy_entry.c', '-DCASE=21'),
             ('protocol', 'tools/componentizer/tests/protocol_loops/program.c', '-DTAG=1')):
         obj = tmp_path/f'{name}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, flag, '-c',
@@ -152,8 +157,10 @@ def test_write_control_metadata(tmp_path):
     includes = ['-I'+str(libbpf().parent.parent/'uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
     files = build_write_controls(tmp_path, includes, lambda argv: subprocess.run(argv, check=True))
-    owner, protocol = [{s.name: s.data for s in ELF(files[name], machine=247).sections}
-                       for name in ('other-owner.o', 'protocol.o')]
+    owner, walked, protocol = [{s.name: s.data for s in ELF(files[name], machine=247).sections}
+                               for name in ('other-owner.o', 'walked.o', 'protocol.o')]
+    assert walked['kprobe/finish_task_switch'] and b'real_parent\0' in walked['.BTF']
+    assert b'component.write/init_task/pid\0' in walked['.BTF']
     assert owner['.text'] and owner['kprobe/finish_task_switch']
     assert b'component.write/init_task/pid\0' in owner['.BTF']
     assert b'caller-validated\0' in owner['.BTF']
