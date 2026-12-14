@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -20,15 +20,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            .github
-            docs
-            examples
-            experiments/release-examples-20261201
-            experiments/release-examples-fastpath-20261201
-            runtime
-            tests
-            tools
+            /*
+            !/*/
+            /.github/
+            /docs/
+            /examples/
+            /runtime/
+            /tests/
+            /tools/
+            /experiments/release-examples-20261201/analysis.md
+            /experiments/release-examples-fastpath-20261201/analysis.md
+            /experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md
+            /experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md
+            /experiments/usecases/uc1-specialized/redis-tcp-20261127/analysis.md
+            /experiments/usecases/pg-point-read/analysis.md
+            /experiments/case1-per-process-config/analysis.md
+            /experiments/perf/tcp-congestion-20261130/analysis.md
       - name: Install the command and test dependencies
         run: |
           python3 -m venv .venv

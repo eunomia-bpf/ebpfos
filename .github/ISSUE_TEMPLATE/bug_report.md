@@ -22,6 +22,5 @@ Remove credentials and unrelated private data from logs.
 
 - eBPFOS revision or bundle version:
 - Host and guest kernel versions, architecture:
-- For publication, include the component, scope, requested policy and observed entry tier if available.
-- For a guest run, include the image and guest output. Identify host-only results separately.
+- Component, execution tier, and publication scope, if relevant:
 - Compiler and Python versions, if relevant:

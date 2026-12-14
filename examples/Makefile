@@ -11,7 +11,8 @@ smoke: cli $(catalogs) $(standalone)
 
 cli:
 	$(EBPFOS) component build --help
-	$(PYTHON) -m pytest -q -p no:tools.eval.function_receipts runtime/tests/test_cli.py
+	$(PYTHON) -m pytest -q -p no:tools.eval.function_receipts runtime/tests/test_cli.py \
+		runtime/tests/test_examples.py::test_documented_commands_and_inputs
 
 $(catalogs):
 	$(EBPFOS) list --catalog $@ > /dev/null
