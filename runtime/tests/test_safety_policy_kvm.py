@@ -23,6 +23,9 @@ REGRESSIONS = {
     'b1_wrapper_tagged': (10, '0', '1'),
     'b1_wrapper_untagged': (11, '0', '1'),
     'b1_wrapper_sleep': (12, '1', '1'),
+    'readonly_load': (25, '1', '1'),
+    'readonly_store': (26, '0', '1'),
+    'writable_store': (27, '1', '1'),
     'b2_leaked_lock': (5, '0', '1'),
     'b2_error_leak': (13, '0', '1'),
     'b2_error_cleanup': (14, '1', '1'),
@@ -45,6 +48,21 @@ def test_safety_policy_regressions(request, tmp_path):
     image, output, run = profile_inputs(request, 'safety-regressions')
     files, _ = build_fixtures(tmp_path, run, REGRESSIONS)
     logs = run_profiles(tmp_path, image, output, files, REGRESSIONS)
+    # Require successful call-site checking before the independent body check.
+    for policy in ('safe', 'livepatch'):
+        for name in ('readonly_load', 'readonly_store', 'writable_store'):
+            log = logs[policy][name]
+            caller, marker, body = log.partition('Validating access_word()')
+            assert marker and "('access_word') is global and assumed valid" in caller, log[-1000:]
+            # Check the declared permission even when livepatch allows the store.
+            kind = 'mem' if name == 'writable_store' else 'rdonly_mem'
+            _, argument, verdict = body.partition(f'R1={kind}(sz=8)')
+            assert argument, (policy, name, body[-800:])
+            if policy == 'safe' and name == 'readonly_store':
+                assert 'R1 cannot write into rdonly_mem' in verdict, verdict[-800:]
+            else:
+                success = "('access_word') is safe for any args that match its prototype"
+                assert success in verdict, (policy, name, verdict[-800:])
     common = {
         'b2_rcu_unlock': 'unmatched rcu read unlock',
         'b2_rcu_leak': 'bpf_rcu_read_lock-ed region',
