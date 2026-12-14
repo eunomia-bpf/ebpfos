@@ -1,6 +1,13 @@
 # One syscall, one cgroup
 
-The component changes `getpgid(0)` to 63001 for one cgroup. A peer keeps the original answer; rollback restores both.
+The component changes `getpgid(0)` to 63001 for a worker in a fresh cgroup.
+A peer keeps the original answer. The example looks up and rolls back its
+own publication by ID, so other cgroups can keep their versions installed.
+
+With a policy-enabled image and matching library, follow the
+[safe guest quick start](../../docs/getting-started.md#run-hello-with-safe-publication)
+to compile and exercise this example in one boot. The release-only steps
+below use the original publication policy.
 
 Set `BUNDLE="$HOME/.local/share/ebpfos/bundle"` to a new directory for the first download, then reuse it across examples. Install the `ebpfos` command, Python 3.12, LLVM 18 and QEMU with KVM on the host. Run these commands from this folder. The bundle contains the frozen kernels and application dependencies; no kernel build is needed.
 
@@ -21,11 +28,18 @@ The example checks the entry tier when the library reports it,
 lists the cgroup publication and passes its rollback arguments back to the
 server. MCP runs put observations and verifier logs under
 `/output/safe/` or `/output/livepatch/` and append timed requests and
-replies to `/output/commands.jsonl`. The original release predates MCP. The
+replies to `/output/commands.jsonl`. For a successful publication, look
+under `verifier/<id>/` in that policy's output directory. Only the logs
+for the returned ID are copied there. The original release predates MCP. The
 [KVM test](../../runtime/tests/test_cli_kvm.py) supplies the current command
 when testing that release.
 
 ## Rebuild an edit and roll it back
+
+Keep each VM output directory outside `examples/hello`. The launcher copies
+the current folder into the guest, excluding only the selected output path
+and Git metadata. If you used the default `output/` on an earlier run, move
+it outside this folder first so the next boot skips the old guest files.
 
 Use a prebuilt kernel with safe publication support and a matching component
 library. Set `IMAGE` and `LIBRARY` to their absolute paths on the host.
@@ -34,13 +48,12 @@ kernel and library predate safe publication. Run from this folder after the
 first build above, using the current checkout's command.
 
 ```sh
-ln -s "$LIBRARY" libcomponent.so
 OUT=$(mktemp -d)
-ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --out "$OUT" --command 'python3 run.py --edit 63002 --library ./libcomponent.so && python3 run.py --edit 63003 --library ./libcomponent.so'
+ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --library "$LIBRARY" --out "$OUT" --command 'python3 run.py --edit 63002 && python3 run.py --edit 63003'
 gzip -dc "$OUT/vm/commands.jsonl.gz"
 ```
 
-Create the library link once. Both edits run in one boot. Each uses a fresh
+Both edits use the same guest library in one boot. Each uses a fresh
 guest directory to rebuild `syscall.c` from the saved selection in
 `syscall.component/component.json` and the running kernel's BTF. It publishes
 with `--safe`, then uses MCP to list the link and roll back the returned ID.

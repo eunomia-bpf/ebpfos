@@ -68,12 +68,14 @@ Running Linux as linked eBPF costs 1.014× (Redis GET) to 1.142× (nginx) of the
 
 ## Quick start
 
-You need an x86-64 Linux host, Python 3.12 or newer, LLVM 18 (`clang-18`, `opt-18`), QEMU and `/dev/kvm`; the release bundle supplies the prebuilt kernels and guest userspace.
+You need an x86-64 Linux host, Python 3.12 or newer, LLVM 18 (`clang-18`, `opt-18`), QEMU and access to `/dev/kvm`.
+The VM launcher also needs `cpio` and a C compiler (`cc`) with static libc development files.
+The release bundle supplies the prebuilt kernels and guest userspace.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eunomia-bpf/ebpfos.git
 cd ebpfos
-git sparse-checkout set configs runtime tools examples
+git sparse-checkout set configs docs examples runtime tools
 python3 -m venv .venv && . .venv/bin/activate
 python3 -m pip install -e .
 
@@ -81,7 +83,9 @@ export BUNDLE="$HOME/.local/share/ebpfos/bundle"
 ebpfos --bundle "$BUNDLE" fetch            # release v0.1.0 bundle, 1.6 GB
 cd examples/hello
 ebpfos --bundle "$BUNDLE" component build syscall.c:__x64_sys_getpgid --catalog catalog.json --out syscall.component
-ebpfos --bundle "$BUNDLE" vm --image aot --command 'python3 run.py'
+OUT=$(mktemp -d)
+ebpfos --bundle "$BUNDLE" vm --image aot --out "$OUT" --command 'python3 run.py'
+gzip -dc "$OUT/vm/scopes.json.gz"
 ```
 
 The [hello example](examples/hello/README.md) changes `getpgid(0)` to 63001 for a worker in one cgroup: the worker sees 0 → 63001 → 0 across publication and rollback, and a peer outside the cgroup keeps 0 on the same kernel.
@@ -101,8 +105,15 @@ The executable checks are in [runtime/tests/test_examples.py](runtime/tests/test
 
 ## Build from source
 
+From the repository root, expand the quick start checkout. Even a build of
+`libcomponent.so` alone configures a target that uses `control.cpp` from the
+livepatch experiment. The example smoke tests also read the linked
+experiment reports.
+
 ```sh
-git sparse-checkout set .devcontainer configs formal runtime scripts tests tools verifier kernel docs examples
+git sparse-checkout set --no-cone '/*' '!/*/' /.devcontainer/ /configs/ /docs/ \
+  /examples/ /formal/ /kernel /runtime/ /scripts/ /tests/ /tools/ /verifier/ \
+  /experiments/eval/livepatch-tty-20261024/control.cpp '/experiments/**/analysis.md'
 git submodule update --init --depth 1 kernel
 docker build -t ebpfos-dev -f .devcontainer/Dockerfile .
 docker run --rm -it --device=/dev/kvm --mount type=bind,src="$PWD",dst=/src --workdir /src ebpfos-dev bash
