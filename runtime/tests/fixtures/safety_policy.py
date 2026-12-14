@@ -61,7 +61,7 @@ def profile_inputs(request, directory):
 
 
 def build_contract_objects(work, source, cases):
-    includes = ['-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
+    includes = ['-I'+str(libbpf().parent), '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
                 '-I/usr/include/x86_64-linux-gnu']
     files = {}
     for name, (defines, _) in cases.items():
