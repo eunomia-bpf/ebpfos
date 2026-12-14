@@ -6,6 +6,46 @@
 #define STORAGE
 #endif
 int cpu_number __attribute__((section(".data..percpu")));
+#ifdef JOINED_INDEX
+extern unsigned long __per_cpu_offset[8];
+
+SEC("syscall") int joined(void *ctx)
+{
+	volatile int *request = ctx;
+	int cpu = request[0];
+	long index;
+
+#ifdef BOUNDED_INDEX
+	cpu &= 3;
+#endif
+#ifdef EXTEND_JOIN
+	/* Code motion can put the sign extension after the bitmap join. */
+	if (request[1])
+		index = cpu & 7;
+	else
+		index = 7;
+	index = (long)((unsigned long)index << 32) >> 32;
+#elif defined(SHIFTED_INDEX)
+	/* A bounded, sign-extended index on one edge, a constant on the other. */
+	if (request[1])
+		index = (long)((unsigned long)(cpu & 7) << 32) >> 32;
+	else
+		index = 7;
+#else
+	if (request[1])
+		index = (long)cpu;
+	else
+		index = (long)cpu;
+#endif
+	unsigned long offset = __per_cpu_offset[index];
+	volatile int *number = (void *)((unsigned long)&cpu_number + offset);
+#ifdef UNCHECKED
+	return *number;
+#else
+	return number ? *number : -1;
+#endif
+}
+#else
 STORAGE unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #ifndef EXTERNAL_OFFSET
 extern unsigned long original_offset_alias __attribute__((alias("this_cpu_off")));
@@ -40,4 +80,5 @@ SEC("syscall") int merged(void *ctx)
  return number;
 }
 
+#endif
 char _license[] SEC("license") = "GPL";

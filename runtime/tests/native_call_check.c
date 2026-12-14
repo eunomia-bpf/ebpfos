@@ -13,7 +13,8 @@
 /* Resolve component.write/<object>/<field> decl tags on the loaded program
  * against the vmlinux BTF and register the allowlist rows, the same way the
  * component loader does before load (runtime/link/component_version.c). */
-static int prepare_write_rows(struct bpf_object *obj, struct bpf_program *program)
+static int prepare_write_rows(struct bpf_object *obj, struct bpf_program *program,
+                              struct bpf_ebpfos_field_access *rows)
 {
  int error = bpf_object__prepare(obj);
  if (error)
@@ -22,7 +23,6 @@ static int prepare_write_rows(struct bpf_object *obj, struct bpf_program *progra
  if (!object_btf) return 0;
  const struct bpf_func_info *info = bpf_program__func_info(program);
  uint32_t count = bpf_program__func_info_cnt(program);
- struct bpf_ebpfos_field_access rows[16];
  unsigned used = 0;
  for (uint32_t id = 1; id < btf__type_cnt(object_btf) && used < 16; ++id) {
   const struct btf_type *tag = btf__type_by_id(object_btf, id);
@@ -103,7 +103,18 @@ int main(int argc, char **argv)
   struct bpf_object *obj = bpf_object__open_file(argv[i], &opts);
   int rc = libbpf_get_error(obj);
   struct bpf_program *program = NULL;
+  struct bpf_ebpfos_field_access (*requests)[16] = NULL;
+  size_t index = 0;
   unsigned runs = 0;
+  if (!rc && safe) {
+   /* The setter borrows each program's request array through object load. */
+   size_t count = 0;
+   bpf_object__for_each_program(program, obj)
+    count++;
+   requests = calloc(count, sizeof(*requests));
+   if (count && !requests)
+    rc = -ENOMEM;
+  }
   if (!rc) {
   bpf_object__for_each_program(program, obj) {
    if (component)
@@ -118,7 +129,7 @@ int main(int argc, char **argv)
      rc = error;
      break;
     }
-    error = prepare_write_rows(obj, program);
+    error = prepare_write_rows(obj, program, requests[index++]);
     if (error) {
      rc = error;
      break;
@@ -157,6 +168,7 @@ int main(int argc, char **argv)
   fputs(log, file);
   fclose(file);
   if (!libbpf_get_error(obj)) bpf_object__close(obj);
+  free(requests);
   free(log);
  }
  return 0;
