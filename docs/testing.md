@@ -812,8 +812,9 @@ Keep the first output directory when replacing the kernel or component build.
 Give each run a fresh output path. Use `--prepare-only` with the same
 arguments as the planned run. It checks the output path and compares the
 planned settings with the baseline before compiling the driver and fixture.
-It leaves the output path free and does not boot a guest. The CPU check
-uses the guest export and runs when the two results are compared.
+It leaves the output path free and does not boot a guest. If one image run
+has several baselines, their recorded CPUs must agree before preparation.
+The new guest's CPU is checked against them after the boot.
 
 ```sh
 python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$BASE" --prepare-only

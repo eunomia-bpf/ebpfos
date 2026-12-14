@@ -192,8 +192,10 @@ def main():
     if out.exists():
         parser.error(f'--output must be a fresh directory: {out}')
     config = dict(scope='cgroup', cpus=4, memory_mib=2048, rounds=ROUNDS, warmup=WARMUP, calls=CALLS)
-    for baseline in baselines:
-        check_config(config, baseline)
+    check_config(config, baselines[0])
+    # All baselines for a single boot must agree even on the guest CPU.
+    for baseline in baselines[1:]:
+        check_config(baseline['config'], baselines[0])
     with tempfile.TemporaryDirectory(dir='/var/tmp') as scratch:
         work = Path(scratch)
         files = prepare(work)

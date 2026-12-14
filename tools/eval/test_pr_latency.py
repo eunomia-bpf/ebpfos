@@ -80,8 +80,16 @@ def test_image_preflight(tmp_path, monkeypatch, capsys):
             invoke(out, '--baseline', str(other), *options)
     assert not prepared and not out.exists()
     (base/'run.json').write_text(json.dumps(dict(config=config)))
+    cpuinfo = other/'latency/cpuinfo.gz'
+    cpuinfo.write_bytes(gzip.compress(b'model name : other'))
+    for options in [('--prepare-only',), ()]:
+        with pytest.raises(ValueError, match='cpu'):
+            invoke(out, '--baseline', str(other), *options)
+    assert not prepared and not out.exists()
+    cpuinfo.write_bytes((base/'latency/cpuinfo.gz').read_bytes())
     invoke(out, '--prepare-only')
-    assert len(prepared) == 1 and not out.exists()
+    invoke(out, '--baseline', str(other), '--prepare-only')
+    assert len(prepared) == 2 and not out.exists()
 
 
 def test_replay(tmp_path, monkeypatch, capsys):
