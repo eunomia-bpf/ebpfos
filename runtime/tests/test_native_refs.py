@@ -90,10 +90,18 @@ def test_native_refs(request, tmp_path, native_refs):
     assert read('launch.rc').strip() == '0'
     for policy in ('safe', 'livepatch'):
         rows = csv.DictReader(io.StringIO(read(f'{policy}.csv')))
-        for (name, (_, _, reason)), row in zip(CASES.items(), rows, strict=True):
+        for (name, (_, calls, reason)), row in zip(CASES.items(), rows, strict=True):
             log = read(f'{policy}-{name}.verifier')
             reject = policy == 'safe' and reason is not None
             assert row['object'] == f'/{name}.o' and row['runs'] == '0'
             assert row['loaded'] == ('0' if reject else '1'), (policy, row, log[-1200:])
-            if reject:
+            if not reject:
+                assert row['error'] == '0', row
+            elif name in ('double', 'family') and row['error'] == '-13':
+                # Typed calls reject the invalidated alias or wrong type at
+                # the final release, before the pairing check runs.
+                release = f'call {calls[-1]}#'
+                assert log.count(release) == calls.count(calls[-1]), (row, log[-1200:])
+                assert 'safe policy: incompatible native pointer arg#0' in log.rsplit(release, 1)[1]
+            else:
                 assert row['error'] == '-22' and reason in log, (row, log[-1200:])
