@@ -11,31 +11,66 @@ from pathlib import Path
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from runtime.tests.fixtures.safety_policy import run_contracts
+from runtime.tests.fixtures.safety_policy import component_files, run_contracts
 from tools.kvm_guest import guest
 
-# Kernel slot, return type, expected safe refusal (offset, width) if any.
-CASES = {
-    'tcp_reno_ssthresh': ('ssthresh', '__u32', None),
-    'tcp_reno_undo_cwnd': ('undo_cwnd', '__u32', None),
-    'cubictcp_recalc_ssthresh': ('ssthresh', '__u32', (1252, 4)),
-    'cubictcp_cwnd_event_tx_start': ('cwnd_event_tx_start', 'void', (1252, 4)),
-    'cubictcp_init': ('init', 'void', (1256, 8)),
-    'cubictcp_state': ('set_state', 'void', (1272, 4)),
-    'cubictcp_acked': ('pkts_acked', 'void', (1248, 4)),
-}
+CASES = json.loads(Path(__file__).with_name('config.json').read_text())
 SECOND = {'set_state': '__u8', 'pkts_acked': 'const struct ack_sample *'}
+
+
+def ordinary_entries(tmp_path, prepared, providers, files):
+    """Publish the same bodies as ordinary entries before the TCP slot loads."""
+    files.update(component_files(tmp_path))
+    setup = """/bin/busybox mount -t bpf bpf /sys/fs/bpf
+ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
+"""
+    for name in CASES:
+        catalog = tmp_path / f'{name}.json'
+        catalog.write_text(json.dumps(dict(id=name, members=[name], entry_points=[name])))
+        files[f'{name}/component.json'] = catalog
+        files[f'{name}/version.o'] = prepared / providers[name][0] / 'bound.tmp.o'
+        for policy in ('safe', 'livepatch'):
+            out = f'/output/{name}-{policy}'
+            setup += f"""rc=0
+ebpfos publish /{name} --policy {policy} --library /libcomponent.so --scope pid --pid $$ > {out}.out 2> {out}.err || rc=$?
+echo "$rc" > {out}.rc
+if [ "$rc" = 0 ]; then ebpfos rollback > {out}.rollback; fi
+/bin/busybox mv /{name}/verifier {out}-logs
+"""
+    return setup + 'ebpfos list > /output/remaining.json\n'
+
+
+def check_publications(raw):
+    def read(name):
+        return gzip.decompress((raw / (name + '.gz')).read_bytes())
+
+    assert json.loads(read('remaining.json')) == []
+    for name, case in CASES.items():
+        for policy in ('safe', 'livepatch'):
+            prefix = f'{name}-{policy}'
+            rc = int(read(prefix + '.rc'))
+            if policy in case:
+                assert rc == 1, (prefix, rc)
+                log, = (raw / (prefix + '-logs')).glob('*/0.gz')
+                assert case[policy] in gzip.decompress(log.read_bytes()).decode(), prefix
+            else:
+                assert rc == 0, (prefix, read(prefix + '.err'))
+                pub = json.loads(read(prefix + '.out'))
+                assert pub['policy'] == policy and pub['entry_tiers'] == {name: 'verified'}
+                assert json.loads(read(prefix + '.rollback'))['rolled_back'] == pub['id']
 
 
 @pytest.mark.guest
 def test_tcp_callbacks(request, tmp_path):
     tree = request.config.getoption('--runtime-tree')
+    if not tree:
+        pytest.skip('provide --runtime-tree with prepared TCP inputs')
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
     makefile = Path(__file__).with_name('Makefile')
 
     def build(name, variant='reader'):
-        slot, result, _ = CASES[name]
+        slot, result = CASES[name]['slot'], CASES[name]['result']
         unit = providers[name][0]
         args = ['make', '-f', makefile, f'tree={tree}', f'provider={unit}',
                 f'slot={slot}', f'body={name}', f'result={result}']
@@ -82,18 +117,21 @@ def test_tcp_callbacks(request, tmp_path):
     assert code == readers + struct.pack('<BBhi', 0x95, 0, 0, 0)
     objects = {f'{name}.o': obj for name, (obj, _) in singles.items()}
     cases = {}
-    for name, (_, _, refusal) in CASES.items():
+    for name, case in CASES.items():
         reason = None
-        if refusal:
-            off, size = refusal
+        if 'write' in case:
+            off, size = case['write']
             reason = f'write to non-allowlisted shared field off={off} size={size}'
         cases[name] = ([], reason)
-    livepatch = {'cubictcp_acked': "invalid mem access 'untrusted_ptr_or_null_'"}
+    livepatch = {name: case['livepatch'] for name, case in CASES.items() if 'livepatch' in case}
+    setup = ordinary_entries(tmp_path, prepared, providers, objects)
     profiles = run_contracts(request, tmp_path, 'tcp-readers', objects, cases,
-                             sleepable=False, livepatch_refusals=livepatch)
+                             sleepable=False, livepatch_refusals=livepatch, setup=setup)
+    output = request.config.getoption('--guest-results') / 'tcp-readers'
+    check_publications(output / 'loads')
     for policy, records in profiles.items():
         for name, (_, log) in records.items():
-            slot = CASES[name][0]
+            slot = CASES[name]['slot']
             assert f"func '{slot}' arg0 has btf_id " in log, (policy, name, log[-1000:])
             assert '=trusted_ptr_tcp_sock(' in log, (policy, name, log[-1000:])
             if slot == 'pkts_acked':
@@ -101,7 +139,6 @@ def test_tcp_callbacks(request, tmp_path):
                 if policy == 'livepatch':
                     assert '=untrusted_ptr_or_null_net(' in log
 
-    output = request.config.getoption('--guest-results') / 'tcp-readers'
     files = {'recovery.o': recovery, 'reno.o': reno,
              'run': Path('.build/toolchain/llvm-bpf/bin/tcp-recovery').resolve()}
     launch = """set -e

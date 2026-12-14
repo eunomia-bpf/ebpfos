@@ -23,11 +23,19 @@ endif
 endif
 
 .PHONY: all
-all: $(unit)/$(name).o $(if $(growth),$(lib)/bin/tcp-recovery)
+all: $(unit)/$(name).o $(if $(growth),$(lib)/bin/tcp-recovery) $(if $(undo),,$(unit)/bound.tmp.o)
+
+# Use the ordinary prepared entry for the publication control. If it needs
+# emitting, use the same operation bindings and backend as the slot.
+emit = $(backend) -mtriple=bpf -mcpu=v4 -filetype=obj -stack-size-section \
+	--koperation-bindings=$(unit)/$(name)-bindings.csv \
+	--aot-pool-namespace=$(provider) --source-invariants
+$(unit)/bound.tmp.o: $(unit)/object-arguments.bc $(backend) $(image) | $(unit)/$(name).o
+	$(emit) $< -o $@
 
 # Inline the retained bodies so the verifier follows the argument from the
 # subsystem context. Do not call the exported native functions as kfuncs.
-$(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callbacks.py $(backend) $(symbols) $(ids) $(image)
+$(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)config.json $(backend) $(symbols) $(ids) $(image)
 	clang-18 -target bpf -O2 -g -fshort-wchar $(includes) -DSLOT=$(slot) -DREADER=$(body) -DRESULT=$(result) \
 		$(if $(second),'-DSECOND=$(second)') \
 		$(if $(undo),-DRECOVERY) $(if $(growth),-DGROWTH) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
@@ -40,9 +48,7 @@ $(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callback
 	# Linked units repeat the same operation metadata. Keep distinct ID/name pairs.
 	LC_ALL=C sort -u -o $(@D)/$(name)-symbols.tsv $(@D)/$(name)-symbols.tsv
 	$(ids) $(image) < $(@D)/$(name)-symbols.tsv > $(@D)/$(name)-bindings.csv
-	$(backend) -mtriple=bpf -mcpu=v4 -filetype=obj -stack-size-section \
-		--koperation-bindings=$(@D)/$(name)-bindings.csv \
-		--aot-pool-namespace=$(provider) --source-invariants $(@D)/$(name)-body.bc -o $@
+	$(emit) $(@D)/$(name)-body.bc -o $@
 
 $(lib)/bin/tcp-recovery: $(here)recovery.c $(lib)/libbpf/libbpf.a $(here)Makefile
 	$(CC) -O2 -Wall -Wextra -static $(includes) $< $(lib)/libbpf/libbpf.a -lelf -lz -lzstd -o $@

@@ -7,8 +7,10 @@ import json
 import subprocess
 from pathlib import Path
 
+from runtime.link.component_version import build_library
 from runtime.tests.fixtures.asmjit import make_records
 from tests.toolchain import ROOT, libbpf
+from tools.eval.workloads.applications import python_runtime_files, runtime_dependencies
 from tools.kvm_guest import guest
 from tools.common import run_logged
 
@@ -26,6 +28,17 @@ def build_driver(tmp_path, run):
     run(['cc', '-O2', '-static', *includes, ROOT/'runtime/tests/native_call_check.c',
          library, '-lelf', '-lz', '-lzstd', '-o', driver])
     return driver, includes
+
+
+def component_files(tmp_path):
+    """Stage the publication command and its library for policy tests."""
+    files = {'libcomponent.so': build_library(tmp_path/'library')}
+    files.update(runtime_dependencies(files, ()))
+    files.update(python_runtime_files())
+    for path in ('runtime/cli.py', 'runtime/link/component_version.py',
+                 'tools/toolchain/__init__.py', 'tools/common.py'):
+        files[path] = ROOT/path
+    return files
 
 
 def build_fixtures(tmp_path, run, cases):
@@ -76,12 +89,12 @@ def build_contract_objects(work, source, cases):
 
 
 def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable,
-                  livepatch_refusals=None):
+                  livepatch_refusals=None, setup=''):
     image, output, run = profile_inputs(request, directory)
     driver, _ = build_driver(tmp_path, run)
     groups = [('', ' --sleepable' if sleepable else '', list(cases))]
     profiles = _load_profiles(tmp_path, image, output, {**objects, 'driver': driver},
-                              groups, 'loads', trusted_control=False)
+                              groups, 'loads', trusted_control=False, setup=setup)
     for policy, records in profiles.items():
         for name, (row, log) in records.items():
             reason = cases[name][1] if policy == 'safe' else (livepatch_refusals or {}).get(name)
@@ -121,8 +134,8 @@ def run_profiles(tmp_path, image, output, files, cases):
             for policy, records in profiles.items()}
 
 
-def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_control):
-    launch = 'set -e\n'
+def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_control, setup=''):
+    launch = 'set -e\n' + setup
     for policy, flag in (('safe', '--safe'), ('livepatch', '')):
         for suffix, extra, group_names in groups:
             arguments = ' '.join('/'+name+'.o' for name in group_names)
