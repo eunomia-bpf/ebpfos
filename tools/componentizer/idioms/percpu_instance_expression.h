@@ -37,7 +37,7 @@ inline llvm::Value *cpuOffsetLoadIndex(llvm::Value *value,
        all_of(phi->incoming_values(),[&](Value *incoming) {
          auto *ext=dyn_cast<SExtInst>(incoming);
          return ext && ext->getOperand(0)==firstExt->getOperand(0);
-       }))cpu=firstExt->getOperand(0);
+       }))return firstExt->getOperand(0);
   }
   if(auto *extension=dyn_cast<CastInst>(cpu))
     if((extension->getOpcode()==Instruction::SExt || extension->getOpcode()==Instruction::ZExt) &&

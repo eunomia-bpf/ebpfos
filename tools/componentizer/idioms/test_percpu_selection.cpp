@@ -91,6 +91,7 @@ int main() {
   builder.SetInsertPoint(right);
   auto *b=builder.CreateSExt(cpu,wide);
   auto *other=builder.CreateSExt(function->getArg(1),wide);
+  auto *unsignedIndex=builder.CreateZExt(cpu,wide);
   builder.CreateBr(join);
   builder.SetInsertPoint(join);
   auto *index=builder.CreatePHI(wide,2);
@@ -99,6 +100,8 @@ int main() {
   builder.CreateRet(offset);
   expect(ebpfos::cpuOffsetLoadIndex(offset,table)==cpu);
   index->setIncomingValue(1,other);
+  expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(1,unsignedIndex);
   expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
   index->setIncomingValue(1,function->getArg(2));
   expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
