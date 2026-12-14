@@ -786,6 +786,42 @@ ordering. No new item or compiler/guest execution is involved.
 
 ## Safe call boundary
 
+### Check the kernel and library together
+
+Use a kernel image built from the revision under test and the matching
+component library. Record the image's build revision separately. Running
+`git rev-parse HEAD:kernel` reports the checkout's pin, which can differ
+from the kernel in a prebuilt image.
+
+At `45bade7767`, the pin `b3793db081bb` includes kernel PRs #1–10.
+They cover safe admission, blocking calls, write grants, argument and
+buffer contracts, inherited RCU and lock ownership, native references,
+external call permissions and BTF structure bounds. The kernel branch
+also merged [pointer requirements](https://github.com/eunomia-bpf/ebpfos-linux/pull/11)
+and [native mutex pairing](https://github.com/eunomia-bpf/ebpfos-linux/pull/12)
+by `5a4c326cda99`. Neither change is in that pin.
+
+With the [host dependencies](../CONTRIBUTING.md#test-your-change) and
+KVM available, set `IMAGE` to the absolute path of the existing kernel
+image. From the repository root, run the focused guest check.
+
+```sh
+OUT=$(mktemp -d /tmp/ebpfos-boundary.XXXXXXXX)
+python3 -m pytest -q -p no:tools.eval.function_receipts --guest \
+  --kernel-image "$IMAGE" --basetemp "$OUT/work" --guest-results "$OUT/results" \
+  runtime/tests/test_safety_policy_kvm.py::test_safe_component_boundary
+```
+
+Inspect `$OUT/results/safe-boundary/calls/`. The test checks that
+`nested.err.gz` names both calls to the unlisted member and
+`refused-list.gz` contains an empty list. It explicitly retries that
+component with `livepatch` and rolls it back. A separate `safe` publication
+uses a registered target. In `registered.gz` both entries must report
+`verified`. The rollback ID must match the publication and the two system
+calls must return their original values again.
+
+### Check the proof assumptions
+
 Run the same proof build as [formal CI](../.github/workflows/formal.yml)
 from the repository root.
 
