@@ -4,9 +4,7 @@ import struct
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from runtime.tests.fixtures.safety_policy import (
-    build_contract_objects, build_driver, load_profiles, profile_inputs,
-)
+from runtime.tests.fixtures.safety_policy import build_contract_objects, contract_modes
 from tools.aot.elf import btf_extensions
 
 # Context argument, instruction displacement, byte width, safe verdict.
@@ -63,12 +61,7 @@ def test_entry_bound_objects(entry_bounds):
 
 @pytest.mark.guest
 def test_entry_bounds(request, tmp_path, entry_bounds):
-    image, output, run = profile_inputs(request, 'entry-bounds')
-    driver, _ = build_driver(tmp_path, run)
-    files = {**entry_bounds, 'driver': driver}
-    for label, flag in [('loads', ''), ('ordinary', ' --plain')]:
-        profiles = load_profiles(tmp_path/label, image, output, files,
-                                 [('', flag, list(CASES))], label, trusted_control=False)
+    for profiles in contract_modes(request, tmp_path, 'entry-bounds', entry_bounds):
         check_entry_bounds(profiles)
 
 

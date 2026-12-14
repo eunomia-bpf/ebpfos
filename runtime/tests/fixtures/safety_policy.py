@@ -110,6 +110,31 @@ def build_contract_objects(tmp_path_factory, pytestconfig, directory, source, ca
     return files
 
 
+def check_inode_argument(log, callee, *, nullable):
+    """Follow the acquired inode through the last call in the verification trace."""
+    # The earlier liveness dump also contains call instructions.
+    trace = log.split('\n0: ', 1)[-1]
+    call = f'call {callee}#'
+    assert trace.count(call) == 1 + (callee == 'igrab'), trace[-1200:]
+    before, _, after = trace.rpartition(call)
+    _, acquired, result = before.partition('call igrab#')
+    assert acquired and 'R0=untrusted_ptr_or_null_inode(' in result, trace[-1200:]
+    kind = 'untrusted_ptr_or_null_inode' if nullable else 'untrusted_ptr_inode'
+    assert f'R1={kind}(' in result, trace[-1200:]
+    return after
+
+
+def contract_modes(request, tmp_path, directory, objects):
+    """Load the same objects twice, varying only the component flag."""
+    image, output, run = profile_inputs(request, directory)
+    driver, _ = build_driver(tmp_path, run)
+    files = {**objects, 'driver': driver}
+    names = [name.removesuffix('.o') for name in objects]
+    for label, flag in [('loads', ''), ('ordinary', ' --plain')]:
+        yield load_profiles(tmp_path/label, image, output, files,
+                            [('', flag, names)], label, trusted_control=False)
+
+
 def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable):
     image, output, run = profile_inputs(request, directory)
     driver, _ = build_driver(tmp_path, run)

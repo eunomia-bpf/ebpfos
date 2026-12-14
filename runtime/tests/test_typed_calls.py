@@ -4,7 +4,9 @@ import struct
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from runtime.tests.fixtures.safety_policy import build_contract_objects, run_contracts
+from runtime.tests.fixtures.safety_policy import (
+    build_contract_objects, check_inode_argument, contract_modes, run_contracts,
+)
 
 POINTER = 'safe policy: incompatible native pointer arg#0'
 SOURCE = 'safe policy: incompatible native pointer arg#1'
@@ -105,9 +107,10 @@ def test_typed_calls(request, tmp_path, typed_calls):
 
 
 RESULT_ARGS = {
-    'nullable': (['NULLABLE'], POINTER),
-    'reuse': (['REUSE'], POINTER),
-    'wrong-release': (['WRONG_TYPE'], POINTER),
+    'checked': ([], 'iput'),
+    'nullable': (['NULLABLE'], 'iput'),
+    'reuse': (['REUSE'], 'igrab'),
+    'wrong-release': (['WRONG_TYPE'], 'dput'),
 }
 
 
@@ -118,7 +121,7 @@ def result_args(tmp_path_factory, pytestconfig):
 
 
 def test_result_arg_objects(result_args):
-    for name, callee in [('nullable', 'iput'), ('reuse', 'igrab'), ('wrong-release', 'dput')]:
+    for name, (_, callee) in RESULT_ARGS.items():
         with result_args[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             section = 'tp_btf/writeback_dirty_inode'
@@ -133,14 +136,18 @@ def test_result_arg_objects(result_args):
 
 @pytest.mark.guest
 def test_native_result_args(request, tmp_path, result_args):
-    profiles = run_contracts(request, tmp_path, 'native-result-args', result_args,
-                             RESULT_ARGS, sleepable=False)
-    for name, (row, log) in profiles['safe'].items():
-        # Earlier liveness dumps also list instructions that never ran
-        # through the argument check. Count only the verification trace.
-        trace = log.split('\n0: ', 1)[-1]
-        callee = {'nullable': 'iput', 'reuse': 'igrab', 'wrong-release': 'dput'}[name]
-        call = f'call {callee}#'
-        assert row['error'] == '-13', (name, row, log[-1200:])
-        assert trace.count(call) == 1 + (name == 'reuse'), (name, trace[-1200:])
-        assert POINTER in trace.rsplit(call, 1)[1], (name, trace[-1200:])
+    for profiles in contract_modes(request, tmp_path, 'native-result-args', result_args):
+        for name, (_, callee) in RESULT_ARGS.items():
+            live, _ = profiles['livepatch'][name]
+            assert live['loaded'] == '1' and live['error'] == '0', live
+            row, log = profiles['safe'][name]
+            assert row['loaded'] == '0' and row['error'] == '-13', (name, row, log[-1200:])
+            assert "func 'writeback_dirty_inode' arg0 has btf_id " in log, log[-1200:]
+            after = check_inode_argument(log, callee, nullable=name == 'nullable')
+            if name == 'checked':
+                # The guarded release passes the pointer check, but this
+                # tracepoint cannot call a sleepable function.
+                assert POINTER not in after, after
+                assert 'sleepable native call iput in non-sleepable prog' in after, after
+            else:
+                assert POINTER in after, (name, after)
