@@ -171,7 +171,7 @@ int main(int argc,char **argv) {
   expect(GetPointerBaseWithConstantOffset(read->getPointerOperand(),displacement,module.getDataLayout())
          ==selected && displacement==16);
   // A zero comparison on the address word can precede the cast in a
-  // different block. Only the exact, unshared zero test is a null guard.
+  // different block. Only exact zero tests of the same word can share the selection.
   for(unsigned mode=0;mode<9;++mode) {
     auto *f=Function::Create(FunctionType::get(wide,{word},false),
         GlobalValue::ExternalLinkage,"guard",module);
@@ -192,7 +192,10 @@ int main(int argc,char **argv) {
     auto *guard=mode==0 ? b.CreateICmpEQ(b.getInt64(0),bits) :
                           b.CreateICmpNE(bits,b.getInt64(mode==2));
     auto *branch=b.CreateCondBr(guard,mode==0 ? no:yes,mode==0 ? yes:no);
-    b.SetInsertPoint(no);b.CreateRet(mode==3 ? bits:b.getInt64(0));
+    b.SetInsertPoint(no);
+    // The early cast dominates both comparisons, even on the bypass edge.
+    auto *otherTest=mode==8 ? b.CreateZExt(b.CreateIsNull(bits),wide):nullptr;
+    b.CreateRet(otherTest ? otherTest : mode==3 ? bits:b.getInt64(0));
     b.SetInsertPoint(yes);
     auto *load=b.CreateLoad(wide,early ? early:b.CreateIntToPtr(bits,b.getPtrTy()));
     b.CreateRet(load);
@@ -203,6 +206,10 @@ int main(int argc,char **argv) {
       auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
       expect(isa<CallInst>(base) && displacement==16 && test->getOperand(0)==base);
       expect(isa<ConstantPointerNull>(test->getOperand(1)));
+      if(otherTest) {
+        auto *other=cast<ICmpInst>(cast<ZExtInst>(otherTest)->getOperand(0));
+        expect(other->getPredicate()==ICmpInst::ICMP_EQ && other->getOperand(0)==base);
+      }
     } else expect(test->getOperand(0)==bits);
   }
   // Visit the second cast first in block order. Only the checked path

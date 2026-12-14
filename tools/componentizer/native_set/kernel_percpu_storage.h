@@ -17,7 +17,8 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
   using namespace llvm;
   using namespace llvm::PatternMatch;
   auto *sum=address->getOperand(0);
-  ICmpInst *guard=nullptr;
+  if(sum->hasOneUse())return;
+  SmallVector<ICmpInst *,2> guards;
   SmallVector<IntToPtrInst *,4> peers;
   for(Use &use:sum->uses()) {
     if(auto *peer=dyn_cast<IntToPtrInst>(use.getUser())) {
@@ -26,11 +27,10 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
       continue;
     }
     auto *cmp=dyn_cast<ICmpInst>(use.getUser());
-    if(guard || !cmp || !cmp->isEquality() ||
+    if(!cmp || !cmp->isEquality() ||
         !match(cmp->getOperand(1-use.getOperandNo()),m_Zero()))return;
-    guard=cmp;
+    guards.push_back(cmp);
   }
-  if(!guard && peers.empty())return;
 
   // A pointer guard is already a use of one of the casts. Choose an
   // existing evaluation that dominates all others, independent of block
@@ -46,11 +46,12 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
     peer->replaceAllUsesWith(address);
     peer->eraseFromParent();
   }
-  if(!guard)return;
-  IRBuilder<> test(guard);
-  guard->replaceAllUsesWith(test.CreateICmp(guard->getPredicate(),address,
-      Constant::getNullValue(address->getType())));
-  guard->eraseFromParent();
+  for(auto *guard:guards) {
+    IRBuilder<> test(guard);
+    guard->replaceAllUsesWith(test.CreateICmp(guard->getPredicate(),address,
+        Constant::getNullValue(address->getType())));
+    guard->eraseFromParent();
+  }
 }
 
 // Select the same original CPU instance as Linux's offset-array expression.

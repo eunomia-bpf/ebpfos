@@ -49,6 +49,12 @@ SEC("syscall") int joined(void *ctx)
 	if (!probe || *probe < 0)
 		return -1;
 #elif defined(INTEGER_GUARD)
+#ifndef DELAYED_GUARD
+	/* Both branches test the address word after the pointer cast. */
+	volatile int *first = (void *)address;
+	if (request[1])
+		return address ? *first : -1;
+#endif
 	if (!address)
 		return -1;
 #endif
