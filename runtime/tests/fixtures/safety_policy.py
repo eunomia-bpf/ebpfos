@@ -31,13 +31,33 @@ def build_driver(tmp_path, run):
     return driver, includes
 
 
+def parent_read_tag(path):
+    """Match the sole word load of pid to its source coordinate."""
+    from tools.aot.elf import ELF, btf_extensions
+
+    sections = {s.name: s.data for s in ELF(path, machine=247).sections}
+    hook = 'kprobe/finish_task_switch'
+    ext = btf_extensions(sections['.BTF.ext'], sections['.BTF'])
+    (_, filename, _, coordinate), = [
+        record for kind, section, records in ext
+        if kind == 'line' and section == hook.encode().hex()
+        for record in records if sections[hook][record[0]] == 0x61]
+    return f'source:unchecked:{bytes.fromhex(filename).decode()}|{coordinate}'
+
+
 def build_fixtures(tmp_path, run, cases):
     driver, includes = build_driver(tmp_path, run)
     files = {'driver': driver}
-    for name, (case, _, _) in cases.items():
+    # Compile the annotated control after its reference object.
+    for name in sorted(cases, key=lambda key: key == 'parent_read_tagged'):
+        case, _, _ = cases[name]
+        flags = []
+        if name == 'parent_read_tagged':
+            tag = parent_read_tag(files['parent_read.o'])
+            flags.append('-DPARENT_READ_TAG=' + json.dumps(tag))
         obj = tmp_path/f'{name}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks',
-             *includes, f'-DCASE={case}', '-c', ROOT/'runtime/tests/safety_policy_entry.c',
+             *includes, f'-DCASE={case}', *flags, '-c', ROOT/'runtime/tests/safety_policy_entry.c',
              '-o', obj])
         files[obj.name] = obj
 
