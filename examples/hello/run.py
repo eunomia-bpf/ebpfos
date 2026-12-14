@@ -124,27 +124,33 @@ try:
             options.extend(['--library', args.library])
         publication = command('publish', str(component), '--scope', 'cgroup', '--cgroup', str(group), *options)
     publications = 1
-    if server:
-        assert publication['policy'] == (args.mcp or 'safe'), publication
-        assert publication['tier'] in ('verified', None), publication
-        assert publication['entry_tiers'] == {'__x64_sys_getpgid': publication['tier']}
-        assert publication['rollback'] == dict(publication=publication['id'])
-    if args.mcp:
-        # A missing value in a supplied handle must leave the publication attached.
-        rpc('tools/call', name='rollback', arguments=dict(publication=None), expected_error=-32602)
-    listing = listings()
-    assert len(listing) == 1 and listing[0]['id'] == publication['id']
-    assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
-    selected = sample('published')
-    assert selected['inside'] == (args.edit if args.edit is not None else 63001)
-    assert selected['outside'] == original['outside']
-    if server:
-        assert all(listing[0][key] == value for key, value in publication.items())
-        rolled = invoke('rollback', **publication['rollback'])
-        assert rolled == dict(rolled_back=publication['id'])
-    else:
-        command('rollback',publication['id'])
-    rollbacks = 1
+    handle = None
+    try:
+        if server:
+            assert publication['rollback'] == dict(publication=publication['id'])
+            handle = publication['rollback']
+            assert publication['policy'] == (args.mcp or 'safe'), publication
+            assert publication['tier'] in ('verified', None), publication
+            assert publication['entry_tiers'] == {'__x64_sys_getpgid': publication['tier']}
+        if args.mcp:
+            # A missing value in a supplied handle must leave the publication attached.
+            rpc('tools/call', name='rollback', arguments=dict(publication=None), expected_error=-32602)
+        listing = listings()
+        assert len(listing) == 1 and listing[0]['id'] == publication['id']
+        assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
+        selected = sample('published')
+        expected = args.edit if args.edit is not None else 63001
+        assert selected['inside'] == expected, f"expected {expected}, got {selected['inside']}"
+        assert selected['outside'] == original['outside']
+        if server:
+            assert all(listing[0][key] == value for key, value in publication.items())
+    finally:
+        if handle is not None:
+            rolled = invoke('rollback', **handle)
+            assert rolled == dict(rolled_back=publication['id'])
+        else:
+            command('rollback', publication['id'])
+        rollbacks = 1
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
     assert listings() == []

@@ -52,6 +52,10 @@ and the `output` directory under `$OUT/vm/` containing observations and
 verifier logs. The shared command log records elapsed nanoseconds for each
 CLI command and MCP request.
 
+If a check fails after publication, the example still attempts to roll back
+that publication before exiting with an error. Inspect `stderr.gz` and the
+edit's `scopes.json.gz` under `$OUT/vm/` for the failure and rollback count.
+
 ## Original release run
 
 Recorded output, job 3219 (2026-12-01), AOT bundle kernel, four vCPUs: guest command exit 0; `scopes.json` reported:
