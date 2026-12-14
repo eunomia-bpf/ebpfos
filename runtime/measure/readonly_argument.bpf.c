@@ -66,7 +66,7 @@ struct {
 #endif
 #if CASE == 2
 #define INPUT TAG("arg:readonly")
-#elif CASE == 1 || CASE == 4 || CASE == 5 || CASE == 7 || CASE == 15 || (CASE >= 9 && CASE <= 11)
+#elif CASE == 1 || CASE == 4 || CASE == 5 || CASE == 7 || CASE == 15 || CASE == 17 || (CASE >= 9 && CASE <= 11)
 #define INPUT TAG("arg:nonnull") TAG("arg:readonly")
 #else
 #define INPUT TAG("arg:nonnull")
@@ -80,6 +80,8 @@ NOINLINE unsigned sink(unsigned *value)
 #define VALUE void
 #elif CASE == 11
 #define VALUE unsigned __attribute__((btf_type_tag("user")))
+#elif CASE == 17
+#define VALUE unsigned __attribute__((btf_type_tag("percpu")))
 #else
 #define VALUE unsigned
 #endif

@@ -17,7 +17,18 @@ SEC("syscall") int read_source(void *ctx)
 #ifdef INDIRECT
 	asm volatile("" : "+r"(copy));
 #endif
-	return copy(0, (const void *)&data, sizeof(data));
+	/* Only the bytes from the selected start to the end are readable. */
+	const char *source = (const char *)&data;
+	unsigned long length = sizeof(data);
+
+#ifdef INTERIOR
+	source += sizeof(__u32);
+	length -= sizeof(__u32);
+#endif
+#ifdef OVER
+	length++;
+#endif
+	return copy(0, source, length);
 }
 #else
 extern long copy_from_kernel_nofault(void *, const void *, unsigned long) __ksym;

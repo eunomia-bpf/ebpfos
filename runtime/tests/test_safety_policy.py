@@ -98,7 +98,7 @@ def test_contract_compile_failure_is_recorded(tmp_path, tmp_path_factory, pytest
 
 def test_policy_fixture_controls(tmp_path):
     """Verify the control pairs survive optimization before guest admission."""
-    from runtime.tests.fixtures.safety_policy import build_fixtures, parent_read_tag
+    from runtime.tests.fixtures.safety_policy import build_fixtures, read_tag
     from runtime.tests.test_safety_policy_kvm import CASES, REGRESSIONS
     from tools.aot.elf import ELF
 
@@ -157,8 +157,27 @@ def test_policy_fixture_controls(tmp_path):
     hook = 'kprobe/finish_task_switch'
     assert bare[hook] == annotated[hook]
     assert b'source:unchecked:' not in bare['.BTF']
-    tag = parent_read_tag(files['parent_read_tagged.o'])
+    tag = read_tag(files['parent_read_tagged.o'], hook)
     assert tag.encode() + b'\0' in annotated['.BTF'], tag
+
+    for prefix in ('optional', 'task'):
+        plain = sections(prefix)
+        for suffix in ('', '_claimed', '_tagged', '_checked'):
+            name = prefix + suffix
+            obj = sections(name)
+            assert obj[hook] == plain[hook], name
+            for tag in (b'arg:trusted\0', b'arg:nullable\0'):
+                assert (tag in obj['.BTF']) == (prefix == 'task'), name
+            assert (b'caller-validated\0' in obj['.BTF']) == (suffix == '_claimed'), name
+            assert (b'source:unchecked:' in obj['.BTF']) == (suffix == '_tagged'), name
+            if suffix == '_tagged':
+                tag = read_tag(files[name+'.o'], '.text')
+                assert tag.encode() + b'\0' in obj['.BTF'], name
+            if suffix != '_checked':
+                assert obj['.text'] == plain['.text'], name
+            ops = obj['.text'][::8]
+            assert ops.count(0x61) == 1, name
+            assert any(op in (0x15, 0x55) for op in ops) == (suffix == '_checked'), name
 
     provider = sections('indirect_provider')['syscall']
     assert provider == sections('indirect_wrong_hook')['kprobe/finish_task_switch']
