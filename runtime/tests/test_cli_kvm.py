@@ -100,8 +100,8 @@ if sys.argv[1:] == ['worker']:
         print(call(), flush=True)
     raise SystemExit(0)
 
-def command(*arguments):
-    result = subprocess.run(['ebpfos', *arguments], text=True, capture_output=True)
+def command(*arguments, cwd=None):
+    result = subprocess.run(['ebpfos', *arguments], cwd=cwd, text=True, capture_output=True)
     with Path('/output/commands.jsonl').open('a') as stream:
         stream.write(json.dumps(dict(argv=arguments,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))+'\n')
     assert result.returncode == 0, result.stderr
@@ -129,19 +129,25 @@ try:
     (group/'cgroup.procs').write_text(str(worker.pid))
     original = sample('original')
     assert original['inside'] >= 0 and original['outside'] >= 0
-    publication = command('publish','syscall.component','--scope','cgroup','--cgroup',str(group))
+    # Reopen the link from a different working directory than the publisher.
+    publication = command('publish', str(Path('syscall.component').resolve()), '--scope', 'cgroup',
+                          '--cgroup', 'cgroup/ebpfos_cli', '--pins', 'bpf/ebpfos', cwd='/sys/fs')
     publications = 1
     listing = command('list')
     assert len(listing) == 1 and listing[0]['id'] == publication['id']
-    assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
+    assert listing[0]['pin'] == publication['pin'] == '/sys/fs/bpf/ebpfos/'+publication['id']
+    assert listing[0]['scope'] == 'cgroup'
+    assert listing[0]['cgroup'] == publication['cgroup'] == str(group)
     selected = sample('published')
     assert selected['inside'] == 63001
     assert selected['outside'] == original['outside']
     command('rollback',publication['id'])
     rollbacks = 1
+    assert not Path(publication['pin']).exists()
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
     assert command('list') == []
+    assert (Path('syscall.component/verifier')/publication['id']/'0').stat().st_size > 0
     Path('/output/scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1))+'\n')
     print(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1)))
 finally:
@@ -172,12 +178,75 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     for name in ('syscall.c', 'catalog.json'):
         (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
     monkeypatch.chdir(tmp_path)
+    component = 'function:__x64_sys_getpgid'
+    selection = dict(jsonrpc='2.0', id=0, method='tools/call', params=dict(name='list',
+                     arguments=dict(catalog='catalog.json', limit=1, summary=True)))
     call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
-                arguments=dict(target='syscall.c:__x64_sys_getpgid', catalog='catalog.json')))
-    command = f"echo '{json.dumps(call)}' | ebpfos mcp && test -s syscall.component/version.o"
+                arguments=dict(target='syscall.c:__x64_sys_getpgid', catalog='catalog.json', component=component)))
+    lookup = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='list',
+                  arguments=dict(catalog='syscall.component', entry='__x64_sys_getpgid', limit=1)))
+    requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, call, lookup))
+    command = f"printf '%s\\n' {requests} | ebpfos mcp && test -s syscall.component/version.o"
     assert main([*args, '--command', command]) == 0
-    reply = json.loads(gzip.decompress((out/'vm/stdout.gz').read_bytes()))
-    assert reply['result']['structuredContent']['result']['id'] == 'function:__x64_sys_getpgid'
+    summary, reply, page = map(json.loads, gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines())
+    assert summary['result']['structuredContent']['result'] == [dict(id=component, entry_points=['__x64_sys_getpgid'])]
+    assert reply['result']['structuredContent']['result']['id'] == component
+    assert page['result']['structuredContent']['result'] == json.loads(Path('catalog.json').read_text())['components']
+
+
+@pytest.mark.guest
+def test_incremental_hello(request, tmp_path, monkeypatch):
+    """Roll back two good edits and one incorrect result in a single boot."""
+    from runtime.cli import main
+
+    bundle = case_option(request, '--bundle', type=Path)
+    previous = case_option(request, '--component', type=Path)
+    library = case_option(request, '--library', type=Path)
+    image = request.config.getoption('--kernel-image')
+    if not all((bundle, previous, library, image)):
+        pytest.skip('supply --kernel-image and a matching --bundle, --component and --library')
+    out = request.config.getoption('--guest-results').resolve()
+    for name in ('syscall.c', 'run.py'):
+        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    selection = tmp_path/'syscall.component'
+    selection.mkdir()
+    (selection/'component.json').symlink_to((previous/'component.json').resolve())
+    (tmp_path/'libcomponent.so').symlink_to(library.resolve())
+    args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--kernel-image',
+            str(image.resolve()), '--out', str(out)]
+    monkeypatch.chdir(tmp_path)
+    edits = (63002, 63003)
+    command = ' && '.join(f'python3 run.py --edit {value} --library ./libcomponent.so' for value in edits)
+    # The original fixture ignores HELLO_RESULT. It publishes but still returns 63001.
+    (tmp_path/'unchanged.c').write_text(SOURCE)
+    command += (' && mv unchanged.c syscall.c && ! python3 run.py --edit 63004 --library ./libcomponent.so'
+                ' && ebpfos list > /output/remaining.json')
+    assert main([*args, '--command', command]) == 0
+    assert json.loads(gzip.decompress((out/'vm/remaining.json.gz').read_bytes())) == []
+    assert b'expected 63004, got 63001' in gzip.decompress((out/'vm/stderr.gz').read_bytes())
+    summaries = [json.loads(line) for line in gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines()]
+    rows = [json.loads(line) for line in gzip.decompress((out/'vm/commands.jsonl.gz').read_bytes()).splitlines()]
+    publishes = [row for row in rows if row.get('argv', [])[:1] == ['publish']]
+    rollbacks = [row['request']['params']['arguments'] for row in rows
+                 if row.get('request', {}).get('params', {}).get('name') == 'rollback']
+    failed, = (out/'vm').glob('edit-63004-*/scopes.json.gz')
+    mismatch = json.loads(gzip.decompress(failed.read_bytes()))
+    assert mismatch['observations'][1]['inside'] == 63001
+    assert mismatch['publications'] == mismatch['rollbacks'] == 1
+    last = json.loads(publishes[-1]['stdout'])
+    assert last['policy'] == 'safe' and last['tier'] == 'verified'
+    assert rollbacks[-1] == last['rollback'] == dict(publication=last['id'])
+    assert len({data['output'] for data in summaries}) == len(edits)
+    assert len({data['rolled_back'] for data in summaries}) == len(edits)
+    for value, data, publish, rollback in zip(edits, summaries, publishes[:-1], rollbacks[:-1], strict=True):
+        assert data['policy'] == 'safe' and data['tier'] == 'verified'
+        assert data['observations'][1]['inside'] == value
+        assert data['publications'] == data['rollbacks'] == 1
+        assert '--safe' in publish['argv']
+        publication = json.loads(publish['stdout'])
+        assert rollback == publication['rollback'] == dict(publication=data['rolled_back'])
+        saved = gzip.decompress((out/'vm'/data['output']/'scopes.json.gz').read_bytes())
+        assert json.loads(saved)['observations'] == data['observations']
 
 
 def prepare(work):
