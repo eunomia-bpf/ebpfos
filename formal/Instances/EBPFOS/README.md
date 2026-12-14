@@ -205,7 +205,10 @@ return reaches the right node with the wrong state.
 
 [`SafeSleep.lean`](SafeSleep.lean) adds the B1 check on the same graph.
 `B1.blocking_iff` proves that a target is marked exactly when a finite call
-path leads to a blocking resident contract. Each productive pass removes
+path leads to a blocking resident contract, an explicit sleep or a mutex
+acquisition. The resource table distinguishes mutexes from spin locks.
+The context check at the operation alone cannot rule out a wrapper that
+enables interrupts before taking a mutex. Each productive pass removes
 at least one edge, so the node count suffices even for cycles and shared
 callees. `B1.declarations_irrelevant` shows that replacing the function
 table leaves this check unchanged for fixed nodes, resources and boundary.
@@ -216,9 +219,16 @@ this check to the state reached before the call. In the shared-leaf example
 the direct native call can sleep in both programs. Only the program that
 releases its RCU read lock before calling the wrapper passes B1.
 
-Complete target resolution (including callbacks), correct membership and
-kernel facts are premises. These proofs do not cover extraction, calls
-inside native code, later replacements or `livepatch`.
+Starting with an empty stack at a verified entry, `B1.blocking_stack`
+traces each suspended call back to its original input state. If the
+current body is marked, every suspended callee is marked and its checked
+entry context permits sleep. A return continuation alone would give the
+state after the call. The result concerns declared entry contexts.
+Relating them to runtime states also requires sound native effects.
+
+Complete target resolution (including callbacks), correct membership,
+resource kinds and kernel facts are premises. These proofs do not cover
+extraction, calls inside native code, later replacements or `livepatch`.
 
 | Lean premise | Check that must discharge it | Current limit |
 |---|---|---|

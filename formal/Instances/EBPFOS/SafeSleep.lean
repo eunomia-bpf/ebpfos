@@ -1,16 +1,19 @@
 import Instances.EBPFOS.SafeCalls
 
 /-! B1 on the resolved call graph of a fixed component. Each possible
-target has its own call node, as in SafeCalls. Only resident contracts
-seed the analysis. Local sleepability declarations are never consulted. -/
+target has its own call node, as in SafeCalls. Resident contracts and explicit
+blocking operations seed the analysis independently of local declarations. -/
 namespace Replacement.EBPFOS.SafeCalls
 
 open ContextTyping
 
-/-- A finite path to a blocking base-kernel target. -/
+/-- A finite path to a blocking kernel target or an explicit blocking operation. -/
 inductive Blocks (p : Program) (b : Boundary) : Nat → Prop
   | resident {id c} : b.member id = none → b.resident id = some c →
       c.blocking = true → Blocks p b id
+  | sleep {n next} : n ∈ p.nodes → n.action = .primitive .sleep next → Blocks p b n.owner
+  | mutex {n token next} : n ∈ p.nodes → n.action = .primitive (.acquire token) next →
+      resourceIs p.resources token .mutex = true → Blocks p b n.owner
   | caller {n target resume} : n ∈ p.nodes → n.action = .call target resume →
       Blocks p b target → Blocks p b n.owner
 
@@ -36,8 +39,26 @@ private def propagate (b : Boundary) : Nat → List Node → List Nat → List N
       propagate b fuel rest (((pending.filter (hits b seen)).map Node.owner) ++ seen)
     else seen
 
+/-- The same two primitive cases that require permission to sleep in
+the context machine. The resource table determines the lock kind. -/
+private def seeds (p : Program) : List Nat :=
+  (p.nodes.filter fun n =>
+    match n.action with
+    | .primitive .sleep _ => true
+    | .primitive (.acquire token) _ => resourceIs p.resources token .mutex
+    | _ => false).map Node.owner
+
+private theorem seeds_sound : ∀ i ∈ seeds p, Blocks p b i := by
+  intro i hit
+  obtain ⟨n, member, rfl⟩ := List.mem_map.mp hit
+  obtain ⟨present, op⟩ := List.mem_filter.mp member
+  split at op
+  · exact .sleep present (by assumption)
+  · exact .mutex present (by assumption) op
+  · contradiction
+
 def blocking (p : Program) (b : Boundary) : Nat → Bool :=
-  marked b (propagate b p.nodes.length p.nodes [])
+  marked b (propagate b p.nodes.length p.nodes (seeds p))
 
 private theorem marked_sound {seen : List Nat} {id}
     (sound : ∀ i ∈ seen, Blocks p b i) (h : marked b seen id = true) : Blocks p b id := by
@@ -100,15 +121,23 @@ private theorem propagate_closed (b : Boundary) (fuel : Nat) (pending : List Nod
       have miss := all n member
       simp [hit] at miss
 
-/-- Exactly the least backwards closure of the resident blocking set. -/
+/-- Exactly the least backwards closure of both kinds of blocking facts. -/
 theorem blocking_iff {id} : blocking p b id = true ↔ Blocks p b id := by
   constructor
-  · exact marked_sound (propagate_sound (List.Subset.refl _) (by simp))
+  · exact marked_sound (propagate_sound (List.Subset.refl _) seeds_sound)
   · intro path
+    obtain ⟨keep, closed⟩ :=
+      propagate_closed b p.nodes.length p.nodes (seeds p) (Nat.le_refl _)
     induction path with
     | resident outside found blocks => simp [blocking, marked, outside, found, blocks]
+    | sleep member action =>
+      have known := keep (List.mem_map.mpr ⟨_, List.mem_filter.mpr ⟨member, by simp [action]⟩, rfl⟩)
+      simp [blocking, marked, known]
+    | mutex member action mutex =>
+      have known := keep (List.mem_map.mpr
+        ⟨_, List.mem_filter.mpr ⟨member, by simp [action, mutex]⟩, rfl⟩)
+      simp [blocking, marked, known]
     | caller member action _ ih =>
-      have closed := (propagate_closed b p.nodes.length p.nodes [] (Nat.le_refl _)).2
       have known := closed _ member (by simpa [hits, action] using ih)
       simp [blocking, marked, known]
 
@@ -144,6 +173,79 @@ theorem reached_blocking_call {m u : Machine}
   rw [state, same]
   exact call_allowed ok (lookup_member found)
     ((execution_in_scope checked safe scope run).1 _ found) call path
+
+/-- The machine saves the return PC, not the call PC. Recover the
+original call and its input state from each actual push. A continuation
+can have a different state after a call that transfers resources. -/
+private def Pushed (p : Program) (b : Boundary) (stack : List Frame) : Prop :=
+  ∀ frame ∈ stack, ∃ n ∈ p.nodes, b.member n.owner = some .verified ∧
+    n.action = .call frame.callee frame.resume ∧
+    (∃ f, p.functions[frame.callee]? = some f ∧ n.before = f.before) ∧
+    ∀ ret, p.nodes[frame.resume]? = some ret → ret.owner = n.owner
+
+private theorem pushes {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b)
+    (scope : InScope p b m) (saved : Pushed p b m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    Pushed p b u.stack := by
+  induction run with
+  | nil => exact saved
+  | cons step _ ih =>
+    apply ih (step_in_scope checked safe scope step)
+    cases step with
+    | primitive | branch | nativeCall => exact saved
+    | ret => exact fun fr mem => saved fr (List.mem_cons_of_mem _ mem)
+    | @call m n target resume f found action callee _ =>
+      intro fr mem
+      rcases List.mem_cons.mp mem with rfl | tail
+      · obtain ⟨before, cont⟩ := call_facts (checked_node checked found) action callee
+        refine ⟨n, lookup_member found, scope.1 _ found, action, ⟨f, callee, before⟩, ?_⟩
+        intro ret lookup
+        change p.nodes[resume]? = some ret at lookup
+        have eq : ret.owner = n.owner ∧ ret.before = f.after := by
+          simpa [continues, lookup] using cont
+        exact eq.1
+      · exact saved _ tail
+
+private theorem chain_allowed (ok : checkCalls p b = true) {owner stack}
+    (saved : Pushed p b stack) (chain : Matched p b owner stack) (path : Blocks p b owner) :
+    ∀ frame ∈ stack, Blocks p b frame.callee ∧
+      ∃ f, p.functions[frame.callee]? = some f ∧ sleepAllowed p.resources f.before = true := by
+  induction stack generalizing owner with
+  | nil => simp
+  | cons fr rest ih =>
+    obtain ⟨eq, ret, lookup, _, tail⟩ := chain
+    obtain ⟨n, member, verified, call, ⟨f, fn, before⟩, caller⟩ := saved fr (by simp)
+    have blocks : Blocks p b fr.callee := eq ▸ path
+    intro frame mem
+    rcases List.mem_cons.mp mem with rfl | older
+    · exact ⟨blocks, f, fn, before ▸ call_allowed ok member verified call blocks⟩
+    · have parent : Blocks p b ret.owner := by
+        rw [caller ret lookup]
+        exact .caller member call blocks
+      exact ih (fun x h => saved x (List.mem_cons_of_mem _ h)) tail parent frame older
+
+/-- In a blocking body every suspended local call entered a blocking
+callee in a sleepable context. This uses only the call graph and control
+flow. Sound native effects are needed separately for actual state typing. -/
+theorem blocking_stack {pc st} {entry n : Node} {u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (ok : checkCalls p b = true)
+    (start : p.nodes[pc]? = some entry) (verified : b.member entry.owner = some .verified)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨pc, st, []⟩ u)
+    (found : p.nodes[u.pc]? = some n) (path : Blocks p b n.owner) :
+    ∀ frame ∈ u.stack, Blocks p b frame.callee ∧
+      ∃ f, p.functions[frame.callee]? = some f ∧ sleepAllowed p.resources f.before = true := by
+  have scope : InScope p b ⟨pc, st, []⟩ := by
+    refine ⟨?_, by simp⟩
+    intro current atPC
+    exact Option.some.inj (start.symm.trans atPC) ▸ verified
+  have saved := pushes checked safe scope (by simp [Pushed]) run
+  obtain ⟨current, atPC, _, chain⟩ := from_entry checked safe start verified run
+  have same := Option.some.inj (atPC.symm.trans found)
+  subst current
+  exact chain_allowed ok saved chain path
 
 /-- Changing any submitted function declarations, including stripping
 every sleepability tag, leaves the check on the same resolved graph intact. -/
@@ -183,6 +285,33 @@ example : check (shared true) = true ∧ checkCalls (shared true) boundary = fal
 example : check (shared false) = true ∧ checkCalls (shared false) boundary = true := by decide
 example : blocking (shared true) boundary 1 = false ∧
     blocking (shared true) boundary 2 = true := by decide
+
+/- Replace the only resident call with a primitive sleep. Its local
+precondition holds even when the outer call was made under RCU. -/
+private def explicitSleep (late : Bool) : Program :=
+  let p := shared late
+  {p with functions := p.functions.take 4
+          nodes := p.nodes.set 9 ⟨3, task false, .primitive .sleep 10⟩}
+
+example : check (explicitSleep true) = true ∧
+    checkCalls (explicitSleep true) boundary = false ∧
+    checkCalls (explicitSleep false) boundary = true := by decide
+
+/- The wrapper enables interrupts before acquiring the lock. Both bodies
+pass the context check. Only the mutex blocks at the caller's boundary. -/
+private def acquireAfterEnable (kind : ResourceKind) : Program :=
+  let free := task false
+  let off := {free with irqOff := true}
+  ⟨[⟨"lock", kind⟩],
+   [⟨off, free, 0, false, false⟩, ⟨off, free, 2, false, false⟩],
+   [⟨0, off, .call 1 1⟩, ⟨0, free, .ret⟩,
+    ⟨1, off, .primitive .enableIRQ 3⟩, ⟨1, free, .primitive (.acquire 0) 4⟩,
+    ⟨1, task true, .primitive (.release 0) 5⟩, ⟨1, free, .ret⟩]⟩
+
+example : check (acquireAfterEnable .mutex) = true ∧
+    checkCalls (acquireAfterEnable .mutex) boundary = false ∧
+    check (acquireAfterEnable .spin) = true ∧
+    checkCalls (acquireAfterEnable .spin) boundary = true := by decide
 
 end B1
 end Replacement.EBPFOS.SafeCalls
