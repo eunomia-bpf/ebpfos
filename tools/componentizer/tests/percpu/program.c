@@ -6,6 +6,24 @@
 #define STORAGE
 #endif
 int cpu_number __attribute__((section(".data..percpu")));
+#ifdef JOINED_INDEX
+extern unsigned long __per_cpu_offset[8];
+
+SEC("syscall") int joined(void *ctx)
+{
+	volatile int *request = ctx;
+	int cpu = request[0];
+	long index;
+
+	if (request[1])
+		index = (long)cpu;
+	else
+		index = (long)cpu;
+	unsigned long offset = __per_cpu_offset[index];
+	volatile int *number = (void *)((unsigned long)&cpu_number + offset);
+	return number ? *number : -1;
+}
+#else
 STORAGE unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #ifndef EXTERNAL_OFFSET
 extern unsigned long original_offset_alias __attribute__((alias("this_cpu_off")));
@@ -40,4 +58,5 @@ SEC("syscall") int merged(void *ctx)
  return number;
 }
 
+#endif
 char _license[] SEC("license") = "GPL";

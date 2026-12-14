@@ -9,10 +9,12 @@
 
 int main(int argc, char **argv)
 {
- if (argc != 3) return 2;
+ if (argc != 4) return 2;
+ bool indexed = !std::strcmp(argv[3], "joined");
  unsigned errors = 0;
  std::puts("route,load_rc,comparisons,failures");
- for (const char *name : {"existing", "selected", "merged"}) {
+ for (const char *name : {"existing", "selected", "merged", "joined"}) {
+  if (indexed != !std::strcmp(name, "joined")) continue;
   auto *object = bpf_object__open_file(argv[1], nullptr);
   if (libbpf_get_error(object)) return 3;
   bpf_program *program, *selected = nullptr;
@@ -51,10 +53,11 @@ int main(int argc, char **argv)
    CPU_ZERO(&mask); CPU_SET(cpu, &mask);
    if (sched_setaffinity(0, sizeof(mask), &mask)) return 6;
    for (unsigned repeat = 0; repeat < 32; ++repeat) {
-    unsigned long context = repeat & 1;
+    unsigned expected = indexed ? (cpu + repeat / 2) % 4 : cpu;
+    unsigned context[] = {indexed ? expected : repeat & 1, repeat & 1};
     bpf_test_run_opts run{};
     run.sz = sizeof(run); run.ctx_in = &context; run.ctx_size_in = sizeof(context);
-    failures += bpf_prog_test_run_opts(bpf_program__fd(selected), &run) != 0 || run.retval != cpu;
+    failures += bpf_prog_test_run_opts(bpf_program__fd(selected), &run) != 0 || run.retval != expected;
     ++comparisons;
    }
   }
