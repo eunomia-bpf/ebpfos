@@ -1,5 +1,6 @@
 """Check reporting independently of guest execution."""
 import gzip
+from hashlib import sha256
 import json
 import sys
 
@@ -52,7 +53,9 @@ def test_replay(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, 'argv', ['pr_latency', '--baseline', str(base),
                                      '--replay', str(current)])
     bench.main()
-    assert capsys.readouterr().out.count('| 5.00 | 6.00 | +20.00% |') == len(bench.METRICS)
+    report = capsys.readouterr().out
+    assert report.count('| 5.00 | 6.00 | +20.00% |') == len(bench.METRICS)
+    assert 'SHA-256' not in report
     assert (base/'summary.json').read_text() == '{}'
     assert not (current/'summary.json').exists()
     assert not (current/'benchmark.md').exists()
@@ -62,7 +65,8 @@ def test_replay(tmp_path, monkeypatch, capsys):
         bench.main()
 
 
-def test_record_build_revisions(tmp_path, monkeypatch, capsys):
+@pytest.fixture
+def invoke_benchmark(tmp_path, monkeypatch, capsys):
     def export(work, out, image, files, launch, label, **kwargs):
         write_samples(out/label, [1] * (bench.WARMUP + bench.ROUNDS))
 
@@ -71,8 +75,43 @@ def test_record_build_revisions(tmp_path, monkeypatch, capsys):
         bench.main()
         return capsys.readouterr().out
 
-    monkeypatch.setattr(bench, 'prepare', lambda work: {})
+    library = tmp_path/'libcomponent.so'
+    library.write_bytes(b'library')
+    monkeypatch.setattr(bench, 'prepare', lambda work: {'libcomponent.so': library})
     monkeypatch.setattr(bench, 'guest', export)
+    return invoke
+
+
+def test_reused_input_paths(tmp_path, invoke_benchmark):
+    image, library = tmp_path/'image', tmp_path/'libcomponent.so'
+    base, current = tmp_path/'base', tmp_path/'current'
+    image.write_bytes(b'kernel')
+    invoke_benchmark('--image', image, '--output', base)
+    library.write_bytes(b'updated library')
+    report = invoke_benchmark('--image', image, '--output', current, '--baseline', base)
+    kernel = sha256(b'kernel').hexdigest()
+    for directory, payload in [(base, b'library'), (current, b'updated library')]:
+        digest = sha256(payload).hexdigest()
+        for name in ('run.json', 'summary.json'):
+            record = json.loads((directory/name).read_text())
+            assert record['input_sha256'] == {'kernel': kernel, 'library': digest}
+        assert digest[:12] in report
+    assert report.count(kernel[:12]) == 2
+    image.write_bytes(b'new kernel')
+    library.write_bytes(b'new library')
+    assert invoke_benchmark('--replay', current, '--baseline', base) == report
+
+    # A legacy run has no digests. A cached summary must not supply them.
+    legacy = json.loads((base/'run.json').read_text())
+    del legacy['input_sha256']
+    (base/'run.json').write_text(json.dumps(legacy))
+    mixed = invoke_benchmark('--replay', current, '--baseline', base, '--labels', 'old', 'new')
+    assert 'old uses kernel image `unrecorded` and component library `unrecorded`' in mixed
+    assert f'new uses kernel image `{kernel[:12]}`' in mixed
+
+
+def test_record_build_revisions(tmp_path, invoke_benchmark):
+    invoke = invoke_benchmark
     base, current = tmp_path/'base', tmp_path/'current'
     args = ['--image', __file__, '--kernel-revision', 'kernel-a']
     invoke(*args, '--output', base, '--library-revision', 'lib-a')

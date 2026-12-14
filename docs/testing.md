@@ -805,6 +805,13 @@ The checkout revision identifies the benchmark source. The command cannot
 infer the build revisions from a reused image path or a shared library.
 Replay uses the recorded values and accepts older runs without them.
 
+Before launching the guest, the host hashes the kernel image and
+`libcomponent.so`. The `input_sha256` field in `run.json` and `summary.json`
+stores both full digests. The report shows the first 12 hexadecimal digits
+so you can spot a replaced file even when its path stays the same. Replay
+uses the saved digests. When comparing with an older run, missing digests
+appear as `unrecorded`.
+
 To reproduce the table after replacing the image, keep both run directories
 and run the following command. It prints Markdown without starting a guest
 or changing either directory.

@@ -2,6 +2,7 @@
 import argparse
 import csv
 import gzip
+from hashlib import file_digest
 import io
 import json
 from math import isfinite
@@ -45,6 +46,11 @@ def prepare(work):
                     '-o', pair], check=True)
     files['pair.o'] = pair
     return files
+
+
+def sha256(path):
+    with path.open('rb') as stream:
+        return file_digest(stream, 'sha256').hexdigest()
 
 
 def summarize(raw, *, rounds=ROUNDS, warmup=WARMUP):
@@ -110,6 +116,13 @@ def comparison(run, baseline, labels=None):
             kernel = inputs.get('kernel', 'unrecorded')
             library = inputs.get('library', 'unrecorded')
             report += f'- {column} uses kernel `{kernel}` and component library `{library}`\n'
+    if any(record.get('input_sha256') for _, record in columns):
+        report += '\nInput SHA-256 prefixes before guest launch\n\n'
+        for column, record in columns:
+            digests = record.get('input_sha256', {})
+            kernel = digests.get('kernel', 'unrecorded')[:12]
+            library = digests.get('library', 'unrecorded')[:12]
+            report += f'- {column} uses kernel image `{kernel}` and component library `{library}`\n'
     return report
 
 
@@ -153,7 +166,9 @@ def main():
         config = dict(scope='cgroup', cpus=4, memory_mib=2048, rounds=ROUNDS, warmup=WARMUP, calls=CALLS)
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         # A prebuilt image and a shared library may both predate this checkout.
-        run = dict(revision=revision, image=str(image), config=config, input_revisions=revisions)
+        digests = dict(kernel=sha256(image), library=sha256(files['libcomponent.so']))
+        run = dict(revision=revision, image=str(image), config=config, input_revisions=revisions,
+                   input_sha256=digests)
         (out/'run.json').write_text(json.dumps(run, indent=2)+'\n')
         launch = f"""set -e
 /bin/busybox mkdir -p /sys/fs/cgroup
