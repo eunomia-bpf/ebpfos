@@ -11,7 +11,7 @@ import subprocess
 import pytest
 
 from tests.toolchain import libbpf
-from tools.aot.bind_koperations import relocate
+from tools.aot.bind_koperations import TargetBindings, relocate
 from tools.aot.elf import ELF
 from runtime.link.pipeline import PipelineBug
 from tools.kvm_guest import case_option
@@ -134,8 +134,30 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     census = case_option(request, '--census-compiler') or toolchain.path('test-aot-census_unit')
     source = tmp_path/'source.bc'
     (tmp_path/'load.bc').rename(source)
+    # Linking first loses the origin of each call with ID 32000.
+    mixed = tmp_path/'mixed.bc'
+    subprocess.run(['llvm-link-18',source,provider/'load.bc','-o',mixed],check=True)
+    resolve = TargetBindings(target_btf, census=census, ids=ids)
+    rejected = subprocess.run([census,'--type-btf',target_btf,mixed,'bound_count',
+                               tmp_path/'ambiguous.bc'],capture_output=True)
+    assert rejected.returncode and b'conflicting KOperation ID 32000 for tzcnt64 and sfence' in rejected.stderr
+    with pytest.raises(subprocess.CalledProcessError):
+        resolve(mixed, 'bound_count', tmp_path/'mixed')
+    root = resolve(source, 'bound_count', tmp_path/'root')
+    assert root[32000] == bindings[32000]
+    assert root[32001]['new_id'] == root[32002]['new_id'] == 0
+    assert resolve(provider/'load.bc', 'bound_helper', tmp_path/'helper')[32000] != bindings[32000]
+    # A numeric table from one input cannot disambiguate a prelinked call.
+    table = tmp_path/'root/koperation-bindings.csv'
+    for options in ([], ['--koperation-bindings='+str(table)]):
+        rejected = subprocess.run([compiler,*options,mixed,'-o',preserved],capture_output=True)
+        assert rejected.returncode == 3 and b'conflicting KOperation ID 32000' in rejected.stderr
+        assert preserved.read_bytes() == original_bytes
     subprocess.run([census,'--type-btf',target_btf,'--imports',providers,native_symbols,
                     source,'bound_count',tmp_path/'load.bc'],check=True)
+    # Unavailable names cannot share a synthetic binding at ID zero.
+    rebound = resolve(tmp_path/'load.bc', 'bound_count', tmp_path/'rebound')
+    assert len(rebound) == 2 and 0 not in rebound
     bound = tmp_path/'program.o'
     from runtime.link.pipeline import emit
     from tools.aot.prepare_image_inputs import prepare as prepare_image_inputs
@@ -153,6 +175,17 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     assert {int(row['old_id']) for row in resolved} == {int(row['new_id']) for row in resolved}
     assert bindings[32000]['new_id'] in {int(row['new_id']) for row in resolved}
     assert len(resolved) == 2
+    # Distinct input IDs must remain unambiguous after numeric rebinding.
+    collision = tmp_path/'collision.csv'
+    with collision.open('w') as stream:
+        writer = csv.DictWriter(stream, fieldnames=resolved[0].keys())
+        writer.writeheader()
+        for row in resolved:
+            writer.writerow(dict(row, new_id=resolved[0]['new_id']))
+    rejected = subprocess.run([compiler,'--koperation-bindings='+str(collision),
+                               tmp_path/'load.bc','-o',preserved],capture_output=True)
+    assert rejected.returncode == 3 and b'conflicting KOperation ID' in rejected.stderr
+    assert preserved.read_bytes() == original_bytes
     (output/'preparation-bindings.csv').write_bytes(
         (tmp_path/'target-bindings/koperation-bindings.csv').read_bytes())
     if case_option(request, '--prepare-only', flag=True):

@@ -2,6 +2,7 @@
 #pragma once
 #include "koperation_emitter.h"
 #include "../btf_image.h"
+#include "llvm/ADT/MapVector.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Support/raw_ostream.h"
 
@@ -40,6 +41,29 @@ inline bool rebindKoperation(llvm::CallBase &call, unsigned target, uint64_t shi
   return true;
 }
 
+// A numeric call cannot distinguish two names after their modules have
+// been linked. Check before exporting the table or rewriting any call.
+using KoperationNames = llvm::MapVector<unsigned, llvm::MDString *>;
+inline bool readKoperationNames(llvm::NamedMDNode &table, KoperationNames &names) {
+  using namespace llvm;
+  for (auto *row : table.operands()) {
+    auto *name = row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
+    auto *old = name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)) : nullptr;
+    if (!old || old->getBitWidth()!=32) {
+      errs()<<"invalid retained KOperation binding\n";
+      return false;
+    }
+    unsigned id = old->getZExtValue();
+    auto [it, inserted] = names.insert({id, name});
+    if (!inserted && it->second != name) {
+      errs()<<"conflicting KOperation ID "<<id<<" for "<<it->second->getString()
+            <<" and "<<name->getString()<<". Bind each module before linking.\n";
+      return false;
+    }
+  }
+  return true;
+}
+
 // Each input module still has its own unambiguous source ID table here.
 // Normalize before linking providers, where unrelated old IDs can collide.
 inline std::optional<bool> bindModuleKoperations(llvm::Module &module, const ebpfos::BTF &image) {
@@ -50,10 +74,9 @@ inline std::optional<bool> bindModuleKoperations(llvm::Module &module, const ebp
   DenseMap<unsigned,Binding> bindings;
   SmallVector<MDNode *,32> rows;
   bool changed=false;
-  for (auto *row:table->operands()) {
-    auto *name=row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)):nullptr;
-    auto *old=name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)):nullptr;
-    if (!old || old->getBitWidth()!=32) {errs()<<"invalid retained KOperation binding\n";return {};}
+  KoperationNames names;
+  if (!readKoperationNames(*table, names)) return {};
+  for (auto [source, name] : names) {
     auto targets=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+name->getString().str());
     unsigned target=targets.empty() ? 0:targets.front();
     uint64_t shifts=0;
@@ -68,10 +91,10 @@ inline std::optional<bool> bindModuleKoperations(llvm::Module &module, const ebp
         }
         shifts|=uint64_t(1)<<shift;
       }
-    unsigned source=old->getZExtValue();
     bindings[source]={target,shifts};
     changed|=source!=target;
-    rows.push_back(MDNode::get(module.getContext(),{name,ConstantAsMetadata::get(
+    // Keep missing targets for call validation, but never publish ID zero.
+    if (target) rows.push_back(MDNode::get(module.getContext(),{name,ConstantAsMetadata::get(
         ConstantInt::get(Type::getInt32Ty(module.getContext()),target))}));
   }
   for (Function &function:module) for (Instruction &instruction:instructions(function)) {

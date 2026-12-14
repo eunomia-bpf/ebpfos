@@ -154,6 +154,11 @@ int main(int argc,char **argv){
      assert(llvm::cast<llvm::InlineAsm>(call->getCalledOperand())->hasSideEffects()!=pure);
      assert(call->doesNotAccessMemory()==pure);
     }
+  // Source images also list unused operations absent from the target.
+  auto *names=module->getNamedMetadata("ebpfos.koperation.bindings");
+  for(auto name:{"missing_first","missing_second"})
+   names->addOperand(llvm::MDNode::get(context,{llvm::MDString::get(context,name),
+     llvm::ConstantAsMetadata::get(llvm::ConstantInt::get(llvm::Type::getInt32Ty(context),32000+index++))}));
   assert(!llvm::verifyModule(*module,&llvm::errs()));
  }
  std::error_code ec;llvm::raw_fd_ostream output(argv[2],ec);if(ec)return 1;
