@@ -28,6 +28,8 @@ REGRESSIONS = {
     'b2_rcu_pair': (15, '1', '1'),
     'b2_rcu_unlock': (16, '0', '0'),
     'b2_rcu_leak': (17, '0', '0'),
+    'parent_read': (28, '1', '1'),
+    'parent_read_tagged': (29, '1', '1'),
     'b3_wrong_field': (18, '0', '1'),
     'native_record': (2, '0', '1'),
 }
@@ -39,6 +41,13 @@ def test_safety_policy_regressions(request, tmp_path):
     image, output, run = profile_inputs(request, 'safety-regressions')
     files, _ = build_fixtures(tmp_path, run, REGRESSIONS)
     logs = run_profiles(tmp_path, image, output, files, REGRESSIONS)
+    # A matching source coordinate grants trust only on the livepatch path.
+    for policy in ('safe', 'livepatch'):
+        for name in ('parent_read', 'parent_read_tagged'):
+            log = logs[policy][name]
+            assert 'untrusted_ptr_task_struct' in log, log[-800:]
+            expected = policy == 'livepatch' and name == 'parent_read_tagged'
+            assert ('relies on verifier option B;' in log) == expected, log[-800:]
     common = {
         'b2_rcu_unlock': 'unmatched rcu read unlock',
         'b2_rcu_leak': 'bpf_rcu_read_lock-ed region',
