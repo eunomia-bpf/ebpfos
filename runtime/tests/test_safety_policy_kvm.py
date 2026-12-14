@@ -11,7 +11,7 @@ import pytest
 from runtime.tests.fixtures.safety_policy import build_fixtures, profile_inputs, run_profiles
 from tests.toolchain import ROOT
 from runtime.link.component_version import build_library
-from runtime.tests.test_safety_policy import boundary_driver
+from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
 from tools.eval.workloads.applications import python_runtime_files, runtime_dependencies
 from tools.kvm_guest import guest
 
@@ -90,11 +90,12 @@ def test_safe_component_boundary(request, tmp_path):
     catalog = tmp_path/'component.json'
     catalog.write_text(json.dumps(dict(id='boundary', members=entries+['nested'], entry_points=entries)))
     cli_cases = ('external', 'unlock', 'field', 'unaudited', 'registered')
+    generated_headers = toolchain_path()
     for variant in ('nested', 'helper', 'cross_entry', *cli_cases):
         obj = tmp_path/(variant+'.o')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-D'+variant.upper(),
                         '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
-                        '-I/usr/include/x86_64-linux-gnu', '-c',
+                        '-I'+str(generated_headers), '-I/usr/include/x86_64-linux-gnu', '-c',
                         ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
         files[obj.name] = obj
         if variant in cli_cases:

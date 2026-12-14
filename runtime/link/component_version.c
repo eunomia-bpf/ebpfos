@@ -484,6 +484,8 @@ static void safe_calls(struct rt_component_version *v, FILE *report, const char 
 static int safe_boundary(struct rt_component_version *v)
 {
  size_t length = 0;
+ free(v->boundary_report);
+ v->boundary_report = NULL;
  FILE *report = open_memstream(&v->boundary_report,&length);
  if (!report) return -errno;
  struct bpf_program *program;
