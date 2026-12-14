@@ -394,16 +394,14 @@ int main(int argc, char **argv) {
   if (!root || root->isDeclaration() || !Triple(module->getTargetTriple()).isBPF())
     return 2;
   if (bindingsOnly) {
+    koperation_data::KoperationNames names;
+    if (auto *table = module->getNamedMetadata("ebpfos.koperation.bindings"))
+      if (!koperation_data::readKoperationNames(*table, names)) return 1;
     std::error_code error;
     raw_fd_ostream output(argv[3], error);
     if (error) return 2;
-    if (auto *table = module->getNamedMetadata("ebpfos.koperation.bindings"))
-      for (MDNode *row : table->operands()) {
-        auto *name = row->getNumOperands() == 2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
-        auto *id = name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)) : nullptr;
-        if (!name || !id || id->getBitWidth() != 32) return 1;
-        output << id->getZExtValue() << '\t' << name->getString() << '\n';
-      }
+    for (auto [id, name] : names)
+      output << id << '\t' << name->getString() << '\n';
     return 0;
   }
   if (refreshSymbols && llvm::none_of(*module, [](Function &function) {

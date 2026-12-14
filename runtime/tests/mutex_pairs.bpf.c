@@ -17,18 +17,26 @@ static __always_inline void call_mutex(void (*fn)(struct mutex *), struct mutex 
 	fn(lock);
 }
 
+#ifdef IO
+#define ACQUIRE mutex_lock_io
+#else
+#define ACQUIRE mutex_lock
+#endif
+
 SEC("component.s/mutex_pairs")
 __attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
 int mutex_pairs(struct mutex *first __arg_trusted, struct mutex *second __arg_trusted)
 {
-#ifdef IO
-	call_mutex(mutex_lock_io, first);
-#else
-	call_mutex(mutex_lock, first);
-#endif
+	call_mutex(ACQUIRE, first);
 #ifdef DIFFERENT
 	call_mutex(mutex_unlock, second);
 #elif !defined(LEAK)
+	call_mutex(mutex_unlock, first);
+#endif
+#ifdef REACQUIRE
+	call_mutex(ACQUIRE, first);
+#endif
+#if defined(REACQUIRE) || defined(DOUBLE_UNLOCK)
 	call_mutex(mutex_unlock, first);
 #endif
 	return 0;
