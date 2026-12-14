@@ -31,7 +31,12 @@ REGRESSIONS = {
     'b2_rcu_pair': (15, '1', '1'),
     'b2_rcu_unlock': (16, '0', '0'),
     'b2_rcu_leak': (17, '0', '0'),
+    'parent_read': (28, '1', '1'),
+    'parent_read_tagged': (29, '1', '1'),
     'b3_wrong_field': (18, '0', '1'),
+    'node_color': (22, '1', '1'),
+    'parent_color': (23, '0', '1'),
+    'parent_color_tagged': (24, '0', '1'),
     'native_record': (2, '0', '1'),
 }
 
@@ -67,22 +72,36 @@ def test_safety_policy_regressions(request, tmp_path):
         'b2_leaked_lock': 'spin_lock-ed region',
         'b2_error_leak': 'spin_lock-ed region',
         'b3_wrong_field': 'safe policy: write to non-allowlisted',
+        'parent_color': "invalid mem access 'scalar'",
+        'parent_color_tagged': "invalid mem access 'scalar'",
     }
     for policy, checks in (('safe', common | safe_only), ('livepatch', common)):
         for name, needle in checks.items():
             log = logs[policy][name]
             assert needle in log, (policy, name, log[-800:])
+    # Both safe reads must keep the ordinary probe path.
+    for policy in ('safe', 'livepatch'):
+        for name in ('parent_read', 'parent_read_tagged'):
+            log = logs[policy][name]
+            assert 'untrusted_ptr_task_struct' in log, log[-800:]
+            claimed = policy == 'livepatch' and name == 'parent_read_tagged'
+            assert ('relies on verifier option B;' in log) == claimed, log[-800:]
+            assert ('relies on verifier option A;' in log) != claimed, log[-800:]
     print(json.dumps(dict(policy_profiles=2, cases=len(REGRESSIONS),
                           rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
 
 
-# Each pair differs only in its loop declaration. Neither field grant
+# Each group differs only in its loop declarations. Neither field grant
 # supplies a progress guarantee for the polling loop.
 LOOPS = {
     'protocol': (0, 1),
     'plain': (0, 0),
+    'unknown': (0, 2),
+    'mixed': (0, 3),
     'bounded-tagged': (6, 1),
     'bounded': (6, 0),
+    'bounded-unknown': (6, 2),
+    'bounded-mixed': (6, 3),
 }
 
 
@@ -121,8 +140,8 @@ def check_operator_loads(directory, *, granted):
     assert read('launch.rc').strip() == '0', read('safe.log')
     check_rows('safe', {
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
-        'other-owner': -13, 'walked': -13, 'protocol': -22, 'plain': -22,
-        'bounded-tagged': 0, 'bounded': 0,
+        'other-owner': -13, 'walked': -13,
+        **{name: -22 if kind == 0 else 0 for name, (kind, _) in LOOPS.items()},
     })
     check_rows('livepatch', dict.fromkeys(['walked', *LOOPS], 0))
     assert 'untrusted_ptr_' in read('safe-walked.verifier')
@@ -132,11 +151,13 @@ def check_operator_loads(directory, *, granted):
     for name in denied:
         log = read(f'safe-{name}.verifier')
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
-    for name in ('protocol', 'plain'):
-        assert 'infinite loop detected' in read(f'safe-{name}.verifier')
-        assert 'kernel protocol loop state covered' in read(f'livepatch-{name}.verifier')
-    for name in LOOPS:
-        assert 'kernel protocol loop state covered' not in read(f'safe-{name}.verifier')
+    for name, (kind, _) in LOOPS.items():
+        safe = read(f'safe-{name}.verifier')
+        livepatch = read(f'livepatch-{name}.verifier')
+        assert 'kernel protocol loop state covered' not in safe, name
+        if kind == 0:
+            assert 'infinite loop detected' in safe, name
+            assert 'kernel protocol loop state covered' in livepatch, name
 
 
 def build_write_controls(tmp_path, includes, run):
@@ -173,14 +194,16 @@ def test_write_control_metadata(tmp_path):
     assert owner['.text'] and owner['kprobe/finish_task_switch']
     assert b'component.write/init_task/pid\0' in owner['.BTF']
     assert b'caller-validated\0' in owner['.BTF']
-    for tagged, plain in [('protocol', 'plain'), ('bounded-tagged', 'bounded')]:
-        annotated, bare = sections(tagged), sections(plain)
-        assert b'loop:kernel_protocol\0' in annotated['.BTF']
-        assert b'loop:kernel_protocol\0' not in bare['.BTF']
-        assert annotated['socket'] == bare['socket']
+    bare = {0: sections('plain')['socket'], 6: sections('bounded')['socket']}
+    for code in bare.values():
         # A fully unrolled poll would no longer test the verifier's loop proof.
         assert any(op & 7 in (5, 6) and off < 0
-                   for op, _, off, _ in struct.iter_unpack('<BBhi', bare['socket']))
+                   for op, _, off, _ in struct.iter_unpack('<BBhi', code))
+    for name, (kind, tag) in LOOPS.items():
+        obj = sections(name)
+        assert (b'loop:kernel_protocol\0' in obj['.BTF']) == (tag in (1, 3)), name
+        assert (b'loop:unknown\0' in obj['.BTF']) == (tag in (2, 3)), name
+        assert obj['socket'] == bare[kind], name
 
 
 CASES = {

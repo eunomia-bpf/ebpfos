@@ -12,6 +12,7 @@ CASES = {
     'null': (['NULL_DATA'], FIELD),
     'wrong-type': (['WRONG_TYPE'], FIELD),
     'read-source': (['PROVIDER', 'READ_SOURCE'], None),
+    'indirect-read-source': (['PROVIDER', 'READ_SOURCE', 'INDIRECT'], None),
 }
 for route, flags in [('direct', ['PROVIDER']), ('indirect', ['PROVIDER', 'INDIRECT'])]:
     for label, extra, reason in [
@@ -22,9 +23,9 @@ for route, flags in [('direct', ['PROVIDER']), ('indirect', ['PROVIDER', 'INDIRE
 
 
 @pytest.fixture(scope='module')
-def typed_calls(tmp_path_factory):
-    work = tmp_path_factory.mktemp('typed-calls')
-    return build_contract_objects(work, 'typed_calls.bpf.c', CASES)
+def typed_calls(tmp_path_factory, pytestconfig):
+    return build_contract_objects(tmp_path_factory, pytestconfig, 'typed-calls',
+                                  'typed_calls.bpf.c', CASES)
 
 
 def typed_cases(typed_calls):
@@ -47,6 +48,10 @@ def typed_cases(typed_calls):
             relocations = {(symbols.get_symbol(rel['r_info_sym']).name, rel['r_info_type'])
                            for rel in elf.get_section_by_name('.relsyscall').iter_relocations()}
             assert (symbol, 1 if indirect else 10) in relocations, (name, relocations)
+            if 'READ_SOURCE' in flags or 'READONLY' in flags:
+                assert ('data', 1) in relocations, (name, relocations)
+                data, = symbols.get_symbol_by_name('data')
+                assert data['st_shndx'] == elf.get_section_index('.rodata'), name
     return cases
 
 
@@ -68,6 +73,9 @@ def test_typed_calls(request, tmp_path, typed_calls):
             assert sites in ([reason], [reason + ' <unresolved>']), (name, sites)
             continue
         assert not sites, (name, sites)
+        if 'READ_SOURCE' in flags:
+            assert any('R2=map_value(' in line and '.rodata' in line
+                       for line in log.splitlines()), (name, log[-1200:])
         if 'OVER' in flags:
             assert row['error'] == '-22' and 'invalid read from stack' in log, (name, row, log[-1200:])
         elif reason:
@@ -84,9 +92,9 @@ RESULT_ARGS = {
 
 
 @pytest.fixture(scope='module')
-def result_args(tmp_path_factory):
-    work = tmp_path_factory.mktemp('native-result-args')
-    return build_contract_objects(work, 'native_result_args.bpf.c', RESULT_ARGS)
+def result_args(tmp_path_factory, pytestconfig):
+    return build_contract_objects(tmp_path_factory, pytestconfig, 'native-result-args',
+                                  'native_result_args.bpf.c', RESULT_ARGS)
 
 
 def test_result_arg_objects(result_args):

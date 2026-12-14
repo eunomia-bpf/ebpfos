@@ -86,6 +86,24 @@ SEC("syscall") int policy_b2_held(void *ctx)
  console_unlock();
  return 0;
 }
+#elif CASE == 28 || CASE == 29
+/* Both entries guard the same read through an untrusted parent pointer. */
+struct task_struct {
+ struct task_struct *real_parent;
+ int pid;
+} __attribute__((preserve_access_index));
+
+#if CASE == 29
+__attribute__((btf_decl_tag(PARENT_READ_TAG)))
+#endif
+SEC("kprobe/finish_task_switch") int policy_read(void *ctx)
+{
+ struct task_struct *parent = bpf_get_current_task_btf()->real_parent;
+
+ if (!parent)
+  return 0;
+ return parent->pid;
+}
 #elif CASE == 21
 /* Walking real_parent outside RCU does not preserve the helper's trust. */
 struct task_struct {
@@ -208,6 +226,32 @@ SEC("syscall") int policy_rcu(void *ctx)
  bpf_rcu_read_unlock();
 #endif
  return 0;
+}
+#elif CASE >= 22 && CASE <= 24
+/* A packed parent link is an integer field even in a trusted node.
+ * Reading the color needs no additional pointer contract.
+ */
+struct rb_node {
+ unsigned long __rb_parent_color;
+} __attribute__((preserve_access_index));
+
+#if CASE == 24
+__attribute__((btf_decl_tag("caller-validated")))
+#endif
+SEC("component.s/node_color")
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
+int node_color(struct rb_node *node __arg_trusted)
+{
+ unsigned long link = node->__rb_parent_color;
+
+#if CASE != 22
+ struct rb_node *parent = (struct rb_node *)(link & ~3UL);
+
+ if (!parent)
+  return 0;
+ link = parent->__rb_parent_color;
+#endif
+ return link & 1;
 }
 #elif CASE == 18
 /* A declaration for a different field cannot authorize the pid write. */

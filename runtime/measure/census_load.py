@@ -162,15 +162,16 @@ def direct_load(lib, pid, raw, record, destination, level, log_bytes, cpu_second
             try:
                 if cpu_seconds:
                     resource.setrlimit(resource.RLIMIT_CPU,(cpu_seconds,cpu_seconds+1))
-                log = C.create_string_buffer(log_bytes)
-                attr.log_level,attr.log_size,attr.log_buf = level,log_bytes,C.addressof(log)
+                log = C.create_string_buffer(log_bytes) if log_bytes else None
+                attr.log_level,attr.log_size = level,log_bytes
+                attr.log_buf = C.addressof(log) if log is not None else 0
                 attr.log_true_size = 0
                 request = (C.c_ubyte*len(storage)).from_buffer(storage)
                 result = lib.syscall(321,5,C.byref(request),len(raw))  # BPF_PROG_LOAD
                 error = C.get_errno() if result < 0 else 0
                 if result >= 0:
                     os.close(result)
-                diagnostic = log.value.decode(errors='replace')
+                diagnostic = log.value.decode(errors='replace') if log is not None else ''
                 truncated = error == errno.ENOSPC or attr.log_true_size > log_bytes
                 record.update(syscall_executed=True,load_error=-error,
                     status='verified' if result >= 0 else 'rejected' if diagnostic and not truncated else 'incomplete',
@@ -197,6 +198,9 @@ def direct_load(lib, pid, raw, record, destination, level, log_bytes, cpu_second
 
 
 def trace_loads(command, plan, out, *, level=VERBOSE_FIXED_STATS, log_bytes=16<<20, cpu_seconds=60):
+    # BPF_PROG_LOAD requires both log_size and log_buf to be zero at level zero.
+    if level == 0:
+        log_bytes = 0
     lib = library()
     def ptrace(request,pid,address=0,data=0):
         result = lib.ptrace(request,pid,C.c_void_p(address),C.c_void_p(data))
