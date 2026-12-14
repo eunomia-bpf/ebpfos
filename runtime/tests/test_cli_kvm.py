@@ -50,8 +50,17 @@ def test_mcp_hello(request, tmp_path, monkeypatch):
     else:
         for name in ('syscall.c', 'catalog.json'):
             (tmp_path/name).symlink_to(hello/name)
-        launch += ('ebpfos component build syscall.c:__x64_sys_getpgid --catalog catalog.json '
-                   '--btf /sys/kernel/btf/vmlinux\n')
+        # A failed compile in a new directory still saves the row for the next edit.
+        target = 'syscall.c:__x64_sys_getpgid'
+        btf = '/sys/kernel/btf/vmlinux'
+        first = 'edits/first attempt/syscall.component'
+        build = dict(target=target, catalog='catalog.json', btf=btf, out=first,
+                     cflag=['-DHELLO_RESULT=UNDEFINED_RESULT'])
+        call = dict(jsonrpc='2.0', id=1, method='tools/call',
+                    params=dict(name='component_build', arguments=build))
+        launch += (f"echo '{json.dumps(call)}' | ebpfos mcp > /output/failed-build.json\n"
+                   f"test ! -e '{first}/version.o'\n"
+                   f"ebpfos component build {target} --catalog '{first}' --btf {btf}\n")
     legacy = case_option(request, '--legacy', flag=True)
     policies = ['livepatch'] if legacy else ['safe', 'livepatch']
     # Keep the same component active for another cgroup throughout the example.
@@ -94,6 +103,10 @@ ebpfos list > /output/remaining.json
     def read(name):
         return gzip.decompress((out/'vm'/(name+'.gz')).read_bytes()).decode()
 
+    if not component:
+        failure = json.loads(read('failed-build.json'))['result']
+        assert failure['isError'] and failure['structuredContent']['result'] is None
+        assert 'UNDEFINED_RESULT' in failure['structuredContent']['log']
     assert status == 0, [read(p.stem) for p in (out/'vm').glob('*.err.gz')]
     rows = [json.loads(line) for line in read('commands.jsonl').splitlines()]
     schemas = [tool['outputSchema'] for row in rows if row['request']['method'] == 'tools/list'

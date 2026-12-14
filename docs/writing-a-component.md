@@ -53,7 +53,9 @@ non-default matching bundle.
 
 The output directory holds the selected component description, intermediate
 compiler output, and `version.o`. Building a component does not publish it.
-Use a new output directory for another build.
+Use a new output directory for each build. For example, `--out edits/v2/change.component`
+creates missing parent directories after selecting the component. The same
+applies to MCP's `out` argument. An existing output directory is never reused.
 
 ### Retry a failed build
 
