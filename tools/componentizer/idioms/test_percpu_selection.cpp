@@ -205,6 +205,29 @@ int main(int argc,char **argv) {
       expect(isa<ConstantPointerNull>(test->getOperand(1)));
     } else expect(test->getOperand(0)==bits);
   }
+  // Visit the second cast first in block order. Only the checked path
+  // permits sharing. With a bypass, neither cast dominates the other.
+  for(bool bypass:{false,true}) {
+    auto *f=Function::Create(FunctionType::get(wide,{word},false),
+        GlobalValue::ExternalLinkage,"pointer_guard",module);
+    IRBuilder<> b(BasicBlock::Create(context,"entry",f));
+    auto *slot=b.CreateGEP(array,table,{b.getInt32(0),f->getArg(0)});
+    auto *bits=b.CreateAdd(b.CreateLoad(wide,slot),b.CreatePtrToInt(counter,wide));
+    auto *yes=BasicBlock::Create(context,"yes",f),*check=BasicBlock::Create(context,"check",f);
+    auto *no=BasicBlock::Create(context,"no",f);
+    if(bypass)b.CreateCondBr(b.CreateIsNull(f->getArg(0)),yes,check);
+    else b.CreateBr(check);
+    b.SetInsertPoint(check);
+    auto *guard=cast<ICmpInst>(b.CreateIsNull(b.CreateIntToPtr(bits,b.getPtrTy())));
+    b.CreateCondBr(guard,no,yes);
+    b.SetInsertPoint(no);b.CreateRet(b.getInt64(0));
+    b.SetInsertPoint(yes);
+    auto *load=b.CreateLoad(wide,b.CreateIntToPtr(bits,b.getPtrTy()));
+    b.CreateRet(load);
+    expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==(bypass ? 2:1));
+    auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
+    expect(isa<CallInst>(base) && displacement==16 && (guard->getOperand(0)==base)==!bypass);
+  }
   expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
 }

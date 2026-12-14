@@ -44,7 +44,11 @@ SEC("syscall") int joined(void *ctx)
 	if (request[1] < 0)
 		return -1;
 #endif
-#ifdef INTEGER_GUARD
+#ifdef POINTER_GUARD
+	volatile int *probe = (void *)address;
+	if (!probe || *probe < 0)
+		return -1;
+#elif defined(INTEGER_GUARD)
 	if (!address)
 		return -1;
 #endif
@@ -54,7 +58,7 @@ SEC("syscall") int joined(void *ctx)
 		return -1;
 #endif
 	volatile int *number = (void *)address;
-#if defined(UNCHECKED) || defined(INTEGER_GUARD)
+#if defined(UNCHECKED) || defined(INTEGER_GUARD) || defined(POINTER_GUARD)
 	return *number;
 #else
 	return number ? *number : -1;

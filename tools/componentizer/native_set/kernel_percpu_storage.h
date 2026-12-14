@@ -11,7 +11,7 @@
 #include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos::native_set {
-// Keep an integer zero test and every cast of the same address on one
+// Keep pointer and integer zero tests of the same address on one
 // helper result. A second selection would need its own null check.
 inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
   using namespace llvm;
@@ -30,20 +30,23 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
         !match(cmp->getOperand(1-use.getOperandNo()),m_Zero()))return;
     guard=cmp;
   }
-  if(!guard)return;
+  if(!guard && peers.empty())return;
 
-  // Use the earlier of the cast and the comparison. Neither can cover
-  // the other if control can bypass it.
+  // A pointer guard is already a use of one of the casts. Choose an
+  // existing evaluation that dominates all others, independent of block
+  // order. Never speculate a selection onto a bypass path.
   DominatorTree dom(*address->getFunction());
-  Instruction *point=guard;
-  if(dom.dominates(address,guard))point=address;
-  if((point==guard && !dom.dominates(guard,address)) ||
-      any_of(peers,[&](auto *peer){return !dom.dominates(point,peer);}))return;
-  if(point==guard)address->moveBefore(guard);
+  Instruction *point=address;
+  for(auto *user:sum->users())
+    if(dom.dominates(cast<Instruction>(user),point))point=cast<Instruction>(user);
+  for(auto *user:sum->users())
+    if(point!=user && !dom.dominates(point,cast<Instruction>(user)))return;
+  if(point!=address)address->moveBefore(point);
   for(auto *peer:peers) {
     peer->replaceAllUsesWith(address);
     peer->eraseFromParent();
   }
+  if(!guard)return;
   IRBuilder<> test(guard);
   guard->replaceAllUsesWith(test.CreateICmp(guard->getPredicate(),address,
       Constant::getNullValue(address->getType())));

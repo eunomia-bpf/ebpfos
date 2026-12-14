@@ -12,8 +12,9 @@ int main(int argc, char **argv)
  if (argc != 4) return 2;
  bool load_only = !std::strcmp(argv[3], "unchecked") || !std::strcmp(argv[3], "bounded");
  bool shifted = !std::strcmp(argv[3], "shifted") || !std::strcmp(argv[3], "extended");
- bool integer = !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed");
- bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined") || integer;
+ bool checked = !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed") ||
+                !std::strcmp(argv[3], "pointer");
+ bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined") || checked;
  unsigned errors = 0;
  std::puts("route,load_rc,comparisons,failures,null_returns");
  for (const char *name : {"existing", "selected", "merged", "joined"}) {
@@ -27,7 +28,7 @@ int main(int argc, char **argv)
    if (match) selected = program;
   }
   if (!selected) return 4;
-  if (integer && bpf_program__set_safety_policy(selected, BPF_POLICY_SAFE)) return 10;
+  if (checked && bpf_program__set_safety_policy(selected, BPF_POLICY_SAFE)) return 10;
   std::vector<char> log(1 << 20);
   bpf_program__set_log_buf(selected, log.data(), log.size());
   bpf_program__set_log_level(selected, 2);
@@ -51,7 +52,7 @@ int main(int argc, char **argv)
    unsigned size = sizeof(info);
    if (bpf_prog_get_info_by_fd(bpf_program__fd(selected), &info, &size) ||
        !info.jited_prog_len || info.jited_prog_len > code.size()) return 8;
-   if (integer && info.safety_policy != BPF_POLICY_SAFE) return 11;
+   if (checked && info.safety_policy != BPF_POLICY_SAFE) return 11;
    path = std::string(argv[2]) + "/" + name + ".jit";
    output = std::fopen(path.c_str(), "wb");
    if (!output) return 9;
