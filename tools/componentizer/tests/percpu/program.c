@@ -39,12 +39,32 @@ SEC("syscall") int joined(void *ctx)
 #endif
 	unsigned long offset = __per_cpu_offset[index];
 	unsigned long address = (unsigned long)&cpu_number + offset;
-#ifdef INTEGER_GUARD
+#ifdef DELAYED_GUARD
+	/* A separate source access can precede the address test. */
+	if (request[1] < 0)
+		return -1;
+#endif
+#ifdef POINTER_GUARD
+	volatile int *probe = (void *)address;
+	if (!probe || *probe < 0)
+		return -1;
+#elif defined(INTEGER_GUARD)
+#ifndef DELAYED_GUARD
+	/* Both branches test the address word after the pointer cast. */
+	volatile int *first = (void *)address;
+	if (request[1])
+		return address ? *first : -1;
+#endif
 	if (!address)
 		return -1;
 #endif
+#ifdef DELAYED_GUARD
+	/* Both volatile reads use the same checked address. */
+	if (*(volatile int *)address < 0)
+		return -1;
+#endif
 	volatile int *number = (void *)address;
-#if defined(UNCHECKED) || defined(INTEGER_GUARD)
+#if defined(UNCHECKED) || defined(INTEGER_GUARD) || defined(POINTER_GUARD)
 	return *number;
 #else
 	return number ? *number : -1;

@@ -5,11 +5,55 @@
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
 #include "../idioms/percpu_pointer_type.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos::native_set {
+// Keep pointer and integer zero tests of the same address on one
+// helper result. A second selection would need its own null check.
+inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
+  using namespace llvm;
+  using namespace llvm::PatternMatch;
+  auto *sum=address->getOperand(0);
+  if(sum->hasOneUse())return;
+  SmallVector<ICmpInst *,2> guards;
+  SmallVector<IntToPtrInst *,4> peers;
+  for(Use &use:sum->uses()) {
+    if(auto *peer=dyn_cast<IntToPtrInst>(use.getUser())) {
+      if(peer->getType()!=address->getType())return;
+      if(peer!=address)peers.push_back(peer);
+      continue;
+    }
+    auto *cmp=dyn_cast<ICmpInst>(use.getUser());
+    if(!cmp || !cmp->isEquality() ||
+        !match(cmp->getOperand(1-use.getOperandNo()),m_Zero()))return;
+    guards.push_back(cmp);
+  }
+
+  // A pointer guard is already a use of one of the casts. Choose an
+  // existing evaluation that dominates all others, independent of block
+  // order. Never speculate a selection onto a bypass path.
+  DominatorTree dom(*address->getFunction());
+  Instruction *point=address;
+  for(auto *user:sum->users())
+    if(dom.dominates(cast<Instruction>(user),point))point=cast<Instruction>(user);
+  for(auto *user:sum->users())
+    if(point!=user && !dom.dominates(point,cast<Instruction>(user)))return;
+  if(point!=address)address->moveBefore(point);
+  for(auto *peer:peers) {
+    peer->replaceAllUsesWith(address);
+    peer->eraseFromParent();
+  }
+  for(auto *guard:guards) {
+    IRBuilder<> test(guard);
+    guard->replaceAllUsesWith(test.CreateICmp(guard->getPredicate(),address,
+        Constant::getNullValue(address->getType())));
+    guard->eraseFromParent();
+  }
+}
+
 // Select the same original CPU instance as Linux's offset-array expression.
 // The source array must already be bound to immutable native storage. Neither
 // its numeric contents nor a cast can manufacture the selected capability.
@@ -58,23 +102,7 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
       // pointer provenance and per-CPU lifetime remain verifier obligations.
       root=loaded;
     } else continue;
-    // The source can test the address word before casting it on the
-    // nonzero edge. Bind that test and the cast to one selection. Leave
-    // arithmetic, comparisons to other addresses and shared sums alone.
-    auto *sum=cast<Instruction>(address->getOperand(0));
-    if(sum->hasNUses(2)) {
-      using namespace llvm::PatternMatch;
-      auto *cmp=sum->getNextNonDebugInstruction();
-      ICmpInst::Predicate predicate;
-      if(match(cmp,m_c_ICmp(predicate,m_Specific(sum),m_Zero())) &&
-          ICmpInst::isEquality(predicate)) {
-        address->moveBefore(cmp);
-        IRBuilder<> test(cmp);
-        cmp->replaceAllUsesWith(test.CreateICmp(predicate,address,
-            Constant::getNullValue(address->getType())));
-        cmp->eraseFromParent();
-      }
-    }
+    shareCpuAddressTest(address);
     IRBuilder<> builder(address);builder.SetCurrentDebugLocation(address->getDebugLoc());
     auto *signature=FunctionType::get(builder.getPtrTy(),{builder.getPtrTy(),builder.getInt32Ty()},false);
     auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(153),PointerType::getUnqual(signature));
