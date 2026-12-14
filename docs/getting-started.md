@@ -1,11 +1,13 @@
 # Getting started
 
-You need an x86-64 Linux host, Python 3.12 or newer, QEMU, and permission to
-use `/dev/kvm`. Use the pinned eBPFOS kernel and component inputs together.
+Use the [quick start](../README.md#quick-start) to check the host
+dependencies and clone the repository through the `git sparse-checkout`
+step. That checkout is enough when you have a matching prebuilt kernel
+and component library.
 
 ## Install the command
 
-Follow the [light source checkout](../README.md#build-from-source), then:
+In the repository root, install the command in a virtual environment.
 
 ```sh
 python3 -m venv .venv
@@ -40,12 +42,16 @@ For a single boot with the installed host command, run
 `ebpfos --bundle "$BUNDLE" vm --current-cli` from your component folder.
 This supplies the host's Python sources for `runtime`, `tools` and
 `elftools` together on a separate guest import path. The release's
-compiler, native library and BTF remain in use. An older library still
-cannot provide newer publication policies.
+compiler, native library and BTF remain in use. The VM makes the bundled
+compiler's built-in headers available for guest builds, including
+`<stdbool.h>` in [pg-wakeup](../examples/pg-wakeup/README.md).
+An older library still cannot provide newer publication policies.
 
-Use `--kernel-image "$BZIMAGE"` in place of `--image` to boot a prebuilt
-kernel with that userspace. Supply matching build inputs and a compatible
-library before publishing. The kernel option alone does not replace them.
+Use `--kernel-image "$IMAGE"` in place of `--image` to boot a prebuilt
+kernel with that userspace. Add `--library "$LIBRARY"` to replace
+`/usr/share/ebpfos/libcomponent.so` for this boot. Both the CLI and MCP
+use that library by default. The downloaded bundle stays unchanged.
+The guest compiler still needs the matching catalog and BTF.
 
 Read [writing a component](writing-a-component.md) for preparation and
 [scopes and rollback](scopes-and-rollback.md) for selecting a test process.
@@ -55,6 +61,45 @@ On a matching guest with policy support, `ebpfos publish change.component
 --scope pid --pid PID --safe` selects the same policy as `--policy safe`.
 Replace `PID` with the test process ID. Use one policy option per command.
 `--livepatch` and `--policy livepatch` select the default behavior.
+
+## Run hello with safe publication
+
+Start in the repository root with the current command installed. Set
+`BUNDLE` to the fetched release directory, `IMAGE` to a prebuilt x86-64
+eBPFOS kernel with safe policy support and `LIBRARY` to its matching
+`libcomponent.so`. Use absolute paths. The v0.1.0 release supplies the
+guest compiler and userspace. Its original kernel and library predate
+safe publication.
+
+If you only have the kernel image, use its matching source revision.
+Follow the [source checkout](../README.md#build-from-source) through
+the submodule step, install the [build dependencies](../CONTRIBUTING.md#test-your-change)
+and run this from the repository root to build just the library.
+
+```sh
+LIBRARY=$(python3 -m tools.toolchain libcomponent.so)
+```
+
+The guest builds the example in a temporary directory using the running
+kernel's BTF. A previous host build can stay in place.
+
+```sh
+OUT=$(mktemp -d)
+(
+  cd examples/hello || exit 1
+  ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" \
+    --library "$LIBRARY" --out "$OUT" --command 'set -e
+cd "$(mktemp -d)"
+ebpfos component build /workspace/syscall.c:__x64_sys_getpgid --catalog /workspace/catalog.json --btf /sys/kernel/btf/vmlinux
+python3 /workspace/run.py --mcp safe'
+)
+gzip -dc "$OUT/vm/commands.jsonl.gz"
+```
+
+Look for `63001` inside the selected cgroup and an unchanged peer.
+Both should return to their original values after rollback. The command
+log contains the MCP publication ID, entry tier, live list and rollback
+reply. A policy error calls for checking the image and library pair.
 
 ## Check what happened
 
@@ -90,10 +135,16 @@ For example, send these arguments to `publish` inside a matching guest:
 The optional `policy` matches `publish --policy` and defaults to `livepatch`.
 An older bundle without policy support rejects `safe`. On success,
 `structuredContent.result` contains the component, scope, selected PID or
-cgroup, policy and publication ID. Pass its `rollback` object unchanged as
-the arguments to `rollback`. For example, an ID of `abc` gives
-`{"publication":"abc"}`. Omitting the ID selects the latest publication.
-An explicit null or empty ID is an error.
+cgroup, policy and publication ID. Pass its `rollback` object unchanged to
+`list`, then to `rollback`, and finally to `list` again. For example,
+`{"publication":"abc"}` selects just that ID. Expect one link before
+rollback and an empty array afterwards, even if another scope still uses
+the same component.
+
+The CLI equivalents are `ebpfos list --publication abc` and
+`ebpfos rollback abc`. Replace `abc` with your ID. Without an ID, `list`
+returns all publications and `rollback` selects the latest one in the state
+directory. An explicit null or empty MCP publication ID is an error.
 
 `tier` reports what the kernel loaded for the entry programs, independently
 of policy. It is `verified`, `trusted`, `native`, `mixed` for different tiers,
