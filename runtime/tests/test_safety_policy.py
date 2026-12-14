@@ -109,6 +109,18 @@ def test_policy_fixture_controls(tmp_path):
         obj = ELF(files[name+'.o'], machine=247)
         return {section.name: section.data for section in obj.sections}
 
+    read = sections('readonly_load')
+    denied = sections('readonly_store')
+    writable = sections('writable_store')
+    assert read['syscall'] == denied['syscall'] == writable['syscall']
+    assert read['syscall'][::8].count(0x85) == 1
+    assert denied['.text'] == writable['.text']
+    assert 0x79 in read['.text'][::8] and 0x7b not in read['.text'][::8]
+    assert 0x7b in denied['.text'][::8]
+    for obj, readonly in ((read, True), (denied, True), (writable, False)):
+        assert b'arg:nonnull\0' in obj['.BTF']
+        assert (b'arg:readonly\0' in obj['.BTF']) == readonly
+
     tagged = sections('b1_wrapper_tagged')
     untagged = sections('b1_wrapper_untagged')
     assert tagged['.text'] and tagged['.text'] == untagged['.text']
