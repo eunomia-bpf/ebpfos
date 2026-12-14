@@ -5,8 +5,17 @@
 #include <bpf/bpf_tracing.h>
 
 struct sock;
+struct ack_sample;
+#ifdef SECOND
+#define INPUTS struct sock *sk, SECOND arg
+#define ARGS sk, arg
+#else
+#define INPUTS struct sock *sk
+#define ARGS sk
+#endif
+
 struct tcp_congestion_ops {
-	RESULT (*SLOT)(struct sock *);
+	RESULT (*SLOT)(INPUTS);
 #ifdef RECOVERY
 	__u32 (*undo_cwnd)(struct sock *);
 	void (*cong_avoid)(struct sock *, __u32, __u32);
@@ -14,12 +23,12 @@ struct tcp_congestion_ops {
 #endif
 };
 
-extern RESULT READER(struct sock *);
+extern RESULT READER(INPUTS);
 
 SEC("struct_ops")
-RESULT BPF_PROG(read_socket, struct sock *sk)
+RESULT BPF_PROG(read_socket, INPUTS)
 {
-	return READER(sk);
+	return READER(ARGS);
 }
 
 #ifdef RECOVERY

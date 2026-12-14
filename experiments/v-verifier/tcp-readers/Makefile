@@ -26,6 +26,7 @@ all: $(unit)/$(name).o $(if $(growth),$(lib)/bin/tcp-recovery)
 # subsystem context. Do not call the exported native functions as kfuncs.
 $(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callbacks.py $(backend)
 	clang-18 -target bpf -O2 -g -fshort-wchar $(includes) -DSLOT=$(slot) -DREADER=$(body) -DRESULT=$(result) \
+		$(if $(second),'-DSECOND=$(second)') \
 		$(if $(undo),-DRECOVERY) $(if $(growth),-DGROWTH) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
 	llvm-link-18 --only-needed $(@D)/$(name)-slot.bc $(inputs) -o $(@D)/$(name).bc
 	opt-18 -passes=forceattrs,internalize,always-inline,globaldce,verify \
