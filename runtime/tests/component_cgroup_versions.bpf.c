@@ -8,8 +8,13 @@
 #ifndef SECOND
 #define SECOND 63002
 #endif
-__attribute__((__noinline__,optnone)) long __x64_sys_getpgid(unsigned long frame) { return FIRST; }
-__attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return SECOND; }
+#ifdef NESTED
+static __attribute__((__noinline__,optnone)) long nested(long value) { return value; }
+#else
+#define nested(value) (value)
+#endif
+__attribute__((__noinline__,optnone)) long __x64_sys_getpgid(unsigned long frame) { return nested(FIRST); }
+__attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return nested(SECOND); }
 SEC("component/__x64_sys_getpgid") int load_pgid(unsigned long *context) { return __x64_sys_getpgid(0); }
 SEC("component/__x64_sys_getsid") int load_sid(unsigned long *context) { return __x64_sys_getsid(0); }
 #ifdef DISCOVER_COMPONENT

@@ -9,6 +9,7 @@ import subprocess
 import pytest
 
 from tests.toolchain import ROOT, libbpf
+from runtime.tests.test_safety_policy import boundary_driver
 from tools.kvm_guest import guest
 from tools.common import run_logged
 
@@ -25,6 +26,34 @@ CASES = {
     'b3_allowlisted_write': (8, '1', '1'),
     'b3_livepatch_write': (9, '0', '1'),
 }
+
+
+@pytest.mark.guest
+def test_safe_component_boundary(request, tmp_path):
+    output = request.config.getoption('--guest-results')/'safe-boundary'
+    output.mkdir(parents=True, exist_ok=True)
+    driver = boundary_driver(tmp_path)
+    obj = tmp_path/'version.o'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-DNESTED',
+                    '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+                    '-I/usr/include/x86_64-linux-gnu', '-c',
+                    ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
+    launch = 'set -e\n'
+    for name, args in [('missing', 'safe 2'), ('closed', 'safe 3'), ('compat', 'livepatch 2')]:
+        launch += f'/boundary {args} /output/{name}-logs > /output/{name} 2> /output/{name}.err\n'
+    guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
+          {'boundary': driver, 'version.o': obj}, launch, 'calls', timeout_seconds=240,
+          retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output/'calls'/(name+'.gz')).read_bytes()).decode()
+
+    missing = read('missing')
+    assert 'load=-13' in missing and 'published=' not in missing, (missing, read('missing.err'))
+    for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
+        assert f'verified -> unlisted: {caller} -> nested' in missing, missing
+    for name in ('closed', 'compat'):
+        assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 
 
 @pytest.mark.guest
