@@ -3,18 +3,9 @@
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>
 
-#pragma clang attribute push(__attribute__((preserve_access_index)), apply_to = record)
 struct inode;
 struct file;
-struct dentry { struct inode *d_inode; };
-struct path { struct dentry *dentry; };
-struct fs_struct { struct path root; };
-struct mm_struct { struct file *exe_file; };
-struct task_struct {
-	struct fs_struct *fs;
-	struct mm_struct *mm;
-};
-#pragma clang attribute pop
+struct dentry;
 
 extern struct dentry *dget_parent(struct dentry *) __ksym;
 extern void dput(struct dentry *) __ksym;
@@ -29,43 +20,48 @@ static __noinline void child(struct dentry *d)
 #ifdef LEAK
 	dget_parent(d);
 #else
-	dput(dget_parent(d));
+	struct dentry *parent = dget_parent(d);
+
+	if (parent)
+		dput(parent);
 #endif
 }
 #endif
 
-SEC("syscall") int native_refs(void *ctx)
-{
-	struct task_struct *task = bpf_get_current_task_btf();
-
+/* Start from the kernel's typed arguments. Walking current->fs or
+ * current->mm would yield an untrusted pointer before the first call.
+ */
 #ifdef FILE_REF
-	struct mm_struct *mm = task->mm;
-	struct file *file;
-
-	if (!mm || !(file = mm->exe_file))
-		return 0;
-	fput(get_file(file));
+SEC("tp_btf/file_check_and_advance_wb_err")
+#elif defined(INODE)
+SEC("tp_btf/writeback_dirty_inode")
 #else
-	struct fs_struct *fs = task->fs;
-	struct dentry *d;
+SEC("tp_btf/ext4_unlink_exit")
+#endif
+int native_refs(__u64 *ctx)
+{
+#ifdef FILE_REF
+	struct file *file = get_file((struct file *)ctx[0]);
 
-	if (!fs || !(d = fs->root.dentry))
-		return 0;
-#ifdef INODE
-	struct inode *inode = d->d_inode;
+	if (file)
+		fput(file);
+#elif defined(INODE)
+	struct inode *inode = igrab((struct inode *)ctx[0]);
 
-	if (!inode)
-		return 0;
-	inode = igrab(inode);
 	if (inode)
 		iput(inode);
-#elif defined(NESTED)
+#else
+	struct dentry *d = (struct dentry *)ctx[0];
+
+#ifdef NESTED
 	child(d);
 #elif defined(UNMATCHED)
 	dput(d);
 #else
 	struct dentry *parent = dget_parent(d);
 
+	if (!parent)
+		return 0;
 #ifdef CONDITIONAL
 	if (bpf_get_prandom_u32() & 1)
 		return 0;
@@ -79,7 +75,8 @@ SEC("syscall") int native_refs(void *ctx)
 
 	dput(parent);
 #ifndef PARTIAL
-	dput(second);
+	if (second)
+		dput(second);
 #endif
 #elif !defined(LEAK)
 	dput(parent);

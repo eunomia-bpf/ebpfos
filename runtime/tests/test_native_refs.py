@@ -52,9 +52,11 @@ def test_native_ref_objects(native_refs):
         with native_refs[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             symbols = elf.get_section_by_name('.symtab')
-            section = '.text' if 'NESTED' in flags else 'syscall'
+            event = {'inode': 'writeback_dirty_inode', 'file': 'file_check_and_advance_wb_err'}
+            program = 'tp_btf/' + event.get(name, 'ext4_unlink_exit')
+            section = '.text' if 'NESTED' in flags else program
             if 'NESTED' in flags:
-                entry = elf.get_section_by_name('.relsyscall')
+                entry = elf.get_section_by_name('.rel' + program)
                 assert any(rel['r_info_type'] == 10 and
                            symbols.get_symbol(rel['r_info_sym'])['st_shndx'] == elf.get_section_index('.text')
                            for rel in entry.iter_relocations()), name
@@ -62,7 +64,7 @@ def test_native_ref_objects(native_refs):
             calls = [(rel['r_offset'], symbols.get_symbol(rel['r_info_sym']).name)
                      for rel in rels.iter_relocations() if rel['r_info_type'] == 10]
             assert [symbol for _, symbol in calls] == expected, (name, calls)
-            if name in ('inode', 'conditional'):
+            if name in ('parent', 'inode', 'file', 'nested-pair', 'conditional'):
                 code = elf.get_section_by_name(section).data()[calls[0][0]+8:calls[1][0]]
                 assert any(op in (0x15, 0x55) and imm == 0
                            for op, _, _, imm in struct.iter_unpack('<BBhi', code)), name
@@ -76,7 +78,7 @@ def test_native_refs(request, tmp_path, native_refs):
     launch = 'set -e\n'
     for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
         prefix = f'/output/{policy}'
-        launch += f'/driver {flag} --sleepable {objects} > {prefix}.csv 2> {prefix}.log\n'
+        launch += f'/driver {flag} {objects} > {prefix}.csv 2> {prefix}.log\n'
         for index, name in enumerate(CASES):
             launch += f'mv /output/control-{index}.verifier {prefix}-{name}.verifier\n'
     guest(tmp_path/'guest', output, image, {**native_refs, 'driver': driver}, launch,
