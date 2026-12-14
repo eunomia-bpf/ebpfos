@@ -48,6 +48,35 @@ def write_samples(data, timings):
         (data/(key+'.gz')).write_bytes(gzip.compress(text.encode()))
 
 
+def test_image_preflight(tmp_path, monkeypatch, capsys):
+    base, out = tmp_path/'base', tmp_path/'new'
+    write_samples(base/'latency', [1] * (bench.WARMUP + bench.ROUNDS))
+    config = dict(scope='cgroup', cpus=4, memory_mib=2048, rounds=bench.ROUNDS,
+                  warmup=bench.WARMUP, calls=bench.CALLS)
+    prepared = []
+    monkeypatch.setattr(bench, 'prepare', prepared.append)
+    monkeypatch.setattr(bench, 'guest', lambda *a, **kw: pytest.fail('unexpected guest boot'))
+
+    def invoke(output, *options):
+        monkeypatch.setattr(sys, 'argv', ['pr_latency', '--image', __file__, '--output',
+                                         str(output), '--baseline', str(base), *options])
+        bench.main()
+
+    (base/'run.json').write_text(json.dumps(dict(config=config)))
+    for options in [('--prepare-only',), ()]:
+        with pytest.raises(SystemExit):
+            invoke(base, *options)
+        assert '--output' in capsys.readouterr().err
+    (base/'run.json').write_text(json.dumps(dict(config=dict(config, calls=bench.CALLS // 2))))
+    for options in [('--prepare-only',), ()]:
+        with pytest.raises(ValueError, match='calls'):
+            invoke(out, *options)
+    assert not prepared and not out.exists()
+    (base/'run.json').write_text(json.dumps(dict(config=config)))
+    invoke(out, '--prepare-only')
+    assert len(prepared) == 1 and not out.exists()
+
+
 def test_replay(tmp_path, monkeypatch, capsys):
     def recorded(name, value):
         root = tmp_path/name
