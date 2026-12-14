@@ -13,6 +13,64 @@ from tools.kvm_guest import case_option
 from tools.release.bundle import prepare_assets, rootfs, manifest
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.guest
+def test_mcp_hello(request, tmp_path):
+    """Run with the release or a prebuilt kernel and its matching component library."""
+    from runtime.cli import Bundle, SETUP
+    from tools.kvm_guest import guest
+
+    path = case_option(request, '--bundle', type=Path)
+    component = case_option(request, '--component', type=Path)
+    if not path or not component:
+        pytest.skip('supply --bundle and a built hello --component through --guest-config')
+    bundle = Bundle(path)
+    out = request.config.getoption('--guest-results')
+    out.mkdir(parents=True, exist_ok=True)
+    files = {'usr/lib/ebpfos/'+name: ROOT/name
+             for name in ('runtime/cli.py', 'runtime/link/component_version.py')}
+    files['workspace/run.py'] = ROOT/'examples/hello/run.py'
+    image = request.config.getoption('--kernel-image') or bundle.path('aot')
+    library = case_option(request, '--library', type=Path)
+    if library:
+        files['usr/share/ebpfos/libcomponent.so'] = library
+    launch = SETUP+'set -e\n'
+    for name in ('component.json', 'version.o'):
+        files['workspace/syscall.component/'+name] = component/name
+    legacy = case_option(request, '--legacy', flag=True)
+    policies = ['livepatch'] if legacy else ['safe', 'livepatch']
+    for policy in policies:
+        launch += f'python3 run.py --mcp {policy} > /output/{policy}.json 2> /output/{policy}.err\n'
+    if legacy:
+        # Request safe explicitly even on releases predating the policy interface.
+        call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='publish',
+                    arguments=dict(component='syscall.component', scope='pid', pid=1, policy='safe')))
+        launch += f"echo '{json.dumps(call)}' | ebpfos mcp > /output/refusal.json\n"
+    guest(tmp_path, out, image, files, launch, 'hello', rootfs=bundle.path('rootfs'),
+          timeout_seconds=180, export_transport='ram')
+
+    def read(name):
+        return gzip.decompress((out/'hello'/(name+'.gz')).read_bytes()).decode()
+
+    assert int(read('launch.rc')) == 0, [read(p.stem) for p in (out/'hello').glob('*.err.gz')]
+    rows = [json.loads(line) for line in read('commands.jsonl').splitlines()]
+    publications = [row['reply']['result']['structuredContent']['result']
+                    for row in rows if row['request']['params'].get('name') == 'publish']
+    assert [record['policy'] for record in publications] == policies
+    for record in publications:
+        assert record['tier'] == (None if legacy else 'verified')
+    for policy in policies:
+        data = json.loads(read(policy+'.json'))
+        assert data == json.loads(read(policy+'/scopes.json'))
+        assert data['publications'] == data['rollbacks'] == 1
+        assert data['observations'][1]['inside'] == 63001
+    if legacy:
+        refusal = json.loads(read('refusal.json'))['result']
+        assert refusal['isError'] and refusal['structuredContent']['result'] is None
+        assert 'predates the safety-policy profiles' in refusal['structuredContent']['log']
+
+
 SOURCE = '''struct pt_regs;
 __attribute__((noinline)) long __x64_sys_getpgid(const struct pt_regs *frame)
 {
@@ -98,6 +156,30 @@ finally:
 '''
 
 
+@pytest.mark.guest
+def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
+    """Use the host command and ELF reader with the guest's bundled compiler."""
+    from runtime.cli import main
+
+    bundle = case_option(request, '--bundle', type=Path)
+    if not bundle:
+        pytest.skip('supply --bundle through --guest-config')
+    out = request.config.getoption('--guest-results').resolve()
+    args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--out', str(out)]
+    image = request.config.getoption('--kernel-image')
+    if image:
+        args.extend(['--kernel-image', str(image.resolve())])
+    for name in ('syscall.c', 'catalog.json'):
+        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    monkeypatch.chdir(tmp_path)
+    call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
+                arguments=dict(target='syscall.c:__x64_sys_getpgid', catalog='catalog.json')))
+    command = f"echo '{json.dumps(call)}' | ebpfos mcp && test -s syscall.component/version.o"
+    assert main([*args, '--command', command]) == 0
+    reply = json.loads(gzip.decompress((out/'vm/stdout.gz').read_bytes()))
+    assert reply['result']['structuredContent']['result']['id'] == 'function:__x64_sys_getpgid'
+
+
 def prepare(work):
     """Host preflight uses the shipped producer and installed console entry."""
     work.mkdir()
@@ -128,6 +210,34 @@ def prepare(work):
             check=True,stdout=log,stderr=subprocess.STDOUT)
     (work/'prepared.json').write_text(json.dumps(dict(console=str(console),sdk=str(sdk),case=str(case),install=str(install)))+'\n')
     print(json.dumps(dict(host_builds=1,image_builds=0,prepared=str(work))))
+
+
+@pytest.mark.guest
+def test_saved_selection_hello(request, tmp_path, monkeypatch):
+    """Rebuild on the host from one row and run the new object in the matching release."""
+    from runtime.cli import Bundle, main
+
+    bundle = case_option(request, '--bundle', type=Path)
+    previous = case_option(request, '--component', type=Path)
+    if not bundle or not previous:
+        pytest.skip('supply --bundle and a previous hello --component through --guest-config')
+    bundle = Bundle(bundle)
+    out = request.config.getoption('--guest-results').resolve()
+    selection = tmp_path/'previous'
+    selection.mkdir()
+    (selection/'component.json').symlink_to((previous/'component.json').resolve())
+    for name in ('syscall.c', 'run.py'):
+        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    monkeypatch.chdir(tmp_path)
+    cli = ['--bundle', str(bundle.root)]
+    assert main([*cli, 'component', 'build', 'syscall.c:__x64_sys_getpgid', '--catalog', 'previous',
+                 '--btf', str(bundle.path('btf')), '--out', 'syscall.component']) == 0
+    assert json.loads(Path('syscall.component/component.json').read_text()) == json.loads(
+        (selection/'component.json').read_text())
+    assert main([*cli, 'vm', '--out', str(out), '--command', 'python3 run.py']) == 0
+    data = json.loads(gzip.decompress((out/'vm/scopes.json.gz').read_bytes()))
+    assert data['publications'] == data['rollbacks'] == 1
+    assert data['observations'][1]['inside'] == 63001
 
 
 @pytest.mark.guest
