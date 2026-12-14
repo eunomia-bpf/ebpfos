@@ -4,12 +4,16 @@ import gzip
 import io
 import json
 from pathlib import Path
+import struct
 import subprocess
 
 import pytest
 
 from runtime.tests.fixtures.safety_policy import build_fixtures, profile_inputs, run_profiles
-from tests.toolchain import ROOT, libbpf
+from tests.toolchain import ROOT
+from runtime.link.component_version import build_library
+from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
+from tools.eval.workloads.applications import python_runtime_files, runtime_dependencies
 from tools.kvm_guest import guest
 
 # Keep unconditional and conditional lock leaks together. This group can run
@@ -65,57 +69,81 @@ def test_safety_policy_regressions(request, tmp_path):
                           rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
 
 
+# Each pair differs only in its loop declaration. Neither field grant
+# supplies a progress guarantee for the polling loop.
+LOOPS = {
+    'protocol': (0, 1),
+    'plain': (0, 0),
+    'bounded-tagged': (6, 1),
+    'bounded': (6, 0),
+}
+
+
 def check_write_grants(tmp_path, image, output, files, includes, run):
     # Same image, same tagged object, with a boot-only grant in a load-only guest.
     controls = build_write_controls(tmp_path, includes, run)
     controls.update({name: files[name] for name in ('driver', 'b3_allowlisted_write.o',
                                                    'b3_plain_write.o')})
-    launch = ('set -e\n/driver --safe /b3_allowlisted_write.o /b3_plain_write.o '
-              '/other-owner.o /protocol.o /walked.o > /output/safe.csv 2> /output/safe.log\n'
-              'mv /output/control-0.verifier /output/requested.verifier\n'
-              'mv /output/control-1.verifier /output/plain.verifier\n'
-              '/driver /protocol.o /walked.o > /output/livepatch.csv 2> /output/livepatch.log\n')
+    shared = ['walked', *LOOPS]
+    safe = ['b3_allowlisted_write', 'b3_plain_write', 'other-owner', *shared]
+    launch = 'set -e\n'
+    for policy, flag, names in [('safe', '--safe', safe), ('livepatch', '', shared)]:
+        objects = ' '.join(f'/{name}.o' for name in names)
+        launch += f'/driver {flag} {objects} > /output/{policy}.csv 2> /output/{policy}.log\n'
+        for index, name in enumerate(names):
+            launch += f'mv /output/control-{index}.verifier /output/{policy}-{name}.verifier\n'
     # A nonempty policy for a different member must not authorize pid.
     for label, field in [('other-field', 'tgid'), ('operator', 'pid')]:
         guest(tmp_path/'guest', output, Path(image).resolve(), controls, launch, label,
               kernel_args=f'ebpfos_safe_writes=task_struct.{field}', timeout_seconds=120,
               retire_staging=True)
-    check_operator_loads(output/'operator', '1')
-    check_operator_loads(output/'other-field', '0')
+    check_operator_loads(output/'operator', granted=True)
+    check_operator_loads(output/'other-field', granted=False)
 
 
-def check_operator_loads(directory, expected):
+def check_operator_loads(directory, *, granted):
     def read(name):
         return gzip.decompress((directory/(name+'.gz')).read_bytes()).decode()
 
+    def check_rows(policy, errors):
+        rows = csv.DictReader(io.StringIO(read(policy+'.csv')))
+        assert [(r['object'], r['loaded'], r['error'], r['runs']) for r in rows] == [
+            (f'/{name}.o', '0' if error else '1', str(error), '0')
+            for name, error in errors.items()]
+
     assert read('launch.rc').strip() == '0', read('safe.log')
-    data = list(csv.DictReader(io.StringIO(read('safe.csv'))))
-    assert [(r['object'], r['loaded'], r['runs']) for r in data] == [
-        ('/b3_allowlisted_write.o', expected, '0'), ('/b3_plain_write.o', '0', '0'),
-        ('/other-owner.o', '0', '0'), ('/protocol.o', '0', '0'), ('/walked.o', '0', '0')]
-    assert data[-1]['error'] == '-13'
-    assert 'untrusted_ptr_' in read('control-4.verifier')
-    denied = ['plain.verifier', 'control-2.verifier', 'control-4.verifier']
-    if expected == '0':
-        denied.append('requested.verifier')
+    check_rows('safe', {
+        'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
+        'other-owner': -13, 'walked': -13, 'protocol': -22, 'plain': -22,
+        'bounded-tagged': 0, 'bounded': 0,
+    })
+    check_rows('livepatch', dict.fromkeys(['walked', *LOOPS], 0))
+    assert 'untrusted_ptr_' in read('safe-walked.verifier')
+    denied = ['b3_plain_write', 'other-owner', 'walked']
+    if not granted:
+        denied.append('b3_allowlisted_write')
     for name in denied:
-        log = read(name)
+        log = read(f'safe-{name}.verifier')
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
-    assert 'infinite loop detected' in read('control-3.verifier')
-    live = csv.DictReader(io.StringIO(read('livepatch.csv')))
-    assert [(r['object'], r['loaded'], r['runs']) for r in live] == [
-        ('/protocol.o', '1', '0'), ('/walked.o', '1', '0')]
+    for name in ('protocol', 'plain'):
+        assert 'infinite loop detected' in read(f'safe-{name}.verifier')
+        assert 'kernel protocol loop state covered' in read(f'livepatch-{name}.verifier')
+    for name in LOOPS:
+        assert 'kernel protocol loop state covered' not in read(f'safe-{name}.verifier')
 
 
 def build_write_controls(tmp_path, includes, run):
     files = {}
-    for name, source, flag in (
-            ('other-owner', 'runtime/tests/safety_policy_entry.c', '-DCASE=20'),
-            ('walked', 'runtime/tests/safety_policy_entry.c', '-DCASE=21'),
-            ('protocol', 'tools/componentizer/tests/protocol_loops/program.c', '-DTAG=1')):
+    for name, case in [('other-owner', 20), ('walked', 21)]:
         obj = tmp_path/f'{name}.o'
-        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, flag, '-c',
-             ROOT/source, '-o', obj])
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DCASE={case}', '-c',
+             ROOT/'runtime/tests/safety_policy_entry.c', '-o', obj])
+        files[obj.name] = obj
+    for name, (kind, tag) in LOOPS.items():
+        obj = tmp_path/f'{name}.o'
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DKIND={kind}',
+             f'-DTAG={tag}', '-c', ROOT/'tools/componentizer/tests/protocol_loops/program.c',
+             '-o', obj])
         files[obj.name] = obj
     return files
 
@@ -128,14 +156,24 @@ def test_write_control_metadata(tmp_path):
                 '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
     files = build_write_controls(tmp_path, includes, lambda argv: subprocess.run(argv, check=True))
-    owner, walked, protocol = [{s.name: s.data for s in ELF(files[name], machine=247).sections}
-                               for name in ('other-owner.o', 'walked.o', 'protocol.o')]
+
+    def sections(name):
+        return {s.name: s.data for s in ELF(files[name+'.o'], machine=247).sections}
+
+    owner, walked = sections('other-owner'), sections('walked')
     assert walked['kprobe/finish_task_switch'] and b'real_parent\0' in walked['.BTF']
     assert b'component.write/init_task/pid\0' in walked['.BTF']
     assert owner['.text'] and owner['kprobe/finish_task_switch']
     assert b'component.write/init_task/pid\0' in owner['.BTF']
     assert b'caller-validated\0' in owner['.BTF']
-    assert b'loop:kernel_protocol\0' in protocol['.BTF']
+    for tagged, plain in [('protocol', 'plain'), ('bounded-tagged', 'bounded')]:
+        annotated, bare = sections(tagged), sections(plain)
+        assert b'loop:kernel_protocol\0' in annotated['.BTF']
+        assert b'loop:kernel_protocol\0' not in bare['.BTF']
+        assert annotated['socket'] == bare['socket']
+        # A fully unrolled poll would no longer test the verifier's loop proof.
+        assert any(op & 7 in (5, 6) and off < 0
+                   for op, _, off, _ in struct.iter_unpack('<BBhi', bare['socket']))
 
 
 CASES = {
@@ -149,7 +187,135 @@ CASES = {
     'b3_plain_write': (7, '0', '1'),
     'b3_allowlisted_write': (8, '0', '1'),
     'b3_livepatch_write': (9, '0', '1'),
+    'unaudited': (50, '0', '1'),
+    'tail': (51, '0', '1'),
+    'indirect': (52, '0', '1'),
+    'indirect_provider': (53, '1', '1'),
+    'indirect_wrong_hook': (54, '0', '1'),
+    'indirect_sleep': (55, '0', '1'),
+    'indirect_pair': (56, '1', '1'),
 }
+
+
+@pytest.mark.guest
+def test_safe_component_boundary(request, tmp_path):
+    output = request.config.getoption('--guest-results')/'safe-boundary'
+    output.mkdir(parents=True, exist_ok=True)
+    driver = boundary_driver(tmp_path)
+    files = {'libcomponent.so': build_library(tmp_path/'library')}
+    files.update(runtime_dependencies(files, ()))
+    files.update(python_runtime_files())
+    files['boundary'] = driver
+    for path in ('runtime/cli.py', 'runtime/link/component_version.py',
+                 'tools/toolchain/__init__.py', 'tools/common.py'):
+        files[path] = ROOT/path
+    entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
+    cli_cases = ('nested', 'external', 'unlock', 'field', 'unaudited', 'registered')
+    generated_headers = toolchain_path()
+    for variant in ('helper', 'cross_entry', *cli_cases):
+        obj = tmp_path/(variant+'.o')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-D'+variant.upper(),
+                        '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+                        '-I'+str(generated_headers), '-I/usr/include/x86_64-linux-gnu', '-c',
+                        ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
+        files[obj.name] = obj
+        if variant in cli_cases:
+            members = entries if variant == 'nested' else entries + ['nested']
+            # Listing an extern in the catalog supplies no verified body.
+            if variant == 'unaudited':
+                members.append('get_random_u32')
+            catalog = tmp_path/(variant+'.json')
+            catalog.write_text(json.dumps(dict(id='boundary', members=members, entry_points=entries)))
+            files[variant+'/component.json'] = catalog
+    launch = 'set -e\n/boundary --native > /output/native-policy 2> /output/native-policy.err\n'
+    for name, args, variant in [('missing', 'safe 2', 'nested'), ('native', 'livepatch 3', 'unaudited'),
+                                ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
+                                ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper'),
+                                ('listed', 'safe 4', 'cross_entry'), ('mixed', 'safe 4', 'cross_entry'),
+                                ('callback_missing', 'safe 3', 'cross_entry'),
+                                ('both', 'safe 3', 'cross_entry')]:
+        trusted = ' __x64_sys_getsid' if name in ('mixed', 'both') else ''
+        launch += f'/boundary {args} /output/{name}-logs /{variant}.o{trusted} > /output/{name} 2> /output/{name}.err\n'
+    launch += """/bin/busybox mount -t bpf bpf /sys/fs/bpf
+ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
+ids() { /usr/bin/python3.12 -c 'import os; print(os.getpgid(0), os.getsid(0))'; }
+ids > /output/before
+"""
+    for case in cli_cases:
+        launch += f"""/bin/busybox mv /{case}.o /{case}/version.o
+rc=0
+ebpfos publish /{case} --library /libcomponent.so --safe --scope pid --pid $$ > /output/{case} 2> /output/{case}.err || rc=$?
+echo "$rc" > /output/{case}.rc
+/bin/busybox mv /{case}/verifier /output/{case}-logs
+"""
+        if case == 'nested':
+            launch += """ebpfos list > /output/refused-list
+ids > /output/refused-ids
+ebpfos publish /nested --library /libcomponent.so --livepatch --scope pid --pid $$ > /output/retry 2> /output/retry.err
+ids > /output/retry-ids
+ebpfos rollback > /output/retry-rollback
+ids > /output/retry-restored
+"""
+    launch += """ids > /output/published
+ebpfos rollback > /output/rollback 2> /output/rollback.err
+ids > /output/restored
+"""
+    guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
+          files, launch, 'calls', timeout_seconds=240,
+          retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output/'calls'/(name+'.gz')).read_bytes()).decode()
+
+    assert read('native-policy') == 'livepatch=native safe=-22\n', read('native-policy.err')
+    for name in ('missing', 'helper_missing'):
+        missing = read(name)
+        assert 'load=-13' in missing and 'published=' not in missing, (missing, read(name+'.err'))
+        assert missing.count('verified ->') == 2, missing
+        for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
+            assert f'verified -> unlisted: {caller} -> nested' in missing, missing
+    # The CLI must retain both diagnostics from the loader, including the PCs.
+    assert read('nested.rc').strip() == '1' and not read('nested'), read('nested.err')
+    edges = [line for line in read('missing').splitlines() if 'verified ->' in line]
+    assert read('nested.err').count('verified ->') == len(edges)
+    assert all(edge in read('nested.err') for edge in edges), read('nested.err')
+    assert json.loads(read('refused-list')) == []
+    assert read('refused-ids') == read('before') == read('retry-restored')
+    retry = json.loads(read('retry'))
+    assert retry['policy'] == 'livepatch'
+    assert retry['id'] == json.loads(read('retry-rollback'))['rolled_back']
+    assert read('retry-ids').split() == ['63001', '63002']
+    for case, message in [('external', 'sleepable global function __x64_sys_getpgid() called in non-sleepable prog'),
+                          ('unlock', 'without a matching acquire'),
+                          ('field', 'write to non-allowlisted'),
+                          ('unaudited', 'verified -> unverified: get_random_u32')]:
+        assert read(case+'.rc').strip() == '1' and not read(case), read(case+'.err')
+        # One attempt per case, with or without a publication subdirectory.
+        entry, = (output/'calls'/(case+'-logs')).rglob('0.gz')
+        log = gzip.decompress(entry.read_bytes()).decode()
+        assert log.count(message) == (2 if case == 'unaudited' else 1), (log, read(case+'.err'))
+    assert read('registered.rc').strip() == '0', read('registered.err')
+    published = json.loads(read('registered'))
+    assert published['policy'] == 'safe'
+    assert published['entry_tiers'] == dict.fromkeys(entries, 'verified')
+    assert published['id'] == json.loads(read('rollback'))['rolled_back']
+    assert read('published').split() == ['63001', '63002']
+    assert read('before') == read('restored') != read('published')
+    for name in ('mixed', 'callback_missing', 'both'):
+        report = read(name)
+        assert 'load=-13' in report and 'published=' not in report, (report, read(name+'.err'))
+        trusted = name != 'callback_missing'
+        assert report.splitlines().count('safe: trusted entry __x64_sys_getsid') == int(trusted), report
+        edges = [line for line in report.splitlines() if 'verified ->' in line]
+        assert all(line.startswith('safe: __x64_sys_getpgid[') for line in edges), report
+        # Preserve both call sites in nested, even with the same caller and callee.
+        assert len({line.split(']')[0] for line in edges}) == len(edges), report
+        expected = ['trusted: nested -> __x64_sys_getsid'] * 2 + ['trusted: check_sid -> __x64_sys_getsid'] if trusted else []
+        if name != 'mixed':
+            expected.append('unlisted: nested -> check_sid')
+        assert sorted(line.split('verified -> ')[1].split(' (')[0] for line in edges) == sorted(expected), report
+    for name in ('compat', 'closed', 'helper', 'listed', 'native'):
+        assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 
 
 @pytest.mark.guest
@@ -175,6 +341,11 @@ def test_safety_policy_profiles(request, tmp_path):
         'b3_allowlisted_write': 'safe policy: write to non-allowlisted',
         'b3_livepatch_write': 'safe policy: write to non-allowlisted',
         'b3_plain_write': 'safe policy: write to non-allowlisted',
+        'unaudited': 'verified -> unverified: get_random_u32',
+        'tail': 'verified -> unverified: <tail call>',
+        'indirect': 'verified -> unverified: <indirect> get_random_u32',
+        'indirect_wrong_hook': 'verified -> unverified: <indirect> copy_from_kernel_nofault',
+        'indirect_sleep': 'safe policy: sleepable native call schedule_timeout',
     }
     for name, needle in checks.items():
         assert needle in safe_verdicts[name], (name, safe_verdicts[name][-800:])

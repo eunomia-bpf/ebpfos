@@ -34,15 +34,23 @@ int b1_entry(void *ctx)
 #if DIRECT
 	schedule_preempt_disabled();
 	return 0;
-#elif RCU
+#else
 	int result;
 
+#if RCU
 	bpf_rcu_read_lock();
+#endif
 	result = b1_outer();
+#if RCU
 	bpf_rcu_read_unlock();
+#endif
+#if SHARED
+	/* The CFG walk follows fallthrough first, so it visits the leaf
+	 * here before following the call through b1_outer.
+	 */
+	result += b1_leaf();
+#endif
 	return result;
-#else
-	return b1_outer();
 #endif
 }
 

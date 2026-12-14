@@ -5,6 +5,7 @@ import subprocess
 
 import pytest
 
+from runtime.cli import parser
 from runtime.link.component_version import ComponentVersion, build_library
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,12 +32,30 @@ def toolchain_path():
     return toolchain.path('libbpf', kernel_source=KERNEL).parent
 
 
+def boundary_driver(work):
+    driver = work/'boundary'
+    subprocess.run(['clang-18', '-O2', '-static', '-pthread',
+                    '-I'+str(KERNEL/'tools/include/uapi'), '-I'+str(KERNEL/'tools/lib'),
+                    '-I'+str(KERNEL/'include/uapi'), ROOT/'runtime/tests/safe_boundary_check.c',
+                    *(ROOT/'runtime/link'/name for name in ('entry_bpf.c', 'kernel_rule.c', 'cgroup_rule.c')),
+                    toolchain_path()/'libbpf.a', '-lelf', '-lz', '-lzstd', '-o', driver], check=True)
+    return driver
+
+
 def test_safe_policy_is_accepted_on_the_open_path(artifacts):
     work, library = artifacts
+    args = ['publish', 'example', '--scope', 'global']
+    assert parser().parse_args(args+['--policy', 'safe']).policy == 'safe'
+    assert parser().parse_args(args).policy == 'livepatch'
     with ComponentVersion(COMPONENT, work/'same.o', library=library, policy='safe') as version:
         assert version.programs() == [dict(member='rt_component_a', fd=-1),
                                       dict(member='rt_component_b', fd=-1)]
     assert not version.handle.value
+    report = subprocess.check_output([boundary_driver(work), work/'same.o'], text=True).splitlines()
+    assert 'verified -> trusted: root -> leaf' in report.pop(0)
+    assert len(report) == 2
+    for row, edge in zip(report, ('root -> leaf', 'leaf -> leaf')):
+        assert 'verified -> unlisted: '+edge in row
 
 
 def test_livepatch_policy_keeps_the_default_load(artifacts):
@@ -106,3 +125,10 @@ def test_policy_fixture_controls(tmp_path):
     native = sections('native_record')
     assert pair['syscall'] == native['syscall']
     assert '.bpf.native' not in pair and native['.bpf.native']
+
+    provider = sections('indirect_provider')['syscall']
+    assert provider == sections('indirect_wrong_hook')['kprobe/finish_task_switch']
+    # BPF_JMP | BPF_CALL | BPF_X in the opcode byte of each instruction.
+    assert provider[::8].count(0x8d) == 1
+    assert sections('indirect_pair')['syscall'][::8].count(0x8d) == 2
+    assert sections('indirect_sleep')['kprobe/finish_task_switch'][::8].count(0x8d) == 1
