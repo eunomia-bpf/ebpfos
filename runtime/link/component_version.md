@@ -45,6 +45,27 @@ An object that still gives an internal member a program is refused.
 verified members; it does not activate the version. Verified members carry
 the existing component-program flag and BTF target information. This adds nothing to the version's call path.
 
+### Safe publication
+
+`ebpfos publish DIR --scope pid --pid PID --safe` selects the same policy as
+`--policy safe` or `ComponentVersion(..., policy='safe')`. The default remains
+`livepatch`. Use a matching component library and kernel for safe publication.
+
+Before loading any entry, the library inspects every entry's relocated calls
+and callback references, including those in nested subprograms. A local target
+must start at a recorded function boundary and belong to the component's BPF
+members. A trusted flag, native member, extra program or unlisted target
+prevents publication. There is no verified external provider registry here.
+External functions, helpers, tail calls and unresolved indirect calls are
+therefore outside this policy. An import declaration cannot authorize a call.
+
+On refusal the command prints the entry, instruction index, caller and target
+for each offending call. C callers can read
+`rt_component_version_boundary_report(version)` before closing the version.
+Relocation failures can still stop preparation before this report is available.
+Passing the boundary check leaves kernel verification and link creation pending.
+It supplies no guarantee about other publishers or paths outside these programs.
+
 `rt components load --ir BPF.bc --work WORK --out VERSION.o` packages existing
 compiler-produced BPF IR before loading it. `--prepare-only` builds and inspects
 without loading. `ComponentVersion.build(component, ir, work=..., out=...)`
