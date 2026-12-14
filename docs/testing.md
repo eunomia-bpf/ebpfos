@@ -788,12 +788,16 @@ ordering. No new item or compiler/guest execution is involved.
 
 Run the same diagnostic twice on the same host with matching guest settings.
 Keep the first output directory when replacing the kernel or component build.
-Give each run a fresh output path. A preparation run compiles the driver
-and fixture without booting a guest.
+Give each run a fresh output path. Use `--prepare-only` with the same
+arguments as the planned run. It checks the output path and compares the
+planned settings with the baseline before compiling the driver and fixture.
+It leaves the output path free and does not boot a guest. The CPU check
+uses the guest export and runs when the two results are compared.
 
 ```sh
 python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$BASE" --prepare-only
 python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$BASE"
+python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$NEW" --baseline "$BASE" --prepare-only
 python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$NEW" --baseline "$BASE"
 ```
 
