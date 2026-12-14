@@ -3,6 +3,7 @@
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <err.h>
+#include <errno.h>
 #include <linux/filter.h>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
@@ -38,7 +39,7 @@ static void snapshot(struct bpf_object *obj, const char *phase)
 	}
 }
 
-static void transfer(const char *algorithm, int loss)
+static unsigned int transfer(const char *algorithm, int loss)
 {
 	struct sockaddr_in addr = { .sin_family = AF_INET, .sin_addr.s_addr = htonl(INADDR_LOOPBACK) };
 	socklen_t len = sizeof(addr);
@@ -87,8 +88,15 @@ static void transfer(const char *algorithm, int loss)
 		algorithm, loss, after.tcpi_total_retrans,
 		before.tcpi_snd_cwnd, during.tcpi_snd_cwnd, after.tcpi_snd_cwnd,
 		before.tcpi_snd_ssthresh, during.tcpi_snd_ssthresh, after.tcpi_snd_ssthresh);
+	if (loss && (!after.tcpi_total_retrans || during.tcpi_snd_ssthresh >= before.tcpi_snd_ssthresh ||
+		     after.tcpi_snd_ssthresh != before.tcpi_snd_ssthresh ||
+		     after.tcpi_snd_cwnd != before.tcpi_snd_cwnd))
+		errx(1, "window or threshold did not recover");
+	if (!loss && after.tcpi_total_retrans)
+		errx(1, "unexpected retransmission on clean connection");
 	close(peer);
 	close(sender);
+	return during.tcpi_snd_ssthresh;
 }
 
 int main(void)
@@ -114,13 +122,22 @@ int main(void)
 	check(stats);
 	puts("phase,name,id,verified_insns,jit_bytes,runs,ns");
 	snapshot(obj, "attached");
-	transfer("reno", 1);
+	unsigned int reference = transfer("reno", 1);
 	snapshot(obj, "native");
 	transfer("reader_test", 0);
 	snapshot(obj, "clean");
-	transfer("reader_test", 1);
-	snapshot(obj, "recovery");
+	for (int i = 0; i < 3; i++) {
+		if (transfer("reader_test", 1) != reference)
+			errx(1, "threshold differs from native Reno");
+		snapshot(obj, "recovery");
+	}
 	check(bpf_link__destroy(link));
+	int probe = socket(AF_INET, SOCK_STREAM, 0);
+	check(probe);
+	if (!setsockopt(probe, IPPROTO_TCP, TCP_CONGESTION, "reader_test", strlen("reader_test")) ||
+	    errno != ENOENT)
+		errx(1, "expected unregistered algorithm after detach");
+	close(probe);
 	snapshot(obj, "detached");
 	close(stats);
 	bpf_object__close(obj);
