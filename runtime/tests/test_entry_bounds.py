@@ -23,9 +23,9 @@ CONTRACTS = {name: ([name.upper()], None if valid else OUTSIDE)
 
 
 @pytest.fixture(scope='module')
-def entry_bounds(tmp_path_factory):
-    work = tmp_path_factory.mktemp('entry-bounds')
-    return build_contract_objects(work, 'entry_bounds.bpf.c', CONTRACTS)
+def entry_bounds(tmp_path_factory, pytestconfig):
+    return build_contract_objects(tmp_path_factory, pytestconfig, 'entry-bounds',
+                                  'entry_bounds.bpf.c', CONTRACTS)
 
 
 def test_entry_bound_objects(entry_bounds):

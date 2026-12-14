@@ -3,13 +3,11 @@ import csv
 import gzip
 import io
 import struct
-import subprocess
 
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from runtime.tests.fixtures.safety_policy import build_driver, profile_inputs
-from tests.toolchain import ROOT, libbpf
+from runtime.tests.fixtures.safety_policy import build_contract_objects, build_driver, profile_inputs
 from tools.kvm_guest import guest
 
 LEAK = 'Unreleased native refcount dget_parent acquired at insn'
@@ -34,18 +32,9 @@ CASES = {
 
 
 @pytest.fixture(scope='module')
-def native_refs(tmp_path_factory):
-    work = tmp_path_factory.mktemp('native-refs')
-    includes = ['-I' + str(libbpf().parent), '-I' + str(ROOT/'kernel/tools/lib'),
-                '-I' + str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
-    files = {}
-    for name, (flags, _, _) in CASES.items():
-        obj = work/f'{name}.o'
-        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
-                        *['-D' + flag for flag in flags], '-c', ROOT/'runtime/tests/native_refs.bpf.c',
-                        '-o', obj], check=True)
-        files[obj.name] = obj
-    return files
+def native_refs(tmp_path_factory, pytestconfig):
+    return build_contract_objects(tmp_path_factory, pytestconfig, 'native-refs',
+                                  'native_refs.bpf.c', CASES)
 
 
 def test_native_ref_objects(native_refs):
