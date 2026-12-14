@@ -16,9 +16,6 @@
 static int prepare_write_rows(struct bpf_object *obj, struct bpf_program *program,
                               struct bpf_ebpfos_field_access *rows)
 {
- int error = bpf_object__prepare(obj);
- if (error)
-  return error;
  const struct btf *object_btf = bpf_object__btf(obj);
  if (!object_btf) return 0;
  const struct bpf_func_info *info = bpf_program__func_info(program);
@@ -104,41 +101,41 @@ int main(int argc, char **argv)
   int rc = libbpf_get_error(obj);
   struct bpf_program *program = NULL;
   struct bpf_ebpfos_field_access (*requests)[16] = NULL;
-  size_t index = 0;
+  size_t count = 0;
   unsigned runs = 0;
-  if (!rc && safe) {
-   /* The setter borrows each program's request array through object load. */
-   size_t count = 0;
-   bpf_object__for_each_program(program, obj)
-    count++;
-   requests = calloc(count, sizeof(*requests));
-   if (count && !requests)
-    rc = -ENOMEM;
-  }
   if (!rc) {
-  bpf_object__for_each_program(program, obj) {
-   if (component)
-    bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT);
-   if (sleepable)
-    bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_SLEEPABLE);
-   if (trusted)
-    bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_TRUSTED_KERNEL);
-   if (safe) {
-    int error = bpf_program__set_safety_policy(program, 1);
-    if (error) {
-     rc = error;
-     break;
+   bpf_object__for_each_program(program, obj) {
+    if (component)
+     bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT);
+    if (sleepable)
+     bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_SLEEPABLE);
+    if (trusted)
+     bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_TRUSTED_KERNEL);
+    if (safe) {
+     rc = bpf_program__set_safety_policy(program, BPF_POLICY_SAFE);
+     if (rc) break;
+     count++;
     }
-    error = prepare_write_rows(obj, program, requests[index++]);
-    if (error) {
-     rc = error;
-     break;
+   }
+  }
+  if (!rc && count) {
+   /* Relocate once for the whole object before resolving func_info owners. */
+   rc = bpf_object__prepare(obj);
+   if (!rc) {
+    /* The setter borrows each program's request array through object load. */
+    requests = calloc(count, sizeof(*requests));
+    if (!requests) rc = -ENOMEM;
+   }
+   if (!rc) {
+    size_t index = 0;
+    bpf_object__for_each_program(program, obj) {
+     rc = prepare_write_rows(obj, program, requests[index++]);
+     if (rc) break;
     }
    }
   }
   if (!rc)
    rc = bpf_object__load(obj);
- }
   if (!rc && execute) {
    struct bpf_map *map;
    int state = -1;
