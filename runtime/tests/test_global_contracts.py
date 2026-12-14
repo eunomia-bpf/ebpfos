@@ -24,9 +24,9 @@ CASES = {
 
 
 @pytest.fixture(scope='module')
-def contracts(tmp_path_factory):
-    work = tmp_path_factory.mktemp('contracts')
-    return build_contract_objects(work, 'global_contracts.bpf.c', CASES)
+def contracts(tmp_path_factory, pytestconfig):
+    return build_contract_objects(tmp_path_factory, pytestconfig, 'global-contracts',
+                                  'global_contracts.bpf.c', CASES)
 
 
 def test_contract_objects(contracts):
