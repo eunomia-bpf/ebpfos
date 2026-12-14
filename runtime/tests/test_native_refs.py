@@ -14,6 +14,7 @@ from tools.kvm_guest import guest
 
 LEAK = 'Unreleased native refcount dget_parent acquired at insn'
 UNMATCHED = 'without a matching reference to this object'
+INCOMPATIBLE = 'safe policy: incompatible native pointer arg#0'
 GET, PUT = 'dget_parent', 'dput'
 CASES = {
     'parent': ([], [GET, PUT], None),
@@ -26,9 +27,9 @@ CASES = {
     'conditional': (['CONDITIONAL'], [GET, PUT], LEAK),
     'nested': (['NESTED', 'LEAK'], [GET], LEAK),
     'unmatched': (['UNMATCHED'], [PUT], f'dput {UNMATCHED}'),
-    'double': (['DOUBLE_PUT'], [GET, PUT, PUT], f'dput {UNMATCHED}'),
+    'double': (['DOUBLE_PUT'], [GET, PUT, PUT], INCOMPATIBLE),
     'object': (['WRONG_OBJECT'], [GET, PUT], f'dput {UNMATCHED}'),
-    'family': (['WRONG_FAMILY'], [GET, 'iput'], f'iput {UNMATCHED}'),
+    'family': (['WRONG_FAMILY'], [GET, 'iput'], INCOMPATIBLE),
 }
 
 
@@ -98,12 +99,13 @@ def test_native_refs(request, tmp_path, native_refs):
             assert row['loaded'] == ('0' if reject else '1'), (policy, row, log[-1200:])
             if not reject:
                 assert row['error'] == '0', row
-            elif name in ('double', 'family') and row['error'] == '-13':
+            elif reason == INCOMPATIBLE:
                 # Typed calls reject the invalidated alias or wrong type at
                 # the final release, before the pairing check runs.
+                assert row['error'] == '-13', (row, log[-1200:])
                 release = f'call {calls[-1]}#'
                 trace = log.split('\n0: ', 1)[-1]
                 assert trace.count(release) == calls.count(calls[-1]), (row, log[-1200:])
-                assert 'safe policy: incompatible native pointer arg#0' in trace.rsplit(release, 1)[1]
+                assert reason in trace.rsplit(release, 1)[1], (row, log[-1200:])
             else:
                 assert row['error'] == '-22' and reason in log, (row, log[-1200:])
