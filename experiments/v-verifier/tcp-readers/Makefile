@@ -22,7 +22,7 @@ all: $(unit)/$(name).o $(if $(undo),$(lib)/bin/tcp-recovery)
 $(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callbacks.py $(backend)
 	clang-18 -target bpf -O2 -g -fshort-wchar $(includes) -DSLOT=$(slot) -DREADER=$(body) -DRESULT=$(result) \
 		$(if $(undo),-DRECOVERY) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
-	llvm-link-18 $(@D)/$(name)-slot.bc $(inputs) -o $(@D)/$(name).bc
+	llvm-link-18 --only-needed $(@D)/$(name)-slot.bc $(inputs) -o $(@D)/$(name).bc
 	opt-18 -passes=forceattrs,internalize,always-inline,globaldce,verify \
 		$(foreach fn,$(bodies),-force-remove-attribute=$(fn):noinline -force-attribute=$(fn):alwaysinline) \
 		-internalize-public-api-list=reader_ops,read_socket,undo_window,no_growth,LICENSE \
