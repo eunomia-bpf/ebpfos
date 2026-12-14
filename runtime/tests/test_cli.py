@@ -118,6 +118,18 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     assert main([*build, '--btf', str(btf), '--clang', str(tmp_path/'absent-clang')]) == 1
     assert 'absent-clang' in capsys.readouterr().err
     assert not out.exists()
+    # A nested output is reserved only after selection. Stop at the compiler
+    # and check that a retry cannot reuse the failed build's directory.
+    nested = tmp_path/'edits'/'round 1'/'next.component'
+    edit = [*args, str(source)+':left', '--catalog', str(previous), '--btf', str(btf),
+            '--clang', 'false', '--opt', str(tmp_path/'driver'), '--out', str(nested)]
+    assert main([*edit, '--component', 'missing']) == 1
+    assert not (tmp_path/'edits').exists()
+    assert main(edit) == 1
+    assert json.loads((nested/'component.json').read_text()) == rows[0]
+    assert main(edit) == 1
+    assert 'Use --out with a new directory' in capsys.readouterr().err
+
     # With all paths available, selection still diagnoses a private member.
     tool = str(tmp_path/'driver')
     options = ['--btf', str(btf), '--clang', tool, '--opt', tool, '--out', str(out)]
