@@ -62,6 +62,16 @@ static struct rt_component_version *load(enum bpf_safety_policy policy,
     return v;
 }
 
+static void verify_pair(long expected_pgid, long expected_sid)
+{
+    long pgid = syscall(SYS_getpgid, 0), sid = syscall(SYS_getsid, 0);
+    if (pgid != expected_pgid || sid != expected_sid) {
+        fprintf(stderr, "expected (%ld,%ld), got (%ld,%ld)\n",
+                expected_pgid, expected_sid, pgid, sid);
+        exit(1);
+    }
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 3)
@@ -85,18 +95,16 @@ int main(int argc, char **argv)
             v[p] = load(p, &ns[p]);
         }
         start = now();
-        int link = rt_component_version_link(v[BPF_POLICY_SAFE], NULL);
+        int link = rt_component_version_bind_cgroup(v[BPF_POLICY_SAFE], "/sys/fs/cgroup/pair");
         publish = now() - start;
         check(link, "publish");
-        check(syscall(SYS_getpgid, 0) == 63001 && syscall(SYS_getsid, 0) == 63002
-              ? 0 : -1, "published pair");
+        verify_pair(63001, 63002);
         double active = ordinary(calls);
 
         start = now();
         check(rt_component_link_detach(link), "rollback");
         rollback = now() - start;
-        check(syscall(SYS_getpgid, 0) == pgid && syscall(SYS_getsid, 0) == sid
-              ? 0 : -1, "restored pair");
+        verify_pair(pgid, sid);
         close(link);
         rt_component_version_close(v[BPF_POLICY_SAFE]);
         rt_component_version_close(v[BPF_POLICY_LIVEPATCH]);

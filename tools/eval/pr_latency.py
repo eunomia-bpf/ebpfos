@@ -87,12 +87,17 @@ def main():
         if args.prepare_only:
             return
         out.mkdir(parents=True)
-        config = dict(cpus=4, memory_mib=2048, rounds=ROUNDS, warmup=WARMUP, calls=CALLS)
+        config = dict(scope='cgroup', cpus=4, memory_mib=2048, rounds=ROUNDS, warmup=WARMUP, calls=CALLS)
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         run = dict(revision=revision, image=str(image), config=config)
         (out/'run.json').write_text(json.dumps(run, indent=2)+'\n')
-        launch = (f'LD_LIBRARY_PATH=/ /bench {ROUNDS+WARMUP} {CALLS} '
-                  '> /output/times.csv 2> /output/bench.log\n')
+        launch = f"""set -e
+/bin/busybox mkdir -p /sys/fs/cgroup
+/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
+/bin/busybox mkdir /sys/fs/cgroup/pair
+echo 0 > /sys/fs/cgroup/pair/cgroup.procs
+LD_LIBRARY_PATH=/ /bench {ROUNDS+WARMUP} {CALLS} > /output/times.csv 2> /output/bench.log
+"""
         guest(work, out, image, files, launch, 'latency', cpus=config['cpus'],
               memory_mib=config['memory_mib'], timeout_seconds=240, retire_staging=True)
 

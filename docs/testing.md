@@ -807,7 +807,7 @@ path also needs review of the production diff.
 
 Load timing includes target resolution and verification inside the component
 load API. Opening the object and checking both verified program descriptors
-are outside the timed interval. Publication creates one safe link for both
+are outside the timed interval. Publication creates one safe cgroup link for both
 entries. Rollback detaches that link. Both syscall results must change and
 then return to their original values. The two observations check the outcome
 of each transaction without measuring concurrent visibility.
