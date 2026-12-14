@@ -8,7 +8,8 @@ Set `BUNDLE="$HOME/.local/share/ebpfos/bundle"` to a new directory for the first
 ebpfos --bundle "$BUNDLE" fetch
 ebpfos --bundle "$BUNDLE" component build syscall.c:__x64_sys_getpgid --catalog catalog.json --out syscall.component
 ebpfos --bundle "$BUNDLE" list --catalog catalog.json
-ebpfos --bundle "$BUNDLE" vm --image aot --command 'python3 run.py'
+OUT=$(mktemp -d)
+ebpfos --bundle "$BUNDLE" vm --image aot --out "$OUT" --command 'python3 run.py'
 ```
 
 Expected: `0/0`, `63001/0`, `0/0` in this guest, one publication and one rollback. The original process-group value can vary.
@@ -24,6 +25,39 @@ replies to `/output/commands.jsonl`. The original release predates MCP. The
 [KVM test](../../runtime/tests/test_cli_kvm.py) supplies the current command
 when testing that release.
 
+## Rebuild an edit and roll it back
+
+Use a prebuilt kernel with safe publication support and a matching component
+library. Set `IMAGE` and `LIBRARY` to their absolute paths on the host.
+The original release supplies the guest userspace and compiler, but its
+kernel and library predate safe publication. Run from this folder after the
+first build above, using the current checkout's command.
+
+```sh
+ln -s "$LIBRARY" libcomponent.so
+OUT=$(mktemp -d)
+ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --out "$OUT" --command 'python3 run.py --edit 63002 --library ./libcomponent.so && python3 run.py --edit 63003 --library ./libcomponent.so'
+gzip -dc "$OUT/vm/commands.jsonl.gz"
+```
+
+Create the library link once. Both edits run in one boot. Each uses a fresh
+guest directory to rebuild `syscall.c` from the saved selection in
+`syscall.component/component.json` and the running kernel's BTF. It publishes
+with `--safe`, then uses MCP to list the link and roll back the returned ID.
+
+The selected worker should return 63002 for the first edit and 63003 for
+the second. The peer keeps its original answer and each rollback restores
+the worker. Each JSON summary gives the policy, entry tier, rolled-back ID
+and the `output` directory under `$OUT/vm/` containing observations and
+verifier logs. The shared command log records elapsed nanoseconds for each
+CLI command and MCP request.
+
+If a check fails after publication, the example still attempts to roll back
+that publication before exiting with an error. Inspect `stderr.gz` and the
+edit's `scopes.json.gz` under `$OUT/vm/` for the failure and rollback count.
+
+## Original release run
+
 Recorded output, job 3219 (2026-12-01), AOT bundle kernel, four vCPUs: guest command exit 0; `scopes.json` reported:
 
 | Phase | `inside` | `outside` |
@@ -34,4 +68,4 @@ Recorded output, job 3219 (2026-12-01), AOT bundle kernel, four vCPUs: guest com
 
 `publications=1`, `rollbacks=1`. The selected cgroup changed and its peer stayed at 0; rollback restored the original answer. This example ran once.
 
-See the [installed-command integration check](../../runtime/tests/test_cli_kvm.py) for the original measurements and limitations. This example checks functionality once, without repeating the performance cohort. Guest output and verifier/loader logs are returned under host `output/vm/` (compressed); `scopes.json.gz` contains the observations.
+See the [installed-command integration check](../../runtime/tests/test_cli_kvm.py) for the original measurements and limitations. This example checks functionality once, without repeating the performance cohort. Guest output and verifier logs are compressed under `$OUT/vm/` on the host. Read `scopes.json.gz` for the observations.

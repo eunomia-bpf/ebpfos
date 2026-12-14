@@ -16,7 +16,7 @@ example's instructions for those steps.
 
 | Example | Selected behavior |
 |---|---|
-| [hello](hello/README.md) | Change one cgroup's `getpgid(0)` result and roll it back. |
+| [hello](hello/README.md) | Change one cgroup's `getpgid(0)` result, then [rebuild an edit and roll it back over MCP](hello/README.md#rebuild-an-edit-and-roll-it-back). |
 | [mmap-min-addr](mmap-min-addr/README.md) | Allow a low mapping for one process, keeping its peer's policy. |
 | [redis-get](redis-get/README.md) | Answer a fixed read-only GET in one server's receive callback. |
 | [bbr-local-port](bbr-local-port/README.md) | Select BBR for connections accepted on local port 8080. |

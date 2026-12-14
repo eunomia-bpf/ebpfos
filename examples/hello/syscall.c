@@ -1,6 +1,10 @@
+#ifndef HELLO_RESULT
+#define HELLO_RESULT 63001
+#endif
+
 struct pt_regs;
 __attribute__((noinline)) long __x64_sys_getpgid(const struct pt_regs *frame)
 {
-    return 63001;
+    return HELLO_RESULT;
 }
 char LICENSE[] __attribute__((section("license"),used)) = "GPL";

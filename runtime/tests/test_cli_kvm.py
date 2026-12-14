@@ -186,6 +186,61 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     assert reply['result']['structuredContent']['result']['id'] == 'function:__x64_sys_getpgid'
 
 
+@pytest.mark.guest
+def test_incremental_hello(request, tmp_path, monkeypatch):
+    """Roll back two good edits and one incorrect result in a single boot."""
+    from runtime.cli import main
+
+    bundle = case_option(request, '--bundle', type=Path)
+    previous = case_option(request, '--component', type=Path)
+    library = case_option(request, '--library', type=Path)
+    image = request.config.getoption('--kernel-image')
+    if not all((bundle, previous, library, image)):
+        pytest.skip('supply --kernel-image and a matching --bundle, --component and --library')
+    out = request.config.getoption('--guest-results').resolve()
+    for name in ('syscall.c', 'run.py'):
+        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    selection = tmp_path/'syscall.component'
+    selection.mkdir()
+    (selection/'component.json').symlink_to((previous/'component.json').resolve())
+    (tmp_path/'libcomponent.so').symlink_to(library.resolve())
+    args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--kernel-image',
+            str(image.resolve()), '--out', str(out)]
+    monkeypatch.chdir(tmp_path)
+    edits = (63002, 63003)
+    command = ' && '.join(f'python3 run.py --edit {value} --library ./libcomponent.so' for value in edits)
+    # The original fixture ignores HELLO_RESULT. It publishes but still returns 63001.
+    (tmp_path/'unchanged.c').write_text(SOURCE)
+    command += (' && mv unchanged.c syscall.c && ! python3 run.py --edit 63004 --library ./libcomponent.so'
+                ' && ebpfos list > /output/remaining.json')
+    assert main([*args, '--command', command]) == 0
+    assert json.loads(gzip.decompress((out/'vm/remaining.json.gz').read_bytes())) == []
+    assert b'expected 63004, got 63001' in gzip.decompress((out/'vm/stderr.gz').read_bytes())
+    summaries = [json.loads(line) for line in gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines()]
+    rows = [json.loads(line) for line in gzip.decompress((out/'vm/commands.jsonl.gz').read_bytes()).splitlines()]
+    publishes = [row for row in rows if row.get('argv', [])[:1] == ['publish']]
+    rollbacks = [row['request']['params']['arguments'] for row in rows
+                 if row.get('request', {}).get('params', {}).get('name') == 'rollback']
+    failed, = (out/'vm').glob('edit-63004-*/scopes.json.gz')
+    mismatch = json.loads(gzip.decompress(failed.read_bytes()))
+    assert mismatch['observations'][1]['inside'] == 63001
+    assert mismatch['publications'] == mismatch['rollbacks'] == 1
+    last = json.loads(publishes[-1]['stdout'])
+    assert last['policy'] == 'safe' and last['tier'] == 'verified'
+    assert rollbacks[-1] == last['rollback'] == dict(publication=last['id'])
+    assert len({data['output'] for data in summaries}) == len(edits)
+    assert len({data['rolled_back'] for data in summaries}) == len(edits)
+    for value, data, publish, rollback in zip(edits, summaries, publishes[:-1], rollbacks[:-1], strict=True):
+        assert data['policy'] == 'safe' and data['tier'] == 'verified'
+        assert data['observations'][1]['inside'] == value
+        assert data['publications'] == data['rollbacks'] == 1
+        assert '--safe' in publish['argv']
+        publication = json.loads(publish['stdout'])
+        assert rollback == publication['rollback'] == dict(publication=data['rolled_back'])
+        saved = gzip.decompress((out/'vm'/data['output']/'scopes.json.gz').read_bytes())
+        assert json.loads(saved)['observations'] == data['observations']
+
+
 def prepare(work):
     """Host preflight uses the shipped producer and installed console entry."""
     work.mkdir()

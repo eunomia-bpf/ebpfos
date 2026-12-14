@@ -6,8 +6,12 @@ PYTHON ?= python3
 catalogs := $(wildcard examples/*/catalog.json)
 standalone := examples/hello/syscall.c examples/mmap-min-addr/component.c examples/pg-wakeup/component.c
 
-.PHONY: smoke cli $(catalogs) $(standalone)
-smoke: cli $(catalogs) $(standalone)
+.PHONY: smoke cli hello-edit $(catalogs) $(standalone)
+smoke: cli hello-edit $(catalogs) $(standalone)
+
+hello-edit:
+	$(CLANG) -target bpf -O1 -g -DHELLO_RESULT=63002 -c examples/hello/syscall.c -o /dev/null
+	$(PYTHON) examples/hello/run.py --help
 
 cli:
 	$(EBPFOS) component build --help
