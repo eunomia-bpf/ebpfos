@@ -87,11 +87,11 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
         guest(tmp_path/'guest', output, Path(image).resolve(), controls, launch, label,
               kernel_args=f'ebpfos_safe_writes=task_struct.{field}', timeout_seconds=120,
               retire_staging=True)
-    check_operator_loads(output/'operator', granted=True)
-    check_operator_loads(output/'other-field', granted=False)
+    check_operator_loads(output/'operator', names, granted=True)
+    check_operator_loads(output/'other-field', names, granted=False)
 
 
-def check_operator_loads(directory, *, granted):
+def check_operator_loads(directory, names, *, granted):
     def read(name):
         return gzip.decompress((directory/(name+'.gz')).read_bytes()).decode()
 
@@ -103,14 +103,13 @@ def check_operator_loads(directory, *, granted):
 
     assert read('launch.rc').strip() == '0', read('safe.log')
     # A tgid request for a pid store fails even when the operator grants pid.
-    safe = {
+    check_rows('safe', {
         'b3_wrong_field': -13,
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
         'other-owner': -13, 'walked': -13, 'protocol': -22, 'plain': -22,
         'bounded-tagged': 0, 'bounded': 0,
-    }
-    check_rows('safe', safe)
-    check_rows('livepatch', dict.fromkeys(safe, 0))
+    })
+    check_rows('livepatch', dict.fromkeys(names, 0))
     assert 'untrusted_ptr_' in read('safe-walked.verifier')
     denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
