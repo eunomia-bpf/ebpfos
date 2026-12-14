@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Bind a retained one-argument function to its real TCP callback slot. */
+/* Bind retained one-argument functions to their real TCP callback slots. */
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>
 #include <bpf/bpf_tracing.h>
@@ -7,6 +7,11 @@
 struct sock;
 struct tcp_congestion_ops {
 	RESULT (*SLOT)(struct sock *);
+#ifdef RECOVERY
+	__u32 (*undo_cwnd)(struct sock *);
+	void (*cong_avoid)(struct sock *, __u32, __u32);
+	char name[16];
+#endif
 };
 
 extern RESULT READER(struct sock *);
@@ -17,9 +22,30 @@ RESULT BPF_PROG(read_socket, struct sock *sk)
 	return READER(sk);
 }
 
+#ifdef RECOVERY
+extern __u32 tcp_reno_undo_cwnd(struct sock *);
+
+SEC("struct_ops")
+__u32 BPF_PROG(undo_window, struct sock *sk)
+{
+	return tcp_reno_undo_cwnd(sk);
+}
+
+/* Registration requires a growth callback. Keep the test window fixed. */
+SEC("struct_ops")
+void BPF_PROG(no_growth, struct sock *sk, __u32 ack, __u32 acked)
+{
+}
+#endif
+
 SEC(".struct_ops")
 struct tcp_congestion_ops reader_ops = {
 	.SLOT = (void *)read_socket,
+#ifdef RECOVERY
+	.undo_cwnd = (void *)undo_window,
+	.cong_avoid = (void *)no_growth,
+	.name = "reader_test",
+#endif
 };
 
 char LICENSE[] SEC("license") = "GPL";
