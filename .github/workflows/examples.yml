@@ -55,4 +55,4 @@ jobs:
             --remap 'https://github.com/eunomia-bpf/ebpfos/blob/main/ file://${{ github.workspace }}/'
             CONTRIBUTING.md docs/getting-started.md docs/writing-a-component.md
             docs/scopes-and-rollback.md .github/pull_request_template.md
-            .github/ISSUE_TEMPLATE/bug_report.md examples/README.md
+            .github/ISSUE_TEMPLATE/bug_report.md examples/README.md examples/hello/README.md

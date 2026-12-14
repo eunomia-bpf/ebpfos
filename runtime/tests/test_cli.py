@@ -49,6 +49,19 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     path = tmp_path/'catalog.json.gz'
     path.write_bytes(gzip.compress(json.dumps(dict(image='frozen',components=rows)).encode()))
     assert list(iter_components(path)) == rows
+    # Stop before decoding the next row, even when the first crosses a read boundary.
+    partial = tmp_path/'partial.json'
+    partial.write_text('{"components":['+json.dumps(rows[0])+',')
+    assert main(['list', '--catalog', str(partial), '--limit', '1']) == 0
+    assert json.loads(capsys.readouterr().out) == rows[:1]
+    assert main(['list', '--catalog', str(partial), '--limit', '1', '--summary']) == 0
+    assert json.loads(capsys.readouterr().out) == [dict(id='one', entry_points=['left'])]
+    assert main(['list', '--catalog', str(path), '--entry', 'right']) == 0
+    assert json.loads(capsys.readouterr().out) == []  # private member
+    for flags in (['--summary'], ['--limit', '1'], ['--catalog', str(path), '--limit', '0'],
+                  ['--catalog', str(path), '--offset', '-1']):
+        assert main(['list', *flags]) == 1
+        assert not capsys.readouterr().out
     # A selected component is sufficient for another edit, even without a full catalog.
     previous = tmp_path/'previous'
     previous.mkdir()
@@ -150,6 +163,22 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert replies[5]['error']['code'] == -32602
     assert replies[6]['error']['code'] == -32600
 
+    catalog = tmp_path/'entries.json.gz'
+    rows = [dict(id=name, entry_points=entries, members=entries+['private']) for name, entries in
+            [('a', ['f']), ('b', ['other']), ('c', ['f', 'g']), ('d', ['f'])]]
+    catalog.write_bytes(gzip.compress(json.dumps(dict(components=rows)).encode()))
+    schema = replies[1]['result']['tools'][3]['inputSchema']['properties']
+    assert schema['limit']['minimum'] == 1 and schema['offset']['minimum'] == 0
+    assert schema['summary']['type'] == 'boolean'
+    query = dict(catalog=str(catalog), entry='f', offset=1, limit=1)
+    options = [dict(limit=n) for n in (None, [], True)] + [dict(summary='false'), dict(summary=False),
+                                                          dict(summary=True)]
+    pages = serve(destination, *(dict(jsonrpc='2.0', id=i, method='tools/call',
+                    params=dict(name='list', arguments=query | flags)) for i, flags in enumerate(options)))
+    assert [r['error']['code'] for r in pages[:-2]] == [-32602] * 4
+    assert pages[-2]['result']['structuredContent']['result'] == [rows[2]]
+    assert pages[-1]['result']['structuredContent']['result'] == [dict(id='c', entry_points=['f', 'g'])]
+
     # Only an omitted ID selects the latest publication.
     invalid = [None, [], '', dict(publication=None), dict(publication=''), dict(publication=42)]
     replies = serve(destination, *(dict(jsonrpc='2.0', id=i, method='tools/call',
@@ -207,6 +236,16 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         assert main(tool_arguments(args, name, values)) == 0
         return json.loads(capsys.readouterr().out)
 
+    # The optional cgroup on object publications also survives a client changing directories.
+    with monkeypatch.context() as publisher:
+        publisher.chdir(tmp_path)
+        publisher.setattr(args, 'pins', Path('pins'))
+        receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='object', cgroup='leaf')
+    assert receipt['cgroup'] == str(tmp_path/'leaf')
+    assert receipt['pin'] == str(tmp_path/'pins'/receipt['id'])
+    assert call('list') == [dict(receipt, kernel=dict(detached=False))]
+    assert call('rollback', **receipt['rollback']) == dict(rolled_back=receipt['id'])
+
     for options, reported, expected in [
         (dict(policy='safe'), ['verified', 'verified'], 'verified'),
         (dict(policy='livepatch'), ['trusted', 'trusted'], 'trusted'),
@@ -216,6 +255,7 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         version.programs.return_value = [dict(member=name, tier=tier)
                                          for name, tier in zip(component['entry_points'], reported)]
         receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='pid', pid=42, **options)
+        assert version.load.call_args.kwargs['logs'] == tmp_path/'verifier'/receipt['id']
         assert receipt['entry_tiers'] == dict(zip(component['entry_points'], reported))
         assert receipt['policy'] == ctor.call_args.kwargs['policy'] == options.get('policy', 'livepatch')
         assert receipt['tier'] == expected
@@ -224,3 +264,12 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         assert receipt['rollback'] == dict(publication=receipt['id'])
         assert call('rollback', **receipt['rollback']) == dict(rolled_back=receipt['id'])
         assert call('list') == []
+
+    version.load.side_effect = PermissionError(13, 'Permission denied')
+    refused = dict(component=tmp_path, library=tmp_path/'lib.so', scope='global', policy='safe')
+    assert main(tool_arguments(args, 'publish', refused)) == 1
+    logs = version.load.call_args.kwargs['logs']
+    failure = capsys.readouterr()
+    assert not failure.out and '[Errno 13] Permission denied' in failure.err
+    assert logs.is_dir() and logs.parent == tmp_path/'verifier' and str(logs) in failure.err
+    assert call('list') == []

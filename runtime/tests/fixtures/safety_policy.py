@@ -15,7 +15,9 @@ from tools.common import run_logged
 
 def build_driver(tmp_path, run):
     library = libbpf()
-    includes = ['-I'+str(library.parent.parent/'uapi'),
+    # bpf_helpers.h includes the bpf_helper_defs.h that the libbpf build
+    # generates next to the archive; a fresh kernel checkout has none.
+    includes = ['-I'+str(library.parent), '-I'+str(library.parent.parent/'uapi'),
                 '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'),
                 '-I'+str(ROOT/'kernel/include/uapi'),
