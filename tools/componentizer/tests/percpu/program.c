@@ -18,10 +18,18 @@ SEC("syscall") int joined(void *ctx)
 #ifdef BOUNDED_INDEX
 	cpu &= 3;
 #endif
+#ifdef SHIFTED_INDEX
+	/* A bounded, sign-extended index on one edge, a constant on the other. */
+	if (request[1])
+		index = (long)((unsigned long)(cpu & 7) << 32) >> 32;
+	else
+		index = 7;
+#else
 	if (request[1])
 		index = (long)cpu;
 	else
 		index = (long)cpu;
+#endif
 	unsigned long offset = __per_cpu_offset[index];
 	volatile int *number = (void *)((unsigned long)&cpu_number + offset);
 #ifdef UNCHECKED

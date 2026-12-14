@@ -33,7 +33,8 @@ def test_guest(guest_arguments):
 
     files = {}
     modes = {'defined': [], 'external': ['-DEXTERNAL_OFFSET'],
-             'joined': ['-DJOINED_INDEX'], 'unchecked': ['-DJOINED_INDEX', '-DUNCHECKED'],
+             'joined': ['-DJOINED_INDEX'], 'shifted': ['-DJOINED_INDEX', '-DSHIFTED_INDEX'],
+             'unchecked': ['-DJOINED_INDEX', '-DUNCHECKED'],
              'bounded': ['-DJOINED_INDEX', '-DUNCHECKED', '-DBOUNDED_INDEX']}
     for mode, flags in modes.items():
         run_logged(['clang-18', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-fno-delete-null-pointer-checks', *flags, '-emit-llvm', '-c', here / 'program.c', '-o', work / (mode + '.bc')], out / (mode + '-source' + '.log.gz'), env=None)
@@ -76,8 +77,9 @@ def test_guest(guest_arguments):
                 assert re.search(rb'R2=scalar\([^)]*\bumax=(?:\w+=)*3\b', log), log[-1200:]
             assert b'pointer arithmetic on ptr_or_null_' in log, log[-800:]
             continue
-        assert {row['route'] for row in rows} == ({'joined'} if mode == 'joined' else {'existing', 'selected', 'merged'})
-        comparisons, null_returns = ('256', '128') if mode == 'joined' else ('128', '0')
+        indexed = '-DJOINED_INDEX' in flags
+        assert {row['route'] for row in rows} == ({'joined'} if indexed else {'existing', 'selected', 'merged'})
+        comparisons, null_returns = ('256', '192' if mode == 'shifted' else '128') if indexed else ('128', '0')
         assert all(row['load_rc'] == '0' and row['comparisons'] == comparisons and
                    row['null_returns'] == null_returns and row['failures'] == '0' for row in rows), rows
         for row in rows:
@@ -87,6 +89,6 @@ def test_guest(guest_arguments):
                                      capture_output=True, check=True)
             (out / (mode + '-' + row['route'] + '-jit.log.gz')).write_bytes(gzip.compress(decoded.stdout + decoded.stderr))
             assert not decoded.stderr
-            if mode != 'joined':
+            if not indexed:
                 assert not re.search(rb'\bcallq?\b', decoded.stdout)
                 assert b'%gs:' in decoded.stdout

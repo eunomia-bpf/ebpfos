@@ -89,6 +89,9 @@ int main(int argc,char **argv) {
   builder.CreateCondBr(builder.CreateIsNull(cpu),left,right);
   builder.SetInsertPoint(left);
   auto *a=builder.CreateSExt(cpu,wide);
+  // Bitmap scans can join a sign-extended bit number and a constant.
+  auto *bit=builder.CreateBinaryIntrinsic(Intrinsic::cttz,function->getArg(2),builder.getFalse());
+  auto *shifted=builder.CreateAShr(builder.CreateShl(bit,32),32);
   builder.CreateBr(join);
   builder.SetInsertPoint(right);
   auto *b=builder.CreateSExt(cpu,wide);
@@ -106,6 +109,12 @@ int main(int argc,char **argv) {
   expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
   index->setIncomingValue(1,function->getArg(2));
   expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(0,shifted);
+  index->setIncomingValue(1,builder.getInt64(8));
+  expect(ebpfos::cpuOffsetLoadIndex(offset,table)==index);
+  index->setIncomingValue(1,builder.getInt64(1ULL<<32));
+  expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(0,a);
   index->setIncomingValue(1,b);
 
   // Exercise storage binding with a nonzero member displacement. Only direct

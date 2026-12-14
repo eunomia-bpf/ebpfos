@@ -11,7 +11,8 @@ int main(int argc, char **argv)
 {
  if (argc != 4) return 2;
  bool load_only = !std::strcmp(argv[3], "unchecked") || !std::strcmp(argv[3], "bounded");
- bool indexed = load_only || !std::strcmp(argv[3], "joined");
+ bool shifted = !std::strcmp(argv[3], "shifted");
+ bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined");
  unsigned errors = 0;
  std::puts("route,load_rc,comparisons,failures,null_returns");
  for (const char *name : {"existing", "selected", "merged", "joined"}) {
@@ -62,7 +63,8 @@ int main(int argc, char **argv)
    // guest. Exercise both incoming edges for each valid and absent CPU.
    for (unsigned repeat = 0; repeat < (indexed ? 64 : 32); ++repeat) {
     unsigned requested = indexed ? (cpu + repeat / 2) % 8 : cpu;
-    unsigned expected = requested < 4 ? requested : ~0U;
+    unsigned slot = shifted && !(repeat & 1) ? 7 : requested;
+    unsigned expected = slot < 4 ? slot : ~0U;
     unsigned context[] = {indexed ? requested : repeat & 1, repeat & 1};
     bpf_test_run_opts run{};
     run.sz = sizeof(run); run.ctx_in = &context; run.ctx_size_in = sizeof(context);
