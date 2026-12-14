@@ -1,4 +1,4 @@
-"""Compile, load and record paired policy fixtures without executing them."""
+"""Collect paired admission records and run explicit positive controls separately."""
 import csv
 import errno
 import gzip
@@ -271,3 +271,61 @@ def load_objects(tmp_path, image, output, files, names, label, *, component):
     groups = [('', '' if component else ' --plain', list(names))]
     return _load_profiles(tmp_path/label, image, output, selected, groups, label,
                           trusted_control=False)
+
+
+def check_readonly_arguments(tmp_path, output, image, files, positive, refusals, *,
+                             livepatch=(), plain_only=()):
+    """Check each compiled case under both policies before running the native controls."""
+    assert positive.keys().isdisjoint(refusals)
+    cases = {f'case-{i}': i for i in [*positive, *refusals]}
+    assert set(cases) == {name[:-2] for name in files if name.startswith('case-')}
+    driver, _ = build_driver(tmp_path, _record_commands(output/'driver.json'))
+    inputs = dict(files, driver=driver)
+    for mode in ('plain', 'component'):
+        profiles = load_objects(tmp_path, image, output, inputs, cases, mode,
+                                component=mode == 'component')
+        for policy, records in profiles.items():
+            for name, (row, log) in records.items():
+                case = cases[name]
+                reject = (case in refusals if policy == 'safe' else
+                          case in livepatch or (mode == 'plain' and case in plain_only))
+                detail = (mode, policy, name, row, log[-1200:])
+                if not reject:
+                    assert row['loaded'] == '1' and row['error'] == '0', detail
+                    continue
+                code, *messages = refusals[case]
+                assert row['loaded'] == '0' and int(row['error']) == code, detail
+                for message in messages:
+                    assert any(line.endswith(message) for line in log.splitlines()), detail
+
+    results = {f'case-{i}': value for i, value in positive.items()}
+    check_readonly_execution(tmp_path, output, image, inputs, results)
+
+
+def check_readonly_execution(tmp_path, output, image, files, results):
+    # An accepted load alone must never select a program for execution.
+    objects = [f'{name}.o' for name in results]
+    inputs = {name: files[name] for name in ['driver', *objects]}
+    args = ' '.join('/' + obj for obj in objects)
+    profiles = {'safe': '--safe', 'livepatch': '',
+                'safe-plain': '--safe --plain', 'livepatch-plain': '--plain'}
+    launch = 'set -e\n'
+    for label, flags in profiles.items():
+        launch += (f'/driver {flags} --execute --iterations 1 {args}'
+                   f' > /output/{label}.csv 2> /output/{label}.log\n')
+        for index, name in enumerate(results):
+            launch += (f'mv /output/run-{index}.csv /output/{label}-{name}.csv\n'
+                       f'mv /output/control-{index}.verifier /output/{label}-{name}.verifier\n')
+    guest(tmp_path/'execution', output, Path(image).resolve(), inputs, launch, 'execution',
+          memory_mib=2048, timeout_seconds=240, retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output/'execution'/(name+'.gz')).read_bytes()).decode()
+
+    assert read('launch.rc').strip() == '0', read('kernel.log')[-2000:]
+    for label in profiles:
+        rows = list(csv.DictReader(io.StringIO(read(label+'.csv'))))
+        for row, (name, value) in zip(rows, results.items(), strict=True):
+            assert row == {'object': f'/{name}.o', 'loaded': '1', 'error': '0', 'runs': '1'}, row
+            values = list(csv.DictReader(io.StringIO(read(f'{label}-{name}.csv'))))
+            assert values == [{'input': '0', 'result': str(value)}], (label, name, values)
