@@ -262,6 +262,16 @@ def library(args):
     return args.library or Bundle(args.bundle).path('library')
 
 
+def entry_tiers(version):
+    tiers = dict.fromkeys(version.component['entry_points'])
+    try:
+        for program in version.programs():
+            tiers[program['member']] = program.get('tier')
+    except OSError:
+        pass  # Optional metadata must not change the load verdict.
+    return tiers
+
+
 def publish(args):
     from runtime.link.component_version import ComponentVersion
     if args.scope == 'pid' and (args.pid is None or args.pid <= 0):
@@ -278,14 +288,20 @@ def publish(args):
         identity = uuid.uuid4().hex
         args.pins.mkdir(parents=True, exist_ok=True)
         pin = args.pins/identity
-        with ComponentVersion(component, args.component/'version.o', library=lib,
-                              policy=getattr(args, 'policy', 'livepatch')) as version:
+        with ComponentVersion(component, args.component/'version.o', library=lib, policy=args.policy) as version:
             (args.component/'verifier').mkdir(exist_ok=True)
             version.load(logs=args.component/'verifier', module=args.module)
+            tiers = entry_tiers(version)
+            kinds = set(tiers.values())
+            tier = None
+            if kinds and None not in kinds:
+                tier = kinds.pop() if len(kinds) == 1 else 'mixed'
             with version.bind(scope=args.scope, cgroup=args.cgroup, pid=args.pid, module=args.module) as link:
                 try:
                     link.pin(pin)
                     record = dict(id=identity, component=component['id'], scope=args.scope,
+                                  policy=args.policy, tier=tier, entry_tiers=tiers,
+                                  rollback=dict(publication=identity),
                                   pid=args.pid, cgroup=str(args.cgroup) if args.cgroup else None,
                                   pin=str(pin), library=str(lib))
                     (args.state/(identity+'.json')).write_text(json.dumps(record)+'\n')
@@ -321,7 +337,7 @@ def rollback(args):
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
         records = sorted(args.state.glob('*.json'), key=lambda p: p.stat().st_mtime_ns)
-        if args.publication:
+        if args.publication is not None:
             records = [p for p in records if p.stem == args.publication]
         if not records:
             raise ValueError('no matching publication')
@@ -333,10 +349,7 @@ def rollback(args):
         output(dict(rolled_back=record['id']))
 
 
-# Agent tools over the subcommands above. Each call runs one subcommand in a child process, so
-# the compiler output that `component build` inherits never reaches the protocol stream, and
-# returns the JSON value the subcommand printed. The tier is read from the load output and the
-# verifier logs, as for the command; nothing here keeps a history of publications.
+# Run each subcommand in a child so compiler output stays off the protocol stream.
 TOOLS = {
     'fetch': ('Download the release bundle to --bundle and check member sizes.',
               dict(url=('string', 'release archive URL; defaults to the v0.1.0 release')), []),
@@ -346,8 +359,9 @@ TOOLS = {
                    catalog=('string', 'catalog path; defaults to the bundle catalog'),
                    out=('string', 'new output directory'),
                    cflag=('array', 'extra clang flags')), ['target']),
-    'publish': ('Load and publish one built component for a scope; returns the publication ID for rollback.',
+    'publish': ('Publish one component. Pass the returned rollback object as the arguments to rollback.',
               dict(component=('string', 'component directory from component_build'),
+                   policy=('string', 'admission policy, defaults to livepatch'),
                    scope=('string', 'global, pid, cgroup or object'),
                    pid=('integer', 'process for scope pid'),
                    cgroup=('string', 'cgroup directory for scope cgroup or object'),
@@ -362,6 +376,7 @@ TOOLS = {
 
 
 POSITIONAL = {'component_build': 'target', 'publish': 'component', 'rollback': 'publication'}
+POLICIES = ('safe', 'livepatch')
 
 
 def tool_arguments(args, name, values):
@@ -369,6 +384,10 @@ def tool_arguments(args, name, values):
     for key, value in values.items():
         if key not in TOOLS[name][1]:
             raise ValueError('unknown argument for '+name+': '+key)
+        if key == 'policy' and value not in POLICIES:
+            raise ValueError('policy must be safe or livepatch')
+        if key == 'publication' and (not isinstance(value, str) or not value):
+            raise ValueError('publication must be a nonempty ID')
         if value is None:
             continue
         if key == POSITIONAL.get(name):
@@ -420,6 +439,9 @@ def mcp(args):
                               for key, (kind, text) in properties.items()},
                   required=required, additionalProperties=False))
              for name, (description, properties, required) in TOOLS.items()]
+    for tool in tools:
+        if tool['name'] == 'publish':
+            tool['inputSchema']['properties']['policy'].update(enum=POLICIES, default='livepatch')
     for line in sys.stdin:
         if not line.strip():
             continue
@@ -447,7 +469,7 @@ def mcp(args):
             reply['result'] = dict(tools=tools)
         elif method == 'tools/call':
             try:
-                reply['result'] = call_tool(args, params.get('name'), params.get('arguments') or {})
+                reply['result'] = call_tool(args, params.get('name'), params.get('arguments', {}))
             except ValueError as error:
                 reply['error'] = dict(code=-32602, message=str(error))
         else:

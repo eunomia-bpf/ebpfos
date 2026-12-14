@@ -13,6 +13,64 @@ from tools.kvm_guest import case_option
 from tools.release.bundle import prepare_assets, rootfs, manifest
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.guest
+def test_mcp_hello(request, tmp_path):
+    """Run with the release or a prebuilt kernel and its matching component library."""
+    from runtime.cli import Bundle, SETUP
+    from tools.kvm_guest import guest
+
+    path = case_option(request, '--bundle', type=Path)
+    component = case_option(request, '--component', type=Path)
+    if not path or not component:
+        pytest.skip('supply --bundle and a built hello --component through --guest-config')
+    bundle = Bundle(path)
+    out = request.config.getoption('--guest-results')
+    out.mkdir(parents=True, exist_ok=True)
+    files = {'usr/lib/ebpfos/'+name: ROOT/name
+             for name in ('runtime/cli.py', 'runtime/link/component_version.py')}
+    files['workspace/run.py'] = ROOT/'examples/hello/run.py'
+    image = request.config.getoption('--kernel-image') or bundle.path('aot')
+    library = case_option(request, '--library', type=Path)
+    if library:
+        files['usr/share/ebpfos/libcomponent.so'] = library
+    launch = SETUP+'set -e\n'
+    for name in ('component.json', 'version.o'):
+        files['workspace/syscall.component/'+name] = component/name
+    legacy = case_option(request, '--legacy', flag=True)
+    policies = ['livepatch'] if legacy else ['safe', 'livepatch']
+    for policy in policies:
+        launch += f'python3 run.py --mcp {policy} > /output/{policy}.json 2> /output/{policy}.err\n'
+    if legacy:
+        # Request safe explicitly even on releases predating the policy interface.
+        call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='publish',
+                    arguments=dict(component='syscall.component', scope='pid', pid=1, policy='safe')))
+        launch += f"echo '{json.dumps(call)}' | ebpfos mcp > /output/refusal.json\n"
+    guest(tmp_path, out, image, files, launch, 'hello', rootfs=bundle.path('rootfs'),
+          timeout_seconds=180, export_transport='ram')
+
+    def read(name):
+        return gzip.decompress((out/'hello'/(name+'.gz')).read_bytes()).decode()
+
+    assert int(read('launch.rc')) == 0, [read(p.stem) for p in (out/'hello').glob('*.err.gz')]
+    rows = [json.loads(line) for line in read('commands.jsonl').splitlines()]
+    publications = [row['reply']['result']['structuredContent']['result']
+                    for row in rows if row['request']['params'].get('name') == 'publish']
+    assert [record['policy'] for record in publications] == policies
+    for record in publications:
+        assert record['tier'] == (None if legacy else 'verified')
+    for policy in policies:
+        data = json.loads(read(policy+'.json'))
+        assert data == json.loads(read(policy+'/scopes.json'))
+        assert data['publications'] == data['rollbacks'] == 1
+        assert data['observations'][1]['inside'] == 63001
+    if legacy:
+        refusal = json.loads(read('refusal.json'))['result']
+        assert refusal['isError'] and refusal['structuredContent']['result'] is None
+        assert 'predates the safety-policy profiles' in refusal['structuredContent']['log']
+
+
 SOURCE = '''struct pt_regs;
 __attribute__((noinline)) long __x64_sys_getpgid(const struct pt_regs *frame)
 {
