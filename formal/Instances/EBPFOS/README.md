@@ -152,6 +152,14 @@ size below 2²⁹. Each annotated return must have at least one possible
 source. Every source must cover the promised span, including alternatives
 the caller may never observe.
 
+A component cannot use its own declaration to supply a missing external
+body. Permission to call a resident function establishes no result
+contract here. `ReadOnly.forward_provider` checks each forwarding alternative
+against the resolved call in the returning function. Under call admission,
+a verified wrapper must get that result from another verified member.
+`verified_providers` extends this fact to every supplier along a finite
+return chain, for both direct and resolved indirect calls.
+
 For example, a callee can return eight bytes starting four bytes into a
 twelve-byte array. A wrapper that advances another four bytes may return
 four bytes. It cannot promise five, or claim kernel lifetime for a result

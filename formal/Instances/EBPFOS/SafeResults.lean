@@ -70,13 +70,19 @@ structure Facts where
   claims : Nat → List Span
   sources : Nat → List Source
 
+/-- This proof discharges results using local bodies. A permission to
+call a resident function does not certify its return storage. -/
+def localBody (p : Program) (id : Nat) : Bool :=
+  (p.functions[id]?).any fun f => !f.external
+
 def accepts (p : Program) (facts : Facts) (owner : Nat) (view : Span) : Source → Bool
   | .root slot off =>
     ((facts.storage slot).bind Storage.span).any fun s => decide (Fits s off view)
   | .via pc off =>
     (p.nodes[pc]?).any fun n => n.owner == owner &&
       match n.action with
-      | .call target _ => (summary (facts.claims target)).any fun s => decide (Fits s off view)
+      | .call target _ => localBody p target &&
+        (summary (facts.claims target)).any fun s => decide (Fits s off view)
       | _ => false
 
 /-- A missing declaration is allowed only outside the result discipline.
@@ -86,29 +92,31 @@ def checkResults (p : Program) (facts : Facts) : Bool :=
   p.nodes.zipIdx.all fun (n, pc) =>
     match n.action, facts.claims n.owner with
     | .ret, tags@(_ :: _) => (summary tags).any fun view =>
-      !(facts.sources pc).isEmpty && (facts.sources pc).all (accepts p facts n.owner view)
+      localBody p n.owner && (!(facts.sources pc).isEmpty &&
+        (facts.sources pc).all (accepts p facts n.owner view))
     | _, _ => true
 
 /-- Finite return provenance, independent of claims and storage checks.
-Each hop records the producing call in the returning function. -/
-inductive Returns (p : Program) (facts : Facts) : Nat → Nat → Nat → Prop where
+The list records the successive callees, starting with the first
+forwarded call and ending at the function that supplies storage. -/
+inductive Returns (p : Program) (facts : Facts) : Nat → Nat → Nat → List Nat → Prop where
   | root {pc n slot off} (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
       (source : Source.root slot off ∈ facts.sources pc) :
-      Returns p facts n.owner slot off
-  | via {pc n site call target resume slot start off}
+      Returns p facts n.owner slot off []
+  | via {pc n site call target resume slot start off rest}
       (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
       (source : Source.via site off ∈ facts.sources pc)
       (atCall : p.nodes[site]? = some call) (action : call.action = .call target resume)
-      (inner : Returns p facts target slot start) :
-      Returns p facts n.owner slot (start + off)
+      (inner : Returns p facts target slot start rest) :
+      Returns p facts n.owner slot (start + off) (target :: rest)
 
-variable {p : Program} {facts : Facts} {owner slot off : Nat} {view : Span}
+variable {p : Program} {facts : Facts} {owner slot off : Nat} {view : Span} {providers : List Nat}
 
 private theorem checked_exit (ok : checkResults p facts = true)
     {pc : Nat} {n : Node} {src : Source} (atPC : p.nodes[pc]? = some n)
     (ret : n.action = .ret) (source : src ∈ facts.sources pc)
     (claim : summary (facts.claims n.owner) = some view) :
-    accepts p facts n.owner view src = true := by
+    localBody p n.owner = true ∧ accepts p facts n.owner view src = true := by
   have member : (n, pc) ∈ p.nodes.zipIdx := List.mem_zipIdx_iff_getElem?.mpr atPC
   have valid := List.all_eq_true.mp ok _ member
   cases tags : facts.claims n.owner with
@@ -116,33 +124,79 @@ private theorem checked_exit (ok : checkResults p facts = true)
   | cons h t =>
     rw [tags] at claim
     simp [ret, tags, claim] at valid
-    exact valid.2 src source
+    exact ⟨valid.1, valid.2.2 src source⟩
+
+private theorem local_verified {b : Boundary} {site target : Nat} {f : ContextTyping.Function}
+    (body : localBody p target = true) (fn : p.functions[target]? = some f)
+    (allowed : Target p b site target f) : b.member target = some .verified := by
+  have internal : f.external = false := by simpa [localBody, fn] using body
+  simp [Target, internal] at allowed
+  exact allowed.1
+
+/-- This applies to every forwarding alternative, even without a completed
+return chain. Permission to call an external function is insufficient. -/
+theorem forward_provider (ok : checkResults p facts = true)
+    {pc site target resume : Nat} {n call : Node}
+    (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
+    (source : Source.via site off ∈ facts.sources pc)
+    (atCall : p.nodes[site]? = some call) (action : call.action = .call target resume)
+    (claim : summary (facts.claims n.owner) = some view) :
+    localBody p n.owner = true ∧ localBody p target = true ∧
+    (∃ sub, summary (facts.claims target) = some sub ∧ Fits sub off view) ∧
+    ∀ b, Admitted p b → b.member n.owner = some .verified → b.member target = some .verified := by
+  obtain ⟨caller, hit⟩ := checked_exit ok atPC ret source claim
+  cases s : summary (facts.claims target) with
+  | none => simp [accepts, atCall, action, s] at hit
+  | some sub =>
+    simp [accepts, atCall, action, s] at hit
+    obtain ⟨same, body, fit⟩ := hit
+    refine ⟨caller, body, ⟨sub, rfl, fit⟩, ?_⟩
+    intro b safe verified
+    cases fn : p.functions[target]? with
+    | none => simp [localBody, fn] at body
+    | some f =>
+      exact local_verified body fn (safe atCall (same.symm ▸ verified) action fn)
+
+/-- Each producing call is checked at its own site. A verified caller
+cannot forward a trusted result even through several wrappers. -/
+theorem verified_providers {b : Boundary} (safe : Admitted p b)
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
+    (claim : summary (facts.claims owner) = some view) :
+    localBody p owner = true ∧ (b.member owner = some .verified →
+      ∀ id ∈ providers, b.member id = some .verified) := by
+  induction result generalizing view with
+  | root atPC ret source =>
+    exact ⟨(checked_exit ok atPC ret source claim).1, by simp⟩
+  | via atPC ret source atCall action _ ih =>
+    obtain ⟨body, _, ⟨_, subClaim, _⟩, step⟩ :=
+      forward_provider ok atPC ret source atCall action claim
+    refine ⟨body, ?_⟩
+    intro caller id member
+    have verified := step b safe caller
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact verified
+    · exact (ih subClaim).2 verified id tail
 
 /-- Following actual return origins all the way to storage preserves
 the slot, accumulated offset, byte bound and required lifetime. -/
 theorem origin (ok : checkResults p facts = true)
-    (result : Returns p facts owner slot off)
+    (result : Returns p facts owner slot off providers)
     (claim : summary (facts.claims owner) = some view) :
     ∃ a backing, facts.storage slot = some a ∧ a.span = some backing ∧ Fits backing off view := by
   induction result generalizing view with
   | @root pc n slot off atPC ret source =>
-    have hit := checked_exit ok atPC ret source claim
+    have hit := (checked_exit ok atPC ret source claim).2
     cases s : facts.storage slot with
     | none => simp [accepts, s] at hit
     | some a =>
       cases span : a.span with
       | none => simp [accepts, s, span] at hit
       | some backing => exact ⟨a, backing, rfl, span, by simpa [accepts, s, span] using hit⟩
-  | @via pc n site call target resume slot start off atPC ret source atCall action inner ih =>
-    have hit := checked_exit ok atPC ret source claim
-    cases s : summary (facts.claims target) with
-    | none => simp [accepts, atCall, action, s] at hit
-    | some sub =>
-      have fit : Fits sub off view := by
-        simp [accepts, atCall, action, s] at hit
-        exact hit.2
-      obtain ⟨a, backing, storage, span, fits⟩ := ih s
-      exact ⟨a, backing, storage, span, fits.trans fit⟩
+  | @via pc n site call target resume slot start off rest atPC ret source atCall action inner ih =>
+    obtain ⟨_, _, ⟨_, subClaim, fit⟩, _⟩ :=
+      forward_provider ok atPC ret source atCall action claim
+    obtain ⟨a, backing, storage, span, fits⟩ := ih subClaim
+    exact ⟨a, backing, storage, span, fits.trans fit⟩
 
 private theorem span_facts {a : Storage} {backing : Span} (span : a.span = some backing) :
     0 < a.base.toNat ∧ a.base.toNat + a.size ≤ 2^64 ∧ backing.size = a.size ∧
@@ -167,14 +221,18 @@ theorem reached_result {b : Boundary} {m u : Machine}
     (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
     {n : Node} {resume} (found : p.nodes[u.pc]? = some n)
     (call : n.action = .call owner resume)
-    (ok : checkResults p facts = true) (result : Returns p facts owner slot off)
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
     (claim : summary (facts.claims owner) = some view) :
+    (∀ id ∈ owner :: providers, b.member id = some .verified) ∧
     ∃ f a, p.functions[owner]? = some f ∧ Target p b u.pc owner f ∧
       facts.storage slot = some a ∧
       (a.base + BitVec.ofNat 64 off).toNat = a.base.toNat + off ∧
       0 < a.base.toNat + off ∧ off + view.size ≤ a.size ∧ a.base.toNat + off + view.size ≤ 2^64 ∧
       (view.kernel = true → a.origin = .kernelScalar) := by
   obtain ⟨f, fn, target, _⟩ := calls_resolve checked safe here run found call
+  obtain ⟨body, chain⟩ := verified_providers safe ok result claim
+  have verified := local_verified body fn target
+  refine ⟨List.forall_mem_cons.mpr ⟨verified, chain verified⟩, ?_⟩
   obtain ⟨a, backing, storage, span, fits⟩ := origin ok result claim
   obtain ⟨pos, bound, size, kernel⟩ := span_facts span
   have within := fits.1
@@ -187,7 +245,7 @@ theorem reached_result {b : Boundary} {m u : Machine}
 /-- A returned byte range grants a borrow for exactly the advertised
 size. The owner supplies liveness through the read, even after return. -/
 theorem borrow {readable : Nat → Prop} {a : Storage} {field : Nat}
-    (ok : checkResults p facts = true) (result : Returns p facts owner slot off)
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
     (claim : summary (facts.claims owner) = some view)
     (storage : facts.storage slot = some a)
     (live : ∀ i, i < a.size → readable (a.base.toNat + i))
@@ -206,7 +264,7 @@ theorem borrow {readable : Nat → Prop} {a : Storage} {field : Nat}
 
 /-- The certified word load reads only live bytes and leaves memory intact. -/
 theorem load_frame {readable : Nat → Prop} {a : Storage} {field : Nat}
-    (ok : checkResults p facts = true) (result : Returns p facts owner slot off)
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
     (claim : summary (facts.claims owner) = some view)
     (storage : facts.storage slot = some a)
     (live : ∀ i, i < a.size → readable (a.base.toNat + i))
@@ -242,7 +300,7 @@ private def word : List Span := [⟨4, false⟩]
 
 example : check program = true ∧ checkResults program (fixture array word) = true := by decide
 
-example : Returns program (fixture array word) 0 0 8 := by
+example : Returns program (fixture array word) 0 0 8 [1] := by
   exact .via (pc := 1) (n := ⟨0, state, .ret⟩) (site := 0)
     (call := ⟨0, state, .call 1 1⟩) (target := 1) (resume := 1) (start := 4) (off := 4)
     rfl rfl (by simp [fixture]) rfl rfl
@@ -251,6 +309,22 @@ example : Returns program (fixture array word) 0 0 8 := by
 example : checkResults program
     { fixture .kernelScalar word with
       claims := fun i => if i = 0 then [⟨4, true⟩] else [⟨8, true⟩] } = true := by decide
+
+/- Keep the call and both spans valid, but remove the supplying body.
+The context check permits this external call. Its declaration alone
+cannot underwrite a local result, even when another source fits. -/
+private def external : Program :=
+  ⟨[], [⟨state, state, 0, false, false⟩, ⟨state, state, 0, true, false⟩],
+   [⟨0, state, .call 1 1⟩, ⟨0, state, .ret⟩]⟩
+
+example : check external = true ∧
+    checkResults external ⟨fun _ => none, fun _ => word, fun _ => [.via 0 0]⟩ = false ∧
+    checkResults external { fixture array word with sources := fun _ => [.root 0 0, .via 0 4] }
+      = false := by decide
+
+/- A spurious return node cannot manufacture a body for an external. -/
+example : checkResults { program with functions := external.functions }
+    { fixture array word with sources := fun _ => [.root 0 0] } = false := by decide
 
 example : checkResults program (fixture array word [.root 0 5]) = false := by decide
 example : checkResults program (fixture array word [.root 1 0]) = false := by decide
