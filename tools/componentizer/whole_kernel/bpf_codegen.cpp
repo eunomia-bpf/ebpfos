@@ -331,7 +331,7 @@ inline std::optional<SourceInvariantFacts> readSourceInvariantFacts(llvm::String
 
 // Resolve image-dependent operation IDs on the retained LLVM calls. The
 // shared emitter owns their encoding; no emitted BPF instruction is edited.
-static bool bindKoperations(Module &module, StringRef path) {
+static bool bindKoperations(Module &module, StringRef path, koperation_data::KoperationNames &names) {
  auto buffer=MemoryBuffer::getFile(path);
  if(!buffer){errs()<<"cannot read KOperation bindings: "<<buffer.getError().message()<<'\n';return false;}
  struct Binding { uint32_t id; uint64_t shifts; };
@@ -347,6 +347,19 @@ static bool bindKoperations(Module &module, StringRef path) {
    errs()<<"invalid KOperation binding row: "<<line<<'\n';return false;
   }
  }
+ // A numeric mapping can merge distinct source IDs. Validate the target
+ // table before changing calls. Zero denotes an unavailable operation.
+ if(auto *table=module.getNamedMetadata("ebpfos.koperation.bindings")) {
+  table->clearOperands();
+  for(auto [old,name]:names) {
+   auto found=bindings.find(old);
+   unsigned id=found==bindings.end() ? old:found->second.id;
+   if(id)table->addOperand(MDNode::get(module.getContext(),{name,ConstantAsMetadata::get(
+       ConstantInt::get(Type::getInt32Ty(module.getContext()),id))}));
+  }
+  names.clear();
+  if(!koperation_data::readKoperationNames(*table,names))return false;
+ }
  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
   auto *call=dyn_cast<CallBase>(&instruction);
   if(!call)continue;
@@ -358,30 +371,15 @@ static bool bindKoperations(Module &module, StringRef path) {
   const auto &binding=found->second;
   if(!koperation_data::rebindKoperation(*call,binding.id,binding.shifts))return false;
  }
- if(auto *table=module.getNamedMetadata("ebpfos.koperation.bindings")) {
-  SmallVector<MDNode *,32> rows;
-  for(auto *row:table->operands()) {
-   auto *old=row->getNumOperands()==2 ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)):nullptr;
-   auto found=old ? bindings.find(old->getZExtValue()):bindings.end();
-   rows.push_back(found==bindings.end() ? row : MDNode::get(module.getContext(),{
-       row->getOperand(0).get(),ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),found->second.id))}));
-  }
-  table->clearOperands();for(auto *row:rows)table->addOperand(row);
- }
  return true;
 }
 
 // Names survive object packing so the final loader can relocate calls against
 // the running image's BTF, whose ordinals can differ from the Native base.
-static void retainKoperationNames(Module &module) {
- auto *table=module.getNamedMetadata("ebpfos.koperation.bindings");
- if(!table)return;
+static void retainKoperationNames(Module &module, const koperation_data::KoperationNames &names) {
  std::vector<std::pair<std::string,std::string>> records;
- for(auto *row:table->operands()) {
-  auto *name=row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)):nullptr;
-  auto *id=name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)):nullptr;
-  if(id)records.emplace_back(std::to_string(id->getZExtValue()),"bpf_ebpfos_kop_"+name->getString().str());
- }
+ for(auto [id,name]:names)
+  records.emplace_back(std::to_string(id),"bpf_ebpfos_kop_"+name->getString().str());
  if(!records.empty())ebpfos::emitNativeRecords(module,".BPF.koperations",records);
 }
 enum CodegenExit { InvocationFailure=2, InputFailure=3, TargetFailure=4,
@@ -452,8 +450,8 @@ int main(int argc,char **argv) {
   koperation_data::bindPreservedRegisters(*module,image);
  }
  if(!poolNamespace.empty()) module->setModuleFlag(Module::Warning,"ebpfos.aot.pool.namespace",MDString::get(context,poolNamespace));
- if(!operationBindings.empty() && !bindKoperations(*module,operationBindings))return InputFailure;
- retainKoperationNames(*module);
+ if(!operationBindings.empty() && !bindKoperations(*module,operationBindings,names))return InputFailure;
+ retainKoperationNames(*module,names);
  std::string message;auto *target=TargetRegistry::lookupTarget("bpf",message);
  if(!target){errs()<<message<<'\n';return TargetFailure;}
  TargetOptions options;

@@ -170,6 +170,17 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     assert {int(row['old_id']) for row in resolved} == {int(row['new_id']) for row in resolved}
     assert bindings[32000]['new_id'] in {int(row['new_id']) for row in resolved}
     assert len(resolved) == 2
+    # Distinct input IDs must remain unambiguous after numeric rebinding.
+    collision = tmp_path/'collision.csv'
+    with collision.open('w') as stream:
+        writer = csv.DictWriter(stream, fieldnames=resolved[0].keys())
+        writer.writeheader()
+        for row in resolved:
+            writer.writerow(dict(row, new_id=resolved[0]['new_id']))
+    rejected = subprocess.run([compiler,'--koperation-bindings='+str(collision),
+                               tmp_path/'load.bc','-o',preserved],capture_output=True)
+    assert rejected.returncode == 3 and b'conflicting KOperation ID' in rejected.stderr
+    assert preserved.read_bytes() == original_bytes
     (output/'preparation-bindings.csv').write_bytes(
         (tmp_path/'target-bindings/koperation-bindings.csv').read_bytes())
     if case_option(request, '--prepare-only', flag=True):
