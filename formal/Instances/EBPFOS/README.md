@@ -173,6 +173,25 @@ an admitted call and proves the address is nonzero without wrapping.
 declared range and proves that its instruction preserves memory. The
 result carries no write grant.
 
+`ReadOnly.Relative.validate` checks a result declared relative to a pointer
+argument. It requires a single declaration with an in-range argument
+index. Both arms of a branch must return that argument at the declared
+byte offset or return null when permitted. It sums fixed displacements
+before machine arithmetic can wrap. Even arguments with equal addresses
+have distinct indices.
+
+`Relative.exact_result` relates the check to each possible return.
+`result_borrow` requires a null guard for an optional result and restricts
+the readable suffix to the caller's original range. `forwarded_read`
+composes this rule with a checked chain of read-only results. A wrapper
+that returns four bytes into an eight-byte view leaves room for one
+four-byte load, even if the original allocation was larger.
+
+These statements assume the true argument count, pointer inputs and all
+return alternatives are represented. They cover input references, null,
+branches and fixed nonnegative byte additions. They do not infer a
+caller borrow from a declaration or predict kernel admission.
+
 The [exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/905edd0436cbfd1e275dc4e7128d386655f98271/kernel/bpf/verifier.c#L23374)
 and the [result cases](../../../runtime/tests/test_readonly_result_kvm.py)
 are separate implementation evidence. The proof assumes correct pointer

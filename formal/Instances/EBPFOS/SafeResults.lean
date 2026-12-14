@@ -250,14 +250,15 @@ theorem borrow {readable : Nat → Prop} {a : Storage} {field : Nat}
     (storage : facts.storage slot = some a)
     (live : ∀ i, i < a.size → readable (a.base.toNat + i))
     (inside : field + 4 ≤ view.size) (aligned : (a.base.toNat + off + field) % 4 = 0) :
-    FieldReader.Borrow readable (a.base + BitVec.ofNat 64 off) view.size field := by
+    0 < a.base.toNat ∧ (a.base + BitVec.ofNat 64 off).toNat = a.base.toNat + off ∧
+      FieldReader.Borrow readable (a.base + BitVec.ofNat 64 off) view.size field := by
   obtain ⟨actual, backing, found, span, fits⟩ := origin ok result claim
   have eq := Option.some.inj (found.symm.trans storage)
   subst actual
-  obtain ⟨_, bound, size, _⟩ := span_facts span
+  obtain ⟨pos, bound, size, _⟩ := span_facts span
   have within := fits.1
   have addr := Bytes.address_no_wrap a.base off a.size bound (by omega)
-  refine ⟨by rw [addr]; omega, inside, by rw [addr]; exact aligned, ?_⟩
+  refine ⟨pos, addr, by rw [addr]; omega, inside, by rw [addr]; exact aligned, ?_⟩
   intro i lt
   rw [addr, Nat.add_assoc]
   exact live (off + i) (by omega)
@@ -274,11 +275,144 @@ theorem load_frame {readable : Nat → Prop} {a : Storage} {field : Nat}
     (actual : FieldReader.tick program s = some (event, u)) :
     u.bytes = s.bytes ∧
       ∀ i, i < 4 → readable ((s.argument + BitVec.ofNat 64 field).toNat + i) := by
-  have read := borrow ok result claim storage live inside aligned
+  obtain ⟨_, _, read⟩ := borrow ok result claim storage live inside aligned
   have extent : s.argument.toNat + view.size ≤ 2^64 := argument.symm ▸ read.extent
   have step := FieldReader.instruction_refines certificate valid view.size extent inside actual
   rw [argument]
   exact ⟨step.2.1, FieldReader.access_readable read⟩
+
+namespace Relative
+
+/-- A pointer result may be null or may refer to exactly one argument
+at a fixed byte displacement. Equal addresses do not identify arguments. -/
+structure Claim where
+  index : Nat
+  delta : Nat
+  nullable : Bool
+  deriving DecidableEq
+
+inductive Expr where
+  | null
+  | input (index : Nat)
+  | advance (body : Expr) (bytes : Nat)
+  | branch (left right : Expr)
+
+/-- Concrete pointer arithmetic, independent of the declaration. Keep
+the original argument number through additions and either branch. -/
+inductive Produces (args : Nat → BitVec 64) : Expr → Option Nat → BitVec 64 → Prop where
+  | null : Produces args .null none 0
+  | input (i) : Produces args (.input i) (some i) (args i)
+  | advance {e src addr} (bytes) : Produces args e src addr →
+      Produces args (.advance e bytes) src (addr + BitVec.ofNat 64 bytes)
+  | left {e src addr} (other) : Produces args e src addr →
+      Produces args (.branch e other) src addr
+  | right {e src addr} (other) : Produces args e src addr →
+      Produces args (.branch other e) src addr
+
+/-- Accumulate displacements without modular reduction. Every branch
+must match. Null cannot justify a nonzero displacement. -/
+private def matchesAt (c : Claim) (pending : Nat) : Expr → Bool
+  | .null => c.nullable && pending == 0
+  | .input i => i == c.index && pending == c.delta
+  | .advance e n => matchesAt c (n + pending) e
+  | .branch l r => matchesAt c pending l && matchesAt c pending r
+
+def validate (arity : Nat) (body : Expr) : List Claim → Option Claim
+  | [c] => if c.index < arity ∧ matchesAt c 0 body = true then some c else none
+  | _ => none
+
+variable {args : Nat → BitVec 64} {body : Expr} {src : Option Nat} {addr : BitVec 64}
+  {c : Claim} {claims : List Claim} {arity : Nat}
+
+private theorem matches_sound (actual : Produces args body src addr) {pending : Nat}
+    (ok : matchesAt c pending body = true) :
+    (src = none ∧ addr = 0 ∧ c.nullable = true ∧ pending = 0) ∨
+    (src = some c.index ∧
+      addr + BitVec.ofNat 64 pending = args c.index + BitVec.ofNat 64 c.delta) := by
+  induction actual generalizing pending with
+  | null => exact .inl ⟨rfl, rfl, by simpa [matchesAt] using ok⟩
+  | input i =>
+    simp [matchesAt] at ok
+    exact .inr (by simp [ok.1, ok.2])
+  | advance bytes _ ih =>
+    rcases ih (pending := bytes + pending) ok with ⟨none, zero, nullable, sum⟩ | ⟨idx, eq⟩
+    · have h : bytes = 0 := by omega
+      exact .inl ⟨none, by simp [zero, h], nullable, by omega⟩
+    · exact .inr ⟨idx, by simpa [BitVec.add_assoc, BitVec.ofNat_add] using eq⟩
+  | left _ _ ih => exact ih (Bool.and_eq_true_iff.mp ok).1
+  | right _ _ ih => exact ih (Bool.and_eq_true_iff.mp ok).2
+
+theorem exact_result (valid : validate arity body claims = some c)
+    (actual : Produces args body src addr) :
+    claims = [c] ∧ c.index < arity ∧ ((src = none ∧ addr = 0 ∧ c.nullable = true) ∨
+      (src = some c.index ∧ addr = args c.index + BitVec.ofNat 64 c.delta)) := by
+  match claims with
+  | [tag] =>
+    by_cases h : tag.index < arity ∧ matchesAt tag 0 body = true
+    · simp only [validate, if_pos h, Option.some.injEq] at valid
+      subst tag
+      exact ⟨rfl, h.1, by simpa using matches_sound actual h.2⟩
+    · simp only [validate, if_neg h, reduceCtorEq] at valid
+  | [] | _ :: _ :: _ => simp [validate] at valid
+
+/-- A read requires a caller borrow at the combined displacement and a
+null check for optional results. No byte before the result or beyond the
+caller extent is included in the new borrow. -/
+theorem result_borrow {readable : Nat → Prop} {size field : Nat}
+    (valid : validate arity body claims = some c) (actual : Produces args body src addr)
+    (nonnull : 0 < (args c.index).toNat) (guarded : c.nullable = false ∨ addr ≠ 0)
+    (caller : FieldReader.Borrow readable (args c.index) size (c.delta + field)) :
+    src = some c.index ∧ addr.toNat = (args c.index).toNat + c.delta ∧
+      0 < addr.toNat ∧ FieldReader.Borrow readable addr (size - c.delta) field := by
+  rcases (exact_result valid actual).2.2 with ⟨_, zero, optional⟩ | ⟨idx, eq⟩
+  · simp [optional, zero] at guarded
+  have limit := caller.extent
+  have inside := caller.field
+  have base : addr.toNat = (args c.index).toNat + c.delta := by
+    rw [eq, Bytes.address_no_wrap _ _ size limit (by omega)]
+  refine ⟨idx, base, by omega, by omega, by omega, ?_, ?_⟩
+  · rw [base, Nat.add_assoc]
+    exact caller.aligned
+  · intro i lt
+    rw [base, Nat.add_assoc]
+    exact caller.owned (c.delta + i) (by omega)
+
+/-- The input can itself come from a chain of checked read-only results.
+The final read must fit the immediate view, even if the backing storage
+is larger. The returned pointer retains the caller's argument identity. -/
+theorem forwarded_read {readable : Nat → Prop} {a : Storage} {field : Nat}
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
+    (claim : summary (facts.claims owner) = some view)
+    (storage : facts.storage slot = some a)
+    (live : ∀ i, i < a.size → readable (a.base.toNat + i))
+    (valid : validate arity body claims = some c) (actual : Produces args body src addr)
+    (input : args c.index = a.base + BitVec.ofNat 64 off)
+    (guarded : c.nullable = false ∨ addr ≠ 0)
+    (inside : c.delta + field + 4 ≤ view.size)
+    (aligned : (a.base.toNat + off + (c.delta + field)) % 4 = 0) :
+    src = some c.index ∧ addr.toNat = a.base.toNat + off + c.delta ∧
+      ∀ i, i < 4 → readable ((addr + BitVec.ofNat 64 field).toNat + i) := by
+  obtain ⟨pos, raw, caller⟩ := borrow ok result claim storage live inside aligned
+  rw [← input] at caller raw
+  obtain ⟨idx, exactAddr, _, read⟩ := result_borrow valid actual (by omega) guarded caller
+  exact ⟨idx, exactAddr.trans (by rw [raw]), FieldReader.access_readable read⟩
+
+/- Equal byte addresses cannot substitute for the declared argument.
+Both arms matter, including a null arm the current caller never selects. -/
+private def optional : Claim := ⟨1, 0, true⟩
+
+example : validate 3 (.branch (.input 1) .null) [optional] = some optional ∧
+    validate 3 (.branch (.input 2) .null) [optional] = none ∧
+    validate 3 (.branch (.advance (.input 1) 4) .null) [optional] = none ∧
+    validate 3 (.branch (.input 1) .null) [optional, ⟨1, 0, false⟩] = none := by decide
+
+example : validate 1 (.advance (.advance (.input 0) 3) 1) [⟨0, 4, false⟩] =
+      some ⟨0, 4, false⟩ ∧
+    validate 1 (.branch (.input 0) .null) [⟨0, 0, false⟩] = none ∧
+    validate 1 (.advance (.input 0) (2^64 + 4)) [⟨0, 4, false⟩] = none ∧
+    validate 1 .null [optional] = none := by decide
+
+end Relative
 
 section
 
