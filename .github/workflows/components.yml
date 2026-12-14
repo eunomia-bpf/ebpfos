@@ -31,10 +31,6 @@ on:
       - '.github/workflows/components.yml'
   workflow_dispatch:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
