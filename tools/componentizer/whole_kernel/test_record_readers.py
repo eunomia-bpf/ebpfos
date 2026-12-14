@@ -139,3 +139,23 @@ def test_record_readers(tmp_path):
     emitted=infer(cast_image)
     declaration=next(line for line in emitted.splitlines() if line.startswith('define ') and '@field_cast(' in line)
     assert '"ebpfos.inferred.read.object"' not in declaration,declaration
+
+    # A one-register value argument keeps its logical record in BTF.
+    # Check both pointer positions and a same-size, different record.
+    pair = '''struct object { unsigned value; };
+struct key { unsigned index; };
+unsigned first(struct object *p, struct key k) {return p->value + k.index;}
+unsigned last(struct key k, struct object *p) {return p->value + k.index;}
+'''
+    cast_source.write_text(pair)
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', cast_source, '-o', cast_ir], check=True)
+    for member in ('index', 'other'):
+        cast_source.write_text(pair.replace('index', member))
+        subprocess.run([*common, '-c', cast_source, '-o', cast_image], check=True)
+        emitted = infer(cast_image)
+        for name in ('first', 'last'):
+            definition = next(line for line in emitted.splitlines()
+                              if line.startswith('define ') and '@'+name+'(' in line)
+            assert ('"ebpfos.inferred.read.object"' in definition) == (member == 'index'), definition
+            subprocess.run(['llvm-diff-18', cast_ir, bound, name], check=True)
+        assert 'arg:trusted' not in emitted
