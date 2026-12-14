@@ -49,6 +49,19 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     path = tmp_path/'catalog.json.gz'
     path.write_bytes(gzip.compress(json.dumps(dict(image='frozen',components=rows)).encode()))
     assert list(iter_components(path)) == rows
+    # Stop before decoding the next row, even when the first crosses a read boundary.
+    partial = tmp_path/'partial.json'
+    partial.write_text('{"components":['+json.dumps(rows[0])+',')
+    assert main(['list', '--catalog', str(partial), '--limit', '1']) == 0
+    assert json.loads(capsys.readouterr().out) == rows[:1]
+    assert main(['list', '--catalog', str(partial), '--limit', '1', '--summary']) == 0
+    assert json.loads(capsys.readouterr().out) == [dict(id='one', entry_points=['left'])]
+    assert main(['list', '--catalog', str(path), '--entry', 'right']) == 0
+    assert json.loads(capsys.readouterr().out) == []  # private member
+    for flags in (['--summary'], ['--limit', '1'], ['--catalog', str(path), '--limit', '0'],
+                  ['--catalog', str(path), '--offset', '-1']):
+        assert main(['list', *flags]) == 1
+        assert not capsys.readouterr().out
     # A selected component is sufficient for another edit, even without a full catalog.
     previous = tmp_path/'previous'
     previous.mkdir()
@@ -149,6 +162,22 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert replies[4]['error']['code'] == -32602
     assert replies[5]['error']['code'] == -32602
     assert replies[6]['error']['code'] == -32600
+
+    catalog = tmp_path/'entries.json.gz'
+    rows = [dict(id=name, entry_points=entries, members=entries+['private']) for name, entries in
+            [('a', ['f']), ('b', ['other']), ('c', ['f', 'g']), ('d', ['f'])]]
+    catalog.write_bytes(gzip.compress(json.dumps(dict(components=rows)).encode()))
+    schema = replies[1]['result']['tools'][3]['inputSchema']['properties']
+    assert schema['limit']['minimum'] == 1 and schema['offset']['minimum'] == 0
+    assert schema['summary']['type'] == 'boolean'
+    query = dict(catalog=str(catalog), entry='f', offset=1, limit=1)
+    options = [dict(limit=n) for n in (None, [], True)] + [dict(summary='false'), dict(summary=False),
+                                                          dict(summary=True)]
+    pages = serve(destination, *(dict(jsonrpc='2.0', id=i, method='tools/call',
+                    params=dict(name='list', arguments=query | flags)) for i, flags in enumerate(options)))
+    assert [r['error']['code'] for r in pages[:-2]] == [-32602] * 4
+    assert pages[-2]['result']['structuredContent']['result'] == [rows[2]]
+    assert pages[-1]['result']['structuredContent']['result'] == [dict(id='c', entry_points=['f', 'g'])]
 
     # Only an omitted ID selects the latest publication.
     invalid = [None, [], '', dict(publication=None), dict(publication=''), dict(publication=42)]
