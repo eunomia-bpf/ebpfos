@@ -137,7 +137,9 @@ echo "$rc" > /output/{case}.rc
                           ('field', 'write to non-allowlisted'),
                           ('unaudited', 'verified -> unverified: get_random_u32')]:
         assert read(case+'.rc').strip() == '1' and not read(case), read(case+'.err')
-        log = read(case+'-logs/0')
+        # One attempt per case, with or without a publication subdirectory.
+        entry, = (output/'calls'/(case+'-logs')).rglob('0.gz')
+        log = gzip.decompress(entry.read_bytes()).decode()
         assert log.count(message) == (2 if case == 'unaudited' else 1), (log, read(case+'.err'))
     assert read('registered.rc').strip() == '0', read('registered.err')
     published = json.loads(read('registered'))
