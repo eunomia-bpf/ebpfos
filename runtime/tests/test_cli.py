@@ -43,12 +43,27 @@ def test_fetch_preserves_destination_boundary(tmp_path,kind):
     assert not (tmp_path/'escape').exists()
 
 
-def test_catalog_streaming_keeps_whole_components(tmp_path):
+def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     rows = [dict(id='one',members=['left','right'],entry_points=['left'],source='x'*90000),
             dict(id='two',members=['third'],entry_points=['third'],source='braces ] } and quote \"')]
     path = tmp_path/'catalog.json.gz'
     path.write_bytes(gzip.compress(json.dumps(dict(image='frozen',components=rows)).encode()))
     assert list(iter_components(path)) == rows
+    # A selected component is sufficient for another edit, even without a full catalog.
+    previous = tmp_path/'previous'
+    previous.mkdir()
+    (previous/'component.json').write_text(json.dumps(rows[0]))
+    assert main(['list', '--catalog', str(previous)]) == 0
+    assert json.loads(capsys.readouterr().out) == rows[:1]
+    (tmp_path/'manifest.json').write_text('{"paths": {}}')
+    source = tmp_path/'edit.c'
+    source.touch()
+    args = ['--bundle', str(tmp_path), 'component', 'build', '--catalog', str(previous)]
+    assert main([*args, str(source)+':right']) == 1
+    assert 'private member of one' in capsys.readouterr().err
+    assert main([*args, str(source)+':left', '--out', str(previous)]) == 1
+    assert 'Use --out with a new directory' in capsys.readouterr().err
+    assert json.loads((previous/'component.json').read_text()) == rows[0]
 
 
 def image_plan(tmp_path):
@@ -132,8 +147,10 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
     args = parser().parse_args(['--bundle', str(tmp_path), 'mcp', '--state', 's', '--pins', 'p'])
     assert tool_arguments(args, 'publish', dict(component='c', scope='pid', pid=7)) == [
         '--bundle', str(tmp_path), 'publish', '--scope=pid', '--pid=7', '--state', 's', '--pins', 'p', '--', 'c']
-    assert tool_arguments(args, 'component_build', dict(target='a.c:f', component='x', cflag=['-DA', '-DB'])) == [
-        '--bundle', str(tmp_path), 'component', 'build', '--component=x', '--cflag=-DA', '--cflag=-DB', '--', 'a.c:f']
+    assert tool_arguments(args, 'component_build', dict(target='a.c:f', component='x', btf='base.btf',
+                                                       cflag=['-DA', '-DB'])) == [
+        '--bundle', str(tmp_path), 'component', 'build', '--component=x', '--btf=base.btf',
+        '--cflag=-DA', '--cflag=-DB', '--', 'a.c:f']
     assert tool_arguments(args, 'rollback', dict(publication='id')) == [
         '--bundle', str(tmp_path), 'rollback', '--state', 's', '--', 'id']
     for name, values in [('publish', dict(component='c', scope='global')), ('component_build', dict(target='a.c:f')),
