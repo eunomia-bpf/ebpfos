@@ -201,7 +201,7 @@ struct NativeGlobalReads : PassInfoMixin<NativeGlobalReads> {
 };
 
 static bool matches(ImageTypes &types, Function &function, const btf_type *proto,
-                    bool nativeResult=false) {
+                    bool nativeResult=false, DISubroutineType *objectSignature=nullptr) {
   nativeResult |= function.isDeclaration() && function.getMetadata("ebpfos.native.entry");
   if (nativeResult && ebpfos::native_set::nativeValueABI(function,types.image.data,proto,
       [&](Type *type,unsigned id){return matches(types,type,id);},
@@ -210,8 +210,18 @@ static bool matches(ImageTypes &types, Function &function, const btf_type *proto
       (!matches(types,function.getReturnType(),proto->type) &&
        !(nativeResult && ebpfos::native_set::integerRecordResult(types.image.data,
            function.getReturnType(),proto->type))))return false;
-  for (Argument &arg:function.args())
-    if (!matches(types,arg.getType(),btf_params(proto)[arg.getArgNo()].type))return false;
+  for (Argument &arg:function.args()) {
+    unsigned id=btf_params(proto)[arg.getArgNo()].type;
+    if (matches(types,arg.getType(),id))continue;
+    // A by-value integer record can occupy one unchanged scalar slot next
+    // to an object pointer. Keep the pointer's position only when the full
+    // source record matches the image and occupies exactly that register.
+    auto *word=dyn_cast<IntegerType>(arg.getType());
+    if (!objectSignature || !word || word->getBitWidth()>64 ||
+        ebpfos::native_set::integerRecordResultBits(types.image.data,id)!=word->getBitWidth() ||
+        !objectParameterLayout(types,id,objectSignature->getTypeArray()[arg.getArgNo()+1]))
+      return false;
+  }
   return true;
 }
 
@@ -1499,9 +1509,9 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
     if (function.isDeclaration() || function.hasLocalLinkage() || !scope ||
         (!scalarResult && (!result->isPointerTy() || result->getPointerAddressSpace())) ||
         !scope->getType() || (proto && btf_vlen(proto)!=function.arg_size()))continue;
-    bool nativeABI=!proto || matches(types,function,proto);
     auto signature=scope->getType()->getTypeArray();
     if (signature.size()!=function.arg_size()+1)continue;
+    bool nativeABI=!proto || matches(types,function,proto,false,scope->getType());
     SmallVector<Metadata *,8> retained;
     DenseMap<DILocalVariable *,DILocalVariable *> replacements;
     for (DINode *node:scope->getRetainedNodes()) {
