@@ -258,6 +258,14 @@ entry context permits sleep. A return continuation alone would give the
 state after the call. The result concerns declared entry contexts.
 Relating them to runtime states also requires sound native effects.
 
+With balanced frames, a typed start and sound native effects,
+`B1.blocking_frames_clear` covers explicit sleep, mutex acquisition and
+calls to marked targets. At each such instruction, the running state
+permits sleep. Spin, IRQ-shared spin and RCU depths are zero there and
+at every suspended caller's return point. This does not grant permission
+to sleep at the return point. In the `irqReturn` example the callee
+disables interrupts after sleeping and returns with interrupts off.
+
 Complete target resolution (including callbacks), correct membership,
 resource kinds and kernel facts are premises. These proofs do not cover
 extraction, calls inside native code, later replacements or `livepatch`.

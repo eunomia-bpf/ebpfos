@@ -1,4 +1,4 @@
-import Instances.EBPFOS.SafeCalls
+import Instances.EBPFOS.SafeFrames
 
 /-! B1 on the resolved call graph of a fixed component. Each possible
 target has its own call node, as in SafeCalls. Resident contracts and explicit
@@ -41,17 +41,19 @@ private def propagate (b : Boundary) : Nat → List Node → List Nat → List N
 
 /-- The same two primitive cases that require permission to sleep in
 the context machine. The resource table determines the lock kind. -/
+private def primitiveBlocks (p : Program) : Action → Bool
+  | .primitive .sleep _ => true
+  | .primitive (.acquire token) _ => resourceIs p.resources token .mutex
+  | _ => false
+
 private def seeds (p : Program) : List Nat :=
-  (p.nodes.filter fun n =>
-    match n.action with
-    | .primitive .sleep _ => true
-    | .primitive (.acquire token) _ => resourceIs p.resources token .mutex
-    | _ => false).map Node.owner
+  (p.nodes.filter fun n => primitiveBlocks p n.action).map Node.owner
 
 private theorem seeds_sound : ∀ i ∈ seeds p, Blocks p b i := by
   intro i hit
   obtain ⟨n, member, rfl⟩ := List.mem_map.mp hit
   obtain ⟨present, op⟩ := List.mem_filter.mp member
+  unfold primitiveBlocks at op
   split at op
   · exact .sleep present (by assumption)
   · exact .mutex present (by assumption) op
@@ -131,11 +133,12 @@ theorem blocking_iff {id} : blocking p b id = true ↔ Blocks p b id := by
     induction path with
     | resident outside found blocks => simp [blocking, marked, outside, found, blocks]
     | sleep member action =>
-      have known := keep (List.mem_map.mpr ⟨_, List.mem_filter.mpr ⟨member, by simp [action]⟩, rfl⟩)
+      have known := keep (List.mem_map.mpr
+        ⟨_, List.mem_filter.mpr ⟨member, by simp [primitiveBlocks, action]⟩, rfl⟩)
       simp [blocking, marked, known]
     | mutex member action mutex =>
       have known := keep (List.mem_map.mpr
-        ⟨_, List.mem_filter.mpr ⟨member, by simp [action, mutex]⟩, rfl⟩)
+        ⟨_, List.mem_filter.mpr ⟨member, by simp [primitiveBlocks, action, mutex]⟩, rfl⟩)
       simp [blocking, marked, known]
     | caller member action _ ih =>
       have known := closed _ member (by simpa [hits, action] using ih)
@@ -247,6 +250,96 @@ theorem blocking_stack {pc st} {entry n : Node} {u : Machine}
   subst current
   exact chain_allowed ok saved chain path
 
+private theorem sleep_depth_zero {p : Program} {s : ContextTyping.State}
+    (allowed : sleepAllowed p.resources s = true) {k : ResourceKind}
+    (atomic : k = .spin ∨ k = .spinIRQ ∨ k = .rcu) : B2.depth p s k = 0 := by
+  apply List.countP_eq_zero.mpr
+  intro i member hit
+  obtain ⟨kind, held⟩ := Bool.and_eq_true_iff.mp hit
+  have bound := List.mem_range.mp member
+  have same : p.resources[i].kind = k := by
+    simpa [resourceIs, List.getElem?_eq_getElem bound] using kind
+  have bit : s.held[i]? = some true := by
+    cases h : s.held[i]? with
+    | none => simp [owns, h] at held
+    | some v => exact congrArg some (by simpa [owns, h] using held)
+  obtain ⟨lt, on⟩ := List.getElem?_eq_some_iff.mp bit
+  have inside : i < (p.resources.zip s.held).length := by
+    rw [List.length_zip]
+    omega
+  have clear := (Bool.and_eq_true_iff.mp allowed).2
+  simp only [Bool.not_eq_true', List.any_eq_false] at clear
+  have free := clear _ (List.getElem_mem inside)
+  rcases atomic with rfl | rfl | rfl <;> simp [List.getElem_zip, on, same] at free
+
+/-- Only the specific blocking instruction requires sleep permission.
+Other instructions in a marked function may still hold atomic tokens. -/
+def requiresSleep (p : Program) (b : Boundary) : Action → Bool
+  | .call target _ => blocking p b target
+  | action => primitiveBlocks p action
+
+private theorem site_facts {u : Machine} {n : Node}
+    (checked : check p = true) (ok : checkCalls p b = true)
+    (typed : Typed p u) (found : p.nodes[u.pc]? = some n)
+    (verified : b.member n.owner = some .verified)
+    (hit : requiresSleep p b n.action = true) :
+    Blocks p b n.owner ∧ sleepAllowed p.resources u.state = true := by
+  have member := lookup_member found
+  unfold requiresSleep at hit
+  split at hit
+  · rename_i target resume call
+    have path := blocking_iff.mp hit
+    obtain ⟨⟨current, atPC, state⟩, _⟩ := typed
+    rw [state, Option.some.inj (atPC.symm.trans found)]
+    exact ⟨.caller member call path, call_allowed ok member verified call path⟩
+  · have owner : Blocks p b n.owner :=
+      seeds_sound _ (List.mem_map.mpr ⟨n, List.mem_filter.mpr ⟨member, hit⟩, rfl⟩)
+    refine ⟨owner, ?_⟩
+    unfold primitiveBlocks at hit
+    split at hit
+    · rename_i next sleep
+      exact (Bool.and_eq_true_iff.mp (checked_primitive_obligations checked typed found sleep)).1
+    · rename_i token next acquire
+      have allowed := (Bool.and_eq_true_iff.mp
+        (checked_primitive_obligations checked typed found acquire)).1
+      obtain ⟨r, lookup, kind⟩ : ∃ r, p.resources[token]? = some r ∧ r.kind = .mutex := by
+        cases h : p.resources[token]? with
+        | none => simp [resourceIs, h] at hit
+        | some r => exact ⟨r, rfl, by simpa [resourceIs, h] using hit⟩
+      simpa [basicPermitted, resourceIs, lookup, kind] using (Bool.and_eq_true_iff.mp allowed).2
+    · contradiction
+
+/-- B1 checks the original inputs to suspended calls. B2 relates each
+saved continuation to the running state. Only held tokens are preserved
+across a balanced call, so the continuation need not permit sleep. -/
+theorem blocking_frames_clear {pc st} {entry n : Node} {u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b)
+    (ok : checkCalls p b = true) (balance : B2.balanced p = true)
+    (effects : NativeSound native) (start : p.nodes[pc]? = some entry)
+    (verified : b.member entry.owner = some .verified) (typed : Typed p ⟨pc, st, []⟩)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨pc, st, []⟩ u)
+    (found : p.nodes[u.pc]? = some n) (hit : requiresSleep p b n.action = true)
+    {k : ResourceKind} (atomic : k = .spin ∨ k = .spinIRQ ∨ k = .rcu) :
+    sleepAllowed p.resources u.state = true ∧ B2.depth p u.state k = 0 ∧
+    ∀ frame ∈ u.stack, Blocks p b frame.callee ∧
+      ∃ f caller, p.functions[frame.callee]? = some f ∧ p.nodes[frame.resume]? = some caller ∧
+        sleepAllowed p.resources f.before = true ∧ B2.depth p caller.before k = 0 := by
+  obtain ⟨current, atPC, tier, _⟩ := from_entry checked safe start verified run
+  have same := Option.some.inj (atPC.symm.trans found)
+  subst current
+  obtain ⟨path, allowed⟩ :=
+    site_facts checked ok (checked_execution checked effects typed run) found tier hit
+  have zero := sleep_depth_zero (p := p) allowed atomic
+  refine ⟨allowed, zero, ?_⟩
+  intro frame member
+  obtain ⟨blocks, f, fn, before⟩ :=
+    blocking_stack checked safe ok start verified run found path frame member
+  have here : Located p b pc [] := ⟨entry, start, verified, trivial⟩
+  obtain ⟨_, caller, _, lookup, _, _, lower⟩ :=
+    B2.reached_frames checked balance safe effects typed here run frame member
+  exact ⟨blocks, f, caller, fn, lookup, before, Nat.eq_zero_of_le_zero (zero ▸ lower k)⟩
+
 /-- Changing any submitted function declarations, including stripping
 every sleepability tag, leaves the check on the same resolved graph intact. -/
 theorem declarations_irrelevant (p : Program) (b : Boundary)
@@ -312,6 +405,47 @@ example : check (acquireAfterEnable .mutex) = true ∧
     checkCalls (acquireAfterEnable .mutex) boundary = false ∧
     check (acquireAfterEnable .spin) = true ∧
     checkCalls (acquireAfterEnable .spin) boundary = true := by decide
+
+/- The callee sleeps, disables interrupts and returns. The suspended
+call's input allows sleep while its continuation does not. -/
+private def irqReturn : Program :=
+  let on := task false
+  let off := {on with irqOff := true}
+  ⟨[⟨"rcu", .rcu⟩],
+   [⟨on, off, 0, false, false⟩, ⟨on, off, 2, false, false⟩],
+   [⟨0, on, .call 1 1⟩, ⟨0, off, .ret⟩, ⟨1, on, .primitive .sleep 3⟩,
+    ⟨1, on, .primitive .disableIRQ 4⟩, ⟨1, off, .ret⟩]⟩
+
+example (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+    (effects : NativeSound native) :
+    let u : Machine := ⟨2, task false, [⟨1, 1⟩]⟩
+    ContextTyping.Step irqReturn native ⟨0, task false, []⟩ u ∧
+    sleepAllowed irqReturn.resources u.state = true ∧
+    ∃ caller, irqReturn.nodes[1]? = some caller ∧
+      B2.depth irqReturn caller.before .rcu = 0 ∧
+      sleepAllowed irqReturn.resources caller.before = false := by
+  let first : Node := ⟨0, task false, .call 1 1⟩
+  let sleep : Node := ⟨1, task false, .primitive .sleep 3⟩
+  let off := {task false with irqOff := true}
+  let inner : ContextTyping.Function := ⟨task false, off, 2, false, false⟩
+  have safe : Admitted irqReturn boundary := by
+    intro pc n target resume f lookup _ action called
+    have node := lookup_member lookup
+    simp only [irqReturn, List.mem_cons, List.not_mem_nil, or_false] at node
+    rcases node with rfl | rfl | rfl | rfl | rfl <;> cases action
+    have eq : f = inner := Option.some.inj (called.symm.trans rfl)
+    subst f
+    exact ⟨rfl, sleep, rfl, rfl⟩
+  have step : ContextTyping.Step irqReturn native
+      ⟨0, task false, []⟩ ⟨2, task false, [⟨1, 1⟩]⟩ :=
+    .call (n := first) (f := inner) (target := 1) (resume := 1) rfl rfl rfl rfl
+  obtain ⟨allowed, _, stack⟩ := blocking_frames_clear
+    (entry := first) (n := sleep) (k := .rcu) (by decide) safe (by decide) (by decide)
+    effects rfl rfl ⟨⟨first, rfl, rfl⟩, by simp⟩ (.cons step (.nil _)) rfl rfl (by simp)
+  obtain ⟨_, _, caller, _, found, _, zero⟩ := stack ⟨1, 1⟩ (by simp)
+  have eq : caller = ⟨0, off, .ret⟩ := Option.some.inj (found.symm.trans rfl)
+  subst caller
+  exact ⟨step, allowed, _, found, zero, rfl⟩
 
 end B1
 end Replacement.EBPFOS.SafeCalls
