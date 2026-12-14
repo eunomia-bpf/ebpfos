@@ -6,18 +6,28 @@ import gzip
 import json
 import subprocess
 import sys
+from functools import partial
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT))
-from verifier.runtime.link.compatibility import compare
+from verifier.runtime.link.compatibility import compare as compare_contract
 SOURCE='''struct state { unsigned long value; union { unsigned long left, right; } u; unsigned long *next; };
 unsigned long entry(struct state *s, unsigned long x) { s->value = x; return 1; }
 '''
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();w=a.work.resolve();r=a.out.resolve();w.mkdir(parents=True,exist_ok=True);r.mkdir(parents=True,exist_ok=True);records=[]
+ p = argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--reader', type=Path, required=True)
+ p.add_argument('--cache-root', type=Path)
+ p.add_argument('--work', type=Path, required=True)
+ p.add_argument('--out', type=Path, required=True)
+ a = p.parse_args()
+ reader, w, r = a.reader.resolve(), a.work.resolve(), a.out.resolve()
+ compare = partial(compare_contract, cache_root=a.cache_root)
+ w.mkdir(parents=True, exist_ok=True)
+ r.mkdir(parents=True, exist_ok=True)
+ records = []
  def run(label,argv):
   q=subprocess.run(list(map(str,argv)),capture_output=True,text=True);records.append(dict(label=label,argv=list(map(str,argv)),rc=q.returncode,stdout=q.stdout,stderr=q.stderr));(r/'commands.json.gz').write_bytes(gzip.compress(json.dumps(records).encode()));q.check_returncode()
- reader=w/'source-effects';run('build',['python3', str(ROOT / 'tools/compiler.py'), 'effects', 'build',reader])
  cases={
  'baseline':(SOURCE,True),
  'entry-return':(SOURCE.replace('return 1;', 'return 9;'),True),
