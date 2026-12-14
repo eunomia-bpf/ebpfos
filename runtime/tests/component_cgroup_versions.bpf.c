@@ -8,7 +8,13 @@
 #ifndef SECOND
 #define SECOND 63002
 #endif
-#ifdef EXTERNAL
+#ifdef CROSS_ENTRY
+__attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return SECOND; }
+static __attribute__((__noinline__,optnone)) long nested(long value)
+{
+ return __x64_sys_getsid(0) == SECOND ? value : -1;
+}
+#elif defined(EXTERNAL)
 extern long schedule_timeout(long) __ksym;
 static __attribute__((__noinline__,optnone)) long nested(long value) { return schedule_timeout(value); }
 #elif defined(HELPER)
@@ -22,7 +28,9 @@ static __attribute__((__noinline__,optnone)) long nested(long value) { return va
 #define nested(value) (value)
 #endif
 __attribute__((__noinline__,optnone)) long __x64_sys_getpgid(unsigned long frame) { return nested(FIRST); }
+#ifndef CROSS_ENTRY
 __attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return nested(SECOND); }
+#endif
 SEC("component/__x64_sys_getpgid") int load_pgid(unsigned long *context) { return __x64_sys_getpgid(0); }
 SEC("component/__x64_sys_getsid") int load_sid(unsigned long *context) { return __x64_sys_getsid(0); }
 #ifdef DISCOVER_COMPONENT

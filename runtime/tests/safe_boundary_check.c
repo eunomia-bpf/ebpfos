@@ -39,11 +39,17 @@ static void calls(const char *path)
 int main(int argc, char **argv)
 {
  if (argc == 2) { calls(argv[1]);return 0; }
- assert(argc == 5);
+ assert(argc == 5 || argc == 6);
  const char *names[] = {"__x64_sys_getpgid","__x64_sys_getsid","nested"};
  struct rt_component_version *v = NULL;
  int safe = !strcmp(argv[1],"safe");
  int error = rt_component_version_open(argv[4],names,atoi(argv[2]),names,2,&v);
+ if (!error && argc == 6) {
+  struct member *target = find_member(v,argv[5]);
+  assert(target && target->program);
+  error = bpf_program__set_flags(target->program,
+                                 bpf_program__flags(target->program) | BPF_F_TRUSTED_KERNEL);
+ }
  if (!error && safe) error = rt_component_version_set_policy(v,BPF_POLICY_SAFE);
  if (!error) error = rt_component_version_load(v,argv[3],NULL);
  const char *report = v ? rt_component_version_boundary_report(v) : NULL;

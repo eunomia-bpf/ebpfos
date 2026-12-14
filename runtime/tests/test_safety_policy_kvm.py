@@ -34,7 +34,7 @@ def test_safe_component_boundary(request, tmp_path):
     output.mkdir(parents=True, exist_ok=True)
     driver = boundary_driver(tmp_path)
     files = {'boundary': driver}
-    for variant in ('nested', 'external', 'helper'):
+    for variant in ('nested', 'external', 'helper', 'cross_entry'):
         obj = tmp_path/(variant+'.o')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-D'+variant.upper(),
                         '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
@@ -44,8 +44,10 @@ def test_safe_component_boundary(request, tmp_path):
     launch = 'set -e\n'
     for name, args, variant in [('missing', 'safe 2', 'nested'), ('external', 'safe 3', 'external'),
                                 ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
-                                ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper')]:
-        launch += f'/boundary {args} /output/{name}-logs /{variant}.o > /output/{name} 2> /output/{name}.err\n'
+                                ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper'),
+                                ('listed', 'safe 3', 'cross_entry'), ('mixed', 'safe 3', 'cross_entry')]:
+        trusted = ' __x64_sys_getsid' if name == 'mixed' else ''
+        launch += f'/boundary {args} /output/{name}-logs /{variant}.o{trusted} > /output/{name} 2> /output/{name}.err\n'
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
           files, launch, 'calls', timeout_seconds=240,
           retire_staging=True)
@@ -62,7 +64,12 @@ def test_safe_component_boundary(request, tmp_path):
     external = read('external')
     assert 'load=-13' in external and 'published=' not in external, (external, read('external.err'))
     assert external.count('verified -> unlisted: nested -> schedule_timeout') == 2, external
-    for name in ('compat', 'closed', 'helper'):
+    mixed = read('mixed')
+    assert 'load=-13' in mixed and 'published=' not in mixed, (mixed, read('mixed.err'))
+    assert 'verified -> trusted: entry __x64_sys_getsid' in mixed, mixed
+    assert 'verified -> trusted: nested -> __x64_sys_getsid' in mixed, mixed
+    assert mixed.count('verified ->') == 2, mixed
+    for name in ('compat', 'closed', 'helper', 'listed'):
         assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 
 
