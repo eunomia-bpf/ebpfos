@@ -15,6 +15,18 @@ from tools.release.bundle import prepare_assets, rootfs, manifest
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def vm_overrides(request):
+    """Resolve optional guest inputs before changing into the example directory."""
+    args = []
+    image = request.config.getoption('--kernel-image')
+    if image:
+        args.extend(['--kernel-image', str(image.resolve())])
+    library = case_option(request, '--library', type=Path)
+    if library:
+        args.extend(['--library', str(library.resolve())])
+    return args
+
+
 @pytest.mark.guest
 def test_mcp_hello(request, tmp_path, monkeypatch):
     """Use the public VM command with a guest build or an existing component."""
@@ -26,12 +38,7 @@ def test_mcp_hello(request, tmp_path, monkeypatch):
         pytest.skip('supply --bundle through --guest-config')
     out = request.config.getoption('--guest-results').resolve()
     args = ['--bundle', str(path.resolve()), 'vm', '--current-cli', '--out', str(out), '--idle-timeout', '180']
-    image = request.config.getoption('--kernel-image')
-    if image:
-        args.extend(['--kernel-image', str(image.resolve())])
-    library = case_option(request, '--library', type=Path)
-    if library:
-        args.extend(['--library', str(library.resolve())])
+    args.extend(vm_overrides(request))
     hello = ROOT/'examples/hello'
     (tmp_path/'run.py').symlink_to(hello/'run.py')
     launch = 'set -e\n'
@@ -334,6 +341,7 @@ def test_saved_selection_hello(request, tmp_path, monkeypatch, capsys):
         pytest.skip('supply --bundle and a previous hello --component through --guest-config')
     bundle = Bundle(bundle)
     out = request.config.getoption('--guest-results').resolve()
+    overrides = vm_overrides(request)
     selection = tmp_path/'previous'
     selection.mkdir()
     (selection/'component.json').symlink_to((previous/'component.json').resolve())
@@ -353,7 +361,7 @@ def test_saved_selection_hello(request, tmp_path, monkeypatch, capsys):
     assert main([*build, '--component', selected['id']]) == 0
     assert json.loads(Path('syscall.component/component.json').read_text()) == json.loads(
         (selection/'component.json').read_text())
-    assert main([*cli, 'vm', '--out', str(out), '--command', 'python3 run.py']) == 0
+    assert main([*cli, 'vm', *overrides, '--out', str(out), '--command', 'python3 run.py']) == 0
     data = json.loads(gzip.decompress((out/'vm/scopes.json.gz').read_bytes()))
     assert data['publications'] == data['rollbacks'] == 1
     assert data['observations'][1]['inside'] == 63001

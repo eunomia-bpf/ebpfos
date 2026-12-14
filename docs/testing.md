@@ -38,6 +38,13 @@ of command arguments, in that precedence order. For example:
 }
 ```
 
+For `runtime/tests/test_cli_kvm.py::test_saved_selection_hello`, supply
+`--bundle` and `--component` in the case configuration. The test rebuilds
+from the saved component row using the bundle's BTF. To run it against a
+different kernel, pass `--kernel-image` to pytest and set `--library` in
+the case configuration to the matching component library. Omitted inputs
+keep their bundle defaults, as in `test_mcp_hello`.
+
 The source check also accepts `--module`, `--callback` and
 `--expect-trusted-callx 0|1`. The canary check also accepts `--btf`, `--linker`,
 `--file-inputs` and `--global-bundle`. Inputs and image builds remain separate;
