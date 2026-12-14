@@ -30,6 +30,19 @@ __attribute__((noinline)) unsigned int div32_5(unsigned int x)
 { return x/5; }
 __attribute__((noinline)) unsigned int div32_7(unsigned int x)
 { return x/7; }
+static inline unsigned int quotient_sum(unsigned int x, unsigned int divisor)
+{
+ unsigned int sum = 0;
+ while (x >= divisor) {
+  x /= divisor;
+  sum += x;
+ }
+ return sum;
+}
+__attribute__((noinline)) unsigned long div32_chain(unsigned int x)
+{
+ return ((unsigned long)quotient_sum(x, 19) << 32) | quotient_sum(x, 7);
+}
 __attribute__((noinline)) unsigned int div32_high(unsigned int x)
 { return x/0x80000001U; }
 __attribute__((noinline)) SIGNED_SIZE unsigned int sdiv32_5(unsigned int x)
