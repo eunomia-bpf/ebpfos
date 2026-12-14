@@ -144,6 +144,36 @@ it retains the same native extraction/JIT and cold protocol assumptions.
 | `EvolutionMemory.Step.epoch/privateWrite`, `private_default`, `migration_future`, `composition/infinite_composition` | `entry_epoch_apply/update/undo` in [function_entry_epoch.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entry_epoch.h) is the cold stopped-population counterpart; direct field stores remain normal LLVM/BPF instructions. | Establish global population coverage, matching relocated code and scalar/default correspondence. Hidden implementation-field writes may not erase source operation observations. The joined proof is not a concrete arbitrary migration-generator certificate. |
 | `EvolutionMemory.complete_return`, `representation_return`, `AvailableStep` | `entry_prepare`, saved generations, `entry_switch` and `entry_tables_apply/undo` in [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c) restore bindings; `entry_epoch_apply/update/undo` supplies a single cold transfer transaction. | A delayed representation return must convert current retained values; an earlier transaction snapshot is insufficient after subsequent writes. The general current-data conversion and matching compiled-artifact retention still need concrete certificates. The epoch's single model transition bounds neither copy work nor population size. |
 
+## Read-only byte results
+
+[`SafeResults.lean`](SafeResults.lean) checks the byte range a local
+function promises to return. A pointer result needs a single positive
+size below 2²⁹. Each annotated return must have at least one possible
+source. Every source must cover the promised span, including alternatives
+the caller may never observe.
+
+For example, a callee can return eight bytes starting four bytes into a
+twelve-byte array. A wrapper that advances another four bytes may return
+four bytes. It cannot promise five, or claim kernel lifetime for a result
+whose immediate supplier promises only program lifetime. This restriction
+holds even if the underlying bytes happen to reside in the kernel.
+
+`ReadOnly.origin` follows a finite chain of producing calls to the same
+storage slot and adds the offsets. `reached_result` connects that result to
+an admitted call and proves the address is nonzero without wrapping.
+`load_frame` gives the existing aligned word reader a borrow limited to the
+declared range and proves that its instruction preserves memory. The
+result carries no write grant.
+
+The [exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/905edd0436cbfd1e275dc4e7128d386655f98271/kernel/bpf/verifier.c#L23374)
+and the [result cases](../../../runtime/tests/test_readonly_result_kvm.py)
+are separate implementation evidence. The proof assumes correct pointer
+prototype and tag decoding, complete return origins, resolved calls and
+accurate storage and lifetime facts. It covers read-only, readable,
+unmanaged arrays and resident scalar regions with fixed nonnegative
+offsets. It does not establish termination, general pointer provenance
+or equivalence with the kernel checks.
+
 ## Local composition, rollback and trust
 
 `Progress.lean`, `certified_fair_response` and `certified_trace_response`, specialize the observed-response
