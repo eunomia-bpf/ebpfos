@@ -317,7 +317,7 @@ def prepare(work):
 
 
 @pytest.mark.guest
-def test_saved_selection_hello(request, tmp_path, monkeypatch):
+def test_saved_selection_hello(request, tmp_path, monkeypatch, capsys):
     """Rebuild on the host from one row and run the new object in the matching release."""
     from runtime.cli import Bundle, main
 
@@ -338,7 +338,12 @@ def test_saved_selection_hello(request, tmp_path, monkeypatch):
              '--out', 'syscall.component']
     assert main([*build, '--btf', 'missing.btf']) == 1
     assert not Path('syscall.component').exists()
-    assert main([*build, '--btf', str(bundle.path('btf'))]) == 0
+    build.extend(['--btf', str(bundle.path('btf'))])
+    assert main([*build, '--component', 'stale']) == 1
+    selected = json.loads((selection/'component.json').read_text())
+    assert '--component '+selected['id'] in capsys.readouterr().err
+    assert not Path('syscall.component').exists()
+    assert main([*build, '--component', selected['id']]) == 0
     assert json.loads(Path('syscall.component/component.json').read_text()) == json.loads(
         (selection/'component.json').read_text())
     assert main([*cli, 'vm', '--out', str(out), '--command', 'python3 run.py']) == 0

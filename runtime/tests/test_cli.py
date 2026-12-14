@@ -126,6 +126,21 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     assert not out.exists()
     assert json.loads((previous/'component.json').read_text()) == rows[0]
 
+    saved = [*args, str(source)+':left', '--catalog', str(previous), *options]
+    assert main([*saved, '--component', 'stale']) == 1
+    message = capsys.readouterr().err
+    assert 'stale' in message and str(previous) in message and '--component one' in message
+    assert main([*args, str(source)+':absent', '--catalog', str(previous), *options]) == 1
+    assert f'absent not found in {previous}' in capsys.readouterr().err
+    assert main([*args, str(source)+':left', '--catalog', str(path), '--component', 'two', *options]) == 1
+    assert 'left is outside the selected component two' in capsys.readouterr().err
+    ambiguous = tmp_path/'ambiguous.json'
+    ambiguous.write_text(json.dumps(dict(components=[dict(rows[0], id=f'owner{i}') for i in range(7)])))
+    assert main([*args, str(source)+':left', '--catalog', str(ambiguous), *options]) == 1
+    message = capsys.readouterr().err
+    assert 'left selects 7 components' in message and 'owner4' in message and 'owner5' not in message
+    assert not out.exists()
+
     # Another writer takes the name after the early lookup, before mkdir.
     def contended_rows(catalog):
         out.mkdir()

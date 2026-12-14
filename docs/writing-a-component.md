@@ -42,8 +42,11 @@ ebpfos component build change.c:kernel_function --out change.component
 ```
 
 Replace those two names with your actual source file and catalog entry.
-If a name matches several components, use the catalog component ID with
-`--component`. Use `--bundle` before the subcommand when selecting a
+If a name matches several components, the diagnostic shows up to five
+IDs. Run `ebpfos list --catalog catalog.json --entry kernel_function --summary`
+on the same catalog to see all entry matches. Pass one ID with `--component`.
+For a private function, select an owning component from the diagnostic.
+Use `--bundle` before the subcommand when selecting a
 non-default matching bundle.
 
 The output directory holds the selected component description, intermediate
