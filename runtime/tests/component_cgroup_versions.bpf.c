@@ -41,7 +41,7 @@ static __attribute__((__noinline__,optnone)) long nested(long value)
 }
 #elif defined(FIELD)
 struct task_struct { int pid; } __attribute__((preserve_access_index));
-static __attribute__((__noinline__,optnone)) long nested(long value)
+static __attribute__((__noinline__)) long nested(long value)
 {
  volatile struct task_struct *task = bpf_get_current_task_btf();
  task->pid = task->pid;
