@@ -8,7 +8,6 @@
 #include <netinet/tcp.h>
 #include <stdio.h>
 #include <string.h>
-#include <time.h>
 #include <unistd.h>
 
 #define check(expr) do { if ((expr) < 0) err(1, #expr); } while (0)
@@ -59,21 +58,28 @@ static void transfer(const char *algorithm, int loss)
 	check(peer);
 	close(listener);
 	struct tcp_info before = sample(sender);
-	if (loss) {
-		/* Withhold ACKs only on this sender until its retransmission timeout. */
-		struct sock_filter discard[] = { BPF_STMT(BPF_RET | BPF_K, 0) };
-		struct sock_fprog filter = { .len = 1, .filter = discard };
+	struct sock_filter discard[] = { BPF_STMT(BPF_RET | BPF_K, 0) };
+	struct sock_fprog filter = { .len = 1, .filter = discard };
 
+	if (loss)
 		check(setsockopt(sender, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
-	}
 	if (send(sender, "x", 1, 0) != 1 || recv(peer, &value, 1, 0) != 1 || value != 'x')
 		errx(1, "loopback payload mismatch");
 	if (loss) {
+		/* Preserve the original data timestamp while the sender times out.
+		 * The reply then acknowledges data received before retransmission.
+		 */
+		check(setsockopt(peer, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
 		while (sample(sender).tcpi_ca_state != TCP_CA_Loss)
 			usleep(1000);
-		check(setsockopt(sender, SOL_SOCKET, SO_DETACH_FILTER, &loss, sizeof(loss)));
 	}
 	struct tcp_info during = sample(sender);
+	if (loss) {
+		check(setsockopt(sender, SOL_SOCKET, SO_DETACH_FILTER, &loss, sizeof(loss)));
+		check(setsockopt(peer, SOL_SOCKET, SO_DETACH_FILTER, &loss, sizeof(loss)));
+	}
+	if (send(peer, "y", 1, 0) != 1 || recv(sender, &value, 1, 0) != 1 || value != 'y')
+		errx(1, "loopback reply mismatch");
 	while (sample(sender).tcpi_unacked)
 		usleep(1000);
 	struct tcp_info after = sample(sender);
