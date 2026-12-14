@@ -6,12 +6,14 @@ when a matching prebuilt bundle is unavailable.
 
 ## Choose an entry point
 
-For a large catalog, start with a small page. Each command prints a JSON
-array of complete components in catalog order.
+For a large catalog, start with a small page. Use `--summary` to get just
+the component `id` and `entry_points` for each match. Even a single complete
+row can include thousands of private members. Omit `--summary` to inspect
+the full records. Both forms return a JSON array in catalog order.
 
 ```sh
-ebpfos list --catalog catalog.json.gz --limit 10
-ebpfos list --catalog catalog.json.gz --offset 10 --limit 10
+ebpfos list --catalog catalog.json.gz --summary --limit 10
+ebpfos list --catalog catalog.json.gz --summary --offset 10 --limit 10
 ebpfos list --catalog catalog.json.gz --entry kernel_function --limit 2
 ```
 
@@ -20,10 +22,11 @@ and the limit stops the scan as soon as the page is full. Each call reads
 from the beginning, so a late match or an absent name can still take a full
 scan. A single match on a limited page does not establish uniqueness.
 
-For MCP, pass `{"catalog":"catalog.json.gz","entry":"kernel_function","limit":2}`
-to `list`. Use a positive limit to keep large catalogs out of a single
-reply. Without a limit the command returns all matching rows. These options
-apply only to catalogs, including saved build directories.
+For MCP, pass `{"catalog":"catalog.json.gz","entry":"kernel_function","limit":2,"summary":true}`
+to `list`. Pass the chosen `id` as `component` to `component_build` with the
+same catalog. This lets the build stop at that ID. Without a limit, `list`
+returns all matching rows. These options apply only to catalogs, including
+saved build directories.
 
 Use an entry listed in that catalog. Preserve its C prototype and the
 contracts of functions and storage it shares with the rest of the kernel.

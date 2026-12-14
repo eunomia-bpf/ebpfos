@@ -344,12 +344,14 @@ def listing(args):
         print('[', end='')
         separator = ''
         for row in page:
+            if args.summary:
+                row = dict(id=row['id'], entry_points=row['entry_points'])
             print(separator+json.dumps(row), end='')
             separator = ','
         print(']')
         return
-    if any(value is not None for value in (args.entry, args.offset, args.limit)):
-        raise ValueError('--entry, --offset and --limit require --catalog')
+    if args.summary or any(value is not None for value in (args.entry, args.offset, args.limit)):
+        raise ValueError('--entry, --offset, --limit and --summary require --catalog')
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
         records = []
@@ -400,6 +402,7 @@ TOOLS = {
     'list': ('List live publications with their kernel links, or the components of a catalog.',
               dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications'),
                    entry=('string', 'exact catalog entry point to match'),
+                   summary=('boolean', 'return only component IDs and entry points for catalog rows'),
                    offset=('integer', 'number of matching catalog rows to skip'),
                    limit=('integer', 'maximum number of matching catalog rows to return')), []),
     'rollback': ('Detach a publication and restore the original code; defaults to the most recent.',
@@ -424,6 +427,12 @@ def tool_arguments(args, name, values):
             raise ValueError(key+' must be an integer')
         if key == 'entry' and not isinstance(value, str):
             raise ValueError('entry must be a string')
+        if key == 'summary':
+            if not isinstance(value, bool):
+                raise ValueError('summary must be a boolean')
+            if value:
+                command.append('--summary')
+            continue
         if value is None:
             continue
         if key == POSITIONAL.get(name):
@@ -574,6 +583,7 @@ def parser():
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
     command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
     command.add_argument('--entry', help='only catalog rows with this exact entry point')
+    command.add_argument('--summary', action='store_true', help='show only catalog IDs and entry points')
     command.add_argument('--offset', type=int, help='skip this many matching catalog rows')
     command.add_argument('--limit', type=int, help='stop after this many matching catalog rows')
     command.set_defaults(handler=listing)
