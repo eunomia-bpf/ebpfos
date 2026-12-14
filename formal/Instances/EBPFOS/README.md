@@ -203,6 +203,15 @@ including the outermost one. Pairing operations must be represented by
 explicit primitives. Token assignment and the behavior inside opaque calls
 remain assumptions. Intentional ownership transfers are outside this profile.
 
+`B2.reference_origin` traces any held reference back through a finite
+execution to a reference to the same object at the start. A retain may
+use a new token only if its parent is live and names that object.
+`B2.reference_objects` proves the converse from a verified local entry.
+The original tokens remain protected even while the entry is suspended,
+so the set of referenced objects stays fixed as individual counts change.
+This result covers same-object retains. A lookup that produces a first
+reference to a different object requires a separate contract.
+
 [`SafeCalls.lean`](SafeCalls.lean) uses the existing context machine for
 one fixed component and kernel. `Admitted` requires every call from a
 verified member to enter the exact verified local body or use a resident

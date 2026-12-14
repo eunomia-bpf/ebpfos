@@ -231,6 +231,151 @@ theorem return_exact (checked : check p = true) (balance : balanced p = true)
   rw [exit]
   exact ⟨(same_tokens balance fn).symm, fun kind => by simp [depth, owns, same_tokens balance fn]⟩
 
+/-- A reference to this object exists, regardless of which slot holds it. -/
+def HasRef (p : Program) (s : ContextTyping.State) (object : String) : Prop :=
+  ∃ i, p.resources[i]? = some ⟨object, .reference⟩ ∧ owns s i = true
+
+private theorem primitive_origin {s : ContextTyping.State} {op : Primitive} {object : String}
+    (allowed : permitted p.resources s op = true)
+    (live : HasRef p (ContextTyping.execute s op) object) : HasRef p s object := by
+  obtain ⟨token, ref, now⟩ := live
+  by_cases old : owns s token = true
+  · exact ⟨token, ref, old⟩
+  have basic := (Bool.and_eq_true_iff.mp allowed).1
+  cases op with
+  | acquire t | saveIRQ t | restoreIRQ t | release t =>
+    by_cases eq : t = token
+    · subst t
+      simp [basicPermitted, resourceIs, ref, old] at basic
+    · exact ⟨token, ref, by simpa [owns, ContextTyping.execute, List.getElem?_set_ne eq] using now⟩
+  | getRef t parent =>
+    by_cases eq : t = token
+    · subst t
+      cases src : p.resources[parent]? with
+      | none => simp [basicPermitted, resourceIs, src] at basic
+      | some r =>
+        obtain ⟨name, kind⟩ := r
+        simp [basicPermitted, resourceIs, sameObject, src, ref, old] at basic
+        exact ⟨parent, by rw [src, basic.1.1, basic.1.2], basic.2⟩
+    · exact ⟨token, ref, by simpa [owns, ContextTyping.execute, List.getElem?_set_ne eq] using now⟩
+  | use | sleep | requireIRQ | disableIRQ | enableIRQ => exact ⟨token, ref, now⟩
+
+/-- In the non-transferring profile a retained reference always has a
+same-object predecessor. The statement applies to any finite execution
+suffix, so a different live object cannot revive the last dropped one. -/
+theorem reference_origin (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {object : String} (live : HasRef p u.state object) : HasRef p m.state object := by
+  induction run with
+  | nil => exact live
+  | cons step _ ih =>
+    have later := ih (checked_step checked effects typed step) live
+    cases step with
+    | primitive found action =>
+      exact primitive_origin (checked_primitive_obligations checked typed found action) later
+    | nativeCall found action callee external executed =>
+      obtain ⟨⟨n, lookup, state⟩, _⟩ := typed
+      have same := Option.some.inj (lookup.symm.trans found)
+      have entry := (call_facts (checked_node checked found) action callee).1
+      have before := state.trans (same ▸ entry)
+      have after := effects _ _ _ external before executed
+      obtain ⟨i, ref, bit⟩ := later
+      exact ⟨i, ref, by simpa [owns, before, after, same_tokens balance callee] using bit⟩
+    | call | branch | ret => exact later
+
+/-- The bottom frame's PC is its saved continuation while a callee runs. -/
+private def rootPC : Nat → List Frame → Nat
+  | pc, [] => pc
+  | _, frame :: rest => rootPC frame.resume rest
+
+private def Root (p : Program) (id pc : Nat) (stack : List Frame) : Prop :=
+  ∃ n, p.nodes[rootPC pc stack]? = some n ∧ n.owner = id
+
+private theorem root_continues {id pc stack n next s}
+    (root : Root p id pc stack) (found : p.nodes[pc]? = some n)
+    (cont : continues p n.owner next s = true) : Root p id next stack := by
+  cases stack with
+  | cons => exact root
+  | nil =>
+    obtain ⟨dest, lookup, _⟩ := continues_sound cont
+    have owner : dest.owner = n.owner := by
+      simp [continues, lookup] at cont
+      exact cont.1
+    simp [Root, rootPC, found] at root
+    exact ⟨dest, lookup, owner.trans root⟩
+
+private theorem root_step {id} (checked : check p = true)
+    (root : Root p id m.pc m.stack) (step : ContextTyping.Step p native m u) :
+    Root p id u.pc u.stack := by
+  cases step with
+  | primitive found action =>
+    obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+    exact root_continues root found (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+  | branch found action edge =>
+    obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+    have all := (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+    exact root_continues root found (List.all_eq_true.mp all _ edge)
+  | call found action callee _ | nativeCall found action callee _ _ =>
+    have resume := root_continues root found (call_facts (checked_node checked found) action callee).2
+    exact resume
+  | ret => exact root
+
+private theorem root_location (pc : Nat) (stack : List Frame) :
+    rootPC pc stack = pc ∨ ∃ frame ∈ stack, rootPC pc stack = frame.resume := by
+  induction stack generalizing pc with
+  | nil => exact .inl rfl
+  | cons frame rest ih =>
+    right
+    rcases ih frame.resume with top | ⟨f, mem, bottom⟩
+    · exact ⟨frame, by simp, top⟩
+    · exact ⟨f, List.mem_cons_of_mem _ mem, bottom⟩
+
+/-- Every token borrowed at the outer entry survives while the root
+executes, including time spent in nested calls and after matched returns. -/
+private theorem root_kept (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    (typed : Typed p m) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {id f} (fn : p.functions[id]? = some f) (root : Root p id m.pc m.stack) :
+    Keeps f.before u.state := by
+  have final : Root p id u.pc u.stack := by
+    induction run with
+    | nil => exact root
+    | cons step _ ih =>
+      exact ih (checked_step checked effects typed step) (step_located checked safe here step)
+        (root_step checked root step)
+  obtain ⟨n, found, owner⟩ := final
+  have fn' : p.functions[n.owner]? = some f := owner.symm ▸ fn
+  have current := checked_execution checked effects typed run
+  rcases root_location u.pc u.stack with top | ⟨frame, mem, saved⟩
+  · rw [top] at found
+    exact entry_kept checked balance current found fn'
+  · rw [saved] at found
+    have suspended : Typed p ⟨frame.resume, n.before, []⟩ :=
+      ⟨⟨n, found, rfl⟩, by simp⟩
+    have start := entry_kept checked balance suspended found fn'
+    have keep := saved_kept checked balance current (execution_located checked safe here run)
+    exact fun i h => keep frame mem n found i (start i h)
+
+/-- Counts and token slots can change, but the set of referenced objects
+equals the entry set throughout every checked execution from that entry. -/
+theorem reference_objects (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ u)
+    (object : String) : HasRef p u.state object ↔ HasRef p f.before object := by
+  have before : entry.before = f.before := by
+    simpa [body, found] using (Bool.and_eq_true_iff.mp (checked_function checked fn)).2
+  have typed : Typed p ⟨f.entry, f.before, []⟩ := ⟨⟨entry, found, before.symm⟩, by simp⟩
+  have here : Located p b f.entry [] := ⟨entry, found, owner.symm ▸ tier, trivial⟩
+  have keep := root_kept checked balance safe effects typed here run fn ⟨entry, found, owner⟩
+  refine ⟨reference_origin checked balance effects typed run, ?_⟩
+  rintro ⟨i, ref, held⟩
+  exact ⟨i, ref, keep i held⟩
+
 /- Two RCU tokens, two references to the same object, and a spin lock.
 The second frame can acquire and release its own tokens while borrowing
 the first reader and the original reference. -/
@@ -256,6 +401,11 @@ private def paired : Program :=
 
 example : check paired = true ∧ balanced paired = true ∧
     depth paired locked .rcu = 2 ∧ depth paired locked .reference = 2 := by decide
+
+/- The call graph and entry/exit depths still match if the destination
+slot is assigned to a different object. The retain must then fail. -/
+example : check {paired with resources := resources.set 3 ⟨"other", .reference⟩} = false ∧
+    balanced {paired with resources := resources.set 3 ⟨"other", .reference⟩} = true := by decide
 
 /- The whole program returns balanced. Only the callee leaks a local
 obligation, which its caller then discharges. -/
