@@ -5,6 +5,7 @@
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
 #include "../idioms/percpu_pointer_type.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Transforms/Utils/Local.h"
@@ -59,16 +60,21 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
       root=loaded;
     } else continue;
     // Match the other use of the address sum, even when an independent
-    // instruction or the cast itself precedes the zero test. A test in
-    // the sum's block dominates a cast in any successor.
+    // instruction or the cast itself precedes the zero test. Move the
+    // cast to a later guard block only if all paths to the cast test it.
     auto *sum=cast<Instruction>(address->getOperand(0));
     if(sum->hasNUses(2))for(Use &use:sum->uses()) {
       using namespace llvm::PatternMatch;
       auto *cmp=dyn_cast<ICmpInst>(use.getUser());
-      if(!cmp || cmp->getParent()!=sum->getParent() || !cmp->isEquality() ||
+      if(!cmp || !cmp->isEquality() ||
           !match(cmp->getOperand(1-use.getOperandNo()),m_Zero()))continue;
-      if(address->getParent()!=cmp->getParent() || cmp->comesBefore(address))
+      if(address->getParent()==cmp->getParent()) {
+        if(cmp->comesBefore(address))address->moveBefore(cmp);
+      } else {
+        if(cmp->getParent()!=sum->getParent() &&
+            !DominatorTree(*cmp->getFunction()).dominates(cmp,address))continue;
         address->moveBefore(cmp);
+      }
       IRBuilder<> test(cmp);
       cmp->replaceAllUsesWith(test.CreateICmp(cmp->getPredicate(),address,
           Constant::getNullValue(address->getType())));
