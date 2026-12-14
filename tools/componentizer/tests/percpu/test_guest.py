@@ -33,7 +33,8 @@ def test_guest(guest_arguments):
 
     files = {}
     modes = {'defined': [], 'external': ['-DEXTERNAL_OFFSET'],
-             'joined': ['-DJOINED_INDEX'], 'unchecked': ['-DJOINED_INDEX', '-DUNCHECKED']}
+             'joined': ['-DJOINED_INDEX'], 'unchecked': ['-DJOINED_INDEX', '-DUNCHECKED'],
+             'bounded': ['-DJOINED_INDEX', '-DUNCHECKED', '-DBOUNDED_INDEX']}
     for mode, flags in modes.items():
         run_logged(['clang-18', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-fno-delete-null-pointer-checks', *flags, '-emit-llvm', '-c', here / 'program.c', '-o', work / (mode + '.bc')], out / (mode + '-source' + '.log.gz'), env=None)
         if mode == 'defined':
@@ -43,7 +44,7 @@ def test_guest(guest_arguments):
         normalize = 'default<O2>'
         plugins = [bindings, assembly]
         passes = 'ebpfos-koperation-bindings,p-x86-lower'
-        if mode in ('joined', 'unchecked'):
+        if '-DJOINED_INDEX' in flags:
             # Preserve the index PHI until the same two passes as the image build.
             normalize = 'mem2reg'
             plugins += [toolchain.path('tables.so'), toolchain.path('kernel-globals.so')]
@@ -61,14 +62,16 @@ def test_guest(guest_arguments):
                      ' > /output/' + mode + '/results.csv 2> /output/' + mode + '/stderr\n'
                      'echo $? > /output/' + mode + '/rc\n' for mode in modes)
     guest(work, out, args.image.resolve(), files, launch, 'percpu', memory_mib=1024, timeout_seconds=180)
-    for mode in modes:
+    for mode, flags in modes.items():
         data = out / 'percpu' / mode
         assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
         rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
-        if mode == 'unchecked':
-            # Selecting a typed instance does not establish that it is non-null.
+        if '-DUNCHECKED' in flags:
+            # A scalar bound alone does not refine the helper's nullable result.
             log = gzip.decompress((data / 'joined.verifier.gz').read_bytes())
             assert rows == [dict(route='joined', load_rc='-13', comparisons='0', failures='0')], rows
+            if mode == 'bounded':
+                assert re.search(rb'R2=scalar\([^)]*umax=3\b', log), log[-1200:]
             assert b'pointer arithmetic on ptr_or_null_' in log, log[-800:]
             continue
         assert {row['route'] for row in rows} == ({'joined'} if mode == 'joined' else {'existing', 'selected', 'merged'})

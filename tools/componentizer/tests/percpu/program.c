@@ -15,6 +15,9 @@ SEC("syscall") int joined(void *ctx)
 	int cpu = request[0];
 	long index;
 
+#ifdef BOUNDED_INDEX
+	cpu &= 3;
+#endif
 	if (request[1])
 		index = (long)cpu;
 	else
