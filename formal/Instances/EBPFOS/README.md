@@ -102,9 +102,18 @@ native platform and cold lifetime contracts are stated separately.
 [`SafeEntry.lean`](SafeEntry.lean) checks the object bounds of unsigned
 loads through a callback argument. The resident subsystem identifies the
 operations table, callback slot and argument. Its prototype and optional
-promotion select the type whose size bounds the load. `larger_view`
-proves that an access outside the prototype extent can pass only with
-a larger type authorized at that entry.
+promotion select the enclosing type and the byte offset of the argument
+within it. Without a promotion, the argument starts at offset zero in
+its own type. `member_layout` requires a nonempty member that fits in
+full. `larger_view` proves that any access outside the prototype extent
+requires a larger type authorized at that entry.
+
+For example, a twelve-byte member at offset eight in a twenty-byte
+object permits a four-byte load at displacement −8. Displacement +12
+starts past the end. A different callback with the same prototype
+cannot reuse this promotion. `recover_base` proves that the member
+address does not wrap and subtracting the resident offset recovers
+the base. Nonzero member placement is a proof case only.
 
 The [TCP callback controls](../../../runtime/tests/entry_bounds.bpf.c)
 illustrate the distinction. The socket argument may use the enclosing
@@ -129,7 +138,8 @@ from the fetched instructions and proves every loaded byte readable.
 determine a unique register and value.
 
 These results assume correct resident layouts, context words and entry
-binding, plus a live readable object. Other instruction sequences still
+binding. The subsystem must supply a live readable object and pass the
+address of the specified member. Other instruction sequences still
 need independent register provenance and bounds for `fetched_read`.
 Field permissions, relocation correctness and the rest of verifier
 admission are separate obligations.

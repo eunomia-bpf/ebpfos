@@ -14,18 +14,35 @@ structure Entry where
   argument : Nat
   deriving DecidableEq
 
+structure Promotion where
+  target : Nat
+  offset : Nat
+
 structure Resident where
   prototype : Entry → Option Nat
-  promote : Entry → Nat → Option Nat
+  promote : Entry → Nat → Option Promotion
   size : Nat → Option Nat
 
-/-- A missing promotion keeps the prototype type. A missing layout
-cannot be replaced by a component declaration. -/
-def Resident.extent (r : Resident) (e : Entry) : Option Nat := do
-  let source ← r.prototype e
-  r.size ((r.promote e source).getD source)
+/-- The callback argument points into the object at this byte offset. -/
+structure View where
+  offset : Nat
+  size : Nat
 
-/-- Signed bounds on the source register relative to the entry base,
+/-- The full prototype object must fit at the authorized position.
+An incomplete or inconsistent promotion cannot supply a view. -/
+def Resident.resolve (r : Resident) (e : Entry) : Option View := do
+  let source ← r.prototype e
+  let original ← r.size source
+  if original = 0 then none
+  else
+    match r.promote e source with
+    | none => return ⟨0, original⟩
+    | some grant =>
+      let bytes ← r.size grant.target
+      if grant.offset + original ≤ bytes then return ⟨grant.offset, bytes⟩
+      else none
+
+/-- Signed bounds on the source register relative to the argument,
 before applying the signed displacement in the load. -/
 structure Range where
   lo : Int
@@ -55,36 +72,91 @@ def loadWidth : Nat → Option Nat
   | 0x79 => some 8
   | _ => none
 
+def Range.rebase (r : Range) (offset : Nat) : Range :=
+  ⟨offset + r.lo, offset + r.hi⟩
+
 def check (kernel : Resident) (entry : Entry) (r : Range) (insn : Instruction) : Bool :=
-  (kernel.extent entry).any fun size =>
-    (loadWidth insn.opcode).any fun width => fits r insn.offset width size
+  (kernel.resolve entry).any fun view =>
+    (loadWidth insn.opcode).any fun width =>
+      fits (r.rebase view.offset) insn.offset width view.size
 
 variable {kernel : Resident} {entry : Entry} {r : Range} {insn : Instruction}
-  {size width : Nat} {delta : Int} {base : Word}
+  {bias size width : Nat} {delta : Int} {base : Word}
 
-/-- Any accepted access that would exceed the declared source extent
-requires a distinct resident promotion at this very callback argument. -/
+/-- A view includes the entire member. Only the resident entry can
+authorize any bytes beyond it, including bytes before the argument. -/
+theorem member_layout (view : kernel.resolve entry = some ⟨bias, size⟩) :
+    ∃ source original, kernel.prototype entry = some source ∧
+      kernel.size source = some original ∧ 0 < original ∧ bias + original ≤ size ∧
+      (original < size → ∃ target, kernel.promote entry source = some ⟨target, bias⟩ ∧
+        kernel.size target = some size) := by
+  cases arg : kernel.prototype entry with
+  | none => simp [Resident.resolve, arg] at view
+  | some source =>
+    cases layout : kernel.size source with
+    | none => simp [Resident.resolve, arg, layout] at view
+    | some original =>
+      by_cases zero : original = 0
+      · simp [Resident.resolve, arg, layout, zero] at view
+      refine ⟨source, original, rfl, layout, by omega, ?_⟩
+      cases grant : kernel.promote entry source with
+      | none =>
+        simp [Resident.resolve, arg, layout, zero, grant] at view
+        exact ⟨by omega, by intro h; omega⟩
+      | some g =>
+        cases ty : kernel.size g.target with
+        | none => simp [Resident.resolve, arg, layout, zero, grant, ty] at view
+        | some bytes =>
+          by_cases contained : g.offset + original ≤ bytes
+          · simp [Resident.resolve, arg, layout, zero, grant, ty, contained] at view
+            obtain ⟨rfl, rfl⟩ := view
+            exact ⟨contained, fun _ => ⟨g.target, rfl, ty⟩⟩
+          · simp [Resident.resolve, arg, layout, zero, grant, ty, contained] at view
+
+/-- Any accepted access outside the prototype extent requires a distinct
+larger type authorized at this very callback argument. -/
 theorem larger_view (ok : check kernel entry r insn = true)
     {source original : Nat} (arg : kernel.prototype entry = some source)
     (layout : kernel.size source = some original) (load : loadWidth insn.opcode = some width)
     (outside : fits r insn.offset width original = false) :
-    ∃ target bytes, kernel.promote entry source = some target ∧ target ≠ source ∧
-      kernel.size target = some bytes ∧ original < bytes := by
-  cases promote : kernel.promote entry source with
-  | none => simp [check, Resident.extent, arg, promote, layout, load, outside] at ok
-  | some target =>
-    cases ty : kernel.size target with
-    | none => simp [check, Resident.extent, arg, promote, ty] at ok
-    | some bytes =>
-      have fit : fits r insn.offset width bytes = true := by
-        simpa [check, Resident.extent, arg, promote, ty, load] using ok
-      have larger : original < bytes := by
-        simp only [fits, decide_eq_true_eq, decide_eq_false_iff_not] at fit outside
-        omega
-      refine ⟨target, bytes, rfl, ?_, ty, larger⟩
-      rintro rfl
-      have eq := Option.some.inj (ty.symm.trans layout)
+    ∃ grant bytes, kernel.promote entry source = some grant ∧ grant.target ≠ source ∧
+      kernel.size grant.target = some bytes ∧ grant.offset + original ≤ bytes ∧
+      original < bytes := by
+  cases view : kernel.resolve entry with
+  | none => simp [check, view] at ok
+  | some v =>
+    obtain ⟨offset, bytes⟩ := v
+    obtain ⟨src, n, found, ty, _, contained, grant⟩ := member_layout view
+    have same := Option.some.inj (found.symm.trans arg)
+    subst src
+    have same := Option.some.inj (ty.symm.trans layout)
+    subst n
+    have fit : fits (r.rebase offset) insn.offset width bytes = true := by
+      simpa [check, view, load] using ok
+    have larger : original < bytes := by
+      simp only [fits, Range.rebase, decide_eq_true_eq, decide_eq_false_iff_not] at fit outside
       omega
+    obtain ⟨target, permitted, resolved⟩ := grant larger
+    refine ⟨⟨target, offset⟩, bytes, permitted, ?_, resolved, contained, larger⟩
+    change target ≠ source
+    rintro rfl
+    have := Option.some.inj (resolved.symm.trans layout)
+    omega
+
+/-- The member address itself cannot wrap. Subtracting its resident
+offset recovers the enclosing base, including for a one-byte member. -/
+theorem recover_base {arg : Word}
+    (view : kernel.resolve entry = some ⟨bias, size⟩)
+    (live : base.toNat + size ≤ 2^64)
+    (binding : arg = base + BitVec.ofNat 64 bias) :
+    arg.toNat = base.toNat + bias ∧ arg.toNat < base.toNat + size ∧
+      arg - BitVec.ofNat 64 bias = base := by
+  obtain ⟨_, _, _, _, positive, inside, _⟩ := member_layout view
+  have small : bias < 2^64 := by omega
+  have bound : base.toNat + bias < 2^64 := by omega
+  have exactArg : arg.toNat = base.toNat + bias := by
+    rw [binding, BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt small, Nat.mod_eq_of_lt bound]
+  exact ⟨exactArg, by omega, by rw [binding, BitVec.add_sub_cancel]⟩
 
 /-- The register addition and the instruction displacement use 64-bit
 arithmetic. Only the final effective address is used for the load. -/
@@ -100,19 +172,21 @@ private theorem address_exact {off : Int}
   omega
 
 private theorem relative_bounds (ok : check kernel entry r insn = true)
-    (extent : kernel.extent entry = some size) (load : loadWidth insn.opcode = some width)
+    (extent : kernel.resolve entry = some ⟨bias, size⟩) (load : loadWidth insn.opcode = some width)
     (left : r.lo ≤ delta) (right : delta ≤ r.hi) :
-    0 ≤ delta + insn.offset ∧ delta + insn.offset + width ≤ (size : Int) := by
-  have fit : fits r insn.offset width size = true := by simpa [check, extent, load] using ok
-  exact ((fits_iff _ _ _ _).mp fit).2 delta left right
+    0 ≤ bias + delta + insn.offset ∧ bias + delta + insn.offset + width ≤ (size : Int) := by
+  have fit : fits (r.rebase bias) insn.offset width size = true := by
+    simpa [check, extent, load] using ok
+  exact ((fits_iff _ _ _ _).mp fit).2 (bias + delta)
+    (by simp [Range.rebase, left]) (by simp [Range.rebase, right])
 
 /-- Every byte addressed by a checked instruction belongs to the
 resident object, even when the displacement is negative. -/
 theorem access_bytes (ok : check kernel entry r insn = true)
-    (extent : kernel.extent entry = some size) (load : loadWidth insn.opcode = some width)
+    (extent : kernel.resolve entry = some ⟨bias, size⟩) (load : loadWidth insn.opcode = some width)
     (live : base.toNat + size ≤ 2^64) (left : r.lo ≤ delta) (right : delta ≤ r.hi)
     (i : Nat) (small : i < width) :
-    let point := (address base delta insn.offset).toNat + i
+    let point := (address base (bias + delta) insn.offset).toNat + i
     base.toNat ≤ point ∧ point < base.toNat + size ∧ point < 2^64 := by
   obtain ⟨low, high⟩ := relative_bounds ok extent load left right
   dsimp only
@@ -123,16 +197,16 @@ theorem access_bytes (ok : check kernel entry r insn = true)
 supply the actual source register's origin and a sound interval. -/
 theorem fetched_read {memory : Bytes.Memory} {pc : Nat} {reg : Word} {readable : Nat → Prop}
     (ok : check kernel entry r (instructionAt memory pc) = true)
-    (extent : kernel.extent entry = some size)
+    (extent : kernel.resolve entry = some ⟨bias, size⟩)
     (load : loadWidth (instructionAt memory pc).opcode = some width)
     (live : base.toNat + size ≤ 2^64)
     (owned : ∀ j, j < size → readable (base.toNat + j))
-    (origin : reg = base + BitVec.ofInt 64 delta)
+    (origin : reg = base + BitVec.ofInt 64 (bias + delta))
     (left : r.lo ≤ delta) (right : delta ≤ r.hi) :
     ∀ i, i < width → readable ((reg + BitVec.ofInt 64 (instructionAt memory pc).offset).toNat + i) := by
   intro i small
   have bounds := access_bytes ok extent load live left right i small
-  let point := (address base delta (instructionAt memory pc).offset).toNat + i
+  let point := (address base (bias + delta) (instructionAt memory pc).offset).toNat + i
   change base.toNat ≤ point ∧ point < base.toNat + size ∧ point < 2^64 at bounds
   rw [origin]
   change readable point
@@ -142,14 +216,14 @@ theorem fetched_read {memory : Bytes.Memory} {pc : Nat} {reg : Word} {readable :
 /-- A signed word access from an interior pointer reads exactly the
 word at the normalized nonnegative offset in the original object. -/
 theorem word_borrow {readable : Nat → Prop} (ok : check kernel entry r insn = true)
-    (extent : kernel.extent entry = some size) (word : insn.opcode = 0x61)
+    (extent : kernel.resolve entry = some ⟨bias, size⟩) (word : insn.opcode = 0x61)
     (live : base.toNat + size ≤ 2^64)
     (owned : ∀ j, j < size → readable (base.toNat + j))
     (left : r.lo ≤ delta) (right : delta ≤ r.hi)
-    (aligned : (address base delta insn.offset).toNat % 4 = 0) :
-    let index := (delta + insn.offset).toNat
+    (aligned : (address base (bias + delta) insn.offset).toNat % 4 = 0) :
+    let index := (bias + delta + insn.offset).toNat
     FieldReader.Borrow readable base size index ∧
-      ∀ bytes, Bytes.readNat bytes (address base delta insn.offset).toNat =
+      ∀ bytes, Bytes.readNat bytes (address base (bias + delta) insn.offset).toNat =
         Bytes.readNat bytes (base.toNat + index) := by
   have load : loadWidth insn.opcode = some 4 := by
     rw [word]
@@ -260,9 +334,10 @@ theorem path_read {code : Bytes.Memory} {args : Nat → Word} {pc : Nat}
     {arg read : Instruction} {adds : Program} {readable : Nat → Prop}
     (image : Image code pc (arg :: (adds ++ [read])))
     (ok : checkPath kernel entry arg adds read = true)
-    (extent : kernel.extent entry = some size)
-    (live : (args entry.argument).toNat + size ≤ 2^64)
-    (owned : ∀ j, j < size → readable ((args entry.argument).toNat + j)) :
+    (extent : kernel.resolve entry = some ⟨bias, size⟩)
+    (binding : args entry.argument = base + BitVec.ofNat 64 bias)
+    (live : base.toNat + size ≤ 2^64)
+    (owned : ∀ j, j < size → readable (base.toNat + j)) :
     let atLoad := pc + 8 + 8 * adds.length
     let op := instructionAt code atLoad
     let value := args entry.argument + BitVec.ofInt 64 (displacement adds)
@@ -288,7 +363,8 @@ theorem path_read {code : Bytes.Memory} {args : Nat → Word} {pc : Nat}
     refine ⟨bytes, by rw [fetched, widthEq], ?_⟩
     exact fetched_read (r := ⟨displacement adds, displacement adds⟩)
       (pc := pc + 8 + 8 * adds.length) (memory := code) (delta := displacement adds)
-      (by rw [fetched]; exact bounds) extent (by rw [fetched, widthEq]) live owned rfl
+      (by rw [fetched]; exact bounds) extent (by rw [fetched, widthEq]) live owned
+      (by rw [binding, BitVec.add_assoc, BitVec.ofInt_add, BitVec.ofInt_natCast])
       (Int.le_refl _) (Int.le_refl _)
 
 section
@@ -309,6 +385,26 @@ example : checkPath layout callback sample [{advance with destination := 1}] pre
 example : checkPath layout callback sample [advance] {previous with source := 1} = false := by decide
 example : checkPath layout callback sample [{advance with immediate := 2^32 + 8}]
     previous = false := by decide
+
+/- Two callbacks share the same prototype. Only one receives a member
+eight bytes into a twenty-byte enclosing object. -/
+private def embedded (offset : Nat) : Resident :=
+  ⟨fun _ => some 0,
+   fun e src => if e = callback ∧ src = 0 then some ⟨1, offset⟩ else none,
+   fun t => if t = 0 then some 12 else if t = 1 then some 20 else none⟩
+
+private def back : Instruction := {advance with immediate := 0xfffffff8}
+private def first : Instruction := {previous with offset := 0}
+
+example : checkPath (embedded 8) callback sample [back] first = true ∧
+    checkPath (embedded 8) {callback with member := 3} sample [back] first = false ∧
+    checkPath (embedded 8) callback sample [back] previous = false := by decide
+
+-- The last word fits at +8 from the member. At +12 the load would
+-- extend the object by the member offset a second time.
+example : checkPath (embedded 8) callback sample [advance] first = true ∧
+    checkPath (embedded 8) callback sample [] {first with offset := 12} = false ∧
+    checkPath (embedded 9) callback sample [] first = false := by decide
 
 end
 
