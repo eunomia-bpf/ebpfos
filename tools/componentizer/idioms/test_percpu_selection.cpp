@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "percpu_sources.h"
-#include "percpu_instance_expression.h"
+#include "../native_set/kernel_percpu_storage.h"
 #include "llvm/IR/Verifier.h"
 #include <cstdio>
+#include <fstream>
 using namespace llvm;
-int main() {
+int main(int argc,char **argv) {
+  if(argc!=2)return 2;
   unsigned checks=0;
   auto expect=[&](bool value){++checks;if(!value)std::abort();};
   // Each control starts with the complete source use graph.
@@ -97,7 +99,6 @@ int main() {
   auto *index=builder.CreatePHI(wide,2);
   index->addIncoming(a,left);index->addIncoming(b,right);
   auto *offset=builder.CreateLoad(wide,builder.CreateGEP(array,table,{builder.getInt32(0),index}));
-  builder.CreateRet(offset);
   expect(ebpfos::cpuOffsetLoadIndex(offset,table)==cpu);
   index->setIncomingValue(1,other);
   expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
@@ -105,6 +106,51 @@ int main() {
   expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
   index->setIncomingValue(1,function->getArg(2));
   expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(1,b);
+
+  // Exercise storage binding with a nonzero member displacement. Only direct
+  // null tests refer to the selected area. Other uses still need the field.
+  auto *data=btf__new_empty();expect(data);
+  int value=btf__add_int(data,"word",8,0);
+  int layout=btf__add_struct(data,"__percpu_layout",64);
+  expect(!btf__add_field(data,"counter",value,128,0));
+  int area=btf__add_var(data,"__percpu_area",BTF_VAR_GLOBAL_ALLOCATED,layout);
+  int member=btf__add_var(data,"counter",BTF_VAR_GLOBAL_ALLOCATED,value);
+  unsigned size=0;auto *bytes=btf__raw_data(data,&size);
+  {std::ofstream out(argv[1],std::ios::binary);out.write(static_cast<const char *>(bytes),size);}
+  btf__free(data);
+  ebpfos::BTF image(argv[1]);expect(image.data);
+  auto symbol=[&](Type *type,StringRef name) {
+    auto *g=new GlobalVariable(module,type,false,GlobalValue::ExternalLinkage,nullptr,name);
+    g->setSection(".ksyms");return g;
+  };
+  table->setSection(".ksyms");
+  auto *root=symbol(array,"__percpu_area"),*counter=symbol(wide,"counter");
+  auto id=[&](unsigned n){return ConstantAsMetadata::get(builder.getInt32(n));};
+  root->setMetadata("ebpfos.percpu.area.root",MDNode::get(context,id(64)));
+  counter->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{id(member),id(value)}));
+  counter->setMetadata("ebpfos.percpu.area",MDNode::get(context,{id(area),id(layout),id(16),id(64)}));
+  auto *sum=builder.CreateAdd(offset,builder.CreatePtrToInt(counter,wide));
+  auto *address=builder.CreateIntToPtr(sum,builder.getPtrTy());
+  auto *eq=cast<ICmpInst>(builder.CreateIsNull(address));
+  auto *ne=cast<ICmpInst>(builder.CreateICmpNE(ConstantPointerNull::get(builder.getPtrTy()),address));
+  auto *peer=cast<ICmpInst>(builder.CreateICmpEQ(address,counter));
+  auto *missing=BasicBlock::Create(context,"missing",function);
+  auto *present=BasicBlock::Create(context,"present",function);
+  builder.CreateCondBr(eq,missing,present);
+  builder.SetInsertPoint(missing);builder.CreateRet(builder.getInt64(0));
+  builder.SetInsertPoint(present);
+  auto *read=builder.CreateLoad(wide,address);
+  builder.CreateRet(read);
+  SmallPtrSet<GlobalVariable *,1> bound;
+  expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==1);
+  auto *selected=dyn_cast<CallInst>(eq->getOperand(0));
+  expect(selected && selected->getArgOperand(0)==root && selected->getArgOperand(1)==cpu);
+  expect(ne->getOperand(1)==selected);
+  expect(peer->getOperand(0)==read->getPointerOperand());
+  int64_t displacement=0;
+  expect(GetPointerBaseWithConstantOffset(read->getPointerOperand(),displacement,module.getDataLayout())
+         ==selected && displacement==16);
   expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
 }
