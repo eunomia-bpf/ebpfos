@@ -80,6 +80,9 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     # A missing build input must leave the requested output available for a retry.
     out = tmp_path/'next'
     build = [*target, '--out', str(out)]
+    assert main([*build, '--component', '']) == 1
+    assert '--component' in capsys.readouterr().err
+    assert not out.exists()
     assert main(build) == 1
     assert 'bundle has no btf asset' in capsys.readouterr().err
     assert not out.exists()

@@ -218,15 +218,20 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     build = dict(target='component.c:'+entry, catalog='catalog.json', component=component, out='wakeup.component')
     invalid = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
                    arguments=dict(build, btf=[])))
-    call = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='component_build', arguments=build))
-    lookup = dict(jsonrpc='2.0', id=3, method='tools/call', params=dict(name='list',
+    empty = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='component_build',
+                 arguments=dict(build, component='')))
+    call = dict(jsonrpc='2.0', id=3, method='tools/call', params=dict(name='component_build', arguments=build))
+    lookup = dict(jsonrpc='2.0', id=4, method='tools/call', params=dict(name='list',
                   arguments=dict(catalog='wakeup.component', entry=entry, limit=1)))
-    requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, invalid, call, lookup))
+    requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, invalid, empty, call, lookup))
     command = f"printf '%s\\n' {requests} | ebpfos mcp && test -s wakeup.component/version.o"
     assert main([*args, '--command', command]) == 0
-    summary, rejected, reply, page = map(json.loads, gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines())
+    responses = gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines()
+    summary, rejected, blank, reply, page = map(json.loads, responses)
     assert summary['result']['structuredContent']['result'] == [dict(id=component, entry_points=[entry])]
     assert rejected['error']['code'] == -32602 and 'btf' in rejected['error']['message']
+    failure = blank['result']['structuredContent']
+    assert blank['result']['isError'] and failure['result'] is None and '--component' in failure['log']
     assert reply['result']['structuredContent']['result']['id'] == component
     assert page['result']['structuredContent']['result'] == json.loads(Path('catalog.json').read_text())['components']
 
