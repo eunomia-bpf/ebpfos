@@ -70,6 +70,7 @@ CASES = {
     'b3_livepatch_write': (9, '0', '1'),
     'unaudited': (50, '0', '1'),
     'tail': (51, '0', '1'),
+    'indirect': (52, '0', '1'),
 }
 
 
@@ -139,7 +140,10 @@ echo "$rc" > /output/{case}.rc
         log = read(case+'-logs/0')
         assert log.count(message) == (2 if case == 'unaudited' else 1), (log, read(case+'.err'))
     assert read('registered.rc').strip() == '0', read('registered.err')
-    assert json.loads(read('registered'))['id'] == json.loads(read('rollback'))['rolled_back']
+    published = json.loads(read('registered'))
+    assert published['policy'] == 'safe'
+    assert published['entry_tiers'] == dict.fromkeys(entries, 'verified')
+    assert published['id'] == json.loads(read('rollback'))['rolled_back']
     for name in ('mixed', 'callback_missing', 'both'):
         report = read(name)
         assert 'load=-13' in report and 'published=' not in report, (report, read(name+'.err'))
@@ -179,6 +183,7 @@ def test_safety_policy_profiles(request, tmp_path):
         'b3_plain_write': 'safe policy: write to non-allowlisted',
         'unaudited': 'verified -> unverified: get_random_u32',
         'tail': 'verified -> unverified: <tail call>',
+        'indirect': 'verified -> unverified: <indirect>',
     }
     for name, needle in checks.items():
         assert needle in safe_verdicts[name], (name, safe_verdicts[name][-800:])

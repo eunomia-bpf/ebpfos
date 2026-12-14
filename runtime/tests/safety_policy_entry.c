@@ -162,11 +162,15 @@ SEC("kprobe/finish_task_switch") int policy_b3_other(void *ctx)
  WRITE_TASK_PID(bpf_get_current_task_btf());
  return 0;
 }
-#elif CASE == 50
+#elif CASE == 50 || CASE == 52
 extern unsigned int get_random_u32(void) __ksym;
 SEC("kprobe/finish_task_switch") int policy_external(void *ctx)
 {
- return get_random_u32();
+ typeof(&get_random_u32) target = get_random_u32;
+#if CASE == 52
+ asm volatile("" : "+r"(target));
+#endif
+ return target();
 }
 #elif CASE == 51
 struct {
