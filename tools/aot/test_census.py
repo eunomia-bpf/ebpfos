@@ -2011,6 +2011,8 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
     def export_batch(command, **kwargs):
         batch = Path(command[command.index('--files')+1]).parent
         submitted.append(batch.name)
+        if '--verifier-log-level' in command:
+            assert '--syscall-loader' in command
         log_levels.append(command[command.index('--verifier-log-level')+1]
                           if '--verifier-log-level' in command else None)
         attempts[batch.name] = attempts.get(batch.name, 0)+1

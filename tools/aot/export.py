@@ -451,6 +451,12 @@ def save_verdicts(args, plan):
     write_if_changed(args.run/'verdicts.json', json.dumps(plan['state'], indent=2)+'\n')
 
 
+def use_syscall_loader(args):
+    """Only direct replay can set the log level of a verification load."""
+    return getattr(args, 'syscall_loader', False) or (
+        getattr(args, 'verify_only', False) and getattr(args, 'verifier_log_level', None) is not None)
+
+
 def export_units(files, args):
     """Load every planned object in one guest; keep its verifier result and JIT exports."""
     plan = [line.split('\t') for line in files['image.tsv'].read_text().splitlines()]
@@ -471,17 +477,16 @@ def export_units(files, args):
                 ' --dump-jited' if getattr(args, 'dump_jited', False) else
                 ' --verify-only' if getattr(args, 'verify_only', False) else '')
         if mode:
-            if getattr(args, 'verifier_log_level', None) is not None and not getattr(args,'syscall_loader',False):
-                mode += ' --verifier-log-level '+str(args.verifier_log_level)
             mode += ' --load-cpu-seconds '+str(getattr(args, 'load_cpu_seconds', 60))
         prefix = ''
-        if getattr(args,'syscall_loader',False):
+        if use_syscall_loader(args):
             from tools.eval.workloads.applications import python_runtime_files
+            level = getattr(args, 'verifier_log_level', None)
             supplied.update(python_runtime_files())
             supplied['census-load.py'] = Path(__file__).resolve().parents[2]/'runtime/measure/census_load.py'
             prefix = ('PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 /census-load.py '
                       '--plan /image.tsv --out /output/verbose --level %d --cpu-seconds %d -- '
-                      % (getattr(args,'verifier_log_level',None) or 21,getattr(args,'load_cpu_seconds',60)))
+                      % (21 if level is None else level, getattr(args, 'load_cpu_seconds', 60)))
         launch = '/bin/busybox mkdir -p /sys/fs/bpf\n/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'+prefix+'/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
             scratch = Path(temporary)
@@ -579,7 +584,7 @@ def main():
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
     parser.add_argument('--verifier-log-level', type=int,
-                        help='normal verify-only log level for Python direct syscall replay; no compilation here')
+                        help='set the log level via direct syscall replay in verify-only mode')
     parser.add_argument('--syscall-loader', action='store_true',
                         help='Python direct normal-load replay using the unchanged exporter for input preparation')
     parser.add_argument('--verify-only', action='store_true',
@@ -624,7 +629,7 @@ def main():
         timing['guest_seconds'] = time.monotonic() - before
     if args.verify_only:
         collect_verification(args.run, args.output, json.loads(args.files.read_text()),
-                             **({'syscall_loader':True} if args.syscall_loader else {}))
+                             syscall_loader=use_syscall_loader(args))
         (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
         # The guest's own rc decides whether this batch has verdicts for every
         # planned entry. A batch that lost loads must not read as complete:

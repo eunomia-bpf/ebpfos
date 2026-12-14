@@ -18,6 +18,7 @@ import time
 
 from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
+from tools.aot.export import use_syscall_loader
 from tools.aot.prepare import plan_inputs, pool_labels
 from tools.aot.outputs import set_aside
 from tools.common import census_diagnostics, write_csv_stream
@@ -130,6 +131,7 @@ def _run(args):
         plan = [plan[index] for index in indices]
         write_if_changed(args.output/'selection.json', json.dumps(selection, indent=2)+'\n')
     verify_only = getattr(args, 'verify_only', False)
+    syscall_loader = use_syscall_loader(args)
     kernel = args.kernel_image.stat()
     kernel_input = dict(path=str(args.kernel_image), mtime_ns=kernel.st_mtime_ns, size=kernel.st_size)
     if verify_only:
@@ -172,7 +174,7 @@ def _run(args):
             command.extend(['--constant-pools', str(folder/'pools.json')])
         if verify_only:
             command.append('--verify-only')
-            if getattr(args, 'syscall_loader', False):
+            if syscall_loader:
                 command.append('--syscall-loader')
             if getattr(args, 'verifier_log_level', None) is not None:
                 command.extend(['--verifier-log-level', str(args.verifier_log_level)])
@@ -301,7 +303,7 @@ def _run(args):
                     from tools.aot.export import collect_verification
                     inputs = json.loads((folder/'files.json').read_text())
                     collect_verification(args.run/label, folder/'objects', inputs,
-                                         **({'syscall_loader':True} if getattr(args,'syscall_loader',False) else {}))
+                                         syscall_loader=syscall_loader)
                 landed = json.loads(path.read_text())
                 census_rows.extend(dict(row, batch=label) for row in landed)
                 if rc:
@@ -575,7 +577,7 @@ def main():
                         help='stop after this many seconds without console output')
     parser.add_argument('--verify-only', action='store_true', help='fresh normal-verifier census of every prepared entry')
     parser.add_argument('--verifier-log-level', type=int,
-                        help='normal-load log level for the userspace syscall loader; never builds the exporter')
+                        help='set the log level via direct syscall replay in verify-only mode')
     parser.add_argument('--syscall-loader', action='store_true',
                         help='Python direct normal-load replay from unchanged exporter-prepared syscall inputs')
     selected=parser.add_mutually_exclusive_group()
@@ -596,20 +598,19 @@ def main():
     parser.add_argument('--verifier-inputs', type=Path, nargs='*',
                         help='persistent tree: verifier changes retry every entry tier')
     args = parser.parse_args()
-    if args.syscall_loader:
+    if args.syscall_loader or args.private_prototypes:
         args.verify_only = True
     if args.dry_run:
+        syscall_loader = use_syscall_loader(args)
         selection=(census_selection(args.retry_census,{'incomplete','load_infrastructure'})[1]
                    if args.retry_census else accepted_selection(args.accepted_census,args.sample_interval)[1]
                    if args.accepted_census else None)
         print(json.dumps(dict(files=str(args.files), files_present=args.files.exists(),
             kernel_image=str(args.kernel_image), driver=str(args.driver), output=str(args.output),
             verifier_log_level=args.verifier_log_level, selection=selection,
-            build=False, guest=False, syscall_loader=args.syscall_loader,verify_only=args.verify_only,
-            driver_support='unchanged exporter prepares inputs; Python calls BPF_PROG_LOAD' if args.syscall_loader else 'not exercised by dry-run')))
+            build=False, guest=False, syscall_loader=syscall_loader,verify_only=args.verify_only,
+            driver_support='unchanged exporter prepares inputs; Python calls BPF_PROG_LOAD' if syscall_loader else 'not exercised by dry-run')))
         return
-    if args.private_prototypes:
-        args.verify_only = True
     run(args)
 
 
