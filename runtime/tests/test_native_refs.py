@@ -9,7 +9,7 @@ import pytest
 from elftools.elf.elffile import ELFFile
 
 from runtime.tests.fixtures.safety_policy import build_driver, profile_inputs
-from tests.toolchain import ROOT
+from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
 
 LEAK = 'Unreleased native refcount dget_parent acquired at insn'
@@ -35,7 +35,7 @@ CASES = {
 @pytest.fixture(scope='module')
 def native_refs(tmp_path_factory):
     work = tmp_path_factory.mktemp('native-refs')
-    includes = ['-I' + str(ROOT/'kernel/tools/lib'),
+    includes = ['-I' + str(libbpf().parent), '-I' + str(ROOT/'kernel/tools/lib'),
                 '-I' + str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
     files = {}
     for name, (flags, _, _) in CASES.items():
