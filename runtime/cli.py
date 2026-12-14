@@ -471,8 +471,13 @@ def tool_arguments(args, name, values):
             raise ValueError('publication must be a nonempty ID')
         if key in ('offset', 'limit') and type(value) is not int:
             raise ValueError(key+' must be an integer')
-        if key == 'entry' and not isinstance(value, str):
-            raise ValueError('entry must be a string')
+        # Dropping an empty array or null would silently select the bundle
+        # defaults for a build, or live publications for a catalog query.
+        if key == 'cflag':
+            if not isinstance(value, list) or not all(isinstance(flag, str) for flag in value):
+                raise ValueError('cflag must be an array of strings')
+        elif (name == 'component_build' or key in ('catalog', 'entry')) and not isinstance(value, str):
+            raise ValueError(key+' must be a string')
         if key == 'summary':
             if not isinstance(value, bool):
                 raise ValueError('summary must be a boolean')
