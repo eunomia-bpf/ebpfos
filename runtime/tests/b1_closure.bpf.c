@@ -7,6 +7,13 @@ extern void schedule_preempt_disabled(void) __ksym;
 extern void bpf_rcu_read_lock(void) __ksym;
 extern void bpf_rcu_read_unlock(void) __ksym;
 
+#if SIBLING
+__noinline int b1_clean(void)
+{
+	return bpf_ktime_get_ns() & 1;
+}
+#endif
+
 #if !DIRECT
 __noinline int b1_leaf(void)
 {
@@ -35,13 +42,19 @@ int b1_entry(void *ctx)
 	schedule_preempt_disabled();
 	return 0;
 #else
-	int result;
+	int result = 0;
 
 #if RCU
 	bpf_rcu_read_lock();
 #endif
-	result = b1_outer();
-#if RCU
+#if SIBLING
+	result = b1_clean();
+#endif
+#if EARLY_UNLOCK
+	bpf_rcu_read_unlock();
+#endif
+	result += b1_outer();
+#if RCU && !EARLY_UNLOCK
 	bpf_rcu_read_unlock();
 #endif
 #if SHARED
