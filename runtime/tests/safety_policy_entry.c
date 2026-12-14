@@ -86,6 +86,24 @@ SEC("syscall") int policy_b2_held(void *ctx)
  console_unlock();
  return 0;
 }
+#elif CASE == 28 || CASE == 29
+/* Both entries guard the same read through an untrusted parent pointer. */
+struct task_struct {
+ struct task_struct *real_parent;
+ int pid;
+} __attribute__((preserve_access_index));
+
+#if CASE == 29
+__attribute__((btf_decl_tag(PARENT_READ_TAG)))
+#endif
+SEC("kprobe/finish_task_switch") int policy_read(void *ctx)
+{
+ struct task_struct *parent = bpf_get_current_task_btf()->real_parent;
+
+ if (!parent)
+  return 0;
+ return parent->pid;
+}
 #elif CASE == 21
 /* Walking real_parent outside RCU does not preserve the helper's trust. */
 struct task_struct {

@@ -28,6 +28,8 @@ REGRESSIONS = {
     'b2_rcu_pair': (15, '1', '1'),
     'b2_rcu_unlock': (16, '0', '0'),
     'b2_rcu_leak': (17, '0', '0'),
+    'parent_read': (28, '1', '1'),
+    'parent_read_tagged': (29, '1', '1'),
     'b3_wrong_field': (18, '0', '1'),
     'node_color': (22, '1', '1'),
     'parent_color': (23, '0', '1'),
@@ -59,6 +61,14 @@ def test_safety_policy_regressions(request, tmp_path):
         for name, needle in checks.items():
             log = logs[policy][name]
             assert needle in log, (policy, name, log[-800:])
+    # Both safe reads must keep the ordinary probe path.
+    for policy in ('safe', 'livepatch'):
+        for name in ('parent_read', 'parent_read_tagged'):
+            log = logs[policy][name]
+            assert 'untrusted_ptr_task_struct' in log, log[-800:]
+            claimed = policy == 'livepatch' and name == 'parent_read_tagged'
+            assert ('relies on verifier option B;' in log) == claimed, log[-800:]
+            assert ('relies on verifier option A;' in log) != claimed, log[-800:]
     print(json.dumps(dict(policy_profiles=2, cases=len(REGRESSIONS),
                           rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
 

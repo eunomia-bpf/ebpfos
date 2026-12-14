@@ -98,7 +98,7 @@ def test_contract_compile_failure_is_recorded(tmp_path, tmp_path_factory, pytest
 
 def test_policy_fixture_controls(tmp_path):
     """Verify the control pairs survive optimization before guest admission."""
-    from runtime.tests.fixtures.safety_policy import build_fixtures
+    from runtime.tests.fixtures.safety_policy import build_fixtures, parent_read_tag
     from runtime.tests.test_safety_policy_kvm import CASES, REGRESSIONS
     from tools.aot.elf import ELF
 
@@ -137,6 +137,13 @@ def test_policy_fixture_controls(tmp_path):
     native = sections('native_record')
     assert pair['syscall'] == native['syscall']
     assert '.bpf.native' not in pair and native['.bpf.native']
+
+    bare, annotated = sections('parent_read'), sections('parent_read_tagged')
+    hook = 'kprobe/finish_task_switch'
+    assert bare[hook] == annotated[hook]
+    assert b'source:unchecked:' not in bare['.BTF']
+    tag = parent_read_tag(files['parent_read_tagged.o'])
+    assert tag.encode() + b'\0' in annotated['.BTF'], tag
 
     provider = sections('indirect_provider')['syscall']
     assert provider == sections('indirect_wrong_hook')['kprobe/finish_task_switch']
