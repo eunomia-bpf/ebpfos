@@ -54,47 +54,7 @@ theorem accepts_iff (s : Span) (d : Demand) :
     exact ⟨ordered, (all s.lo (Nat.le_refl _) ordered).2.2.1,
       all s.hi ordered (Nat.le_refl _)⟩
 
-/-- Demands are per target. Actuals are per instruction, including
-separate nodes for each resolved indirect alternative. Missing evidence
-fails a contracted call even if another call to the same target passed. -/
-def checkCalls (p : Program) (demand : Nat → Option Demand)
-    (args : Nat → Option Span) : Bool :=
-  p.nodes.zipIdx.all fun (n, pc) =>
-    match n.action with
-    | .call target _ =>
-      match demand target with
-      | none => true
-      | some d => (args pc).any fun s => s.accepts d
-    | _ => true
-
-variable {p : Program} {demand : Nat → Option Demand} {args : Nat → Option Span}
-  {a : Buffer} {count : Nat} {d : Demand}
-
-theorem site_meets (checked : checkCalls p demand args = true) {pc : Nat} {n : Node}
-    {target resume} (found : p.nodes[pc]? = some n) (call : n.action = .call target resume)
-    (contract : demand target = some d) : ∃ s, args pc = some s ∧ s.lo ≤ s.hi ∧
-      ∀ len, s.lo ≤ len → len ≤ s.hi → Meets s.buffer len d := by
-  have member : (n, pc) ∈ p.nodes.zipIdx := List.mem_zipIdx_iff_getElem?.mpr found
-  have site := List.all_eq_true.mp checked _ member
-  cases actual : args pc with
-  | none => simp [call, contract, actual] at site
-  | some s => exact ⟨s, rfl, (accepts_iff s d).mp (by simpa [call, contract, actual] using site)⟩
-
-/-- The call resolves and its own argument satisfies the target demand,
-without relying on the postcondition of a native call. -/
-theorem reached_site {b : Boundary} {m u : Machine}
-    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
-    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
-    (sites : checkCalls p demand args = true)
-    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
-    {n : Node} {target resume} (found : p.nodes[u.pc]? = some n)
-    (call : n.action = .call target resume) (contract : demand target = some d) :
-    ∃ f s, p.functions[target]? = some f ∧ Target p b u.pc target f ∧
-      args u.pc = some s ∧ s.lo ≤ s.hi ∧
-      ∀ len, s.lo ≤ len → len ≤ s.hi → Meets s.buffer len d := by
-  obtain ⟨f, fn, allowed, _⟩ := calls_resolve checked safe here run found call
-  obtain ⟨arg, actual, meets⟩ := site_meets sites found call contract
-  exact ⟨f, arg, fn, allowed, actual, meets⟩
+variable {a : Buffer} {count : Nat} {d : Demand}
 
 /-- An unchanged base and count may be passed on with at most the
 permission received by this callee. The caller's spare capacity is hidden. -/
@@ -106,6 +66,113 @@ theorem forward_sound {next : Demand} (outer : Meets a count d)
   obtain ⟨nonnull, extent, _, fits, _, permission⟩ := outer
   obtain ⟨_, _, required, _, maximum, forwarded⟩ := inner
   exact ⟨nonnull, extent, required, fits, maximum, fun h => permission (forwarded h)⟩
+
+/-- A concrete caller proves its own span. An independently checked
+relay can use only its entry contract, the original base and the scalar
+identity attached to that buffer. Zero denotes a missing identity. -/
+inductive Argument where
+  | span (s : Span)
+  | relay (sizeId countId : Nat) (offset : Int)
+
+def Argument.accepts (arg : Argument) (source : Option Demand) (d : Demand) : Bool :=
+  match arg with
+  | .span s => s.accepts d
+  | .relay sizeId countId offset =>
+    source.any fun outer => decide (sizeId ≠ 0 ∧ countId = sizeId ∧ offset = 0 ∧
+      d.minimum ≤ outer.minimum ∧ outer.maximum ≤ d.maximum ∧
+      (d.write = true → outer.write = true))
+
+/-- Every resolved alternative has its own call node. A forwarding
+edge requires contracts at both ends. -/
+def checkCalls (p : Program) (demand : Nat → Option Demand)
+    (args : Nat → Option Argument) : Bool :=
+  p.nodes.zipIdx.all fun (n, pc) =>
+    match n.action with
+    | .call target _ =>
+      match demand target, args pc with
+      | none, none => true
+      | some d, some arg => arg.accepts (demand n.owner) d
+      | _, _ => false
+    | _ => true
+
+variable {p : Program} {demand : Nat → Option Demand} {args : Nat → Option Argument}
+
+private theorem checked_arg (checked : checkCalls p demand args = true)
+    {pc : Nat} {n : Node} {target resume} (found : p.nodes[pc]? = some n)
+    (call : n.action = .call target resume) {arg : Argument} (actual : args pc = some arg) :
+    ∃ next, demand target = some next ∧ arg.accepts (demand n.owner) next = true := by
+  have member : (n, pc) ∈ p.nodes.zipIdx := List.mem_zipIdx_iff_getElem?.mpr found
+  have site := List.all_eq_true.mp checked _ member
+  cases dst : demand target with
+  | none => simp [call, dst, actual] at site
+  | some next => exact ⟨next, rfl, by simpa [call, dst, actual] using site⟩
+
+/-- A finite chain of resolved calls that forward their input. Scalar
+identities are local to an edge and can differ between frames. -/
+inductive Relays (p : Program) (args : Nat → Option Argument) : Nat → Nat → Prop
+  | done {id} : Relays p args id id
+  | step {pc n target resume sizeId countId offset last} :
+      p.nodes[pc]? = some n → n.action = .call target resume →
+      args pc = some (.relay sizeId countId offset) →
+      Relays p args target last → Relays p args n.owner last
+
+theorem relay_step (checked : checkCalls p demand args = true)
+    {pc : Nat} {n : Node} {target resume sizeId countId offset}
+    (found : p.nodes[pc]? = some n) (call : n.action = .call target resume)
+    (actual : args pc = some (.relay sizeId countId offset))
+    (entry : demand n.owner = some d) :
+    sizeId ≠ 0 ∧ countId = sizeId ∧ offset = 0 ∧
+    ∃ next, demand target = some next ∧ (next.write = true → d.write = true) ∧
+      ∀ buf len, Meets buf len d → Meets (forward buf len d) len next := by
+  obtain ⟨next, dst, ok⟩ := checked_arg checked found call actual
+  simp only [Argument.accepts, entry, Option.any_some, decide_eq_true_eq] at ok
+  obtain ⟨known, same, base, lo, hi, permission⟩ := ok
+  refine ⟨known, same, base, next, dst, permission, ?_⟩
+  rintro buf len ⟨nonnull, extent, minimum, fits, maximum, _⟩
+  exact ⟨nonnull, Nat.le_trans (Nat.add_le_add_left fits _) extent, Nat.le_trans lo minimum,
+    Nat.le_refl _, Nat.le_trans maximum hi, permission⟩
+
+/-- Every downstream demand holds on the original buffer. No chain
+can turn a read-only entry into a writable one. -/
+theorem relay_path (checked : checkCalls p demand args = true)
+    {first last} (path : Relays p args first last) (entry : demand first = some d) :
+    ∃ final, demand last = some final ∧ (final.write = true → d.write = true) ∧
+      ∀ buf len, Meets buf len d → Meets buf len final := by
+  induction path generalizing d with
+  | done => exact ⟨d, entry, id, fun _ _ h => h⟩
+  | step found call actual _ ih =>
+    obtain ⟨_, _, _, next, dst, permission, pass⟩ := relay_step checked found call actual entry
+    obtain ⟨final, out, write, rest⟩ := ih dst
+    exact ⟨final, out, fun h => permission (write h),
+      fun buf len h => forward_sound h (rest _ len (pass buf len h))⟩
+
+theorem site_meets (checked : checkCalls p demand args = true) {pc : Nat} {n : Node}
+    {target resume} (found : p.nodes[pc]? = some n) (call : n.action = .call target resume)
+    {s : Span} (actual : args pc = some (.span s)) {last} (path : Relays p args target last) :
+    ∃ final, demand last = some final ∧ s.lo ≤ s.hi ∧
+      ∀ len, s.lo ≤ len → len ≤ s.hi → Meets s.buffer len final := by
+  obtain ⟨outer, entry, ok⟩ := checked_arg checked found call actual
+  obtain ⟨ordered, all⟩ := (accepts_iff s outer).mp ok
+  obtain ⟨final, out, _, pass⟩ := relay_path checked path entry
+  exact ⟨final, out, ordered, fun len l h => pass _ len (all len l h)⟩
+
+/-- Resolve the initial call and discharge the last callee's demand for
+every possible count at this instruction, without a native postcondition. -/
+theorem reached_site {b : Boundary} {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (sites : checkCalls p demand args = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} {target resume} (found : p.nodes[u.pc]? = some n)
+    (call : n.action = .call target resume)
+    {s : Span} (actual : args u.pc = some (.span s))
+    {last} (path : Relays p args target last) :
+    ∃ f final, p.functions[target]? = some f ∧ Target p b u.pc target f ∧
+      demand last = some final ∧ s.lo ≤ s.hi ∧
+      ∀ len, s.lo ≤ len → len ≤ s.hi → Meets s.buffer len final := by
+  obtain ⟨f, fn, allowed, _⟩ := calls_resolve checked safe here run found call
+  obtain ⟨final, facts⟩ := site_meets sites found call actual path
+  exact ⟨f, final, fn, allowed, facts⟩
 
 structure Field where
   typeId : Nat
@@ -160,20 +227,24 @@ theorem write_borrow {writable : Nat → Prop} (meets : Meets a count d)
     fun i h => ⟨id, offset, i, ty, grant, h, rfl⟩⟩
 
 private theorem actual_meets (sites : checkCalls p demand args = true)
-    {pc : Nat} {n : Node} {target resume} (found : p.nodes[pc]? = some n)
-    (call : n.action = .call target resume) (contract : demand target = some d)
-    {lo hi : Nat} (arg : args pc = some ⟨a, lo, hi⟩) (low : lo ≤ count) (high : count ≤ hi) : Meets a count d := by
-  obtain ⟨s, lookup, _, all⟩ := site_meets sites found call contract
-  have eq := Option.some.inj (lookup.symm.trans arg)
-  subst s
+    {pc : Nat} {n : Node} {first target resume} (found : p.nodes[pc]? = some n)
+    (call : n.action = .call first resume) (path : Relays p args first target)
+    (contract : demand target = some d)
+    {lo hi : Nat} (arg : args pc = some (.span ⟨a, lo, hi⟩))
+    (low : lo ≤ count) (high : count ≤ hi) : Meets a count d := by
+  obtain ⟨final, dst, _, all⟩ := site_meets sites found call arg path
+  have eq := Option.some.inj (dst.symm.trans contract)
+  subst final
   exact all count low high
 
 /-- A certified load can use a read-only argument. Every loaded byte is
 readable and the instruction leaves the entire backing memory unchanged. -/
 theorem load_frame {readable : Nat → Prop} (sites : checkCalls p demand args = true)
-    {pc : Nat} {n : Node} {target resume} (found : p.nodes[pc]? = some n)
-    (call : n.action = .call target resume) (contract : demand target = some d)
-    {lo hi : Nat} (arg : args pc = some ⟨a, lo, hi⟩) (low : lo ≤ count) (high : count ≤ hi)
+    {pc : Nat} {n : Node} {first target resume} (found : p.nodes[pc]? = some n)
+    (call : n.action = .call first resume) (path : Relays p args first target)
+    (contract : demand target = some d)
+    {lo hi : Nat} (arg : args pc = some (.span ⟨a, lo, hi⟩))
+    (low : lo ≤ count) (high : count ≤ hi)
     (live : ∀ i, i < a.capacity → readable (a.base.toNat + i))
     (inside : offset + 4 ≤ d.minimum) (aligned : (a.base.toNat + offset) % 4 = 0)
     {program s u event} (certificate : FieldReader.Certificate program offset)
@@ -181,7 +252,8 @@ theorem load_frame {readable : Nat → Prop} (sites : checkCalls p demand args =
     (actual : FieldReader.tick program s = some (event, u)) :
     u.bytes = s.bytes ∧
       ∀ i, i < 4 → readable ((s.argument + BitVec.ofNat 64 offset).toNat + i) := by
-  have borrow := read_borrow (actual_meets sites found call contract arg low high) live inside aligned
+  have meets := actual_meets sites found call path contract arg low high
+  have borrow := read_borrow meets live inside aligned
   have extent : s.argument.toNat + count ≤ 2^64 := argument.symm ▸ borrow.extent
   have effect := FieldReader.instruction_refines certificate valid count extent borrow.field actual
   rw [argument]
@@ -190,9 +262,11 @@ theorem load_frame {readable : Nat → Prop} (sites : checkCalls p demand args =
 /-- Even with arbitrary component requests, every byte changed by the
 certified instruction is live, writable and covered by an operator grant. -/
 theorem store_frame {writable : Nat → Prop} (sites : checkCalls p demand args = true)
-    {pc : Nat} {n : Node} {target resume} (found : p.nodes[pc]? = some n)
-    (call : n.action = .call target resume) (contract : demand target = some d)
-    {lo hi : Nat} (arg : args pc = some ⟨a, lo, hi⟩) (low : lo ≤ count) (high : count ≤ hi)
+    {pc : Nat} {n : Node} {first target resume} (found : p.nodes[pc]? = some n)
+    (call : n.action = .call first resume) (path : Relays p args first target)
+    (contract : demand target = some d)
+    {lo hi : Nat} (arg : args pc = some (.span ⟨a, lo, hi⟩))
+    (low : lo ≤ count) (high : count ≤ hi)
     (live : a.writable = true → ∀ i, i < a.capacity → writable (a.base.toNat + i))
     (inside : offset + 4 ≤ d.minimum) (aligned : (a.base.toNat + offset) % 4 = 0)
     (ok : writeAllowed grants requests target a d offset = true)
@@ -200,7 +274,8 @@ theorem store_frame {writable : Nat → Prop} (sites : checkCalls p demand args 
     (valid : FieldWriter.Invariant s) (argument : s.argument = a.base)
     (actual : FieldWriter.tick program s = some (event, u)) :
     ∀ point, ¬ (writable point ∧ Authorized grants a point) → u.bytes point = s.bytes point := by
-  have borrow := write_borrow (actual_meets sites found call contract arg low high) live inside aligned ok
+  have meets := actual_meets sites found call path contract arg low high
+  have borrow := write_borrow meets live inside aligned ok
   have both : FieldWriter.Borrow writable (fun i => writable i ∧ Authorized grants a i)
       s.argument count offset := by
     rw [argument]
@@ -222,7 +297,8 @@ private def buffer : Buffer := ⟨4096, 8, true, some 7⟩
 private def reader : Demand := {minimum := 0, write := false}
 private def writer : Demand := {minimum := 8, write := true}
 private def accepts (d : Demand) (second : Option Span) : Bool :=
-  checkCalls twice (fun _ => some d) (fun pc => if pc = 0 then some ⟨buffer, 8, 8⟩ else second)
+  checkCalls twice (fun _ => some d) fun pc =>
+    if pc = 0 then some (.span ⟨buffer, 8, 8⟩) else second.map Argument.span
 
 example : check twice = true ∧ accepts writer (some ⟨buffer, 8, 8⟩) = true := by decide
 example : accepts reader (some ⟨buffer, 0, 0⟩) = true := by decide
@@ -240,6 +316,32 @@ example : accepts {reader with maximum := 8}
     (some ⟨{buffer with capacity := 16}, 0, 8⟩) = true := by decide
 example : accepts {reader with maximum := 8}
     (some ⟨{buffer with capacity := 16}, 0, 9⟩) = false := by decide
+
+/- The caller supplies eight writable bytes. The first relay hides
+write permission. Even though this particular caller has enough space,
+the last callee may rely only on the middle function's contract. -/
+private def chain : Program :=
+  ⟨[], [0, 2, 4, 6].map (fun pc => ⟨task, task, pc, false, false⟩),
+    [⟨0, task, .call 1 1⟩, ⟨0, task, .ret⟩, ⟨1, task, .call 2 3⟩, ⟨1, task, .ret⟩,
+     ⟨2, task, .call 3 5⟩, ⟨2, task, .ret⟩, ⟨3, task, .ret⟩]⟩
+
+private def chainArgs (last : Argument) : Nat → Option Argument
+  | 0 => some (.span ⟨buffer, 8, 8⟩)
+  | 2 => some (.relay 3 3 0)
+  | 4 => some last
+  | _ => none
+
+private def chainOK (last : Argument) (leaf : Demand) : Bool :=
+  checkCalls chain (fun id => [none, some writer, some reader, some leaf][id]?.join)
+    (chainArgs last)
+
+example : check chain = true ∧ chainOK (.relay 5 5 0) reader = true := by decide
+example : chainOK (.relay 0 0 0) reader = false := by decide
+example : chainOK (.relay 5 6 0) reader = false := by decide
+example : chainOK (.relay 5 5 8) reader = false := by decide
+example : chainOK (.relay 5 5 0) {reader with write := true} = false := by decide
+example : chainOK (.relay 5 5 0) {reader with minimum := 4} = false := by decide
+example : chainOK (.relay 5 5 0) {reader with maximum := 8} = false := by decide
 
 private def field : Field := ⟨7, 4, 4⟩
 private def rows := [(1, field)]
