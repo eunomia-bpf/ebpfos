@@ -56,7 +56,7 @@ def command(*arguments):
 assert os.cpu_count() == 4
 if sys.argv[1:]:
     built = command('component','build','syscall.c:__x64_sys_getpgid','--catalog','previous',
-                    '--out','syscall.component')
+                    '--btf','/sys/kernel/btf/vmlinux','--out','syscall.component')
     assert built['id'] == json.loads(Path('previous/component.json').read_text())['id']
 assert command('list') == []
 group = Path('/sys/fs/cgroup/ebpfos_cli')
@@ -140,7 +140,7 @@ def prepare(work):
 
 @pytest.mark.guest
 def test_incremental_hello(request, tmp_path, monkeypatch):
-    """Build from a saved selection and source only, using the guest's prebuilt BTF and SDK."""
+    """Build from a saved selection and source using the running guest's BTF."""
     from runtime.cli import main
     bundle = case_option(request, '--bundle', type=Path)
     previous = case_option(request, '--component', type=Path)
@@ -149,14 +149,22 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
     bundle = bundle.resolve()
     policy = case_option(request, '--policy', default='safe')
     assert policy in ('safe', 'livepatch')
+    image = request.config.getoption('--kernel-image')
+    library = case_option(request, '--library', type=Path)
     out = request.config.getoption('--guest-results').resolve()
+    vm = ['--bundle', str(bundle), 'vm', '--current-cli', '--out', str(out)]
+    command = 'python3 run.py --policy '+policy
+    if image:
+        vm.extend(['--kernel-image', str(image.resolve())])
+    if library:
+        (tmp_path/'libcomponent.so').symlink_to(library.resolve())
+        command += ' --library ./libcomponent.so'
     (tmp_path/'previous').mkdir()
     (tmp_path/'previous/component.json').symlink_to((previous/'component.json').resolve())
     (tmp_path/'syscall.c').symlink_to(ROOT/'examples/hello/syscall.c')
     (tmp_path/'run.py').write_text(CONTROLLER)
     monkeypatch.chdir(tmp_path)
-    assert main(['--bundle', str(bundle), 'vm', '--current-cli', '--out', str(out),
-                 '--command', 'python3 run.py --policy '+policy]) == 0
+    assert main([*vm, '--command', command]) == 0
     commands = gzip.decompress((out/'vm/commands.jsonl.gz').read_bytes()).splitlines()
     rows = [json.loads(line) for line in commands]
     assert [row['argv'][0] for row in rows] == ['component','list','publish','list','rollback','list']

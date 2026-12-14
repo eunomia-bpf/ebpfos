@@ -33,11 +33,17 @@ Use a component built from the matching catalog and type information.
 
 If the bundle ships an older command, start the guest with
 `ebpfos --bundle "$BUNDLE" vm --current-cli` from your component directory.
-This uses the host command, its Python component binding and the Python
-ELF reader needed to build inside the guest for that boot.
-The guest keeps the bundle's native library, compiler, BTF and kernel.
+For that boot the guest uses the host command, its Python component
+binding and the Python ELF reader. By default the native library, compiler,
+BTF and kernel still come from the bundle.
 The option cannot add safe publication to a release without policy support.
 Use a matching policy-capable library and kernel for `--policy safe`.
+
+To boot a separately built kernel with the release userspace, run
+`ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$BZIMAGE"`.
+Start it in a directory containing the source, a catalog for that kernel
+and its matching `libcomponent.so`. See [building against the running
+kernel](writing-a-component.md#build-against-the-running-kernel).
 
 Read [writing a component](writing-a-component.md) for preparation and
 [scopes and rollback](scopes-and-rollback.md) for selecting a test process.

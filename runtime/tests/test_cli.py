@@ -87,6 +87,13 @@ def test_publish_image_dry_run_checks_the_plan_on_the_host(tmp_path, capsys):
     arguments = ['--bundle', str(bundle), 'vm', '--image', 'native', '--publish-image', str(plan), '--dry-run']
     assert main(arguments) == 0
     assert json.loads(capsys.readouterr().out)['members'] == 2
+    custom = ['--bundle', str(bundle), 'vm', '--kernel-image', str(bundle/'native.bzImage'),
+              '--publish-image', str(plan), '--dry-run']
+    assert main(custom) == 0
+    assert json.loads(capsys.readouterr().out)['members'] == 2
+    custom[4] = str(tmp_path/'absent.bzImage')
+    assert main(custom) == 1
+    assert 'absent.bzImage' in capsys.readouterr().err
     (plan/'object-0_0.o').unlink()
     assert main(arguments) == 1
 
@@ -136,8 +143,10 @@ def test_mcp_arguments_map_to_the_command_line(tmp_path):
     args = parser().parse_args(['--bundle', str(tmp_path), 'mcp', '--state', 's', '--pins', 'p'])
     assert tool_arguments(args, 'publish', dict(component='c', scope='pid', pid=7)) == [
         '--bundle', str(tmp_path), 'publish', '--scope=pid', '--pid=7', '--state', 's', '--pins', 'p', '--', 'c']
-    assert tool_arguments(args, 'component_build', dict(target='a.c:f', component='x', cflag=['-DA', '-DB'])) == [
-        '--bundle', str(tmp_path), 'component', 'build', '--component=x', '--cflag=-DA', '--cflag=-DB', '--', 'a.c:f']
+    assert tool_arguments(args, 'component_build', dict(target='a.c:f', component='x', btf='base.btf',
+                                                       cflag=['-DA', '-DB'])) == [
+        '--bundle', str(tmp_path), 'component', 'build', '--component=x', '--btf=base.btf',
+        '--cflag=-DA', '--cflag=-DB', '--', 'a.c:f']
     assert tool_arguments(args, 'rollback', dict(publication='id')) == [
         '--bundle', str(tmp_path), 'rollback', '--state', 's', '--', 'id']
     for name, values in [('publish', dict(component='c', scope='global')), ('component_build', dict(target='a.c:f')),

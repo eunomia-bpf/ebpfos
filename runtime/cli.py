@@ -161,9 +161,10 @@ def vm(args):
     plan = args.publish_image.resolve() if args.publish_image else None
     if args.dry_run and not plan:
         raise ValueError('--dry-run needs --publish-image')
+    image = args.kernel_image.resolve() if args.kernel_image else bundle.path(args.image)
     if plan:
         summary = plan_check(plan)
-        bundle.path(args.image)
+        image.stat()
         bundle.path('rootfs')
         if args.dry_run:
             output(summary)
@@ -180,7 +181,6 @@ def vm(args):
     for path in (sorted(plan.iterdir()) if plan else []):
         files['plan/'+path.name] = path
     if args.current_cli:
-        # Keep the release kernel, BTF, native library and compiler together.
         import elftools
         for name in ('cli.py', 'link/component_version.py'):
             files['usr/lib/ebpfos/runtime/'+name] = Path(__file__).resolve().parent/name
@@ -200,7 +200,7 @@ def vm(args):
     def console(process, data):
         sys.stdout.write(data.decode(errors='replace'))
         sys.stdout.flush()
-    guest(out/'work', out, bundle.path(args.image), files, launch, 'vm',
+    guest(out/'work', out, image, files, launch, 'vm',
           memory_mib=args.memory, timeout_seconds=args.idle_timeout,
           rootfs=bundle.path('rootfs'), reserve_mib=0,
           interactive=args.command is None and not plan,
@@ -263,7 +263,7 @@ def build(args):
     entries.write_text(''.join(name+'\n' for name in component['entry_points']))
     subprocess.run([bundle.path('driver'), '--input', simplified,
         '--entry-list', entries, '--trusted-entry', '--native-export-names',
-        '--btf', bundle.path('btf'), '--out', ir], check=True)
+        '--btf', args.btf or bundle.path('btf'), '--out', ir], check=True)
     ComponentVersion.build(component, ir, work=destination/'build', out=destination/'version.o',
         packager=bundle.path('packager'), codegen=str(bundle.path('codegen')))
     output(dict(component=str(destination), id=component['id'], members=len(component['members'])))
@@ -362,6 +362,7 @@ TOOLS = {
               dict(target=('string', 'existing file.c:function'),
                    component=('string', 'catalog component ID when selection is ambiguous'),
                    catalog=('string', 'catalog file or earlier build directory; defaults to bundle catalog'),
+                   btf=('string', 'BTF of the target kernel; defaults to bundle BTF'),
                    out=('string', 'new output directory'),
                    cflag=('array', 'extra clang flags')), ['target']),
     'publish': ('Load and publish one built component for a scope; returns the publication ID for rollback.',
@@ -483,7 +484,10 @@ def parser():
     command.add_argument('--url', default=RELEASE)
     command.set_defaults(handler=fetch)
     command = commands.add_parser('vm', help='boot a four-vCPU KVM guest with current files; return /output')
-    command.add_argument('--image', choices=('aot', 'native'), default='aot')
+    image = command.add_mutually_exclusive_group()
+    image.add_argument('--image', choices=('aot', 'native'), default='aot')
+    image.add_argument('--kernel-image', type=Path, metavar='BZIMAGE',
+                       help='boot a prebuilt kernel with the bundle rootfs')
     command.add_argument('--current-cli', action='store_true',
                          help='use the host command and Python component binding in the guest')
     command.add_argument('--memory', type=int, default=2048, metavar='MIB')
@@ -500,6 +504,7 @@ def parser():
     command.add_argument('target', metavar='file.c:function')
     command.add_argument('--component', help='catalog component ID when selection is ambiguous')
     command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
+    command.add_argument('--btf', type=Path, help='target kernel BTF file, defaults to bundle BTF')
     command.add_argument('--out', type=Path)
     command.add_argument('--clang', default='clang-18')
     command.add_argument('--opt', default='opt-18')

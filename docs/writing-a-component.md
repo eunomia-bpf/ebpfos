@@ -51,6 +51,24 @@ or component membership changes. The command compiles the edited source
 and packages a fresh object without rebuilding the kernel or reading the
 previous object. The same `catalog` argument works over MCP.
 
+## Build against the running kernel
+
+When the guest boots a different kernel from the one in the release,
+select its BTF explicitly. Run these commands inside the guest with
+a matching catalog and library in the current directory.
+
+```sh
+ebpfos component build change.c:kernel_function --catalog catalog.json \
+  --btf /sys/kernel/btf/vmlinux --out next.component
+ebpfos publish next.component --scope pid --pid PID --policy safe \
+  --library ./libcomponent.so
+```
+
+Replace `PID` with a test process. For another edit to the same component
+use `--catalog next.component`, the same BTF and a new output directory.
+MCP accepts the BTF path as `btf` on `component_build`. Omitting it uses
+the bundle's BTF.
+
 ## Publish and observe
 
 In the matching guest, choose a scope with the [publication guide](scopes-and-rollback.md).
@@ -58,8 +76,8 @@ Run your test both inside and outside the selection. Read the load output
 and the component's `verifier/` directory. Check behavior independently of
 whether the load was accepted or the link was installed.
 
-For a guest that supports the safe policy, use the publication ID from
-the first command for the final step. Replace `PID` with a test process.
+If the guest already ships the matching library, omit `--library`.
+Use the publication ID from the first command for the final step.
 
 ```sh
 ebpfos publish next.component --scope pid --pid PID --policy safe
