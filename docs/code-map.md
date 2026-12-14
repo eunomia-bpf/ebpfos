@@ -166,6 +166,11 @@ instruction codec and whole-source-image split/fetch proofs. The existing
 them to the same native machine, and derives their relation to actual saved
 logical-thread PCs through original data steps, context migration and infinite
 captured executions. Initial LLVM/ELF/native image binding remains explicit.
+
+[`SafeFields.lean`](../formal/Instances/EBPFOS/SafeFields.lean) connects
+per-call buffer checks and operator grants to the byte effects of the
+certified field reader and writer.
+
 `Core/X86Control.lean` supplies direct e8rel32 bytes; the existing physical
 `Core/X86Store.lean` relation includes CALL's original FIFO store and RET's
 forwarded stack read. Its immediate and flushed return proofs preserve actual

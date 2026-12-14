@@ -288,6 +288,45 @@ under the operation's snapshot, and `unsafe_boundary_rejected` proves that
 the switch fails the quiescence condition. These are checked symbolic proofs,
 not claims about a deployed plugin host or a KVM execution.
 
+## Buffer contracts and shared field grants
+
+[`SafeFields.lean`](SafeFields.lean) checks each resolved call to a contracted
+target separately. A concrete call site supplies a buffer and an inclusive
+interval of possible byte counts. The lower bound must cover the body's
+minimum. The upper bound must fit both the available capacity and the
+declared scalar maximum. `B3.accepts_iff` proves that the endpoint checks
+succeed exactly when the bounds are ordered and every count in the
+interval meets the contract. A nonnull empty span can satisfy a zero-byte
+demand.
+
+A forwarding call instead uses the enclosing function's entry contract.
+`B3.relay_step` requires a zero base offset and matching nonzero identities
+for the buffer size and the count being passed. The callee cannot require
+more bytes, lower the scalar maximum or ask for write access through a
+read-only argument. These checks apply to unchanged forwarding without
+additional branch refinements. A fresh concrete span needs its own proof.
+
+`B3.relay_path` composes those checks along any finite chain, even when
+different frames assign different scalar identities. `B3.reached_site`
+resolves the initial call and proves the last callee's contract for every
+count at that site. The empty chain covers a direct use. A particular
+caller passing eight bytes cannot justify an eight-byte limit downstream
+if the intermediate function accepts larger counts.
+
+For a certified four-byte access, the body offset must fit the declared
+minimum length. `B3.load_frame` proves readability and unchanged memory.
+A store also requires a writable contract, a trusted owned resident type,
+an operator grant and a request for the exact target, type, offset and
+width. `B3.store_frame` preserves every byte outside the writable,
+operator-authorized region regardless of the submitted requests.
+
+These results assume complete resolution of direct and indirect targets,
+correct binding of contracts and certified bodies, and accurate argument
+facts for every execution of each node. The verifier must establish the
+base offset and scalar identities for each forwarding edge. Layout resolution, pointer
+provenance, alignment and the lifetime of the backing span are premises.
+Calls without a buffer contract receive no buffer guarantee.
+
 ## Original field stores
 
 `FieldWriter.lean` covers the complete STXW/void-EXIT class with a 32-bit second
