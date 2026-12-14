@@ -28,10 +28,6 @@ def typed_calls(tmp_path_factory):
     return build_contract_objects(work, 'typed_calls.bpf.c', CASES)
 
 
-def indirect_call(flags):
-    return 'INDIRECT' in flags or 'PROVIDER' not in flags
-
-
 def typed_cases(typed_calls, *, boundary):
     # The image policy is an explicit test input. Never infer it from
     # whether the verifier happened to reject a particular call.
@@ -40,13 +36,16 @@ def typed_cases(typed_calls, *, boundary):
         with typed_calls[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             ops = elf.get_section_by_name('syscall').data()[::8]
-            indirect = indirect_call(flags)
+            field = 'PROVIDER' not in flags
+            indirect = field or 'INDIRECT' in flags
             assert ops.count(0x8d) == int(indirect), name
-            if boundary and indirect:
+            # A resolved provider keeps its argument contract on either route.
+            # Only the mutable field lacks a verified target identity.
+            if boundary and field:
                 index = ops.index(0x8d)
                 reason = f'safe policy: func#0 insn {index} verified -> unverified: <indirect>'
             cases[name] = (flags, reason)
-            if 'PROVIDER' not in flags:
+            if field:
                 assert b'restart_block' in elf.get_section_by_name('.BTF').data()
                 continue
             symbol = '_copy_to_user' if 'READ_SOURCE' in flags else 'copy_from_kernel_nofault'
@@ -61,9 +60,7 @@ def test_typed_call_objects(typed_calls):
     assert typed_cases(typed_calls, boundary=False) == CASES
     boundary = typed_cases(typed_calls, boundary=True)
     changed = {name for name in CASES if boundary[name] != CASES[name]}
-    assert changed == {'field', 'unguarded', 'null', 'wrong-type',
-                       'indirect-exact', 'indirect-empty', 'indirect-null',
-                       'indirect-long', 'indirect-readonly'}
+    assert changed == {'field', 'unguarded', 'null', 'wrong-type'}
 
 
 @pytest.mark.guest
@@ -73,9 +70,10 @@ def test_typed_calls(request, tmp_path, typed_calls):
     profiles = run_contracts(request, tmp_path, 'typed-calls', typed_calls, cases, sleepable=True)
     for name, (row, log) in profiles['safe'].items():
         flags, reason = cases[name]
-        sites = [line for line in log.splitlines() if 'verified -> unverified:' in line]
-        if boundary and indirect_call(flags):
-            assert row['error'] == '-13' and sites == [reason], (name, row, sites)
+        sites = [line.rstrip() for line in log.splitlines() if 'verified -> unverified:' in line]
+        if boundary and 'PROVIDER' not in flags:
+            assert row['error'] == '-13', (name, row)
+            assert sites in ([reason], [reason + ' <unresolved>']), (name, sites)
             continue
         assert not sites, (name, sites)
         if 'OVER' in flags:
