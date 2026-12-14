@@ -180,6 +180,23 @@ the response annotation and per-step work classification.
 
 ## Static premises and their checks
 
+[`SafeCalls.lean`](SafeCalls.lean) uses the existing context machine for
+one fixed component and kernel. `Admitted` requires every call from a
+verified member to enter the exact verified local body or use a resident
+kernel contract. The latter follows the registered and primitive cases in
+[`safe_unverified_target`](https://github.com/eunomia-bpf/ebpfos-linux/blob/a8014245a3b10b26029ad42ad29bcc50dffe0574/kernel/bpf/verifier.c#L6015).
+A registered target needs permission for this program and, for an indirect
+call, the native ABI. A blocking contract requires a sleepable declaration.
+
+Given a checked program and an initial verified scope including saved returns,
+`execution_in_scope` preserves that scope and `no_trusted_target` excludes
+calls to trusted members. With an initially typed machine and sound native
+effects, `reached_call` also proves the caller meets the callee's context
+and can sleep at each blocking call. Complete target resolution (including
+callbacks), correct membership and kernel facts are premises. These proofs
+do not cover extraction, calls inside native code, later replacements or
+`livepatch`.
+
 | Lean premise | Check that must discharge it | Current limit |
 |---|---|---|
 | `StaticConditions.writeAuthority` | [effects/source_effects.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/source_effects.cpp), [effects/field_writes.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/field_writes.cpp), [effects/field_authority.h](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/field_authority.h), followed by `check_component_field_authority` before admission. | The certificate is indexed by version **and source function**, not merely by component name. Group membership cannot grant another function's writes. Completeness and extraction correctness are not mechanized. |

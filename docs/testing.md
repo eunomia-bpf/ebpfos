@@ -784,6 +784,27 @@ imports the three runtime builder modules with their guest cases deselected.
 Their journals now reuse `run_logged` with the original schema and failure
 ordering. No new item or compiler/guest execution is involved.
 
+## Safe call boundary
+
+Run the same proof build as [formal CI](../.github/workflows/formal.yml)
+from the repository root.
+
+```sh
+(cd formal && lake build --wfail)
+```
+
+[`SafeCalls.lean`](../formal/Instances/EBPFOS/SafeCalls.lean) checks a
+two-function program whose context check succeeds. Keeping the program
+fixed, the boundary admits the call exactly when its local callee is
+`verified`. Other examples cover a hidden blocking effect, a denied
+registration despite a matching primitive name, and the native ABI
+requirement for indirect calls.
+
+The [proof premises](../formal/Instances/EBPFOS/README.md#static-premises-and-their-checks)
+include complete resolution of the call targets. To check what a particular
+kernel actually accepts, run the guest tests against that kernel and keep
+the verifier log with the image revision.
+
 ## Component latency comparison
 
 Run the same diagnostic twice on the same host with matching guest settings.
