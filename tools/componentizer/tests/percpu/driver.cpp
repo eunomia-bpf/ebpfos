@@ -13,7 +13,7 @@ int main(int argc, char **argv)
  bool load_only = !std::strcmp(argv[3], "unchecked") || !std::strcmp(argv[3], "bounded");
  bool indexed = load_only || !std::strcmp(argv[3], "joined");
  unsigned errors = 0;
- std::puts("route,load_rc,comparisons,failures");
+ std::puts("route,load_rc,comparisons,failures,null_returns");
  for (const char *name : {"existing", "selected", "merged", "joined"}) {
   if (indexed != (std::strcmp(name, "joined") == 0)) continue;
   auto *object = bpf_object__open_file(argv[1], nullptr);
@@ -35,11 +35,11 @@ int main(int argc, char **argv)
   std::fwrite(log.data(), 1, strnlen(log.data(), log.size()), output);
   std::fclose(output);
   if (load_only) {
-   std::printf("%s,%d,0,0\n", name, rc);
+   std::printf("%s,%d,0,0,0\n", name, rc);
    bpf_object__close(object);
    return 0;
   }
-  unsigned comparisons = 0, failures = 0;
+  unsigned comparisons = 0, failures = 0, null_returns = 0;
   if (!rc) {
    std::vector<unsigned char> code(65536);
    bpf_prog_info info{};
@@ -58,17 +58,22 @@ int main(int argc, char **argv)
    cpu_set_t mask;
    CPU_ZERO(&mask); CPU_SET(cpu, &mask);
    if (sched_setaffinity(0, sizeof(mask), &mask)) return 6;
-   for (unsigned repeat = 0; repeat < 32; ++repeat) {
-    unsigned expected = indexed ? (cpu + repeat / 2) % 4 : cpu;
-    unsigned context[] = {indexed ? expected : repeat & 1, repeat & 1};
+   // Slots 4..7 fit the source table but have no CPU in this four-CPU
+   // guest. Exercise both incoming edges for each valid and absent CPU.
+   for (unsigned repeat = 0; repeat < (indexed ? 64 : 32); ++repeat) {
+    unsigned requested = indexed ? (cpu + repeat / 2) % 8 : cpu;
+    unsigned expected = requested < 4 ? requested : ~0U;
+    unsigned context[] = {indexed ? requested : repeat & 1, repeat & 1};
     bpf_test_run_opts run{};
     run.sz = sizeof(run); run.ctx_in = &context; run.ctx_size_in = sizeof(context);
-    failures += bpf_prog_test_run_opts(bpf_program__fd(selected), &run) != 0 || run.retval != expected;
+    int err = bpf_prog_test_run_opts(bpf_program__fd(selected), &run);
+    failures += err || run.retval != expected;
+    null_returns += !err && run.retval == ~0U;
     ++comparisons;
    }
   }
   errors += rc != 0 || failures != 0;
-  std::printf("%s,%d,%u,%u\n", name, rc, comparisons, failures);
+  std::printf("%s,%d,%u,%u,%u\n", name, rc, comparisons, failures, null_returns);
   std::fflush(stdout);
   bpf_object__close(object);
  }

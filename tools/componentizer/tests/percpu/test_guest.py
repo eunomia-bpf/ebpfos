@@ -69,15 +69,17 @@ def test_guest(guest_arguments):
         if '-DUNCHECKED' in flags:
             # A scalar bound alone does not refine the helper's nullable result.
             log = gzip.decompress((data / 'joined.verifier.gz').read_bytes())
-            assert rows == [dict(route='joined', load_rc='-13', comparisons='0', failures='0')], rows
+            assert rows == [dict(route='joined', load_rc='-13', comparisons='0', failures='0',
+                                 null_returns='0')], rows
             if mode == 'bounded':
                 # Equal 32-bit and 64-bit bounds share one printed value.
                 assert re.search(rb'R2=scalar\([^)]*\bumax=(?:\w+=)*3\b', log), log[-1200:]
             assert b'pointer arithmetic on ptr_or_null_' in log, log[-800:]
             continue
         assert {row['route'] for row in rows} == ({'joined'} if mode == 'joined' else {'existing', 'selected', 'merged'})
-        assert all(row['load_rc'] == '0' and row['comparisons'] == '128' and
-                   row['failures'] == '0' for row in rows)
+        comparisons, null_returns = ('256', '128') if mode == 'joined' else ('128', '0')
+        assert all(row['load_rc'] == '0' and row['comparisons'] == comparisons and
+                   row['null_returns'] == null_returns and row['failures'] == '0' for row in rows), rows
         for row in rows:
             code = gzip.decompress((data / (row['route'] + '.jit.gz')).read_bytes())
             decoded = subprocess.run(['llvm-mc-18', '-triple=x86_64', '-disassemble'],
