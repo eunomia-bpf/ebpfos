@@ -182,7 +182,7 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
 
 @pytest.mark.guest
 def test_incremental_hello(request, tmp_path, monkeypatch):
-    """Boot a policy-capable base and rebuild hello with no previous object in the guest."""
+    """Rebuild and roll back two edits in one boot, starting without a previous object."""
     from runtime.cli import main
 
     bundle = case_option(request, '--bundle', type=Path)
@@ -201,18 +201,25 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
     args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--kernel-image',
             str(image.resolve()), '--out', str(out)]
     monkeypatch.chdir(tmp_path)
-    assert main([*args, '--command', 'python3 run.py --edit 63002 --library ./libcomponent.so']) == 0
-    data = json.loads(gzip.decompress((out/'vm/stdout.gz').read_bytes()))
-    assert data['policy'] == 'safe' and data['tier'] == 'verified'
-    assert data['observations'][1]['inside'] == 63002
-    assert data['publications'] == data['rollbacks'] == 1
+    edits = (63002, 63003)
+    command = ' && '.join(f'python3 run.py --edit {value} --library ./libcomponent.so' for value in edits)
+    assert main([*args, '--command', command]) == 0
+    summaries = [json.loads(line) for line in gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines()]
     rows = [json.loads(line) for line in gzip.decompress((out/'vm/commands.jsonl.gz').read_bytes()).splitlines()]
-    publish, = [row for row in rows if row.get('argv', [])[:1] == ['publish']]
-    assert '--safe' in publish['argv']
-    publication = json.loads(publish['stdout'])
+    publishes = [row for row in rows if row.get('argv', [])[:1] == ['publish']]
     rollbacks = [row['request']['params']['arguments'] for row in rows
                  if row.get('request', {}).get('params', {}).get('name') == 'rollback']
-    assert rollbacks == [publication['rollback']] == [dict(publication=data['rolled_back'])]
+    assert len({data['output'] for data in summaries}) == len(edits)
+    assert len({data['rolled_back'] for data in summaries}) == len(edits)
+    for value, data, publish, rollback in zip(edits, summaries, publishes, rollbacks, strict=True):
+        assert data['policy'] == 'safe' and data['tier'] == 'verified'
+        assert data['observations'][1]['inside'] == value
+        assert data['publications'] == data['rollbacks'] == 1
+        assert '--safe' in publish['argv']
+        publication = json.loads(publish['stdout'])
+        assert rollback == publication['rollback'] == dict(publication=data['rolled_back'])
+        saved = gzip.decompress((out/'vm'/data['output']/'scopes.json.gz').read_bytes())
+        assert json.loads(saved)['observations'] == data['observations']
 
 
 def prepare(work):

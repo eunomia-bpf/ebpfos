@@ -8,6 +8,7 @@ import shutil
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 
 libc = ctypes.CDLL(None)
@@ -73,12 +74,15 @@ server = None
 component = Path('syscall.component')
 results = Path('/output')
 if args.edit is not None:
+    work = Path(tempfile.mkdtemp(prefix=f'edit-{args.edit}-'))
+    results = results/work.name
     built = command('component', 'build', 'syscall.c:__x64_sys_getpgid',
                     '--catalog', str(component), '--btf', '/sys/kernel/btf/vmlinux',
-                    f'--cflag=-DHELLO_RESULT={args.edit}', '--out', 'edited.component')
+                    f'--cflag=-DHELLO_RESULT={args.edit}', '--out', str(work/'edited.component'))
     component = Path(built['component'])
+elif args.mcp:
+    results = results/args.mcp
 if args.mcp or args.edit is not None:
-    results = results/(args.mcp or 'edit')
     results.mkdir(exist_ok=True)
     server = subprocess.Popen(['ebpfos', 'mcp'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
     rpc('initialize', protocolVersion='2025-06-18', capabilities={}, clientInfo=dict(name='hello', version='1'))
@@ -146,7 +150,8 @@ try:
     assert listings() == []
     summary = dict(cpus=4, observations=observations, publications=publications, rollbacks=rollbacks)
     if args.edit is not None:
-        summary.update(policy=publication['policy'], tier=publication['tier'], rolled_back=rolled['rolled_back'])
+        summary.update(policy=publication['policy'], tier=publication['tier'],
+                       rolled_back=rolled['rolled_back'], output=results.name)
     print(json.dumps(summary))
 finally:
     if server:

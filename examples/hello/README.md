@@ -36,21 +36,21 @@ first build above, using the current checkout's command.
 ```sh
 ln -s "$LIBRARY" libcomponent.so
 OUT=$(mktemp -d)
-ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --out "$OUT" --command 'python3 run.py --edit 63002 --library ./libcomponent.so'
+ebpfos --bundle "$BUNDLE" vm --current-cli --kernel-image "$IMAGE" --out "$OUT" --command 'python3 run.py --edit 63002 --library ./libcomponent.so && python3 run.py --edit 63003 --library ./libcomponent.so'
 gzip -dc "$OUT/vm/commands.jsonl.gz"
 ```
 
-Create the library link once. For another edit, choose a new `OUT` and
-change 63002 in the command. The guest rebuilds `syscall.c` with that value
-using only the selection in `syscall.component/component.json` and the
-running kernel's BTF. It publishes `edited.component` with `--safe`, then
-uses MCP to list the link and roll back the returned ID.
+Create the library link once. Both edits run in one boot. Each uses a fresh
+guest directory to rebuild `syscall.c` from the saved selection in
+`syscall.component/component.json` and the running kernel's BTF. It publishes
+with `--safe`, then uses MCP to list the link and roll back the returned ID.
 
-The JSON summary shows the requested policy, entry tier and rolled-back ID.
-Only the selected worker should return 63002. The peer keeps its original
-answer and rollback restores the worker. The command log records elapsed
-nanoseconds for each CLI command and MCP request. Guest observations and
-verifier logs are under `$OUT/vm/edit/`.
+The selected worker should return 63002 for the first edit and 63003 for
+the second. The peer keeps its original answer and each rollback restores
+the worker. Each JSON summary gives the policy, entry tier, rolled-back ID
+and the `output` directory under `$OUT/vm/` containing observations and
+verifier logs. The shared command log records elapsed nanoseconds for each
+CLI command and MCP request.
 
 ## Original release run
 
