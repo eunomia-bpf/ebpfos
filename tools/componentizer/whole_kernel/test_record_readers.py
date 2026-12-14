@@ -147,6 +147,7 @@ struct key { unsigned index; };
 extern unsigned lookup(struct object *, unsigned);
 unsigned first(struct object *p, struct key k) {return lookup(p, k.index);}
 unsigned last(struct key k, struct object *p) {return lookup(p, k.index);}
+struct key result(struct object *p) {return (struct key){lookup(p, 0)};}
 '''
     cast_source.write_text(pair)
     subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', cast_source, '-o', cast_ir], check=True)
@@ -154,7 +155,7 @@ unsigned last(struct key k, struct object *p) {return lookup(p, k.index);}
         cast_source.write_text(pair.replace('index', member))
         subprocess.run([*common, '-c', cast_source, '-o', cast_image], check=True)
         emitted = infer(cast_image, 'ebpfos-btf-native-object-descriptions')
-        for name in ('first', 'last'):
+        for name in ('first', 'last', 'result'):
             definition = next(line for line in emitted.splitlines()
                               if line.startswith('define ') and '@'+name+'(' in line)
             assert ('"ebpfos.inferred.read.object"' in definition) == (member == 'index'), definition

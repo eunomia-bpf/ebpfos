@@ -206,22 +206,22 @@ static bool matches(ImageTypes &types, Function &function, const btf_type *proto
   if (nativeResult && ebpfos::native_set::nativeValueABI(function,types.image.data,proto,
       [&](Type *type,unsigned id){return matches(types,type,id);},
       [&](Type *type,unsigned id){return matchesStorage(types,type,id);}))return true;
-  if (!proto || function.isVarArg() || btf_vlen(proto)!=function.arg_size() ||
-      (!matches(types,function.getReturnType(),proto->type) &&
-       !(nativeResult && ebpfos::native_set::integerRecordResult(types.image.data,
-           function.getReturnType(),proto->type))))return false;
-  for (Argument &arg:function.args()) {
-    unsigned id=btf_params(proto)[arg.getArgNo()].type;
-    if (matches(types,arg.getType(),id))continue;
-    // A by-value integer record can occupy one unchanged scalar slot next
-    // to an object pointer. Keep the pointer's position only when the full
-    // source record matches the image and occupies exactly that register.
-    auto *word=dyn_cast<IntegerType>(arg.getType());
-    if (!objectSignature || !word || word->getBitWidth()>64 ||
-        ebpfos::native_set::integerRecordResultBits(types.image.data,id)!=word->getBitWidth() ||
-        !objectParameterLayout(types,id,objectSignature->getTypeArray()[arg.getArgNo()+1]))
-      return false;
-  }
+  if (!proto || function.isVarArg() || btf_vlen(proto)!=function.arg_size())return false;
+  // When describing object inputs, a by-value record argument or result
+  // can occupy one unchanged scalar slot. Require the full source layout
+  // and the exact width of an integer-only native record.
+  auto slot=[&](Type *physical,unsigned id,unsigned index) {
+    if (matches(types,physical,id))return true;
+    auto *word=dyn_cast<IntegerType>(physical);
+    return objectSignature && word && word->getBitWidth()<=64 &&
+        ebpfos::native_set::integerRecordResultBits(types.image.data,id)==word->getBitWidth() &&
+        objectParameterLayout(types,id,objectSignature->getTypeArray()[index]);
+  };
+  if (!slot(function.getReturnType(),proto->type,0) &&
+      !(nativeResult && ebpfos::native_set::integerRecordResult(types.image.data,
+          function.getReturnType(),proto->type)))return false;
+  for (Argument &arg:function.args())
+    if (!slot(arg.getType(),btf_params(proto)[arg.getArgNo()].type,arg.getArgNo()+1))return false;
   return true;
 }
 
