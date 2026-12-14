@@ -75,7 +75,8 @@ def build_contract_objects(work, source, cases):
     return files
 
 
-def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable):
+def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable,
+                  livepatch_refusals=None):
     image, output, run = profile_inputs(request, directory)
     driver, _ = build_driver(tmp_path, run)
     groups = [('', ' --sleepable' if sleepable else '', list(cases))]
@@ -83,8 +84,8 @@ def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable):
                               groups, 'loads', trusted_control=False)
     for policy, records in profiles.items():
         for name, (row, log) in records.items():
-            _, reason = cases[name]
-            reject = policy == 'safe' and reason is not None
+            reason = cases[name][1] if policy == 'safe' else (livepatch_refusals or {}).get(name)
+            reject = reason is not None
             assert row['loaded'] == ('0' if reject else '1'), (policy, name, row, log[-1200:])
             if reject:
                 assert int(row['error']) < 0 and reason in log, (name, row, log[-1200:])
