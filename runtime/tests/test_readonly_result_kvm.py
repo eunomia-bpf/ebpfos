@@ -7,7 +7,7 @@ import io
 from pathlib import Path
 
 import pytest
-from runtime.tests.fixtures.safety_policy import build_driver, load_profiles, profile_inputs
+from runtime.tests.fixtures.safety_policy import build_driver, load_objects, profile_inputs
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.aot.elf import btf_types
@@ -268,9 +268,9 @@ def test_readonly_admission(request, tmp_path):
             files[obj.name] = obj
             expected[name] = reasons
 
-    for mode, flag in [('plain', ' --plain'), ('component', '')]:
-        profiles = load_profiles(tmp_path/mode, image, output, files,
-                                 [('', flag, list(expected))], mode, trusted_control=False)
+    for mode in ('plain', 'component'):
+        profiles = load_objects(tmp_path, image, output, files, expected, mode,
+                                component=mode == 'component')
         for policy, records in profiles.items():
             for name, (row, log) in records.items():
                 safe, plain, component = expected[name]
