@@ -440,6 +440,11 @@ int main(int argc,char **argv) {
  },&failed,true);
  SMDiagnostic error;auto module=parseIRFile(input,error,context);
  if(!module){error.print(argv[0],errs());return InputFailure;}
+ // Direct emission can bypass packaging, even with an explicit numeric
+ // binding table. Validate before using any ID for register selection.
+ koperation_data::KoperationNames names;
+ if(auto *table=module->getNamedMetadata("ebpfos.koperation.bindings"))
+  if(!koperation_data::readKoperationNames(*table,names))return InputFailure;
  if(typeBtf.empty()) if(const char *path=std::getenv("EBPFOS_TYPE_BTF"))typeBtf=path;
  if(!typeBtf.empty()) {
   ebpfos::BTF image(typeBtf.str().c_str());

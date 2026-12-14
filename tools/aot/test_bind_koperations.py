@@ -145,6 +145,12 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
         resolve(mixed, 'bound_count', tmp_path/'mixed')
     assert resolve(source, 'bound_count', tmp_path/'root')[32000] == bindings[32000]
     assert resolve(provider/'load.bc', 'bound_helper', tmp_path/'helper')[32000] != bindings[32000]
+    # A numeric table from one input cannot disambiguate a prelinked call.
+    table = tmp_path/'root/koperation-bindings.csv'
+    for options in ([], ['--koperation-bindings='+str(table)]):
+        rejected = subprocess.run([compiler,*options,mixed,'-o',preserved],capture_output=True)
+        assert rejected.returncode == 3 and b'conflicting KOperation ID 32000' in rejected.stderr
+        assert preserved.read_bytes() == original_bytes
     subprocess.run([census,'--type-btf',target_btf,'--imports',providers,native_symbols,
                     source,'bound_count',tmp_path/'load.bc'],check=True)
     bound = tmp_path/'program.o'
