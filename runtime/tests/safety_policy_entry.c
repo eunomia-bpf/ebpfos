@@ -39,14 +39,19 @@ SEC("syscall") int policy_b1_sleep(void *ctx)
 {
  return schedule_timeout(1) < 0;
 }
-#elif CASE == 2
+#elif CASE == 2 || CASE == 56
 /* B2 cases run as sleepable syscall programs: console_lock is a
  * mutex (fn:sleepable), so B1 admits it only in a sleepable
  * program, and B2's pairing checks are what the cases exercise. */
 SEC("syscall") int policy_b2_pair(void *ctx)
 {
- console_lock();
- console_unlock();
+ typeof(&console_lock) lock = console_lock;
+ typeof(&console_unlock) unlock = console_unlock;
+#if CASE == 56
+ asm volatile("" : "+r"(lock), "+r"(unlock));
+#endif
+ lock();
+ unlock();
  return 0;
 }
 #elif CASE == 3
@@ -171,6 +176,28 @@ SEC("kprobe/finish_task_switch") int policy_external(void *ctx)
  asm volatile("" : "+r"(target));
 #endif
  return target();
+}
+#elif CASE == 53 || CASE == 54
+/* Same resident provider and arguments, different program permission. */
+extern long copy_from_kernel_nofault(void *, const void *, unsigned long) __ksym;
+#if CASE == 53
+SEC("syscall")
+#else
+SEC("kprobe/finish_task_switch")
+#endif
+int policy_provider(void *ctx)
+{
+ __u64 value = 0;
+ typeof(&copy_from_kernel_nofault) copy = copy_from_kernel_nofault;
+ asm volatile("" : "+r"(copy));
+ return copy(&value, 0, sizeof(value)) ? 0 : (int)value;
+}
+#elif CASE == 55
+SEC("kprobe/finish_task_switch") int policy_indirect_sleep(void *ctx)
+{
+ typeof(&schedule_timeout) target = schedule_timeout;
+ asm volatile("" : "+r"(target));
+ return target(1) < 0;
 }
 #elif CASE == 51
 struct {

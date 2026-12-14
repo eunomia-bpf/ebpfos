@@ -64,10 +64,13 @@ The verifier checks external calls in every safe program, including nested
 functions and callbacks. Registered vmlinux kfuncs need permission for the
 program. Other vmlinux calls require a kernel blocking, lock or reference
 primitive contract. The existing sleepability, pairing and field-write rules
-still apply. A component declaration cannot grant permission. Indirect calls
-and program-array transfers lack a verified target set and are refused.
-The verifier log identifies each rejected call by function and instruction
-index. Relocation or malformed programs can fail before either report.
+still apply. A component declaration cannot grant permission. A register
+call needs a resident function identity and the same permission and effects
+as a direct call. Registered targets also need the native calling convention.
+A callback field prototype or mutable program array cannot prove identity.
+The verifier reports direct violations together. It checks register calls
+when it reaches their instruction with a concrete register state. Relocation
+or malformed programs can fail before either report.
 
 `rt components load --ir BPF.bc --work WORK --out VERSION.o` packages existing
 compiler-produced BPF IR before loading it. `--prepare-only` builds and inspects

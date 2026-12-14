@@ -113,3 +113,10 @@ def test_policy_fixture_controls(tmp_path):
     native = sections('native_record')
     assert pair['syscall'] == native['syscall']
     assert '.bpf.native' not in pair and native['.bpf.native']
+
+    provider = sections('indirect_provider')['syscall']
+    assert provider == sections('indirect_wrong_hook')['kprobe/finish_task_switch']
+    # BPF_JMP | BPF_CALL | BPF_X in the opcode byte of each instruction.
+    assert provider[::8].count(0x8d) == 1
+    assert sections('indirect_pair')['syscall'][::8].count(0x8d) == 2
+    assert sections('indirect_sleep')['kprobe/finish_task_switch'][::8].count(0x8d) == 1

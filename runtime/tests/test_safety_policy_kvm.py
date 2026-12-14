@@ -66,11 +66,15 @@ CASES = {
     'b2_unmatched_release': (4, '0', '1'),
     'b2_call_under_lock': (6, '0', '1'),
     'b3_plain_write': (7, '0', '1'),
-    'b3_allowlisted_write': (8, '1', '1'),
+    'b3_allowlisted_write': (8, '0', '1'),
     'b3_livepatch_write': (9, '0', '1'),
     'unaudited': (50, '0', '1'),
     'tail': (51, '0', '1'),
     'indirect': (52, '0', '1'),
+    'indirect_provider': (53, '1', '1'),
+    'indirect_wrong_hook': (54, '0', '1'),
+    'indirect_sleep': (55, '0', '1'),
+    'indirect_pair': (56, '1', '1'),
 }
 
 
@@ -182,8 +186,8 @@ def test_safety_policy_profiles(request, tmp_path):
 
     The safe profile must reject B1 (sleepable call outside a sleepable
     program), every B2 imbalance and the non-allowlisted B3 write, while
-    the paired and allowlisted controls load. The livepatch profile keeps
-    every existing verdict unchanged.
+    the paired controls load. This guest has no boot write grants.
+    The livepatch profile keeps every existing verdict unchanged.
     """
     image, output, run = profile_inputs(request, 'safety-policy')
     files, includes = build_fixtures(tmp_path, run, CASES)
@@ -194,11 +198,14 @@ def test_safety_policy_profiles(request, tmp_path):
         'b2_double_acquire': 'not allowed while holding a lock',
         'b2_unmatched_release': 'without a matching acquire of the same lock',
         'b2_call_under_lock': 'not allowed while holding a lock',
+        'b3_allowlisted_write': 'safe policy: write to non-allowlisted',
         'b3_livepatch_write': 'safe policy: write to non-allowlisted',
         'b3_plain_write': 'safe policy: write to non-allowlisted',
         'unaudited': 'verified -> unverified: get_random_u32',
         'tail': 'verified -> unverified: <tail call>',
-        'indirect': 'verified -> unverified: <indirect>',
+        'indirect': 'verified -> unverified: <indirect> get_random_u32',
+        'indirect_wrong_hook': 'verified -> unverified: <indirect> copy_from_kernel_nofault',
+        'indirect_sleep': 'safe policy: sleepable native call schedule_timeout',
     }
     for name, needle in checks.items():
         assert needle in safe_verdicts[name], (name, safe_verdicts[name][-800:])
