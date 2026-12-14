@@ -26,7 +26,11 @@ extern void fput(struct file *) __ksym;
 #ifdef NESTED
 static __noinline void child(struct dentry *d)
 {
+#ifdef LEAK
 	dget_parent(d);
+#else
+	dput(dget_parent(d));
+#endif
 }
 #endif
 

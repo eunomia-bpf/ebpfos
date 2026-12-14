@@ -12,7 +12,7 @@ from tools.kvm_guest import guest
 from tools.common import run_logged
 
 
-def build_fixtures(tmp_path, run, cases):
+def build_driver(tmp_path, run):
     library = libbpf()
     includes = ['-I'+str(library.parent.parent/'uapi'),
                 '-I'+str(ROOT/'kernel/tools/lib'),
@@ -22,6 +22,11 @@ def build_fixtures(tmp_path, run, cases):
     driver = tmp_path/'driver'
     run(['cc', '-O2', '-static', *includes, ROOT/'runtime/tests/native_call_check.c',
          library, '-lelf', '-lz', '-lzstd', '-o', driver])
+    return driver, includes
+
+
+def build_fixtures(tmp_path, run, cases):
+    driver, includes = build_driver(tmp_path, run)
     files = {'driver': driver}
     for name, (case, _, _) in cases.items():
         obj = tmp_path/f'{name}.o'

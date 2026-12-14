@@ -8,7 +8,8 @@ import subprocess
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from tests.toolchain import ROOT, libbpf
+from runtime.tests.fixtures.safety_policy import build_driver, profile_inputs
+from tests.toolchain import ROOT
 from tools.kvm_guest import guest
 
 LEAK = 'Unreleased native refcount dget_parent acquired at insn'
@@ -19,10 +20,11 @@ CASES = {
     'inode': (['INODE'], ['igrab', 'iput'], None),
     'file': (['FILE_REF'], ['get_file', 'fput'], None),
     'two': (['TWO'], [GET, GET, PUT, PUT], None),
+    'nested-pair': (['NESTED'], [GET, PUT], None),
     'partial': (['TWO', 'PARTIAL'], [GET, GET, PUT], LEAK),
     'leak': (['LEAK'], [GET], LEAK),
     'conditional': (['CONDITIONAL'], [GET, PUT], LEAK),
-    'nested': (['NESTED'], [GET], LEAK),
+    'nested': (['NESTED', 'LEAK'], [GET], LEAK),
     'unmatched': (['UNMATCHED'], [PUT], f'dput {UNMATCHED}'),
     'double': (['DOUBLE_PUT'], [GET, PUT, PUT], f'dput {UNMATCHED}'),
     'object': (['WRONG_OBJECT'], [GET, PUT], f'dput {UNMATCHED}'),
@@ -33,12 +35,9 @@ CASES = {
 @pytest.fixture(scope='module')
 def native_refs(tmp_path_factory):
     work = tmp_path_factory.mktemp('native-refs')
-    library = libbpf()
-    includes = ['-I' + str(library.parent.parent/'uapi'), '-I' + str(ROOT/'kernel/tools/lib'),
+    includes = ['-I' + str(ROOT/'kernel/tools/lib'),
                 '-I' + str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
-    files = {'driver': work/'driver'}
-    subprocess.run(['cc', '-O2', '-static', *includes, ROOT/'runtime/tests/native_call_check.c',
-                    library, '-lelf', '-lz', '-lzstd', '-o', files['driver']], check=True)
+    files = {}
     for name, (flags, _, _) in CASES.items():
         obj = work/f'{name}.o'
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
@@ -49,11 +48,16 @@ def native_refs(tmp_path_factory):
 
 
 def test_native_ref_objects(native_refs):
-    for name, (_, expected, _) in CASES.items():
+    for name, (flags, expected, _) in CASES.items():
         with native_refs[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             symbols = elf.get_section_by_name('.symtab')
-            section = '.text' if name == 'nested' else 'syscall'
+            section = '.text' if 'NESTED' in flags else 'syscall'
+            if 'NESTED' in flags:
+                entry = elf.get_section_by_name('.relsyscall')
+                assert any(rel['r_info_type'] == 10 and
+                           symbols.get_symbol(rel['r_info_sym'])['st_shndx'] == elf.get_section_index('.text')
+                           for rel in entry.iter_relocations()), name
             rels = elf.get_section_by_name('.rel' + section)
             calls = [(rel['r_offset'], symbols.get_symbol(rel['r_info_sym']).name)
                      for rel in rels.iter_relocations() if rel['r_info_type'] == 10]
@@ -66,8 +70,8 @@ def test_native_ref_objects(native_refs):
 
 @pytest.mark.guest
 def test_native_refs(request, tmp_path, native_refs):
-    output = request.config.getoption('--guest-results')/'native-refs'
-    output.mkdir(parents=True, exist_ok=True)
+    image, output, run = profile_inputs(request, 'native-refs')
+    driver, _ = build_driver(tmp_path, run)
     objects = ' '.join(f'/{name}.o' for name in CASES)
     launch = 'set -e\n'
     for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
@@ -75,7 +79,7 @@ def test_native_refs(request, tmp_path, native_refs):
         launch += f'/driver {flag} --sleepable {objects} > {prefix}.csv 2> {prefix}.log\n'
         for index, name in enumerate(CASES):
             launch += f'mv /output/control-{index}.verifier {prefix}-{name}.verifier\n'
-    guest(tmp_path, output, request.config.getoption('--kernel-image'), native_refs, launch,
+    guest(tmp_path/'guest', output, image, {**native_refs, 'driver': driver}, launch,
           'loads', timeout_seconds=120, retire_staging=True)
 
     def read(name):
