@@ -157,6 +157,7 @@ def test_mcp_hello(request, tmp_path):
         assert publish['arguments']['component'] == built['component']
     for policy in policies:
         data = json.loads(read(policy+'.json'))
+        assert data == json.loads(read(policy+'/scopes.json'))
         assert data['publications'] == data['rollbacks'] == 1
         assert data['observations'][1]['inside'] == 63001
     if legacy:

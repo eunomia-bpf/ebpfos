@@ -21,7 +21,9 @@ and publishes the returned directory in the same session. This needs the
 guest compiler, matching bundle BTF and Python ELF reader. An existing
 build is reused. The example checks the entry tier,
 lists the cgroup publication and passes its rollback arguments back to the
-server. The original release predates MCP. The
+server. MCP runs put observations and verifier logs under
+`/output/safe/` or `/output/livepatch/` and append timed requests and
+replies to `/output/commands.jsonl`. The original release predates MCP. The
 [KVM test](../../runtime/tests/test_cli_kvm.py) supplies the current command
 when testing that release.
 

@@ -60,8 +60,13 @@ def invoke(name, **arguments):
 
 server = None
 component = Path('syscall.component')
+results = Path('/output')
 if sys.argv[1:2] == ['--mcp']:
     policy = sys.argv[2]
+    if policy not in ('safe', 'livepatch'):
+        raise SystemExit('expected --mcp safe or --mcp livepatch')
+    results = results/policy
+    results.mkdir(exist_ok=True)
     server = subprocess.Popen(['ebpfos', 'mcp'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
     rpc('initialize', protocolVersion='2025-06-18', capabilities={}, clientInfo=dict(name='hello', version='1'))
     server.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
@@ -125,16 +130,15 @@ try:
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
     assert listings() == []
-    Path('/output/scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1))+'\n')
     print(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1)))
 finally:
     if server:
         server.stdin.close()
         assert server.wait(timeout=5) == 0
-    Path('/output/scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=publications,rollbacks=rollbacks))+'\n')
+    (results/'scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=publications,rollbacks=rollbacks))+'\n')
     logs = component/'verifier'
     if logs.is_dir():
-        shutil.copytree(logs, '/output/verifier', dirs_exist_ok=True)
+        shutil.copytree(logs, results/'verifier', dirs_exist_ok=True)
     worker.stdin.write('quit\n')
     worker.stdin.flush()
     assert worker.wait(timeout=5) == 0
