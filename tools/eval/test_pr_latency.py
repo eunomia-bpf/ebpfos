@@ -25,7 +25,9 @@ def test_latency_report():
     raw = header + '\n'.join(rows)
     result = bench.summarize(raw)
     assert result['ordinary'] == 6.5
-    assert '| 6.50 | — | — |' in bench.table(result, None)
+    single = bench.table(result, None)
+    assert '| Benchmark / metric | Recorded run |' in single
+    assert single.count('| 6.50 |') == len(bench.METRICS)
     baseline = {k: 5 for k in result}
     assert '| 5.00 | 6.50 | +30.00% |' in bench.table(result, baseline)
     with pytest.raises(ValueError, match='rounds'):
@@ -91,7 +93,11 @@ def test_replay(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, 'argv', ['pr_latency', '--baseline', str(base),
                                      '--replay', str(current)])
     bench.main()
-    assert capsys.readouterr().out.count('| 5.00 | 6.00 | +20.00% |') == len(bench.METRICS)
+    report = capsys.readouterr().out
+    assert report.count('| 5.00 | 6.00 | +20.00% |') == len(bench.METRICS)
+    assert 'warmup rounds = 1, measured rounds = 2' in report
+    assert 'vCPUs' not in report and 'MiB' not in report
+    assert 'Reported revisions' not in report
     assert (base/'summary.json').read_text() == '{}'
     assert not (current/'summary.json').exists()
     assert not (current/'benchmark.md').exists()
@@ -122,7 +128,13 @@ def test_record_build_revisions(tmp_path, monkeypatch, capsys):
         assert record['input_revisions'] == {'kernel': 'kernel-a', 'library': 'lib-b'}
     assert 'main uses kernel `kernel-a` and component library `lib-a`' in report
     assert 'this PR uses kernel `kernel-a` and component library `lib-b`' in report
+    assert 'cpu, 4 vCPUs, 2048 MiB, cgroup scope' in report
+    assert '200000 calls per getpid sample' in report
+    assert f"benchmark source `{record['revision']}`" in report
     assert invoke('--replay', current, '--baseline', base) == report
+    single = invoke('--replay', current)
+    assert 'Recorded run uses kernel `kernel-a` and component library `lib-b`' in single
+    assert 'main' not in single and 'this PR' not in single
     labels = ['--labels', 'parent', 'updated build']
     replay = ['--replay', current, '--baseline', base]
     named = invoke(*replay, *labels)
@@ -138,7 +150,8 @@ def test_record_build_revisions(tmp_path, monkeypatch, capsys):
             invoke(*invalid)
     partial = invoke('--image', __file__, '--library-revision', 'lib-c',
                      '--output', tmp_path/'partial')
-    assert 'main uses kernel `unrecorded` and component library `lib-c`' in partial
+    assert 'Recorded run uses kernel `unrecorded` and component library `lib-c`' in partial
+    assert invoke('--replay', tmp_path/'partial') == partial
     with pytest.raises(SystemExit) as error:
         invoke('--replay', current, '--kernel-revision', 'other')
     assert error.value.code == 2
