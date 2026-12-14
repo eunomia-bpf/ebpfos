@@ -7,8 +7,10 @@ backend := $(tree)/compiler/bpf-codegen
 symbols := $(tree)/compiler/census-unit
 ids := $(tree)/compiler/koperation-ids
 image := $(tree)/inputs/native.vmlinux
-unit := $(tree)/inputs/prepared/$(provider)
-inputs := $(unit)/object-arguments.bc
+ifndef out
+$(error set out to the work directory for this build)
+endif
+inputs := $(tree)/inputs/prepared/$(provider)/object-arguments.bc
 bodies := $(body)
 name := tcp-reader
 ifneq ($(undo),)
@@ -23,19 +25,21 @@ endif
 endif
 
 .PHONY: all
-all: $(unit)/$(name).o $(if $(growth),$(lib)/bin/tcp-recovery) $(if $(undo),,$(unit)/bound.tmp.o)
+all: $(out)/$(name).o $(if $(growth),$(out)/tcp-recovery) $(if $(undo),,$(out)/bound.tmp.o)
 
-# Use the ordinary prepared entry for the publication control. If it needs
-# emitting, use the same operation bindings and backend as the slot.
+$(out):
+	mkdir -p $@
+
+# Emit the ordinary control with the same bindings and backend as the slot.
 emit = $(backend) -mtriple=bpf -mcpu=v4 -filetype=obj -stack-size-section \
-	--koperation-bindings=$(unit)/$(name)-bindings.csv \
+	--koperation-bindings=$(out)/$(name)-bindings.csv \
 	--aot-pool-namespace=$(provider) --source-invariants
-$(unit)/bound.tmp.o: $(unit)/object-arguments.bc $(backend) $(image) | $(unit)/$(name).o
+$(out)/bound.tmp.o: $(inputs) $(backend) $(image) $(out)/$(name).o
 	$(emit) $< -o $@
 
 # Inline the retained bodies so the verifier follows the argument from the
 # subsystem context. Do not call the exported native functions as kfuncs.
-$(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)config.json $(backend) $(symbols) $(ids) $(image)
+$(out)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)config.json $(backend) $(symbols) $(ids) $(image) | $(out)
 	clang-18 -target bpf -O2 -g -fshort-wchar $(includes) -DSLOT=$(slot) -DREADER=$(body) -DRESULT=$(result) \
 		$(if $(second),'-DSECOND=$(second)') \
 		$(if $(undo),-DRECOVERY) $(if $(growth),-DGROWTH) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
@@ -50,5 +54,5 @@ $(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)config.j
 	$(ids) $(image) < $(@D)/$(name)-symbols.tsv > $(@D)/$(name)-bindings.csv
 	$(emit) $(@D)/$(name)-body.bc -o $@
 
-$(lib)/bin/tcp-recovery: $(here)recovery.c $(lib)/libbpf/libbpf.a $(here)Makefile
+$(out)/tcp-recovery: $(here)recovery.c $(lib)/libbpf/libbpf.a $(here)Makefile | $(out)
 	$(CC) -O2 -Wall -Wextra -static $(includes) $< $(lib)/libbpf/libbpf.a -lelf -lz -lzstd -o $@

@@ -18,7 +18,7 @@ CASES = json.loads(Path(__file__).with_name('config.json').read_text())
 SECOND = {'set_state': '__u8', 'pkts_acked': 'const struct ack_sample *'}
 
 
-def ordinary_entries(tmp_path, prepared, providers, files):
+def ordinary_entries(tmp_path, files):
     """Publish the same bodies as ordinary entries before the TCP slot loads."""
     files.update(component_files(tmp_path))
     setup = """/bin/busybox mount -t bpf bpf /sys/fs/bpf
@@ -28,7 +28,7 @@ ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExi
         catalog = tmp_path / f'{name}.json'
         catalog.write_text(json.dumps(dict(id=name, members=[name], entry_points=[name])))
         files[f'{name}/component.json'] = catalog
-        files[f'{name}/version.o'] = prepared / providers[name][0] / 'bound.tmp.o'
+        files[f'{name}/version.o'] = files[f'{name}.o'].with_name('bound.tmp.o')
         for policy in ('safe', 'livepatch'):
             out = f'/output/{name}-{policy}'
             setup += f"""rc=0
@@ -72,7 +72,8 @@ def test_tcp_callbacks(request, tmp_path):
     def build(name, variant='reader'):
         slot, result = CASES[name]['slot'], CASES[name]['result']
         unit = providers[name][0]
-        args = ['make', '-f', makefile, f'tree={tree}', f'provider={unit}',
+        out = tmp_path / name / variant
+        args = ['make', '-f', makefile, f'tree={tree}', f'provider={unit}', f'out={out}',
                 f'slot={slot}', f'body={name}', f'result={result}']
         if slot in SECOND:
             args.append(f'second={SECOND[slot]}')
@@ -82,7 +83,7 @@ def test_tcp_callbacks(request, tmp_path):
             growth = ('tcp_reno_cong_avoid', 'tcp_slow_start', 'tcp_cong_avoid_ai')
             args.append('growth=' + ' '.join(providers[fn][0] for fn in growth))
         subprocess.run(args, check=True)
-        obj = prepared / unit / f'tcp-{variant}.o'
+        obj = out / f'tcp-{variant}.o'
         with obj.open('rb') as stream:
             elf = ELFFile(stream)
             code = elf.get_section_by_name('struct_ops').data()
@@ -124,7 +125,7 @@ def test_tcp_callbacks(request, tmp_path):
             reason = f'write to non-allowlisted shared field off={off} size={size}'
         cases[name] = ([], reason)
     livepatch = {name: case['livepatch'] for name, case in CASES.items() if 'livepatch' in case}
-    setup = ordinary_entries(tmp_path, prepared, providers, objects)
+    setup = ordinary_entries(tmp_path, objects)
     profiles = run_contracts(request, tmp_path, 'tcp-readers', objects, cases,
                              sleepable=False, livepatch_refusals=livepatch, setup=setup)
     output = request.config.getoption('--guest-results') / 'tcp-readers'
@@ -140,7 +141,7 @@ def test_tcp_callbacks(request, tmp_path):
                     assert '=untrusted_ptr_or_null_net(' in log
 
     files = {'recovery.o': recovery, 'reno.o': reno,
-             'run': Path('.build/toolchain/llvm-bpf/bin/tcp-recovery').resolve()}
+             'run': reno.with_name('tcp-recovery')}
     launch = """set -e
 /bin/busybox ip link set lo up
 /run reject 2> /output/reject.log

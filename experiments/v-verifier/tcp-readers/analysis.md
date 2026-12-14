@@ -73,4 +73,8 @@ Job 4472 repeated all fourteen individual loads and both loopback cases. The sev
 
 ## Limits
 
-The subsystem resolved the two Reno field reads. All five CUBIC slots reached shared-field write restrictions, including the initializer and state callback that published at the ordinary entry. These results do not justify transferring the TCP contract to arbitrary callers. Only livepatch ran the intact Reno table. Callback counts do not show whether any warning branch ran. Times include accounting overhead and provide no speed comparison with native Reno.
+The TCP entry contract does not extend to arbitrary callers. Callback counts do not show whether any warning branch ran. Times include accounting overhead and provide no speed comparison with native Reno.
+
+## Conclusion
+
+The TCP socket type let the safe verifier accept `tcp_reno_ssthresh` and `tcp_reno_undo_cwnd`. It granted no write access. All five CUBIC callbacks stopped at the shared-field write check. Both Reno readers ran during recovery under both policies. Only livepatch ran the original Reno growth callback.
