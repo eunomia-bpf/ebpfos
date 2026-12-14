@@ -53,3 +53,38 @@ def test_typed_calls(request, tmp_path, typed_calls):
         assert row['error'] == '-22' and 'invalid read from stack' in log, (route, row, log[-1200:])
         row, log = safe[f'{route}-readonly']
         assert row['error'] == '-13' and 'write into map forbidden' in log, (route, row, log[-1200:])
+
+
+RESULT_ARGS = {
+    'nullable': (['NULLABLE'], POINTER),
+    'reuse': (['REUSE'], POINTER),
+    'wrong-release': (['WRONG_TYPE'], POINTER),
+}
+
+
+@pytest.fixture(scope='module')
+def result_args(tmp_path_factory):
+    work = tmp_path_factory.mktemp('native-result-args')
+    return build_contract_objects(work, 'native_result_args.bpf.c', RESULT_ARGS)
+
+
+def test_result_arg_objects(result_args):
+    for name, callee in [('nullable', 'dput'), ('reuse', 'dget_parent'), ('wrong-release', 'iput')]:
+        with result_args[f'{name}.o'].open('rb') as stream:
+            elf = ELFFile(stream)
+            section = 'tp_btf/ext4_unlink_exit'
+            symbols = elf.get_section_by_name('.symtab')
+            calls = [(rel['r_offset'], symbols.get_symbol(rel['r_info_sym']).name)
+                     for rel in elf.get_section_by_name('.rel' + section).iter_relocations()
+                     if rel['r_info_type'] == 10]
+            assert [symbol for _, symbol in calls] == ['dget_parent', callee], (name, calls)
+            ops = elf.get_section_by_name(section).data()[calls[0][0]+8:calls[1][0]:8]
+            assert any(op in (0x15, 0x55) for op in ops) == (name != 'nullable'), name
+
+
+@pytest.mark.guest
+def test_native_result_args(request, tmp_path, result_args):
+    profiles = run_contracts(request, tmp_path, 'native-result-args', result_args,
+                             RESULT_ARGS, sleepable=False)
+    for name, (row, log) in profiles['safe'].items():
+        assert row['error'] == '-13' and 'dget_parent' in log, (name, row, log[-1200:])
