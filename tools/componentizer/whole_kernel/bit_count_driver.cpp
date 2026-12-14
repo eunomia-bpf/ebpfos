@@ -35,7 +35,7 @@ int main(int argc,char **argv)
        clz32_nonzero(nz32),ctz32_nonzero(nz32),clz64_nonzero(nz64),ctz64_nonzero(nz64),pop32(narrow),pop64(value),
        div32_5(narrow),div32_7(narrow),div32_high(narrow),sdiv32_5(narrow),sdiv32_neg7(narrow),rem32_5(narrow),srem32_5(narrow),
        mask32_immediate(narrow),mask32_register(narrow,value>>17),mask64_immediate(value),mask64_register(value,value>>17),
-       div32_chain(narrow)};
+       div32_chain7(narrow),div32_chain19(narrow)};
    bit_count_context actual{};actual.input=value;
    bpf_test_run_opts opts{};opts.sz=sizeof(opts);opts.ctx_in=&actual;opts.ctx_size_in=sizeof(actual);
    if(bpf_prog_test_run_opts(bpf_program__fd(program),&opts)||opts.retval)return 7;

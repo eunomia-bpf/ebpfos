@@ -39,10 +39,10 @@ static inline unsigned int quotient_sum(unsigned int x, unsigned int divisor)
  }
  return sum;
 }
-__attribute__((noinline)) unsigned long div32_chain(unsigned int x)
-{
- return ((unsigned long)quotient_sum(x, 19) << 32) | quotient_sum(x, 7);
-}
+__attribute__((noinline)) unsigned int div32_chain7(unsigned int x)
+{ return quotient_sum(x, 7); }
+__attribute__((noinline)) unsigned int div32_chain19(unsigned int x)
+{ return quotient_sum(x, 19); }
 __attribute__((noinline)) unsigned int div32_high(unsigned int x)
 { return x/0x80000001U; }
 __attribute__((noinline)) SIGNED_SIZE unsigned int sdiv32_5(unsigned int x)
