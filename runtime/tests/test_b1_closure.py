@@ -21,6 +21,8 @@ CASES = {
     'rcu': (['SLEEP', 'RCU'], RCU_REJECTION),
     'shared-sleep': (['SLEEP', 'SHARED'], None),
     'shared-rcu': (['SLEEP', 'SHARED', 'RCU'], RCU_REJECTION),
+    'siblings-unlocked': (['SLEEP', 'RCU', 'SIBLING', 'EARLY_UNLOCK'], None),
+    'siblings-locked': (['SLEEP', 'RCU', 'SIBLING'], RCU_REJECTION),
 }
 
 
@@ -57,7 +59,10 @@ def test_untagged_call_edges(fixtures):
 
             entry = 'syscall' if 'SLEEP' in defines else 'kprobe/finish_task_switch'
             expected = [SEED] if 'DIRECT' in defines else ['b1_outer']
-            if 'RCU' in defines:
+            if 'SIBLING' in defines:
+                expected = ['bpf_rcu_read_lock', 'b1_clean', 'b1_outer']
+                expected.insert(2 if 'EARLY_UNLOCK' in defines else 3, 'bpf_rcu_read_unlock')
+            elif 'RCU' in defines:
                 expected = ['bpf_rcu_read_lock', *expected, 'bpf_rcu_read_unlock']
             if 'SHARED' in defines:
                 expected.append('b1_leaf')
@@ -93,7 +98,7 @@ def test_b1_closure(request, tmp_path, fixtures):
     assert not any(t['kind'] == 'DECL_TAG' and t['type_id'] == seed and
                    t['name'] == 'fn:sleepable' for t in types)
     for policy in ('safe', 'livepatch'):
-        for name, (_, reason) in CASES.items():
+        for name, (defines, reason) in CASES.items():
             key = f'{policy}-{name}'
             row, = csv.DictReader(io.StringIO(read(key + '.csv').decode()))
             assert row['object'] == f'/{name}.o' and row['runs'] == '0', row
@@ -102,3 +107,7 @@ def test_b1_closure(request, tmp_path, fixtures):
             assert row['loaded'] == ('0' if reject else '1'), (key, row, log[-1000:])
             if reject:
                 assert reason in log, (key, log[-1000:])
+            if 'SIBLING' in defines:
+                first = "('b1_clean') is global and assumed valid"
+                second = RCU_REJECTION if reject else "('b1_outer') is global and assumed valid"
+                assert second in log.partition(first)[2], (key, log[-1000:])
