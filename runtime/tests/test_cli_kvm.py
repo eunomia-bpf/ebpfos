@@ -100,8 +100,8 @@ if sys.argv[1:] == ['worker']:
         print(call(), flush=True)
     raise SystemExit(0)
 
-def command(*arguments):
-    result = subprocess.run(['ebpfos', *arguments], text=True, capture_output=True)
+def command(*arguments, cwd=None):
+    result = subprocess.run(['ebpfos', *arguments], cwd=cwd, text=True, capture_output=True)
     with Path('/output/commands.jsonl').open('a') as stream:
         stream.write(json.dumps(dict(argv=arguments,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))+'\n')
     assert result.returncode == 0, result.stderr
@@ -129,16 +129,21 @@ try:
     (group/'cgroup.procs').write_text(str(worker.pid))
     original = sample('original')
     assert original['inside'] >= 0 and original['outside'] >= 0
-    publication = command('publish','syscall.component','--scope','cgroup','--cgroup',str(group))
+    # Reopen the link from a different working directory than the publisher.
+    publication = command('publish', str(Path('syscall.component').resolve()), '--scope', 'cgroup',
+                          '--cgroup', 'cgroup/ebpfos_cli', '--pins', 'bpf/ebpfos', cwd='/sys/fs')
     publications = 1
     listing = command('list')
     assert len(listing) == 1 and listing[0]['id'] == publication['id']
-    assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
+    assert listing[0]['pin'] == publication['pin'] == '/sys/fs/bpf/ebpfos/'+publication['id']
+    assert listing[0]['scope'] == 'cgroup'
+    assert listing[0]['cgroup'] == publication['cgroup'] == str(group)
     selected = sample('published')
     assert selected['inside'] == 63001
     assert selected['outside'] == original['outside']
     command('rollback',publication['id'])
     rollbacks = 1
+    assert not Path(publication['pin']).exists()
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
     assert command('list') == []
