@@ -5,6 +5,7 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/IR/PatternMatch.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -28,14 +29,45 @@ inline llvm::Value *cpuOffsetLoadIndex(llvm::Value *value,
   auto first=slot->idx_begin();auto *zero=dyn_cast<ConstantInt>(first->get());
   if(!zero || !zero->isZero())return nullptr;
   Value *cpu=(++first)->get();
+  // Code motion can leave a separate sign extension on each incoming edge.
+  // Only the common narrow operand is available at the join. Never reuse a
+  // predecessor's extension or choose among different CPU numbers.
+  if(auto *phi=dyn_cast<PHINode>(cpu);phi && phi->getNumIncomingValues()) {
+    auto *firstExt=dyn_cast<SExtInst>(phi->getIncomingValue(0));
+    if(firstExt && firstExt->getSrcTy()->isIntegerTy(32) &&
+       all_of(phi->incoming_values(),[&](Value *incoming) {
+         auto *ext=dyn_cast<SExtInst>(incoming);
+         return ext && ext->getOperand(0)==firstExt->getOperand(0);
+       }))return firstExt->getOperand(0);
+  }
   if(auto *extension=dyn_cast<CastInst>(cpu))
     if((extension->getOpcode()==Instruction::SExt || extension->getOpcode()==Instruction::ZExt) &&
         extension->getSrcTy()->isIntegerTy() && extension->getSrcTy()->getIntegerBitWidth()<=32)
       cpu=extension->getOperand(0);
   if(!cpu->getType()->isIntegerTy())return nullptr;
-  if(cpu->getType()->getIntegerBitWidth()>32 &&
-      (cpu->getType()->getIntegerBitWidth()>64 ||
-       computeKnownBits(cpu,load->getModule()->getDataLayout()).getMaxValue().getActiveBits()>32))return nullptr;
+  unsigned width=cpu->getType()->getIntegerBitWidth();
+  if(width>64)return nullptr;
+  auto activeBits=[&](Value *index) {
+    return computeKnownBits(index,load->getModule()->getDataLayout()).getMaxValue().getActiveBits();
+  };
+  if(width>32 && activeBits(cpu)>32) {
+    // Known-bits analysis limits recursion through a PHI. A bitmap scan
+    // and its fallback slot can each fit even when the join loses that fact.
+    // Keep the PHI itself so the original edge still chooses the index.
+    using namespace llvm::PatternMatch;
+    auto *join=dyn_cast<PHINode>(cpu);
+    unsigned bits=32;
+    // A shift pair can sign-extend the low word after the join. Prove
+    // every edge fits below the sign bit and retain the original shifts.
+    Value *input;
+    if(match(cpu,m_AShr(m_Shl(m_Value(input),m_SpecificInt(width-32)),m_SpecificInt(width-32)))) {
+      join=dyn_cast<PHINode>(input);
+      bits=31;
+    }
+    if(!join || !join->getNumIncomingValues() ||
+       !all_of(join->incoming_values(),[&](Value *v){return activeBits(v)<=bits;}))
+      return nullptr;
+  }
   return cpu;
 }
 inline std::optional<CpuInstanceExpression> cpuInstanceExpression(

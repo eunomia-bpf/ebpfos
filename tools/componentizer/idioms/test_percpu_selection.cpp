@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "percpu_sources.h"
+#include "../native_set/kernel_percpu_storage.h"
 #include "llvm/IR/Verifier.h"
 #include <cstdio>
+#include <fstream>
 using namespace llvm;
-int main() {
+int main(int argc,char **argv) {
+  if(argc!=2)return 2;
   unsigned checks=0;
   auto expect=[&](bool value){++checks;if(!value)std::abort();};
   // Each control starts with the complete source use graph.
@@ -69,5 +72,104 @@ int main() {
     expect(!module.getGlobalVariable("__ebpfos_percpu_state"));
     expect(!verifyModule(module,&errs()));
   }
+  // Separate predecessors extend the same signed index after code motion.
+  // A different index or an arbitrary wide value must retain its own edge.
+  LLVMContext context;Module module("joined CPU index",context);
+  auto *word=Type::getInt32Ty(context),*wide=Type::getInt64Ty(context);
+  auto *array=ArrayType::get(wide,8);
+  auto *table=new GlobalVariable(module,array,false,GlobalValue::ExternalLinkage,
+      nullptr,"__per_cpu_offset");
+  auto *function=Function::Create(FunctionType::get(wide,{word,word,wide},false),
+      GlobalValue::ExternalLinkage,"offset",module);
+  IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
+  auto *left=BasicBlock::Create(context,"left",function);
+  auto *right=BasicBlock::Create(context,"right",function);
+  auto *join=BasicBlock::Create(context,"join",function);
+  auto *cpu=function->getArg(0);
+  builder.CreateCondBr(builder.CreateIsNull(cpu),left,right);
+  builder.SetInsertPoint(left);
+  auto *a=builder.CreateSExt(cpu,wide);
+  // Bitmap scans can join a sign-extended bit number and a constant.
+  auto *bit=builder.CreateBinaryIntrinsic(Intrinsic::cttz,function->getArg(2),builder.getFalse());
+  auto *shifted=builder.CreateAShr(builder.CreateShl(bit,32),32);
+  builder.CreateBr(join);
+  builder.SetInsertPoint(right);
+  auto *b=builder.CreateSExt(cpu,wide);
+  auto *other=builder.CreateSExt(function->getArg(1),wide);
+  auto *unsignedIndex=builder.CreateZExt(cpu,wide);
+  builder.CreateBr(join);
+  builder.SetInsertPoint(join);
+  auto *index=builder.CreatePHI(wide,2);
+  index->addIncoming(a,left);index->addIncoming(b,right);
+  auto *offset=builder.CreateLoad(wide,builder.CreateGEP(array,table,{builder.getInt32(0),index}));
+  expect(ebpfos::cpuOffsetLoadIndex(offset,table)==cpu);
+  index->setIncomingValue(1,other);
+  expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(1,unsignedIndex);
+  expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(1,function->getArg(2));
+  expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(0,shifted);
+  index->setIncomingValue(1,builder.getInt64(8));
+  expect(ebpfos::cpuOffsetLoadIndex(offset,table)==index);
+  // The same join can precede the sign extension. Its sign bit must
+  // stay clear on every edge, including the constant fallback.
+  index->setIncomingValue(0,bit);
+  auto *extended=builder.CreateAShr(builder.CreateShl(index,32),32);
+  auto *slot=builder.CreateGEP(array,table,{builder.getInt32(0),extended});
+  auto *readOffset=builder.CreateLoad(wide,slot);
+  expect(ebpfos::cpuOffsetLoadIndex(readOffset,table)==extended);
+  index->setIncomingValue(1,builder.getInt64(1ULL<<31));
+  expect(!ebpfos::cpuOffsetLoadIndex(readOffset,table));
+  index->setIncomingValue(0,shifted);
+  index->setIncomingValue(1,builder.getInt64(1ULL<<32));
+  expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(0,a);
+  index->setIncomingValue(1,b);
+
+  // Exercise storage binding with a nonzero member displacement. Only direct
+  // null tests refer to the selected area. Other uses still need the field.
+  auto *data=btf__new_empty();expect(data);
+  int value=btf__add_int(data,"word",8,0);
+  int layout=btf__add_struct(data,"__percpu_layout",64);
+  expect(!btf__add_field(data,"counter",value,128,0));
+  int area=btf__add_var(data,"__percpu_area",BTF_VAR_GLOBAL_ALLOCATED,layout);
+  int member=btf__add_var(data,"counter",BTF_VAR_GLOBAL_ALLOCATED,value);
+  unsigned size=0;auto *bytes=btf__raw_data(data,&size);
+  {std::ofstream out(argv[1],std::ios::binary);out.write(static_cast<const char *>(bytes),size);}
+  btf__free(data);
+  ebpfos::BTF image(argv[1]);expect(image.data);
+  auto symbol=[&](Type *type,StringRef name) {
+    auto *g=new GlobalVariable(module,type,false,GlobalValue::ExternalLinkage,nullptr,name);
+    g->setSection(".ksyms");return g;
+  };
+  table->setSection(".ksyms");
+  auto *root=symbol(array,"__percpu_area"),*counter=symbol(wide,"counter");
+  auto id=[&](unsigned n){return ConstantAsMetadata::get(builder.getInt32(n));};
+  root->setMetadata("ebpfos.percpu.area.root",MDNode::get(context,id(64)));
+  counter->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{id(member),id(value)}));
+  counter->setMetadata("ebpfos.percpu.area",MDNode::get(context,{id(area),id(layout),id(16),id(64)}));
+  auto *sum=builder.CreateAdd(offset,builder.CreatePtrToInt(counter,wide));
+  auto *address=builder.CreateIntToPtr(sum,builder.getPtrTy());
+  auto *eq=cast<ICmpInst>(builder.CreateIsNull(address));
+  auto *ne=cast<ICmpInst>(builder.CreateICmpNE(ConstantPointerNull::get(builder.getPtrTy()),address));
+  auto *peer=cast<ICmpInst>(builder.CreateICmpEQ(address,counter));
+  auto *missing=BasicBlock::Create(context,"missing",function);
+  auto *present=BasicBlock::Create(context,"present",function);
+  builder.CreateCondBr(eq,missing,present);
+  builder.SetInsertPoint(missing);builder.CreateRet(builder.getInt64(0));
+  builder.SetInsertPoint(present);
+  auto *read=builder.CreateLoad(wide,address);
+  builder.CreateRet(read);
+  SmallPtrSet<GlobalVariable *,1> bound;
+  expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==1);
+  auto *selected=dyn_cast<CallInst>(eq->getOperand(0));
+  expect(selected && selected->getArgOperand(0)==root && selected->getArgOperand(1)==cpu);
+  expect(ne->getOperand(1)==selected);
+  expect(peer->getOperand(0)==read->getPointerOperand());
+  int64_t displacement=0;
+  expect(GetPointerBaseWithConstantOffset(read->getPointerOperand(),displacement,module.getDataLayout())
+         ==selected && displacement==16);
+  expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
 }

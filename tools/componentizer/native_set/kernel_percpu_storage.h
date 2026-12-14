@@ -60,6 +60,15 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     auto *signature=FunctionType::get(builder.getPtrTy(),{builder.getPtrTy(),builder.getInt32Ty()},false);
     auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(153),PointerType::getUnqual(signature));
     auto *selected=builder.CreateCall(signature,helper,{root,builder.CreateZExtOrTrunc(cpuIndex(),builder.getInt32Ty())},"kernel.cpu");
+    // The helper selects the enclosing area, not the source symbol. Preserve
+    // existing null tests on that selection: adding the symbol displacement
+    // to a null result would turn it into a non-null address.
+    if(field)for(Use &use:make_early_inc_range(address->uses())) {
+      auto *cmp=dyn_cast<ICmpInst>(use.getUser());
+      if(cmp && cmp->isEquality() &&
+          isa<ConstantPointerNull>(cmp->getOperand(1-use.getOperandNo())))
+        use.set(selected);
+    }
     // Stock bpf_per_cpu_ptr remains nullable; the verifier checks every use.
     Value *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
         field ? builder.CreateAdd(x86_effects::cpuAreaDisplacement(*field->global),
