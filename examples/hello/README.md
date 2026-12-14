@@ -32,6 +32,11 @@ when testing that release.
 
 ## Rebuild an edit and roll it back
 
+Keep each VM output directory outside `examples/hello`. The launcher copies
+the current folder into the guest, excluding only the selected output path
+and Git metadata. If you used the default `output/` on an earlier run, move
+it outside this folder first so the next boot skips the old guest files.
+
 Use a prebuilt kernel with safe publication support and a matching component
 library. Set `IMAGE` and `LIBRARY` to their absolute paths on the host.
 The original release supplies the guest userspace and compiler, but its

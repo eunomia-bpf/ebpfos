@@ -83,7 +83,9 @@ export BUNDLE="$HOME/.local/share/ebpfos/bundle"
 ebpfos --bundle "$BUNDLE" fetch            # release v0.1.0 bundle, 1.6 GB
 cd examples/hello
 ebpfos --bundle "$BUNDLE" component build syscall.c:__x64_sys_getpgid --catalog catalog.json --out syscall.component
-ebpfos --bundle "$BUNDLE" vm --image aot --command 'python3 run.py'
+OUT=$(mktemp -d)
+ebpfos --bundle "$BUNDLE" vm --image aot --out "$OUT" --command 'python3 run.py'
+gzip -dc "$OUT/vm/scopes.json.gz"
 ```
 
 The [hello example](examples/hello/README.md) changes `getpgid(0)` to 63001 for a worker in one cgroup: the worker sees 0 → 63001 → 0 across publication and rollback, and a peer outside the cgroup keeps 0 on the same kernel.
