@@ -165,9 +165,13 @@ finally:
         server.stdin.close()
         assert server.wait(timeout=5) == 0
     (results/'scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=publications,rollbacks=rollbacks))+'\n')
-    logs = component/'verifier'
+    # A failed load has no receipt. Keep the diagnostics available in that case.
+    relative = Path('verifier')
+    if publications:
+        relative /= publication['id']
+    logs = component/relative
     if logs.is_dir():
-        shutil.copytree(logs, results/'verifier', dirs_exist_ok=True)
+        shutil.copytree(logs, results/relative, dirs_exist_ok=True)
     worker.stdin.write('quit\n')
     worker.stdin.flush()
     assert worker.wait(timeout=5) == 0

@@ -23,7 +23,9 @@ The example checks the entry tier when the library reports it,
 lists the cgroup publication and passes its rollback arguments back to the
 server. MCP runs put observations and verifier logs under
 `/output/safe/` or `/output/livepatch/` and append timed requests and
-replies to `/output/commands.jsonl`. The original release predates MCP. The
+replies to `/output/commands.jsonl`. For a successful publication, look
+under `verifier/<id>/` in that policy's output directory. Only the logs
+for the returned ID are copied there. The original release predates MCP. The
 [KVM test](../../runtime/tests/test_cli_kvm.py) supplies the current command
 when testing that release.
 

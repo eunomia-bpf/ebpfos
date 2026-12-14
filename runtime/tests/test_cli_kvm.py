@@ -86,6 +86,9 @@ ebpfos list > /output/remaining.json
     lookups = [row['request']['params']['arguments'] for row in rows
                if row['request']['params'].get('name') == 'list']
     assert lookups == [record['rollback'] for record in publications for _ in range(2)]
+    for record in publications:
+        logs, = out.glob(f"*/{record['policy']}/verifier/*")
+        assert logs.name == record['id'] and (logs/'0.gz').stat().st_size > 0
     if legacy:
         refusal = json.loads(read('refusal.json'))['result']
         assert refusal['isError'] and refusal['structuredContent']['result'] is None
