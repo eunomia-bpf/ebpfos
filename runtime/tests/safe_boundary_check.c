@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#define _GNU_SOURCE
 #include "../link/component_version.c"
 #include <assert.h>
 
@@ -17,13 +18,14 @@ static void calls(void)
  struct bpf_insn code[] = {
   {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_CALL,.imm=1},
   {.code=BPF_JMP|BPF_EXIT},
+  {.code=BPF_JMP|BPF_EXIT},
   {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.off=BPF_BTF_SOURCE,.imm=outside},
   {.code=BPF_JMP|BPF_CALL|BPF_X},
   {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_tail_call},
  };
- safe_calls(&v,stdout,"root",types,info,2,code,2,&base);
+ safe_calls(&v,stdout,"root",types,info,2,code,3,&base);
  v.count = 0;
- safe_calls(&v,stdout,"root",types,info,2,code,5,&base);
+ safe_calls(&v,stdout,"root",types,info,2,code,6,&base);
  btf__free(types);
 }
 

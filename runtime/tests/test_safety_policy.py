@@ -34,7 +34,7 @@ def toolchain_path():
 
 def boundary_driver(work):
     driver = work/'boundary'
-    subprocess.run(['clang-18', '-O2', '-static', '-pthread', '-D_GNU_SOURCE',
+    subprocess.run(['clang-18', '-O2', '-static', '-pthread',
                     '-I'+str(KERNEL/'tools/include/uapi'), '-I'+str(KERNEL/'tools/lib'),
                     '-I'+str(KERNEL/'include/uapi'), ROOT/'runtime/tests/safe_boundary_check.c',
                     *(ROOT/'runtime/link'/name for name in ('entry_bpf.c', 'kernel_rule.c', 'cgroup_rule.c')),
