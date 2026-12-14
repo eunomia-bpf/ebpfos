@@ -32,6 +32,10 @@ REGRESSIONS = {
     'b2_rcu_pair': (15, '1', '1'),
     'b2_rcu_unlock': (16, '0', '0'),
     'b2_rcu_leak': (17, '0', '0'),
+    'optional': (30, '0', '0'),
+    'optional_claimed': (31, '0', '0'),
+    'optional_tagged': (32, '0', '1'),
+    'optional_checked': (33, '1', '1'),
     'parent_read': (28, '1', '1'),
     'parent_read_tagged': (29, '1', '1'),
     'b3_wrong_field': (18, '0', '1'),
@@ -80,6 +84,19 @@ def test_safety_policy_regressions(request, tmp_path):
         for name, needle in checks.items():
             log = logs[policy][name]
             assert needle in log, (policy, name, log[-800:])
+    # A known non-null caller does not remove the global body's null check.
+    for policy in ('safe', 'livepatch'):
+        for name in ('optional', 'optional_claimed', 'optional_tagged', 'optional_checked'):
+            log = logs[policy][name]
+            caller, marker, body = log.partition('Validating read_optional()')
+            assert marker and "('read_optional') is global and assumed valid" in caller, log[-1000:]
+            assert 'R1=mem_or_null' in body, body[-800:]
+            relaxed = policy == 'livepatch' and name == 'optional_tagged'
+            assert ('relies on verifier option B;' in body) == relaxed, body[-800:]
+            if relaxed or name == 'optional_checked':
+                assert "('read_optional') is safe for any args" in body, body[-800:]
+            else:
+                assert "invalid mem access 'mem_or_null'" in body, body[-800:]
     # Both safe reads must keep the ordinary probe path.
     for policy in ('safe', 'livepatch'):
         for name in ('parent_read', 'parent_read_tagged'):

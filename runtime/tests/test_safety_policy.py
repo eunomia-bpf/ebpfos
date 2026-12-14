@@ -98,7 +98,7 @@ def test_contract_compile_failure_is_recorded(tmp_path, tmp_path_factory, pytest
 
 def test_policy_fixture_controls(tmp_path):
     """Verify the control pairs survive optimization before guest admission."""
-    from runtime.tests.fixtures.safety_policy import build_fixtures, parent_read_tag
+    from runtime.tests.fixtures.safety_policy import build_fixtures, read_tag
     from runtime.tests.test_safety_policy_kvm import CASES, REGRESSIONS
     from tools.aot.elf import ELF
 
@@ -157,8 +157,23 @@ def test_policy_fixture_controls(tmp_path):
     hook = 'kprobe/finish_task_switch'
     assert bare[hook] == annotated[hook]
     assert b'source:unchecked:' not in bare['.BTF']
-    tag = parent_read_tag(files['parent_read_tagged.o'])
+    tag = read_tag(files['parent_read_tagged.o'], hook)
     assert tag.encode() + b'\0' in annotated['.BTF'], tag
+
+    plain = sections('optional')
+    for name in ('optional', 'optional_claimed', 'optional_tagged', 'optional_checked'):
+        obj = sections(name)
+        assert obj[hook] == plain[hook]
+        assert (b'caller-validated\0' in obj['.BTF']) == (name == 'optional_claimed')
+        assert (b'source:unchecked:' in obj['.BTF']) == (name == 'optional_tagged')
+        if name == 'optional_tagged':
+            tag = read_tag(files[name+'.o'], '.text')
+            assert tag.encode() + b'\0' in obj['.BTF']
+        if name != 'optional_checked':
+            assert obj['.text'] == plain['.text']
+        ops = obj['.text'][::8]
+        assert ops.count(0x61) == 1
+        assert any(op in (0x15, 0x55) for op in ops) == (name == 'optional_checked')
 
     provider = sections('indirect_provider')['syscall']
     assert provider == sections('indirect_wrong_hook')['kprobe/finish_task_switch']

@@ -94,7 +94,7 @@ struct task_struct {
 } __attribute__((preserve_access_index));
 
 #if CASE == 29
-__attribute__((btf_decl_tag(PARENT_READ_TAG)))
+__attribute__((btf_decl_tag(READ_TAG)))
 #endif
 SEC("kprobe/finish_task_switch") int policy_read(void *ctx)
 {
@@ -103,6 +103,30 @@ SEC("kprobe/finish_task_switch") int policy_read(void *ctx)
  if (!parent)
   return 0;
  return parent->pid;
+}
+#elif CASE >= 30 && CASE <= 33
+/* The caller supplies an initialized word. The global body still has
+ * to check its nullable argument independently of the caller.
+ */
+#if CASE == 31
+__attribute__((btf_decl_tag("caller-validated")))
+#elif CASE == 32
+__attribute__((btf_decl_tag(READ_TAG)))
+#endif
+__noinline int read_optional(__u32 *word)
+{
+#if CASE == 33
+ if (!word)
+  return 0;
+#endif
+ return *word;
+}
+
+SEC("kprobe/finish_task_switch") int policy_optional(void *ctx)
+{
+ __u32 value = 1;
+
+ return read_optional(&value);
 }
 #elif CASE == 21
 /* Walking real_parent outside RCU does not preserve the helper's trust. */
