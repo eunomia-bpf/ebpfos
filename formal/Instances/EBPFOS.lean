@@ -13,6 +13,7 @@ import Instances.EBPFOS.SafeCalls
 import Instances.EBPFOS.TypedFields
 import Core
 import Instances.EBPFOS.Scalar
+import Instances.EBPFOS.SafePoll
 import Instances.EBPFOS.Leaf
 import Instances.EBPFOS.Entry
 import Instances.EBPFOS.CertifiedLeaves

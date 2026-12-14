@@ -164,6 +164,11 @@ forwarded stack read. Its immediate and flushed return proofs preserve actual
 native registers. Existing EBPFOS call instances bind fetched source CALLs,
 typed saved frames, native target and pushed return word before the prologue;
 private-stack representation and the complete global call bridge remain open.
+
+[`SafePoll.lean`](../formal/Instances/EBPFOS/SafePoll.lean) checks the
+instruction images of counted and plain flag polls and separates counter
+bounds from resident producer progress assumptions.
+
 `Core/X86TSO.lean` proves own-head flush/read preservation on the original FIFO.
 `Core/NativeCells.lean` carries other-CPU pending-writer isolation through all
 original TSO events while permitting arbitrary old owner writes, then derives

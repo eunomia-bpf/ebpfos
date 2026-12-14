@@ -66,6 +66,32 @@ that retained values agree. The selected scalar leaves access no heap cells,
 so their code requires no field relocation. This does not certify layout
 changes for arbitrary kernel bodies or a concrete native migration routine.
 
+## Polling a volatile flag
+
+[`SafePoll.lean`](SafePoll.lean) covers two loop blocks in the
+[polling controls](../../../tools/componentizer/tests/protocol_loops/program.c)
+after a successful map lookup. `fetch_block` uses the instruction decoder
+on the block image. `shape_unique` rules out substituting a counted poll
+for a plain one or changing the initial counter in a progress claim.
+
+The counted block tests the old low word after a 64-bit decrement.
+`counted_back` proves exactly when it branches back, including the final
+iteration where the decrement wraps. An initial counter of seven permits
+at most eight flag reads. `busy_exact` shows that a permanently busy flag
+uses all eight reads and prevents the plain loop from exiting.
+
+The safe profile supplies no protocol grants. `safe_plain` rejects the
+plain block for every claimed shape, independently of declaration tags.
+`checked_stops` also covers a conditional extension with a resident
+contract for the exact entry, block and observed cell. It needs a bound
+on producer work, bounded service and visibility of completion. This
+extension is a proof premise only. The kernel does not consume this table.
+
+The results count observations. They assume a stable code image, correct
+entry and cell binding, a readable flag and the stated block semantics.
+They do not prove scheduling latency, arbitrary loop termination, or
+translation of the block to native instructions.
+
 ## Object lifetime and factory return
 
 The general extension is `Core/Objects.lean`; `Core/ObjectSystem.lean` shares
