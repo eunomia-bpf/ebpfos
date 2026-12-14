@@ -59,17 +59,20 @@ int native_refs(object_t *object __arg_trusted, __u64 skip)
 #elif defined(UNMATCHED)
 	dput(object);
 #else
-	struct dentry *parent = dget_parent(object);
+	typeof(&dget_parent) get = dget_parent;
+	struct dentry *parent;
 
+#ifdef INDIRECT_GET
+	asm volatile("" : "+r"(get));
+#endif
+	parent = get(object);
 	if (!parent)
 		return 0;
 #ifdef CONDITIONAL
 	if (skip)
 		return 0;
 #endif
-#ifdef WRONG_OBJECT
-	dput(object);
-#elif defined(WRONG_FAMILY)
+#ifdef WRONG_FAMILY
 	iput((struct inode *)parent);
 #elif defined(TWO)
 	struct dentry *second = dget_parent(object);
@@ -80,7 +83,16 @@ int native_refs(object_t *object __arg_trusted, __u64 skip)
 		dput(second);
 #endif
 #elif !defined(LEAK)
-	dput(parent);
+	typeof(&dput) put = dput;
+
+#ifdef INDIRECT_PUT
+	asm volatile("" : "+r"(put));
+#endif
+#ifdef WRONG_OBJECT
+	put(object);
+#else
+	put(parent);
+#endif
 #ifdef DOUBLE_PUT
 	dput(parent);
 #endif
