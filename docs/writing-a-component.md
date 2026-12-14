@@ -34,6 +34,41 @@ The output directory holds the selected component description, intermediate
 compiler output, and `version.o`. Building a component does not publish it.
 Use a new output directory for another build.
 
+## Repeat an edit against the same base
+
+The first build saves the selected catalog row in `component.json`. For a
+second edit, point `--catalog` at that build directory. This reads just the
+saved row and avoids scanning the image catalog again.
+
+```sh
+ebpfos --bundle "$BUNDLE" list --catalog change.component
+ebpfos --bundle "$BUNDLE" component build change.c:kernel_function \
+  --catalog change.component --out next.component
+```
+
+Use the same base and BTF. Select from the full catalog again if the base
+or component membership changes. The command compiles the edited source
+and packages a fresh object without rebuilding the kernel or reading the
+previous object. The same `catalog` argument works over MCP.
+
+## Build against the running kernel
+
+When the guest boots a different kernel from the one in the release,
+select its BTF explicitly. Run these commands inside the guest with
+a matching catalog and library in the current directory.
+
+```sh
+ebpfos component build change.c:kernel_function --catalog catalog.json \
+  --btf /sys/kernel/btf/vmlinux --out next.component
+ebpfos publish next.component --scope pid --pid PID --policy safe \
+  --library ./libcomponent.so
+```
+
+Replace `PID` with a test process. For another edit to the same component
+use `--catalog next.component`, the same BTF and a new output directory.
+MCP accepts the BTF path as `btf` on `component_build`. Omitting it uses
+the bundle's BTF.
+
 ## Publish and observe
 
 In the matching guest, choose a scope with the [publication guide](scopes-and-rollback.md).
@@ -42,6 +77,15 @@ and the entry logs in `verifier/<id>/` under the component directory.
 Use the `id` returned by `publish`. Publishing the same build again or
 rolling it back leaves these logs in place. Check behavior independently of
 whether the load was accepted or the link was installed.
+
+If the guest already ships the matching library, omit `--library`.
+Use the publication ID from the first command for the final step.
+
+```sh
+ebpfos publish next.component --scope pid --pid PID --policy safe
+ebpfos list
+ebpfos rollback PUBLICATION_ID
+```
 
 You can find lower-level compiler and runtime contracts in the
 [componentizer guide](../tools/componentizer/README.md) and
