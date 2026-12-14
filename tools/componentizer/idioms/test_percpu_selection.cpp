@@ -112,6 +112,16 @@ int main(int argc,char **argv) {
   index->setIncomingValue(0,shifted);
   index->setIncomingValue(1,builder.getInt64(8));
   expect(ebpfos::cpuOffsetLoadIndex(offset,table)==index);
+  // The same join can precede the sign extension. Its sign bit must
+  // stay clear on every edge, including the constant fallback.
+  index->setIncomingValue(0,bit);
+  auto *extended=builder.CreateAShr(builder.CreateShl(index,32),32);
+  auto *slot=builder.CreateGEP(array,table,{builder.getInt32(0),extended});
+  auto *readOffset=builder.CreateLoad(wide,slot);
+  expect(ebpfos::cpuOffsetLoadIndex(readOffset,table)==extended);
+  index->setIncomingValue(1,builder.getInt64(1ULL<<31));
+  expect(!ebpfos::cpuOffsetLoadIndex(readOffset,table));
+  index->setIncomingValue(0,shifted);
   index->setIncomingValue(1,builder.getInt64(1ULL<<32));
   expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
   index->setIncomingValue(0,a);

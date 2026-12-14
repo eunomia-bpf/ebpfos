@@ -5,6 +5,7 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/IR/PatternMatch.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -46,15 +47,25 @@ inline llvm::Value *cpuOffsetLoadIndex(llvm::Value *value,
   if(!cpu->getType()->isIntegerTy())return nullptr;
   unsigned width=cpu->getType()->getIntegerBitWidth();
   if(width>64)return nullptr;
-  auto fitsIndex=[&](Value *index) {
-    return computeKnownBits(index,load->getModule()->getDataLayout()).getMaxValue().getActiveBits()<=32;
+  auto activeBits=[&](Value *index) {
+    return computeKnownBits(index,load->getModule()->getDataLayout()).getMaxValue().getActiveBits();
   };
-  if(width>32 && !fitsIndex(cpu)) {
+  if(width>32 && activeBits(cpu)>32) {
     // Known-bits analysis limits recursion through a PHI. A bitmap scan
     // and its fallback slot can each fit even when the join loses that fact.
     // Keep the PHI itself so the original edge still chooses the index.
+    using namespace llvm::PatternMatch;
     auto *join=dyn_cast<PHINode>(cpu);
-    if(!join || !join->getNumIncomingValues() || !all_of(join->incoming_values(),fitsIndex))
+    unsigned bits=32;
+    // A shift pair can sign-extend the low word after the join. Prove
+    // every edge fits below the sign bit and retain the original shifts.
+    Value *input;
+    if(match(cpu,m_AShr(m_Shl(m_Value(input),m_SpecificInt(width-32)),m_SpecificInt(width-32)))) {
+      join=dyn_cast<PHINode>(input);
+      bits=31;
+    }
+    if(!join || !join->getNumIncomingValues() ||
+       !all_of(join->incoming_values(),[&](Value *v){return activeBits(v)<=bits;}))
       return nullptr;
   }
   return cpu;
