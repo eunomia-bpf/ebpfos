@@ -1,6 +1,8 @@
 # One syscall, one cgroup
 
-The component changes `getpgid(0)` to 63001 for one cgroup. A peer keeps the original answer; rollback restores both.
+The component changes `getpgid(0)` to 63001 for a worker in a fresh cgroup.
+A peer keeps the original answer. The example looks up and rolls back its
+own publication by ID, so other cgroups can keep their versions installed.
 
 With a policy-enabled image and matching library, follow the
 [safe guest quick start](../../docs/getting-started.md#run-hello-with-safe-publication)
@@ -26,7 +28,9 @@ The example checks the entry tier when the library reports it,
 lists the cgroup publication and passes its rollback arguments back to the
 server. MCP runs put observations and verifier logs under
 `/output/safe/` or `/output/livepatch/` and append timed requests and
-replies to `/output/commands.jsonl`. The original release predates MCP. The
+replies to `/output/commands.jsonl`. For a successful publication, look
+under `verifier/<id>/` in that policy's output directory. Only the logs
+for the returned ID are copied there. The original release predates MCP. The
 [KVM test](../../runtime/tests/test_cli_kvm.py) supplies the current command
 when testing that release.
 
