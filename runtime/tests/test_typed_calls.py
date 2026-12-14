@@ -22,9 +22,9 @@ for route, flags in [('direct', ['PROVIDER']), ('indirect', ['PROVIDER', 'INDIRE
 
 
 @pytest.fixture(scope='module')
-def typed_calls(tmp_path_factory):
-    work = tmp_path_factory.mktemp('typed-calls')
-    return build_contract_objects(work, 'typed_calls.bpf.c', CASES)
+def typed_calls(tmp_path_factory, pytestconfig):
+    return build_contract_objects(tmp_path_factory, pytestconfig, 'typed-calls',
+                                  'typed_calls.bpf.c', CASES)
 
 
 def typed_cases(typed_calls):
@@ -84,9 +84,9 @@ RESULT_ARGS = {
 
 
 @pytest.fixture(scope='module')
-def result_args(tmp_path_factory):
-    work = tmp_path_factory.mktemp('native-result-args')
-    return build_contract_objects(work, 'native_result_args.bpf.c', RESULT_ARGS)
+def result_args(tmp_path_factory, pytestconfig):
+    return build_contract_objects(tmp_path_factory, pytestconfig, 'native-result-args',
+                                  'native_result_args.bpf.c', RESULT_ARGS)
 
 
 def test_result_arg_objects(result_args):
