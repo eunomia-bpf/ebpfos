@@ -22,8 +22,15 @@ struct wrapper {
 };
 
 struct tcp_congestion_ops {
+	void (*init)(struct sock *);
 	void (*pkts_acked)(struct sock *, const struct ack_sample *);
 };
+
+/* A second program must still reach its own entry contract after init. */
+SEC("struct_ops")
+void BPF_PROG(entry_init, struct sock *sk)
+{
+}
 
 SEC("struct_ops")
 void BPF_PROG(entry_bounds, struct sock *sk, const struct ack_sample *sample)
@@ -58,6 +65,7 @@ void BPF_PROG(entry_bounds, struct sock *sk, const struct ack_sample *sample)
 
 SEC(".struct_ops")
 struct tcp_congestion_ops bounds_ops = {
+	.init = (void *)entry_init,
 	.pkts_acked = (void *)entry_bounds,
 };
 
