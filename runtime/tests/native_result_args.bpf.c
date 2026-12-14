@@ -7,25 +7,25 @@
 
 struct dentry;
 struct inode;
-extern struct dentry *dget_parent(struct dentry *) __ksym;
+extern struct inode *igrab(struct inode *) __ksym;
 extern void dput(struct dentry *) __ksym;
 extern void iput(struct inode *) __ksym;
 
-SEC("tp_btf/ext4_unlink_exit")
+SEC("tp_btf/writeback_dirty_inode")
 int native_result_args(__u64 *ctx)
 {
-	struct dentry *parent = dget_parent((struct dentry *)ctx[0]);
+	struct inode *held = igrab((struct inode *)ctx[0]);
 
 #ifndef NULLABLE
-	if (!parent)
+	if (!held)
 		return 0;
 #endif
 #ifdef REUSE
-	dget_parent(parent);
+	igrab(held);
 #elif defined(WRONG_TYPE)
-	iput((struct inode *)parent);
+	dput((struct dentry *)held);
 #else
-	dput(parent);
+	iput(held);
 #endif
 	return 0;
 }

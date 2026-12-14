@@ -69,15 +69,15 @@ def result_args(tmp_path_factory):
 
 
 def test_result_arg_objects(result_args):
-    for name, callee in [('nullable', 'dput'), ('reuse', 'dget_parent'), ('wrong-release', 'iput')]:
+    for name, callee in [('nullable', 'iput'), ('reuse', 'igrab'), ('wrong-release', 'dput')]:
         with result_args[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
-            section = 'tp_btf/ext4_unlink_exit'
+            section = 'tp_btf/writeback_dirty_inode'
             symbols = elf.get_section_by_name('.symtab')
             calls = [(rel['r_offset'], symbols.get_symbol(rel['r_info_sym']).name)
                      for rel in elf.get_section_by_name('.rel' + section).iter_relocations()
                      if rel['r_info_type'] == 10]
-            assert [symbol for _, symbol in calls] == ['dget_parent', callee], (name, calls)
+            assert [symbol for _, symbol in calls] == ['igrab', callee], (name, calls)
             ops = elf.get_section_by_name(section).data()[calls[0][0]+8:calls[1][0]:8]
             assert any(op in (0x15, 0x55) for op in ops) == (name != 'nullable'), name
 
@@ -87,7 +87,11 @@ def test_native_result_args(request, tmp_path, result_args):
     profiles = run_contracts(request, tmp_path, 'native-result-args', result_args,
                              RESULT_ARGS, sleepable=False)
     for name, (row, log) in profiles['safe'].items():
-        callee = {'nullable': 'dput', 'reuse': 'dget_parent', 'wrong-release': 'iput'}[name]
+        # Earlier liveness dumps also list instructions that never ran
+        # through the argument check. Count only the verification trace.
+        trace = log.split('\n0: ', 1)[-1]
+        callee = {'nullable': 'iput', 'reuse': 'igrab', 'wrong-release': 'dput'}[name]
         call = f'call {callee}#'
-        assert row['error'] == '-13' and log.count(call) == 1 + (name == 'reuse'), (name, row, log[-1200:])
-        assert POINTER in log.rsplit(call, 1)[1], (name, log[-1200:])
+        assert row['error'] == '-13', (name, row, log[-1200:])
+        assert trace.count(call) == 1 + (name == 'reuse'), (name, trace[-1200:])
+        assert POINTER in trace.rsplit(call, 1)[1], (name, trace[-1200:])
