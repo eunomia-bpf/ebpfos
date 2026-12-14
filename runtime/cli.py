@@ -281,8 +281,11 @@ def build(args):
     if not matches:
         if args.component:
             message = f'component {args.component} not found in {catalog}'
-            if entries or holders:
-                message += f'. For {function} try --component {(entries or holders)[0]}'
+            candidates = entries or holders
+            if len(candidates) == 1:
+                message += f'. For {function} try --component {candidates[0]}'
+            elif candidates:
+                message += f'. For {function} choose one with --component: '+', '.join(candidates)
             raise ValueError(message)
         if holders:
             raise ValueError(f'{function} is a private member of '+', '.join(holders)

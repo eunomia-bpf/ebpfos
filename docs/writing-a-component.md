@@ -43,7 +43,9 @@ ebpfos component build change.c:kernel_function --out change.component
 
 Replace those two names with your actual source file and catalog entry.
 If a name matches several components, the diagnostic shows up to five
-IDs. Run `ebpfos list --catalog catalog.json --entry kernel_function --summary`
+IDs, even when you supplied an outdated ID. Check which component you
+intend to edit before retrying. Run
+`ebpfos list --catalog catalog.json --entry kernel_function --summary`
 on the same catalog to see all entry matches. Pass one ID with `--component`.
 For a private function, select an owning component from the diagnostic.
 Use `--bundle` before the subcommand when selecting a
