@@ -43,7 +43,7 @@ def test_fetch_preserves_destination_boundary(tmp_path,kind):
     assert not (tmp_path/'escape').exists()
 
 
-def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
+def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch):
     rows = [dict(id='one',members=['left','right'],entry_points=['left'],source='x'*90000),
             dict(id='two',members=['third'],entry_points=['third'],source='braces ] } and quote \"')]
     path = tmp_path/'catalog.json.gz'
@@ -71,12 +71,71 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     (tmp_path/'manifest.json').write_text('{"paths": {}}')
     source = tmp_path/'edit.c'
     source.touch()
-    args = ['--bundle', str(tmp_path), 'component', 'build', '--catalog', str(previous)]
-    assert main([*args, str(source)+':right']) == 1
-    assert 'private member of one' in capsys.readouterr().err
-    assert main([*args, str(source)+':left', '--out', str(previous)]) == 1
+    args = ['--bundle', str(tmp_path), 'component', 'build']
+    # Reading past the first row of partial would fail. Path errors should
+    # surface before the build scans the catalog for a unique match.
+    target = [*args, str(source)+':left', '--catalog', str(partial)]
+    assert main([*target, '--out', str(previous)]) == 1
     assert 'Use --out with a new directory' in capsys.readouterr().err
+    # A missing build input must leave the requested output available for a retry.
+    out = tmp_path/'next'
+    build = [*target, '--out', str(out)]
+    assert main(build) == 1
+    assert 'bundle has no btf asset' in capsys.readouterr().err
+    assert not out.exists()
+    btf = tmp_path/'target.btf'
+    call = dict(name='component_build', arguments=dict(target=str(source)+':left',
+                catalog=str(partial), btf=str(btf), out=str(out)))
+    reply, = serve(tmp_path, dict(jsonrpc='2.0', id=1, method='tools/call', params=call))
+    failure = reply['result']['structuredContent']
+    assert reply['result']['isError'] and failure['returncode'] == 1 and failure['result'] is None
+    assert '--btf' in failure['log'] and str(btf) in failure['log']
+    assert not out.exists()
+
+    # No default BTF is needed when the caller supplies the target file.
+    btf.touch()
+    # Simulate denied reads even when the host suite runs as root.
+    real_open = Path.open
+    for denied in (source, btf):
+        def read_input(path, *args, **kwargs):
+            if path == denied:
+                raise PermissionError(f'Permission denied: {path}')
+            return real_open(path, *args, **kwargs)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(Path, 'open', read_input)
+            assert main([*build, '--btf', str(btf)]) == 1
+        assert f'Permission denied: {denied}' in capsys.readouterr().err
+        assert not out.exists()
+
+    paths = {key: key for key in ('driver', 'packager', 'codegen')}
+    (tmp_path/'manifest.json').write_text(json.dumps(dict(paths=paths)))
+    for name in paths:
+        assert main([*build, '--btf', str(btf)]) == 1
+        assert 'missing bundle member: '+name in capsys.readouterr().err
+        assert not out.exists()
+        (tmp_path/name).touch(mode=0o755)
+    assert main([*build, '--btf', str(btf), '--clang', str(tmp_path/'absent-clang')]) == 1
+    assert 'absent-clang' in capsys.readouterr().err
+    assert not out.exists()
+    # With all paths available, selection still diagnoses a private member.
+    tool = str(tmp_path/'driver')
+    options = ['--btf', str(btf), '--clang', tool, '--opt', tool, '--out', str(out)]
+    assert main([*args, str(source)+':right', '--catalog', str(previous), *options]) == 1
+    assert 'private member of one' in capsys.readouterr().err
+    assert not out.exists()
     assert json.loads((previous/'component.json').read_text()) == rows[0]
+
+    # Another writer takes the name after the early lookup, before mkdir.
+    def contended_rows(catalog):
+        out.mkdir()
+        (out/'component.json').write_text('other build')
+        yield from iter_components(catalog)
+
+    monkeypatch.setattr('runtime.cli.catalog_rows', contended_rows)
+    assert main([*args, str(source)+':left', '--catalog', str(path), *options]) == 1
+    assert 'Use --out with a new directory' in capsys.readouterr().err
+    assert (out/'component.json').read_text() == 'other build'
 
 
 def image_plan(tmp_path):
