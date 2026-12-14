@@ -23,6 +23,8 @@ CASES = {
     'branch-replace': (['CONDITIONAL', 'REPLACE'], INHERITED),
     'middle-take': (['MIDDLE', 'TAKE'], INHERITED),
     'leave': (['LEAVE'], UNBALANCED),
+    'nested-leave': (['NESTED', 'LEAVE'], UNBALANCED),
+    'nested-pair-leave': (['NESTED', 'LOCAL_PAIR', 'LEAVE'], UNBALANCED),
     'callback-pair': (['CALLBACK'], None),
     'callback-replace': (['CALLBACK', 'REPLACE'], INHERITED),
     'callback-nested-pairs': (['CALLBACK', 'NESTED', 'LOCAL_PAIR'], None),
@@ -76,10 +78,14 @@ def test_rcu_frame_objects(rcu_frames):
             kind = 1 if 'CALLBACK' in flags else 10
             assert any(op == kind and sym['st_info']['type'] == 'STT_SECTION'
                        for op, sym in entry), name
-            if 'NESTED' in flags:
+            if 'NESTED' in flags or 'LEAVE' in flags:
                 targets = [sym.name or elf.get_section(sym['st_shndx']).name
                            for _, sym in entry]
-                assert targets == [lock, lock, '.text', unlock, unlock], (name, targets)
+                # In LEAVE cases the caller closes one section opened by the leaf.
+                releases = 2 if 'NESTED' in flags else 1
+                inherited = releases - 1 if 'LEAVE' in flags else releases
+                expected_entry = [lock] * inherited + ['.text'] + [unlock] * releases
+                assert targets == expected_entry, (name, targets)
 
 
 @pytest.mark.guest
