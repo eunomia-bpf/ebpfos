@@ -2,6 +2,7 @@
 import csv
 import gzip
 import io
+import struct
 import subprocess
 
 import pytest
@@ -27,6 +28,8 @@ CASES = {
     'nested-pair-leave': (['NESTED', 'LOCAL_PAIR', 'LEAVE'], UNBALANCED),
     'callback-pair': (['CALLBACK'], None),
     'callback-replace': (['CALLBACK', 'REPLACE'], INHERITED),
+    'callback-branch-pair': (['CALLBACK', 'CONDITIONAL'], None),
+    'callback-branch-replace': (['CALLBACK', 'CONDITIONAL', 'REPLACE'], INHERITED),
     'callback-nested-pairs': (['CALLBACK', 'NESTED', 'LOCAL_PAIR'], None),
     'callback-nested-replace': (['CALLBACK', 'NESTED', 'LOCAL_PAIR', 'REPLACE'], INHERITED),
 }
@@ -60,9 +63,9 @@ def test_rcu_frame_objects(rcu_frames):
             leaf, = symbols.get_symbol_by_name('leaf')
             assert leaf['st_info']['bind'] == 'STB_LOCAL'
             begin, size = leaf['st_value'], leaf['st_size']
-            calls = [symbols.get_symbol(rel['r_info_sym']).name
-                     for rel in elf.get_section_by_name('.rel.text').iter_relocations()
-                     if begin <= rel['r_offset'] < begin + size]
+            rels = [rel for rel in elf.get_section_by_name('.rel.text').iter_relocations()
+                    if begin <= rel['r_offset'] < begin + size]
+            calls = [symbols.get_symbol(rel['r_info_sym']).name for rel in rels]
             expected = [lock, unlock]
             if 'REPLACE' in flags:
                 expected = [unlock, lock]
@@ -73,6 +76,14 @@ def test_rcu_frame_objects(rcu_frames):
             if 'LOCAL_PAIR' in flags:
                 expected = [lock, unlock] + expected
             assert calls == expected, (name, calls)
+            if 'CONDITIONAL' in flags:
+                # The early return must still bypass both RCU calls in the emitted leaf.
+                code = elf.get_section_by_name('.text').data()
+                first, last = (rel['r_offset'] for rel in rels)
+                branches = struct.iter_unpack('<BBhi', code[begin:first])
+                assert any(op in (0x15, 0x55) and imm == 0
+                           and last < begin + 8 * (i + 1 + off) < begin + size
+                           for i, (op, _, off, imm) in enumerate(branches)), name
             entry = [(rel['r_info_type'], symbols.get_symbol(rel['r_info_sym']))
                      for rel in elf.get_section_by_name('.relsyscall').iter_relocations()]
             kind = 1 if 'CALLBACK' in flags else 10
