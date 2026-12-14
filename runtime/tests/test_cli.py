@@ -43,7 +43,7 @@ def test_fetch_preserves_destination_boundary(tmp_path,kind):
     assert not (tmp_path/'escape').exists()
 
 
-def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
+def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch):
     rows = [dict(id='one',members=['left','right'],entry_points=['left'],source='x'*90000),
             dict(id='two',members=['third'],entry_points=['third'],source='braces ] } and quote \"')]
     path = tmp_path/'catalog.json.gz'
@@ -106,11 +106,22 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     assert not out.exists()
     # With all paths available, selection still diagnoses a private member.
     tool = str(tmp_path/'driver')
-    assert main([*args, str(source)+':right', '--catalog', str(previous), '--btf', str(btf),
-                 '--clang', tool, '--opt', tool, '--out', str(out)]) == 1
+    options = ['--btf', str(btf), '--clang', tool, '--opt', tool, '--out', str(out)]
+    assert main([*args, str(source)+':right', '--catalog', str(previous), *options]) == 1
     assert 'private member of one' in capsys.readouterr().err
     assert not out.exists()
     assert json.loads((previous/'component.json').read_text()) == rows[0]
+
+    # Another writer takes the name after the early lookup, before mkdir.
+    def contended_rows(catalog):
+        out.mkdir()
+        (out/'component.json').write_text('other build')
+        yield from iter_components(catalog)
+
+    monkeypatch.setattr('runtime.cli.catalog_rows', contended_rows)
+    assert main([*args, str(source)+':left', '--catalog', str(path), *options]) == 1
+    assert 'Use --out with a new directory' in capsys.readouterr().err
+    assert (out/'component.json').read_text() == 'other build'
 
 
 def image_plan(tmp_path):

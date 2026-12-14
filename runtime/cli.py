@@ -240,8 +240,9 @@ def build(args):
     # A full image catalog can take longer to scan than the build itself.
     # Resolve paths first, but only create the output after selecting a row.
     destination = (args.out or Path(Path(source).stem+'.component')).resolve()
+    conflict = f'output already exists: {destination}. Use --out with a new directory'
     if destination.exists():
-        raise ValueError(f'output already exists: {destination}. Use --out with a new directory')
+        raise ValueError(conflict)
     btf = args.btf or bundle.path('btf')
     if args.btf and not btf.is_file():
         raise ValueError(f'--btf needs a target kernel BTF file: {btf}')
@@ -267,7 +268,11 @@ def build(args):
     if function not in component['members']:
         raise ValueError('function is outside the selected component')
 
-    destination.mkdir()
+    try:
+        destination.mkdir()
+    except FileExistsError:
+        # Another build can claim this name during catalog selection.
+        raise ValueError(conflict) from None
     (destination/'component.json').write_text(json.dumps(component, indent=2)+'\n')
     ir = destination/'source.bc'
     frontend = destination/'frontend.bc'
