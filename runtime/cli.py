@@ -251,6 +251,8 @@ def build(args):
     source, separator, function = args.target.rpartition(':')
     if not separator or not function or not source:
         raise ValueError('expected an existing file.c:function')
+    if args.component == '':
+        raise ValueError('empty --component ID. Omit --component to select by entry point')
     source = build_input(Path(source), 'component source')
     bundle = Bundle(args.bundle)
     catalog = args.catalog or bundle.path('catalog')
