@@ -21,7 +21,10 @@ sys.path.insert(0, str(root))
 from tools import toolchain
 plugin = toolchain.path('test-idioms-constant_loop_counts-plugin')
 assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
-config.environment['PYTHONPATH'] = str(root) + os.pathsep + str(root / 'tools/eval/whole_image')
+# Cases run from a temporary directory and may import host test dependencies.
+paths = [str(root), str(root / 'tools/eval/whole_image')]
+paths.extend(os.path.abspath(p) for p in os.environ.get('PYTHONPATH', '').split(os.pathsep) if p)
+config.environment['PYTHONPATH'] = os.pathsep.join(paths)
 config.environment['TMPDIR'] = '/var/tmp'
 configuration = lit_config.params.get('compiler-config')
 overrides = json.loads(Path(configuration).read_text()) if configuration else {}

@@ -13,14 +13,14 @@ def compiler_suite(configuration=None):
     # Configuration and RUN/FileCheck semantics remain the existing LLVM
     # format. Configure lazily: collection itself builds no compiler tools.
     from lit.LitConfig import LitConfig
-    from lit.Test import TestSuite
-    from lit.TestingConfig import TestingConfig
+    from lit.discovery import getTestSuite
     runner = LitConfig('pytest compiler regressions', [], 'note', False, False, [],
                        False, False, False, 'smart',
                        {'compiler-config': str(configuration)} if configuration else {})
-    config = TestingConfig.fromdefaults(runner)
-    config.load_from_path(str(HERE/'lit.cfg.py'), runner)
-    suite = TestSuite(config.name, config.test_source_root, config.test_exec_root, config, runner)
+    # Let the installed lit load its config and construct its own TestSuite.
+    suite, relative = getTestSuite(str(HERE), runner, {})
+    if suite is None or relative:
+        raise RuntimeError(f'No compiler test suite at {HERE}')
     return runner, suite
 
 
