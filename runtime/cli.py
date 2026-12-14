@@ -308,8 +308,12 @@ def publish(args):
         args.pins.mkdir(parents=True, exist_ok=True)
         pin = args.pins/identity
         with ComponentVersion(component, args.component/'version.o', library=lib, policy=args.policy) as version:
-            (args.component/'verifier').mkdir(exist_ok=True)
-            version.load(logs=args.component/'verifier'/identity, module=args.module)
+            logs = args.component/'verifier'/identity
+            logs.mkdir(mode=0o700, parents=True)
+            try:
+                version.load(logs=logs, module=args.module)
+            except OSError as error:
+                raise OSError(error.errno, f'{error.strerror} (verifier log directory {logs})') from error
             tiers = entry_tiers(version)
             kinds = set(tiers.values())
             tier = None
