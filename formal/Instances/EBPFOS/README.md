@@ -243,6 +243,29 @@ under the operation's snapshot, and `unsafe_boundary_rejected` proves that
 the switch fails the quiescence condition. These are checked symbolic proofs,
 not claims about a deployed plugin host or a KVM execution.
 
+## Buffer contracts and shared field grants
+
+[`SafeFields.lean`](SafeFields.lean) checks each resolved call to a contracted
+target separately. `B3.reached_site` combines target resolution with the
+argument recorded at the current instruction. A nonnull empty span can
+satisfy a zero-byte demand. A second caller must still prove its own count,
+capacity, permissions and address bounds. `B3.forward_sound` composes
+checks when the base and count are unchanged and the callee receives only
+the declared permissions.
+
+For a certified four-byte access, the body offset must fit the declared
+minimum length. `B3.load_frame` proves readability and unchanged memory.
+A store also requires a writable contract, a trusted owned resident type,
+an operator grant and a request for the exact target, type, offset and
+width. `B3.store_frame` preserves every byte outside the writable,
+operator-authorized region regardless of the submitted requests.
+
+These results assume complete resolution of direct and indirect targets,
+correct binding of contracts and certified bodies, and accurate argument
+facts for every execution of each node. Layout resolution, pointer
+provenance, alignment and the lifetime of the backing span are premises.
+Calls without a buffer contract receive no buffer guarantee.
+
 ## Original field stores
 
 `FieldWriter.lean` covers the complete STXW/void-EXIT class with a 32-bit second
