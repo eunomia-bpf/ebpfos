@@ -226,7 +226,7 @@
 
  #define DEBUG_TYPE "bpf-lower"
 
-+static cl::opt<bool> BPFExpandConstantDiv32("bpf-expand-constant-div32",
++cl::opt<bool> BPFExpandConstantDiv32("bpf-expand-constant-div32",
 +  cl::Hidden, cl::init(true),
 +  cl::desc("Use LLVM reciprocal expansion for constant 32-bit division"));
 +
@@ -247,6 +247,65 @@
  }
 
  bool BPFTargetLowering::isOffsetFoldingLegal(const GlobalAddressSDNode *GA) const {
+--- a/llvm/lib/Target/BPF/BPFCheckAndAdjustIR.cpp
++++ b/llvm/lib/Target/BPF/BPFCheckAndAdjustIR.cpp
+@@ -315,3 +315,47 @@
++extern cl::opt<bool> BPFExpandConstantDiv32;
++
++// A reciprocal with an add correction computes (X - High) first. Losing
++// the relation between those operands can make a shrinking loop appear
++// unbounded to the verifier. Use a rounded-down reciprocal on backedges.
++static bool lowerLoopQuotients(BasicBlock &Header) {
++  bool Changed = false;
++  for (PHINode &Phi : Header.phis()) {
++    if (!Phi.getType()->isIntegerTy(32))
++      continue;
++    for (Value *V : Phi.incoming_values()) {
++      auto *Div = dyn_cast<BinaryOperator>(V);
++      if (!Div || Div->getOpcode() != Instruction::UDiv || Div->isExact())
++        continue;
++      Value *X = Div->getOperand(0);
++      auto *Frozen = dyn_cast<FreezeInst>(X);
++      if (X != &Phi && (!Frozen || Frozen->getOperand(0) != &Phi))
++        continue;
++      auto *C = dyn_cast<ConstantInt>(Div->getOperand(1));
++      if (!C || !(C->getZExtValue() & 1) || C->isOne() || C->isNegative())
++        continue;
++
++      // Leave the cheaper round-up expansion alone when it fits. Otherwise
++      // S = M*D + R with R < S/2^32 since D < 2*S/2^32. For all u32 X,
++      // X/D <= (X+1)*M/S < (X+1)/D, so truncation gives the same quotient.
++      // X+1 <= 2^32 and M < 2^32, hence the product fits in i64.
++      uint32_t D = C->getZExtValue();
++      unsigned Shift = 32 + Log2_32(D);
++      uint64_t S = uint64_t(1) << Shift;
++      if (D - S % D <= (S >> 32))
++        continue;
++      IRBuilder<> B(Div);
++      Value *Wide = B.CreateZExt(X, B.getInt64Ty());
++      Value *Next = B.CreateAdd(Wide, B.getInt64(1));
++      Value *Product = B.CreateMul(Next, B.getInt64(S / D));
++      Value *Q = B.CreateLShr(Product, Shift);
++      Div->replaceAllUsesWith(B.CreateTrunc(Q, Phi.getType()));
++      Div->eraseFromParent();
++      Changed = true;
++    }
++  }
++  return Changed;
++}
++
+ // Do the following transformation:
+ //
+ //   x < min(a, b) -> x < a && x < b
+@@ -349,6 +393,8 @@
+     LoopInfo &LI = getAnalysis<LoopInfoWrapperPass>(F).getLoopInfo();
+     for (Loop *L : LI)
+       for (BasicBlock *BB : L->blocks()) {
++        if (BPFExpandConstantDiv32 && LI.isLoopHeader(BB))
++          Changed |= lowerLoopQuotients(*BB);
+         // Filter out instructions coming from the same loop
+         Loop *BBLoop = LI.getLoopFor(BB);
+         auto OtherLoopFilter = [&](Instruction *I) {
 --- a/llvm/lib/Target/BPF/BPFInstrInfo.td
 +++ b/llvm/lib/Target/BPF/BPFInstrInfo.td
 @@ -268,7 +268,19 @@
