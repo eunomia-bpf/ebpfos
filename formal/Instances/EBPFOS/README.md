@@ -97,6 +97,33 @@ arithmetic source/JIT bridge for the kernel operation-table fixture is not
 claimed by the scalar LLVM/ELF certificate; normal verifier memory admission,
 native platform and cold lifetime contracts are stated separately.
 
+## Callback argument bounds
+
+[`SafeEntry.lean`](SafeEntry.lean) checks the object bounds of unsigned
+loads through a callback argument. The resident subsystem identifies the
+operations table, callback slot and argument. Its prototype and optional
+promotion select the type whose size bounds the load. `larger_view`
+proves that an access outside the prototype extent can pass only with
+a larger type authorized at that entry.
+
+The [TCP callback controls](../../../runtime/tests/entry_bounds.bpf.c)
+illustrate the distinction. The socket argument may use the enclosing
+TCP socket. The acknowledgement sample keeps its own extent. A load at
+displacement −4 from the last member can read the previous field, while
+the same displacement from the sample base falls outside the object.
+A component's `container_of` expression supplies no additional authority.
+
+`fits_iff` proves the signed endpoint checks equivalent to containment
+for every register offset in a nonempty interval. `access_bytes` bounds
+each byte of the final 64-bit effective address. `fetched_read` uses the
+decoded displacement and load width. `word_borrow` connects aligned
+four-byte reads to the existing field reader.
+
+These results assume correct resident layouts and entry binding, a live
+readable object, and sound register provenance and bounds. They cover
+the extent check only. Field permissions, relocation correctness and
+the rest of verifier admission are separate obligations.
+
 ## Rules and mechanisms
 
 The joined model in Core/Evolution.lean and Core/EvolutionRetention.lean uses
