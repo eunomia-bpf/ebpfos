@@ -48,6 +48,11 @@ SEC("syscall") int joined(void *ctx)
 	if (!address)
 		return -1;
 #endif
+#ifdef DELAYED_GUARD
+	/* Both volatile reads use the same checked address. */
+	if (*(volatile int *)address < 0)
+		return -1;
+#endif
 	volatile int *number = (void *)address;
 #if defined(UNCHECKED) || defined(INTEGER_GUARD)
 	return *number;
