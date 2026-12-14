@@ -25,7 +25,7 @@ def document(path):
 
 
 def output(value):
-    print(json.dumps(value, sort_keys=True))
+    print(json.dumps(value, sort_keys=True), flush=True)
 
 
 class Bundle:
@@ -494,7 +494,6 @@ def mcp(args):
         else:
             reply['error'] = dict(code=-32601, message='method not found: '+str(method))
         output(reply)
-        sys.stdout.flush()
 
 
 def parser():
