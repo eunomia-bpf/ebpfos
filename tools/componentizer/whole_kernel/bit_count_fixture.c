@@ -43,6 +43,25 @@ __attribute__((noinline)) unsigned int div32_chain7(unsigned int x)
 { return quotient_sum(x, 7); }
 __attribute__((noinline)) unsigned int div32_chain19(unsigned int x)
 { return quotient_sum(x, 19); }
+/* A conditional decrement needs the nonzero bound on every back edge. */
+__attribute__((noinline)) unsigned long shrink64(unsigned long x)
+{
+ unsigned long sum = 0;
+ while (x) {
+  sum += x;
+  x = (x - (sum & 1)) >> 1;
+ }
+ return sum;
+}
+__attribute__((noinline)) unsigned int shrink32(unsigned int x)
+{
+ unsigned int sum = 0;
+ while (x) {
+  sum += x;
+  x = (x - (sum & 1)) >> 2;
+ }
+ return sum;
+}
 __attribute__((noinline)) unsigned int div32_high(unsigned int x)
 { return x/0x80000001U; }
 __attribute__((noinline)) SIGNED_SIZE unsigned int sdiv32_5(unsigned int x)

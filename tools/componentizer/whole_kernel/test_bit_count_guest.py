@@ -194,7 +194,7 @@ __attribute__((noinline)) unsigned long percpu(void) {
     functions = ['clz32_zero', 'ctz32_zero', 'clz64_zero', 'ctz64_zero',
                  'clz32_nonzero', 'ctz32_nonzero', 'clz64_nonzero', 'ctz64_nonzero', 'pop32', 'pop64',
                  'div32_5', 'div32_7', 'div32_high', 'sdiv32_5', 'sdiv32_neg7', 'rem32_5', 'srem32_5',
-                 'div32_chain7', 'div32_chain19', *branch_names]
+                 'div32_chain7', 'div32_chain19', 'shrink64', 'shrink32', *branch_names]
     for label in labels:
         log = gzip.decompress((raw / (label + '.verifier.gz')).read_bytes()).decode()
         for name in functions:
