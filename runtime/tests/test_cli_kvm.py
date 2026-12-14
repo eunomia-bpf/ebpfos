@@ -215,16 +215,18 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     component = 'function:'+entry
     selection = dict(jsonrpc='2.0', id=0, method='tools/call', params=dict(name='list',
                      arguments=dict(catalog='catalog.json', limit=1, summary=True)))
-    call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
-                arguments=dict(target='component.c:'+entry, catalog='catalog.json', component=component,
-                               out='wakeup.component')))
-    lookup = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='list',
+    build = dict(target='component.c:'+entry, catalog='catalog.json', component=component, out='wakeup.component')
+    invalid = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
+                   arguments=dict(build, btf=[])))
+    call = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='component_build', arguments=build))
+    lookup = dict(jsonrpc='2.0', id=3, method='tools/call', params=dict(name='list',
                   arguments=dict(catalog='wakeup.component', entry=entry, limit=1)))
-    requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, call, lookup))
+    requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, invalid, call, lookup))
     command = f"printf '%s\\n' {requests} | ebpfos mcp && test -s wakeup.component/version.o"
     assert main([*args, '--command', command]) == 0
-    summary, reply, page = map(json.loads, gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines())
+    summary, rejected, reply, page = map(json.loads, gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines())
     assert summary['result']['structuredContent']['result'] == [dict(id=component, entry_points=[entry])]
+    assert rejected['error']['code'] == -32602 and 'btf' in rejected['error']['message']
     assert reply['result']['structuredContent']['result']['id'] == component
     assert page['result']['structuredContent']['result'] == json.loads(Path('catalog.json').read_text())['components']
 
