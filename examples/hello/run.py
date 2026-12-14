@@ -1,11 +1,13 @@
 
 import ctypes
+from itertools import count
 import json
 import os
 import shutil
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 libc = ctypes.CDLL(None)
 libc.syscall.restype = ctypes.c_long
@@ -27,8 +29,54 @@ def command(*arguments):
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)
 
+
+request_ids = count(1)
+
+
+def rpc(method, *, expected_error=None, **params):
+    request = dict(jsonrpc='2.0', id=next(request_ids), method=method, params=params)
+    start = time.monotonic_ns()
+    server.stdin.write(json.dumps(request)+'\n')
+    server.stdin.flush()
+    reply = json.loads(server.stdout.readline())
+    elapsed = time.monotonic_ns() - start
+    with Path('/output/commands.jsonl').open('a') as stream:
+        stream.write(json.dumps(dict(request=request, reply=reply, elapsed_ns=elapsed))+'\n')
+    assert reply['id'] == request['id'], reply
+    if expected_error is not None:
+        assert reply['error']['code'] == expected_error, reply
+        return
+    assert 'error' not in reply, reply
+    return reply['result']
+
+
+def invoke(name, **arguments):
+    reply = rpc('tools/call', name=name, arguments=arguments)
+    content = reply['structuredContent']
+    assert json.loads(reply['content'][0]['text']) == content
+    assert not reply['isError'] and content['returncode'] == 0, content
+    return content['result']
+
+
+server = None
+component = Path('syscall.component')
+results = Path('/output')
+if sys.argv[1:2] == ['--mcp']:
+    policy = sys.argv[2]
+    if policy not in ('safe', 'livepatch'):
+        raise SystemExit('expected --mcp safe or --mcp livepatch')
+    results = results/policy
+    results.mkdir(exist_ok=True)
+    server = subprocess.Popen(['ebpfos', 'mcp'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    rpc('initialize', protocolVersion='2025-06-18', capabilities={}, clientInfo=dict(name='hello', version='1'))
+    server.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
+
+
+def listings():
+    return invoke('list') if server else command('list')
+
 assert os.cpu_count() == 4
-assert command('list') == []
+assert listings() == []
 group = Path('/sys/fs/cgroup/hello')
 group.mkdir()
 worker = subprocess.Popen([sys.executable, __file__, 'worker'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
@@ -49,26 +97,43 @@ try:
     (group/'cgroup.procs').write_text(str(worker.pid))
     original = sample('original')
     assert original['inside'] >= 0 and original['outside'] >= 0
-    publication = command('publish','syscall.component','--scope','cgroup','--cgroup',str(group))
+    if server:
+        publication = invoke('publish', component=str(component), scope='cgroup',
+                             cgroup=str(group), policy=policy)
+        assert publication['policy'] == policy and publication['tier'] in ('verified', None), publication
+        assert publication['entry_tiers'] == {'__x64_sys_getpgid': publication['tier']}
+        assert publication['rollback'] == dict(publication=publication['id'])
+    else:
+        publication = command('publish','syscall.component','--scope','cgroup','--cgroup',str(group))
     publications = 1
-    listing = command('list')
+    if server:
+        # A missing value in a supplied handle must leave the publication attached.
+        rpc('tools/call', name='rollback', arguments=dict(publication=None), expected_error=-32602)
+    listing = listings()
     assert len(listing) == 1 and listing[0]['id'] == publication['id']
     assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
     selected = sample('published')
     assert selected['inside'] == 63001
     assert selected['outside'] == original['outside']
-    command('rollback',publication['id'])
+    if server:
+        assert all(listing[0][key] == value for key, value in publication.items())
+        rolled = invoke('rollback', **publication['rollback'])
+        assert rolled == dict(rolled_back=publication['id'])
+    else:
+        command('rollback',publication['id'])
     rollbacks = 1
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
-    assert command('list') == []
-    Path('/output/scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1))+'\n')
+    assert listings() == []
     print(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1)))
 finally:
-    Path('/output/scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=publications,rollbacks=rollbacks))+'\n')
-    logs = Path('syscall.component/verifier')
+    if server:
+        server.stdin.close()
+        assert server.wait(timeout=5) == 0
+    (results/'scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=publications,rollbacks=rollbacks))+'\n')
+    logs = component/'verifier'
     if logs.is_dir():
-        shutil.copytree(logs, '/output/verifier', dirs_exist_ok=True)
+        shutil.copytree(logs, results/'verifier', dirs_exist_ok=True)
     worker.stdin.write('quit\n')
     worker.stdin.flush()
     assert worker.wait(timeout=5) == 0
