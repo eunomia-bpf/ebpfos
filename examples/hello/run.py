@@ -117,6 +117,7 @@ try:
     assert original['inside'] >= 0 and original['outside'] >= 0
     if args.mcp:
         library = dict(library=args.library) if args.library else {}
+        rpc('tools/list')
         publication = invoke('publish', component=str(component), scope='cgroup',
                              cgroup=str(group), policy=args.mcp, **library)
     else:

@@ -72,10 +72,17 @@ ebpfos list > /output/remaining.json
 
     assert status == 0, [read(p.stem) for p in (out/'vm').glob('*.err.gz')]
     rows = [json.loads(line) for line in read('commands.jsonl').splitlines()]
+    schemas = [tool['outputSchema'] for row in rows if row['request']['method'] == 'tools/list'
+               for tool in row['reply']['result']['tools'] if tool['name'] == 'publish']
     publications = [row['reply']['result']['structuredContent']['result']
                     for row in rows if row['request']['params'].get('name') == 'publish']
     assert [record['policy'] for record in publications] == policies
-    for record in publications:
+    for record, schema in zip(publications, schemas, strict=True):
+        receipt = schema['properties']['result']
+        assert set(receipt['required']) <= record.keys()
+        for key in ('scope', 'policy', 'tier'):
+            assert record[key] in receipt['properties'][key]['enum']
+        assert receipt['properties']['rollback']['required'] == list(record['rollback'])
         assert record['library'] == '/usr/share/ebpfos/libcomponent.so'
         assert record['tier'] == (None if legacy else 'verified')
     for policy in policies:
