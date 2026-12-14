@@ -37,7 +37,8 @@ def test_documented_commands_and_inputs(name):
             assert (directory / args.catalog).is_file()
     for target in re.findall(r"\]\(([^)]+)\)", readme):
         if not target.startswith("http"):
-            assert (directory / target).resolve().is_file(), target
+            path = target.partition("#")[0] or "README.md"
+            assert (directory / path).resolve().is_file(), target
     assert "/workspaces/" not in readme
     for file in directory.iterdir():
         if file.suffix == ".py":

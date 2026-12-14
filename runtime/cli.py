@@ -80,6 +80,10 @@ SETUP = ('/bin/busybox --install -s /bin\n'
     '/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
     '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'
     'export PATH=/usr/local/bin:/usr/bin:/bin\nexport PYTHONPATH=/usr/lib/ebpfos\n'
+    # The release relocates clang-18 to /usr/bin but keeps its built-in headers under llvm-18.
+    'if [ -d /usr/lib/llvm-18/lib/clang ] && [ ! -e /usr/lib/clang ]; then\n'
+    '  /bin/busybox ln -s llvm-18/lib/clang /usr/lib/clang\n'
+    'fi\n'
     'cd /workspace\n')
 
 # Every shard is one image-link process: it loads its objects, publishes them through one
@@ -163,6 +167,8 @@ def vm(args):
     if args.dry_run and not plan:
         raise ValueError('--dry-run needs --publish-image')
     image = args.kernel_image.resolve() if args.kernel_image else bundle.path(args.image)
+    if args.library and not args.library.is_file():
+        raise ValueError(f'--library needs a component library file: {args.library}')
     if plan:
         summary = plan_check(plan)
         image.stat()
@@ -174,6 +180,8 @@ def vm(args):
     if out == source or source.is_relative_to(out):
         raise ValueError('--out must be outside or below the current folder')
     files = {}
+    if args.library:
+        files['usr/share/ebpfos/libcomponent.so'] = args.library.resolve()
     for path in source.rglob('*'):
         relative = path.relative_to(source)
         if '.git' in relative.parts or path.is_relative_to(out) or not path.is_file():
@@ -543,6 +551,8 @@ def parser():
     image.add_argument('--image', choices=('aot', 'native'), default='aot')
     image.add_argument('--kernel-image', type=Path, metavar='BZIMAGE',
                        help='boot a prebuilt kernel with the bundle rootfs')
+    command.add_argument('--library', type=Path, metavar='FILE',
+                         help='replace the guest libcomponent.so for this boot only')
     command.add_argument('--current-cli', action='store_true',
                          help='use the host command and its Python packages in the guest')
     command.add_argument('--memory', type=int, default=2048, metavar='MIB')

@@ -16,28 +16,35 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.guest
-def test_mcp_hello(request, tmp_path):
-    """Run with the release or a prebuilt kernel and its matching component library."""
-    from runtime.cli import Bundle, SETUP
-    from tools.kvm_guest import guest
+def test_mcp_hello(request, tmp_path, monkeypatch):
+    """Use the public VM command with a guest build or an existing component."""
+    from runtime.cli import main
 
     path = case_option(request, '--bundle', type=Path)
     component = case_option(request, '--component', type=Path)
-    if not path or not component:
-        pytest.skip('supply --bundle and a built hello --component through --guest-config')
-    bundle = Bundle(path)
-    out = request.config.getoption('--guest-results')
-    out.mkdir(parents=True, exist_ok=True)
-    files = {'usr/lib/ebpfos/'+name: ROOT/name
-             for name in ('runtime/cli.py', 'runtime/link/component_version.py')}
-    files['workspace/run.py'] = ROOT/'examples/hello/run.py'
-    image = request.config.getoption('--kernel-image') or bundle.path('aot')
+    if not path:
+        pytest.skip('supply --bundle through --guest-config')
+    out = request.config.getoption('--guest-results').resolve()
+    args = ['--bundle', str(path.resolve()), 'vm', '--current-cli', '--out', str(out), '--idle-timeout', '180']
+    image = request.config.getoption('--kernel-image')
+    if image:
+        args.extend(['--kernel-image', str(image.resolve())])
     library = case_option(request, '--library', type=Path)
     if library:
-        files['usr/share/ebpfos/libcomponent.so'] = library
-    launch = SETUP+'set -e\n'
-    for name in ('component.json', 'version.o'):
-        files['workspace/syscall.component/'+name] = component/name
+        args.extend(['--library', str(library.resolve())])
+    hello = ROOT/'examples/hello'
+    (tmp_path/'run.py').symlink_to(hello/'run.py')
+    launch = 'set -e\n'
+    if component:
+        previous = tmp_path/'syscall.component'
+        previous.mkdir()
+        for name in ('component.json', 'version.o'):
+            (previous/name).symlink_to((component/name).resolve())
+    else:
+        for name in ('syscall.c', 'catalog.json'):
+            (tmp_path/name).symlink_to(hello/name)
+        launch += ('ebpfos component build syscall.c:__x64_sys_getpgid --catalog catalog.json '
+                   '--btf /sys/kernel/btf/vmlinux\n')
     legacy = case_option(request, '--legacy', flag=True)
     policies = ['livepatch'] if legacy else ['safe', 'livepatch']
     for policy in policies:
@@ -47,18 +54,19 @@ def test_mcp_hello(request, tmp_path):
         call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='publish',
                     arguments=dict(component='syscall.component', scope='pid', pid=1, policy='safe')))
         launch += f"echo '{json.dumps(call)}' | ebpfos mcp > /output/refusal.json\n"
-    guest(tmp_path, out, image, files, launch, 'hello', rootfs=bundle.path('rootfs'),
-          timeout_seconds=180, export_transport='ram')
+    monkeypatch.chdir(tmp_path)
+    status = main([*args, '--command', launch])
 
     def read(name):
-        return gzip.decompress((out/'hello'/(name+'.gz')).read_bytes()).decode()
+        return gzip.decompress((out/'vm'/(name+'.gz')).read_bytes()).decode()
 
-    assert int(read('launch.rc')) == 0, [read(p.stem) for p in (out/'hello').glob('*.err.gz')]
+    assert status == 0, [read(p.stem) for p in (out/'vm').glob('*.err.gz')]
     rows = [json.loads(line) for line in read('commands.jsonl').splitlines()]
     publications = [row['reply']['result']['structuredContent']['result']
                     for row in rows if row['request']['params'].get('name') == 'publish']
     assert [record['policy'] for record in publications] == policies
     for record in publications:
+        assert record['library'] == '/usr/share/ebpfos/libcomponent.so'
         assert record['tier'] == (None if legacy else 'verified')
     for policy in policies:
         data = json.loads(read(policy+'.json'))
@@ -175,21 +183,24 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     image = request.config.getoption('--kernel-image')
     if image:
         args.extend(['--kernel-image', str(image.resolve())])
-    for name in ('syscall.c', 'catalog.json'):
-        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    # This source needs the compiler's bundled stdbool.h even in the minimal guest.
+    for name in ('component.c', 'catalog.json'):
+        (tmp_path/name).symlink_to(ROOT/'examples/pg-wakeup'/name)
     monkeypatch.chdir(tmp_path)
-    component = 'function:__x64_sys_getpgid'
+    entry = 'ttwu_queue_wakelist'
+    component = 'function:'+entry
     selection = dict(jsonrpc='2.0', id=0, method='tools/call', params=dict(name='list',
                      arguments=dict(catalog='catalog.json', limit=1, summary=True)))
     call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
-                arguments=dict(target='syscall.c:__x64_sys_getpgid', catalog='catalog.json', component=component)))
+                arguments=dict(target='component.c:'+entry, catalog='catalog.json', component=component,
+                               out='wakeup.component')))
     lookup = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='list',
-                  arguments=dict(catalog='syscall.component', entry='__x64_sys_getpgid', limit=1)))
+                  arguments=dict(catalog='wakeup.component', entry=entry, limit=1)))
     requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, call, lookup))
-    command = f"printf '%s\\n' {requests} | ebpfos mcp && test -s syscall.component/version.o"
+    command = f"printf '%s\\n' {requests} | ebpfos mcp && test -s wakeup.component/version.o"
     assert main([*args, '--command', command]) == 0
     summary, reply, page = map(json.loads, gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines())
-    assert summary['result']['structuredContent']['result'] == [dict(id=component, entry_points=['__x64_sys_getpgid'])]
+    assert summary['result']['structuredContent']['result'] == [dict(id=component, entry_points=[entry])]
     assert reply['result']['structuredContent']['result']['id'] == component
     assert page['result']['structuredContent']['result'] == json.loads(Path('catalog.json').read_text())['components']
 
@@ -211,15 +222,14 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
     selection = tmp_path/'syscall.component'
     selection.mkdir()
     (selection/'component.json').symlink_to((previous/'component.json').resolve())
-    (tmp_path/'libcomponent.so').symlink_to(library.resolve())
     args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--kernel-image',
-            str(image.resolve()), '--out', str(out)]
+            str(image.resolve()), '--library', str(library.resolve()), '--out', str(out)]
     monkeypatch.chdir(tmp_path)
     edits = (63002, 63003)
-    command = ' && '.join(f'python3 run.py --edit {value} --library ./libcomponent.so' for value in edits)
+    command = ' && '.join(f'python3 run.py --edit {value}' for value in edits)
     # The original fixture ignores HELLO_RESULT. It publishes but still returns 63001.
     (tmp_path/'unchanged.c').write_text(SOURCE)
-    command += (' && mv unchanged.c syscall.c && ! python3 run.py --edit 63004 --library ./libcomponent.so'
+    command += (' && mv unchanged.c syscall.c && ! python3 run.py --edit 63004'
                 ' && ebpfos list > /output/remaining.json')
     assert main([*args, '--command', command]) == 0
     assert json.loads(gzip.decompress((out/'vm/remaining.json.gz').read_bytes())) == []
@@ -244,6 +254,7 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
         assert data['publications'] == data['rollbacks'] == 1
         assert '--safe' in publish['argv']
         publication = json.loads(publish['stdout'])
+        assert publication['library'] == '/usr/share/ebpfos/libcomponent.so'
         assert rollback == publication['rollback'] == dict(publication=data['rolled_back'])
         saved = gzip.decompress((out/'vm'/data['output']/'scopes.json.gz').read_bytes())
         assert json.loads(saved)['observations'] == data['observations']

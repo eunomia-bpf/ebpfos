@@ -103,6 +103,11 @@ def test_publish_image_dry_run_checks_the_plan_on_the_host(tmp_path, capsys):
     custom = ['--bundle', str(bundle), 'vm', '--current-cli', '--publish-image', str(plan),
               '--dry-run', '--kernel-image']
     assert main([*custom, str(bundle/'native.bzImage')]) == 0
+    library = tmp_path/'libcomponent.so'
+    assert main([*custom, str(bundle/'native.bzImage'), '--library', str(library)]) == 1
+    assert str(library) in capsys.readouterr().err
+    library.touch()
+    assert main([*custom, str(bundle/'native.bzImage'), '--library', str(library)]) == 0
     assert main([*custom, str(bundle/'absent')]) == 1
     with pytest.raises(SystemExit):
         main([*custom, str(bundle/'native.bzImage'), '--image', 'native'])
