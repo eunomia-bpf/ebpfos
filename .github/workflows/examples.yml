@@ -42,7 +42,9 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install -e . -r requirements-test.txt
-      - name: Compile standalone examples, read catalogs and exercise CLI and MCP
+      - name: Compile standalone examples, read catalogs and exercise the installed CLI and MCP
+        env:
+          EBPFOS_TEST_CLI: ebpfos
         run: |
           . .venv/bin/activate
           make -f examples/Makefile -j"$(nproc)" smoke
@@ -55,4 +57,4 @@ jobs:
             --remap 'https://github.com/eunomia-bpf/ebpfos/blob/main/ file://${{ github.workspace }}/'
             CONTRIBUTING.md docs/getting-started.md docs/writing-a-component.md
             docs/scopes-and-rollback.md .github/pull_request_template.md
-            .github/ISSUE_TEMPLATE/bug_report.md examples/README.md examples/hello/README.md
+            .github/ISSUE_TEMPLATE/*.md examples/README.md examples/*/README.md
