@@ -1,12 +1,12 @@
 # TCP congestion control entry types
 
-Can the TCP subsystem establish the socket type needed by the original Reno and CUBIC callbacks? Does that entry type also authorize writes?
+Can the TCP subsystem establish the socket type needed by the original Reno and CUBIC callbacks? Does that entry type also authorize writes? Can the two Reno readers run during TCP recovery?
 
 ## Setup
 
 The experiment uses the prepared one-argument callbacks from the shared 04-isolation Native build, kernel `b3793db081bbe`, four virtual CPUs and 2048 MiB. It links each retained body into its own TCP slot. The subsystem supplies argument zero. The fixture adds no write permissions and requests no trusted retry.
 
-To repeat the callback loads from the project root, set `TREE` to the existing build tree and `OUT` to a fresh results directory. The prepared inputs must include the source provider index and the five object argument bitcode files. The expected store offsets and widths describe this build.
+To repeat the callback loads and loopback recovery from the project root, set `TREE` to the existing build tree and `OUT` to a fresh results directory. The prepared inputs must include the source provider index and the five object argument bitcode files. The expected store offsets and widths describe this build.
 
 ```sh
 .venv/bin/python -m pytest -q --guest --runtime-tree="$TREE" \
@@ -30,6 +30,20 @@ All five livepatch publications and all five livepatch callback loads verified. 
 
 In the paired boot, each TCP entry had one extra context load. The remaining instructions and relocations matched the ordinary bodies after accounting for this displacement and the exchange of registers 1 and 2 in the undo callback. None called a helper or another function.
 
+## Loopback recovery
+
+Job 4409 repeated all ten callback loads and ran a second guest with the two Reno readers in one TCP operations table. Both readers matched their individually loaded instructions byte for byte. TCP registration also requires a congestion avoidance method. The test supplies a single exit instruction in that slot, so this is a recovery experiment with no window growth. All three programs reported the safe policy, verified tier and JIT code.
+
+Each trial used a new pair of loopback sockets. Socket filters withheld the acknowledgment and kept retransmissions from reaching the peer. After the sender entered loss recovery the test removed both filters and the peer replied. The returned acknowledgment carried the original timestamp. An earlier run that withheld only acknowledgments invoked the threshold callback once and never invoked undo.
+
+| Connection | Threshold calls | Undo calls | Congestion window before / loss / after |
+| --- | ---: | ---: | --- |
+| Native Reno with timeout | 0 | 0 | 10 / 1 / 10 |
+| Test table without timeout | 0 | 0 | 10 / 10 / 10 |
+| Test table with timeout, three connections | 3 | 3 | 10 / 1 / 10 each |
+
+The table counts only the two loaded programs. In each timeout trial the slow-start threshold dropped from 2147483647 to 5 and returned to its initial value. After detach a new socket could no longer select the test algorithm. The [cumulative kernel counters](recovery.csv) give successive threshold times of 210, 190 and 150 ns and undo times of 70, 50 and 60 ns by subtraction.
+
 ## Limits
 
-The verifier obtained a typed TCP socket in all five slot loads. This resolved both Reno field reads. All three CUBIC callbacks reached shared-field write restrictions, including the initializer that published at the ordinary entry. These results do not justify transferring the TCP contract to arbitrary callers. The callbacks were never attached or executed, so the experiment establishes no live dispatch or latency result.
+The subsystem resolved the two Reno field reads. All three CUBIC slots reached shared-field write restrictions, including the initializer that published at the ordinary entry. These results do not justify transferring the TCP contract to arbitrary callers. Only the two recovery readers executed from the retained inputs. The three samples include accounting overhead and provide no speed comparison with native Reno.
