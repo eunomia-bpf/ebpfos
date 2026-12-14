@@ -180,6 +180,23 @@ the response annotation and per-step work classification.
 
 ## Static premises and their checks
 
+[`SafeFrames.lean`](SafeFrames.lean) covers the B2 profile with no resource
+transfers between frames. Each nested RCU reader and each reference has a
+separate token, even on the same object. The context check alone permits a
+declared transfer. `B2.balanced` requires identical entry and exit tokens for
+each function. Combined with the existing continuity check, it also rules
+out dropping a borrowed token and reacquiring it before return.
+
+Given a checked, admitted program, a typed machine at a verified location
+with matched frames and sound native effects, `B2.reached_frames` protects
+every suspended caller's tokens and gives a lower bound on the current
+depth of each resource kind. `B2.release_local` proves that an explicit
+release consumes a held token absent at frame entry and from every saved
+caller. `B2.return_exact` restores the exact entry tokens at every return,
+including the outermost one. Pairing operations must be represented by
+explicit primitives. Token assignment and the behavior inside opaque calls
+remain assumptions. Intentional ownership transfers are outside this profile.
+
 [`SafeCalls.lean`](SafeCalls.lean) uses the existing context machine for
 one fixed component and kernel. `Admitted` requires every call from a
 verified member to enter the exact verified local body or use a resident
