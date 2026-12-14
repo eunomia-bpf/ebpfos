@@ -10,11 +10,12 @@ import subprocess
 import pytest
 
 from runtime.tests.fixtures.safety_policy import (
-    build_fixtures, component_files, load_objects, profile_inputs, run_profiles,
+    build_fixtures, check_loop_progress, component_files, load_objects, loop_declarations,
+    profile_inputs, run_profiles,
 )
 from tests.toolchain import ROOT
 from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
-from tools.aot.elf import ELF, btf_dump, btf_types
+from tools.aot.elf import ELF, btf_dump
 from tools.kvm_guest import guest
 
 POINTER_READS = {
@@ -245,12 +246,7 @@ def check_loop(name, policy, row, log, *, component):
     # A plain livepatch load uses a single loop declaration, regardless of
     # its value. Components also have implicit progress under livepatch.
     progress = kind == 0 and policy == 'livepatch' and (component or tag in (1, 2))
-    rejected = kind == 0 and not progress
-    expected = ('0', '-22') if rejected else ('1', '0')
-    assert (row['loaded'], row['error']) == expected, (policy, name, row, log[-800:])
-    assert ('infinite loop detected' in log) == rejected, (policy, name, log[-800:])
-    assert ('kernel protocol loop state covered' in log) == progress, (policy, name, log[-800:])
-    assert ('relies on verifier option E;' in log) == progress, (policy, name, log[-800:])
+    check_loop_progress(row, log, bounded=kind != 0, progress=progress)
 
 
 def build_write_controls(tmp_path, includes, run):
@@ -293,18 +289,9 @@ def test_write_control_metadata(tmp_path):
                    for op, _, off, _ in struct.iter_unpack('<BBhi', code))
     for name, (kind, tag) in LOOPS.items():
         obj = sections(name)
-        types = btf_types(files[name+'.o'])
-        tags = []
-        for decl in types.values():
-            if decl['kind'] != 17 or not decl['name'].startswith('loop:'):
-                continue
-            target = types[decl['target']]
-            assert (target['kind'], target['name']) == (12, 'entry'), name
-            assert decl['payload'] == b'\xff' * 4, name
-            tags.append(decl['name'])
-        expected = [value for bit, value in [(1, 'loop:kernel_protocol'), (2, 'loop:unknown')]
+        expected = [('entry', value) for bit, value in [(1, 'loop:kernel_protocol'), (2, 'loop:unknown')]
                     if tag & bit]
-        assert sorted(tags) == expected, name
+        assert loop_declarations(files[name+'.o']) == expected, name
         assert obj['socket'] == bare[kind], name
 
 

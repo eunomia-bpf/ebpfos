@@ -105,6 +105,32 @@ def _record_commands(record):
     return run
 
 
+def loop_declarations(obj):
+    """Keep every loop tag and require attachment to a whole function."""
+    from tools.aot.elf import btf_types
+    from tools.eval.whole_image.subprograms import source_name
+
+    types = btf_types(obj)
+    tags = []
+    for tag in types.values():
+        if tag['kind'] != 17 or not tag['name'].startswith('loop:'):
+            continue
+        target = types[tag['target']]
+        assert target['kind'] == 12 and tag['payload'] == b'\xff' * 4, (obj, tag)
+        tags.append((source_name(target['name']), tag['name']))
+    return sorted(tags)
+
+
+def check_loop_progress(row, log, *, bounded, progress):
+    """Check both the verdict and the use of a protocol progress assumption."""
+    rejected = not bounded and not progress
+    expected = ('0', '-22') if rejected else ('1', '0')
+    assert (row['loaded'], row['error']) == expected, (row, log[-800:])
+    assert ('infinite loop detected' in log) == rejected, (row, log[-800:])
+    assert ('kernel protocol loop state covered' in log) == progress, (row, log[-800:])
+    assert ('relies on verifier option E;' in log) == progress, (row, log[-800:])
+
+
 def check_inode_argument(log, callee, *, nullable):
     """Follow the acquired inode through the last call in the verification trace."""
     # The earlier liveness dump also contains call instructions.
