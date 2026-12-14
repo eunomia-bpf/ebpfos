@@ -45,6 +45,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: false
+          # Keep the archived reporters, example links and host fixtures.
+          # The rest of these two directories contains historical run data.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/archive/
+            !/experiments/
+            /archive/tools/
+            /experiments/**/analysis.md
+            /experiments/**/config.json
+            /experiments/**/*.c
+            /experiments/**/*.ll
+            /experiments/**/*.py
       - name: Fetch the pinned kernel source
         run: git submodule update --init --depth 1 kernel
       - name: Install toolchain packages
