@@ -1,4 +1,4 @@
-"""Time the diagnostic pair in one guest and compare two retained runs."""
+"""Time the diagnostic pair in one guest or compare retained runs."""
 import argparse
 import csv
 import gzip
@@ -125,13 +125,29 @@ def comparison(run, baseline, labels=None):
     return report
 
 
+def reports(runs, baselines, labels):
+    """Keep the original table for one run and number each repeated comparison."""
+    if len(runs) == len(baselines) == 1:
+        return comparison(runs[0], baselines[0], labels)
+    if len(runs) == 1:
+        runs = runs * len(baselines)
+    elif len(baselines) == 1:
+        baselines = baselines * len(runs)
+    heading = 'Run' if baselines[0] is None else 'Comparison'
+    pairs = zip(runs, baselines, strict=True)
+    return '\n'.join(f'### {heading} {i}\n\n{comparison(run, base, labels)}'
+                     for i, (run, base) in enumerate(pairs, 1))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--image', type=Path)
-    source.add_argument('--replay', type=Path, help='print a report from a saved run without booting')
+    source.add_argument('--replay', type=Path, action='append',
+                        help='report a saved run without booting, repeat for more runs')
     parser.add_argument('--output', type=Path, help='fresh directory for an image run')
-    parser.add_argument('--baseline', type=Path, help='previous run directory')
+    parser.add_argument('--baseline', type=Path, action='append',
+                        help='previous run directory, repeat to compare in order')
     parser.add_argument('--labels', nargs=2, metavar=('BEFORE', 'AFTER'),
                         help='override the two comparison headings for this report')
     parser.add_argument('--prepare-only', action='store_true')
@@ -150,16 +166,21 @@ def main():
         args.labels = [label.strip() for label in args.labels]
         if any('|' in label or len(label.splitlines()) != 1 for label in args.labels):
             parser.error('use nonempty single-line headings without pipes')
-    baseline = read_run(args.baseline) if args.baseline else None
+    if args.replay and args.baseline:
+        counts = len(args.replay), len(args.baseline)
+        if min(counts) > 1 and counts[0] != counts[1]:
+            parser.error('repeat --replay and --baseline equally or supply a single run on one side')
+    baselines = [read_run(path) for path in args.baseline] if args.baseline else [None]
     if args.replay:
-        print(comparison(read_run(args.replay), baseline, args.labels), end='')
+        print(reports([read_run(path) for path in args.replay], baselines, args.labels), end='')
         return
     image = args.image.resolve(strict=True)
     out = args.output.resolve()
     if out.exists():
         parser.error(f'--output must be a fresh directory: {out}')
     config = dict(scope='cgroup', cpus=4, memory_mib=2048, rounds=ROUNDS, warmup=WARMUP, calls=CALLS)
-    check_config(config, baseline)
+    for baseline in baselines:
+        check_config(config, baseline)
     with tempfile.TemporaryDirectory(dir='/var/tmp') as scratch:
         work = Path(scratch)
         files = prepare(work)
@@ -182,7 +203,7 @@ LD_LIBRARY_PATH=/ /bench {ROUNDS+WARMUP} {CALLS} > /output/times.csv 2> /output/
 
     run = read_run(out)
     (out/'summary.json').write_text(json.dumps(run, indent=2)+'\n')
-    report = comparison(run, baseline, args.labels)
+    report = reports([run], baselines, args.labels)
     (out/'benchmark.md').write_text(report)
     print(report, end='')
 

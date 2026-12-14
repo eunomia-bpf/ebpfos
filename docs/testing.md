@@ -809,6 +809,20 @@ The checkout revision identifies the benchmark source. The command cannot
 infer the build revisions from a reused image path or a shared library.
 Replay uses the recorded values and accepts older runs without them.
 
+For repeated measurements, keep a separate directory for each boot. Pair
+the first baseline with the first candidate and the second with the second
+to see whether both comparisons changed in the same direction.
+
+```sh
+python3 -m tools.eval.pr_latency --baseline "$BASE1" --replay "$NEW1" \
+    --baseline "$BASE2" --replay "$NEW2"
+```
+
+Each pair gets its own table. A single baseline applies to all candidates,
+and a single candidate can be compared with several baselines. This also
+works with one live `--image` run. If both options repeat, their counts
+must match. Without a baseline, each `--replay` gets a separate report.
+
 To reproduce the table after replacing the image, keep both run directories
 and run the following command. It prints Markdown without starting a guest
 or changing either directory.
