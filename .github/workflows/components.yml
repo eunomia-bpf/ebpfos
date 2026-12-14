@@ -57,6 +57,8 @@ jobs:
             /experiments/**/config.json
             /experiments/**/*.c
             !/experiments/**/*.c/
+            /experiments/**/*.cpp
+            /experiments/**/*.S
             /experiments/**/*.ll
             /experiments/**/*.py
       - name: Fetch the pinned kernel source
