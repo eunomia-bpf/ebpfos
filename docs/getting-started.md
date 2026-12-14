@@ -36,6 +36,17 @@ Publication changes a running eBPFOS kernel. Run the publication commands
 inside that kernel as root, rather than on an arbitrary host kernel.
 Use a component built from the matching catalog and type information.
 
+For a single boot with the installed host command, run
+`ebpfos --bundle "$BUNDLE" vm --current-cli` from your component folder.
+This supplies the host's Python sources for `runtime`, `tools` and
+`elftools` together on a separate guest import path. The release's
+compiler, native library and BTF remain in use. An older library still
+cannot provide newer publication policies.
+
+Use `--kernel-image "$BZIMAGE"` in place of `--image` to boot a prebuilt
+kernel with that userspace. Supply matching build inputs and a compatible
+library before publishing. The kernel option alone does not replace them.
+
 Read [writing a component](writing-a-component.md) for preparation and
 [scopes and rollback](scopes-and-rollback.md) for selecting a test process.
 Start with one small component and a test command whose result you know.

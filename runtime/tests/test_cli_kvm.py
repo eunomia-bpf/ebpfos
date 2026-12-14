@@ -156,6 +156,30 @@ finally:
 '''
 
 
+@pytest.mark.guest
+def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
+    """Use the host command and ELF reader with the guest's bundled compiler."""
+    from runtime.cli import main
+
+    bundle = case_option(request, '--bundle', type=Path)
+    if not bundle:
+        pytest.skip('supply --bundle through --guest-config')
+    out = request.config.getoption('--guest-results').resolve()
+    args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--out', str(out)]
+    image = request.config.getoption('--kernel-image')
+    if image:
+        args.extend(['--kernel-image', str(image.resolve())])
+    for name in ('syscall.c', 'catalog.json'):
+        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    monkeypatch.chdir(tmp_path)
+    call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
+                arguments=dict(target='syscall.c:__x64_sys_getpgid', catalog='catalog.json')))
+    command = f"echo '{json.dumps(call)}' | ebpfos mcp && test -s syscall.component/version.o"
+    assert main([*args, '--command', command]) == 0
+    reply = json.loads(gzip.decompress((out/'vm/stdout.gz').read_bytes()))
+    assert reply['result']['structuredContent']['result']['id'] == 'function:__x64_sys_getpgid'
+
+
 def prepare(work):
     """Host preflight uses the shipped producer and installed console entry."""
     work.mkdir()
