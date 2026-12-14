@@ -300,7 +300,7 @@ def build(args):
         raise ValueError(f"{function} is outside the selected component {component['id']} in {catalog}")
 
     try:
-        destination.mkdir()
+        destination.mkdir(parents=True)
     except FileExistsError:
         # Another build can claim this name during catalog selection.
         raise ValueError(conflict) from None
@@ -449,7 +449,7 @@ TOOLS = {
                    component=('string', 'catalog component ID when selection is ambiguous'),
                    catalog=('string', 'catalog file or earlier build directory; defaults to bundle catalog'),
                    btf=('string', 'BTF of the target kernel; defaults to bundle BTF'),
-                   out=('string', 'new output directory'),
+                   out=('string', 'new output directory, including any missing parents'),
                    cflag=('array', 'extra clang flags')), ['target']),
     'publish': ('Publish one component. Pass the returned rollback object as the arguments to rollback.',
               dict(component=('string', 'component directory from component_build'),
@@ -652,7 +652,7 @@ def parser():
     command.add_argument('--component', help='catalog component ID when selection is ambiguous')
     command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
     command.add_argument('--btf', type=Path, help='target kernel BTF file, defaults to bundle BTF')
-    command.add_argument('--out', type=Path)
+    command.add_argument('--out', type=Path, help='new output directory, including any missing parents')
     command.add_argument('--clang', default='clang-18')
     command.add_argument('--opt', default='opt-18')
     command.add_argument('--cflag', action='append', default=[])
