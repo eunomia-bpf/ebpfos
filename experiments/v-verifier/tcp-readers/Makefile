@@ -4,6 +4,9 @@ here := $(dir $(lastword $(MAKEFILE_LIST)))
 lib := .build/toolchain/llvm-bpf
 includes := -I$(lib)/libbpf -I$(lib)/uapi -Ikernel/tools/lib -Ikernel/tools/include/uapi -I/usr/include/x86_64-linux-gnu
 backend := $(tree)/compiler/bpf-codegen
+symbols := $(tree)/compiler/census-unit
+ids := $(tree)/compiler/koperation-ids
+image := $(tree)/inputs/native.vmlinux
 unit := $(tree)/inputs/prepared/$(provider)
 inputs := $(unit)/object-arguments.bc
 bodies := $(body)
@@ -24,7 +27,7 @@ all: $(unit)/$(name).o $(if $(growth),$(lib)/bin/tcp-recovery)
 
 # Inline the retained bodies so the verifier follows the argument from the
 # subsystem context. Do not call the exported native functions as kfuncs.
-$(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callbacks.py $(backend)
+$(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callbacks.py $(backend) $(symbols) $(ids) $(image)
 	clang-18 -target bpf -O2 -g -fshort-wchar $(includes) -DSLOT=$(slot) -DREADER=$(body) -DRESULT=$(result) \
 		$(if $(second),'-DSECOND=$(second)') \
 		$(if $(undo),-DRECOVERY) $(if $(growth),-DGROWTH) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
@@ -33,7 +36,10 @@ $(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callback
 		$(foreach fn,$(bodies),-force-remove-attribute=$(fn):noinline -force-attribute=$(fn):alwaysinline) \
 		-internalize-public-api-list=reader_ops,read_socket,undo_window,grow_window,LICENSE \
 		$(@D)/$(name).bc -o $(@D)/$(name)-body.bc
+	$(symbols) --bindings $(@D)/$(name)-body.bc read_socket $(@D)/$(name)-symbols.tsv
+	$(ids) $(image) < $(@D)/$(name)-symbols.tsv > $(@D)/$(name)-bindings.csv
 	$(backend) -mtriple=bpf -mcpu=v4 -filetype=obj -stack-size-section \
+		--koperation-bindings=$(@D)/$(name)-bindings.csv \
 		--aot-pool-namespace=$(provider) --source-invariants $(@D)/$(name)-body.bc -o $@
 
 $(lib)/bin/tcp-recovery: $(here)recovery.c $(lib)/libbpf/libbpf.a $(here)Makefile
