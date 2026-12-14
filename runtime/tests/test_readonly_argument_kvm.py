@@ -25,8 +25,19 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
     loader=tmp_path/'loader'
     run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], record=output / 'commands.json', env=None, expected=0).stdout
     plugin=build('btf_type_pass.cpp',plugin=True);files={'loader':loader}
-    # A stored pointer's nominal target is enough for address observation;
-    # accessing that target still requires its complete source/native layout.
+    # The enclosing record keeps its inferred read interface even if a
+    # loaded pointer needs its own layout check. Never promote that input.
+    def check_profile(ir, nominal, label):
+        definition = next(line for line in ir.splitlines()
+                          if line.startswith('define ') and '@profile(' in line)
+        for attr in ('"ebpfos.typed.object"', '"ebpfos.inferred.read.object"'):
+            assert (attr in definition) == nominal, (label, definition)
+        tags = [line for line in ir.splitlines() if '!"btf_decl_tag"' in line]
+        if nominal:
+            assert len(tags) == 1 and '!"arg:untrusted"' in tags[0], (label, tags)
+        else:
+            assert not tags, (label, tags)
+
     fixture=tmp_path/'pointee.c'
     native='typedef unsigned long word; struct child { word value; }; struct middle { struct child *next; }; struct holder { struct middle *middle; word spare; }; word profile(const struct holder *p) { return p->middle->next ? p->middle->next->value : 0; }'
     fixture.write_text(native)
@@ -39,14 +50,14 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
         ('opaque','struct child;','',False,True),
         ('unused-layout','struct child { word extra,value; };','',False,True),
         ('matching-access','struct child { word value; };','',True,True),
-        ('changed-access','struct child { word extra,value; };','',True,False),
+        ('changed-access','struct child { word extra,value; };','',True,True),
         ('changed-owner','struct child;','word prefix;',False,False),
         ('indirect','struct child;','',False,True),
         ('call-target','struct child;','',False,False),
         ('phi','struct child;','',False,True),
         ('select','struct child;','',False,True),
-        ('joined-target','struct child;','',False,False),
-        ('joined-changed-access','struct child { word extra,value; };','',False,False)):
+        ('joined-target','struct child;','',False,True),
+        ('joined-changed-access','struct child { word extra,value; };','',False,True)):
         expression=('consumer(p)' if label=='indirect' else '((word (*)(void))p)()' if label=='call-target' else 'p->middle->next ? p->middle->next->value : 0' if access else 'p->middle->next != 0')
         declarations='extern word (*consumer)(const struct holder *); extern word consume_child(const struct child *); extern void observe(const struct child *),touch(void); extern word choose; extern struct child *other;'
         prefix_body=''
@@ -62,12 +73,11 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
         if label=='opaque':
             run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=ebpfos-btf-native-object-arguments,verify', original, '-o', typed], record=output / 'commands.json', env=dict(os.environ, EBPFOS_TYPE_BTF=str(tmp_path / 'pointee-incomplete.o')), expected=0).stdout
             incomplete=run(['llvm-dis-18', typed, '-o', '-'], record=output / 'commands.json', env=None, expected=0).stdout
-            assert '"ebpfos.typed.object"' not in next(line for line in incomplete.splitlines() if line.startswith('define ') and '@profile(' in line)
+            check_profile(incomplete, True, 'incomplete')
         run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=ebpfos-btf-native-object-arguments,verify', original, '-o', typed], record=output / 'commands.json', env=dict(os.environ, EBPFOS_TYPE_BTF=str(tmp_path / 'pointee-native.o')), expected=0).stdout
         run(['llvm-diff-18', original, typed], record=output / 'commands.json', env=None, expected=0).stdout
         ir=run(['llvm-dis-18', typed, '-o', '-'], record=output / 'commands.json', env=None, expected=0).stdout
-        definition=next(line for line in ir.splitlines() if line.startswith('define ') and '@profile(' in line)
-        assert ('"ebpfos.typed.object"' in definition)==nominal,(label,definition)
+        check_profile(ir, nominal, label)
         if label in ('phi','joined-target','joined-changed-access'):assert 'phi ptr' in ir,(label,ir)
         if label=='select':assert 'select i1' in ir and ', ptr ' in ir,(label,ir)
     # Adjacent scalar bitfields may be one LLVM load but several BTF members.
@@ -86,8 +96,7 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
         run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=ebpfos-btf-native-object-arguments,verify', original, '-o', typed], record=output / 'commands.json', env=dict(os.environ, EBPFOS_TYPE_BTF=str(tmp_path / 'bitfield-native.o')), expected=0).stdout
         run(['llvm-diff-18', original, typed], record=output / 'commands.json', env=None, expected=0).stdout
         ir=run(['llvm-dis-18', typed, '-o', '-'], record=output / 'commands.json', env=None, expected=0).stdout
-        definition=next(line for line in ir.splitlines() if line.startswith('define ') and '@profile(' in line)
-        assert ('"ebpfos.typed.object"' in definition)==nominal,(label,definition)
+        check_profile(ir, nominal, label)
         if label=='bitfield':
             description=next(line for line in ir.splitlines() if 'name: "flags"' in line and 'DW_TAG_member' in line)
             assert 'offset: 96' in description and 'extraData: i64 64' in description,description
