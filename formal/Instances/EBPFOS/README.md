@@ -246,12 +246,19 @@ not claims about a deployed plugin host or a KVM execution.
 ## Buffer contracts and shared field grants
 
 [`SafeFields.lean`](SafeFields.lean) checks each resolved call to a contracted
-target separately. `B3.reached_site` combines target resolution with the
-argument recorded at the current instruction. A nonnull empty span can
-satisfy a zero-byte demand. A second caller must still prove its own count,
-capacity, permissions and address bounds. `B3.forward_sound` composes
-checks when the base and count are unchanged and the callee receives only
-the declared permissions.
+target separately. Each call site supplies a buffer and an inclusive
+interval of possible byte counts. The lower bound must cover the body's
+minimum. The upper bound must fit both the available capacity and the
+declared scalar maximum. `B3.accepts_iff` proves that the endpoint checks
+succeed exactly when the bounds are ordered and every count in the
+interval meets the contract. A nonnull empty span can satisfy a zero-byte
+demand.
+
+`B3.reached_site` applies this result to a resolved call whenever its
+actual count lies in the interval at that instruction. Two calls to the
+same target can have different bounds and permissions. `B3.forward_sound`
+composes checks when the base and count are unchanged and the callee
+receives only the declared permissions.
 
 For a certified four-byte access, the body offset must fit the declared
 minimum length. `B3.load_frame` proves readability and unchanged memory.
