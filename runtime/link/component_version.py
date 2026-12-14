@@ -53,6 +53,10 @@ def _library(path=None):
     if policy is not None:
         policy.argtypes = [pointer, C.c_int]
         policy.restype = C.c_int
+    report = getattr(lib, 'rt_component_version_boundary_report', None)
+    if report is not None:
+        report.argtypes = [pointer]
+        report.restype = C.c_char_p
     for name in ('pin', 'unpin'):
         function = getattr(lib, 'rt_component_version_'+name)
         function.argtypes = [pointer, C.c_char_p]
@@ -396,6 +400,8 @@ class ComponentVersion:
                 setter = getattr(self.lib, 'rt_component_version_set_policy', None)
                 if setter is None:
                     raise ValueError('component library predates the safety-policy profiles')
+                if not hasattr(self.lib, 'rt_component_version_boundary_report'):
+                    raise ValueError('component library predates safe call boundary enforcement')
                 _check(setter(self.handle, 1))
             for binding in component.get('entry_bindings', []):
                 target = self.lib.rt_component_version_add_target
@@ -443,7 +449,12 @@ class ComponentVersion:
         if previous is not None:
             sharing = self.lib.rt_component_version_reuse_side_fields
             _check(sharing(self._open(), previous._open()))
-        _check(self.lib.rt_component_version_load(self._open(), _text(logs), _text(module)))
+        result = self.lib.rt_component_version_load(self._open(), _text(logs), _text(module))
+        if result == -errno.EACCES and hasattr(self.lib, 'rt_component_version_boundary_report'):
+            report = self.lib.rt_component_version_boundary_report(self.handle)
+            if report:
+                raise PermissionError(errno.EACCES, report.decode(errors='replace').rstrip())
+        _check(result)
         return self
 
     def pin(self, path):
