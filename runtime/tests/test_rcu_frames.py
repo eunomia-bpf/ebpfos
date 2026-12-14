@@ -15,6 +15,8 @@ UNBALANCED = 'safe policy: unbalanced RCU read lock on subprogram return'
 CASES = {
     'pair': ([], None),
     'nested': (['NESTED'], None),
+    'nested-pairs': (['NESTED', 'LOCAL_PAIR'], None),
+    'nested-replace': (['NESTED', 'LOCAL_PAIR', 'REPLACE'], INHERITED),
     'branch-pair': (['CONDITIONAL'], None),
     'take': (['TAKE'], INHERITED),
     'replace': (['REPLACE'], INHERITED),
@@ -23,6 +25,8 @@ CASES = {
     'leave': (['LEAVE'], UNBALANCED),
     'callback-pair': (['CALLBACK'], None),
     'callback-replace': (['CALLBACK', 'REPLACE'], INHERITED),
+    'callback-nested-pairs': (['CALLBACK', 'NESTED', 'LOCAL_PAIR'], None),
+    'callback-nested-replace': (['CALLBACK', 'NESTED', 'LOCAL_PAIR', 'REPLACE'], INHERITED),
 }
 
 
@@ -64,11 +68,18 @@ def test_rcu_frame_objects(rcu_frames):
                 expected = [unlock]
             elif 'LEAVE' in flags:
                 expected = [lock]
+            if 'LOCAL_PAIR' in flags:
+                expected = [lock, unlock] + expected
             assert calls == expected, (name, calls)
-            entry = elf.get_section_by_name('.relsyscall')
-            assert any(rel['r_info_type'] == (1 if 'CALLBACK' in flags else 10)
-                       and symbols.get_symbol(rel['r_info_sym'])['st_info']['type'] == 'STT_SECTION'
-                       for rel in entry.iter_relocations()), name
+            entry = [(rel['r_info_type'], symbols.get_symbol(rel['r_info_sym']))
+                     for rel in elf.get_section_by_name('.relsyscall').iter_relocations()]
+            kind = 1 if 'CALLBACK' in flags else 10
+            assert any(op == kind and sym['st_info']['type'] == 'STT_SECTION'
+                       for op, sym in entry), name
+            if 'NESTED' in flags:
+                targets = [sym.name or elf.get_section(sym['st_shndx']).name
+                           for _, sym in entry]
+                assert targets == [lock, lock, '.text', unlock, unlock], (name, targets)
 
 
 @pytest.mark.guest
