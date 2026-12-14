@@ -2,3 +2,4 @@
 # RUN: %compiler_case 'tools/componentizer/idioms/test_source_pointer_words.py'
 # RUN: %compiler_case 'tools/componentizer/idioms/test_incoming_address_copies.py'
 # RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_percpu_effects.cpp'))],check=True)"
+# RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_percpu_selection.cpp')),r'%t.btf'],check=True)"
