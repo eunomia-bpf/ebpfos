@@ -6,11 +6,27 @@ when a matching prebuilt bundle is unavailable.
 
 ## Choose an entry point
 
-Inspect your catalog with the committed interface:
+For a large catalog, start with a small page. Use `--summary` to get just
+the component `id` and `entry_points` for each match. Even a single complete
+row can include thousands of private members. Omit `--summary` to inspect
+the full records. Both forms return a JSON array in catalog order.
 
 ```sh
-ebpfos list --catalog catalog.json
+ebpfos list --catalog catalog.json.gz --summary --limit 10
+ebpfos list --catalog catalog.json.gz --summary --offset 10 --limit 10
+ebpfos list --catalog catalog.json.gz --entry kernel_function --limit 2
 ```
+
+`--entry` matches an exact entry point. The offset skips matching rows
+and the limit stops the scan as soon as the page is full. Each call reads
+from the beginning, so a late match or an absent name can still take a full
+scan. A single match on a limited page does not establish uniqueness.
+
+For MCP, pass `{"catalog":"catalog.json.gz","entry":"kernel_function","limit":2,"summary":true}`
+to `list`. Pass the chosen `id` as `component` to `component_build` with the
+same catalog. This lets the build stop at that ID. Without a limit, `list`
+returns all matching rows. These options apply only to catalogs, including
+saved build directories.
 
 Use an entry listed in that catalog. Preserve its C prototype and the
 contracts of functions and storage it shares with the rest of the kernel.
@@ -73,7 +89,11 @@ the bundle's BTF.
 
 In the matching guest, choose a scope with the [publication guide](scopes-and-rollback.md).
 Run your test both inside and outside the selection. Read the load output
-and the component's `verifier/` directory. Check behavior independently of
+and the entry logs in `verifier/<id>/` under the component directory.
+Use the `id` returned by `publish`. If loading fails, the CLI prints the
+attempt's log directory on stderr and MCP reports it in `structuredContent.log`.
+An early failure can leave that directory empty. Publishing the same build
+again or rolling it back leaves earlier logs in place. Check behavior independently of
 whether the load was accepted or the link was installed.
 
 If the guest already ships the matching library, omit `--library`.
