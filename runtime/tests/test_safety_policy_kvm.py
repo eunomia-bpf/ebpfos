@@ -71,13 +71,14 @@ LOOPS = {
 def check_write_grants(tmp_path, image, output, files, includes, run):
     # Same image, same tagged object, with a boot-only grant in a load-only guest.
     controls = build_write_controls(tmp_path, includes, run)
-    controls.update({name: files[name] for name in ('driver', 'b3_allowlisted_write.o',
-                                                   'b3_plain_write.o')})
-    shared = ['walked', *LOOPS]
-    safe = ['b3_allowlisted_write', 'b3_plain_write', 'other-owner', *shared]
+    writes = ['b3_wrong_field', 'b3_allowlisted_write', 'b3_plain_write']
+    controls['driver'] = files['driver']
+    for name in writes:
+        controls[name+'.o'] = files[name+'.o']
+    names = [*writes, 'other-owner', 'walked', *LOOPS]
+    objects = ' '.join(f'/{name}.o' for name in names)
     launch = 'set -e\n'
-    for policy, flag, names in [('safe', '--safe', safe), ('livepatch', '', shared)]:
-        objects = ' '.join(f'/{name}.o' for name in names)
+    for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
         launch += f'/driver {flag} {objects} > /output/{policy}.csv 2> /output/{policy}.log\n'
         for index, name in enumerate(names):
             launch += f'mv /output/control-{index}.verifier /output/{policy}-{name}.verifier\n'
@@ -101,14 +102,17 @@ def check_operator_loads(directory, *, granted):
             for name, error in errors.items()]
 
     assert read('launch.rc').strip() == '0', read('safe.log')
-    check_rows('safe', {
+    # A tgid request for a pid store fails even when the operator grants pid.
+    safe = {
+        'b3_wrong_field': -13,
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
         'other-owner': -13, 'walked': -13, 'protocol': -22, 'plain': -22,
         'bounded-tagged': 0, 'bounded': 0,
-    })
-    check_rows('livepatch', dict.fromkeys(['walked', *LOOPS], 0))
+    }
+    check_rows('safe', safe)
+    check_rows('livepatch', dict.fromkeys(safe, 0))
     assert 'untrusted_ptr_' in read('safe-walked.verifier')
-    denied = ['b3_plain_write', 'other-owner', 'walked']
+    denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
         denied.append('b3_allowlisted_write')
     for name in denied:
@@ -317,7 +321,8 @@ def test_safety_policy_profiles(request, tmp_path):
     The livepatch profile keeps every existing verdict unchanged.
     """
     image, output, run = profile_inputs(request, 'safety-policy')
-    files, includes = build_fixtures(tmp_path, run, CASES)
+    inputs = CASES | {'b3_wrong_field': REGRESSIONS['b3_wrong_field']}
+    files, includes = build_fixtures(tmp_path, run, inputs)
     safe_verdicts = run_profiles(tmp_path, image, output, files, CASES)['safe']
     # Separate boots vary the granted field for the same tagged object.
     check_write_grants(tmp_path, image, output, files, includes, run)
