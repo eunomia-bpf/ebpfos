@@ -47,11 +47,17 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
         run_case.main(['--config', str(settings), row['path']])
     assert execute.call_args.args[0] == row['path']
     assert execute.call_args.args[1][0] == '--supplied-from-config'
+    dependencies = tmp_path / 'host packages'
+    dependencies.mkdir()
+    (dependencies / 'compiler_case_dependency.py').touch()
+    monkeypatch.setenv('PYTHONPATH', os.path.relpath(dependencies))
     for configured in (str(settings), None):
         with patch('tools.toolchain.path', return_value=tmp_path/'existing-tool'):
             # Keep the placeholder tool paths out of the shared suite cache.
             _, suite = compiler_suite.__wrapped__(configured)
         config = suite.config
+        subprocess.run([sys.executable, '-c', 'import compiler_case_dependency'],
+                       cwd=config.test_exec_root, env=config.environment, check=True)
         command, = applySubstitutions(['%compiler_case '+shlex.quote(row['path'])], config.substitutions)
         expected = [sys.executable, '-m', 'tests.compiler.run_case']
         if configured:
