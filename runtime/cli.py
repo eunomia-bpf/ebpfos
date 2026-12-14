@@ -440,6 +440,8 @@ def rollback(args):
         output(dict(rolled_back=record['id']))
 
 
+CATALOG_HELP = 'catalog file, saved full list page or previous component build directory'
+
 # Run each subcommand in a child so compiler output stays off the protocol stream.
 TOOLS = {
     'fetch': ('Download the release bundle to --bundle and check member sizes.',
@@ -447,7 +449,7 @@ TOOLS = {
     'component_build': ('Build one component version from file.c:function against the bundle.',
               dict(target=('string', 'existing file.c:function'),
                    component=('string', 'catalog component ID when selection is ambiguous'),
-                   catalog=('string', 'catalog file or earlier build directory; defaults to bundle catalog'),
+                   catalog=('string', CATALOG_HELP + ' (defaults to bundle catalog)'),
                    btf=('string', 'BTF of the target kernel; defaults to bundle BTF'),
                    out=('string', 'new output directory, including any missing parents'),
                    cflag=('array', 'extra clang flags')), ['target']),
@@ -462,7 +464,7 @@ TOOLS = {
               ['component', 'scope']),
     'list': ('List live publications with their kernel links, or the components of a catalog.',
               dict(publication=('string', 'only this publication ID, as returned in the rollback object'),
-                   catalog=('string', 'catalog file or earlier build directory to list instead of publications'),
+                   catalog=('string', CATALOG_HELP + ' to list instead of publications'),
                    entry=('string', 'exact catalog entry point to match'),
                    summary=('boolean', 'return only component IDs and entry points for catalog rows'),
                    offset=('integer', 'number of matching catalog rows to skip'),
@@ -650,7 +652,7 @@ def parser():
     command = commands.add_parser('component').add_subparsers(dest='action', required=True).add_parser('build')
     command.add_argument('target', metavar='file.c:function')
     command.add_argument('--component', help='catalog component ID when selection is ambiguous')
-    command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
+    command.add_argument('--catalog', type=Path, help=CATALOG_HELP)
     command.add_argument('--btf', type=Path, help='target kernel BTF file, defaults to bundle BTF')
     command.add_argument('--out', type=Path, help='new output directory, including any missing parents')
     command.add_argument('--clang', default='clang-18')
@@ -679,7 +681,7 @@ def parser():
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
     selection = command.add_mutually_exclusive_group()
     selection.add_argument('--publication', help='only show the link with this publication ID')
-    selection.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
+    selection.add_argument('--catalog', type=Path, help=CATALOG_HELP)
     command.add_argument('--entry', help='only catalog rows with this exact entry point')
     command.add_argument('--summary', action='store_true', help='show only catalog IDs and entry points')
     command.add_argument('--offset', type=int, help='skip this many matching catalog rows')

@@ -83,28 +83,35 @@ def iter_components(path):
                 else:
                     buffer = buffer[end:]
                     return item
-        token('{')
-        while True:
-            name = value()
-            token(':')
-            if name == 'components':
-                token('[')
+        # A saved list page contains the component array directly.
+        whitespace()
+        page = buffer.startswith('[')
+        if not page:
+            token('{')
+            while True:
+                name = value()
+                token(':')
+                if name == 'components':
+                    break
+                value()
                 whitespace()
-                if buffer.startswith(']'):
-                    return
-                while True:
-                    item = value()
-                    if not isinstance(item, dict):
-                        raise ValueError('catalog component must be an object')
-                    yield item
-                    whitespace()
-                    if buffer.startswith(']'):
-                        return
-                    token(',')
-            value()
+                if buffer.startswith('}'):
+                    raise ValueError('catalog has no components')
+                token(',')
+        token('[')
+        whitespace()
+        if buffer.startswith(']'):
+            return
+        while True:
+            item = value()
+            if not isinstance(item, dict):
+                raise ValueError('catalog component must be an object')
+            if page and not {'id', 'members', 'entry_points'} <= item.keys():
+                raise ValueError('save full rows with ebpfos list --catalog without --summary')
+            yield item
             whitespace()
-            if buffer.startswith('}'):
-                raise ValueError('catalog has no components')
+            if buffer.startswith(']'):
+                return
             token(',')
 
 
