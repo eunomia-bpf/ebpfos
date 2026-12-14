@@ -4,7 +4,6 @@ import errno
 import gzip
 import io
 import json
-import subprocess
 from pathlib import Path
 
 from runtime.tests.fixtures.asmjit import make_records
@@ -13,15 +12,19 @@ from tools.kvm_guest import guest
 from tools.common import run_logged
 
 
-def build_driver(tmp_path, run):
-    library = libbpf()
+def _fixture_includes(library):
     # bpf_helpers.h includes the bpf_helper_defs.h that the libbpf build
     # generates next to the archive; a fresh kernel checkout has none.
-    includes = ['-I'+str(library.parent), '-I'+str(library.parent.parent/'uapi'),
-                '-I'+str(ROOT/'kernel/tools/lib'),
-                '-I'+str(ROOT/'kernel/tools/include/uapi'),
-                '-I'+str(ROOT/'kernel/include/uapi'),
-                '-I/usr/include/x86_64-linux-gnu']
+    return ['-I'+str(library.parent), '-I'+str(library.parent.parent/'uapi'),
+            '-I'+str(ROOT/'kernel/tools/lib'),
+            '-I'+str(ROOT/'kernel/tools/include/uapi'),
+            '-I'+str(ROOT/'kernel/include/uapi'),
+            '-I/usr/include/x86_64-linux-gnu']
+
+
+def build_driver(tmp_path, run):
+    library = libbpf()
+    includes = _fixture_includes(library)
     driver = tmp_path/'driver'
     run(['cc', '-O2', '-static', *includes, ROOT/'runtime/tests/native_call_check.c',
          library, '-lelf', '-lz', '-lzstd', '-o', driver])
@@ -52,25 +55,34 @@ def profile_inputs(request, directory):
     assert image and output
     output = output/directory
     output.mkdir(parents=True, exist_ok=True)
+    return image, output, _record_commands(output/'commands.json')
+
+
+def _record_commands(record):
     commands = []
 
     def run(argv):
         result = run_logged(argv, check=False, newline='\n', commands=commands,
-                            record=output/'commands.json', record_output=True, text=True)
+                            record=record, record_output=True, text=True)
         assert result.returncode == 0, commands[-1]
 
-    return image, output, run
+    return run
 
 
-def build_contract_objects(work, source, cases):
-    includes = ['-I'+str(libbpf().parent), '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/tools/include/uapi'),
-                '-I/usr/include/x86_64-linux-gnu']
+def build_contract_objects(tmp_path_factory, pytestconfig, directory, source, cases):
+    work = tmp_path_factory.mktemp(directory)
+    # Module fixtures compile before the guest driver is built. Keep a separate
+    # record so a failed compile survives even when the guest never starts.
+    results = pytestconfig.getoption('--guest-results')
+    output = results/directory if results else work
+    output.mkdir(parents=True, exist_ok=True)
+    run = _record_commands(output/'objects.json')
+    includes = _fixture_includes(libbpf())
     files = {}
-    for name, (defines, _) in cases.items():
+    for name, (defines, *_) in cases.items():
         obj = work/f'{name}.o'
-        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
-                        *['-D'+flag for flag in defines], '-c', ROOT/'runtime/tests'/source,
-                        '-o', obj], check=True)
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
+             *['-D'+flag for flag in defines], '-c', ROOT/'runtime/tests'/source, '-o', obj])
         files[obj.name] = obj
     return files
 

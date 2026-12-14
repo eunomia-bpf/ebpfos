@@ -1,5 +1,6 @@
 """Safety-policy profile plumbing: flag application on the open path."""
 import errno
+import json
 from pathlib import Path
 import subprocess
 
@@ -81,6 +82,18 @@ def test_set_policy_rejects_invalid_values(artifacts):
         assert setter(version.handle, 7) == -errno.EINVAL
         assert setter(version.handle, 1) == 0
         assert setter(version.handle, 0) == 0
+
+
+def test_contract_compile_failure_is_recorded(tmp_path, tmp_path_factory, pytestconfig, monkeypatch):
+    from runtime.tests.fixtures.safety_policy import build_contract_objects
+
+    monkeypatch.setattr(pytestconfig.option, 'guest_results', tmp_path)
+    source = 'missing-contract-fixture.bpf.c'
+    with pytest.raises(AssertionError):
+        build_contract_objects(tmp_path_factory, pytestconfig, 'failed', source, {'missing': ([], None)})
+    record, = json.loads((tmp_path/'failed/objects.json').read_text())
+    assert record['rc'] != 0 and source in record['stderr']
+    assert str(ROOT/'runtime/tests'/source) in record['argv']
 
 
 def test_policy_fixture_controls(tmp_path):
