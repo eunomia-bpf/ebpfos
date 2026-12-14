@@ -1,20 +1,26 @@
 """Load field callbacks and resolved providers under both admission policies."""
+import struct
+
 import pytest
 from elftools.elf.elffile import ELFFile
 
 from runtime.tests.fixtures.safety_policy import build_contract_objects, run_contracts
 
 POINTER = 'safe policy: incompatible native pointer arg#0'
+SOURCE = 'safe policy: incompatible native pointer arg#1'
 FIELD = 'safe policy: func#0 insn {index} verified -> unverified: <indirect>'
 CASES = {
     'field': ([], FIELD),
     'unguarded': (['UNGUARDED'], FIELD),
     'null': (['NULL_DATA'], FIELD),
     'wrong-type': (['WRONG_TYPE'], FIELD),
-    'read-source': (['PROVIDER', 'READ_SOURCE'], None),
-    'indirect-read-source': (['PROVIDER', 'READ_SOURCE', 'INDIRECT'], None),
 }
 for route, flags in [('direct', ['PROVIDER']), ('indirect', ['PROVIDER', 'INDIRECT'])]:
+    prefix = '' if route == 'direct' else 'indirect-'
+    for label, extra in [('read-source', []), ('read-suffix', ['INTERIOR'])]:
+        source = flags + ['READ_SOURCE'] + extra
+        CASES[prefix + label] = (source, None)
+        CASES[prefix + label + '-long'] = (source + ['OVER'], SOURCE)
     for label, extra, reason in [
         ('exact', [], None), ('empty', ['EMPTY'], None), ('null', ['NULL_DATA'], POINTER),
         ('long', ['OVER'], POINTER), ('readonly', ['READONLY'], POINTER),
@@ -33,7 +39,8 @@ def typed_cases(typed_calls):
     for name, (flags, reason) in CASES.items():
         with typed_calls[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
-            ops = elf.get_section_by_name('syscall').data()[::8]
+            code = elf.get_section_by_name('syscall').data()
+            ops = code[::8]
             field = 'PROVIDER' not in flags
             indirect = field or 'INDIRECT' in flags
             assert ops.count(0x8d) == int(indirect), name
@@ -52,6 +59,15 @@ def typed_cases(typed_calls):
                 assert ('data', 1) in relocations, (name, relocations)
                 data, = symbols.get_symbol_by_name('data')
                 assert data['st_shndx'] == elf.get_section_index('.rodata'), name
+            if 'READ_SOURCE' in flags:
+                assert data['st_size'] == elf.get_section_by_name('.rodata')['sh_size'] == 8
+                offset = 4 if 'INTERIOR' in flags else 0
+                # The suffix moves the source in R2, independently of the count in R3.
+                insns = list(struct.iter_unpack('<BBhi', code))
+                adds = [imm for op, reg, _, imm in insns if op == 0x07 and reg == 2]
+                assert adds == ([offset] if offset else []), name
+                lengths = [imm for op, reg, _, imm in insns if op in (0xb4, 0xb7) and reg == 3]
+                assert lengths == [8 - offset + int('OVER' in flags)], (name, lengths)
     return cases
 
 
@@ -76,7 +92,11 @@ def test_typed_calls(request, tmp_path, typed_calls):
         if 'READ_SOURCE' in flags:
             assert any('R2=map_value(' in line and '.rodata' in line
                        for line in log.splitlines()), (name, log[-1200:])
-        if 'OVER' in flags:
+            if reason:
+                offset = 4 if 'INTERIOR' in flags else 0
+                detail = f'invalid access to map value, value_size=8 off={offset} size={9 - offset}'
+                assert row['error'] == '-13' and detail in log, (name, row, log[-1200:])
+        elif 'OVER' in flags:
             assert row['error'] == '-22' and 'invalid read from stack' in log, (name, row, log[-1200:])
         elif reason:
             assert row['error'] == '-13', (name, row, log[-1200:])
