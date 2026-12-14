@@ -5,6 +5,7 @@ import pytest
 from elftools.elf.elffile import ELFFile
 
 from runtime.tests.fixtures.safety_policy import build_contract_objects, run_contracts
+from tools.aot.elf import btf_extensions
 
 # Context argument, instruction displacement, byte width, safe verdict.
 CASES = {
@@ -36,6 +37,16 @@ def test_entry_bound_objects(entry_bounds):
             insns = list(struct.iter_unpack('<BBhi', code))
             loads = [(op, off) for op, _, off, _ in insns if op in (0x61, 0x79)]
             assert loads == [(0x79, arg * 8), (0x79 if width == 8 else 0x61, offset)], name
+            if name == 'tcp':
+                # The local snd_cwnd placeholder is at zero. Require a field
+                # offset relocation on its load before testing the kernel type.
+                ext = btf_extensions(elf.get_section_by_name('.BTF.ext').data(),
+                                     elf.get_section_by_name('.BTF').data())
+                (pos, _, access, kind), = [record for label, section, records in ext
+                                           if label == 'core' and section == b'struct_ops'.hex()
+                                           for record in records]
+                assert pos % 8 == 0 and insns[pos // 8][0] == 0x61
+                assert (access, kind) == (b'0:0'.hex(), 0)
             if name == 'interior':
                 assert any(op == 0x07 and imm == 8 for op, _, _, imm in insns)
 
@@ -47,6 +58,10 @@ def test_entry_bounds(request, tmp_path, entry_bounds):
     for policy, records in profiles.items():
         for name, (row, log) in records.items():
             assert 'entry_bounds' in log, (policy, name, log[-1200:])
-            assert ('tcp_sock' if name == 'tcp' else 'ack_sample') in log, (policy, name, log[-1200:])
+            arg = CASES[name][0]
+            source, target = ('sock', 'tcp_sock') if name == 'tcp' else ('ack_sample', 'ack_sample')
+            assert any(line.startswith(f"func 'pkts_acked' arg{arg} has btf_id ") and
+                       line.endswith(f"type STRUCT '{source}'") for line in log.splitlines()), log[-1200:]
+            assert f'=trusted_ptr_{target}(' in log, (policy, name, log[-1200:])
             if policy == 'safe' and CONTRACTS[name][1]:
                 assert row['error'] == '-13', (name, row, log[-1200:])
