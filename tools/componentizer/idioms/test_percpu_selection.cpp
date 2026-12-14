@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "percpu_sources.h"
+#include "percpu_instance_expression.h"
 #include "llvm/IR/Verifier.h"
 #include <cstdio>
 using namespace llvm;
@@ -69,5 +70,38 @@ int main() {
     expect(!module.getGlobalVariable("__ebpfos_percpu_state"));
     expect(!verifyModule(module,&errs()));
   }
+  // Separate predecessors extend the same signed index after code motion.
+  // A different index or an arbitrary wide value must retain its own edge.
+  LLVMContext context;Module module("joined CPU index",context);
+  auto *word=Type::getInt32Ty(context),*wide=Type::getInt64Ty(context);
+  auto *array=ArrayType::get(wide,8);
+  auto *table=new GlobalVariable(module,array,false,GlobalValue::ExternalLinkage,
+      nullptr,"__per_cpu_offset");
+  auto *function=Function::Create(FunctionType::get(wide,{word,word,wide},false),
+      GlobalValue::ExternalLinkage,"offset",module);
+  IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
+  auto *left=BasicBlock::Create(context,"left",function);
+  auto *right=BasicBlock::Create(context,"right",function);
+  auto *join=BasicBlock::Create(context,"join",function);
+  auto *cpu=function->getArg(0);
+  builder.CreateCondBr(builder.CreateIsNull(cpu),left,right);
+  builder.SetInsertPoint(left);
+  auto *a=builder.CreateSExt(cpu,wide);
+  builder.CreateBr(join);
+  builder.SetInsertPoint(right);
+  auto *b=builder.CreateSExt(cpu,wide);
+  auto *other=builder.CreateSExt(function->getArg(1),wide);
+  builder.CreateBr(join);
+  builder.SetInsertPoint(join);
+  auto *index=builder.CreatePHI(wide,2);
+  index->addIncoming(a,left);index->addIncoming(b,right);
+  auto *offset=builder.CreateLoad(wide,builder.CreateGEP(array,table,{builder.getInt32(0),index}));
+  builder.CreateRet(offset);
+  expect(ebpfos::cpuOffsetLoadIndex(offset,table)==cpu);
+  index->setIncomingValue(1,other);
+  expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  index->setIncomingValue(1,function->getArg(2));
+  expect(!ebpfos::cpuOffsetLoadIndex(offset,table));
+  expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
 }
