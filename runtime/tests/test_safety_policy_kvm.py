@@ -9,10 +9,12 @@ import subprocess
 
 import pytest
 
-from runtime.tests.fixtures.safety_policy import build_fixtures, component_files, profile_inputs, run_profiles
+from runtime.tests.fixtures.safety_policy import (
+    build_fixtures, component_files, load_objects, profile_inputs, run_profiles,
+)
 from tests.toolchain import ROOT
 from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
-from tools.aot.elf import ELF, btf_dump
+from tools.aot.elf import ELF, btf_dump, btf_types
 from tools.kvm_guest import guest
 
 POINTER_READS = {
@@ -97,8 +99,6 @@ def test_safety_policy_regressions(request, tmp_path):
 
 
 def check_pointer_reads(tmp_path, image, output, files, logs):
-    from runtime.tests.fixtures.safety_policy import load_objects
-
     # Reuse the exact same objects without the component flag. The source
     # annotation must have no effect on either ordinary load policy.
     ordinary = load_objects(tmp_path, image, output, files, POINTER_READS,
@@ -161,6 +161,16 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
     writes = {name: files[name+'.o'] for name in
               ('b3_wrong_field', 'b3_allowlisted_write', 'b3_plain_write')}
     controls['driver'] = files['driver']
+    # Without a boot grant, vary only the component flag on these objects.
+    for label, component in [('loop-plain', False), ('loop-component', True)]:
+        profiles = load_objects(tmp_path, image, output, controls, LOOPS, label,
+                                component=component)
+        with gzip.open(output/label/'cmdline.gz', 'rt') as stream:
+            assert not any(a.startswith('ebpfos_safe_writes=') for a in stream.read().split())
+        for policy, records in profiles.items():
+            for name, (row, log) in records.items():
+                check_loop(name, policy, row, log, component=component)
+
     controls.update({name+'.o': path for name, path in writes.items()})
     names = [*writes, 'other-owner', 'walked', *LOOPS]
     objects = ' '.join(f'/{name}.o' for name in names)
@@ -201,21 +211,26 @@ def check_operator_loads(directory, names, *, granted):
     def read(name):
         return gzip.decompress((directory/(name+'.gz')).read_bytes()).decode()
 
-    def check_rows(policy, errors):
-        rows = csv.DictReader(io.StringIO(read(policy+'.csv')))
-        assert [(r['object'], r['loaded'], r['error'], r['runs']) for r in rows] == [
-            (f'/{name}.o', '0' if error else '1', str(error), '0')
-            for name, error in errors.items()]
+    def check_rows(policy):
+        rows = list(csv.DictReader(io.StringIO(read(policy+'.csv'))))
+        assert [r['object'] for r in rows] == [f'/{name}.o' for name in names]
+        assert all(r['runs'] == '0' for r in rows)
+        for name, row in zip(names, rows, strict=True):
+            if name in LOOPS:
+                check_loop(name, policy, row, read(f'{policy}-{name}.verifier'), component=True)
+            else:
+                error = safe_errors[name] if policy == 'safe' else 0
+                assert (row['loaded'], row['error']) == ('0' if error else '1', str(error)), row
 
     assert read('launch.rc').strip() == '0', read('safe.log')
     # A tgid request for a pid store fails even when the operator grants pid.
-    check_rows('safe', {
+    safe_errors = {
         'b3_wrong_field': -13,
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
         'other-owner': -13, 'walked': -13,
-        **{name: -22 if kind == 0 else 0 for name, (kind, _) in LOOPS.items()},
-    })
-    check_rows('livepatch', dict.fromkeys(names, 0))
+    }
+    check_rows('safe')
+    check_rows('livepatch')
     assert 'untrusted_ptr_' in read('safe-walked.verifier')
     denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
@@ -223,13 +238,19 @@ def check_operator_loads(directory, names, *, granted):
     for name in denied:
         log = read(f'safe-{name}.verifier')
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
-    for name, (kind, _) in LOOPS.items():
-        safe = read(f'safe-{name}.verifier')
-        livepatch = read(f'livepatch-{name}.verifier')
-        assert 'kernel protocol loop state covered' not in safe, name
-        if kind == 0:
-            assert 'infinite loop detected' in safe, name
-            assert 'kernel protocol loop state covered' in livepatch, name
+
+
+def check_loop(name, policy, row, log, *, component):
+    kind, tag = LOOPS[name]
+    # A plain livepatch load uses a single loop declaration, regardless of
+    # its value. Components also have implicit progress under livepatch.
+    progress = kind == 0 and policy == 'livepatch' and (component or tag in (1, 2))
+    rejected = kind == 0 and not progress
+    expected = ('0', '-22') if rejected else ('1', '0')
+    assert (row['loaded'], row['error']) == expected, (policy, name, row, log[-800:])
+    assert ('infinite loop detected' in log) == rejected, (policy, name, log[-800:])
+    assert ('kernel protocol loop state covered' in log) == progress, (policy, name, log[-800:])
+    assert ('relies on verifier option E;' in log) == progress, (policy, name, log[-800:])
 
 
 def build_write_controls(tmp_path, includes, run):
@@ -272,8 +293,18 @@ def test_write_control_metadata(tmp_path):
                    for op, _, off, _ in struct.iter_unpack('<BBhi', code))
     for name, (kind, tag) in LOOPS.items():
         obj = sections(name)
-        assert (b'loop:kernel_protocol\0' in obj['.BTF']) == (tag in (1, 3)), name
-        assert (b'loop:unknown\0' in obj['.BTF']) == (tag in (2, 3)), name
+        types = btf_types(files[name+'.o'])
+        tags = []
+        for decl in types.values():
+            if decl['kind'] != 17 or not decl['name'].startswith('loop:'):
+                continue
+            target = types[decl['target']]
+            assert (target['kind'], target['name']) == (12, 'entry'), name
+            assert decl['payload'] == b'\xff' * 4, name
+            tags.append(decl['name'])
+        expected = [value for bit, value in [(1, 'loop:kernel_protocol'), (2, 'loop:unknown')]
+                    if tag & bit]
+        assert sorted(tags) == expected, name
         assert obj['socket'] == bare[kind], name
 
 
