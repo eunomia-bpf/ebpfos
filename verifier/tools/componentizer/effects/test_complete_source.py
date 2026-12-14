@@ -6,6 +6,7 @@ import gzip
 import json
 import shlex
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -47,6 +48,9 @@ unsigned long stable(struct state *s, unsigned long x) { return s->other + x; }
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--reader', type=Path, required=True)
+    p.add_argument('--cache-root', type=Path)
+    p.add_argument('--kernel-build', type=Path, default=ROOT/'.build/kernel-x86_64')
     p.add_argument('--work', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
@@ -63,8 +67,10 @@ def main():
         assert result.returncode == expected, (label, result.returncode, result.stderr[-3000:])
         return result
 
-    reader = work/'source-effects'
-    command('build', ['python3', str(ROOT / 'tools/compiler.py'), 'effects', 'build', reader])
+    reader = a.reader.resolve()
+    compare = [sys.executable, '-m', 'verifier.runtime.link.compatibility', '--reader', reader]
+    if a.cache_root is not None:
+        compare.extend(['--cache-root', a.cache_root.resolve()])
     command('clang-identity', ['clang-18', '--version'])
     command('llvm-identity', ['llvm-config-18', '--version'])
     cases = {
@@ -100,9 +106,9 @@ def main():
         command(name+'-compile', ['clang-18', '-O1', '-g', '-fno-inline', '-fno-discard-value-names',
                 '-emit-llvm', '-c', path, '-o', work/(name+'.bc')])
         destination = out/name
-        command(name+'-compare', ['python3', ROOT/'tools/rt.py', 'compatibility',
+        command(name+'-compare', [*compare,
                 '--old', work/'unchanged.bc', '--new', work/(name+'.bc'),
-                '--reader', reader, '--function', 'entry', '--function', 'stable',
+                '--function', 'entry', '--function', 'stable',
                 '--out', destination], expected=0 if expected else 1)
         receipt = json.loads((destination/'comparison.json').read_text())
         assert receipt['allowed'] == expected
@@ -115,15 +121,15 @@ def main():
                          reason=by_name['entry']['reason'], kind='host_control'))
         # Unknown effects must also refuse comparison with the identical unknown.
         if by_name['entry']['reason'] == 'unresolved_source_effects':
-            command(name+'-self', ['python3', ROOT/'tools/rt.py', 'compatibility',
+            command(name+'-self', [*compare,
                     '--old', work/(name+'.bc'), '--new', work/(name+'.bc'),
-                    '--reader', reader, '--function', 'entry', '--out', out/(name+'-self')], expected=1)
+                    '--function', 'entry', '--out', out/(name+'-self')], expected=1)
             rows.append(dict(case=name+'-self', expected=0, actual=0, exports=1,
                              changed_paths=0, reason='unresolved_source_effects', kind='host_control'))
         elif name in ('dynamic-field', 'compiler-barrier'):
-            command(name+'-self', ['python3', ROOT/'tools/rt.py', 'compatibility',
+            command(name+'-self', [*compare,
                     '--old', work/(name+'.bc'), '--new', work/(name+'.bc'),
-                    '--reader', reader, '--function', 'entry', '--out', out/(name+'-self')])
+                    '--function', 'entry', '--out', out/(name+'-self')])
             own = json.loads((out/(name+'-self')/'comparison.json').read_text())
             assert own['allowed']
             rows.append(dict(case=name+'-self', expected=1, actual=1, exports=1,
@@ -145,8 +151,8 @@ unsigned long entry(struct state *s, unsigned long x) {
         (out/('aggregate-'+label+'.c.gz')).write_bytes(gzip.compress(source.encode()))
         command('aggregate-'+label+'-compile', ['clang-18', '-O1', '-g', '-fno-inline',
                 '-emit-llvm', '-c', path, '-o', work/('aggregate-'+label+'.bc')])
-    command('aggregate-index-compare', ['python3', ROOT/'tools/rt.py', 'compatibility',
-            '--old', work/'aggregate-old.bc', '--new', work/'aggregate-new.bc', '--reader', reader,
+    command('aggregate-index-compare', [*compare,
+            '--old', work/'aggregate-old.bc', '--new', work/'aggregate-new.bc',
             '--function', 'entry', '--out', out/'aggregate-index'], expected=1)
     verdict = json.loads((out/'aggregate-index/comparison.json').read_text())['functions'][0]
     assert verdict['reason'] == 'source_effects_differ'
@@ -156,9 +162,9 @@ unsigned long entry(struct state *s, unsigned long x) {
                      changed_paths=len(verdict['differences']), reason=verdict['reason'], kind='host_control'))
 
     # Match against every co-running source, not just the first matched version.
-    command('all-co-running-versions', ['python3', ROOT/'tools/rt.py', 'compatibility',
+    command('all-co-running-versions', [*compare,
             '--old', work/'unchanged.bc', '--old', work/'different-field.bc',
-            '--new', work/'unchanged.bc', '--reader', reader, '--function', 'entry',
+            '--new', work/'unchanged.bc', '--function', 'entry',
             '--function', 'stable', '--out', out/'all-co-running-versions'], expected=1)
     receipt = json.loads((out/'all-co-running-versions/comparison.json').read_text())
     assert receipt['compared_versions'] == 2
@@ -170,7 +176,7 @@ unsigned long entry(struct state *s, unsigned long x) {
 
     # Compile actual unmodified Linux sources with the retained configured
     # include environment. This is source analysis, not admission or execution.
-    base = ROOT/'.build/kernel-x86_64'
+    base = a.kernel_build.resolve()
     saved = (base/'lib/.refcount.o.cmd').read_text().splitlines()[0].split(':=', 1)[1]
     original = shlex.split(saved)
     includes = []
