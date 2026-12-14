@@ -12,6 +12,7 @@ import Instances.EBPFOS.TypedCalls
 import Instances.EBPFOS.SafeCalls
 import Instances.EBPFOS.SafeSleep
 import Instances.EBPFOS.TypedFields
+import Instances.EBPFOS.SafeFrames
 import Core
 import Instances.EBPFOS.Scalar
 import Instances.EBPFOS.Leaf

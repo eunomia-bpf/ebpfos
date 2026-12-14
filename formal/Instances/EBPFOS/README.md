@@ -180,6 +180,38 @@ the response annotation and per-step work classification.
 
 ## Static premises and their checks
 
+[`SafeFrames.lean`](SafeFrames.lean) covers the B2 profile with no resource
+transfers between frames. Each nested RCU reader and each reference has a
+separate token, even on the same object. The context check alone permits a
+declared transfer. `B2.balanced` requires identical entry and exit tokens for
+each function. Combined with the existing continuity check, it also rules
+out dropping a borrowed token and reacquiring it before return.
+
+Given a checked, admitted program, a typed machine at a verified location
+with matched frames and sound native effects, `B2.reached_frames` protects
+every suspended caller's tokens and gives a lower bound on the current
+depth of each resource kind. `B2.release_local` proves that an explicit
+release consumes a held token absent at frame entry and from every saved
+caller. `B2.release_above_entry` shows that the active depth of that kind
+strictly exceeds both the current frame's entry depth and the depth saved
+by each caller. For example, a callback inheriting two RCU readers may
+release a third reader it acquires, but cannot release again at depth two.
+`B2.depth_after_release` counts exactly one fewer token of the released
+kind and leaves every other count unchanged.
+`B2.return_exact` restores the exact entry tokens at every return,
+including the outermost one. Pairing operations must be represented by
+explicit primitives. Token assignment and the behavior inside opaque calls
+remain assumptions. Intentional ownership transfers are outside this profile.
+
+`B2.reference_origin` traces any held reference back through a finite
+execution to a reference to the same object at the start. A retain may
+use a new token only if its parent is live and names that object.
+`B2.reference_objects` proves the converse from a verified local entry.
+The original tokens remain protected even while the entry is suspended,
+so the set of referenced objects stays fixed as individual counts change.
+This result covers same-object retains. A lookup that produces a first
+reference to a different object requires a separate contract.
+
 [`SafeCalls.lean`](SafeCalls.lean) uses the existing context machine for
 one fixed component and kernel. `Admitted` requires every call from a
 verified member to enter the exact verified local body or use a resident
