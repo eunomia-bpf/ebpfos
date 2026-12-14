@@ -93,7 +93,8 @@ inline std::optional<bool> bindModuleKoperations(llvm::Module &module, const ebp
       }
     bindings[source]={target,shifts};
     changed|=source!=target;
-    rows.push_back(MDNode::get(module.getContext(),{name,ConstantAsMetadata::get(
+    // Keep missing targets for call validation, but never publish ID zero.
+    if (target) rows.push_back(MDNode::get(module.getContext(),{name,ConstantAsMetadata::get(
         ConstantInt::get(Type::getInt32Ty(module.getContext()),target))}));
   }
   for (Function &function:module) for (Instruction &instruction:instructions(function)) {

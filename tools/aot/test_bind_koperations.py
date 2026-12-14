@@ -143,7 +143,9 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     assert rejected.returncode and b'conflicting KOperation ID 32000 for tzcnt64 and sfence' in rejected.stderr
     with pytest.raises(subprocess.CalledProcessError):
         resolve(mixed, 'bound_count', tmp_path/'mixed')
-    assert resolve(source, 'bound_count', tmp_path/'root')[32000] == bindings[32000]
+    root = resolve(source, 'bound_count', tmp_path/'root')
+    assert root[32000] == bindings[32000]
+    assert root[32001]['new_id'] == root[32002]['new_id'] == 0
     assert resolve(provider/'load.bc', 'bound_helper', tmp_path/'helper')[32000] != bindings[32000]
     # A numeric table from one input cannot disambiguate a prelinked call.
     table = tmp_path/'root/koperation-bindings.csv'
@@ -153,6 +155,9 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
         assert preserved.read_bytes() == original_bytes
     subprocess.run([census,'--type-btf',target_btf,'--imports',providers,native_symbols,
                     source,'bound_count',tmp_path/'load.bc'],check=True)
+    # Unavailable names cannot share a synthetic binding at ID zero.
+    rebound = resolve(tmp_path/'load.bc', 'bound_count', tmp_path/'rebound')
+    assert len(rebound) == 2 and 0 not in rebound
     bound = tmp_path/'program.o'
     from runtime.link.pipeline import emit
     from tools.aot.prepare_image_inputs import prepare as prepare_image_inputs
