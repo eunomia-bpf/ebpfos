@@ -1724,33 +1724,21 @@ define i64 @literal_helper() {
 
 
 
-def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path, monkeypatch):
-    native, previous, output = prepare_retained_source_provider(tmp_path)
-    # The live provider names the canonical module being refreshed. A reader
-    # must see either complete version, never a truncated writer output.
-    providers = tmp_path/'providers.json'
-    providers.write_text(json.dumps({'helper':str(output/'7/load.bc')}))
-    for _ in range(2):
-        prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-                toolchain.path('bpf-codegen'), reuse_prepared=output,
-                providers=providers, native_symbols=tmp_path/'native-functions.txt')
-        text = subprocess.check_output(['llvm-dis-18', output/'7/load.bc', '-o', '-'], text=True)
-        assert any(line.startswith('define ') and '@helper(' in line
-                   for line in text.splitlines())
-        assert not (output/'7/load.tmp.bc').exists()
+def _check_package_freshness(tmp_path, native, output, compiler, codegen, monkeypatch):
+    from tools.aot.census import run as packager
+    def refresh():
+        prepare(tmp_path/'census', native, output, compiler, codegen, reuse_prepared=output)
+
     # The same reusable directory also supports a no-change refresh. The
     # first one records what each package was made from, as make needs.
-    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    refresh()
     assert (output/'7/inputs.json').is_file()
     original = (output/'7/program.o').read_bytes()
-    from tools.aot import census as census_module
-    packager = census_module.run
+
     def unexpected_package(*args, **kwargs):
         raise AssertionError('a completed preparation must not rerun its compiler')
     monkeypatch.setattr('tools.aot.census.run', unexpected_package)
-    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    refresh()
     assert (output/'7/program.o').read_bytes() == original
     # A newer unit packages again, like a make target with a newer input.
     later = (output/'7/inputs.json').stat().st_mtime+60
@@ -1760,19 +1748,16 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
         packaged.append(args)
         return packager(*args, **kwargs)
     monkeypatch.setattr('tools.aot.census.run', counted_package)
-    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    refresh()
     assert packaged
     # With an unchanged Source, a newer Native image must rebind the package.
     stamp = (output/'7/inputs.json').stat().st_mtime
     os.utime(tmp_path/'census/7/lowered.bc', (stamp-1, stamp-1))
     packaged.clear()
-    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    refresh()
     assert not packaged
     os.utime(native, (stamp+1, stamp+1))
-    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    refresh()
     assert packaged
     # When the base carries its own ELF, that image is the type input. A
     # detached native.btf beside it is a separate product that can lag the
@@ -1784,24 +1769,44 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     settled = (output/'7/inputs.json').stat().st_mtime
     os.utime(image, (settled+1, settled+1))
     packaged.clear()
-    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    refresh()
     assert packaged
     settled = (output/'7/inputs.json').stat().st_mtime
     os.utime(image, (settled-2, settled-2))
     (tmp_path/'native.btf').write_bytes(b'stale numbering')
     os.utime(tmp_path/'native.btf', (settled-1, settled-1))
     packaged.clear()
-    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    refresh()
     assert not packaged
     settled = (output/'7/inputs.json').stat().st_mtime
     os.utime(image, (settled+1, settled+1))
-
-
-    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'), reuse_prepared=output)
+    refresh()
     assert packaged
+
+
+def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path, monkeypatch):
+    from tools.aot import census as census_module
+
+    native, _, output = prepare_retained_source_provider(tmp_path)
+    compiler = build('../aot/census_unit.cpp')
+    codegen = toolchain.path('bpf-codegen')
+    # The live provider names the canonical module being refreshed. A reader
+    # must see either complete version, never a truncated writer output.
+    providers = tmp_path/'providers.json'
+    providers.write_text(json.dumps({'helper':str(output/'7/load.bc')}))
+    for _ in range(2):
+        prepare(tmp_path/'census', native, output, compiler, codegen, reuse_prepared=output,
+                providers=providers, native_symbols=tmp_path/'native-functions.txt')
+        text = subprocess.check_output(['llvm-dis-18', output/'7/load.bc', '-o', '-'], text=True)
+        assert any(line.startswith('define ') and '@helper(' in line
+                   for line in text.splitlines())
+        assert not (output/'7/load.tmp.bc').exists()
+
+    # A parallel worker can relink the shared compiler between refreshes.
+    # Keep those inputs stable while varying only the unit and image times.
+    with toolchain.configured(), monkeypatch.context() as patch:
+        _check_package_freshness(tmp_path, native, output, compiler, codegen, patch)
+
     # A private provider's current Source is newer than its lowered body.
     # Packaging discovers the real import, releases its memory reservation,
     # lets the existing make producer refresh it, then emits the new body.
@@ -1835,8 +1840,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
         return real_run(command,*args,**kwargs)
     monkeypatch.setattr(census_module,'unit_memory_slot',memory_slot)
     monkeypatch.setattr(subprocess,'run',producer)
-    prepare(tmp_path/'census',native,output,build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'),reuse_prepared=output,providers=providers,
+    prepare(tmp_path/'census',native,output,compiler,codegen,reuse_prepared=output,providers=providers,
             native_symbols=tmp_path/'native-functions.txt',jobs=1)
     assert len(make_calls)==1
     text=subprocess.check_output(['llvm-dis-18',output/'7/load.bc','-o','-'],text=True)
@@ -1852,8 +1856,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     providers.write_text(json.dumps({'source_root':str(tmp_path/'census'),
                                     'units':{'helper':['9','.text.helper']}}))
     make_calls.clear()
-    prepare(tmp_path/'census',native,output,build('../aot/census_unit.cpp'),
-            toolchain.path('bpf-codegen'),reuse_prepared=output,providers=providers,
+    prepare(tmp_path/'census',native,output,compiler,codegen,reuse_prepared=output,providers=providers,
             native_symbols=tmp_path/'native-functions.txt',jobs=1)
     assert len(make_calls)==1
     assert json.loads((output/'7/provider-units-0.json').read_text())==['9']
@@ -1865,14 +1868,12 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     (tmp_path/'fresh-helper.c').write_text('long helper(long x) { return x*19; }\n')
     subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',
                     tmp_path/'fresh-helper.c','-o',helper/'source.bc'],check=True)
-    compiler = build('../aot/census_unit.cpp')
     def retained_run(command, *args, **kwargs):
         assert command[0] != 'make', 'retained packaging invoked the Source producer'
         return real_run(command, *args, **kwargs)
     with monkeypatch.context() as retained_patch:
         retained_patch.setattr(subprocess, 'run', retained_run)
-        prepare(tmp_path/'census',native,output,compiler,
-                toolchain.path('bpf-codegen'),reuse_prepared=output,providers=providers,
+        prepare(tmp_path/'census',native,output,compiler,codegen,reuse_prepared=output,providers=providers,
                 native_symbols=tmp_path/'native-functions.txt',jobs=1,build_providers=False)
     assert retained == ((helper/'lowered.bc').read_bytes(), (helper/'lowered.bc').stat().st_mtime_ns)
     text=subprocess.check_output(['llvm-dis-18',output/'7/load.bc','-o','-'],text=True)
