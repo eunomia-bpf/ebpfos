@@ -11,6 +11,8 @@ from tools.eval import pr_latency as bench
 
 def test_prepare_latency_pair(tmp_path):
     files = bench.prepare(tmp_path)
+    assert files['libcomponent.so'] == tmp_path/'libcomponent.so'
+    assert files['libcomponent.so'].is_file()
     with files['pair.o'].open('rb') as stream:
         pair = ELFFile(stream)
         assert pair['e_machine'] == 'EM_BPF'
