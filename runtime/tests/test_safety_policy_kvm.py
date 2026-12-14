@@ -132,7 +132,7 @@ echo "$rc" > /output/{case}.rc
         assert missing.count('verified ->') == 2, missing
         for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
             assert f'verified -> unlisted: {caller} -> nested' in missing, missing
-    for case, message in [('external', 'sleepable native call schedule_timeout'),
+    for case, message in [('external', 'sleepable global function __x64_sys_getpgid() called in non-sleepable prog'),
                           ('unlock', 'without a matching acquire'),
                           ('field', 'write to non-allowlisted'),
                           ('unaudited', 'verified -> unverified: get_random_u32')]:
