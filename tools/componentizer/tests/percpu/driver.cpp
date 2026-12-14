@@ -10,11 +10,12 @@
 int main(int argc, char **argv)
 {
  if (argc != 4) return 2;
- bool indexed = !std::strcmp(argv[3], "joined");
+ bool load_only = !std::strcmp(argv[3], "unchecked");
+ bool indexed = load_only || !std::strcmp(argv[3], "joined");
  unsigned errors = 0;
  std::puts("route,load_rc,comparisons,failures");
  for (const char *name : {"existing", "selected", "merged", "joined"}) {
-  if (indexed != !std::strcmp(name, "joined")) continue;
+  if (indexed != (std::strcmp(name, "joined") == 0)) continue;
   auto *object = bpf_object__open_file(argv[1], nullptr);
   if (libbpf_get_error(object)) return 3;
   bpf_program *program, *selected = nullptr;
@@ -33,6 +34,11 @@ int main(int argc, char **argv)
   if (!output) return 5;
   std::fwrite(log.data(), 1, strnlen(log.data(), log.size()), output);
   std::fclose(output);
+  if (load_only) {
+   std::printf("%s,%d,0,0\n", name, rc);
+   bpf_object__close(object);
+   return 0;
+  }
   unsigned comparisons = 0, failures = 0;
   if (!rc) {
    std::vector<unsigned char> code(65536);

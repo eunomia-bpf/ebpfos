@@ -32,7 +32,8 @@ def test_guest(guest_arguments):
     codegen = toolchain.path('test-whole_kernel-bpf_codegen')
 
     files = {}
-    modes = {'defined': [], 'external': ['-DEXTERNAL_OFFSET'], 'joined': ['-DJOINED_INDEX']}
+    modes = {'defined': [], 'external': ['-DEXTERNAL_OFFSET'],
+             'joined': ['-DJOINED_INDEX'], 'unchecked': ['-DJOINED_INDEX', '-DUNCHECKED']}
     for mode, flags in modes.items():
         run_logged(['clang-18', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-fno-delete-null-pointer-checks', *flags, '-emit-llvm', '-c', here / 'program.c', '-o', work / (mode + '.bc')], out / (mode + '-source' + '.log.gz'), env=None)
         if mode == 'defined':
@@ -42,7 +43,7 @@ def test_guest(guest_arguments):
         normalize = 'default<O2>'
         plugins = [bindings, assembly]
         passes = 'ebpfos-koperation-bindings,p-x86-lower'
-        if mode == 'joined':
+        if mode in ('joined', 'unchecked'):
             # Preserve the index PHI until the same two passes as the image build.
             normalize = 'mem2reg'
             plugins += [toolchain.path('tables.so'), toolchain.path('kernel-globals.so')]
@@ -64,6 +65,12 @@ def test_guest(guest_arguments):
         data = out / 'percpu' / mode
         assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
         rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
+        if mode == 'unchecked':
+            # Selecting a typed instance does not establish that it is non-null.
+            log = gzip.decompress((data / 'joined.verifier.gz').read_bytes())
+            assert rows == [dict(route='joined', load_rc='-13', comparisons='0', failures='0')], rows
+            assert b'pointer arithmetic on ptr_or_null_' in log, log[-800:]
+            continue
         assert {row['route'] for row in rows} == ({'joined'} if mode == 'joined' else {'existing', 'selected', 'merged'})
         assert all(row['load_rc'] == '0' and row['comparisons'] == '128' and
                    row['failures'] == '0' for row in rows)

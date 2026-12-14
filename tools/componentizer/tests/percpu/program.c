@@ -21,7 +21,11 @@ SEC("syscall") int joined(void *ctx)
 		index = (long)cpu;
 	unsigned long offset = __per_cpu_offset[index];
 	volatile int *number = (void *)((unsigned long)&cpu_number + offset);
+#ifdef UNCHECKED
+	return *number;
+#else
 	return number ? *number : -1;
+#endif
 }
 #else
 STORAGE unsigned long this_cpu_off __attribute__((section(".data..percpu")));
