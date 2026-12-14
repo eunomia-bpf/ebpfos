@@ -50,6 +50,12 @@ Replace `PUBLICATION_ID` with that ID. With no ID, `ebpfos rollback` selects
 the most recent publication in its state directory. It prints `rolled_back`
 and the removed publication ID.
 
+For MCP, save the publication's `rollback` object and pass it unchanged as the
+arguments to `rollback`. You can reuse it in a new session with the same state
+directory. If a reply is lost, check `ebpfos list --publication PUBLICATION_ID`
+before retrying. If the ID is gone, a retry reports `no matching publication`
+and leaves newer publications attached.
+
 Run the same test again after rollback. New calls should select the original
 implementation. Your cgroup membership remains unchanged; application writes
 and other state are not undone. Detachment does not prove immediate code
