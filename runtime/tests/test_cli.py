@@ -45,7 +45,10 @@ def test_fetch_preserves_destination_boundary(tmp_path,kind):
 
 
 def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch):
-    rows = [dict(id='one',members=['left','right'],entry_points=['left'],source='x'*90000),
+    # Include several chunks without a closing brace, then a quoted brace
+    # and a nested object before the end of the first component.
+    rows = [dict(id='one', members=['left','right'], entry_points=['left'],
+                 source='x'*300000+'}"'+'y'*90000, detail=dict(line=1), tail='z'*90000),
             dict(id='two',members=['third'],entry_points=['third'],source='braces ] } and quote \"')]
     path = tmp_path/'catalog.json.gz'
     path.write_bytes(gzip.compress(json.dumps(dict(image='frozen',components=rows)).encode()))
@@ -57,6 +60,9 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     assert json.loads(capsys.readouterr().out) == rows[:1]
     assert main(['list', '--catalog', str(partial), '--limit', '1', '--summary']) == 0
     assert json.loads(capsys.readouterr().out) == [dict(id='one', entry_points=['left'])]
+    partial.write_text('{"components":['+json.dumps(rows[0])[:-1])
+    with pytest.raises(json.JSONDecodeError):
+        next(iter_components(partial))
     assert main(['list', '--catalog', str(path), '--entry', 'right']) == 0
     assert json.loads(capsys.readouterr().out) == []  # private member
     for flags in (['--summary'], ['--limit', '1'], ['--catalog', str(path), '--limit', '0'],
@@ -81,13 +87,24 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     # A missing build input must leave the requested output available for a retry.
     out = tmp_path/'next'
     build = [*target, '--out', str(out)]
+    assert main([*build, '--component', '']) == 1
+    assert '--component' in capsys.readouterr().err
+    assert not out.exists()
     assert main(build) == 1
     assert 'bundle has no btf asset' in capsys.readouterr().err
     assert not out.exists()
     btf = tmp_path/'target.btf'
     call = dict(name='component_build', arguments=dict(target=str(source)+':left',
                 catalog=str(partial), btf=str(btf), out=str(out)))
-    reply, = serve(tmp_path, dict(jsonrpc='2.0', id=1, method='tools/call', params=call))
+    invalid = [dict(btf=[]), dict(btf=None), dict(btf=['one', 'two']), dict(target=42),
+               dict(catalog=[]), dict(component=None), dict(out=['one', 'two']),
+               dict(cflag='-g'), dict(cflag=['-g', None])]
+    requests = [dict(jsonrpc='2.0', id=i, method='tools/call', params=dict(call, arguments=call['arguments'] | values))
+                for i, values in enumerate([*invalid, {}])]
+    *errors, reply = serve(tmp_path, *requests)
+    for error, values in zip(errors, invalid, strict=True):
+        assert error['error']['code'] == -32602
+        assert next(iter(values)) in error['error']['message']
     failure = reply['result']['structuredContent']
     assert reply['result']['isError'] and failure['returncode'] == 1 and failure['result'] is None
     assert '--btf' in failure['log'] and str(btf) in failure['log']
@@ -119,6 +136,18 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     assert main([*build, '--btf', str(btf), '--clang', str(tmp_path/'absent-clang')]) == 1
     assert 'absent-clang' in capsys.readouterr().err
     assert not out.exists()
+    # A nested output is reserved only after selection. Stop at the compiler
+    # and check that a retry cannot reuse the failed build's directory.
+    nested = tmp_path/'edits'/'round 1'/'next.component'
+    edit = [*args, str(source)+':left', '--catalog', str(previous), '--btf', str(btf),
+            '--clang', 'false', '--opt', str(tmp_path/'driver'), '--out', str(nested)]
+    assert main([*edit, '--component', 'missing']) == 1
+    assert not (tmp_path/'edits').exists()
+    assert main(edit) == 1
+    assert json.loads((nested/'component.json').read_text()) == rows[0]
+    assert main(edit) == 1
+    assert 'Use --out with a new directory' in capsys.readouterr().err
+
     # With all paths available, selection still diagnoses a private member.
     tool = str(tmp_path/'driver')
     options = ['--btf', str(btf), '--clang', tool, '--opt', tool, '--out', str(out)]
@@ -126,6 +155,28 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     assert 'private member of one' in capsys.readouterr().err
     assert not out.exists()
     assert json.loads((previous/'component.json').read_text()) == rows[0]
+
+    saved = [*args, str(source)+':left', '--catalog', str(previous), *options]
+    assert main([*saved, '--component', 'stale']) == 1
+    message = capsys.readouterr().err
+    assert 'stale' in message and str(previous) in message and '--component one' in message
+    assert main([*args, str(source)+':absent', '--catalog', str(previous), *options]) == 1
+    assert f'absent not found in {previous}' in capsys.readouterr().err
+    assert main([*args, str(source)+':left', '--catalog', str(path), '--component', 'two', *options]) == 1
+    assert 'left is outside the selected component two' in capsys.readouterr().err
+    ambiguous = tmp_path/'ambiguous.json'
+    ambiguous.write_text(json.dumps(dict(components=[dict(rows[0], id=f'owner{i}') for i in range(7)])))
+    assert main([*args, str(source)+':left', '--catalog', str(ambiguous), *options]) == 1
+    message = capsys.readouterr().err
+    assert 'left selects 7 components' in message and 'owner4' in message and 'owner5' not in message
+    # A stale ID must not recommend the first of several entries or private owners.
+    for function in ('left', 'right'):
+        assert main([*args, f'{source}:{function}', '--catalog', str(ambiguous),
+                     '--component', 'stale', *options]) == 1
+        message = capsys.readouterr().err
+        assert 'stale' in message and '--component: owner0, owner1, owner2, owner3, owner4' in message
+        assert 'owner5' not in message
+    assert not out.exists()
 
     # Another writer takes the name after the early lookup, before mkdir.
     def contended_rows(catalog):
@@ -250,11 +301,11 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert schema['limit']['minimum'] == 1 and schema['offset']['minimum'] == 0
     assert schema['summary']['type'] == 'boolean'
     query = dict(catalog=str(catalog), entry='f', offset=1, limit=1)
-    options = [dict(limit=n) for n in (None, [], True)] + [dict(summary='false'), dict(summary=False),
-                                                          dict(summary=True)]
+    options = [dict(limit=n) for n in (None, [], True)]
+    options += [dict(catalog=[]), dict(catalog=None), dict(summary='false'), dict(summary=False), dict(summary=True)]
     pages = serve(destination, *(dict(jsonrpc='2.0', id=i, method='tools/call',
                     params=dict(name='list', arguments=query | flags)) for i, flags in enumerate(options)))
-    assert [r['error']['code'] for r in pages[:-2]] == [-32602] * 4
+    assert [r['error']['code'] for r in pages[:-2]] == [-32602] * (len(options) - 2)
     assert pages[-2]['result']['structuredContent']['result'] == [rows[2]]
     assert pages[-1]['result']['structuredContent']['result'] == [dict(id='c', entry_points=['f', 'g'])]
 

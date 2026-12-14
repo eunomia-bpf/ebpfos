@@ -15,6 +15,18 @@ from tools.release.bundle import prepare_assets, rootfs, manifest
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def vm_overrides(request):
+    """Resolve optional guest inputs before changing into the example directory."""
+    args = []
+    image = request.config.getoption('--kernel-image')
+    if image:
+        args.extend(['--kernel-image', str(image.resolve())])
+    library = case_option(request, '--library', type=Path)
+    if library:
+        args.extend(['--library', str(library.resolve())])
+    return args
+
+
 @pytest.mark.guest
 def test_mcp_hello(request, tmp_path, monkeypatch):
     """Use the public VM command with a guest build or an existing component."""
@@ -26,12 +38,7 @@ def test_mcp_hello(request, tmp_path, monkeypatch):
         pytest.skip('supply --bundle through --guest-config')
     out = request.config.getoption('--guest-results').resolve()
     args = ['--bundle', str(path.resolve()), 'vm', '--current-cli', '--out', str(out), '--idle-timeout', '180']
-    image = request.config.getoption('--kernel-image')
-    if image:
-        args.extend(['--kernel-image', str(image.resolve())])
-    library = case_option(request, '--library', type=Path)
-    if library:
-        args.extend(['--library', str(library.resolve())])
+    args.extend(vm_overrides(request))
     hello = ROOT/'examples/hello'
     (tmp_path/'run.py').symlink_to(hello/'run.py')
     launch = 'set -e\n'
@@ -43,20 +50,46 @@ def test_mcp_hello(request, tmp_path, monkeypatch):
     else:
         for name in ('syscall.c', 'catalog.json'):
             (tmp_path/name).symlink_to(hello/name)
-        launch += ('ebpfos component build syscall.c:__x64_sys_getpgid --catalog catalog.json '
-                   '--btf /sys/kernel/btf/vmlinux\n')
+        # A failed compile in a new directory still saves the row for the next edit.
+        target = 'syscall.c:__x64_sys_getpgid'
+        btf = '/sys/kernel/btf/vmlinux'
+        first = 'edits/first attempt/syscall.component'
+        build = dict(target=target, catalog='catalog.json', btf=btf, out=first,
+                     cflag=['-DHELLO_RESULT=UNDEFINED_RESULT'])
+        call = dict(jsonrpc='2.0', id=1, method='tools/call',
+                    params=dict(name='component_build', arguments=build))
+        launch += (f"echo '{json.dumps(call)}' | ebpfos mcp > /output/failed-build.json\n"
+                   f"test ! -e '{first}/version.o'\n"
+                   f"ebpfos component build {target} --catalog '{first}' --btf {btf}\n")
     legacy = case_option(request, '--legacy', flag=True)
     policies = ['livepatch'] if legacy else ['safe', 'livepatch']
     # Keep the same component active for another cgroup throughout the example.
-    launch += """mkdir /sys/fs/cgroup/hello
+    launch += """publication_id() {
+    python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["id"])' "$1"
+}
+mkdir /sys/fs/cgroup/hello
 ebpfos publish syscall.component --scope cgroup --cgroup /sys/fs/cgroup/hello > /output/peer.json
-peer=$(python3 -c 'import json; print(json.load(open("/output/peer.json"))["id"])')
+peer=$(publication_id /output/peer.json)
 ebpfos list --publication "$peer" > /output/before.json
 """
     for policy in policies:
         launch += f'python3 run.py --mcp {policy} > /output/{policy}.json 2> /output/{policy}.err\n'
+    # Use the older receipt in a fresh session, then retry it with a live successor.
     launch += """ebpfos list > /output/after.json
-ebpfos rollback "$peer" > /output/cleanup.json
+mkdir /sys/fs/cgroup/newer
+ebpfos publish syscall.component --scope cgroup --cgroup /sys/fs/cgroup/newer > /output/newer.json
+newer=$(publication_id /output/newer.json)
+ebpfos list --publication "$newer" > /output/active.json
+python3 - <<'PY' > /output/requests.jsonl
+import json
+handle = json.load(open('/output/peer.json'))['rollback']
+for seq in (1, 2):
+    print(json.dumps(dict(jsonrpc='2.0', id=seq, method='tools/call',
+                          params=dict(name='rollback', arguments=handle))))
+PY
+ebpfos mcp < /output/requests.jsonl > /output/replies.jsonl
+ebpfos list > /output/surviving.json
+ebpfos rollback "$newer" > /output/cleanup.json
 ebpfos list > /output/remaining.json
 """
     if legacy:
@@ -70,6 +103,10 @@ ebpfos list > /output/remaining.json
     def read(name):
         return gzip.decompress((out/'vm'/(name+'.gz')).read_bytes()).decode()
 
+    if not component:
+        failure = json.loads(read('failed-build.json'))['result']
+        assert failure['isError'] and failure['structuredContent']['result'] is None
+        assert 'UNDEFINED_RESULT' in failure['structuredContent']['log']
     assert status == 0, [read(p.stem) for p in (out/'vm').glob('*.err.gz')]
     rows = [json.loads(line) for line in read('commands.jsonl').splitlines()]
     schemas = [tool['outputSchema'] for row in rows if row['request']['method'] == 'tools/list'
@@ -90,13 +127,26 @@ ebpfos list > /output/remaining.json
         assert data == json.loads(read(policy+'/scopes.json'))
         assert data['publications'] == data['rollbacks'] == 1
         assert data['observations'][1]['inside'] == 63001
+
+    def check_survivor(receipt, initial, final):
+        before, = json.loads(read(initial))
+        after, = json.loads(read(final))
+        assert before['id'] == after['id'] == receipt['id']
+        assert after['kernel']['program_id'] == before['kernel']['program_id']
+        assert not after['kernel']['detached']
+
     peer = json.loads(read('peer.json'))
-    before, = json.loads(read('before.json'))
-    after, = json.loads(read('after.json'))
-    assert before['id'] == after['id'] == peer['id']
-    assert after['kernel']['program_id'] == before['kernel']['program_id']
-    assert not after['kernel']['detached']
-    assert json.loads(read('cleanup.json')) == dict(rolled_back=peer['id'])
+    check_survivor(peer, 'before.json', 'after.json')
+    first, retry = map(json.loads, read('replies.jsonl').splitlines())
+    assert (first['id'], retry['id']) == (1, 2)
+    assert not first['result']['isError']
+    assert first['result']['structuredContent']['result'] == dict(rolled_back=peer['id'])
+    rejection = retry['result']
+    assert rejection['isError'] and rejection['structuredContent']['result'] is None
+    assert 'no matching publication' in rejection['structuredContent']['log']
+    newer = json.loads(read('newer.json'))
+    check_survivor(newer, 'active.json', 'surviving.json')
+    assert json.loads(read('cleanup.json')) == dict(rolled_back=newer['id'])
     assert json.loads(read('remaining.json')) == []
     lookups = [row['request']['params']['arguments'] for row in rows
                if row['request']['params'].get('name') == 'list']
@@ -222,23 +272,30 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     component = 'function:'+entry
     selection = dict(jsonrpc='2.0', id=0, method='tools/call', params=dict(name='list',
                      arguments=dict(catalog='catalog.json', limit=1, summary=True)))
-    call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
-                arguments=dict(target='component.c:'+entry, catalog='catalog.json', component=component,
-                               out='wakeup.component')))
-    lookup = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='list',
+    build = dict(target='component.c:'+entry, catalog='catalog.json', component=component, out='wakeup.component')
+    invalid = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
+                   arguments=dict(build, btf=[])))
+    empty = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='component_build',
+                 arguments=dict(build, component='')))
+    call = dict(jsonrpc='2.0', id=3, method='tools/call', params=dict(name='component_build', arguments=build))
+    lookup = dict(jsonrpc='2.0', id=4, method='tools/call', params=dict(name='list',
                   arguments=dict(catalog='wakeup.component', entry=entry, limit=1)))
-    requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, call, lookup))
+    requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, invalid, empty, call, lookup))
     command = f"printf '%s\\n' {requests} | ebpfos mcp && test -s wakeup.component/version.o"
     assert main([*args, '--command', command]) == 0
-    summary, reply, page = map(json.loads, gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines())
+    responses = gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines()
+    summary, rejected, blank, reply, page = map(json.loads, responses)
     assert summary['result']['structuredContent']['result'] == [dict(id=component, entry_points=[entry])]
+    assert rejected['error']['code'] == -32602 and 'btf' in rejected['error']['message']
+    failure = blank['result']['structuredContent']
+    assert blank['result']['isError'] and failure['result'] is None and '--component' in failure['log']
     assert reply['result']['structuredContent']['result']['id'] == component
     assert page['result']['structuredContent']['result'] == json.loads(Path('catalog.json').read_text())['components']
 
 
 @pytest.mark.guest
 def test_incremental_hello(request, tmp_path, monkeypatch):
-    """Roll back two good edits and one incorrect result in a single boot."""
+    """Roll back CLI and MCP edits and one incorrect result in a single boot."""
     from runtime.cli import main
 
     bundle = case_option(request, '--bundle', type=Path)
@@ -257,7 +314,7 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
             str(image.resolve()), '--library', str(library.resolve()), '--out', str(out)]
     monkeypatch.chdir(tmp_path)
     edits = (63002, 63003)
-    command = ' && '.join(f'python3 run.py --edit {value}' for value in edits)
+    command = f'python3 run.py --edit {edits[0]} && python3 run.py --mcp safe --edit {edits[1]}'
     # The original fixture ignores HELLO_RESULT. It publishes but still returns 63001.
     (tmp_path/'unchanged.c').write_text(SOURCE)
     command += (' && mv unchanged.c syscall.c && ! python3 run.py --edit 63004'
@@ -267,24 +324,31 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
     assert b'expected 63004, got 63001' in gzip.decompress((out/'vm/stderr.gz').read_bytes())
     summaries = [json.loads(line) for line in gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines()]
     rows = [json.loads(line) for line in gzip.decompress((out/'vm/commands.jsonl.gz').read_bytes()).splitlines()]
-    publishes = [row for row in rows if row.get('argv', [])[:1] == ['publish']]
+    cli, failed_publish = [row for row in rows if row.get('argv', [])[:1] == ['publish']]
+    assert '--safe' in cli['argv']
+    build, publish = [row for row in rows
+                      if row.get('request', {}).get('params', {}).get('name') in ('component_build', 'publish')]
+    built = build['reply']['result']['structuredContent']['result']
+    assert build['request']['params']['arguments']['catalog'] == 'syscall.component'
+    assert publish['request']['params']['arguments']['component'] == built['component']
+    receipt = publish['reply']['result']['structuredContent']['result']
+    assert receipt['component'] == built['id']
+    publications = [json.loads(cli['stdout']), receipt]
     rollbacks = [row['request']['params']['arguments'] for row in rows
                  if row.get('request', {}).get('params', {}).get('name') == 'rollback']
     failed, = (out/'vm').glob('edit-63004-*/scopes.json.gz')
     mismatch = json.loads(gzip.decompress(failed.read_bytes()))
     assert mismatch['observations'][1]['inside'] == 63001
     assert mismatch['publications'] == mismatch['rollbacks'] == 1
-    last = json.loads(publishes[-1]['stdout'])
+    last = json.loads(failed_publish['stdout'])
     assert last['policy'] == 'safe' and last['tier'] == 'verified'
     assert rollbacks[-1] == last['rollback'] == dict(publication=last['id'])
     assert len({data['output'] for data in summaries}) == len(edits)
     assert len({data['rolled_back'] for data in summaries}) == len(edits)
-    for value, data, publish, rollback in zip(edits, summaries, publishes[:-1], rollbacks[:-1], strict=True):
+    for value, data, publication, rollback in zip(edits, summaries, publications, rollbacks[:-1], strict=True):
         assert data['policy'] == 'safe' and data['tier'] == 'verified'
         assert data['observations'][1]['inside'] == value
         assert data['publications'] == data['rollbacks'] == 1
-        assert '--safe' in publish['argv']
-        publication = json.loads(publish['stdout'])
         assert publication['library'] == '/usr/share/ebpfos/libcomponent.so'
         assert rollback == publication['rollback'] == dict(publication=data['rolled_back'])
         saved = gzip.decompress((out/'vm'/data['output']/'scopes.json.gz').read_bytes())
@@ -324,7 +388,7 @@ def prepare(work):
 
 
 @pytest.mark.guest
-def test_saved_selection_hello(request, tmp_path, monkeypatch):
+def test_saved_selection_hello(request, tmp_path, monkeypatch, capsys):
     """Rebuild on the host from one row and run the new object in the matching release."""
     from runtime.cli import Bundle, main
 
@@ -334,6 +398,7 @@ def test_saved_selection_hello(request, tmp_path, monkeypatch):
         pytest.skip('supply --bundle and a previous hello --component through --guest-config')
     bundle = Bundle(bundle)
     out = request.config.getoption('--guest-results').resolve()
+    overrides = vm_overrides(request)
     selection = tmp_path/'previous'
     selection.mkdir()
     (selection/'component.json').symlink_to((previous/'component.json').resolve())
@@ -345,10 +410,15 @@ def test_saved_selection_hello(request, tmp_path, monkeypatch):
              '--out', 'syscall.component']
     assert main([*build, '--btf', 'missing.btf']) == 1
     assert not Path('syscall.component').exists()
-    assert main([*build, '--btf', str(bundle.path('btf'))]) == 0
+    build.extend(['--btf', str(bundle.path('btf'))])
+    assert main([*build, '--component', 'stale']) == 1
+    selected = json.loads((selection/'component.json').read_text())
+    assert '--component '+selected['id'] in capsys.readouterr().err
+    assert not Path('syscall.component').exists()
+    assert main([*build, '--component', selected['id']]) == 0
     assert json.loads(Path('syscall.component/component.json').read_text()) == json.loads(
         (selection/'component.json').read_text())
-    assert main([*cli, 'vm', '--out', str(out), '--command', 'python3 run.py']) == 0
+    assert main([*cli, 'vm', *overrides, '--out', str(out), '--command', 'python3 run.py']) == 0
     data = json.loads(gzip.decompress((out/'vm/scopes.json.gz').read_bytes()))
     assert data['publications'] == data['rollbacks'] == 1
     assert data['observations'][1]['inside'] == 63001

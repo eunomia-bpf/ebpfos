@@ -251,6 +251,8 @@ def build(args):
     source, separator, function = args.target.rpartition(':')
     if not separator or not function or not source:
         raise ValueError('expected an existing file.c:function')
+    if args.component == '':
+        raise ValueError('empty --component ID. Omit --component to select by entry point')
     source = build_input(Path(source), 'component source')
     bundle = Bundle(args.bundle)
     catalog = args.catalog or bundle.path('catalog')
@@ -266,25 +268,39 @@ def build(args):
     codegen = build_tool(bundle.path('codegen'))
     clang, opt = build_tool(args.clang), build_tool(args.opt)
 
-    component, matches, holders = None, 0, []
+    component, matches, entries, holders = None, 0, [], []
     for row in catalog_rows(catalog):
-        if function in row['members'] and function not in row['entry_points']:
+        entry = function in row['entry_points']
+        if entry and len(entries) < 5:
+            entries.append(row['id'])
+        if not entry and len(holders) < 5 and function in row['members']:
             holders.append(row['id'])
-        selected = row['id'] == args.component if args.component else function in row['entry_points']
+        selected = row['id'] == args.component if args.component else entry
         if selected:
             component, matches = row, matches+1
             if args.component:
                 break
-    if not matches and holders and not args.component:
-        raise ValueError(function+' has no entry of its own in the image; it is a private member of '
-                         +', '.join(holders[:5])+'; publish a version of one of them (--component)')
-    if matches != 1:
-        raise ValueError('function selects '+str(matches)+' components; select --component')
+    if not matches:
+        if args.component:
+            message = f'component {args.component} not found in {catalog}'
+            candidates = entries or holders
+            if len(candidates) == 1:
+                message += f'. For {function} try --component {candidates[0]}'
+            elif candidates:
+                message += f'. For {function} choose one with --component: '+', '.join(candidates)
+            raise ValueError(message)
+        if holders:
+            raise ValueError(f'{function} is a private member of '+', '.join(holders)
+                             +'. Select its owner with --component')
+        raise ValueError(f'{function} not found in {catalog}. Check the function name and --catalog')
+    if matches > 1:
+        raise ValueError(f'{function} selects {matches} components. Choose one with --component: '
+                         +', '.join(entries))
     if function not in component['members']:
-        raise ValueError('function is outside the selected component')
+        raise ValueError(f"{function} is outside the selected component {component['id']} in {catalog}")
 
     try:
-        destination.mkdir()
+        destination.mkdir(parents=True)
     except FileExistsError:
         # Another build can claim this name during catalog selection.
         raise ValueError(conflict) from None
@@ -433,7 +449,7 @@ TOOLS = {
                    component=('string', 'catalog component ID when selection is ambiguous'),
                    catalog=('string', 'catalog file or earlier build directory; defaults to bundle catalog'),
                    btf=('string', 'BTF of the target kernel; defaults to bundle BTF'),
-                   out=('string', 'new output directory'),
+                   out=('string', 'new output directory, including any missing parents'),
                    cflag=('array', 'extra clang flags')), ['target']),
     'publish': ('Publish one component. Pass the returned rollback object as the arguments to rollback.',
               dict(component=('string', 'component directory from component_build'),
@@ -495,8 +511,13 @@ def tool_arguments(args, name, values):
             raise ValueError('publication must be a nonempty ID')
         if key in ('offset', 'limit') and type(value) is not int:
             raise ValueError(key+' must be an integer')
-        if key == 'entry' and not isinstance(value, str):
-            raise ValueError('entry must be a string')
+        # Dropping an empty array or null would silently select the bundle
+        # defaults for a build, or live publications for a catalog query.
+        if key == 'cflag':
+            if not isinstance(value, list) or not all(isinstance(flag, str) for flag in value):
+                raise ValueError('cflag must be an array of strings')
+        elif (name == 'component_build' or key in ('catalog', 'entry')) and not isinstance(value, str):
+            raise ValueError(key+' must be a string')
         if key == 'summary':
             if not isinstance(value, bool):
                 raise ValueError('summary must be a boolean')
@@ -631,7 +652,7 @@ def parser():
     command.add_argument('--component', help='catalog component ID when selection is ambiguous')
     command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
     command.add_argument('--btf', type=Path, help='target kernel BTF file, defaults to bundle BTF')
-    command.add_argument('--out', type=Path)
+    command.add_argument('--out', type=Path, help='new output directory, including any missing parents')
     command.add_argument('--clang', default='clang-18')
     command.add_argument('--opt', default='opt-18')
     command.add_argument('--cflag', action='append', default=[])

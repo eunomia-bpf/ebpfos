@@ -141,9 +141,12 @@ def test_policy_fixture_controls(tmp_path):
 
     allowed = sections('b3_allowlisted_write')
     other = sections('b3_wrong_field')
-    assert allowed['kprobe/finish_task_switch'] == other['kprobe/finish_task_switch']
-    assert b'component.write/init_task/pid\0' in allowed['.BTF']
-    assert b'component.write/init_task/tgid\0' in other['.BTF']
+    plain = sections('b3_plain_write')
+    for obj, field in [(allowed, b'pid'), (other, b'tgid'), (plain, None)]:
+        assert obj['kprobe/finish_task_switch'] == plain['kprobe/finish_task_switch']
+        for member in (b'pid', b'tgid'):
+            tag = b'component.write/init_task/' + member + b'\0'
+            assert (tag in obj['.BTF']) == (field == member)
 
     pair = sections('b2_pair')
     native = sections('native_record')
