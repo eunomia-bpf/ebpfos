@@ -226,6 +226,7 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         version.programs.return_value = [dict(member=name, tier=tier)
                                          for name, tier in zip(component['entry_points'], reported)]
         receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='pid', pid=42, **options)
+        assert version.load.call_args.kwargs['logs'] == tmp_path/'verifier'/receipt['id']
         assert receipt['entry_tiers'] == dict(zip(component['entry_points'], reported))
         assert receipt['policy'] == ctor.call_args.kwargs['policy'] == options.get('policy', 'livepatch')
         assert receipt['tier'] == expected
@@ -234,3 +235,12 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         assert receipt['rollback'] == dict(publication=receipt['id'])
         assert call('rollback', **receipt['rollback']) == dict(rolled_back=receipt['id'])
         assert call('list') == []
+
+    version.load.side_effect = PermissionError(13, 'Permission denied')
+    refused = dict(component=tmp_path, library=tmp_path/'lib.so', scope='global', policy='safe')
+    assert main(tool_arguments(args, 'publish', refused)) == 1
+    logs = version.load.call_args.kwargs['logs']
+    failure = capsys.readouterr()
+    assert not failure.out and '[Errno 13] Permission denied' in failure.err
+    assert logs.is_dir() and logs.parent == tmp_path/'verifier' and str(logs) in failure.err
+    assert call('list') == []
