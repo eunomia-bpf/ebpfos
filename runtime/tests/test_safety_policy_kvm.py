@@ -4,6 +4,7 @@ import gzip
 import io
 import json
 from pathlib import Path
+import struct
 import subprocess
 
 import pytest
@@ -57,57 +58,81 @@ def test_safety_policy_regressions(request, tmp_path):
                           rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
 
 
+# Each pair differs only in its loop declaration. Neither field grant
+# supplies a progress guarantee for the polling loop.
+LOOPS = {
+    'protocol': (0, 1),
+    'plain': (0, 0),
+    'bounded-tagged': (6, 1),
+    'bounded': (6, 0),
+}
+
+
 def check_write_grants(tmp_path, image, output, files, includes, run):
     # Same image, same tagged object, with a boot-only grant in a load-only guest.
     controls = build_write_controls(tmp_path, includes, run)
     controls.update({name: files[name] for name in ('driver', 'b3_allowlisted_write.o',
                                                    'b3_plain_write.o')})
-    launch = ('set -e\n/driver --safe /b3_allowlisted_write.o /b3_plain_write.o '
-              '/other-owner.o /protocol.o /walked.o > /output/safe.csv 2> /output/safe.log\n'
-              'mv /output/control-0.verifier /output/requested.verifier\n'
-              'mv /output/control-1.verifier /output/plain.verifier\n'
-              '/driver /protocol.o /walked.o > /output/livepatch.csv 2> /output/livepatch.log\n')
+    shared = ['walked', *LOOPS]
+    safe = ['b3_allowlisted_write', 'b3_plain_write', 'other-owner', *shared]
+    launch = 'set -e\n'
+    for policy, flag, names in [('safe', '--safe', safe), ('livepatch', '', shared)]:
+        objects = ' '.join(f'/{name}.o' for name in names)
+        launch += f'/driver {flag} {objects} > /output/{policy}.csv 2> /output/{policy}.log\n'
+        for index, name in enumerate(names):
+            launch += f'mv /output/control-{index}.verifier /output/{policy}-{name}.verifier\n'
     # A nonempty policy for a different member must not authorize pid.
     for label, field in [('other-field', 'tgid'), ('operator', 'pid')]:
         guest(tmp_path/'guest', output, Path(image).resolve(), controls, launch, label,
               kernel_args=f'ebpfos_safe_writes=task_struct.{field}', timeout_seconds=120,
               retire_staging=True)
-    check_operator_loads(output/'operator', '1')
-    check_operator_loads(output/'other-field', '0')
+    check_operator_loads(output/'operator', granted=True)
+    check_operator_loads(output/'other-field', granted=False)
 
 
-def check_operator_loads(directory, expected):
+def check_operator_loads(directory, *, granted):
     def read(name):
         return gzip.decompress((directory/(name+'.gz')).read_bytes()).decode()
 
+    def check_rows(policy, errors):
+        rows = csv.DictReader(io.StringIO(read(policy+'.csv')))
+        assert [(r['object'], r['loaded'], r['error'], r['runs']) for r in rows] == [
+            (f'/{name}.o', '0' if error else '1', str(error), '0')
+            for name, error in errors.items()]
+
     assert read('launch.rc').strip() == '0', read('safe.log')
-    data = list(csv.DictReader(io.StringIO(read('safe.csv'))))
-    assert [(r['object'], r['loaded'], r['runs']) for r in data] == [
-        ('/b3_allowlisted_write.o', expected, '0'), ('/b3_plain_write.o', '0', '0'),
-        ('/other-owner.o', '0', '0'), ('/protocol.o', '0', '0'), ('/walked.o', '0', '0')]
-    assert data[-1]['error'] == '-13'
-    assert 'untrusted_ptr_' in read('control-4.verifier')
-    denied = ['plain.verifier', 'control-2.verifier', 'control-4.verifier']
-    if expected == '0':
-        denied.append('requested.verifier')
+    check_rows('safe', {
+        'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
+        'other-owner': -13, 'walked': -13, 'protocol': -22, 'plain': -22,
+        'bounded-tagged': 0, 'bounded': 0,
+    })
+    check_rows('livepatch', dict.fromkeys(['walked', *LOOPS], 0))
+    assert 'untrusted_ptr_' in read('safe-walked.verifier')
+    denied = ['b3_plain_write', 'other-owner', 'walked']
+    if not granted:
+        denied.append('b3_allowlisted_write')
     for name in denied:
-        log = read(name)
+        log = read(f'safe-{name}.verifier')
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
-    assert 'infinite loop detected' in read('control-3.verifier')
-    live = csv.DictReader(io.StringIO(read('livepatch.csv')))
-    assert [(r['object'], r['loaded'], r['runs']) for r in live] == [
-        ('/protocol.o', '1', '0'), ('/walked.o', '1', '0')]
+    for name in ('protocol', 'plain'):
+        assert 'infinite loop detected' in read(f'safe-{name}.verifier')
+        assert 'kernel protocol loop state covered' in read(f'livepatch-{name}.verifier')
+    for name in LOOPS:
+        assert 'kernel protocol loop state covered' not in read(f'safe-{name}.verifier')
 
 
 def build_write_controls(tmp_path, includes, run):
     files = {}
-    for name, source, flag in (
-            ('other-owner', 'runtime/tests/safety_policy_entry.c', '-DCASE=20'),
-            ('walked', 'runtime/tests/safety_policy_entry.c', '-DCASE=21'),
-            ('protocol', 'tools/componentizer/tests/protocol_loops/program.c', '-DTAG=1')):
+    for name, case in [('other-owner', 20), ('walked', 21)]:
         obj = tmp_path/f'{name}.o'
-        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, flag, '-c',
-             ROOT/source, '-o', obj])
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DCASE={case}', '-c',
+             ROOT/'runtime/tests/safety_policy_entry.c', '-o', obj])
+        files[obj.name] = obj
+    for name, (kind, tag) in LOOPS.items():
+        obj = tmp_path/f'{name}.o'
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DKIND={kind}',
+             f'-DTAG={tag}', '-c', ROOT/'tools/componentizer/tests/protocol_loops/program.c',
+             '-o', obj])
         files[obj.name] = obj
     return files
 
@@ -120,14 +145,24 @@ def test_write_control_metadata(tmp_path):
                 '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
     files = build_write_controls(tmp_path, includes, lambda argv: subprocess.run(argv, check=True))
-    owner, walked, protocol = [{s.name: s.data for s in ELF(files[name], machine=247).sections}
-                               for name in ('other-owner.o', 'walked.o', 'protocol.o')]
+
+    def sections(name):
+        return {s.name: s.data for s in ELF(files[name+'.o'], machine=247).sections}
+
+    owner, walked = sections('other-owner'), sections('walked')
     assert walked['kprobe/finish_task_switch'] and b'real_parent\0' in walked['.BTF']
     assert b'component.write/init_task/pid\0' in walked['.BTF']
     assert owner['.text'] and owner['kprobe/finish_task_switch']
     assert b'component.write/init_task/pid\0' in owner['.BTF']
     assert b'caller-validated\0' in owner['.BTF']
-    assert b'loop:kernel_protocol\0' in protocol['.BTF']
+    for tagged, plain in [('protocol', 'plain'), ('bounded-tagged', 'bounded')]:
+        annotated, bare = sections(tagged), sections(plain)
+        assert b'loop:kernel_protocol\0' in annotated['.BTF']
+        assert b'loop:kernel_protocol\0' not in bare['.BTF']
+        assert annotated['socket'] == bare['socket']
+        # A fully unrolled poll would no longer test the verifier's loop proof.
+        assert any(op & 7 in (5, 6) and off < 0
+                   for op, _, off, _ in struct.iter_unpack('<BBhi', bare['socket']))
 
 
 CASES = {

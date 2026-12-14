@@ -64,6 +64,11 @@ CONTRACT SEC(PROGRAM_SECTION) int entry(struct __sk_buff *ctx)
 			bpf_ringbuf_discard(reference, 0);
 	}
 	return 0;
+#elif KIND == 6
+	/* This poll terminates even if the producer never clears the flag. */
+#pragma clang loop unroll(disable)
+	for (unsigned i = 0; i < 8 && p->flag; i++) { }
+	return p->value;
 #else
 	return observe(p);
 #endif
