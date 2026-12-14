@@ -20,7 +20,13 @@
 #define LENGTH SPAN
 #endif
 
-__noinline int consume(__u64 *data ACCESS LENGTH, __u64 key, __u64 bytes)
+#ifdef LIMIT
+#define BOUND TAG("max:" LIMIT)
+#else
+#define BOUND
+#endif
+
+__noinline int consume(__u64 *data ACCESS LENGTH, __u64 key, __u64 bytes BOUND)
 {
 	asm volatile("" : : "r"(data), "r"(key), "r"(bytes) : "memory");
 	return bytes == key;

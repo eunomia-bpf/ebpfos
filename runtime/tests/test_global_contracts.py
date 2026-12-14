@@ -18,6 +18,8 @@ CASES = {
     'null': (['NULL_INPUT'], REJECTION),
     'second-null': (['SECOND_NULL'], REJECTION),
     'self-count': (['SELF_COUNT'], 'arg#0 has invalid count contract'),
+    'at-max': (['LIMIT="8"'], None),
+    'over-max': (['LIMIT="7"'], 'safe policy: unsatisfied argument contract for consume arg#2'),
     'long': (['OVERSIZED'], REJECTION),
     'writable': (['WRITABLE'], None),
     'forward': (['FORWARD'], None),
@@ -53,6 +55,8 @@ def test_contract_objects(contracts):
             size = b'arg:sz:0' if 'SELF_COUNT' in defines else b'arg:sz:2'
             assert (size in btf) == ('FIXED' not in defines)
             assert (b'arg:readonly' in btf) == ('WRITABLE' not in defines or 'FORWARD' in defines)
+            if name in ('at-max', 'over-max'):
+                assert (b'arg:max:8' if name == 'at-max' else b'arg:max:7') in btf
             symbols = elf.get_section_by_name('.symtab')
             targets = [symbols.get_symbol(rel['r_info_sym']).name
                        for section in elf.iter_sections() if section['sh_type'] == 'SHT_REL'
@@ -85,9 +89,17 @@ def test_global_contracts(request, tmp_path, contracts):
             reject = policy == 'safe' and reason
             assert row['object'] == f'/{name}.o' and row['runs'] == '0'
             assert row['loaded'] == ('0' if reject else '1'), (policy, name, row, log[-1200:])
+            summary = "('consume') is global and assumed valid"
             if reject:
+                assert row['error'] == '-13', (name, row)
                 assert reason in log, (name, log[-1200:])
                 if name == 'different-count':
                     assert 'incompatible forwarded buffer' in log, log[-1200:]
-            elif name != 'self-count':
-                assert "('consume') is global and assumed valid" in log, (name, log[-1200:])
+                if name == 'second-null':
+                    assert summary in log.partition(reason)[0], log[-1200:]
+                if name == 'long':
+                    assert 'invalid read from stack' in log, log[-1200:]
+            elif name == 'self-count':
+                assert "('consume') in caller context" in log, log[-1200:]
+            else:
+                assert summary in log, (name, log[-1200:])
