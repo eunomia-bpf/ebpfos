@@ -305,6 +305,7 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
             tool_arguments(args, 'publish', dict(component='c', scope='global', policy=invalid))
 
     args.state, args.pins = tmp_path/'state', tmp_path/'pins'
+    paths = dict(component=str(tmp_path), library=str(tmp_path/'lib.so'))
     component = dict(id='pair', entry_points=['f', 'g'])
     (tmp_path/'component.json').write_text(json.dumps(component))
     ctor = MagicMock()
@@ -324,10 +325,10 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
     with monkeypatch.context() as publisher:
         publisher.chdir(tmp_path)
         publisher.setattr(args, 'pins', Path('pins'))
-        receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='object', cgroup='leaf')
+        receipt = call('publish', **paths, scope='object', cgroup='leaf')
     assert receipt['cgroup'] == str(tmp_path/'leaf')
     assert receipt['pin'] == str(tmp_path/'pins'/receipt['id'])
-    peer = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='pid', pid=7)
+    peer = call('publish', **paths, scope='pid', pid=7)
     assert {row['id'] for row in call('list')} == {peer['id'], receipt['id']}
     links.open.reset_mock()
     assert call('list', **receipt['rollback']) == [dict(receipt, kernel=dict(detached=False))]
@@ -348,7 +349,7 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
     ]:
         version.programs.return_value = [dict(member=name, tier=tier)
                                          for name, tier in zip(component['entry_points'], reported)]
-        receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='pid', pid=42, **options)
+        receipt = call('publish', **paths, scope='pid', pid=42, **options)
         assert version.load.call_args.kwargs['logs'] == tmp_path/'verifier'/receipt['id']
         assert receipt['entry_tiers'] == dict(zip(component['entry_points'], reported))
         assert receipt['policy'] == ctor.call_args.kwargs['policy'] == options.get('policy', 'livepatch')
@@ -360,7 +361,7 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         assert call('list') == []
 
     version.load.side_effect = PermissionError(13, 'Permission denied')
-    refused = dict(component=tmp_path, library=tmp_path/'lib.so', scope='global', policy='safe')
+    refused = dict(paths, scope='global', policy='safe')
     assert main(tool_arguments(args, 'publish', refused)) == 1
     logs = version.load.call_args.kwargs['logs']
     failure = capsys.readouterr()
