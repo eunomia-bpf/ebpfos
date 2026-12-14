@@ -21,6 +21,8 @@ structure Contract where
 def Contract.allowed (c : Contract) (indirect : Bool) : Bool :=
   if c.registered then c.permitted && (!indirect || c.nativeABI) else c.primitive
 
+/-- Both maps use resolved function indices. The call form is indexed by
+the calling instruction. Only base-kernel contracts populate `resident`. -/
 structure Boundary where
   member : Nat → Option TrustTier
   resident : Nat → Option Contract
@@ -52,13 +54,15 @@ private theorem continuation {p : Program} {b : Boundary} {owner pc s}
     VerifiedAt p b pc := by
   intro n lookup
   have same : n.owner = owner ∧ n.before = s := by simpa [continues, lookup] using next
-  exact same.1.symm ▸ verified
+  rwa [same.1]
+
+variable {p : Program} {b : Boundary} {m u : Machine}
+  {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
 
 /-- The tier invariant is independent of the effects of native calls.
 They resume at the original caller's continuation. -/
-theorem step_in_scope {p : Program} {b : Boundary} (checked : check p = true)
-    (safe : Admitted p b) {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
-    {m u : Machine} (scope : InScope p b m) (step : ContextTyping.Step p native m u) :
+theorem step_in_scope (checked : check p = true) (safe : Admitted p b)
+    (scope : InScope p b m) (step : ContextTyping.Step p native m u) :
     InScope p b u := by
   obtain ⟨current, stack⟩ := scope
   cases step with
@@ -89,19 +93,28 @@ theorem step_in_scope {p : Program} {b : Boundary} (checked : check p = true)
   | ret _ _ _ =>
     exact ⟨stack _ (by simp), fun frame member => stack frame (List.mem_cons_of_mem _ member)⟩
 
-theorem execution_in_scope {p : Program} {b : Boundary} (checked : check p = true)
-    (safe : Admitted p b) {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
-    {m u : Machine} (scope : InScope p b m)
+theorem execution_in_scope (checked : check p = true) (safe : Admitted p b)
+    (scope : InScope p b m)
     (run : ContextTyping.Execution (ContextTyping.Step p native) m u) : InScope p b u := by
   induction run with
   | nil => exact scope
   | cons step _ ih => exact ih (step_in_scope checked safe scope step)
 
+/-- Excluding trusted targets does not depend on native effect summaries. -/
+theorem no_trusted_target (checked : check p = true) (safe : Admitted p b)
+    (scope : InScope p b m) (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} {target resume : Nat} {f : ContextTyping.Function}
+    (lookup : p.nodes[u.pc]? = some n) (action : n.action = .call target resume)
+    (callee : p.functions[target]? = some f) :
+    b.member target ≠ some .trusted := by
+  have ok := safe lookup ((execution_in_scope checked safe scope run).1 n lookup) action callee
+  unfold Target at ok
+  split at ok <;> simp [ok.1]
+
 /-- At any depth, call permission and caller obligations hold together.
 The native effect premise concerns the callee's postcondition only. -/
-theorem reached_call {p : Program} {b : Boundary} (checked : check p = true)
-    (safe : Admitted p b) {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
-    (effects : NativeSound native) {m u : Machine} (scope : InScope p b m) (typed : Typed p m)
+theorem reached_call (checked : check p = true) (safe : Admitted p b)
+    (effects : NativeSound native) (scope : InScope p b m) (typed : Typed p m)
     (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
     {n : Node} {target resume : Nat} {f : ContextTyping.Function}
     (lookup : p.nodes[u.pc]? = some n) (action : n.action = .call target resume)
@@ -126,7 +139,7 @@ theorem reached_call {p : Program} {b : Boundary} (checked : check p = true)
     rw [if_neg localCall]
     exact targetOK.1
 
-/-- A context-correct call can still cross into a trusted body. Changing only
+/- A context-correct call can still cross into a trusted body. Changing only
 the callee tier leaves the source program and its context checks unchanged. -/
 private def task : ContextTyping.State := ⟨.task, true, false, [], []⟩
 
@@ -139,11 +152,24 @@ private def members (callee : TrustTier) : Boundary :=
 
 example : check pair = true := by decide
 
-example : ¬ Admitted pair (members .trusted) := by
-  intro safe
-  have target := safe (pc := 0) (n := ⟨0, task, .call 1 1⟩)
-    (f := ⟨task, task, 2, false, false⟩) rfl rfl rfl rfl
-  simp [Target, members] at target
+example (tier : TrustTier) : Admitted pair (members tier) ↔ tier = .verified := by
+  constructor
+  · intro safe
+    have target := safe (pc := 0) (n := ⟨0, task, .call 1 1⟩)
+      (f := ⟨task, task, 2, false, false⟩) rfl rfl rfl rfl
+    exact Option.some.inj target.1
+  · rintro rfl pc n target resume f lookup _ action called
+    have node := lookup_member lookup
+    simp only [pair, List.mem_cons, List.not_mem_nil, or_false] at node
+    rcases node with rfl | rfl | rfl <;> cases action
+    simp [pair] at called
+    subst f
+    exact ⟨rfl, ⟨⟨1, task, .ret⟩, rfl, rfl⟩⟩
+
+-- A declaration cannot hide a resident primitive's blocking behavior.
+example : ¬ Target pair
+    ⟨fun _ => none, fun _ => some ⟨false, false, false, true, true⟩, fun _ => false⟩
+    0 1 ⟨task, task, 0, true, false⟩ := by simp [Target, Contract.allowed]
 
 -- A primitive name cannot override registration. Register calls also need the native ABI.
 example : Contract.allowed ⟨true, false, true, true, false⟩ false = false := by decide
