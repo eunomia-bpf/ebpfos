@@ -40,7 +40,12 @@ def test_existing_native_objects_and_member_lookup(prepared,name):
 
 
 def test_old_library_reports_missing_epoch_export(prepared):
+    with pytest.raises(ValueError, match='predates the safety-policy profiles'):
+        ComponentVersion(component(), prepared/'first.o', library=prepared/'old-libcomponent.so', policy='safe')
     with ComponentVersion(component(),prepared/'first.o',library=prepared/'old-libcomponent.so')as version:
+        with pytest.raises(OSError) as unsupported:
+            version.bind(scope='pid', pid=1)
+        assert unsupported.value.errno == errno.EOPNOTSUPP
         with pytest.raises(AttributeError):version.link(module='owned_epoch_fixture',epoch=True)
 
 
