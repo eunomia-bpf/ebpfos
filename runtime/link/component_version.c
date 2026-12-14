@@ -805,11 +805,17 @@ int rt_component_link_info(int link, uint32_t *targets, uint32_t *programs,
  *count = info.entry.count;*revision = info.entry.revision;*detached = info.entry.detached;
  *btf_object_id = info.entry.target_btf_obj_id;*cgroup_id = info.entry.cgroup_id;return 0;
 }
-int rt_component_program_info(int fd, uint32_t *id, uint32_t *type)
+int rt_component_program_info_with_tier(int fd, uint32_t *id, uint32_t *type, uint32_t *tier)
 {
  struct bpf_prog_info info = {};uint32_t size = sizeof(info);
  int error = bpf_prog_get_info_by_fd(fd,&info,&size);if (error) return error;
+ if (tier)
+  *tier = size >= offsetof(struct bpf_prog_info, tier) + sizeof(info.tier) ? info.tier : UINT32_MAX;
  *id = info.id;*type = info.type;return 0;
+}
+int rt_component_program_info(int fd, uint32_t *id, uint32_t *type)
+{
+ return rt_component_program_info_with_tier(fd, id, type, NULL);
 }
 const char *rt_component_libbpf_version(void) {return libbpf_version_string();}
 const char *rt_component_program_type(uint32_t type) {return libbpf_bpf_prog_type_str(type);}

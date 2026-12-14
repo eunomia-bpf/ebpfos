@@ -82,6 +82,8 @@ int rt_component_link_info(int link, uint32_t *targets, uint32_t *programs,
                            uint32_t *count, uint64_t *revision, uint32_t *detached,
                            uint32_t *btf_object_id, uint64_t *cgroup_id);
 int rt_component_program_info(int fd, uint32_t *id, uint32_t *type);
+/* A kernel that returns a shorter record leaves the tier unknown (UINT32_MAX). */
+int rt_component_program_info_with_tier(int fd, uint32_t *id, uint32_t *type, uint32_t *tier);
 const char *rt_component_program_type(uint32_t type);
 const char *rt_component_libbpf_version(void);
 #endif
