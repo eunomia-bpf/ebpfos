@@ -1,14 +1,8 @@
 """Check independent global argument contracts against each call site."""
-import csv
-import gzip
-import io
-import subprocess
-
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from tests.toolchain import ROOT, libbpf
-from tools.kvm_guest import guest
+from runtime.tests.fixtures.safety_policy import build_contract_objects, run_contracts
 
 REJECTION = 'safe policy: unsatisfied argument contract for consume arg#0'
 CASES = {
@@ -31,19 +25,7 @@ CASES = {
 @pytest.fixture(scope='module')
 def contracts(tmp_path_factory):
     work = tmp_path_factory.mktemp('contracts')
-    library = libbpf()
-    includes = ['-I' + str(library.parent.parent/'uapi'), '-I' + str(ROOT/'kernel/tools/lib'),
-                '-I' + str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
-    files = {'driver': work/'driver'}
-    subprocess.run(['cc', '-O2', '-static', *includes, ROOT/'runtime/tests/native_call_check.c',
-                    library, '-lelf', '-lz', '-lzstd', '-o', files['driver']], check=True)
-    for name, (defines, _) in CASES.items():
-        obj = work/f'{name}.o'
-        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
-                        *['-D' + flag for flag in defines], '-c',
-                        ROOT/'runtime/tests/global_contracts.bpf.c', '-o', obj], check=True)
-        files[obj.name] = obj
-    return files
+    return build_contract_objects(work, 'global_contracts.bpf.c', CASES)
 
 
 def test_contract_objects(contracts):
@@ -67,32 +49,13 @@ def test_contract_objects(contracts):
 
 @pytest.mark.guest
 def test_global_contracts(request, tmp_path, contracts):
-    output = request.config.getoption('--guest-results')/'global-contracts'
-    output.mkdir(parents=True, exist_ok=True)
-    launch = 'set -e\n'
-    objects = ' '.join(f'/{name}.o' for name in CASES)
-    for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
-        launch += f'/driver {flag} {objects} > /output/{policy}.csv 2> /output/{policy}.log\n'
-        for index, name in enumerate(CASES):
-            launch += f'mv /output/control-{index}.verifier /output/{policy}-{name}.verifier\n'
-    guest(tmp_path, output, request.config.getoption('--kernel-image'), contracts, launch,
-          'loads', timeout_seconds=120, retire_staging=True)
-
-    def read(name):
-        return gzip.decompress((output/'loads'/f'{name}.gz').read_bytes()).decode()
-
-    assert read('launch.rc').strip() == '0'
-    for policy in ('safe', 'livepatch'):
-        rows = csv.DictReader(io.StringIO(read(policy + '.csv')))
-        for (name, (_, reason)), row in zip(CASES.items(), rows, strict=True):
-            log = read(f'{policy}-{name}.verifier')
-            reject = policy == 'safe' and reason
-            assert row['object'] == f'/{name}.o' and row['runs'] == '0'
-            assert row['loaded'] == ('0' if reject else '1'), (policy, name, row, log[-1200:])
+    profiles = run_contracts(request, tmp_path, 'global-contracts', contracts, CASES, sleepable=False)
+    for policy, records in profiles.items():
+        for name, (row, log) in records.items():
+            _, reason = CASES[name]
             summary = "('consume') is global and assumed valid"
-            if reject:
+            if policy == 'safe' and reason:
                 assert row['error'] == '-13', (name, row)
-                assert reason in log, (name, log[-1200:])
                 if name == 'different-count':
                     assert 'incompatible forwarded buffer' in log, log[-1200:]
                 if name == 'second-null':
