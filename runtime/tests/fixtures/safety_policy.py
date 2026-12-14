@@ -33,17 +33,6 @@ def build_driver(tmp_path, run):
     return driver, includes
 
 
-def component_files(tmp_path):
-    """Stage the publication command and its library for policy tests."""
-    files = {'libcomponent.so': build_library(tmp_path/'library')}
-    files.update(runtime_dependencies(files, ()))
-    files.update(python_runtime_files())
-    for path in ('runtime/cli.py', 'runtime/link/component_version.py',
-                 'tools/toolchain/__init__.py', 'tools/common.py'):
-        files[path] = ROOT/path
-    return files
-
-
 def parent_read_tag(path):
     """Match the sole word load of pid to its source coordinate."""
     from tools.aot.elf import ELF, btf_extensions
@@ -80,6 +69,17 @@ def build_fixtures(tmp_path, run, cases):
             make_records(tmp_path)
             run(['llvm-objcopy-18', '--add-section', f'.bpf.native={tmp_path}/2.records', obj])
     return files, includes
+
+
+def component_files(tmp_path):
+    """Stage the publication command and its library for policy tests."""
+    files = {'libcomponent.so': build_library(tmp_path/'library')}
+    files.update(runtime_dependencies(files, ()))
+    files.update(python_runtime_files())
+    for path in ('runtime/cli.py', 'runtime/link/component_version.py',
+                 'tools/toolchain/__init__.py', 'tools/common.py'):
+        files[path] = ROOT/path
+    return files
 
 
 def profile_inputs(request, directory):
