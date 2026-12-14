@@ -13,6 +13,7 @@ from tools.kvm_guest import guest
 
 INHERITED = 'safe policy: cannot release an inherited RCU read lock'
 UNBALANCED = 'safe policy: unbalanced RCU read lock on subprogram return'
+MAIN_EXIT = 'BPF_EXIT instruction in main prog cannot be used inside bpf_rcu_read_lock-ed region'
 CASES = {
     'pair': ([], None),
     'nested': (['NESTED'], None),
@@ -28,6 +29,8 @@ CASES = {
     'nested-pair-leave': (['NESTED', 'LOCAL_PAIR', 'LEAVE'], UNBALANCED),
     'callback-pair': (['CALLBACK'], None),
     'callback-replace': (['CALLBACK', 'REPLACE'], INHERITED),
+    'callback-leave': (['CALLBACK', 'LEAVE'], UNBALANCED),
+    'callback-nested-leave': (['CALLBACK', 'NESTED', 'LEAVE'], UNBALANCED),
     'callback-branch-pair': (['CALLBACK', 'CONDITIONAL'], None),
     'callback-branch-replace': (['CALLBACK', 'CONDITIONAL', 'REPLACE'], INHERITED),
     'callback-nested-pairs': (['CALLBACK', 'NESTED', 'LOCAL_PAIR'], None),
@@ -89,12 +92,12 @@ def test_rcu_frame_objects(rcu_frames):
             kind = 1 if 'CALLBACK' in flags else 10
             assert any(op == kind and sym['st_info']['type'] == 'STT_SECTION'
                        for op, sym in entry), name
-            if 'NESTED' in flags or 'LEAVE' in flags:
+            if 'NESTED' in flags or 'LEAVE' in flags or 'CALLBACK' in flags:
                 targets = [sym.name or elf.get_section(sym['st_shndx']).name
                            for _, sym in entry]
-                # In LEAVE cases the caller closes one section opened by the leaf.
+                # Only a direct call can rely on the leaf opening a section.
                 releases = 2 if 'NESTED' in flags else 1
-                inherited = releases - 1 if 'LEAVE' in flags else releases
+                inherited = releases - int('LEAVE' in flags and 'CALLBACK' not in flags)
                 expected_entry = [lock] * inherited + ['.text'] + [unlock] * releases
                 assert targets == expected_entry, (name, targets)
 
@@ -118,10 +121,15 @@ def test_rcu_frames(request, tmp_path, rcu_frames):
     assert read('launch.rc').strip() == '0'
     for policy in ('safe', 'livepatch'):
         rows = csv.DictReader(io.StringIO(read(policy + '.csv')))
-        for (name, (_, reason)), row in zip(CASES.items(), rows, strict=True):
+        for (name, (flags, reason)), row in zip(CASES.items(), rows, strict=True):
             log = read(f'{policy}-{name}.verifier')
-            reject = policy == 'safe' and reason is not None
+            if policy == 'livepatch':
+                # A leaked callback section remains open at the caller's final exit.
+                reason = MAIN_EXIT if 'CALLBACK' in flags and 'LEAVE' in flags else None
             assert row['object'] == f'/{name}.o' and row['runs'] == '0'
-            assert row['loaded'] == ('0' if reject else '1'), (policy, name, row, log[-1200:])
-            if reject:
-                assert row['error'] == '-22' and reason in log, (name, row, log[-1200:])
+            detail = (policy, name, row, log[-1200:])
+            if reason is None:
+                assert row['loaded'] == '1' and row['error'] == '0', detail
+            else:
+                assert row['loaded'] == '0' and row['error'] == '-22', detail
+                assert reason in log.splitlines(), detail
