@@ -84,17 +84,6 @@ def test_policy_fixture_controls(tmp_path):
     assert b'fn:sleepable\0' in tagged['.BTF']
     assert b'fn:sleepable\0' not in untagged['.BTF']
 
-    allowed = sections('b3_allowlisted_write')
-    other = sections('b3_wrong_field')
-    assert allowed['kprobe/finish_task_switch'] == other['kprobe/finish_task_switch']
-    assert b'component.write/init_task/pid\0' in allowed['.BTF']
-    assert b'component.write/init_task/tgid\0' in other['.BTF']
-
-    pair = sections('b2_pair')
-    native = sections('native_record')
-    assert pair['syscall'] == native['syscall']
-    assert '.bpf.native' not in pair and native['.bpf.native']
-
     color = sections('node_color')
     parent = sections('parent_color')
     claimed = sections('parent_color_tagged')
@@ -105,3 +94,14 @@ def test_policy_fixture_controls(tmp_path):
     for obj, loads in ((color, 1), (parent, 2)):
         assert b'__rb_parent_color\0' in obj['.BTF']
         assert obj[entry][::8].count(0x79) == loads
+
+    allowed = sections('b3_allowlisted_write')
+    other = sections('b3_wrong_field')
+    assert allowed['kprobe/finish_task_switch'] == other['kprobe/finish_task_switch']
+    assert b'component.write/init_task/pid\0' in allowed['.BTF']
+    assert b'component.write/init_task/tgid\0' in other['.BTF']
+
+    pair = sections('b2_pair')
+    native = sections('native_record')
+    assert pair['syscall'] == native['syscall']
+    assert '.bpf.native' not in pair and native['.bpf.native']

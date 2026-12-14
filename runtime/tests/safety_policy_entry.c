@@ -179,14 +179,6 @@ SEC("syscall") int policy_rcu(void *ctx)
 #endif
  return 0;
 }
-#elif CASE == 18
-/* A declaration for a different field cannot authorize the pid write. */
-__attribute__((btf_decl_tag("component.write/init_task/tgid")))
-SEC("kprobe/finish_task_switch") int policy_b3_other(void *ctx)
-{
- WRITE_TASK_PID(bpf_get_current_task_btf());
- return 0;
-}
 #elif CASE >= 22 && CASE <= 24
 /* A packed parent link is an integer field even in a trusted node.
  * Reading the color needs no additional pointer contract.
@@ -212,6 +204,14 @@ int node_color(struct rb_node *node __arg_trusted)
  link = parent->__rb_parent_color;
 #endif
  return link & 1;
+}
+#elif CASE == 18
+/* A declaration for a different field cannot authorize the pid write. */
+__attribute__((btf_decl_tag("component.write/init_task/tgid")))
+SEC("kprobe/finish_task_switch") int policy_b3_other(void *ctx)
+{
+ WRITE_TASK_PID(bpf_get_current_task_btf());
+ return 0;
 }
 #else
 #error Unknown safety policy fixture
