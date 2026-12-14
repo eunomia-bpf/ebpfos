@@ -102,7 +102,7 @@ static unsigned int transfer(const char *algorithm, int loss)
 		errx(1, "unexpected retransmission on clean connection");
 	close(peer);
 	close(sender);
-	return loss ? during.tcpi_snd_ssthresh : after.tcpi_snd_cwnd - before.tcpi_snd_cwnd;
+	return loss ? during.tcpi_snd_ssthresh : after.tcpi_snd_cwnd > before.tcpi_snd_cwnd;
 }
 
 int main(int argc, char **argv)
@@ -127,6 +127,8 @@ int main(int argc, char **argv)
 		check(bpf_program__set_flags(prog, bpf_program__flags(prog) | BPF_F_EBPFOS_COMPONENT));
 		check(bpf_program__set_safety_policy(prog, policy));
 	}
+	/* A setup error cannot count as the expected admission refusal. */
+	check(bpf_object__prepare(obj));
 	int rc = bpf_object__load(obj);
 	if (negative) {
 		fprintf(stderr, "safe Reno load=%d\n", rc);
@@ -142,6 +144,8 @@ int main(int argc, char **argv)
 	puts("phase,name,id,verified_insns,jit_bytes,runs,ns");
 	snapshot(obj, "attached", policy);
 	unsigned int reference = transfer("reno", 1);
+	if (!transfer("reno", 0))
+		errx(1, "native clean transfer did not grow the window");
 	snapshot(obj, "native", policy);
 	unsigned int growth = transfer("reader_test", 0);
 	if ((control && growth) || (!control && !growth))
