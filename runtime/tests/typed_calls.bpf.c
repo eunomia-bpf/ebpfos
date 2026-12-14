@@ -12,7 +12,12 @@ extern unsigned long _copy_to_user(void *, const void *, unsigned long) __ksym;
 
 SEC("syscall") int read_source(void *ctx)
 {
-	return _copy_to_user(0, (const void *)&data, sizeof(data));
+	typeof(&_copy_to_user) copy = _copy_to_user;
+
+#ifdef INDIRECT
+	asm volatile("" : "+r"(copy));
+#endif
+	return copy(0, (const void *)&data, sizeof(data));
 }
 #else
 extern long copy_from_kernel_nofault(void *, const void *, unsigned long) __ksym;
