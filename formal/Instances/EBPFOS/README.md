@@ -87,10 +87,19 @@ contract for the exact entry, block and observed cell. It needs a bound
 on producer work, bounded service and visibility of completion. This
 extension is a proof premise only. The kernel does not consume this table.
 
-The results count observations. They assume a stable code image, correct
-entry and cell binding, a readable flag and the stated block semantics.
-They do not prove scheduling latency, arbitrary loop termination, or
-translation of the block to native instructions.
+`checked_run` connects this bound to the fetched instructions. Starting
+with arbitrary values in R1 through R3, each flag load consumes one
+observation. A plain poll takes two instructions per observation. A
+counted poll initializes once, then takes nine instructions for a busy
+sample or two for a clear sample. For a count of seven, `busy_run` gives
+exactly 73 instructions on a permanently busy flag. An immediately clear
+flag needs only three. Both paths stop just before the following value
+load. `past_exit` excludes any longer run of the same block.
+
+The proof assumes a stable code image, correct entry and cell binding,
+and a readable flag at the address in R0. It covers only these instruction
+forms. Instruction counts imply no scheduling latency bound or guarantee
+about translation to native instructions.
 
 ## Object lifetime and factory return
 

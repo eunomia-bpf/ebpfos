@@ -222,4 +222,218 @@ theorem safe_plain {memory} {site : Site} (image : Image memory site.pc (block .
     have same := shape_unique image ok
     simp [same, limit] at ok
 
+/-- Instruction indices are relative to the loop block. R0 retains the
+resolved flag address throughout. The sample index changes only on LDXW. -/
+structure State where
+  pc : Nat
+  reads : Nat
+  r1 : Word
+  r2 : Word
+  r3 : Word
+  deriving DecidableEq
+
+private def jump (pc : Nat) (off : Int) : Nat := ((pc : Int) + 1 + off).toNat
+
+/-- Single-instruction semantics for the forms in the two blocks.
+Falling through the end leaves the following value load unexecuted. -/
+def tick (code : Program) (flag : Samples) (s : State) : Option State := do
+  let op ← code[s.pc]?
+  let next := {s with pc := s.pc + 1}
+  match op with
+  | ⟨0xb7, 1, 0, 0, imm⟩ =>
+    if imm < 2^31 then some {next with r1 := BitVec.ofNat 64 imm} else none
+  | ⟨0x61, 1, 0, 0, 0⟩ => some {next with r1 := (flag s.reads).setWidth 64, reads := s.reads + 1}
+  | ⟨0x61, 2, 0, 0, 0⟩ => some {next with r2 := (flag s.reads).setWidth 64, reads := s.reads + 1}
+  | ⟨0x15, 2, 0, off, 0⟩ => some {s with pc := if s.r2 = 0 then jump s.pc off else s.pc + 1}
+  | ⟨0x55, 1, 0, off, 0⟩ => some {s with pc := if s.r1 = 0 then s.pc + 1 else jump s.pc off}
+  | ⟨0x55, 3, 0, off, 0⟩ => some {s with pc := if s.r3 = 0 then s.pc + 1 else jump s.pc off}
+  | ⟨0xbf, 2, 1, 0, 0⟩ => some {next with r2 := s.r1}
+  | ⟨0xbf, 3, 1, 0, 0⟩ => some {next with r3 := s.r1}
+  | ⟨0xbf, 1, 2, 0, 0⟩ => some {next with r1 := s.r2}
+  | ⟨0x07, 2, 0, 0, imm⟩ => some {next with r2 := s.r2 + (BitVec.ofNat 32 imm).signExtend 64}
+  | ⟨0x67, 1, 0, 0, 32⟩ => some {next with r1 := s.r1 <<< 32}
+  | ⟨0x77, 3, 0, 0, 32⟩ => some {next with r3 := s.r3 >>> 32}
+  | _ => none
+
+def run (code : Program) (flag : Samples) : Nat → State → Option State
+  | 0, s => some s
+  | k + 1, s => (tick code flag s).bind (run code flag k)
+
+private theorem run_suffix {code flag s t a} (first : run code flag a s = some t) (b : Nat) :
+    run code flag (a + b) s = run code flag b t := by
+  induction a generalizing s with
+  | zero =>
+    simp [run] at first
+    subst s
+    simp
+  | succ k ih =>
+    rw [Nat.succ_add, run]
+    rw [run] at first
+    cases step : tick code flag s with
+    | none => simp [step] at first
+    | some v =>
+      rw [step] at first
+      exact ih first
+
+private theorem append_run {code flag s t u a b}
+    (first : run code flag a s = some t) (second : run code flag b t = some u) :
+    run code flag (a + b) s = some u :=
+  (run_suffix first b).trans second
+
+/-- No longer execution of the same block is possible once its end
+has been reached. This concerns the block alone, before the value load. -/
+theorem past_exit {code flag s t steps} (done : run code flag steps s = some t)
+    (exitPC : t.pc = code.length) {longer : Nat} (lt : steps < longer) :
+    run code flag longer s = none := by
+  rw [show longer = steps + ((longer - steps - 1) + 1) by omega, run_suffix done, run]
+  have endCode : code[t.pc]? = none := List.getElem?_eq_none (Nat.le_of_eq exitPC.symm)
+  have stuck : tick code flag t = none := by
+    unfold tick
+    rw [endCode]
+    rfl
+  rw [stuck]
+  rfl
+
+private theorem wide_zero (x : BitVec 32) : x.setWidth 64 = 0 ↔ x = 0 := by
+  constructor
+  · intro h
+    apply BitVec.eq_of_toNat_eq
+    have eq := congrArg BitVec.toNat h
+    have bound := x.isLt
+    simp [BitVec.toNat_setWidth] at eq ⊢
+    omega
+  · rintro rfl; rfl
+
+private def AtRead (poll : Poll) (i : Nat) (s : State) : Prop :=
+  s.reads = i ∧ match poll with
+    | .plain => s.pc = 0
+    | .counted n => s.pc = 1 ∧ s.r1 = counter n i
+
+/-- Counting starts at the load. A zero sample skips the decrement. -/
+def trip (poll : Poll) (sample : BitVec 32) : Nat :=
+  match poll with
+  | .plain => 2
+  | .counted _ => if sample = 0 then 2 else 9
+
+private theorem plain_steps (flag : Samples) (i : Nat) (a b c : Word) :
+    run (block .plain) flag 2 ⟨0, i, a, b, c⟩ =
+      some ⟨if (flag i).setWidth 64 = 0 then 2 else 0, i + 1, (flag i).setWidth 64, b, c⟩ := by
+  rfl
+
+private theorem test_flag (n : BitVec 31) (flag : Samples) (i : Nat) (a b c : Word) :
+    run (block (.counted n)) flag 2 ⟨1, i, a, b, c⟩ =
+      some ⟨if (flag i).setWidth 64 = 0 then 10 else 3, i + 1, a, (flag i).setWidth 64, c⟩ := by
+  rfl
+
+private theorem test_count (n : BitVec 31) (flag : Samples) (i : Nat) (a b c : Word) :
+    run (block (.counted n)) flag 7 ⟨3, i, a, b, c⟩ =
+      some ⟨if ((a <<< 32) >>> 32) = 0 then 10 else 1, i, a - 1, a - 1, (a <<< 32) >>> 32⟩ := by
+  rw [← BitVec.add_neg_eq_sub]
+  rfl
+
+private theorem one_trip (poll : Poll) (flag : Samples) (i : Nat) (s : State)
+    (atRead : AtRead poll i s) :
+    ∃ t, run (block poll) flag (trip poll (flag i)) s = some t ∧
+      (back flag i poll → AtRead poll (i + 1) t) ∧
+      (¬ back flag i poll → t.pc = (block poll).length ∧ t.reads = i + 1) := by
+  rcases s with ⟨pc, reads, a, b, c⟩
+  cases poll with
+  | plain =>
+    obtain ⟨rfl, rfl⟩ : reads = i ∧ pc = 0 := atRead
+    refine ⟨_, plain_steps flag reads a b c, ?_, ?_⟩
+    · intro h
+      change flag reads ≠ 0 at h
+      exact ⟨rfl, if_neg (mt (wide_zero _).mp h)⟩
+    · intro h
+      have clear : flag reads = 0 := Classical.byContradiction h
+      exact ⟨if_pos ((wide_zero _).mpr clear), rfl⟩
+  | counted n =>
+    obtain ⟨rfl, rfl, rfl⟩ : reads = i ∧ pc = 1 ∧ a = counter n i := atRead
+    have first := test_flag n flag reads (counter n reads) b c
+    by_cases clear : flag reads = 0
+    · rw [if_pos ((wide_zero _).mpr clear)] at first
+      rw [trip, if_pos clear]
+      exact ⟨_, first, fun h => (h.1 clear).elim, fun _ => ⟨rfl, rfl⟩⟩
+    · rw [if_neg (mt (wide_zero _).mp clear)] at first
+      rw [trip, if_neg clear]
+      have finish := append_run first
+        (test_count n flag (reads + 1) (counter n reads) ((flag reads).setWidth 64) c)
+      refine ⟨_, finish, ?_, ?_⟩
+      · intro h
+        exact ⟨rfl, if_neg h.2, rfl⟩
+      · intro h
+        have zero : ((counter n reads <<< 32) >>> 32) = 0 :=
+          Classical.byContradiction (fun nz => h ⟨clear, nz⟩)
+        exact ⟨if_pos zero, rfl⟩
+
+/-- Instructions before observation i, including initialization. -/
+def beforeRead : Poll → Nat → Nat
+  | .plain, i => 2 * i
+  | .counted _, i => 1 + 9 * i
+
+private theorem next_read {poll flag i} (again : back flag i poll) :
+    beforeRead poll i + trip poll (flag i) = beforeRead poll (i + 1) := by
+  cases poll with
+  | plain => simp [beforeRead, trip, Nat.mul_add]
+  | counted n =>
+    rw [trip, if_neg again.1]
+    simp only [beforeRead]
+    omega
+
+private theorem reach_read (poll : Poll) (flag : Samples) (i : Nat) (a b c : Word)
+    (earlier : ∀ j, j < i → back flag j poll) :
+    ∃ s, run (block poll) flag (beforeRead poll i) ⟨0, 0, a, b, c⟩ = some s ∧ AtRead poll i s := by
+  induction i with
+  | zero =>
+    cases poll with
+    | plain => exact ⟨⟨0, 0, a, b, c⟩, rfl, rfl, rfl⟩
+    | counted n =>
+      refine ⟨⟨1, 0, counter n 0, b, c⟩, ?_, rfl, rfl, rfl⟩
+      change (if n.toNat < 2^31 then some _ else none : Option State).bind _ = _
+      rw [if_pos n.isLt]
+      rfl
+  | succ k ih =>
+    have again := earlier k (Nat.lt_succ_self _)
+    obtain ⟨s, prefixRun, ready⟩ := ih (fun j lt => earlier j (by omega))
+    obtain ⟨t, steps, next, _⟩ := one_trip poll flag k s ready
+    rw [← next_read again]
+    exact ⟨t, append_run prefixRun steps, next again⟩
+
+/-- The first untaken back edge reaches the instruction immediately
+following the block, after exactly i + 1 observations. -/
+theorem run_to_exit {poll flag i} (stop : Stops poll flag i) (a b c : Word) :
+    ∃ t, run (block poll) flag (beforeRead poll i + trip poll (flag i)) ⟨0, 0, a, b, c⟩ = some t ∧
+      t.pc = (block poll).length ∧ t.reads = i + 1 := by
+  obtain ⟨s, prefixRun, ready⟩ := reach_read poll flag i a b c stop.1
+  obtain ⟨t, steps, _, done⟩ := one_trip poll flag i s ready
+  exact ⟨t, append_run prefixRun steps, done stop.2⟩
+
+/-- A counted block executes one initialization and at most nine
+instructions per observation. A plain block always uses two per read. -/
+theorem checked_run {memory site poll base bound} (flag : Samples) (a b c : Word)
+    (ok : limit memory site poll base = some bound)
+    (sound : poll = .plain → ∀ budget, base site = some budget → Progress budget flag) :
+    let code := fetch memory site.pc (block poll).length
+    ∃ steps t, run code flag steps ⟨0, 0, a, b, c⟩ = some t ∧
+      t.pc = code.length ∧ t.reads ≤ bound + 1 ∧ steps ≤ beforeRead poll (bound + 1) := by
+  obtain ⟨same, i, bounded, stop⟩ := checked_stops flag ok sound
+  obtain ⟨t, steps, pc, reads⟩ := run_to_exit stop a b c
+  dsimp only
+  rw [same]
+  refine ⟨_, t, steps, pc, by omega, ?_⟩
+  cases poll with
+  | plain => simp only [trip, beforeRead]; omega
+  | counted n =>
+    simp only [trip, beforeRead]
+    split <;> omega
+
+/-- A permanently busy cell attains the counted instruction bound. -/
+theorem busy_run (n : BitVec 31) (flag : Samples) (busy : ∀ i, flag i ≠ 0) (a b c : Word) :
+    ∃ t, run (block (.counted n)) flag (1 + 9 * (n.toNat + 1)) ⟨0, 0, a, b, c⟩ = some t ∧
+      t.pc = 10 ∧ t.reads = n.toNat + 1 := by
+  have exactRun := run_to_exit (busy_exact n flag busy).1 a b c
+  rw [trip, if_neg (busy _), beforeRead] at exactRun
+  rw [show 1 + 9 * (n.toNat + 1) = 1 + 9 * n.toNat + 9 by omega]
+  exact exactRun
+
 end Replacement.EBPFOS.SafePoll
