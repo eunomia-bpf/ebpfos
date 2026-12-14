@@ -181,8 +181,13 @@ def vm(args):
         files['plan/'+path.name] = path
     if args.current_cli:
         # Keep the release kernel, BTF, native library and compiler together.
+        import elftools
         for name in ('cli.py', 'link/component_version.py'):
             files['usr/lib/ebpfos/runtime/'+name] = Path(__file__).resolve().parent/name
+        # The original release ships the compiler but lacks its Python ELF reader.
+        package = Path(elftools.__file__).parent
+        for path in package.rglob('*.py'):
+            files['usr/lib/ebpfos/elftools/'+str(path.relative_to(package))] = path
     out.mkdir(parents=True, exist_ok=True)
     command = args.command if args.command is not None else ('true' if plan else '/bin/busybox sh')
     if plan:

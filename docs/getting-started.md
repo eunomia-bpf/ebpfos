@@ -33,7 +33,8 @@ Use a component built from the matching catalog and type information.
 
 If the bundle ships an older command, start the guest with
 `ebpfos --bundle "$BUNDLE" vm --current-cli` from your component directory.
-This uses the host command and its Python component binding for that boot.
+This uses the host command, its Python component binding and the Python
+ELF reader needed to build inside the guest for that boot.
 The guest keeps the bundle's native library, compiler, BTF and kernel.
 The option cannot add safe publication to a release without policy support.
 Use a matching policy-capable library and kernel for `--policy safe`.
