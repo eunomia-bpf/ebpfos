@@ -10,6 +10,7 @@ from statistics import median
 import subprocess
 import tempfile
 
+from runtime.link.component_version import build_library
 from tools import toolchain
 from tools.eval.workloads.applications import runtime_dependencies
 from tools.kvm_guest import guest
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WARMUP = 2
 ROUNDS = 10
 CALLS = 200_000
+SINGLE = 'Recorded run'
 METRICS = {
     'ordinary': 'Ordinary getpid before publication (ns/call)',
     'active': 'Ordinary getpid with unrelated pair active (ns/call)',
@@ -29,7 +31,7 @@ METRICS = {
 
 
 def prepare(work):
-    lib = toolchain.path('libcomponent.so')
+    lib = build_library(work)
     archive = toolchain.path('libbpf')
     includes = ['-I'+str(archive.parent.parent/'uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
@@ -65,15 +67,17 @@ def summarize(raw, *, rounds=ROUNDS, warmup=WARMUP):
 
 
 def table(current, baseline, labels=None):
+    if baseline is None:
+        lines = [f'| Benchmark / metric | {SINGLE} |', '| --- | --- |']
+        lines.extend(f'| {title} | {current[key]:.2f} |' for key, title in METRICS.items())
+        return '\n'.join(lines)+'\n'
+
     left, right = labels or ('`main`', 'this PR')
     lines = [f'| Benchmark / metric | {left} | {right} | change |', '| --- | --- | --- | --- |']
     for key, title in METRICS.items():
         value = current[key]
-        if baseline is None:
-            lines.append(f'| {title} | {value:.2f} | — | — |')
-        else:
-            old = baseline[key]
-            lines.append(f'| {title} | {old:.2f} | {value:.2f} | {(value/old-1):+.2%} |')
+        old = baseline[key]
+        lines.append(f'| {title} | {old:.2f} | {value:.2f} | {(value/old-1):+.2%} |')
     return '\n'.join(lines)+'\n'
 
 
@@ -111,17 +115,26 @@ def check_config(config, baseline):
 
 
 def comparison(run, baseline, labels=None):
-    check_config(run['config'], baseline)
+    config = run['config']
+    check_config(config, baseline)
     report = table(run['medians'], baseline['medians'] if baseline else None, labels)
+    # Replay uses the recorded settings, including runs made with older defaults.
+    settings = [('cpu', '{}'), ('cpus', '{} vCPUs'), ('memory_mib', '{} MiB'),
+                ('scope', '{} scope'), ('warmup', 'warmup rounds = {}'),
+                ('rounds', 'measured rounds = {}'), ('calls', '{} calls per getpid sample')]
+    details = [fmt.format(config[key]) for key, fmt in settings if key in config]
+    report += '\nGuest and sampling — ' + ', '.join(details) + '.\n'
     left, right = labels or ('main', 'this PR')
-    columns = [(left, baseline), (right, run)] if baseline else [(left, run)]
-    if any(record.get('input_revisions') for _, record in columns):
-        report += '\nReported build revisions\n\n'
+    columns = [(left, baseline), (right, run)] if baseline else [(SINGLE, run)]
+    if any(record.get('revision') or record.get('input_revisions') for _, record in columns):
+        report += '\nReported revisions\n\n'
         for column, record in columns:
             inputs = record.get('input_revisions', {})
             kernel = inputs.get('kernel', 'unrecorded')
             library = inputs.get('library', 'unrecorded')
-            report += f'- {column} uses kernel `{kernel}` and component library `{library}`\n'
+            source = record.get('revision', 'unrecorded')
+            report += (f'- {column} uses kernel `{kernel}` and component library `{library}`'
+                       f' with benchmark source `{source}`\n')
     return report
 
 

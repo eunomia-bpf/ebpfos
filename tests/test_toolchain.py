@@ -1,4 +1,5 @@
 """Tools build in their CMake/Ninja folder: Ninja rebuilds only what changed."""
+import fcntl
 from pathlib import Path
 import subprocess
 
@@ -70,13 +71,20 @@ def test_ninja_rebuilds_only_after_a_change(monkeypatch, tmp_path):
     # A partial install cannot damage the installed tool or erase evidence.
     before=(published/'helper').read_bytes()
     failed_output=published/'new-helper';failed_output.write_bytes(b'previous install')
+    lock = toolchain.HOME/'llvm-bpf/build.lock'
+
     def failed_copy(source, target):
+        # A second configuration must not replace the selected binary mid-copy.
+        with lock.open('a') as contender, pytest.raises(BlockingIOError):
+            fcntl.flock(contender, fcntl.LOCK_EX | fcntl.LOCK_NB)
         Path(target).write_bytes(b'partial copy')
         raise OSError('interrupted tool copy')
     with monkeypatch.context() as patch:
         patch.setattr(toolchain.shutil,'copy2',failed_copy)
         with pytest.raises(OSError,match='interrupted tool copy'):
-            toolchain._install(built,failed_output)
+            toolchain.install('helper', failed_output)
+    with lock.open('a') as contender:
+        fcntl.flock(contender, fcntl.LOCK_EX | fcntl.LOCK_NB)
     assert (published/'helper').read_bytes()==before
     assert failed_output.read_bytes()==b'previous install'
     assert any(p.read_bytes()==b'partial copy' for p in published.iterdir() if p.is_file())
@@ -198,6 +206,10 @@ def _parallel_arguments(monkeypatch, root, selected, original_path):
         assert toolchain.main(['--target', 'record-only', '--jobs', '5']) == 0
     assert configure.call_args.kwargs['jobs'] == 5
     assert build.call_args.kwargs['jobs'] == 5
-    with patch.object(toolchain, '_install'):
+    with patch.object(toolchain, 'configured', return_value=nullcontext(root)) as configure, \
+         patch.object(Path, 'read_text', return_value='{}'), \
+         patch.object(toolchain, '_build', return_value=root/'record-only') as build, \
+         patch.object(toolchain, '_install') as install:
         toolchain.install('record-only', root/'unused-output', jobs=5)
-    assert selected[-1][1]['jobs'] == 5
+    assert configure.call_args.kwargs['jobs'] == build.call_args.kwargs['jobs'] == 5
+    install.assert_called_once_with(root/'record-only', root/'unused-output')

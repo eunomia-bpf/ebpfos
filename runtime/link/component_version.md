@@ -45,6 +45,33 @@ An object that still gives an internal member a program is refused.
 verified members; it does not activate the version. Verified members carry
 the existing component-program flag and BTF target information. This adds nothing to the version's call path.
 
+### Safe publication
+
+`ebpfos publish DIR --scope pid --pid PID --policy safe` selects the same
+policy as `ComponentVersion(..., policy='safe')`. The default remains
+`livepatch`. Use a matching component library and kernel for safe publication.
+
+Before loading any entry, the library reports trusted entries separately and
+inspects relocated calls and callback references in each remaining BPF entry,
+including those in nested subprograms. A local target must start at a recorded
+function boundary and belong to the component's BPF members. A trusted flag,
+native member, extra program or unlisted local target prevents publication.
+The loader reports the entry, instruction index, caller and target for each
+conflicting edge. C callers can read
+`rt_component_version_boundary_report(version)` before closing the version.
+
+The verifier checks external calls in every safe program, including nested
+functions and callbacks. Registered vmlinux kfuncs need permission for the
+program. Other vmlinux calls require a kernel blocking, lock or reference
+primitive contract. The existing sleepability, pairing and field-write rules
+still apply. A component declaration cannot grant permission. A register
+call needs a resident function identity and the same permission and effects
+as a direct call. Registered targets also need the native calling convention.
+A callback field prototype or mutable program array cannot prove identity.
+The verifier reports direct violations together. It checks register calls
+when it reaches their instruction with a concrete register state. Relocation
+or malformed programs can fail before either report.
+
 `rt components load --ir BPF.bc --work WORK --out VERSION.o` packages existing
 compiler-produced BPF IR before loading it. `--prepare-only` builds and inspects
 without loading. `ComponentVersion.build(component, ir, work=..., out=...)`
@@ -104,6 +131,11 @@ reports the policy program ID, epoch, prepared-set count and detach state.
 Its `update(program_fd, expected=old_program_fd)` changes the verified policy.
 The prepared version catalog stays immutable. Global `ComponentLink` objects
 keep their program-array updates and listing interface.
+
+`version.bind(epoch=True)` requires global scope. A PID, cgroup or object
+scope returns `EOPNOTSUPP` before creating a link. Libraries without process
+binding can still inspect component objects. They return `EOPNOTSUPP` for
+PID binding. Selecting `safe` still requires library support for that policy.
 
 A version owns its program fds; a link owns
 one multi-target `bpf_link` fd. Closing Python/C owners closes those fds. Pins
