@@ -103,6 +103,17 @@ def test_policy_fixture_controls(tmp_path):
     assert b'fn:sleepable\0' in tagged['.BTF']
     assert b'fn:sleepable\0' not in untagged['.BTF']
 
+    color = sections('node_color')
+    parent = sections('parent_color')
+    claimed = sections('parent_color_tagged')
+    entry = 'component.s/node_color'
+    assert parent[entry] == claimed[entry]
+    assert b'caller-validated\0' not in parent['.BTF']
+    assert b'caller-validated\0' in claimed['.BTF']
+    for obj, loads in ((color, 1), (parent, 2)):
+        assert b'__rb_parent_color\0' in obj['.BTF']
+        assert obj[entry][::8].count(0x79) == loads
+
     allowed = sections('b3_allowlisted_write')
     other = sections('b3_wrong_field')
     assert allowed['kprobe/finish_task_switch'] == other['kprobe/finish_task_switch']

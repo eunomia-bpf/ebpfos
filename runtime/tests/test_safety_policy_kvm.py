@@ -29,6 +29,9 @@ REGRESSIONS = {
     'b2_rcu_unlock': (16, '0', '0'),
     'b2_rcu_leak': (17, '0', '0'),
     'b3_wrong_field': (18, '0', '1'),
+    'node_color': (22, '1', '1'),
+    'parent_color': (23, '0', '1'),
+    'parent_color_tagged': (24, '0', '1'),
     'native_record': (2, '0', '1'),
 }
 
@@ -49,6 +52,8 @@ def test_safety_policy_regressions(request, tmp_path):
         'b2_leaked_lock': 'spin_lock-ed region',
         'b2_error_leak': 'spin_lock-ed region',
         'b3_wrong_field': 'safe policy: write to non-allowlisted',
+        'parent_color': "invalid mem access 'scalar'",
+        'parent_color_tagged': "invalid mem access 'scalar'",
     }
     for policy, checks in (('safe', common | safe_only), ('livepatch', common)):
         for name, needle in checks.items():
