@@ -35,11 +35,10 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
     # The LLVM-format adapter and direct helper entry consume the same
     # explicit configuration, including a path that needs shell quoting.
     import json
-    import runpy
     import shlex
     import sys
-    from types import SimpleNamespace
     from tests.compiler import run_case
+    from tests.compiler.conftest import compiler_suite
     from lit.TestRunner import applySubstitutions
     row = json.loads((ROOT/'tests/compiler/cases.json').read_text())[0]
     settings = tmp_path/'selected inputs.json'
@@ -49,12 +48,10 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
     assert execute.call_args.args[0] == row['path']
     assert execute.call_args.args[1][0] == '--supplied-from-config'
     for configured in (str(settings), None):
-        config = SimpleNamespace(environment={}, available_features=set(), substitutions=[])
-        runner = SimpleNamespace(params={'compiler-config': configured} if configured else {},
-                                 note=lambda message: None)
         with patch('tools.toolchain.path', return_value=tmp_path/'existing-tool'):
-            runpy.run_path(str(ROOT/'tests/compiler/lit.cfg.py'),
-                           init_globals={'config': config, 'lit_config': runner})
+            # Keep the placeholder tool paths out of the shared suite cache.
+            _, suite = compiler_suite.__wrapped__(configured)
+        config = suite.config
         command, = applySubstitutions(['%compiler_case '+shlex.quote(row['path'])], config.substitutions)
         expected = [sys.executable, '-m', 'tests.compiler.run_case']
         if configured:
