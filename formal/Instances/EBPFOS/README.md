@@ -195,17 +195,22 @@ A missing function is reported even if the context check has yet to run.
 For a context-checked program, `clean_iff` proves that the list is empty
 exactly when `Admitted` holds.
 
-When only the member tiers change, `Publication.recheck` scans all nodes
-but repeats the target decision only where the caller or callee changed.
-Promoting a wrapper exposes its outgoing calls. Demoting a leaf can
-invalidate every incoming call. Given an initially clean list,
-`recheck_eq` proves equality with a fresh list, including the order of
-the indices. `published_call` excludes trusted targets at every call
-depth for a new execution starting at a verified entry.
+With a fixed resident contract table, `Publication.recheck` scans the
+replacement program and compares each call with the previous decision
+at the same index. The request records whether a verified caller needs
+a decision, the resolved target and its tier. Local targets also carry
+the owner of the entry node. External targets carry the call form and
+the sleep declaration. A new index receives a fresh check. For example,
+rebinding a verified call to a trusted leaf or changing a direct call
+to an indirect call can invalidate admission without changing any tier.
 
-This reuse applies only to the call boundary. A change to the program,
-resolved targets, call forms or resident contracts needs a fresh check.
-Other obligations, including the B1 blocking check, remain separate.
+Given an initially clean list, `recheck_eq` proves equality with a full
+check of the replacement, including the order of all failing indices.
+`published_call` excludes trusted targets at every call depth for a new
+execution starting at a verified entry in the context-checked replacement.
+This assumes complete target resolution and stable resident identities.
+It does not cover migration of live stacks. The context and B1 blocking
+checks remain separate obligations.
 The [typed call cases](../../../runtime/tests/test_typed_calls.py)
 exercise kernel admission independently.
 
