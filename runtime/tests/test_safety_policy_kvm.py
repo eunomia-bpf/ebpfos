@@ -45,8 +45,10 @@ def test_safe_component_boundary(request, tmp_path):
     for name, args, variant in [('missing', 'safe 2', 'nested'), ('external', 'safe 3', 'external'),
                                 ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
                                 ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper'),
-                                ('listed', 'safe 3', 'cross_entry'), ('mixed', 'safe 3', 'cross_entry')]:
-        trusted = ' __x64_sys_getsid' if name == 'mixed' else ''
+                                ('listed', 'safe 4', 'cross_entry'), ('mixed', 'safe 4', 'cross_entry'),
+                                ('callback_missing', 'safe 3', 'cross_entry'),
+                                ('both', 'safe 3', 'cross_entry')]:
+        trusted = ' __x64_sys_getsid' if name in ('mixed', 'both') else ''
         launch += f'/boundary {args} /output/{name}-logs /{variant}.o{trusted} > /output/{name} 2> /output/{name}.err\n'
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
           files, launch, 'calls', timeout_seconds=240,
@@ -64,12 +66,19 @@ def test_safe_component_boundary(request, tmp_path):
     external = read('external')
     assert 'load=-13' in external and 'published=' not in external, (external, read('external.err'))
     assert external.count('verified -> unlisted: nested -> schedule_timeout') == 2, external
-    mixed = read('mixed')
-    assert 'load=-13' in mixed and 'published=' not in mixed, (mixed, read('mixed.err'))
-    assert 'safe: trusted entry __x64_sys_getsid' in mixed.splitlines(), mixed
-    edges = [line for line in mixed.splitlines() if 'verified ->' in line]
-    assert len(edges) == 1 and edges[0].startswith('safe: __x64_sys_getpgid['), mixed
-    assert 'verified -> trusted: nested -> __x64_sys_getsid' in edges[0], mixed
+    for name in ('mixed', 'callback_missing', 'both'):
+        report = read(name)
+        assert 'load=-13' in report and 'published=' not in report, (report, read(name+'.err'))
+        trusted = name != 'callback_missing'
+        assert report.splitlines().count('safe: trusted entry __x64_sys_getsid') == int(trusted), report
+        edges = [line for line in report.splitlines() if 'verified ->' in line]
+        assert all(line.startswith('safe: __x64_sys_getpgid[') for line in edges), report
+        # Preserve both call sites in nested, even with the same caller and callee.
+        assert len({line.split(']')[0] for line in edges}) == len(edges), report
+        expected = ['trusted: nested -> __x64_sys_getsid'] * 2 + ['trusted: check_sid -> __x64_sys_getsid'] if trusted else []
+        if name != 'mixed':
+            expected.append('unlisted: nested -> check_sid')
+        assert sorted(line.split('verified -> ')[1].split(' (')[0] for line in edges) == sorted(expected), report
     for name in ('compat', 'closed', 'helper', 'listed'):
         assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 

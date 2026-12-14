@@ -10,8 +10,14 @@
 #endif
 #ifdef CROSS_ENTRY
 __attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return SECOND; }
+static long check_sid(unsigned long index, void *context)
+{
+ return __x64_sys_getsid(0) != SECOND;
+}
 static __attribute__((__noinline__,optnone)) long nested(long value)
 {
+ if (__x64_sys_getsid(0) != SECOND || bpf_loop(1, check_sid, (void *)0, 0) != 1)
+  return -1;
  return __x64_sys_getsid(0) == SECOND ? value : -1;
 }
 #elif defined(EXTERNAL)

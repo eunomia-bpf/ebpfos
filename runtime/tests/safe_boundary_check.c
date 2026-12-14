@@ -23,6 +23,8 @@ static void calls(const char *path)
   {.code=BPF_JMP|BPF_CALL|BPF_X},
   {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_ktime_get_ns},
   {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_tail_call},
+  {.code=BPF_LD|BPF_DW|BPF_IMM,.src_reg=BPF_PSEUDO_FUNC,.imm=-6},
+  {},
  };
  safe_calls(&v,stdout,"root",types,info,2,code,3,&base);
  struct bpf_object *object = bpf_object__open_file(path,NULL);
@@ -40,7 +42,7 @@ int main(int argc, char **argv)
 {
  if (argc == 2) { calls(argv[1]);return 0; }
  assert(argc == 5 || argc == 6);
- const char *names[] = {"__x64_sys_getpgid","__x64_sys_getsid","nested"};
+ const char *names[] = {"__x64_sys_getpgid","__x64_sys_getsid","nested","check_sid"};
  struct rt_component_version *v = NULL;
  int safe = !strcmp(argv[1],"safe");
  int error = rt_component_version_open(argv[4],names,atoi(argv[2]),names,2,&v);
