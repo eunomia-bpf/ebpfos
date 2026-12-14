@@ -783,3 +783,31 @@ Queue1015on `dcc3076207` passes the existing I/O item in4.05seconds and
 imports the three runtime builder modules with their guest cases deselected.
 Their journals now reuse `run_logged` with the original schema and failure
 ordering. No new item or compiler/guest execution is involved.
+
+## Component latency comparison
+
+Run the same diagnostic twice on the same host with matching guest settings.
+Keep the first output directory when replacing the kernel or component build.
+Give each run a fresh output path. A preparation run compiles the driver
+and fixture without booting a guest.
+
+```sh
+python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$BASE" --prepare-only
+python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$BASE"
+python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$NEW" --baseline "$BASE"
+```
+
+Copy `benchmark.md` into the PR. Positive deltas mean slower. The guest
+pins its thread to vCPU 0, alternates the two load orders, and records two
+warmups and ten measured rounds in `latency/times.csv.gz`. Each cell is
+the median of the ten measured values. Each getpid sample covers 200,000
+syscalls, before and during publication of an unrelated diagnostic pair.
+Timing measures changes in latency. A zero change in code on the ordinary
+path also needs review of the production diff.
+
+Load timing includes target resolution and verification inside the component
+load API. Opening the object and checking both verified program descriptors
+are outside the timed interval. Publication creates one safe link for both
+entries. Rollback detaches that link. Both syscall results must change and
+then return to their original values. The two observations check the outcome
+of each transaction without measuring concurrent visibility.
