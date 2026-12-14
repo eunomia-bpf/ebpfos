@@ -33,7 +33,12 @@ def test_entry_bound_objects(entry_bounds):
         with entry_bounds[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             assert elf.get_section_by_name('.struct_ops') is not None
-            code = elf.get_section_by_name('struct_ops').data()
+            section = elf.get_section_index('struct_ops')
+            entries = sorted((sym['st_value'], sym.name)
+                             for sym in elf.get_section_by_name('.symtab').iter_symbols()
+                             if sym['st_shndx'] == section and sym['st_info']['type'] == 'STT_FUNC')
+            assert [symbol for _, symbol in entries] == ['entry_init', 'entry_bounds']
+            code = elf.get_section(section).data()
             insns = list(struct.iter_unpack('<BBhi', code))
             loads = [(op, off) for op, _, off, _ in insns if op in (0x61, 0x79)]
             assert loads == [(0x79, arg * 8), (0x79 if width == 8 else 0x61, offset)], name
