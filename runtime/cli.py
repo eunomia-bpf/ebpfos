@@ -263,24 +263,12 @@ def library(args):
 
 
 def entry_tiers(version):
-    """Read bpf_prog_info.tier for each loaded entry while its fd is open."""
-    import ctypes as C
-    # x86-64 UAPI through the u32 tier immediately following attach_btf_id.
-    class Info(C.Structure):
-        _fields_ = [('prefix', C.c_ubyte * 228), ('tier', C.c_uint32)]
-
-    query = getattr(version.lib, 'bpf_prog_get_info_by_fd', None)
     tiers = dict.fromkeys(version.component['entry_points'])
-    if query is None:
-        return tiers
     try:
-        programs = version.programs()
+        for program in version.programs():
+            tiers[program['member']] = program.get('tier')
     except OSError:
-        return tiers
-    for program in programs:
-        info, size = Info(), C.c_uint32(C.sizeof(Info))
-        if query(program['fd'], C.byref(info), C.byref(size)) == 0 and size.value >= C.sizeof(Info):
-            tiers[program['member']] = {0: 'verified', 1: 'trusted', 2: 'native'}.get(info.tier)
+        pass  # Optional metadata must not change the load verdict.
     return tiers
 
 

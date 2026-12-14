@@ -69,7 +69,8 @@ An explicit null or empty ID is an error.
 
 `tier` reports what the kernel loaded for the entry programs, independently
 of policy. It is `verified`, `trusted`, `native`, `mixed` for different tiers,
-or `null` when information is missing. See `entry_tiers` for each entry.
+or `null` when information is missing, including with older libraries
+that expose only the program ID and type. See `entry_tiers` for each entry.
 This says nothing about the tiers of its callees. `list` preserves these
 fields for new publications.
 

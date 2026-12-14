@@ -152,7 +152,6 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(component_version, 'ComponentVersion', ctor)
     version = ctor.return_value.__enter__.return_value
     version.component = component
-    version.programs.return_value = [dict(member='f', fd=3), dict(member='g', fd=4)]
     links = MagicMock()
     monkeypatch.setattr(component_version, 'ComponentLink', links)
     link = links.open.return_value.__enter__.return_value
@@ -162,20 +161,16 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         assert main(tool_arguments(args, name, values)) == 0
         return json.loads(capsys.readouterr().out)
 
-    def query(fd, info, size):
-        info._obj.tier = reported[fd-3]
-        if fd == 4 and expected is None:
-            size._obj.value = 224  # Kernel without the tier extension.
-        return 0
-
-    version.lib.bpf_prog_get_info_by_fd.side_effect = query
     for options, reported, expected in [
-        (dict(policy='safe'), [0, 0], 'verified'),
-        (dict(policy='livepatch'), [1, 1], 'trusted'),
-        ({}, [0, 2], 'mixed'),
-        ({}, [0, 0], None),
+        (dict(policy='safe'), ['verified', 'verified'], 'verified'),
+        (dict(policy='livepatch'), ['trusted', 'trusted'], 'trusted'),
+        ({}, ['verified', 'native'], 'mixed'),
+        ({}, ['verified', None], None),
     ]:
+        version.programs.return_value = [dict(member=name, tier=tier)
+                                         for name, tier in zip(component['entry_points'], reported)]
         receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='pid', pid=42, **options)
+        assert receipt['entry_tiers'] == dict(zip(component['entry_points'], reported))
         assert receipt['policy'] == ctor.call_args.kwargs['policy'] == options.get('policy', 'livepatch')
         assert receipt['tier'] == expected
         assert receipt['scope'] == 'pid' and receipt['pid'] == 42
