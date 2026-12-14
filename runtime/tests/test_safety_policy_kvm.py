@@ -115,6 +115,8 @@ def test_safe_component_boundary(request, tmp_path):
         launch += f'/boundary {args} /output/{name}-logs /{variant}.o{trusted} > /output/{name} 2> /output/{name}.err\n'
     launch += """/bin/busybox mount -t bpf bpf /sys/fs/bpf
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
+ids() { /usr/bin/python3.12 -c 'import os; print(os.getpgid(0), os.getsid(0))'; }
+ids > /output/before
 """
     for case in cli_cases:
         launch += f"""/bin/busybox mv /{case}.o /{case}/version.o
@@ -123,7 +125,10 @@ ebpfos publish /{case} --library /libcomponent.so --policy safe --scope pid --pi
 echo "$rc" > /output/{case}.rc
 /bin/busybox mv /{case}/verifier /output/{case}-logs
 """
-    launch += 'ebpfos rollback > /output/rollback 2> /output/rollback.err\n'
+    launch += """ids > /output/published
+ebpfos rollback > /output/rollback 2> /output/rollback.err
+ids > /output/restored
+"""
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
           files, launch, 'calls', timeout_seconds=240,
           retire_staging=True)
@@ -152,6 +157,8 @@ echo "$rc" > /output/{case}.rc
     assert published['policy'] == 'safe'
     assert published['entry_tiers'] == dict.fromkeys(entries, 'verified')
     assert published['id'] == json.loads(read('rollback'))['rolled_back']
+    assert read('published').split() == ['63001', '63002']
+    assert read('before') == read('restored') != read('published')
     for name in ('mixed', 'callback_missing', 'both'):
         report = read(name)
         assert 'load=-13' in report and 'published=' not in report, (report, read(name+'.err'))
