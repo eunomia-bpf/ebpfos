@@ -797,6 +797,19 @@ python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_la
 python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$NEW" --baseline "$BASE"
 ```
 
+To reproduce the table after replacing the image, keep both run directories
+and run the following command. It prints Markdown without starting a guest
+or changing either directory.
+
+```sh
+python3 -m tools.eval.pr_latency --replay "$NEW" --baseline "$BASE"
+```
+
+Both live and replay comparisons read `run.json` and the compressed guest
+files in `latency/`. They recompute medians from the recorded rounds and
+warmups, ignoring cached summaries. The guest settings and CPU must match.
+Omit `--baseline` to report one retained run.
+
 Copy `benchmark.md` into the PR. Positive deltas mean slower. The guest
 pins its thread to vCPU 0, alternates the two load orders, and records two
 warmups and ten measured rounds in `latency/times.csv.gz`. Each cell is

@@ -47,14 +47,21 @@ def prepare(work):
     return files
 
 
-def summarize(raw):
-    rows = list(csv.DictReader(io.StringIO(raw)))
-    if [int(r['round']) for r in rows] != list(range(ROUNDS + WARMUP)):
+def summarize(raw, *, rounds=ROUNDS, warmup=WARMUP):
+    reader = csv.DictReader(io.StringIO(raw))
+    if reader.fieldnames != ['round', *METRICS]:
+        raise ValueError('unexpected timing columns')
+    rows = list(reader)
+    if any(None in r or None in r.values() for r in rows):
+        raise ValueError('incomplete or extra timing columns')
+    if rounds <= 0 or warmup < 0:
+        raise ValueError('invalid measurement or warmup count')
+    if [int(r['round']) for r in rows] != list(range(rounds + warmup)):
         raise ValueError('missing or out-of-order rounds')
     samples = {k: [float(r[k]) for r in rows] for k in METRICS}
     if any(not isfinite(x) or x <= 0 for values in samples.values() for x in values):
         raise ValueError('expected finite positive timings')
-    return {k: median(values[WARMUP:]) for k, values in samples.items()}
+    return {k: median(values[warmup:]) for k, values in samples.items()}
 
 
 def table(current, baseline):
@@ -69,18 +76,51 @@ def table(current, baseline):
     return '\n'.join(lines)+'\n'
 
 
+def read_run(out):
+    """Derive the report from the recorded settings and the guest export."""
+    run = json.loads((out/'run.json').read_text())
+    config = run['config']
+
+    def read(name):
+        return gzip.decompress((out/'latency'/(name+'.gz')).read_bytes()).decode()
+
+    if int(read('launch.rc')):
+        raise RuntimeError(read('bench.log')[-2000:])
+    cpu = next((line.partition(':')[2].strip() for line in read('cpuinfo').splitlines()
+                if line.startswith('model name')), None)
+    if not cpu:
+        raise ValueError(f'missing guest CPU in {out}')
+    config['cpu'] = cpu
+    run.update(kernel=read('version').strip(),
+               medians=summarize(read('times.csv'), rounds=config['rounds'], warmup=config['warmup']))
+    return run
+
+
+def comparison(run, baseline):
+    if baseline and run['config'] != baseline['config']:
+        raise ValueError('guest configuration or sample counts differ')
+    return table(run['medians'], baseline['medians'] if baseline else None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--image', required=True, type=Path)
-    parser.add_argument('--output', required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--image', type=Path)
+    source.add_argument('--replay', type=Path, help='print a report from a saved run without booting')
+    parser.add_argument('--output', type=Path, help='fresh directory for an image run')
     parser.add_argument('--baseline', type=Path, help='previous run directory')
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
+    if args.replay and (args.output or args.prepare_only):
+        parser.error('--output and --prepare-only require --image')
+    if args.image and not args.output:
+        parser.error('--image requires --output')
+    baseline = read_run(args.baseline) if args.baseline else None
+    if args.replay:
+        print(comparison(read_run(args.replay), baseline), end='')
+        return
     image = args.image.resolve(strict=True)
     out = args.output.resolve()
-    baseline = None
-    if args.baseline:
-        baseline = json.loads((args.baseline/'summary.json').read_text())
     with tempfile.TemporaryDirectory(dir='/var/tmp') as scratch:
         work = Path(scratch)
         files = prepare(work)
@@ -101,18 +141,9 @@ LD_LIBRARY_PATH=/ /bench {ROUNDS+WARMUP} {CALLS} > /output/times.csv 2> /output/
         guest(work, out, image, files, launch, 'latency', cpus=config['cpus'],
               memory_mib=config['memory_mib'], timeout_seconds=240, retire_staging=True)
 
-    def read(name):
-        return gzip.decompress((out/'latency'/(name+'.gz')).read_bytes()).decode()
-
-    if int(read('launch.rc')):
-        raise RuntimeError(read('bench.log')[-2000:])
-    config['cpu'] = next(line.split(':', 1)[1].strip() for line in read('cpuinfo').splitlines()
-                         if line.startswith('model name'))
-    run.update(kernel=read('version').strip(), medians=summarize(read('times.csv')))
+    run = read_run(out)
     (out/'summary.json').write_text(json.dumps(run, indent=2)+'\n')
-    if baseline and config != baseline['config']:
-        raise ValueError('guest configuration or sample counts differ')
-    report = table(run['medians'], baseline['medians'] if baseline else None)
+    report = comparison(run, baseline)
     (out/'benchmark.md').write_text(report)
     print(report, end='')
 
