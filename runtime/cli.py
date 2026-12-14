@@ -161,9 +161,10 @@ def vm(args):
     plan = args.publish_image.resolve() if args.publish_image else None
     if args.dry_run and not plan:
         raise ValueError('--dry-run needs --publish-image')
+    image = args.kernel_image.resolve() if args.kernel_image else bundle.path(args.image)
     if plan:
         summary = plan_check(plan)
-        bundle.path(args.image)
+        image.stat()
         bundle.path('rootfs')
         if args.dry_run:
             output(summary)
@@ -179,19 +180,27 @@ def vm(args):
         files['workspace/'+str(relative)] = path
     for path in (sorted(plan.iterdir()) if plan else []):
         files['plan/'+path.name] = path
+    if args.current_cli:
+        import elftools
+        root = Path(__file__).resolve().parents[1]
+        # Keep the host packages together, separate from the release's Python modules.
+        for package in (root/'runtime', root/'tools', Path(elftools.__file__).parent):
+            for path in package.rglob('*.py'):
+                files['usr/lib/ebpfos-current/'+str(path.relative_to(package.parent))] = path
     out.mkdir(parents=True, exist_ok=True)
     command = args.command if args.command is not None else ('true' if plan else '/bin/busybox sh')
+    setup = SETUP + ('export PYTHONPATH=/usr/lib/ebpfos-current\n' if args.current_cli else '')
     if plan:
-        launch = SETUP+PUBLISH.replace('COMMAND', shlex.quote(command))+'exit "$(cat /output/command.rc)"\n'
+        launch = setup+PUBLISH.replace('COMMAND', shlex.quote(command))+'exit "$(cat /output/command.rc)"\n'
     else:
-        launch = (SETUP +
+        launch = (setup +
             ('/bin/busybox sh -c '+shlex.quote(command)+' > /output/stdout 2> /output/stderr\n'
              if args.command is not None else command+'\n') +
             'status=$?\necho "$status" > /output/command.rc\nexit "$status"\n')
     def console(process, data):
         sys.stdout.write(data.decode(errors='replace'))
         sys.stdout.flush()
-    guest(out/'work', out, bundle.path(args.image), files, launch, 'vm',
+    guest(out/'work', out, image, files, launch, 'vm',
           memory_mib=args.memory, timeout_seconds=args.idle_timeout,
           rootfs=bundle.path('rootfs'), reserve_mib=0,
           interactive=args.command is None and not plan,
@@ -465,7 +474,12 @@ def parser():
     command.add_argument('--url', default=RELEASE)
     command.set_defaults(handler=fetch)
     command = commands.add_parser('vm', help='boot a four-vCPU KVM guest with current files; return /output')
-    command.add_argument('--image', choices=('aot', 'native'), default='aot')
+    image = command.add_mutually_exclusive_group()
+    image.add_argument('--image', choices=('aot', 'native'), default='aot')
+    image.add_argument('--kernel-image', type=Path, metavar='BZIMAGE',
+                       help='boot a prebuilt kernel with the bundle rootfs')
+    command.add_argument('--current-cli', action='store_true',
+                         help='use the host command and its Python packages in the guest')
     command.add_argument('--memory', type=int, default=2048, metavar='MIB')
     command.add_argument('--out', type=Path, default=Path('output'))
     command.add_argument('--idle-timeout', type=float, default=600)
