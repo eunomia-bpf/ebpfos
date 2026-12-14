@@ -87,4 +87,7 @@ def test_native_result_args(request, tmp_path, result_args):
     profiles = run_contracts(request, tmp_path, 'native-result-args', result_args,
                              RESULT_ARGS, sleepable=False)
     for name, (row, log) in profiles['safe'].items():
-        assert row['error'] == '-13' and 'dget_parent' in log, (name, row, log[-1200:])
+        callee = {'nullable': 'dput', 'reuse': 'dget_parent', 'wrong-release': 'iput'}[name]
+        call = f'call {callee}#'
+        assert row['error'] == '-13' and log.count(call) == 1 + (name == 'reuse'), (name, row, log[-1200:])
+        assert POINTER in log.rsplit(call, 1)[1], (name, log[-1200:])
