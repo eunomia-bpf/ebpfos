@@ -16,11 +16,11 @@ from tools.aot.frames import frames
 from tools.aot.census import prepare
 
 
-def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
+def test_retained_source_refresh_reads_stream_only_for_changed_providers(tmp_path, monkeypatch):
     # Generated Source definitions need not have existed in the old Native
     # inventory. An explicit retained-TU request lowers only the new names.
-    from importlib import import_module
-    stream=import_module('tools.eval.composition.packages')
+    from tools.eval.composition import packages as stream
+    monkeypatch.setattr(stream, 'ROOT', tmp_path)
     tree=tmp_path/'refresh-tree';stage=tree/stream.STREAM/'stage-13'
     proposal=stage/'producer/candidate-units/fs/example.c'
     unit=proposal/'compiled/0';unit.mkdir(parents=True)
@@ -38,6 +38,25 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         {'fs/example.c:old_root'},dry_run=True)
     assert result['records'][0]['lower_functions']==['old_root']
     assert result['records'][0]['units']==[str(unit)]
+
+    # Discovering a provider by name still requires the projected commit's row.
+    (stage/'projection.json').write_text(json.dumps({'commit': 'current'}))
+    (proposal/'proposal.mk').touch()
+
+    def changed_providers():
+        return stream.refresh_stream_inputs(tree, tmp_path/'refresh-changed', [13],
+            {'new_root'}, dry_run=True, include_changed_providers=True)
+
+    manifest = tmp_path/'experiments/usecases/update-stream-20261124/stream.csv'
+    with pytest.raises(FileNotFoundError) as error:
+        changed_providers()
+    assert Path(error.value.filename) == manifest
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text('commit,functions\ncurrent,fs/example.c:new_root\n')
+    assert changed_providers()['records'][0]['lower_functions'] == ['new_root']
+
+
+def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     # After replacing a retained producer input, logical-path restoration
     # selects its newest bytes and preserves the previous raw input.
     from tools.aot.outputs import compress_retained,restore_retained

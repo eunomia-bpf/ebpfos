@@ -80,6 +80,10 @@ SETUP = ('/bin/busybox --install -s /bin\n'
     '/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
     '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'
     'export PATH=/usr/local/bin:/usr/bin:/bin\nexport PYTHONPATH=/usr/lib/ebpfos\n'
+    # The release relocates clang-18 to /usr/bin but keeps its built-in headers under llvm-18.
+    'if [ -d /usr/lib/llvm-18/lib/clang ] && [ ! -e /usr/lib/clang ]; then\n'
+    '  /bin/busybox ln -s llvm-18/lib/clang /usr/lib/clang\n'
+    'fi\n'
     'cd /workspace\n')
 
 # Every shard is one image-link process: it loads its objects, publishes them through one
@@ -163,6 +167,8 @@ def vm(args):
     if args.dry_run and not plan:
         raise ValueError('--dry-run needs --publish-image')
     image = args.kernel_image.resolve() if args.kernel_image else bundle.path(args.image)
+    if args.library and not args.library.is_file():
+        raise ValueError(f'--library needs a component library file: {args.library}')
     if plan:
         summary = plan_check(plan)
         image.stat()
@@ -174,6 +180,8 @@ def vm(args):
     if out == source or source.is_relative_to(out):
         raise ValueError('--out must be outside or below the current folder')
     files = {}
+    if args.library:
+        files['usr/share/ebpfos/libcomponent.so'] = args.library.resolve()
     for path in source.rglob('*'):
         relative = path.relative_to(source)
         if '.git' in relative.parts or path.is_relative_to(out) or not path.is_file():
@@ -223,13 +231,41 @@ def catalog_rows(path):
     return iter_components(path)
 
 
+def build_input(path, label):
+    if not path.is_file():
+        raise ValueError(f'{label} needs an existing file: {path}')
+    # Surface open errors before reserving the output. The compiler reads the contents.
+    with path.open('rb'):
+        return path
+
+
+def build_tool(name):
+    path = shutil.which(str(name))
+    if path is None:
+        raise ValueError(f'cannot find executable for component build: {name}')
+    return path
+
+
 def build(args):
     from runtime.link.component_version import ComponentVersion
     source, separator, function = args.target.rpartition(':')
-    if not separator or not function or not Path(source).is_file():
+    if not separator or not function or not source:
         raise ValueError('expected an existing file.c:function')
+    source = build_input(Path(source), 'component source')
     bundle = Bundle(args.bundle)
     catalog = args.catalog or bundle.path('catalog')
+    # A full image catalog can take longer to scan than the build itself.
+    # Resolve paths first, but only create the output after selecting a row.
+    destination = (args.out or Path(source.stem+'.component')).resolve()
+    conflict = f'output already exists: {destination}. Use --out with a new directory'
+    if destination.exists():
+        raise ValueError(conflict)
+    btf = build_input(args.btf or bundle.path('btf'), '--btf')
+    driver = build_tool(bundle.path('driver'))
+    packager = build_tool(bundle.path('packager'))
+    codegen = build_tool(bundle.path('codegen'))
+    clang, opt = build_tool(args.clang), build_tool(args.opt)
+
     component, matches, holders = None, 0, []
     for row in catalog_rows(catalog):
         if function in row['members'] and function not in row['entry_points']:
@@ -246,27 +282,28 @@ def build(args):
         raise ValueError('function selects '+str(matches)+' components; select --component')
     if function not in component['members']:
         raise ValueError('function is outside the selected component')
-    destination = (args.out or Path(Path(source).stem+'.component')).resolve()
+
     try:
         destination.mkdir()
     except FileExistsError:
-        raise ValueError(f'output already exists: {destination}. Use --out with a new directory') from None
+        # Another build can claim this name during catalog selection.
+        raise ValueError(conflict) from None
     (destination/'component.json').write_text(json.dumps(component, indent=2)+'\n')
     ir = destination/'source.bc'
     frontend = destination/'frontend.bc'
-    subprocess.run([args.clang, '-target', 'bpf', '-g', '-O1', '-fno-discard-value-names',
+    subprocess.run([clang, '-target', 'bpf', '-g', '-O1', '-fno-discard-value-names',
         '-Xclang', '-disable-llvm-passes', '-emit-llvm', '-c',
-        str(Path(source).resolve()), '-o', str(frontend), *args.cflag], check=True)
+        str(source.resolve()), '-o', str(frontend), *args.cflag], check=True)
     simplified = destination/'simplified.bc'
-    subprocess.run([args.opt, '-passes=sroa,mem2reg,simplifycfg', str(frontend),
+    subprocess.run([opt, '-passes=sroa,mem2reg,simplifycfg', str(frontend),
                     '-o', str(simplified)], check=True)
     entries = destination/'entries.txt'
     entries.write_text(''.join(name+'\n' for name in component['entry_points']))
-    subprocess.run([bundle.path('driver'), '--input', simplified,
+    subprocess.run([driver, '--input', simplified,
         '--entry-list', entries, '--trusted-entry', '--native-export-names',
-        '--btf', args.btf or bundle.path('btf'), '--out', ir], check=True)
+        '--btf', btf, '--out', ir], check=True)
     ComponentVersion.build(component, ir, work=destination/'build', out=destination/'version.o',
-        packager=bundle.path('packager'), codegen=str(bundle.path('codegen')))
+        packager=packager, codegen=codegen)
     output(dict(component=str(destination), id=component['id'], members=len(component['members'])))
 
 
@@ -336,6 +373,12 @@ def publish(args):
         output(record)
 
 
+def publication_paths(args):
+    """Match IDs as literal names before reading records or opening their links."""
+    return (path for path in args.state.glob('*.json')
+            if args.publication is None or path.stem == args.publication)
+
+
 def listing(args):
     if args.catalog:
         rows = catalog_rows(args.catalog)
@@ -359,7 +402,7 @@ def listing(args):
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
         records = []
-        for path in sorted(args.state.glob('*.json')):
+        for path in sorted(publication_paths(args)):
             record = document(path)
             with ComponentLink.open(record['pin'], library=record['library']) as link:
                 record['kernel'] = link.info()
@@ -370,9 +413,7 @@ def listing(args):
 def rollback(args):
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
-        records = sorted(args.state.glob('*.json'), key=lambda p: p.stat().st_mtime_ns)
-        if args.publication is not None:
-            records = [p for p in records if p.stem == args.publication]
+        records = sorted(publication_paths(args), key=lambda p: p.stat().st_mtime_ns)
         if not records:
             raise ValueError('no matching publication')
         path = records[-1]
@@ -404,7 +445,8 @@ TOOLS = {
                    library=('string', 'component library; defaults to the bundle library')),
               ['component', 'scope']),
     'list': ('List live publications with their kernel links, or the components of a catalog.',
-              dict(catalog=('string', 'catalog file or earlier build directory to list instead of publications'),
+              dict(publication=('string', 'only this publication ID, as returned in the rollback object'),
+                   catalog=('string', 'catalog file or earlier build directory to list instead of publications'),
                    entry=('string', 'exact catalog entry point to match'),
                    summary=('boolean', 'return only component IDs and entry points for catalog rows'),
                    offset=('integer', 'number of matching catalog rows to skip'),
@@ -543,6 +585,8 @@ def parser():
     image.add_argument('--image', choices=('aot', 'native'), default='aot')
     image.add_argument('--kernel-image', type=Path, metavar='BZIMAGE',
                        help='boot a prebuilt kernel with the bundle rootfs')
+    command.add_argument('--library', type=Path, metavar='FILE',
+                         help='replace the guest libcomponent.so for this boot only')
     command.add_argument('--current-cli', action='store_true',
                          help='use the host command and its Python packages in the guest')
     command.add_argument('--memory', type=int, default=2048, metavar='MIB')
@@ -585,7 +629,9 @@ def parser():
                              'livepatch keeps the existing publication behavior')
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
-    command.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
+    selection = command.add_mutually_exclusive_group()
+    selection.add_argument('--publication', help='only show the link with this publication ID')
+    selection.add_argument('--catalog', type=Path, help='catalog file or previous component build directory')
     command.add_argument('--entry', help='only catalog rows with this exact entry point')
     command.add_argument('--summary', action='store_true', help='show only catalog IDs and entry points')
     command.add_argument('--offset', type=int, help='skip this many matching catalog rows')
