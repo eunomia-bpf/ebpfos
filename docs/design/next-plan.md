@@ -1,0 +1,81 @@
+# Next-step engineering plan (2026-12-13)
+
+This document records the post-baseline roadmap for eBPFOS across safety
+guarantees, verified-scope completeness, and open-source engineering
+discipline. It complements [staged-plan.md](staged-plan.md) and
+[verifier-scope.md](verifier-scope.md). Existing `paper/` artifacts stay
+frozen during this phase.
+
+## Track A (P0): Remove compiler trust from verified safety TCB and harden `safe` policy
+
+In the baseline design, several whole-kernel contracts and annotations are
+emitted by LLVM passes and accepted by the verifier. For dynamically loaded
+`safe` components -- and progressively for verified base-kernel subsystems --
+the compiler must be treated as an **untrusted hint and contract generator**,
+with the kernel verifier serving as the sole safety trust anchor:
+
+1. **Separate base-kernel facts from untrusted component inputs.**
+   Base-kernel BTF (`vmlinux` prototypes, sleep primitives, and policy
+   ownership tables) is fixed at boot. Under `safe`, dynamically loaded
+   components are untrusted inputs: the verifier must reject or ignore
+   component-supplied relaxation or privilege annotations.
+2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
+   Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
+   direct call-graph closure check against the fixed set of blocking kernel
+   primitives (`__schedule`, `might_sleep`, `schedule_timeout`, wait/mutex
+   primitives): if `f` calls `g` and `g` is sleepable, `f` must be marked
+   sleepable or admission fails.
+3. **Bidirectional modular contract verification (`nonnull`, `readonly`, `buf+len`).**
+   Treat compiler-inferred argument and buffer-length contracts as untrusted
+   hints: verify preconditions at every call site (direct calls and typed
+   indirect operations tables) before allowing callees to rely on them.
+4. **Policy-owned B3 write allowlists.**
+   Move shared-object field write allowlists from component-emitted decl tags
+   to kernel/operator policy definitions (or statically verified private
+   ownership), so a submitted component cannot grant itself write access to
+   arbitrary shared fields under `safe`.
+5. **B2 lock, RCU, and refcount pairing plus loop/downcast boundaries.**
+   Extend `safe`-mode pairing beyond basic locks to cover RCU read-side
+   sections, inherited-lock non-release, and reference counts. Constrain
+   `protocol-loop` termination assumptions and `container_of` downcasts via
+   explicit ops-table / subsystem entry contracts rather than unconstrained
+   compiler annotations.
+6. **Real-bug negative corpus and KVM regression matrix.**
+   Maintain reproducible KVM positive and negative test suites covering
+   real Linux defect patterns (sleep-in-atomic, lock leak, double acquire,
+   unmatched unlock, RCU mismatch, forged/missing compiler BTF tags,
+   non-allowlisted shared-field writes, and verified-to-trusted escapes),
+   confirming zero false passes under `safe` and unchanged `livepatch`
+   compatibility.
+
+## Track B (P1): Full-path verified scopes with zero `trusted` escapes
+
+Per-config whole-kernel verification leaves roughly one-third of functions in
+the `trusted` tier, which weakens end-to-end safety whenever a verified hot
+path calls into a `trusted` callee (see issue #2).
+
+1. **`verified -> trusted` boundary enforcement under `safe`.**
+   Track cross-tier call edges at component load/publication time and reject
+   (or explicitly gate behind audited base-kernel primitives) escapes from a
+   `safe` verified component into `trusted` code.
+2. **Drive core hot-path subsystems to full-path `verified` execution.**
+   Focus generic, upstreamable compiler and verifier failure-class fixes
+   (never function-by-function workarounds) on high-value hot paths -- VFS /
+   `ext4`, TCP / socket, and scheduler fast paths -- to demonstrate complete
+   end-to-end verified execution scopes with zero `trusted` callees.
+
+## Track C (P2): Incremental developer workflow, MCP/CLI loop, and CI/benchmark discipline
+
+1. **Fast incremental component workflow without full-kernel LTO rebuilds.**
+   Make `ebpfos component build -> publish --safe -> list -> rollback` and
+   `ebpfos mcp` (issue #1) run in seconds against a pre-built base image and
+   BTF headers, backed by repeatable host and KVM end-to-end tests.
+2. **Open-source PR, CI, and performance-regression standards.**
+   - Every change lands via a focused, single-responsibility feature-branch
+     PR against `main` (and `ebpfos/v7.1.8` in `eunomia-bpf/ebpfos-linux`).
+   - Every PR documents problem statement, necessity, `prod / test / doc`
+     line deltas, exact host/KVM validation commands, and hot-path
+     performance impact (`main` vs. PR, zero overhead added to ordinary
+     call paths).
+   - Keep host CI, Lean formal CI, and KVM verification green, cancelling
+     superseded workflow runs cleanly.

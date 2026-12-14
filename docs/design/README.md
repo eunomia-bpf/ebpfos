@@ -5,6 +5,7 @@
 | File | Contents |
 |---|---|
 | [staged-plan.md](staged-plan.md) | Delivery order, three program tiers and constraints |
+| [next-plan.md](next-plan.md) | Post-baseline plan: untrusted-compiler TCB removal, full-path verified scopes, and engineering standards |
 | [linking.md](linking.md) | Dyn link in eBPF's form: programs, bpf_link, binding rules, operations-table objects, bpftool |
 | [components.md](components.md) | Minimal function components, attached members, ownership and entry coverage |
 | [compilation.md](compilation.md) | Native only where the backend or JIT cannot emit; inline assembly as native bytes (trusted tier); KOperations deferred |
