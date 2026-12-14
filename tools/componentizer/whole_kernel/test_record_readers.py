@@ -120,9 +120,9 @@ def test_record_readers(tmp_path):
     subprocess.run([*common,'-c',cast_source,'-o',cast_image],check=True)
     plugin=toolchain.path('test-btf_type_pass-plugin')
     import os
-    def infer(image):
+    def infer(image, stage='ebpfos-btf-native-object-arguments'):
         subprocess.run(['opt-18','-load-pass-plugin='+str(plugin),
-                        '-passes=ebpfos-btf-native-object-arguments,verify',cast_ir,'-o',bound],
+                        '-passes='+stage+',verify',cast_ir,'-o',bound],
                        env={**os.environ,'EBPFOS_TYPE_BTF':str(image)},check=True)
         return subprocess.check_output(['llvm-dis-18',bound,'-o','-'],text=True)
     emitted=infer(cast_image)
@@ -142,17 +142,18 @@ def test_record_readers(tmp_path):
 
     # A one-register value argument keeps its logical record in BTF.
     # Check both pointer positions and a same-size, different record.
-    pair = '''struct object { unsigned value; };
+    pair = '''struct object { unsigned value; unsigned *ptr; };
 struct key { unsigned index; };
-unsigned first(struct object *p, struct key k) {return p->value + k.index;}
-unsigned last(struct key k, struct object *p) {return p->value + k.index;}
+extern unsigned lookup(struct object *, unsigned);
+unsigned first(struct object *p, struct key k) {return lookup(p, k.index);}
+unsigned last(struct key k, struct object *p) {return lookup(p, k.index);}
 '''
     cast_source.write_text(pair)
     subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', cast_source, '-o', cast_ir], check=True)
     for member in ('index', 'other'):
         cast_source.write_text(pair.replace('index', member))
         subprocess.run([*common, '-c', cast_source, '-o', cast_image], check=True)
-        emitted = infer(cast_image)
+        emitted = infer(cast_image, 'ebpfos-btf-native-object-descriptions')
         for name in ('first', 'last'):
             definition = next(line for line in emitted.splitlines()
                               if line.startswith('define ') and '@'+name+'(' in line)
