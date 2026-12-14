@@ -57,7 +57,7 @@ private theorem continuation {p : Program} {b : Boundary} {owner pc s}
 /-- The tier invariant is independent of the effects of native calls.
 They resume at the original caller's continuation. -/
 theorem step_in_scope {p : Program} {b : Boundary} (checked : check p = true)
-    (safe : Admitted p b) {native : ContextTyping.Function → State → State → Prop}
+    (safe : Admitted p b) {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
     {m u : Machine} (scope : InScope p b m) (step : ContextTyping.Step p native m u) :
     InScope p b u := by
   obtain ⟨current, stack⟩ := scope
@@ -90,7 +90,7 @@ theorem step_in_scope {p : Program} {b : Boundary} (checked : check p = true)
     exact ⟨stack _ (by simp), fun frame member => stack frame (List.mem_cons_of_mem _ member)⟩
 
 theorem execution_in_scope {p : Program} {b : Boundary} (checked : check p = true)
-    (safe : Admitted p b) {native : ContextTyping.Function → State → State → Prop}
+    (safe : Admitted p b) {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
     {m u : Machine} (scope : InScope p b m)
     (run : ContextTyping.Execution (ContextTyping.Step p native) m u) : InScope p b u := by
   induction run with
@@ -100,7 +100,7 @@ theorem execution_in_scope {p : Program} {b : Boundary} (checked : check p = tru
 /-- At any depth, call permission and caller obligations hold together.
 The native effect premise concerns the callee's postcondition only. -/
 theorem reached_call {p : Program} {b : Boundary} (checked : check p = true)
-    (safe : Admitted p b) {native : ContextTyping.Function → State → State → Prop}
+    (safe : Admitted p b) {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
     (effects : NativeSound native) {m u : Machine} (scope : InScope p b m) (typed : Typed p m)
     (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
     {n : Node} {target resume : Nat} {f : ContextTyping.Function}
@@ -125,5 +125,29 @@ theorem reached_call {p : Program} {b : Boundary} (checked : check p = true)
   · rename_i localCall
     rw [if_neg localCall]
     exact targetOK.1
+
+/-- A context-correct call can still cross into a trusted body. Changing only
+the callee tier leaves the source program and its context checks unchanged. -/
+private def task : ContextTyping.State := ⟨.task, true, false, [], []⟩
+
+private def pair : Program :=
+  ⟨[], [⟨task, task, 0, false, false⟩, ⟨task, task, 2, false, false⟩],
+    [⟨0, task, .call 1 1⟩, ⟨0, task, .ret⟩, ⟨1, task, .ret⟩]⟩
+
+private def members (callee : TrustTier) : Boundary :=
+  ⟨fun i => if i = 0 then some .verified else some callee, fun _ => none, fun _ => false⟩
+
+example : check pair = true := by decide
+
+example : ¬ Admitted pair (members .trusted) := by
+  intro safe
+  have target := safe (pc := 0) (n := ⟨0, task, .call 1 1⟩)
+    (f := ⟨task, task, 2, false, false⟩) rfl rfl rfl rfl
+  simp [Target, members] at target
+
+-- A primitive name cannot override registration. Register calls also need the native ABI.
+example : Contract.allowed ⟨true, false, true, true, false⟩ false = false := by decide
+example : Contract.allowed ⟨true, true, false, false, false⟩ false = true := by decide
+example : Contract.allowed ⟨true, true, false, false, false⟩ true = false := by decide
 
 end Replacement.EBPFOS.SafeCalls
