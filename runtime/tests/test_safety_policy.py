@@ -52,7 +52,8 @@ def test_safe_policy_is_accepted_on_the_open_path(artifacts):
         assert version.programs() == [dict(member='rt_component_a', fd=-1),
                                       dict(member='rt_component_b', fd=-1)]
     assert not version.handle.value
-    report = subprocess.check_output([boundary_driver(work)], text=True).splitlines()
+    report = subprocess.check_output([boundary_driver(work), work/'same.o'], text=True).splitlines()
+    assert 'verified -> trusted: root -> leaf' in report.pop(0)
     assert len(report) == 4
     for row, edge in zip(report, ('root -> leaf', 'leaf -> outside', 'leaf -> <indirect>',
                                   'leaf -> <tail call>')):

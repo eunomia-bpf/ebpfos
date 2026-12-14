@@ -4,7 +4,7 @@
 #include <assert.h>
 
 /* Exercise the relocated call walk without any host kernel operations. */
-static void calls(void)
+static void calls(const char *path)
 {
  struct btf *types = btf__new_empty(), *base = NULL;
  int word = btf__add_int(types,"int",4,BTF_INT_SIGNED);
@@ -24,6 +24,12 @@ static void calls(void)
   {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_tail_call},
  };
  safe_calls(&v,stdout,"root",types,info,2,code,3,&base);
+ struct bpf_object *object = bpf_object__open_file(path,NULL);
+ assert(object);
+ member.program = bpf_object__next_program(object,NULL);
+ assert(member.program && !bpf_program__set_flags(member.program,BPF_F_TRUSTED_KERNEL));
+ safe_calls(&v,stdout,"root",types,info,2,code,3,&base);
+ bpf_object__close(object);
  v.count = 0;
  safe_calls(&v,stdout,"root",types,info,2,code,6,&base);
  btf__free(types);
@@ -31,18 +37,19 @@ static void calls(void)
 
 int main(int argc, char **argv)
 {
- if (argc == 1) { calls();return 0; }
+ if (argc == 2) { calls(argv[1]);return 0; }
+ assert(argc == 5);
  const char *names[] = {"__x64_sys_getpgid","__x64_sys_getsid","nested"};
  struct rt_component_version *v = NULL;
  int safe = !strcmp(argv[1],"safe");
- int error = rt_component_version_open("/version.o",names,atoi(argv[2]),names,2,&v);
+ int error = rt_component_version_open(argv[4],names,atoi(argv[2]),names,2,&v);
  if (!error && safe) error = rt_component_version_set_policy(v,BPF_POLICY_SAFE);
  if (!error) error = rt_component_version_load(v,argv[3],NULL);
  const char *report = v ? rt_component_version_boundary_report(v) : NULL;
  printf("load=%d\n%s",error,report ?: "");
  if (!error) {
   long before = syscall(SYS_getpgid,0);
-  int fd = rt_component_version_link(v,NULL);
+  int fd = rt_component_version_bind_process(v,getpid());
   if (fd < 0) error = fd;
   else {
    long value = syscall(SYS_getpgid,0);

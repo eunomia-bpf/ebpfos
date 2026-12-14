@@ -33,16 +33,21 @@ def test_safe_component_boundary(request, tmp_path):
     output = request.config.getoption('--guest-results')/'safe-boundary'
     output.mkdir(parents=True, exist_ok=True)
     driver = boundary_driver(tmp_path)
-    obj = tmp_path/'version.o'
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-DNESTED',
-                    '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
-                    '-I/usr/include/x86_64-linux-gnu', '-c',
-                    ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
+    files = {'boundary': driver}
+    for variant in ('nested', 'external'):
+        obj = tmp_path/(variant+'.o')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-D'+variant.upper(),
+                        '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+                        '-I/usr/include/x86_64-linux-gnu', '-c',
+                        ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
+        files[obj.name] = obj
     launch = 'set -e\n'
-    for name, args in [('missing', 'safe 2'), ('closed', 'safe 3'), ('compat', 'livepatch 2')]:
-        launch += f'/boundary {args} /output/{name}-logs > /output/{name} 2> /output/{name}.err\n'
+    for name, args in [('missing', 'safe 2'), ('external', 'safe 3'),
+                       ('compat', 'livepatch 2'), ('closed', 'safe 3')]:
+        obj = 'external.o' if name == 'external' else 'nested.o'
+        launch += f'/boundary {args} /output/{name}-logs /{obj} > /output/{name} 2> /output/{name}.err\n'
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
-          {'boundary': driver, 'version.o': obj}, launch, 'calls', timeout_seconds=240,
+          files, launch, 'calls', timeout_seconds=240,
           retire_staging=True)
 
     def read(name):
@@ -52,7 +57,10 @@ def test_safe_component_boundary(request, tmp_path):
     assert 'load=-13' in missing and 'published=' not in missing, (missing, read('missing.err'))
     for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
         assert f'verified -> unlisted: {caller} -> nested' in missing, missing
-    for name in ('closed', 'compat'):
+    external = read('external')
+    assert 'load=-13' in external and 'published=' not in external, (external, read('external.err'))
+    assert external.count('verified -> unlisted: nested -> schedule_timeout') == 2, external
+    for name in ('compat', 'closed'):
         assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
 
 

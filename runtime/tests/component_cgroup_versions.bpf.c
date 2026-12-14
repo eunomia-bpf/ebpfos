@@ -8,7 +8,10 @@
 #ifndef SECOND
 #define SECOND 63002
 #endif
-#ifdef NESTED
+#ifdef EXTERNAL
+extern long schedule_timeout(long) __ksym;
+static __attribute__((__noinline__,optnone)) long nested(long value) { return schedule_timeout(value); }
+#elif defined(NESTED)
 static __attribute__((__noinline__,optnone)) long nested(long value) { return value; }
 #else
 #define nested(value) (value)
