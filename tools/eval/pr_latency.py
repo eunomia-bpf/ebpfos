@@ -40,7 +40,7 @@ def prepare(work):
     files = {'bench': driver, 'libcomponent.so': lib}
     files.update(runtime_dependencies(files, [(lib.parent, '')]))
     pair = work/'pair.o'
-    subprocess.run(['clang-18', '-O2', '-g', '-target', 'bpf', *includes,
+    subprocess.run(['clang-18', '-O2', '-g', '-target', 'bpf', '-I'+str(archive.parent), *includes,
                     '-c', ROOT/'runtime/tests/component_cgroup_versions.bpf.c',
                     '-o', pair], check=True)
     files['pair.o'] = pair
