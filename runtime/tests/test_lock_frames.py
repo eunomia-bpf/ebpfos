@@ -28,6 +28,8 @@ for prefix, flags in [('plain', []), ('io', ['IO'])]:
     MUTEX_CASES[prefix + '-pair'] = (flags, None)
     MUTEX_CASES[prefix + '-leak'] = (flags + ['LEAK'], 'cannot be used inside bpf_spin_lock-ed region')
     MUTEX_CASES[prefix + '-other'] = (flags + ['DIFFERENT'], 'mutex_unlock without a matching acquire')
+MUTEX_CASES.update({f'indirect-{name}': (flags + ['INDIRECT'], reason)
+                    for name, (flags, reason) in MUTEX_CASES.items()})
 
 KINDS = {
     'native': ('lock_frames.bpf.c', [], '--sleepable', CASES),
@@ -57,17 +59,21 @@ def lock_frames(tmp_path_factory):
 
 
 def test_mutex_objects(lock_frames):
+    section = 'component.s/mutex_pairs'
     for name, (flags, _) in MUTEX_CASES.items():
         with lock_frames[f'mutex-{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             symbols = elf.get_section_by_name('.symtab')
-            calls = [symbols.get_symbol(rel['r_info_sym']).name
-                     for rel in elf.get_section_by_name('.relcomponent.s/mutex_pairs').iter_relocations()
-                     if rel['r_info_type'] == 10]
+            calls = [(symbols.get_symbol(rel['r_info_sym']).name, rel['r_info_type'])
+                     for rel in elf.get_section_by_name('.rel' + section).iter_relocations()]
             expected = ['mutex_lock_io' if 'IO' in flags else 'mutex_lock']
             if 'LEAK' not in flags:
                 expected.append('mutex_unlock')
-            assert calls == expected, (name, calls)
+            indirect = 'INDIRECT' in flags
+            assert calls == [(target, 1 if indirect else 10) for target in expected], (name, calls)
+            ops = elf.get_section_by_name(section).data()[::8]
+            assert ops.count(0x8d) == (len(expected) if indirect else 0), name
+            assert ops.count(0x85) == (0 if indirect else len(expected)), name
 
 
 @pytest.mark.parametrize('kind', ['native', 'spin'])
