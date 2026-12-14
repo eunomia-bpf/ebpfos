@@ -28,6 +28,17 @@ inline llvm::Value *cpuOffsetLoadIndex(llvm::Value *value,
   auto first=slot->idx_begin();auto *zero=dyn_cast<ConstantInt>(first->get());
   if(!zero || !zero->isZero())return nullptr;
   Value *cpu=(++first)->get();
+  // Code motion can leave a separate sign extension on each incoming edge.
+  // Only the common narrow operand is available at the join. Never reuse a
+  // predecessor's extension or choose among different CPU numbers.
+  if(auto *phi=dyn_cast<PHINode>(cpu);phi && phi->getNumIncomingValues()) {
+    auto *firstExt=dyn_cast<SExtInst>(phi->getIncomingValue(0));
+    if(firstExt && firstExt->getSrcTy()->isIntegerTy(32) &&
+       all_of(phi->incoming_values(),[&](Value *incoming) {
+         auto *ext=dyn_cast<SExtInst>(incoming);
+         return ext && ext->getOperand(0)==firstExt->getOperand(0);
+       }))cpu=firstExt->getOperand(0);
+  }
   if(auto *extension=dyn_cast<CastInst>(cpu))
     if((extension->getOpcode()==Instruction::SExt || extension->getOpcode()==Instruction::ZExt) &&
         extension->getSrcTy()->isIntegerTy() && extension->getSrcTy()->getIntegerBitWidth()<=32)
