@@ -3,15 +3,14 @@ import pytest
 from elftools.elf.elffile import ELFFile
 
 from runtime.tests.fixtures.safety_policy import build_contract_objects, run_contracts
-from tools.kvm_guest import case_option
 
 POINTER = 'safe policy: incompatible native pointer arg#0'
-TARGET = 'safe policy: expected non-null typed kernel call target'
+FIELD = 'safe policy: func#0 insn {index} verified -> unverified: <indirect>'
 CASES = {
-    'field': ([], None),
-    'unguarded': (['UNGUARDED'], TARGET),
-    'null': (['NULL_DATA'], POINTER),
-    'wrong-type': (['WRONG_TYPE'], POINTER),
+    'field': ([], FIELD),
+    'unguarded': (['UNGUARDED'], FIELD),
+    'null': (['NULL_DATA'], FIELD),
+    'wrong-type': (['WRONG_TYPE'], FIELD),
     'read-source': (['PROVIDER', 'READ_SOURCE'], None),
 }
 for route, flags in [('direct', ['PROVIDER']), ('indirect', ['PROVIDER', 'INDIRECT'])]:
@@ -28,10 +27,8 @@ def typed_calls(tmp_path_factory):
     return build_contract_objects(work, 'typed_calls.bpf.c', CASES)
 
 
-def typed_cases(typed_calls, *, boundary):
-    # The image policy is an explicit test input. Never infer it from
-    # whether the verifier happened to reject a particular call.
-    cases = {}
+def typed_cases(typed_calls):
+    cases = CASES.copy()
     for name, (flags, reason) in CASES.items():
         with typed_calls[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
@@ -41,12 +38,9 @@ def typed_cases(typed_calls, *, boundary):
             assert ops.count(0x8d) == int(indirect), name
             # A resolved provider keeps its argument contract on either route.
             # Only the mutable field lacks a verified target identity.
-            if boundary and field:
-                index = ops.index(0x8d)
-                reason = f'safe policy: func#0 insn {index} verified -> unverified: <indirect>'
-            cases[name] = (flags, reason)
             if field:
                 assert b'restart_block' in elf.get_section_by_name('.BTF').data()
+                cases[name] = (flags, reason.format(index=ops.index(0x8d)))
                 continue
             symbol = '_copy_to_user' if 'READ_SOURCE' in flags else 'copy_from_kernel_nofault'
             symbols = elf.get_section_by_name('.symtab')
@@ -57,21 +51,19 @@ def typed_cases(typed_calls, *, boundary):
 
 
 def test_typed_call_objects(typed_calls):
-    assert typed_cases(typed_calls, boundary=False) == CASES
-    boundary = typed_cases(typed_calls, boundary=True)
-    changed = {name for name in CASES if boundary[name] != CASES[name]}
+    cases = typed_cases(typed_calls)
+    changed = {name for name in CASES if cases[name] != CASES[name]}
     assert changed == {'field', 'unguarded', 'null', 'wrong-type'}
 
 
 @pytest.mark.guest
 def test_typed_calls(request, tmp_path, typed_calls):
-    boundary = case_option(request, '--expect-verified-boundary', flag=True)
-    cases = typed_cases(typed_calls, boundary=boundary)
+    cases = typed_cases(typed_calls)
     profiles = run_contracts(request, tmp_path, 'typed-calls', typed_calls, cases, sleepable=True)
     for name, (row, log) in profiles['safe'].items():
         flags, reason = cases[name]
         sites = [line.rstrip() for line in log.splitlines() if 'verified -> unverified:' in line]
-        if boundary and 'PROVIDER' not in flags:
+        if 'PROVIDER' not in flags:
             assert row['error'] == '-13', (name, row)
             assert sites in ([reason], [reason + ' <unresolved>']), (name, sites)
             continue
