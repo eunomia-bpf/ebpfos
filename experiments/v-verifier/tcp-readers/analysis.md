@@ -1,12 +1,12 @@
 # TCP congestion control entry types
 
-Can the TCP subsystem establish the socket type needed by the original Reno and CUBIC callbacks? Does that entry type also authorize writes? Can the two Reno readers run during TCP recovery?
+Can the TCP subsystem establish the socket type needed by the original Reno and CUBIC callbacks? Does that entry type also authorize writes? Can the two Reno readers run during TCP recovery with the original growth callback?
 
 ## Setup
 
 The experiment uses the prepared one-argument callbacks from the shared 04-isolation Native build, kernel `b3793db081bbe`, four virtual CPUs and 2048 MiB. It links each retained body into its own TCP slot. The subsystem supplies argument zero. The fixture adds no write permissions and requests no trusted retry.
 
-To repeat the callback loads and loopback recovery from the project root, set `TREE` to the existing build tree and `OUT` to a fresh results directory. The prepared inputs must include the source provider index and the five object argument bitcode files. The expected store offsets and widths describe this build.
+To repeat the callback loads and loopback recovery from the project root, set `TREE` to the existing build tree and `OUT` to a fresh results directory. The prepared inputs must include the source provider index and object argument bitcode for the five individual callbacks and the three growth functions below. The expected store offsets and widths describe this build.
 
 ```sh
 .venv/bin/python -m pytest -q --guest --runtime-tree="$TREE" \
@@ -44,6 +44,20 @@ Each trial used a new pair of loopback sockets. Socket filters withheld the ackn
 
 The table counts only the two loaded programs. In each timeout trial the slow-start threshold dropped from 2147483647 to 5 and returned to its initial value. After detach a new socket could no longer select the test algorithm. The [cumulative kernel counters](recovery.csv) give successive threshold times of 210, 190 and 150 ns and undo times of 70, 50 and 60 ns by subtraction.
 
+## Reno window growth
+
+Job 4443 repeated the ten loads and compared two tables. The second table replaces the single exit with `tcp_reno_cong_avoid`, including the inlined `tcp_slow_start` and `tcp_cong_avoid_ai`. Both tables start with the same 12 instruction slots for the two readers. The 61 growth slots retain four native sequences for the resumable warnings in `tcp_snd_cwnd_set`.
+
+The loader passes the object's 4288-byte native payload with the first program. Preparation succeeded, then the kernel refused the intact table under safe policy with EINVAL at `read_socket`. That reader contains no native call. The refusal occurs before verification of the growth stores. The guest ran the safe control and livepatch table in separate processes with explicit policies. All six loaded programs reported verified tier and JIT code.
+
+| Table | Clean transfer, 32 KiB | Growth calls during transfer | Threshold / undo calls over three timeouts |
+| --- | --- | ---: | ---: |
+| Native Reno reference | 10 to 40 | 0 | No loaded program ran |
+| Safe recovery control | 10 to 10 | 5 single exits | 3 / 3 |
+| Livepatch Reno | 10 to 40 | 4 | 3 / 3 |
+
+Only loaded programs are counted. Each process used one native timeout and one native clean transfer before exercising its own table. Each test timeout recovered the window from 10 through 1 to 10 and the threshold from 2147483647 through 5 to its original value. Both detach probes returned ENOENT. The [cumulative counters](growth.csv) recorded 680 ns over the four livepatch growth calls on the clean connection.
+
 ## Limits
 
-The subsystem resolved the two Reno field reads. All three CUBIC slots reached shared-field write restrictions, including the initializer that published at the ordinary entry. These results do not justify transferring the TCP contract to arbitrary callers. Only the two recovery readers executed from the retained inputs. The three samples include accounting overhead and provide no speed comparison with native Reno.
+The subsystem resolved the two Reno field reads. All three CUBIC slots reached shared-field write restrictions, including the initializer that published at the ordinary entry. These results do not justify transferring the TCP contract to arbitrary callers. Only livepatch ran the intact Reno table. Callback counts do not show whether any warning branch ran. Times include accounting overhead and provide no speed comparison with native Reno.
