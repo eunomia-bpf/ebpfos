@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 libc = ctypes.CDLL(None)
 libc.syscall.restype = ctypes.c_long
@@ -34,11 +35,13 @@ request_ids = count(1)
 
 def rpc(method, *, expected_error=None, **params):
     request = dict(jsonrpc='2.0', id=next(request_ids), method=method, params=params)
+    start = time.monotonic_ns()
     server.stdin.write(json.dumps(request)+'\n')
     server.stdin.flush()
     reply = json.loads(server.stdout.readline())
+    elapsed = time.monotonic_ns() - start
     with Path('/output/commands.jsonl').open('a') as stream:
-        stream.write(json.dumps(dict(request=request, reply=reply))+'\n')
+        stream.write(json.dumps(dict(request=request, reply=reply, elapsed_ns=elapsed))+'\n')
     assert reply['id'] == request['id'], reply
     if expected_error is not None:
         assert reply['error']['code'] == expected_error, reply
@@ -56,6 +59,7 @@ def invoke(name, **arguments):
 
 
 server = None
+component = Path('syscall.component')
 if sys.argv[1:2] == ['--mcp']:
     policy = sys.argv[2]
     server = subprocess.Popen(['ebpfos', 'mcp'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
@@ -85,11 +89,16 @@ def sample(phase):
     return row
 
 try:
+    if server and not component.exists():
+        built = invoke('component_build', target='syscall.c:__x64_sys_getpgid',
+                       catalog='catalog.json', out=str(component))
+        component = Path(built['component'])
+        assert built['id'] == 'function:__x64_sys_getpgid'
     (group/'cgroup.procs').write_text(str(worker.pid))
     original = sample('original')
     assert original['inside'] >= 0 and original['outside'] >= 0
     if server:
-        publication = invoke('publish', component='syscall.component', scope='cgroup',
+        publication = invoke('publish', component=str(component), scope='cgroup',
                              cgroup=str(group), policy=policy)
         assert publication['policy'] == policy and publication['tier'] == 'verified', publication
         assert publication['entry_tiers'] == {'__x64_sys_getpgid': 'verified'}
@@ -123,7 +132,7 @@ finally:
         server.stdin.close()
         assert server.wait(timeout=5) == 0
     Path('/output/scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=publications,rollbacks=rollbacks))+'\n')
-    logs = Path('syscall.component/verifier')
+    logs = component/'verifier'
     if logs.is_dir():
         shutil.copytree(logs, '/output/verifier', dirs_exist_ok=True)
     worker.stdin.write('quit\n')

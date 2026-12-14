@@ -15,7 +15,11 @@ Expected: `0/0`, `63001/0`, `0/0` in this guest, one publication and one rollbac
 
 With a guest that includes the current `ebpfos mcp`, run the same example
 with `python3 run.py --mcp livepatch`. Use `--mcp safe` with a kernel and
-library that support the safe policy. The example checks the entry tier,
+library that support the safe policy. If `syscall.component` is absent,
+the example calls `component_build` with `syscall.c` and `catalog.json`
+and publishes the returned directory in the same session. This needs the
+guest compiler, matching bundle BTF and Python ELF reader. An existing
+build is reused. The example checks the entry tier,
 lists the cgroup publication and passes its rollback arguments back to the
 server. The original release predates MCP. The
 [KVM test](../../runtime/tests/test_cli_kvm.py) supplies the current command
