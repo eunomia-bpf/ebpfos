@@ -139,6 +139,13 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys, monkeypatch)
     assert main([*args, str(source)+':left', '--catalog', str(ambiguous), *options]) == 1
     message = capsys.readouterr().err
     assert 'left selects 7 components' in message and 'owner4' in message and 'owner5' not in message
+    # A stale ID must not recommend the first of several entries or private owners.
+    for function in ('left', 'right'):
+        assert main([*args, f'{source}:{function}', '--catalog', str(ambiguous),
+                     '--component', 'stale', *options]) == 1
+        message = capsys.readouterr().err
+        assert 'stale' in message and '--component: owner0, owner1, owner2, owner3, owner4' in message
+        assert 'owner5' not in message
     assert not out.exists()
 
     # Another writer takes the name after the early lookup, before mkdir.
