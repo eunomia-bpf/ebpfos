@@ -288,3 +288,41 @@ def test_readonly_admission(request, tmp_path):
                 # The untagged control retains the actual map pointer in the caller.
                 if policy == 'safe' and name == 'readonly_result-case-10':
                     assert 'in caller context' in log and '.data,' in log, detail
+
+    _check_readonly_execution(tmp_path, output, image, files)
+
+
+def _check_readonly_execution(tmp_path, output, image, files):
+    # Only these six positive controls enter the execution guest. Admission
+    # alone never selects a program for execution.
+    results = {
+        'readonly_result-case-0': 21,
+        'readonly_native-case-0': 48, 'readonly_native-case-1': 97,
+        'readonly_native-case-7': 0,
+        'readonly_chain-case-0': 7, 'readonly_chain-case-1': 8,
+    }
+    objects = [f'{name}.o' for name in results]
+    inputs = {name: files[name] for name in ['driver', *objects]}
+    args = ' '.join('/' + obj for obj in objects)
+    profiles = {'safe': '--safe', 'livepatch': '',
+                'safe-plain': '--safe --plain', 'livepatch-plain': '--plain'}
+    launch = 'set -e\n'
+    for label, flags in profiles.items():
+        launch += (f'/driver {flags} --execute --iterations 1 {args}'
+                   f' > /output/{label}.csv 2> /output/{label}.log\n')
+        for index, name in enumerate(results):
+            launch += (f'mv /output/run-{index}.csv /output/{label}-{name}.csv\n'
+                       f'mv /output/control-{index}.verifier /output/{label}-{name}.verifier\n')
+    guest(tmp_path/'execution', output, Path(image).resolve(), inputs, launch, 'execution',
+          memory_mib=2048, timeout_seconds=240, retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output/'execution'/(name+'.gz')).read_bytes()).decode()
+
+    assert read('launch.rc').strip() == '0', read('kernel.log')[-2000:]
+    for label in profiles:
+        rows = list(csv.DictReader(io.StringIO(read(label+'.csv'))))
+        for row, (name, value) in zip(rows, results.items(), strict=True):
+            assert row == {'object': f'/{name}.o', 'loaded': '1', 'error': '0', 'runs': '1'}, row
+            values = list(csv.DictReader(io.StringIO(read(f'{label}-{name}.csv'))))
+            assert values == [{'input': '0', 'result': str(value)}], (label, name, values)
