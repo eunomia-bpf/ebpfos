@@ -51,6 +51,11 @@ Read [writing a component](writing-a-component.md) for preparation and
 [scopes and rollback](scopes-and-rollback.md) for selecting a test process.
 Start with one small component and a test command whose result you know.
 
+On a matching guest with policy support, `ebpfos publish change.component
+--scope pid --pid PID --safe` selects the same policy as `--policy safe`.
+Replace `PID` with the test process ID. Use one policy option per command.
+`--livepatch` and `--policy livepatch` select the default behavior.
+
 ## Check what happened
 
 Use `ebpfos list` to read the installed kernel links. Keep the publication ID
