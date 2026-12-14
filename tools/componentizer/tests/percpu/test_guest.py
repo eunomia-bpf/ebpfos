@@ -41,12 +41,13 @@ def test_guest(guest_arguments):
             assert b'@original_offset_alias' in selected
         normalize = 'default<O2>'
         plugins = [bindings, assembly]
-        passes = 'ebpfos-koperation-bindings,p-x86-lower,p-x86-memory-lower,p-x86-require-lowered,verify'
+        passes = 'ebpfos-koperation-bindings,p-x86-lower'
         if mode == 'joined':
             # Preserve the index PHI until the same two passes as the image build.
             normalize = 'mem2reg'
             plugins += [toolchain.path('tables.so'), toolchain.path('kernel-globals.so')]
-            passes += ',ebpfos-constant-table-loads,ebpfos-native-kernel-globals,default<O2>,verify'
+            passes += ',ebpfos-constant-table-loads,ebpfos-native-kernel-globals,default<O2>'
+        passes += ',p-x86-memory-lower,p-x86-require-lowered,verify'
         run_logged(['opt-18', '-passes=' + normalize, work / (mode + '.bc'), '-o', work / (mode + '-normalized.bc')], out / (mode + '-normalize' + '.log.gz'), env=None)
         run_logged(['opt-18', *['-load-pass-plugin=' + str(p) for p in plugins],
                     '-passes=' + passes, work / (mode + '-normalized.bc'), '-o', work / (mode + '-bpf.bc')],
