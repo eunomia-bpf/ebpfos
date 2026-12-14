@@ -783,3 +783,61 @@ Queue1015on `dcc3076207` passes the existing I/O item in4.05seconds and
 imports the three runtime builder modules with their guest cases deselected.
 Their journals now reuse `run_logged` with the original schema and failure
 ordering. No new item or compiler/guest execution is involved.
+
+## Component latency comparison
+
+Run the same diagnostic twice on the same host with matching guest settings.
+Keep the first output directory when replacing the kernel or component build.
+Give each run a fresh output path. A preparation run compiles the driver
+and fixture without booting a guest.
+
+```sh
+python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$BASE" --prepare-only
+python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$BASE"
+python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$NEW" --baseline "$BASE"
+```
+
+When the build records are available, append
+`--kernel-revision "$KERNEL_COMMIT" --library-revision "$LIBRARY_COMMIT"`
+to each image run. Both options are independent. They record the supplied
+source revisions in `run.json`, `summary.json` and the Markdown report.
+The checkout revision identifies the benchmark source. The command cannot
+infer the build revisions from a reused image path or a shared library.
+Replay uses the recorded values and accepts older runs without them.
+
+To reproduce the table after replacing the image, keep both run directories
+and run the following command. It prints Markdown without starting a guest
+or changing either directory.
+
+```sh
+python3 -m tools.eval.pr_latency --replay "$NEW" --baseline "$BASE"
+```
+
+The default headings match the PR template. When comparing two revisions
+on the same branch, add `--labels parent candidate` to the comparison.
+This changes only the column names and their references in the report.
+Pass the same labels on replay to reproduce the named table. For example,
+
+```sh
+python3 -m tools.eval.pr_latency --replay "$NEW" --baseline "$BASE" --labels parent candidate
+```
+
+Both live and replay comparisons read `run.json` and the compressed guest
+files in `latency/`. They recompute medians from the recorded rounds and
+warmups, ignoring cached summaries. The guest settings and CPU must match.
+Omit `--baseline` to report one retained run.
+
+Copy `benchmark.md` into the PR. Positive deltas mean slower. The guest
+pins its thread to vCPU 0, alternates the two load orders, and records two
+warmups and ten measured rounds in `latency/times.csv.gz`. Each cell is
+the median of the ten measured values. Each getpid sample covers 200,000
+syscalls, before and during publication of an unrelated diagnostic pair.
+Timing measures changes in latency. A zero change in code on the ordinary
+path also needs review of the production diff.
+
+Load timing includes target resolution and verification inside the component
+load API. Opening the object and checking both verified program descriptors
+are outside the timed interval. Publication creates one safe cgroup link for both
+entries. Rollback detaches that link. Both syscall results must change and
+then return to their original values. The two observations check the outcome
+of each transaction without measuring concurrent visibility.
