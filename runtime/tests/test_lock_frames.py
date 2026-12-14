@@ -23,11 +23,14 @@ CASES = {
     'leave': (['LEAVE'], UNBALANCED),
 }
 SPIN_CASES = {**CASES, 'different': (['LOCAL', 'DIFFERENT'], DIFFERENT)}
+UNMATCHED = 'mutex_unlock without a matching acquire'
 MUTEX_CASES = {}
 for prefix, flags in [('plain', []), ('io', ['IO'])]:
     MUTEX_CASES[prefix + '-pair'] = (flags, None)
     MUTEX_CASES[prefix + '-leak'] = (flags + ['LEAK'], 'cannot be used inside bpf_spin_lock-ed region')
-    MUTEX_CASES[prefix + '-other'] = (flags + ['DIFFERENT'], 'mutex_unlock without a matching acquire')
+    MUTEX_CASES[prefix + '-other'] = (flags + ['DIFFERENT'], UNMATCHED)
+    MUTEX_CASES[prefix + '-reacquire'] = (flags + ['REACQUIRE'], None)
+    MUTEX_CASES[prefix + '-double-unlock'] = (flags + ['DOUBLE_UNLOCK'], UNMATCHED)
 MUTEX_CASES.update({f'indirect-{name}': (flags + ['INDIRECT'], reason)
                     for name, (flags, reason) in MUTEX_CASES.items()})
 
@@ -64,16 +67,34 @@ def test_mutex_objects(lock_frames):
         with lock_frames[f'mutex-{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             symbols = elf.get_section_by_name('.symtab')
-            calls = [(symbols.get_symbol(rel['r_info_sym']).name, rel['r_info_type'])
-                     for rel in elf.get_section_by_name('.rel' + section).iter_relocations()]
+            relocations = list(elf.get_section_by_name('.rel' + section).iter_relocations())
             expected = ['mutex_lock_io' if 'IO' in flags else 'mutex_lock']
             if 'LEAK' not in flags:
                 expected.append('mutex_unlock')
+            if 'REACQUIRE' in flags:
+                expected *= 2
+            elif 'DOUBLE_UNLOCK' in flags:
+                expected.append('mutex_unlock')
             indirect = 'INDIRECT' in flags
-            assert calls == [(target, 1 if indirect else 10) for target in expected], (name, calls)
-            ops = elf.get_section_by_name(section).data()[::8]
-            assert ops.count(0x8d) == (len(expected) if indirect else 0), name
-            assert ops.count(0x85) == (0 if indirect else len(expected)), name
+            targets = {rel['r_offset']: symbols.get_symbol(rel['r_info_sym']).name
+                       for rel in relocations}
+            assert len(targets) == len(expected), name
+            assert all(rel['r_info_type'] == (1 if indirect else 10) for rel in relocations), name
+            # Repeated indirect targets can be loaded before the first call.
+            # Follow each address load to its callx in this straight-line fixture.
+            registers = {}
+            calls = []
+            code = elf.get_section_by_name(section).data()
+            for i, (op, regs, _, imm) in enumerate(struct.iter_unpack('<BBhi', code)):
+                if op == 0x18 and 8 * i in targets:
+                    registers[regs & 15] = targets[8 * i]
+                elif op == 0x8d:
+                    assert indirect, name
+                    calls.append(registers.pop(imm))
+                elif op == 0x85:
+                    assert not indirect, name
+                    calls.append(targets[8 * i])
+            assert calls == expected, (name, calls)
 
 
 @pytest.mark.parametrize('kind', ['native', 'spin'])
