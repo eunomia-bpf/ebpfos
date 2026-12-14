@@ -105,10 +105,13 @@ The executable checks are in [runtime/tests/test_examples.py](runtime/tests/test
 
 From the repository root, expand the quick start checkout. Even a build of
 `libcomponent.so` alone configures a target that uses `control.cpp` from the
-livepatch experiment. The top-level `kernel` submodule is already selected.
+livepatch experiment. The example smoke tests also read the linked
+experiment reports.
 
 ```sh
-git sparse-checkout set .devcontainer configs docs examples experiments/eval/livepatch-tty-20261024 formal runtime scripts tests tools verifier
+git sparse-checkout set --no-cone '/*' '!/*/' /.devcontainer/ /configs/ /docs/ \
+  /examples/ /formal/ /kernel /runtime/ /scripts/ /tests/ /tools/ /verifier/ \
+  /experiments/eval/livepatch-tty-20261024/control.cpp '/experiments/**/analysis.md'
 git submodule update --init --depth 1 kernel
 docker build -t ebpfos-dev -f .devcontainer/Dockerfile .
 docker run --rm -it --device=/dev/kvm --mount type=bind,src="$PWD",dst=/src --workdir /src ebpfos-dev bash
