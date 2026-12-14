@@ -3,6 +3,7 @@ import pytest
 from elftools.elf.elffile import ELFFile
 
 from runtime.tests.fixtures.safety_policy import build_contract_objects, run_contracts
+from tools.kvm_guest import case_option
 
 POINTER = 'safe policy: incompatible native pointer arg#0'
 TARGET = 'safe policy: expected non-null typed kernel call target'
@@ -27,13 +28,24 @@ def typed_calls(tmp_path_factory):
     return build_contract_objects(work, 'typed_calls.bpf.c', CASES)
 
 
-def test_typed_call_objects(typed_calls):
-    for name, (flags, _) in CASES.items():
+def indirect_call(flags):
+    return 'INDIRECT' in flags or 'PROVIDER' not in flags
+
+
+def typed_cases(typed_calls, *, boundary):
+    # The image policy is an explicit test input. Never infer it from
+    # whether the verifier happened to reject a particular call.
+    cases = {}
+    for name, (flags, reason) in CASES.items():
         with typed_calls[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             ops = elf.get_section_by_name('syscall').data()[::8]
-            indirect = 'INDIRECT' in flags or 'PROVIDER' not in flags
+            indirect = indirect_call(flags)
             assert ops.count(0x8d) == int(indirect), name
+            if boundary and indirect:
+                index = ops.index(0x8d)
+                reason = f'safe policy: func#0 insn {index} verified -> unverified: <indirect>'
+            cases[name] = (flags, reason)
             if 'PROVIDER' not in flags:
                 assert b'restart_block' in elf.get_section_by_name('.BTF').data()
                 continue
@@ -42,17 +54,36 @@ def test_typed_call_objects(typed_calls):
             relocations = {(symbols.get_symbol(rel['r_info_sym']).name, rel['r_info_type'])
                            for rel in elf.get_section_by_name('.relsyscall').iter_relocations()}
             assert (symbol, 1 if indirect else 10) in relocations, (name, relocations)
+    return cases
+
+
+def test_typed_call_objects(typed_calls):
+    assert typed_cases(typed_calls, boundary=False) == CASES
+    boundary = typed_cases(typed_calls, boundary=True)
+    changed = {name for name in CASES if boundary[name] != CASES[name]}
+    assert changed == {'field', 'unguarded', 'null', 'wrong-type',
+                       'indirect-exact', 'indirect-empty', 'indirect-null',
+                       'indirect-long', 'indirect-readonly'}
 
 
 @pytest.mark.guest
 def test_typed_calls(request, tmp_path, typed_calls):
-    profiles = run_contracts(request, tmp_path, 'typed-calls', typed_calls, CASES, sleepable=True)
-    safe = profiles['safe']
-    for route in ('direct', 'indirect'):
-        row, log = safe[f'{route}-long']
-        assert row['error'] == '-22' and 'invalid read from stack' in log, (route, row, log[-1200:])
-        row, log = safe[f'{route}-readonly']
-        assert row['error'] == '-13' and 'write into map forbidden' in log, (route, row, log[-1200:])
+    boundary = case_option(request, '--expect-verified-boundary', flag=True)
+    cases = typed_cases(typed_calls, boundary=boundary)
+    profiles = run_contracts(request, tmp_path, 'typed-calls', typed_calls, cases, sleepable=True)
+    for name, (row, log) in profiles['safe'].items():
+        flags, reason = cases[name]
+        sites = [line for line in log.splitlines() if 'verified -> unverified:' in line]
+        if boundary and indirect_call(flags):
+            assert row['error'] == '-13' and sites == [reason], (name, row, sites)
+            continue
+        assert not sites, (name, sites)
+        if 'OVER' in flags:
+            assert row['error'] == '-22' and 'invalid read from stack' in log, (name, row, log[-1200:])
+        elif reason:
+            assert row['error'] == '-13', (name, row, log[-1200:])
+            if 'READONLY' in flags:
+                assert 'write into map forbidden' in log, (name, row, log[-1200:])
 
 
 RESULT_ARGS = {
