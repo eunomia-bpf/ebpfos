@@ -9,12 +9,10 @@ import subprocess
 
 import pytest
 
-from runtime.tests.fixtures.safety_policy import build_fixtures, profile_inputs, run_profiles
+from runtime.tests.fixtures.safety_policy import build_fixtures, component_files, profile_inputs, run_profiles
 from tests.toolchain import ROOT
-from runtime.link.component_version import build_library
 from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
 from tools.aot.elf import ELF, btf_dump
-from tools.eval.workloads.applications import python_runtime_files, runtime_dependencies
 from tools.kvm_guest import guest
 
 # Keep unconditional and conditional lock leaks together. This group can run
@@ -254,13 +252,8 @@ def test_safe_component_boundary(request, tmp_path):
     output = request.config.getoption('--guest-results')/'safe-boundary'
     output.mkdir(parents=True, exist_ok=True)
     driver = boundary_driver(tmp_path)
-    files = {'libcomponent.so': build_library(tmp_path/'library')}
-    files.update(runtime_dependencies(files, ()))
-    files.update(python_runtime_files())
+    files = component_files(tmp_path)
     files['boundary'] = driver
-    for path in ('runtime/cli.py', 'runtime/link/component_version.py',
-                 'tools/toolchain/__init__.py', 'tools/common.py'):
-        files[path] = ROOT/path
     entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
     cli_cases = ('nested', 'external', 'unlock', 'field', 'unaudited', 'registered')
     generated_headers = toolchain_path()

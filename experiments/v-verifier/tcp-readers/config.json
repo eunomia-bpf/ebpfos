@@ -1,0 +1,29 @@
+{
+  "tcp_reno_ssthresh": {
+    "slot": "ssthresh", "result": "__u32",
+    "safe": "access outside verified sock object (size 728)"
+  },
+  "tcp_reno_undo_cwnd": {
+    "slot": "undo_cwnd", "result": "__u32",
+    "safe": "access outside verified sock object (size 728)"
+  },
+  "cubictcp_recalc_ssthresh": {
+    "slot": "ssthresh", "result": "__u32", "write": [1252, 4],
+    "safe": "invalid mem access 'trusted_ptr_or_null_'"
+  },
+  "cubictcp_cwnd_event_tx_start": {
+    "slot": "cwnd_event_tx_start", "result": "void", "write": [1252, 4],
+    "safe": "invalid mem access 'trusted_ptr_or_null_'"
+  },
+  "cubictcp_init": {
+    "slot": "init", "result": "void", "write": [1256, 8]
+  },
+  "cubictcp_state": {
+    "slot": "set_state", "result": "void", "write": [1272, 4]
+  },
+  "cubictcp_acked": {
+    "slot": "pkts_acked", "result": "void", "write": [1248, 4],
+    "safe": "invalid mem access 'trusted_ptr_or_null_'",
+    "livepatch": "invalid mem access 'untrusted_ptr_or_null_'"
+  }
+}
