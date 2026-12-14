@@ -94,3 +94,14 @@ def test_policy_fixture_controls(tmp_path):
     native = sections('native_record')
     assert pair['syscall'] == native['syscall']
     assert '.bpf.native' not in pair and native['.bpf.native']
+
+    color = sections('node_color')
+    parent = sections('parent_color')
+    claimed = sections('parent_color_tagged')
+    entry = 'component.s/node_color'
+    assert parent[entry] == claimed[entry]
+    assert b'caller-validated\0' not in parent['.BTF']
+    assert b'caller-validated\0' in claimed['.BTF']
+    for obj, loads in ((color, 1), (parent, 2)):
+        assert b'__rb_parent_color\0' in obj['.BTF']
+        assert obj[entry][::8].count(0x79) == loads

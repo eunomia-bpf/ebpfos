@@ -187,6 +187,32 @@ SEC("kprobe/finish_task_switch") int policy_b3_other(void *ctx)
  WRITE_TASK_PID(bpf_get_current_task_btf());
  return 0;
 }
+#elif CASE >= 22 && CASE <= 24
+/* A packed parent link is an integer field even in a trusted node.
+ * Reading the color needs no additional pointer contract.
+ */
+struct rb_node {
+ unsigned long __rb_parent_color;
+} __attribute__((preserve_access_index));
+
+#if CASE == 24
+__attribute__((btf_decl_tag("caller-validated")))
+#endif
+SEC("component.s/node_color")
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
+int node_color(struct rb_node *node __arg_trusted)
+{
+ unsigned long link = node->__rb_parent_color;
+
+#if CASE != 22
+ struct rb_node *parent = (struct rb_node *)(link & ~3UL);
+
+ if (!parent)
+  return 0;
+ link = parent->__rb_parent_color;
+#endif
+ return link & 1;
+}
 #else
 #error Unknown safety policy fixture
 #endif
