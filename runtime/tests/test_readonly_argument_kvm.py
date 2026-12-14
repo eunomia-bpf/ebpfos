@@ -1,13 +1,17 @@
 """Fixed read-only global contracts retain bounds and caller provenance."""
 import csv
+import errno
 import gzip
 import io
 import os
+import struct
 from pathlib import Path
 
 import pytest
 from functools import partial
+from tools.aot.elf import btf_types
 from tools.common import run_logged
+from runtime.tests.fixtures.safety_policy import check_readonly_arguments
 from tests.toolchain import build,libbpf
 from tools.kvm_guest import guest
 
@@ -22,9 +26,8 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     run = partial(run_logged, commands=commands, record_output=True, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError((result.args, result.stdout, result.stderr)))
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_argument.bpf.c').read_bytes())
-    loader=tmp_path/'loader'
-    run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], record=output / 'commands.json', env=None, expected=0).stdout
-    plugin=build('btf_type_pass.cpp',plugin=True);files={'loader':loader}
+    plugin=build('btf_type_pass.cpp',plugin=True)
+    files = {}
     # The enclosing record keeps its inferred read interface even if a
     # loaded pointer needs its own layout check. Never promote that input.
     def check_profile(ir, nominal, label):
@@ -100,7 +103,8 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
         if label=='bitfield':
             description=next(line for line in ir.splitlines() if 'name: "flags"' in line and 'DW_TAG_member' in line)
             assert 'offset: 96' in description and 'extraData: i64 64' in description,description
-    for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16):
+    positive = {0: 7, 2: 9, 14: 12, 9: 7}
+    for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', original], record=output / 'commands.json', env=None, expected=0).stdout
         run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', original, '-o', plain], record=output / 'commands.json', env=None, expected=0).stdout
@@ -115,37 +119,70 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
             # grants no first tail element. Unit controls cover inference.
             assert 'name: "flexible_record"' in ir and 'size: 64' in ir,ir
         run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', typed, '-o', obj], record=output / 'commands.json', env=None, expected=0).stdout;files[obj.name]=obj
-        if case in (0,2,9,14):
+        if case in (11, 17):
+            # Pin the address space to the pointee of leaf's first argument.
+            types = btf_types(obj)
+            leaf_type, = (t for t in types.values() if t['kind'] == 12 and t['name'] == 'leaf')
+            proto = types[leaf_type['target']]
+            _, ptr = struct.unpack_from('<II', proto['payload'])
+            assert types[ptr]['kind'] == 2
+            pointee = types[types[ptr]['target']]
+            while pointee['kind'] in (8, 9, 10, 11):
+                pointee = types[pointee['target']]
+            qualifier = 'user' if case == 11 else 'percpu'
+            assert (pointee['kind'], pointee['name']) == (18, qualifier), pointee
+        if case in positive:
             native=tmp_path/f'native-{case}'
             run(['clang-18', '-O2', f'-DCASE={case}', '-DNATIVE_ORACLE', *includes, source, '-o', native], record=output / 'commands.json', env=None, expected=0).stdout
-            run([native], record=output / 'commands.json', env=None, expected={0: 7, 2: 9, 9: 7, 14: 12}[case]).stdout
+            run([native], record=output / 'commands.json', env=None, expected=positive[case]).stdout
         if case in (0,14) and baseline:
             before=tmp_path/f'before-{case}.bc';before_obj=tmp_path/f'before-{case}.o'
             run(['opt-18', '-load-pass-plugin=' + baseline, passes, original, '-o', before], record=output / 'commands.json', env=env, expected=0).stdout
             run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', before, '-o', before_obj], record=output / 'commands.json', env=None, expected=0).stdout;files[before_obj.name]=before_obj
-    launch=''
-    if baseline:launch+='/loader /before-0.o /before-14.o > /output/before.csv 2> /output/before.log\nmv /output/control-0.verifier /output/before-0.verifier\nmv /output/control-1.verifier /output/before-14.verifier\n'
-    launch+='/loader --execute /case-0.o /case-2.o /case-14.o /case-9.o > /output/positive.csv 2> /output/positive.log\nmv /output/control-0.verifier /output/object.verifier\nmv /output/control-1.verifier /output/nullable.verifier\nmv /output/control-2.verifier /output/record.verifier\n'
-    negatives=(1,3,4,5,6,7,10,11,12,13,15,16)
-    launch+='/loader '+ ' '.join('/case-'+str(case)+'.o' for case in negatives)+' > /output/negative.csv 2> /output/negative.log\n'
-    guest(tmp_path/'guest',output,image.resolve(),files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
-    def rows(name):return list(csv.DictReader(io.StringIO(gzip.decompress((output/'candidate'/name).read_bytes()).decode())))
-    positive=rows('positive.csv.gz');assert len(positive)==4
-    for row,value in zip(positive,('7','9','12','7')):assert row['loaded']=='1' and row['run_error']=='0' and row['return_value']==value,row
-    negative=rows('negative.csv.gz');assert len(negative)==len(negatives) and all(row['loaded']=='0' for row in negative),negative
-    def refusal(case):
-        index=negatives.index(case)
-        return gzip.decompress((output/'candidate'/f'control-{index}.verifier.gz').read_bytes()).decode()
-    assert 'invalid access to memory' in refusal(16) and 'mem_size=8' in refusal(16),refusal(16)[-3000:]
-    assert 'cannot write' in refusal(4),refusal(4)[-3000:]
-    assert 'Caller passes invalid args' in refusal(5),refusal(5)[-3000:]
-    assert 'fixed memory cannot erase untrusted provenance' in refusal(7),refusal(7)[-3000:]
-    assert 'fixed memory object exceeds signed access size' in refusal(13),refusal(13)[-3000:]
-    assert 'size cannot be determined' in refusal(15),refusal(15)[-3000:]
+    # The conflicting tags cannot justify an independent summary. Check
+    # that the actual argument survives the fallback, without executing it.
+    def check_caller(log):
+        before, marker, body = log.partition("('leaf') in caller context: no matching argument summary")
+        assert marker and 'arg#0 has invalid combination of tags' in before, log[-1600:]
+        assert "('leaf') is global and assumed valid" not in log, log[-1600:]
+        assert 'frame1: R1=rdonly_mem(sz=4)' in body, body[-1600:]
+        assert 'returning from callee:' in body, body[-1600:]
+
+    contract = 'safe policy: unsatisfied argument contract for '
+    leaf = contract + 'leaf arg#0'
+    outer = contract + 'outer arg#0'
+    refusals = {
+        1: (-errno.EACCES, 'value_size=4 off=4 size=4'),
+        3: (-errno.EACCES, 'R1=0', outer),
+        4: (-errno.EACCES, 'cannot write into rdonly_mem'),
+        5: (-errno.EACCES, contract + 'sink arg#0'),
+        6: (-errno.EACCES, 'value_size=2 off=0 size=4', outer),
+        7: (-errno.EACCES, 'R1=rdonly_untrusted_mem(sz=0) R10=fp0', leaf),
+        11: (-errno.EACCES, 'R1=rdonly_mem(sz=4) R10=fp0', leaf),
+        12: (-errno.EACCES, 'bpf_spin_lock cannot be accessed directly by load/store', leaf),
+        13: (-errno.EACCES, contract + 'oversized arg#0'),
+        15: (-errno.EACCES, 'safe policy: untrusted read requires a known memory extent'),
+        16: (-errno.EACCES, 'mem_size=8 off=8 size=4'),
+        17: (-errno.EACCES, 'R1=rdonly_mem(sz=4) R10=fp0', leaf),
+    }
+    check_readonly_arguments(tmp_path, output, image, files, positive, refusals,
+                             livepatch=(1, 16), plain_only=(4,), load_only={10: check_caller})
+
+    if baseline or previous:
+        loader=tmp_path/'loader'
+        run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], record=output / 'commands.json', env=None, expected=0).stdout
     if baseline:
+        files['loader'] = loader
+        launch = ('/loader /before-0.o /before-14.o > /output/before.csv 2> /output/before.log\n'
+                  'mv /output/control-0.verifier /output/before-0.verifier\n'
+                  'mv /output/control-1.verifier /output/before-14.verifier\n')
+        guest(tmp_path/'guest', output, image.resolve(), files, launch, 'candidate',
+              memory_mib=2048, timeout_seconds=240, retire_staging=True)
         # The old scalar-record probe profile already admits case 14. Its
         # unchanged admission is a production-emission regression, not gain.
-        before=rows('before.csv.gz');assert len(before)==2 and [row['loaded'] for row in before]==['0','1'],before
+        with gzip.open(output/'candidate/before.csv.gz', 'rt') as stream:
+            before = list(csv.DictReader(stream))
+        assert [row['loaded'] for row in before] == ['0', '1'], before
         log=gzip.decompress((output/'candidate'/'before-0.verifier.gz').read_bytes()).decode()
         assert 'Caller passes invalid args' in log,log[-3000:]
     # Reuse precisely the same candidate object on the preceding kernel.
