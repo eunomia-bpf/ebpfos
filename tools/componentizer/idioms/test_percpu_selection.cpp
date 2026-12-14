@@ -235,6 +235,35 @@ int main(int argc,char **argv) {
     auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
     expect(isa<CallInst>(base) && displacement==16 && (guard->getOperand(0)==base)==!bypass);
   }
+  // A choice may test the area only if both inputs select the same
+  // coordinate. An unrelated address or a different field stays intact.
+  for(unsigned mode=0;mode<3;++mode) {
+    auto *f=Function::Create(FunctionType::get(wide,{word,word},false),
+        GlobalValue::ExternalLinkage,"choice",module);
+    IRBuilder<> b(BasicBlock::Create(context,"entry",f));
+    auto instance=[&](Value *index,Value *symbol) {
+      auto *slot=b.CreateGEP(array,table,{b.getInt32(0),index});
+      auto *sum=b.CreateAdd(b.CreateLoad(wide,slot),b.CreatePtrToInt(symbol,wide));
+      return b.CreateIntToPtr(sum,b.getPtrTy());
+    };
+    auto *first=instance(f->getArg(0),counter);
+    Value *second=mode==2 ? counter:instance(f->getArg(1),mode==1 ?
+        b.CreateGEP(b.getInt8Ty(),counter,b.getInt64(1)):counter);
+    auto *choice=b.CreateSelect(b.CreateIsNull(f->getArg(0)),first,second);
+    auto *test=cast<ICmpInst>(b.CreateIsNotNull(choice));
+    auto *yes=BasicBlock::Create(context,"yes",f),*no=BasicBlock::Create(context,"no",f);
+    b.CreateCondBr(test,yes,no);
+    b.SetInsertPoint(no);b.CreateRet(b.getInt64(0));
+    b.SetInsertPoint(yes);
+    auto *load=b.CreateLoad(b.getInt8Ty(),choice);
+    b.CreateRet(b.CreateZExt(load,wide));
+    expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==(mode==2 ? 1:2));
+    auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
+    expect(base==test->getOperand(0) && displacement==(mode ? 0:16));
+    auto *select=cast<SelectInst>(base);
+    expect(isa<CallInst>(select->getTrueValue())==!mode);
+    expect(isa<CallInst>(select->getFalseValue())==!mode);
+  }
   expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
 }

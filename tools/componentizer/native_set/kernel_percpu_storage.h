@@ -5,6 +5,7 @@
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
 #include "../idioms/percpu_pointer_type.h"
+#include "llvm/ADT/SetVector.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/ValueHandle.h"
@@ -54,6 +55,37 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
   }
 }
 
+inline bool cpuNullTest(llvm::Use &use) {
+  auto *cmp=llvm::dyn_cast<llvm::ICmpInst>(use.getUser());
+  return cmp && cmp->isEquality() &&
+      llvm::isa<llvm::ConstantPointerNull>(cmp->getOperand(1-use.getOperandNo()));
+}
+
+// A source null test can follow a choice between CPU instances. Factor
+// the common field displacement only when every arm came from a bound
+// selection. Keep each helper on its original path and test the chosen base.
+inline void joinCpuSelections(llvm::Instruction *join,
+                              const llvm::SmallPtrSetImpl<llvm::Value *> &fields) {
+  using namespace llvm;
+  if(!any_of(join->uses(),cpuNullTest))return;
+  unsigned first=isa<SelectInst>(join) ? 1:0;
+  Value *offset=nullptr;
+  for(unsigned i=first;i<join->getNumOperands();++i) {
+    Value *input=join->getOperand(i);
+    if(!fields.contains(input))return;
+    auto *index=cast<GetElementPtrInst>(input)->getOperand(1);
+    if(offset && offset!=index)return;
+    offset=index;
+  }
+  auto *point=isa<PHINode>(join) ? join->getParent()->getFirstNonPHI():join->getNextNode();
+  if(!offset || point->isEHPad())return;
+  for(unsigned i=first;i<join->getNumOperands();++i)
+    join->setOperand(i,cast<GetElementPtrInst>(join->getOperand(i))->getPointerOperand());
+  IRBuilder<> builder(point);
+  auto *field=builder.CreateGEP(builder.getInt8Ty(),join,offset,"kernel.cpu.field");
+  join->replaceUsesWithIf(field,[&](Use &use){return use.getUser()!=field && !cpuNullTest(use);});
+}
+
 // Select the same original CPU instance as Linux's offset-array expression.
 // The source array must already be bound to immutable native storage. Neither
 // its numeric contents nor a cast can manufacture the selected capability.
@@ -67,6 +99,8 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
   SmallVector<WeakTrackingVH,16> addresses;
   for(Function &function:module)for(Instruction &instruction:instructions(function))
     if(auto *address=dyn_cast<IntToPtrInst>(&instruction))addresses.push_back(address);
+  SmallPtrSet<Value *,16> fields;
+  SmallSetVector<Instruction *,8> joins;
   unsigned changed=0;
   for(auto &candidate:addresses) {
     auto *address=dyn_cast_or_null<IntToPtrInst>(candidate);if(!address)continue;
@@ -111,18 +145,18 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     // existing null tests on that selection: adding the symbol displacement
     // to a null result would turn it into a non-null address.
     if(field)for(Use &use:make_early_inc_range(address->uses())) {
-      auto *cmp=dyn_cast<ICmpInst>(use.getUser());
-      if(cmp && cmp->isEquality() &&
-          isa<ConstantPointerNull>(cmp->getOperand(1-use.getOperandNo())))
-        use.set(selected);
+      if(cpuNullTest(use))use.set(selected);
+      else if(isa<PHINode,SelectInst>(use.getUser()))joins.insert(cast<Instruction>(use.getUser()));
     }
     // Stock bpf_per_cpu_ptr remains nullable; the verifier checks every use.
     Value *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
         field ? builder.CreateAdd(x86_effects::cpuAreaDisplacement(*field->global),
             builder.getInt64(displacement-x86_effects::cpuAreaNumber(*field->global,2))) :
             builder.getInt64(displacement),"kernel.cpu.field");
+    if(field)fields.insert(replacement);
     eraseAddress(replacement);++changed;
   }
+  for(auto *join:joins)joinCpuSelections(join,fields);
   return changed;
 }
 } // namespace ebpfos::native_set
