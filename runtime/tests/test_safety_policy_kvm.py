@@ -36,6 +36,10 @@ REGRESSIONS = {
     'optional_claimed': (31, '0', '0'),
     'optional_tagged': (32, '0', '1'),
     'optional_checked': (33, '1', '1'),
+    'task': (34, '0', '0'),
+    'task_claimed': (35, '0', '0'),
+    'task_tagged': (36, '0', '1'),
+    'task_checked': (37, '1', '1'),
     'parent_read': (28, '1', '1'),
     'parent_read_tagged': (29, '1', '1'),
     'b3_wrong_field': (18, '0', '1'),
@@ -84,19 +88,9 @@ def test_safety_policy_regressions(request, tmp_path):
         for name, needle in checks.items():
             log = logs[policy][name]
             assert needle in log, (policy, name, log[-800:])
-    # A known non-null caller does not remove the global body's null check.
     for policy in ('safe', 'livepatch'):
-        for name in ('optional', 'optional_claimed', 'optional_tagged', 'optional_checked'):
-            log = logs[policy][name]
-            caller, marker, body = log.partition('Validating read_optional()')
-            assert marker and "('read_optional') is global and assumed valid" in caller, log[-1000:]
-            assert 'R1=mem_or_null' in body, body[-800:]
-            relaxed = policy == 'livepatch' and name == 'optional_tagged'
-            assert ('relies on verifier option B;' in body) == relaxed, body[-800:]
-            if relaxed or name == 'optional_checked':
-                assert "('read_optional') is safe for any args" in body, body[-800:]
-            else:
-                assert "invalid mem access 'mem_or_null'" in body, body[-800:]
+        check_nullable_reads(logs[policy], policy, 'optional', 'mem_or_null')
+        check_nullable_reads(logs[policy], policy, 'task', 'trusted_ptr_or_null_task_struct')
     # Both safe reads must keep the ordinary probe path.
     for policy in ('safe', 'livepatch'):
         for name in ('parent_read', 'parent_read_tagged'):
@@ -107,6 +101,23 @@ def test_safety_policy_regressions(request, tmp_path):
             assert ('relies on verifier option A;' in log) != claimed, log[-800:]
     print(json.dumps(dict(policy_profiles=2, cases=len(REGRESSIONS),
                           rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
+
+
+def check_nullable_reads(logs, policy, prefix, pointer):
+    """A known non-null caller does not remove the global body's null check."""
+    for suffix in ('', '_claimed', '_tagged', '_checked'):
+        name = prefix + suffix
+        log = logs[name]
+        caller, marker, body = log.partition('Validating read_optional()')
+        assert marker and "('read_optional') is global and assumed valid" in caller, log[-1000:]
+        assert f'R1={pointer}(' in body, body[-800:]
+        relaxed = policy == 'livepatch' and suffix == '_tagged'
+        assert ('relies on verifier option B;' in body) == relaxed, body[-800:]
+        if relaxed or suffix == '_checked':
+            assert "('read_optional') is safe for any args" in body, body[-800:]
+        else:
+            kind = pointer.removesuffix('task_struct')
+            assert f"invalid mem access '{kind}'" in body, body[-800:]
 
 
 # Each group differs only in its loop declarations. Neither field grant

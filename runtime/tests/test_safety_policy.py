@@ -160,20 +160,24 @@ def test_policy_fixture_controls(tmp_path):
     tag = read_tag(files['parent_read_tagged.o'], hook)
     assert tag.encode() + b'\0' in annotated['.BTF'], tag
 
-    plain = sections('optional')
-    for name in ('optional', 'optional_claimed', 'optional_tagged', 'optional_checked'):
-        obj = sections(name)
-        assert obj[hook] == plain[hook]
-        assert (b'caller-validated\0' in obj['.BTF']) == (name == 'optional_claimed')
-        assert (b'source:unchecked:' in obj['.BTF']) == (name == 'optional_tagged')
-        if name == 'optional_tagged':
-            tag = read_tag(files[name+'.o'], '.text')
-            assert tag.encode() + b'\0' in obj['.BTF']
-        if name != 'optional_checked':
-            assert obj['.text'] == plain['.text']
-        ops = obj['.text'][::8]
-        assert ops.count(0x61) == 1
-        assert any(op in (0x15, 0x55) for op in ops) == (name == 'optional_checked')
+    for prefix in ('optional', 'task'):
+        plain = sections(prefix)
+        for suffix in ('', '_claimed', '_tagged', '_checked'):
+            name = prefix + suffix
+            obj = sections(name)
+            assert obj[hook] == plain[hook], name
+            for tag in (b'arg:trusted\0', b'arg:nullable\0'):
+                assert (tag in obj['.BTF']) == (prefix == 'task'), name
+            assert (b'caller-validated\0' in obj['.BTF']) == (suffix == '_claimed'), name
+            assert (b'source:unchecked:' in obj['.BTF']) == (suffix == '_tagged'), name
+            if suffix == '_tagged':
+                tag = read_tag(files[name+'.o'], '.text')
+                assert tag.encode() + b'\0' in obj['.BTF'], name
+            if suffix != '_checked':
+                assert obj['.text'] == plain['.text'], name
+            ops = obj['.text'][::8]
+            assert ops.count(0x61) == 1, name
+            assert any(op in (0x15, 0x55) for op in ops) == (suffix == '_checked'), name
 
     provider = sections('indirect_provider')['syscall']
     assert provider == sections('indirect_wrong_hook')['kprobe/finish_task_switch']

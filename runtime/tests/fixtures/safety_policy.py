@@ -49,7 +49,8 @@ def build_fixtures(tmp_path, run, cases):
     files = {'driver': driver}
     # Compile the annotated control after its reference object.
     sources = {'parent_read_tagged': ('parent_read.o', 'kprobe/finish_task_switch'),
-               'optional_tagged': ('optional.o', '.text')}
+               'optional_tagged': ('optional.o', '.text'),
+               'task_tagged': ('task.o', '.text')}
     for name in sorted(cases, key=lambda key: key in sources):
         case, _, _ = cases[name]
         flags = []
