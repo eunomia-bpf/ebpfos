@@ -11,7 +11,7 @@ import subprocess
 import pytest
 
 from tests.toolchain import libbpf
-from tools.aot.bind_koperations import relocate
+from tools.aot.bind_koperations import TargetBindings, relocate
 from tools.aot.elf import ELF
 from runtime.link.pipeline import PipelineBug
 from tools.kvm_guest import case_option
@@ -134,6 +134,17 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     census = case_option(request, '--census-compiler') or toolchain.path('test-aot-census_unit')
     source = tmp_path/'source.bc'
     (tmp_path/'load.bc').rename(source)
+    # Linking first loses the origin of each call with ID 32000.
+    mixed = tmp_path/'mixed.bc'
+    subprocess.run(['llvm-link-18',source,provider/'load.bc','-o',mixed],check=True)
+    resolve = TargetBindings(target_btf, census=census, ids=ids)
+    rejected = subprocess.run([census,'--type-btf',target_btf,mixed,'bound_count',
+                               tmp_path/'ambiguous.bc'],capture_output=True)
+    assert rejected.returncode and b'conflicting KOperation ID 32000 for tzcnt64 and sfence' in rejected.stderr
+    with pytest.raises(subprocess.CalledProcessError):
+        resolve(mixed, 'bound_count', tmp_path/'mixed')
+    assert resolve(source, 'bound_count', tmp_path/'root')[32000] == bindings[32000]
+    assert resolve(provider/'load.bc', 'bound_helper', tmp_path/'helper')[32000] != bindings[32000]
     subprocess.run([census,'--type-btf',target_btf,'--imports',providers,native_symbols,
                     source,'bound_count',tmp_path/'load.bc'],check=True)
     bound = tmp_path/'program.o'
