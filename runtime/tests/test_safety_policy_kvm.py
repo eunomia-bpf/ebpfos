@@ -13,6 +13,7 @@ from runtime.tests.fixtures.safety_policy import build_fixtures, profile_inputs,
 from tests.toolchain import ROOT
 from runtime.link.component_version import build_library
 from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
+from tools.aot.elf import ELF, btf_dump
 from tools.eval.workloads.applications import python_runtime_files, runtime_dependencies
 from tools.kvm_guest import guest
 
@@ -22,13 +23,21 @@ REGRESSIONS = {
     'b1_wrapper_tagged': (10, '0', '1'),
     'b1_wrapper_untagged': (11, '0', '1'),
     'b1_wrapper_sleep': (12, '1', '1'),
+    'readonly_load': (25, '1', '1'),
+    'readonly_store': (26, '0', '1'),
+    'writable_store': (27, '1', '1'),
     'b2_leaked_lock': (5, '0', '1'),
     'b2_error_leak': (13, '0', '1'),
     'b2_error_cleanup': (14, '1', '1'),
     'b2_rcu_pair': (15, '1', '1'),
     'b2_rcu_unlock': (16, '0', '0'),
     'b2_rcu_leak': (17, '0', '0'),
+    'parent_read': (28, '1', '1'),
+    'parent_read_tagged': (29, '1', '1'),
     'b3_wrong_field': (18, '0', '1'),
+    'node_color': (22, '1', '1'),
+    'parent_color': (23, '0', '1'),
+    'parent_color_tagged': (24, '0', '1'),
     'native_record': (2, '0', '1'),
 }
 
@@ -39,6 +48,21 @@ def test_safety_policy_regressions(request, tmp_path):
     image, output, run = profile_inputs(request, 'safety-regressions')
     files, _ = build_fixtures(tmp_path, run, REGRESSIONS)
     logs = run_profiles(tmp_path, image, output, files, REGRESSIONS)
+    # Require successful call-site checking before the independent body check.
+    for policy in ('safe', 'livepatch'):
+        for name in ('readonly_load', 'readonly_store', 'writable_store'):
+            log = logs[policy][name]
+            caller, marker, body = log.partition('Validating access_word()')
+            assert marker and "('access_word') is global and assumed valid" in caller, log[-1000:]
+            # Check the declared permission even when livepatch allows the store.
+            kind = 'mem' if name == 'writable_store' else 'rdonly_mem'
+            _, argument, verdict = body.partition(f'R1={kind}(sz=8)')
+            assert argument, (policy, name, body[-800:])
+            if policy == 'safe' and name == 'readonly_store':
+                assert 'R1 cannot write into rdonly_mem' in verdict, verdict[-800:]
+            else:
+                success = "('access_word') is safe for any args that match its prototype"
+                assert success in verdict, (policy, name, verdict[-800:])
     common = {
         'b2_rcu_unlock': 'unmatched rcu read unlock',
         'b2_rcu_leak': 'bpf_rcu_read_lock-ed region',
@@ -49,48 +73,82 @@ def test_safety_policy_regressions(request, tmp_path):
         'b2_leaked_lock': 'spin_lock-ed region',
         'b2_error_leak': 'spin_lock-ed region',
         'b3_wrong_field': 'safe policy: write to non-allowlisted',
+        'parent_color': "invalid mem access 'scalar'",
+        'parent_color_tagged': "invalid mem access 'scalar'",
     }
     for policy, checks in (('safe', common | safe_only), ('livepatch', common)):
         for name, needle in checks.items():
             log = logs[policy][name]
             assert needle in log, (policy, name, log[-800:])
+    # Both safe reads must keep the ordinary probe path.
+    for policy in ('safe', 'livepatch'):
+        for name in ('parent_read', 'parent_read_tagged'):
+            log = logs[policy][name]
+            assert 'untrusted_ptr_task_struct' in log, log[-800:]
+            claimed = policy == 'livepatch' and name == 'parent_read_tagged'
+            assert ('relies on verifier option B;' in log) == claimed, log[-800:]
+            assert ('relies on verifier option A;' in log) != claimed, log[-800:]
     print(json.dumps(dict(policy_profiles=2, cases=len(REGRESSIONS),
                           rejections=sum(safe == '0' for _, safe, _ in REGRESSIONS.values()))))
 
 
-# Each pair differs only in its loop declaration. Neither field grant
+# Each group differs only in its loop declarations. Neither field grant
 # supplies a progress guarantee for the polling loop.
 LOOPS = {
     'protocol': (0, 1),
     'plain': (0, 0),
+    'unknown': (0, 2),
+    'mixed': (0, 3),
     'bounded-tagged': (6, 1),
     'bounded': (6, 0),
+    'bounded-unknown': (6, 2),
+    'bounded-mixed': (6, 3),
 }
 
 
 def check_write_grants(tmp_path, image, output, files, includes, run):
     # Same image, same tagged object, with a boot-only grant in a load-only guest.
     controls = build_write_controls(tmp_path, includes, run)
-    controls.update({name: files[name] for name in ('driver', 'b3_allowlisted_write.o',
-                                                   'b3_plain_write.o')})
-    shared = ['walked', *LOOPS]
-    safe = ['b3_allowlisted_write', 'b3_plain_write', 'other-owner', *shared]
+    writes = {name: files[name+'.o'] for name in
+              ('b3_wrong_field', 'b3_allowlisted_write', 'b3_plain_write')}
+    controls['driver'] = files['driver']
+    controls.update({name+'.o': path for name, path in writes.items()})
+    names = [*writes, 'other-owner', 'walked', *LOOPS]
+    objects = ' '.join(f'/{name}.o' for name in names)
     launch = 'set -e\n'
-    for policy, flag, names in [('safe', '--safe', safe), ('livepatch', '', shared)]:
-        objects = ' '.join(f'/{name}.o' for name in names)
+    for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
         launch += f'/driver {flag} {objects} > /output/{policy}.csv 2> /output/{policy}.log\n'
         for index, name in enumerate(names):
             launch += f'mv /output/control-{index}.verifier /output/{policy}-{name}.verifier\n'
-    # A nonempty policy for a different member must not authorize pid.
+    # Both boots use one image. Capture its field layout once.
+    capture = '/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf\n'
     for label, field in [('other-field', 'tgid'), ('operator', 'pid')]:
-        guest(tmp_path/'guest', output, Path(image).resolve(), controls, launch, label,
-              kernel_args=f'ebpfos_safe_writes=task_struct.{field}', timeout_seconds=120,
-              retire_staging=True)
-    check_operator_loads(output/'operator', granted=True)
-    check_operator_loads(output/'other-field', granted=False)
+        grant = f'ebpfos_safe_writes=task_struct.{field}'
+        guest(tmp_path/'guest', output, Path(image).resolve(), controls,
+              launch + (capture if field == 'pid' else ''), label,
+              kernel_args=grant, timeout_seconds=120, retire_staging=True)
+        with gzip.open(output/label/'cmdline.gz', 'rt') as stream:
+            args = stream.read().split()
+            assert [arg for arg in args if arg.startswith('ebpfos_safe_writes=')] == [grant]
+    btf = tmp_path/'kernel.btf'
+    btf.write_bytes(gzip.decompress((output/'operator/kernel.btf.gz').read_bytes()))
+    check_pid_stores(btf, writes)
+    check_operator_loads(output/'operator', names, granted=True)
+    check_operator_loads(output/'other-field', names, granted=False)
 
 
-def check_operator_loads(directory, *, granted):
+def check_pid_stores(btf, writes):
+    """Confirm the fixture's fixed word store still targets the guest's pid field."""
+    task, = [t for t in btf_dump(btf) if t['kind'] == 'STRUCT' and t['name'] == 'task_struct']
+    pid, = [m for m in task['members'] if m['name'] == 'pid']
+    for name, path in writes.items():
+        obj = ELF(path, machine=247)
+        code, = [s.data for s in obj.sections if s.name == 'kprobe/finish_task_switch']
+        stores = [off for op, _, off, _ in struct.iter_unpack('<BBhi', code) if op == 0x63]
+        assert len(stores) == 1 and stores[0] * 8 == pid['bits_offset'], (name, stores, pid)
+
+
+def check_operator_loads(directory, names, *, granted):
     def read(name):
         return gzip.decompress((directory/(name+'.gz')).read_bytes()).decode()
 
@@ -101,24 +159,28 @@ def check_operator_loads(directory, *, granted):
             for name, error in errors.items()]
 
     assert read('launch.rc').strip() == '0', read('safe.log')
+    # A tgid request for a pid store fails even when the operator grants pid.
     check_rows('safe', {
+        'b3_wrong_field': -13,
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
-        'other-owner': -13, 'walked': -13, 'protocol': -22, 'plain': -22,
-        'bounded-tagged': 0, 'bounded': 0,
+        'other-owner': -13, 'walked': -13,
+        **{name: -22 if kind == 0 else 0 for name, (kind, _) in LOOPS.items()},
     })
-    check_rows('livepatch', dict.fromkeys(['walked', *LOOPS], 0))
+    check_rows('livepatch', dict.fromkeys(names, 0))
     assert 'untrusted_ptr_' in read('safe-walked.verifier')
-    denied = ['b3_plain_write', 'other-owner', 'walked']
+    denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
         denied.append('b3_allowlisted_write')
     for name in denied:
         log = read(f'safe-{name}.verifier')
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
-    for name in ('protocol', 'plain'):
-        assert 'infinite loop detected' in read(f'safe-{name}.verifier')
-        assert 'kernel protocol loop state covered' in read(f'livepatch-{name}.verifier')
-    for name in LOOPS:
-        assert 'kernel protocol loop state covered' not in read(f'safe-{name}.verifier')
+    for name, (kind, _) in LOOPS.items():
+        safe = read(f'safe-{name}.verifier')
+        livepatch = read(f'livepatch-{name}.verifier')
+        assert 'kernel protocol loop state covered' not in safe, name
+        if kind == 0:
+            assert 'infinite loop detected' in safe, name
+            assert 'kernel protocol loop state covered' in livepatch, name
 
 
 def build_write_controls(tmp_path, includes, run):
@@ -139,7 +201,6 @@ def build_write_controls(tmp_path, includes, run):
 
 def test_write_control_metadata(tmp_path):
     from runtime.tests.test_safety_policy import toolchain_path
-    from tools.aot.elf import ELF
 
     includes = ['-I'+str(toolchain_path()), '-I'+str(toolchain_path().parent/'uapi'),
                 '-I'+str(ROOT/'kernel/tools/lib'),
@@ -155,14 +216,16 @@ def test_write_control_metadata(tmp_path):
     assert owner['.text'] and owner['kprobe/finish_task_switch']
     assert b'component.write/init_task/pid\0' in owner['.BTF']
     assert b'caller-validated\0' in owner['.BTF']
-    for tagged, plain in [('protocol', 'plain'), ('bounded-tagged', 'bounded')]:
-        annotated, bare = sections(tagged), sections(plain)
-        assert b'loop:kernel_protocol\0' in annotated['.BTF']
-        assert b'loop:kernel_protocol\0' not in bare['.BTF']
-        assert annotated['socket'] == bare['socket']
+    bare = {0: sections('plain')['socket'], 6: sections('bounded')['socket']}
+    for code in bare.values():
         # A fully unrolled poll would no longer test the verifier's loop proof.
         assert any(op & 7 in (5, 6) and off < 0
-                   for op, _, off, _ in struct.iter_unpack('<BBhi', bare['socket']))
+                   for op, _, off, _ in struct.iter_unpack('<BBhi', code))
+    for name, (kind, tag) in LOOPS.items():
+        obj = sections(name)
+        assert (b'loop:kernel_protocol\0' in obj['.BTF']) == (tag in (1, 3)), name
+        assert (b'loop:unknown\0' in obj['.BTF']) == (tag in (2, 3)), name
+        assert obj['socket'] == bare[kind], name
 
 
 CASES = {
@@ -317,7 +380,8 @@ def test_safety_policy_profiles(request, tmp_path):
     The livepatch profile keeps every existing verdict unchanged.
     """
     image, output, run = profile_inputs(request, 'safety-policy')
-    files, includes = build_fixtures(tmp_path, run, CASES)
+    inputs = CASES | {'b3_wrong_field': REGRESSIONS['b3_wrong_field']}
+    files, includes = build_fixtures(tmp_path, run, inputs)
     safe_verdicts = run_profiles(tmp_path, image, output, files, CASES)['safe']
     # Separate boots vary the granted field for the same tagged object.
     check_write_grants(tmp_path, image, output, files, includes, run)

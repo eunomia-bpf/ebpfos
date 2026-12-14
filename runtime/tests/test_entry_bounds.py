@@ -12,6 +12,7 @@ CASES = {
     'tcp': (0, 0, 4, True),
     'last': (1, 8, 4, True),
     'interior': (1, -8, 4, True),
+    'previous': (1, -4, 4, True),
     'before': (1, -4, 4, False),
     'after': (1, 12, 4, False),
     'cross': (1, 8, 8, False),
@@ -23,9 +24,9 @@ CONTRACTS = {name: ([name.upper()], None if valid else OUTSIDE)
 
 
 @pytest.fixture(scope='module')
-def entry_bounds(tmp_path_factory):
-    work = tmp_path_factory.mktemp('entry-bounds')
-    return build_contract_objects(work, 'entry_bounds.bpf.c', CONTRACTS)
+def entry_bounds(tmp_path_factory, pytestconfig):
+    return build_contract_objects(tmp_path_factory, pytestconfig, 'entry-bounds',
+                                  'entry_bounds.bpf.c', CONTRACTS)
 
 
 def test_entry_bound_objects(entry_bounds):
@@ -33,7 +34,12 @@ def test_entry_bound_objects(entry_bounds):
         with entry_bounds[f'{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
             assert elf.get_section_by_name('.struct_ops') is not None
-            code = elf.get_section_by_name('struct_ops').data()
+            section = elf.get_section_index('struct_ops')
+            entries = sorted((sym['st_value'], sym.name)
+                             for sym in elf.get_section_by_name('.symtab').iter_symbols()
+                             if sym['st_shndx'] == section and sym['st_info']['type'] == 'STT_FUNC')
+            assert [symbol for _, symbol in entries] == ['entry_init', 'entry_bounds']
+            code = elf.get_section(section).data()
             insns = list(struct.iter_unpack('<BBhi', code))
             loads = [(op, off) for op, _, off, _ in insns if op in (0x61, 0x79)]
             assert loads == [(0x79, arg * 8), (0x79 if width == 8 else 0x61, offset)], name
@@ -47,8 +53,10 @@ def test_entry_bound_objects(entry_bounds):
                                            for record in records]
                 assert pos % 8 == 0 and insns[pos // 8][0] == 0x61
                 assert (access, kind) == (b'0:0'.hex(), 0)
-            if name == 'interior':
-                assert any(op == 0x07 and imm == 8 for op, _, _, imm in insns)
+            if offset < 0:
+                # Only an interior pointer can move back within ack_sample.
+                adds = [imm for op, _, _, imm in insns if op == 0x07]
+                assert adds == ([] if name == 'before' else [8]), name
 
 
 @pytest.mark.guest
@@ -65,3 +73,11 @@ def test_entry_bounds(request, tmp_path, entry_bounds):
             assert f'=trusted_ptr_{target}(' in log, (policy, name, log[-1200:])
             if policy == 'safe' and CONTRACTS[name][1]:
                 assert row['error'] == '-13', (name, row, log[-1200:])
+            # A successful load alone cannot distinguish a field read from a
+            # livepatch probe that returns only scalar bits.
+            if policy == 'livepatch' and CONTRACTS[name][1]:
+                reason = 'at a negative offset' if name == 'before' else 'outside a BTF field view'
+                _, marker, result = log.partition('probe-safe scalar read ' + reason)
+                assert marker and '=scalar(' in result, (name, log[-1200:])
+            else:
+                assert 'relies on verifier option A' not in log, (policy, name, log[-1200:])

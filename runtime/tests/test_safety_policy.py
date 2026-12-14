@@ -1,5 +1,6 @@
 """Safety-policy profile plumbing: flag application on the open path."""
 import errno
+import json
 from pathlib import Path
 import subprocess
 
@@ -83,9 +84,21 @@ def test_set_policy_rejects_invalid_values(artifacts):
         assert setter(version.handle, 0) == 0
 
 
+def test_contract_compile_failure_is_recorded(tmp_path, tmp_path_factory, pytestconfig, monkeypatch):
+    from runtime.tests.fixtures.safety_policy import build_contract_objects
+
+    monkeypatch.setattr(pytestconfig.option, 'guest_results', tmp_path)
+    source = 'missing-contract-fixture.bpf.c'
+    with pytest.raises(AssertionError):
+        build_contract_objects(tmp_path_factory, pytestconfig, 'failed', source, {'missing': ([], None)})
+    record, = json.loads((tmp_path/'failed/objects.json').read_text())
+    assert record['rc'] != 0 and source in record['stderr']
+    assert str(ROOT/'runtime/tests'/source) in record['argv']
+
+
 def test_policy_fixture_controls(tmp_path):
     """Verify the control pairs survive optimization before guest admission."""
-    from runtime.tests.fixtures.safety_policy import build_fixtures
+    from runtime.tests.fixtures.safety_policy import build_fixtures, parent_read_tag
     from runtime.tests.test_safety_policy_kvm import CASES, REGRESSIONS
     from tools.aot.elf import ELF
 
@@ -96,6 +109,18 @@ def test_policy_fixture_controls(tmp_path):
         obj = ELF(files[name+'.o'], machine=247)
         return {section.name: section.data for section in obj.sections}
 
+    read = sections('readonly_load')
+    denied = sections('readonly_store')
+    writable = sections('writable_store')
+    assert read['syscall'] == denied['syscall'] == writable['syscall']
+    assert read['syscall'][::8].count(0x85) == 1
+    assert denied['.text'] == writable['.text']
+    assert 0x79 in read['.text'][::8] and 0x7b not in read['.text'][::8]
+    assert 0x7b in denied['.text'][::8]
+    for obj, readonly in ((read, True), (denied, True), (writable, False)):
+        assert b'arg:nonnull\0' in obj['.BTF']
+        assert (b'arg:readonly\0' in obj['.BTF']) == readonly
+
     tagged = sections('b1_wrapper_tagged')
     untagged = sections('b1_wrapper_untagged')
     assert tagged['.text'] and tagged['.text'] == untagged['.text']
@@ -103,16 +128,37 @@ def test_policy_fixture_controls(tmp_path):
     assert b'fn:sleepable\0' in tagged['.BTF']
     assert b'fn:sleepable\0' not in untagged['.BTF']
 
+    color = sections('node_color')
+    parent = sections('parent_color')
+    claimed = sections('parent_color_tagged')
+    entry = 'component.s/node_color'
+    assert parent[entry] == claimed[entry]
+    assert b'caller-validated\0' not in parent['.BTF']
+    assert b'caller-validated\0' in claimed['.BTF']
+    for obj, loads in ((color, 1), (parent, 2)):
+        assert b'__rb_parent_color\0' in obj['.BTF']
+        assert obj[entry][::8].count(0x79) == loads
+
     allowed = sections('b3_allowlisted_write')
     other = sections('b3_wrong_field')
-    assert allowed['kprobe/finish_task_switch'] == other['kprobe/finish_task_switch']
-    assert b'component.write/init_task/pid\0' in allowed['.BTF']
-    assert b'component.write/init_task/tgid\0' in other['.BTF']
+    plain = sections('b3_plain_write')
+    for obj, field in [(allowed, b'pid'), (other, b'tgid'), (plain, None)]:
+        assert obj['kprobe/finish_task_switch'] == plain['kprobe/finish_task_switch']
+        for member in (b'pid', b'tgid'):
+            tag = b'component.write/init_task/' + member + b'\0'
+            assert (tag in obj['.BTF']) == (field == member)
 
     pair = sections('b2_pair')
     native = sections('native_record')
     assert pair['syscall'] == native['syscall']
     assert '.bpf.native' not in pair and native['.bpf.native']
+
+    bare, annotated = sections('parent_read'), sections('parent_read_tagged')
+    hook = 'kprobe/finish_task_switch'
+    assert bare[hook] == annotated[hook]
+    assert b'source:unchecked:' not in bare['.BTF']
+    tag = parent_read_tag(files['parent_read_tagged.o'])
+    assert tag.encode() + b'\0' in annotated['.BTF'], tag
 
     provider = sections('indirect_provider')['syscall']
     assert provider == sections('indirect_wrong_hook')['kprobe/finish_task_switch']

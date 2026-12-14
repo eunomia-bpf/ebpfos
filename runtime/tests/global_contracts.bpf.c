@@ -55,7 +55,7 @@ SEC("syscall") int control(void *ctx)
 #elif defined(SECOND_DATA)
 	int first = CALLEE(&data, 1, sizeof(data));
 
-	return first + CALLEE(SECOND_DATA, first, 0);
+	return first + CALLEE(SECOND_DATA, first, SECOND_BYTES);
 #elif defined(OVERSIZED)
 	return CALLEE(&data, 1, sizeof(data) + 1);
 #else

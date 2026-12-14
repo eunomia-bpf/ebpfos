@@ -170,6 +170,31 @@ int main(int argc,char **argv) {
   int64_t displacement=0;
   expect(GetPointerBaseWithConstantOffset(read->getPointerOperand(),displacement,module.getDataLayout())
          ==selected && displacement==16);
+  // A zero comparison on the address word can precede the cast in a
+  // different block. Only the exact, unshared zero test is a null guard.
+  for(unsigned mode=0;mode<4;++mode) {
+    auto *f=Function::Create(FunctionType::get(wide,{word},false),
+        GlobalValue::ExternalLinkage,"guard",module);
+    IRBuilder<> b(BasicBlock::Create(context,"entry",f));
+    auto *slot=b.CreateGEP(array,table,{b.getInt32(0),f->getArg(0)});
+    auto *bits=b.CreateAdd(b.CreateLoad(wide,slot),b.CreatePtrToInt(counter,wide));
+    auto *guard=mode==0 ? b.CreateICmpEQ(b.getInt64(0),bits) :
+                          b.CreateICmpNE(bits,b.getInt64(mode==2));
+    auto *yes=BasicBlock::Create(context,"yes",f),*no=BasicBlock::Create(context,"no",f);
+    auto *branch=b.CreateCondBr(guard,mode==0 ? no:yes,mode==0 ? yes:no);
+    b.SetInsertPoint(no);b.CreateRet(mode==3 ? bits:b.getInt64(0));
+    b.SetInsertPoint(yes);
+    auto *load=b.CreateLoad(wide,b.CreateIntToPtr(bits,b.getPtrTy()));
+    b.CreateRet(load);
+    expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==1);
+    auto *test=cast<ICmpInst>(branch->getCondition());
+    expect(test->getPredicate()==(mode==0 ? ICmpInst::ICMP_EQ:ICmpInst::ICMP_NE));
+    if(mode<2) {
+      auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
+      expect(isa<CallInst>(base) && displacement==16 && test->getOperand(0)==base);
+      expect(isa<ConstantPointerNull>(test->getOperand(1)));
+    } else expect(test->getOperand(0)==bits);
+  }
   expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
 }

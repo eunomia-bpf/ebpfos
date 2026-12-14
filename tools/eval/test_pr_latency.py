@@ -72,13 +72,24 @@ def test_image_preflight(tmp_path, monkeypatch, capsys):
             invoke(base, *options)
         assert '--output' in capsys.readouterr().err
     (base/'run.json').write_text(json.dumps(dict(config=dict(config, calls=bench.CALLS // 2))))
+    other = tmp_path/'other'
+    write_samples(other/'latency', [2] * (bench.WARMUP + bench.ROUNDS))
+    (other/'run.json').write_text(json.dumps(dict(config=config)))
     for options in [('--prepare-only',), ()]:
         with pytest.raises(ValueError, match='calls'):
-            invoke(out, *options)
+            invoke(out, '--baseline', str(other), *options)
     assert not prepared and not out.exists()
     (base/'run.json').write_text(json.dumps(dict(config=config)))
+    cpuinfo = other/'latency/cpuinfo.gz'
+    cpuinfo.write_bytes(gzip.compress(b'model name : other'))
+    for options in [('--prepare-only',), ()]:
+        with pytest.raises(ValueError, match='cpu'):
+            invoke(out, '--baseline', str(other), *options)
+    assert not prepared and not out.exists()
+    cpuinfo.write_bytes((base/'latency/cpuinfo.gz').read_bytes())
     invoke(out, '--prepare-only')
-    assert len(prepared) == 1 and not out.exists()
+    invoke(out, '--baseline', str(other), '--prepare-only')
+    assert len(prepared) == 2 and not out.exists()
 
 
 def test_replay(tmp_path, monkeypatch, capsys):
@@ -107,6 +118,37 @@ def test_replay(tmp_path, monkeypatch, capsys):
     (current/'latency/cpuinfo.gz').write_bytes(gzip.compress(b'model name : other'))
     with pytest.raises(ValueError, match='configuration'):
         bench.main()
+
+
+def test_repeated_comparisons(tmp_path, monkeypatch, capsys):
+    def recorded(name, value):
+        root = tmp_path/name
+        write_samples(root/'latency', [value])
+        (root/'run.json').write_text(json.dumps(dict(config=dict(rounds=1, warmup=0))))
+        return root
+
+    def replay(*args):
+        monkeypatch.setattr(sys, 'argv', ['pr_latency', *map(str, args)])
+        bench.main()
+        return capsys.readouterr().out
+
+    base, current = recorded('old', 5), recorded('new', 6)
+    base2, current2 = recorded('old2', 10), recorded('new2', 8)
+    first = replay('--baseline', base, '--replay', current)
+    pairs = ('--baseline', base, '--replay', current, '--baseline', base2, '--replay', current2)
+    second = replay('--baseline', base2, '--replay', current2)
+    assert replay(*pairs) == f'### Comparison 1\n\n{first}\n### Comparison 2\n\n{second}'
+    shared = replay('--baseline', base, '--replay', current, '--replay', current2)
+    assert first in shared and '| 5.00 | 8.00 | +60.00% |' in shared
+    assert replay('--replay', current, '--replay', current2).count('### Run ') == 2
+    with pytest.raises(SystemExit):
+        replay(*pairs, '--baseline', base)
+    assert 'baseline' in capsys.readouterr().err
+    (current/'latency/cpuinfo.gz').write_bytes(gzip.compress(b'model name : other'))
+    for args in (pairs, (*pairs[4:], *pairs[:4])):
+        with pytest.raises(ValueError, match='configuration'):
+            replay(*args)
+        assert not capsys.readouterr().out
 
 
 def test_record_build_revisions(tmp_path, monkeypatch, capsys):
@@ -146,6 +188,12 @@ def test_record_build_revisions(tmp_path, monkeypatch, capsys):
     assert 'parent uses kernel `kernel-a` and component library `lib-a`' in named
     assert 'updated build uses kernel `kernel-a` and component library `lib-b`' in named
     assert named.splitlines()[1:8] == report.splitlines()[1:8]
+    baselines = ['--baseline', base, '--baseline', current]
+    extra = tmp_path/'extra'
+    both = invoke(*args, '--output', extra, *baselines, *labels)
+    assert both == invoke('--replay', extra, *baselines, *labels)
+    assert both == (extra/'benchmark.md').read_text()
+    assert both.count('| Benchmark / metric | parent | updated build |') == 2
     assert (current/'benchmark.md').read_text() == report
     for invalid in [('--replay', current, *labels), (*replay, '--labels', 'a|b', 'c')]:
         with pytest.raises(SystemExit):

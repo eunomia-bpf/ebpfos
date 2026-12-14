@@ -58,6 +58,23 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
       // pointer provenance and per-CPU lifetime remain verifier obligations.
       root=loaded;
     } else continue;
+    // The source can test the address word before casting it on the
+    // nonzero edge. Bind that test and the cast to one selection. Leave
+    // arithmetic, comparisons to other addresses and shared sums alone.
+    auto *sum=cast<Instruction>(address->getOperand(0));
+    if(sum->hasNUses(2)) {
+      using namespace llvm::PatternMatch;
+      auto *cmp=sum->getNextNonDebugInstruction();
+      ICmpInst::Predicate predicate;
+      if(match(cmp,m_c_ICmp(predicate,m_Specific(sum),m_Zero())) &&
+          ICmpInst::isEquality(predicate)) {
+        address->moveBefore(cmp);
+        IRBuilder<> test(cmp);
+        cmp->replaceAllUsesWith(test.CreateICmp(predicate,address,
+            Constant::getNullValue(address->getType())));
+        cmp->eraseFromParent();
+      }
+    }
     IRBuilder<> builder(address);builder.SetCurrentDebugLocation(address->getDebugLoc());
     auto *signature=FunctionType::get(builder.getPtrTy(),{builder.getPtrTy(),builder.getInt32Ty()},false);
     auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(153),PointerType::getUnqual(signature));

@@ -38,6 +38,13 @@ of command arguments, in that precedence order. For example:
 }
 ```
 
+For `runtime/tests/test_cli_kvm.py::test_saved_selection_hello`, supply
+`--bundle` and `--component` in the case configuration. The test rebuilds
+from the saved component row using the bundle's BTF. To run it against a
+different kernel, pass `--kernel-image` to pytest and set `--library` in
+the case configuration to the matching component library. Omitted inputs
+keep their bundle defaults, as in `test_mcp_hello`.
+
 The source check also accepts `--module`, `--callback` and
 `--expect-trusted-callx 0|1`. The canary check also accepts `--btf`, `--linker`,
 `--file-inputs` and `--global-bundle`. Inputs and image builds remain separate;
@@ -786,6 +793,42 @@ ordering. No new item or compiler/guest execution is involved.
 
 ## Safe call boundary
 
+### Check the kernel and library together
+
+Use a kernel image built from the revision under test and the matching
+component library. Record the image's build revision separately. Running
+`git rev-parse HEAD:kernel` reports the checkout's pin, which can differ
+from the kernel in a prebuilt image.
+
+At `45bade7767`, the pin `b3793db081bb` includes kernel PRs #1–10.
+They cover safe admission, blocking calls, write grants, argument and
+buffer contracts, inherited RCU and lock ownership, native references,
+external call permissions and BTF structure bounds. The kernel branch
+also merged [pointer requirements](https://github.com/eunomia-bpf/ebpfos-linux/pull/11)
+and [native mutex pairing](https://github.com/eunomia-bpf/ebpfos-linux/pull/12)
+by `5a4c326cda99`. Neither change is in that pin.
+
+With the [host dependencies](../CONTRIBUTING.md#test-your-change) and
+KVM available, set `IMAGE` to the absolute path of the existing kernel
+image. From the repository root, run the focused guest check.
+
+```sh
+OUT=$(mktemp -d /tmp/ebpfos-boundary.XXXXXXXX)
+python3 -m pytest -q -p no:tools.eval.function_receipts --guest \
+  --kernel-image "$IMAGE" --basetemp "$OUT/work" --guest-results "$OUT/results" \
+  runtime/tests/test_safety_policy_kvm.py::test_safe_component_boundary
+```
+
+Inspect `$OUT/results/safe-boundary/calls/`. The test checks that
+`nested.err.gz` names both calls to the unlisted member and
+`refused-list.gz` contains an empty list. It explicitly retries that
+component with `livepatch` and rolls it back. A separate `safe` publication
+uses a registered target. In `registered.gz` both entries must report
+`verified`. The rollback ID must match the publication and the two system
+calls must return their original values again.
+
+### Check the proof assumptions
+
 Run the same proof build as [formal CI](../.github/workflows/formal.yml)
 from the repository root.
 
@@ -812,8 +855,9 @@ Keep the first output directory when replacing the kernel or component build.
 Give each run a fresh output path. Use `--prepare-only` with the same
 arguments as the planned run. It checks the output path and compares the
 planned settings with the baseline before compiling the driver and fixture.
-It leaves the output path free and does not boot a guest. The CPU check
-uses the guest export and runs when the two results are compared.
+It leaves the output path free and does not boot a guest. If one image run
+has several baselines, their recorded CPUs must agree before preparation.
+The new guest's CPU is checked against them after the boot.
 
 ```sh
 python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$BASE" --prepare-only
@@ -829,6 +873,20 @@ source revisions in `run.json`, `summary.json` and the Markdown report.
 The checkout revision identifies the benchmark source. The command cannot
 infer the build revisions from a reused image path or a shared library.
 Replay uses the recorded values and accepts older runs without them.
+
+For repeated measurements, keep a separate directory for each boot. Pair
+the first baseline with the first candidate and the second with the second
+to see whether both comparisons changed in the same direction.
+
+```sh
+python3 -m tools.eval.pr_latency --baseline "$BASE1" --replay "$NEW1" \
+    --baseline "$BASE2" --replay "$NEW2"
+```
+
+Each pair gets its own table. A single baseline applies to all candidates,
+and a single candidate can be compared with several baselines. This also
+works with one live `--image` run. If both options repeat, their counts
+must match. Without a baseline, each `--replay` gets a separate report.
 
 To reproduce the table after replacing the image, keep both run directories
 and run the following command. It prints Markdown without starting a guest

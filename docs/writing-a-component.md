@@ -28,6 +28,20 @@ same catalog. This lets the build stop at that ID. Without a limit, `list`
 returns all matching rows. These options apply only to catalogs, including
 saved build directories.
 
+To avoid scanning the same catalog again for the first build, save the
+full rows from a successful query against the target kernel. Choose the
+component ID explicitly from the saved page.
+
+```sh
+ebpfos list --catalog catalog.json.gz --entry kernel_function --limit 2 > matches.json
+ebpfos list --catalog matches.json --summary
+ebpfos component build change.c:kernel_function --catalog matches.json --component COMPONENT_ID
+```
+
+For MCP, save the `structuredContent.result` array from `list` and pass
+the file path as `catalog` to `component_build`. Omit `--summary` (MCP
+`summary`) when saving the page because summaries omit component members.
+
 Use an entry listed in that catalog. Preserve its C prototype and the
 contracts of functions and storage it shares with the rest of the kernel.
 A renamed function or a guessed address does not establish compatibility.
@@ -42,13 +56,20 @@ ebpfos component build change.c:kernel_function --out change.component
 ```
 
 Replace those two names with your actual source file and catalog entry.
-If a name matches several components, use the catalog component ID with
-`--component`. Use `--bundle` before the subcommand when selecting a
+If a name matches several components, the diagnostic shows up to five
+IDs, even when you supplied an outdated ID. Check which component you
+intend to edit before retrying. Run
+`ebpfos list --catalog catalog.json --entry kernel_function --summary`
+on the same catalog to see all entry matches. Pass one ID with `--component`.
+For a private function, select an owning component from the diagnostic.
+Use `--bundle` before the subcommand when selecting a
 non-default matching bundle.
 
 The output directory holds the selected component description, intermediate
 compiler output, and `version.o`. Building a component does not publish it.
-Use a new output directory for another build.
+Use a new output directory for each build. For example, `--out edits/v2/change.component`
+creates missing parent directories after selecting the component. The same
+applies to MCP's `out` argument. An existing output directory is never reused.
 
 ### Retry a failed build
 
@@ -59,6 +80,15 @@ The build resolves those inputs before scanning the catalog or creating
 the directory. For a missing BTF file over MCP, read
 `structuredContent.log` and resend `component_build` with the corrected
 `btf` and the same `out`.
+
+In MCP requests, pass each path as a string. Omit `btf` or `catalog` to
+use the bundle default for a build. A null value or an array of paths
+returns JSON-RPC error `-32602` before the build starts. For multiple
+compiler flags, use a string array such as `{"cflag":["-g","-DVALUE=2"]}`.
+
+For selection by entry point, omit `--component` (MCP `component`).
+An empty ID produces a build error before the catalog scan. Supply a
+catalog ID or omit the option and retry with the same output directory.
 
 If compilation has started, the directory stays in place for diagnosis.
 Use a fresh `--out` after fixing the source. A saved `component.json`

@@ -40,15 +40,24 @@ def iter_components(path):
     """Read one catalog component at a time, including compressed image catalogs."""
     path = Path(path)
     opener = gzip.open if path.suffix == '.gz' else open
-    decoder = json.JSONDecoder(object_hook=_catalog_object)
+    # The CLI streams rows. Interning every member for sharing across a
+    # retained whole-image catalog would walk each streamed row a second time.
+    decoder = json.JSONDecoder()
     with opener(path, 'rt', encoding='utf-8') as stream:
         buffer = ''
         ended = False
-        def fill():
+        def fill(*, in_object=False):
             nonlocal buffer, ended
-            chunk = stream.read(65536)
-            ended = not chunk
-            buffer += chunk
+            chunks = [buffer]
+            while not ended:
+                chunk = stream.read(65536)
+                ended = not chunk
+                chunks.append(chunk)
+                # An incomplete object needs a closing brace. A brace in a
+                # string or nested object only triggers another decode attempt.
+                if not in_object or '}' in chunk:
+                    break
+            buffer = ''.join(chunks)
         def whitespace():
             nonlocal buffer
             buffer = buffer.lstrip()
@@ -70,32 +79,39 @@ def iter_components(path):
                 except json.JSONDecodeError:
                     if ended:
                         raise
-                    fill()
+                    fill(in_object=buffer.startswith('{'))
                 else:
                     buffer = buffer[end:]
                     return item
-        token('{')
-        while True:
-            name = value()
-            token(':')
-            if name == 'components':
-                token('[')
+        # A saved list page contains the component array directly.
+        whitespace()
+        page = buffer.startswith('[')
+        if not page:
+            token('{')
+            while True:
+                name = value()
+                token(':')
+                if name == 'components':
+                    break
+                value()
                 whitespace()
-                if buffer.startswith(']'):
-                    return
-                while True:
-                    item = value()
-                    if not isinstance(item, dict):
-                        raise ValueError('catalog component must be an object')
-                    yield item
-                    whitespace()
-                    if buffer.startswith(']'):
-                        return
-                    token(',')
-            value()
+                if buffer.startswith('}'):
+                    raise ValueError('catalog has no components')
+                token(',')
+        token('[')
+        whitespace()
+        if buffer.startswith(']'):
+            return
+        while True:
+            item = value()
+            if not isinstance(item, dict):
+                raise ValueError('catalog component must be an object')
+            if page and not {'id', 'members', 'entry_points'} <= item.keys():
+                raise ValueError('save full rows with ebpfos list --catalog without --summary')
+            yield item
             whitespace()
-            if buffer.startswith('}'):
-                raise ValueError('catalog has no components')
+            if buffer.startswith(']'):
+                return
             token(',')
 
 

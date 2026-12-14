@@ -69,7 +69,11 @@ Start in the repository root with the current command installed. Set
 eBPFOS kernel with safe policy support and `LIBRARY` to its matching
 `libcomponent.so`. Use absolute paths. The v0.1.0 release supplies the
 guest compiler and userspace. Its original kernel and library predate
-safe publication.
+safe publication. The current command also requires a library that can
+report calls across the component boundary. If it reports that the library
+predates safe call boundary enforcement, check the path passed to
+`--library`. Updating the Python command alone leaves the guest library
+unchanged.
 
 If you only have the kernel image, use its matching source revision.
 Follow the [source checkout](../README.md#build-from-source) through
@@ -82,6 +86,8 @@ LIBRARY=$(python3 -m tools.toolchain libcomponent.so)
 
 The guest builds the example in a temporary directory using the running
 kernel's BTF. A previous host build can stay in place.
+To check the entry and component ID before booting, run
+`ebpfos list --catalog examples/hello/catalog.json --summary`.
 
 ```sh
 OUT=$(mktemp -d)
@@ -132,6 +138,10 @@ For example, send these arguments to `publish` inside a matching guest:
 {"component":"syscall.component","scope":"cgroup","cgroup":"/sys/fs/cgroup/hello","policy":"safe"}
 ```
 
+Use `tools/list` to discover the allowed scopes and policies in the
+`publish` input schema and the receipt fields in its `outputSchema`.
+Send one scope and one target per publication. An array of scopes or PIDs
+returns JSON-RPC error `-32602`. You can correct the request in the same session.
 The optional `policy` matches `publish --policy` and defaults to `livepatch`.
 An older bundle without policy support rejects `safe`. On success,
 `structuredContent.result` contains the component, scope, selected PID or
@@ -155,6 +165,10 @@ does not report its callees' tiers. On kernels with the
 [safe call checks](https://github.com/eunomia-bpf/ebpfos-linux/pull/9),
 an external kernel function can still be denied under `--safe` even when
 its signature matches. Check the verifier log for the target name and see
-the [call boundary tests](testing.md#safe-call-boundary).
+the [call boundary tests](testing.md#safe-call-boundary). A
+`verified -> unlisted` message means the library could not match a local
+call or callback to a component member. Check the member list and the
+compiled object. Listing an external function there cannot grant
+permission to call it.
 
 If setup fails, use [troubleshooting](troubleshooting.md).
