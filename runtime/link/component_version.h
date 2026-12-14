@@ -32,6 +32,8 @@ int rt_component_version_add_target(struct rt_component_version *,const char *me
  * be loaded or reopened from pins; ordinary program/module references retain storage. */
 int rt_component_version_reuse_side_fields(struct rt_component_version *,const struct rt_component_version *);
 int rt_component_version_set_policy(struct rt_component_version *, enum bpf_safety_policy);
+/* Owned by the version. Empty or NULL when no call boundary was refused. */
+const char *rt_component_version_boundary_report(const struct rt_component_version *);
 int rt_component_version_load(struct rt_component_version *version, const char *log_directory, const char *module);
 int rt_component_version_pin(struct rt_component_version *version, const char *directory);
 int rt_component_version_unpin(struct rt_component_version *version, const char *directory);

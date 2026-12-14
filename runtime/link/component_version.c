@@ -51,6 +51,7 @@ struct rt_component_version {
  struct operations_table *tables;size_t table_count;char *directory;
  char *module,*side_source;
  enum bpf_safety_policy policy;
+ char *boundary_report;
 };
 static pthread_once_t handlers_once = PTHREAD_ONCE_INIT;
 static int handler_error;
@@ -108,7 +109,7 @@ void rt_component_version_close(struct rt_component_version *version)
   for (size_t b = 0; b < version->tables[i].count; ++b) free(version->tables[i].bindings[b].field);
   free(version->tables[i].name);free(version->tables[i].section);free(version->tables[i].bindings);
  }
- free(version->module);free(version->side_source);
+ free(version->module);free(version->side_source);free(version->boundary_report);
  free(version->directory);free(version->tables);
  free(version->data);free(version->members);free(version);
 }
@@ -360,7 +361,9 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
   if(btf_is_decl_tag(type)&&!strncmp(btf__name_by_offset(program,type->name_off),"component.write/",16))tagged=1;
  }
  if(!tagged)return 0;
- error=bpf_object__prepare(v->object);if(error)return error;
+ if(v->policy!=BPF_POLICY_SAFE) {
+  error=bpf_object__prepare(v->object);if(error)return error;
+ }
  program=bpf_object__btf(v->object);
  struct btf *base=btf__load_vmlinux_btf(),*native;
  error=libbpf_get_error(base);if(error)return error;
@@ -427,6 +430,89 @@ int rt_component_version_set_policy(struct rt_component_version *v, enum bpf_saf
  }
  return 0;
 }
+
+const char *rt_component_version_boundary_report(const struct rt_component_version *v)
+{ return v->boundary_report; }
+
+static int compare_offset(const void *key, const void *record)
+{
+ uint32_t at = *(const uint32_t *)key, start = ((const struct bpf_func_info *)record)->insn_off;
+ return (at > start) - (at < start);
+}
+
+static const char *function_name(const struct btf *types, uint32_t id)
+{
+ const struct btf_type *type = types ? btf__type_by_id(types,id) : NULL;
+ return type && btf_is_func(type) ? btf__name_by_offset(types,type->name_off) : NULL;
+}
+
+/* The relocated instruction stream includes the subprograms of this root.
+ * A catalog import or a matching name alone does not establish a provider. */
+static void safe_calls(struct rt_component_version *v, FILE *report, const char *entry,
+                       const struct btf *types, const struct bpf_func_info *info, size_t n,
+                       const struct bpf_insn *insns, size_t count)
+{
+ if (!info || libbpf_get_error(info) || !n || info[0].insn_off) {
+  fprintf(report,"safe: %s has no function boundaries\n",entry);
+  return;
+ }
+ size_t owner = 0;
+ for (size_t pc = 0; pc < count; ++pc) {
+  const struct bpf_insn *call = &insns[pc];
+  bool callback = call->code == (BPF_LD | BPF_DW | BPF_IMM) && call->src_reg == BPF_PSEUDO_FUNC;
+  /* The verifier owns helper, kfunc and dynamic call admission. */
+  if (!callback && !(call->code == (BPF_JMP | BPF_CALL) && call->src_reg == BPF_PSEUDO_CALL))
+   continue;
+  while (owner+1 < n && info[owner+1].insn_off <= pc) ++owner;
+  const char *caller = owner ? function_name(types,info[owner].type_id) : entry;
+  int64_t dest = (int64_t)pc + 1 + call->imm;
+  uint32_t at = dest;
+  const struct bpf_func_info *fn = dest >= 0 && (uint64_t)dest < count
+   ? bsearch(&at,info,n,sizeof(*info),compare_offset) : NULL;
+  const char *target = fn ? function_name(types,fn->type_id) : NULL;
+  struct member *member = target ? find_member(v,target) : NULL;
+  const char *reason = "unlisted";
+  if (member && member->kind == 3) reason = "native";
+  else if (member && member->program && (bpf_program__flags(member->program) & BPF_F_TRUSTED_KERNEL))
+   reason = "trusted";
+  else if (member && (member->kind == 1 || member->kind == 2)) continue;
+  fprintf(report,"safe: %s[%zu] verified -> %s: %s -> %s (src=%u off=%d imm=%d)\n",
+          entry,pc,reason,caller ?: "?",target ?: "<unresolved>",call->src_reg,call->off,call->imm);
+ }
+}
+
+static int safe_boundary(struct rt_component_version *v)
+{
+ size_t length = 0;
+ free(v->boundary_report);
+ v->boundary_report = NULL;
+ FILE *report = open_memstream(&v->boundary_report,&length);
+ if (!report) return -errno;
+ struct bpf_program *program;
+ bpf_object__for_each_program(program,v->object) {
+  const char *entry = rt_component_source(bpf_program__section_name(program));
+  struct member *member = entry ? find_member(v,entry) : NULL;
+  if (!member || !member->entry || member->program != program) {
+   fprintf(report,"safe: unlisted or native entry %s\n",bpf_program__section_name(program));
+   continue;
+  }
+  /* The entry and its relocated subprograms share a single load tier.
+   * Its wrapper is not a verified caller when the entry itself is trusted. */
+  if (bpf_program__flags(program) & BPF_F_TRUSTED_KERNEL) {
+   fprintf(report,"safe: trusted entry %s\n",entry);
+   continue;
+  }
+  safe_calls(v,report,entry,bpf_object__btf(v->object),bpf_program__func_info(program),
+             bpf_program__func_info_cnt(program),bpf_program__insns(program),
+             bpf_program__insn_cnt(program));
+ }
+ for (size_t i = 0; i < v->count; ++i)
+  if (v->members[i].kind == 3) fprintf(report,"safe: native member %s\n",v->members[i].name);
+ int failed = ferror(report);
+ if (fclose(report) || failed) return -EIO;
+ return length ? -EACCES : 0;
+}
+
 int rt_component_version_load(struct rt_component_version *v, const char *logs, const char *module)
 {
  int error;char path[PATH_MAX];
@@ -474,7 +560,11 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
    bpf_program__set_log_level(v->members[i].program,4);
   }
  }
- error = prepare_writes(v,module);
+ if (v->policy == BPF_POLICY_SAFE) {
+  error = bpf_object__prepare(v->object);
+  if (!error) error = safe_boundary(v);
+ }
+ if (!error) error = prepare_writes(v,module);
  if(!error)error = bpf_object__load_skeleton(v->skeleton);
  if(!error)error = rt_source_initializers(v->object,v->data,v->skeleton->data_sz);
  for (size_t i = 0; i < v->count; ++i) {

@@ -60,7 +60,7 @@ def run_profiles(tmp_path, image, output, files, cases):
     names = list(cases)
     # The lock and RCU fixtures use sleepable syscall entries.
     sleepables = [name for name, (case, _, _) in cases.items()
-                  if 1 <= case <= 6 or 12 <= case <= 17]
+                  if 1 <= case <= 6 or 12 <= case <= 17 or case in (53, 56)]
     plains = [name for name in names if name not in sleepables]
     launch = 'set -e\n'
     for policy, flag in (('safe', '--safe'), ('livepatch', '')):
