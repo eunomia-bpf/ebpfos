@@ -192,7 +192,13 @@ with matched frames and sound native effects, `B2.reached_frames` protects
 every suspended caller's tokens and gives a lower bound on the current
 depth of each resource kind. `B2.release_local` proves that an explicit
 release consumes a held token absent at frame entry and from every saved
-caller. `B2.return_exact` restores the exact entry tokens at every return,
+caller. `B2.release_above_entry` shows that the active depth of that kind
+strictly exceeds both the current frame's entry depth and the depth saved
+by each caller. For example, a callback inheriting two RCU readers may
+release a third reader it acquires, but cannot release again at depth two.
+`B2.depth_after_release` counts exactly one fewer token of the released
+kind and leaves every other count unchanged.
+`B2.return_exact` restores the exact entry tokens at every return,
 including the outermost one. Pairing operations must be represented by
 explicit primitives. Token assignment and the behavior inside opaque calls
 remain assumptions. Intentional ownership transfers are outside this profile.
