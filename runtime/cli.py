@@ -287,7 +287,7 @@ def publish(args):
                     link.pin(pin)
                     record = dict(id=identity, component=component['id'], scope=args.scope,
                                   pid=args.pid, cgroup=str(args.cgroup) if args.cgroup else None,
-                                  pin=str(pin), library=str(lib))
+                                  pin=str(pin.absolute()), library=str(lib))
                     (args.state/(identity+'.json')).write_text(json.dumps(record)+'\n')
                 except BaseException:
                     if pin.exists():
