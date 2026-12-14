@@ -38,7 +38,9 @@ Use a new output directory for another build.
 
 In the matching guest, choose a scope with the [publication guide](scopes-and-rollback.md).
 Run your test both inside and outside the selection. Read the load output
-and the component's `verifier/` directory. Check behavior independently of
+and the entry logs in `verifier/<id>/` under the component directory.
+Use the `id` returned by `publish`. Publishing the same build again or
+rolling it back leaves these logs in place. Check behavior independently of
 whether the load was accepted or the link was installed.
 
 You can find lower-level compiler and runtime contracts in the

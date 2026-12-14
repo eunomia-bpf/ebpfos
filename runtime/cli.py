@@ -281,7 +281,7 @@ def publish(args):
         with ComponentVersion(component, args.component/'version.o', library=lib,
                               policy=getattr(args, 'policy', 'livepatch')) as version:
             (args.component/'verifier').mkdir(exist_ok=True)
-            version.load(logs=args.component/'verifier', module=args.module)
+            version.load(logs=args.component/'verifier'/identity, module=args.module)
             with version.bind(scope=args.scope, cgroup=args.cgroup, pid=args.pid, module=args.module) as link:
                 try:
                     link.pin(pin)

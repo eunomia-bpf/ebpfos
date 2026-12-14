@@ -84,6 +84,7 @@ try:
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
     assert command('list') == []
+    assert (Path('syscall.component/verifier')/publication['id']/'0').stat().st_size > 0
     Path('/output/scopes.json').write_text(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1))+'\n')
     print(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1)))
 finally:
