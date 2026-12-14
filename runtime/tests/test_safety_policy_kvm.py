@@ -164,9 +164,9 @@ def test_safe_component_boundary(request, tmp_path):
                  'tools/toolchain/__init__.py', 'tools/common.py'):
         files[path] = ROOT/path
     entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
-    cli_cases = ('external', 'unlock', 'field', 'unaudited', 'registered')
+    cli_cases = ('nested', 'external', 'unlock', 'field', 'unaudited', 'registered')
     generated_headers = toolchain_path()
-    for variant in ('nested', 'helper', 'cross_entry', *cli_cases):
+    for variant in ('helper', 'cross_entry', *cli_cases):
         obj = tmp_path/(variant+'.o')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-D'+variant.upper(),
                         '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
@@ -174,7 +174,7 @@ def test_safe_component_boundary(request, tmp_path):
                         ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
         files[obj.name] = obj
         if variant in cli_cases:
-            members = entries + ['nested']
+            members = entries if variant == 'nested' else entries + ['nested']
             # Listing an extern in the catalog supplies no verified body.
             if variant == 'unaudited':
                 members.append('get_random_u32')
@@ -198,9 +198,17 @@ ids > /output/before
     for case in cli_cases:
         launch += f"""/bin/busybox mv /{case}.o /{case}/version.o
 rc=0
-ebpfos publish /{case} --library /libcomponent.so --policy safe --scope pid --pid $$ > /output/{case} 2> /output/{case}.err || rc=$?
+ebpfos publish /{case} --library /libcomponent.so --safe --scope pid --pid $$ > /output/{case} 2> /output/{case}.err || rc=$?
 echo "$rc" > /output/{case}.rc
 /bin/busybox mv /{case}/verifier /output/{case}-logs
+"""
+        if case == 'nested':
+            launch += """ebpfos list > /output/refused-list
+ids > /output/refused-ids
+ebpfos publish /nested --library /libcomponent.so --livepatch --scope pid --pid $$ > /output/retry 2> /output/retry.err
+ids > /output/retry-ids
+ebpfos rollback > /output/retry-rollback
+ids > /output/retry-restored
 """
     launch += """ids > /output/published
 ebpfos rollback > /output/rollback 2> /output/rollback.err
@@ -220,6 +228,17 @@ ids > /output/restored
         assert missing.count('verified ->') == 2, missing
         for caller in ('__x64_sys_getpgid', '__x64_sys_getsid'):
             assert f'verified -> unlisted: {caller} -> nested' in missing, missing
+    # The CLI must retain both diagnostics from the loader, including the PCs.
+    assert read('nested.rc').strip() == '1' and not read('nested'), read('nested.err')
+    edges = [line for line in read('missing').splitlines() if 'verified ->' in line]
+    assert read('nested.err').count('verified ->') == len(edges)
+    assert all(edge in read('nested.err') for edge in edges), read('nested.err')
+    assert json.loads(read('refused-list')) == []
+    assert read('refused-ids') == read('before') == read('retry-restored')
+    retry = json.loads(read('retry'))
+    assert retry['policy'] == 'livepatch'
+    assert retry['id'] == json.loads(read('retry-rollback'))['rolled_back']
+    assert read('retry-ids').split() == ['63001', '63002']
     for case, message in [('external', 'sleepable global function __x64_sys_getpgid() called in non-sleepable prog'),
                           ('unlock', 'without a matching acquire'),
                           ('field', 'write to non-allowlisted'),
