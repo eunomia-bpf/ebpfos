@@ -886,7 +886,7 @@ set_target_properties(guest-tools-componentizer-tests-native_abi-aggregate_drive
 tool(guest-tools-componentizer-tests-frames-driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/frames/driver.cpp)
 set_target_properties(guest-tools-componentizer-tests-frames-driver.o-object PROPERTIES CXX_EXTENSIONS ON)
 
-tool(guest-tools-componentizer-tests-percpu-driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/percpu/driver.cpp)
+tool(guest-tools-componentizer-tests-percpu-driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/tests/percpu/driver.cpp)
 set_target_properties(guest-tools-componentizer-tests-percpu-driver.o-object PROPERTIES CXX_EXTENSIONS ON)
 
 tool(guest-tests-percpu-section-base-control.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tests/percpu-section-base/control.cpp)

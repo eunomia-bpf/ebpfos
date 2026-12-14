@@ -34,6 +34,7 @@ def test_guest(guest_arguments):
     files = {}
     modes = {'defined': [], 'external': ['-DEXTERNAL_OFFSET'],
              'joined': ['-DJOINED_INDEX'], 'shifted': ['-DJOINED_INDEX', '-DSHIFTED_INDEX'],
+             'integer': ['-DJOINED_INDEX', '-DINTEGER_GUARD'],
              'extended': ['-DJOINED_INDEX', '-DSHIFTED_INDEX', '-DEXTEND_JOIN'],
              'unchecked': ['-DJOINED_INDEX', '-DUNCHECKED'],
              'bounded': ['-DJOINED_INDEX', '-DUNCHECKED', '-DBOUNDED_INDEX']}
