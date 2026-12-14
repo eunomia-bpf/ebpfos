@@ -25,6 +25,11 @@ and [examples](../examples/README.md)), or build from source following the
 [developer build guide](dev/building.md). Run `ebpfos fetch --help` and
 `ebpfos vm --help` for download, image, memory, and output options.
 
+For another edit against the same base, keep the first build's
+`component.json` and pass its directory as `--catalog`. See
+[repeating an edit](writing-a-component.md#repeat-an-edit-against-the-same-base)
+for the build command and BTF selection.
+
 ## Work inside the matching guest
 
 Publication changes a running eBPFOS kernel. Run the publication commands

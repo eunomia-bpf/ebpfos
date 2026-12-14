@@ -189,6 +189,34 @@ def prepare(work):
 
 
 @pytest.mark.guest
+def test_saved_selection_hello(request, tmp_path, monkeypatch):
+    """Rebuild on the host from one row and run the new object in the matching release."""
+    from runtime.cli import Bundle, main
+
+    bundle = case_option(request, '--bundle', type=Path)
+    previous = case_option(request, '--component', type=Path)
+    if not bundle or not previous:
+        pytest.skip('supply --bundle and a previous hello --component through --guest-config')
+    bundle = Bundle(bundle)
+    out = request.config.getoption('--guest-results').resolve()
+    selection = tmp_path/'previous'
+    selection.mkdir()
+    (selection/'component.json').symlink_to((previous/'component.json').resolve())
+    for name in ('syscall.c', 'run.py'):
+        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    monkeypatch.chdir(tmp_path)
+    cli = ['--bundle', str(bundle.root)]
+    assert main([*cli, 'component', 'build', 'syscall.c:__x64_sys_getpgid', '--catalog', 'previous',
+                 '--btf', str(bundle.path('btf')), '--out', 'syscall.component']) == 0
+    assert json.loads(Path('syscall.component/component.json').read_text()) == json.loads(
+        (selection/'component.json').read_text())
+    assert main([*cli, 'vm', '--out', str(out), '--command', 'python3 run.py']) == 0
+    data = json.loads(gzip.decompress((out/'vm/scopes.json.gz').read_bytes()))
+    assert data['publications'] == data['rollbacks'] == 1
+    assert data['observations'][1]['inside'] == 63001
+
+
+@pytest.mark.guest
 def test_installed_cli_cgroup(request):
     work = case_option(request,'--inputs',type=Path)
     if work is None:
