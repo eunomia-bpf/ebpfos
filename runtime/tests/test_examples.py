@@ -9,6 +9,7 @@ import shlex
 import subprocess
 
 import pytest
+from elftools.elf.elffile import ELFFile
 from runtime.cli import parser
 from tools.kvm_guest import case_option
 
@@ -44,6 +45,18 @@ def test_documented_commands_and_inputs(name):
     catalog = json.loads((directory / "catalog.json").read_text())
     assert catalog["components"]
     assert any(directory.glob("*.c"))
+    package = directory / "package"
+    if package.is_dir():
+        targets = set()
+        for row in (package / "image.tsv").read_text().splitlines():
+            obj, program, target, _, frames = row.split("\t")
+            with (package / obj).open("rb") as stream:
+                elf = ELFFile(stream)
+                assert elf["e_machine"] == "EM_BPF"
+                assert elf.get_section_by_name("component/" + program) is not None
+            assert (package / frames).stat().st_size > 0
+            targets.add(target)
+        assert targets == {entry for item in catalog["components"] for entry in item["entry_points"]}
 
 
 @pytest.mark.guest
