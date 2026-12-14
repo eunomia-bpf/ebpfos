@@ -236,6 +236,151 @@ theorem reached_call (checked : check p = true) (safe : Admitted p b)
     rw [if_neg localCall]
     exact targetOK.1
 
+namespace Publication
+
+/-- The target decision uses the resolved call site for the ABI rule.
+Only the resident table can supply an external contract. -/
+private def permits (p : Program) (b : Boundary) (pc target : Nat)
+    (f : ContextTyping.Function) : Bool :=
+  if f.external then
+    (b.member target).isNone && (b.resident target).any fun c =>
+      c.allowed (b.indirect pc) && (!c.blocking || f.maySleep)
+  else
+    decide (b.member target = some .verified) &&
+      (p.nodes[f.entry]?).any fun entry => entry.owner == target
+
+private theorem permits_iff (p : Program) (b : Boundary) (pc target : Nat)
+    (f : ContextTyping.Function) :
+    permits p b pc target f = true ↔ Target p b pc target f := by
+  cases ext : f.external with
+  | false =>
+    cases h : p.nodes[f.entry]? <;> simp [permits, Target, ext, h]
+  | true =>
+    cases row : b.resident target with
+    | none => simp [permits, Target, ext, row]
+    | some c =>
+      cases blocking : c.blocking <;> simp [permits, Target, ext, row, blocking]
+
+private def siteOK (p : Program) (b : Boundary) (n : Node) (pc : Nat) : Bool :=
+  match n.action with
+  | .call target _ =>
+    if b.member n.owner = some .verified then
+      (p.functions[target]?).any (permits p b pc target)
+    else true
+  | _ => true
+
+/-- Report every failing resolved call index, including a verified
+call whose target is absent from the function table. -/
+def violations (p : Program) (b : Boundary) : List Nat :=
+  (p.nodes.zipIdx.filter fun pair => !siteOK p b pair.1 pair.2).map Prod.snd
+
+theorem violation_iff {pc : Nat} :
+    pc ∈ violations p b ↔
+      ∃ n target resume, p.nodes[pc]? = some n ∧ b.member n.owner = some .verified ∧
+        n.action = .call target resume ∧
+        ¬ ∃ f, p.functions[target]? = some f ∧ Target p b pc target f := by
+  constructor
+  · intro hit
+    obtain ⟨⟨n, i⟩, member, rfl⟩ := List.mem_map.mp hit
+    obtain ⟨node, bad⟩ := List.mem_filter.mp member
+    have found := List.mem_zipIdx_iff_getElem?.mp node
+    cases act : n.action with
+    | call target resume =>
+      by_cases verified : b.member n.owner = some .verified
+      · refine ⟨n, target, resume, found, verified, act, ?_⟩
+        rintro ⟨f, fn, allowed⟩
+        simp [siteOK, act, verified, fn, (permits_iff _ _ _ _ _).mpr allowed] at bad
+      · simp [siteOK, act, verified] at bad
+    | _ => simp [siteOK, act] at bad
+  · rintro ⟨n, target, resume, found, verified, act, missing⟩
+    refine List.mem_map.mpr ⟨(n, pc), List.mem_filter.mpr
+      ⟨List.mem_zipIdx_iff_getElem?.mpr found, ?_⟩, rfl⟩
+    cases fn : p.functions[target]? with
+    | none => simp [siteOK, act, verified, fn]
+    | some f =>
+      have denied : permits p b pc target f ≠ true :=
+        fun h => missing ⟨f, fn, (permits_iff _ _ _ _ _).mp h⟩
+      simp [siteOK, act, verified, fn, denied]
+
+private theorem all_sites :
+    violations p b = [] ↔
+      ∀ {pc n}, p.nodes[pc]? = some n → siteOK p b n pc = true := by
+  simp only [violations, List.map_eq_nil_iff, List.filter_eq_nil_iff]
+  constructor
+  · intro ok pc n found
+    have h := ok (n, pc) (List.mem_zipIdx_iff_getElem?.mpr found)
+    simpa using h
+  · rintro ok ⟨n, pc⟩ node
+    simp [ok (List.mem_zipIdx_iff_getElem?.mp node)]
+
+/-- The context check already rules out missing function indices. On
+that domain the executable test is equivalent to call admission. -/
+theorem clean_iff (checked : check p = true) :
+    violations p b = [] ↔ Admitted p b := by
+  rw [List.eq_nil_iff_forall_not_mem]
+  constructor
+  · intro clean pc n target resume f found verified act fn
+    exact Classical.byContradiction fun denied =>
+      clean pc (violation_iff.mpr ⟨n, target, resume, found, verified, act, by
+        simpa [fn] using denied⟩)
+  · intro safe pc hit
+    obtain ⟨n, target, resume, found, verified, act, missing⟩ := violation_iff.mp hit
+    cases fn : p.functions[target]? with
+    | none =>
+      obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+      simp [act, fn] at ok
+    | some f => exact missing ⟨f, fn, safe found verified act fn⟩
+
+/-- Reclassify a fixed program with the same resolved calls, resident
+contracts and direct/indirect call forms. Scan the indices but repeat
+the target decision only on edges incident to a changed member. -/
+def recheck (p : Program) (b : Boundary) (tiers : Nat → Option TrustTier) : List Nat :=
+  let next := {b with member := tiers}
+  (p.nodes.zipIdx.filter fun (n, pc) =>
+    match n.action with
+    | .call target _ =>
+      if tiers n.owner = b.member n.owner ∧ tiers target = b.member target then false
+      else !siteOK p next n pc
+    | _ => false).map Prod.snd
+
+/-- A prior clean check permits reuse of all unaffected decisions.
+The full list, including its order and repeated targets, is preserved. -/
+theorem recheck_eq (clean : violations p b = []) (tiers : Nat → Option TrustTier) :
+    recheck p b tiers = violations p {b with member := tiers} := by
+  unfold recheck violations
+  apply congrArg (List.map Prod.snd)
+  apply List.filter_congr
+  rintro ⟨n, pc⟩ member
+  have old := all_sites.mp clean (List.mem_zipIdx_iff_getElem?.mp member)
+  cases act : n.action with
+  | call target resume =>
+    by_cases same : tiers n.owner = b.member n.owner ∧ tiers target = b.member target
+    · have stable : siteOK p {b with member := tiers} n pc = siteOK p b n pc := by
+        cases fn : p.functions[target]? <;> simp [siteOK, act, same.1, fn, permits, same.2]
+      simp [act, same, stable, old]
+    · simp [act, same]
+  | _ => simp [siteOK, act]
+
+/-- For a new execution from a verified entry, rechecking changed
+edges excludes trusted escapes at any call depth. -/
+theorem published_call {tiers : Nat → Option TrustTier} {entry : Node} {pc st}
+    (checked : check p = true) (clean : violations p b = [])
+    (updated : recheck p b tiers = [])
+    (start : p.nodes[pc]? = some entry) (verified : tiers entry.owner = some .verified)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨pc, st, []⟩ u)
+    {n : Node} {target resume : Nat} (found : p.nodes[u.pc]? = some n)
+    (call : n.action = .call target resume) :
+    ∃ f, p.functions[target]? = some f ∧ Target p {b with member := tiers} u.pc target f ∧
+      tiers target ≠ some .trusted := by
+  rw [recheck_eq clean] at updated
+  have safe : Admitted p {b with member := tiers} := by
+    rw [← clean_iff checked]
+    exact updated
+  exact calls_resolve (m := ⟨pc, st, []⟩) checked safe
+    ⟨entry, start, verified, trivial⟩ run found call
+
+end Publication
+
 /- A context-correct call can still cross into a trusted body. Changing only
 the callee tier leaves the source program and its context checks unchanged. -/
 private def task : ContextTyping.State := ⟨.task, true, false, [], []⟩
@@ -250,18 +395,47 @@ private def members (callee : TrustTier) : Boundary :=
 example : check pair = true := by decide
 
 example (tier : TrustTier) : Admitted pair (members tier) ↔ tier = .verified := by
-  constructor
-  · intro safe
-    have target := safe (pc := 0) (n := ⟨0, task, .call 1 1⟩)
-      (f := ⟨task, task, 2, false, false⟩) rfl rfl rfl rfl
-    exact Option.some.inj target.1
-  · rintro rfl pc n target resume f lookup _ action called
-    have node := lookup_member lookup
-    simp only [pair, List.mem_cons, List.not_mem_nil, or_false] at node
-    rcases node with rfl | rfl | rfl <;> cases action
-    simp [pair] at called
-    subst f
-    exact ⟨rfl, ⟨⟨1, task, .ret⟩, rfl, rfl⟩⟩
+  rw [← Publication.clean_iff (by decide)]
+  cases tier <;> decide
+
+/- Promoting the wrapper exposes its calls to a trusted leaf.
+Demoting the leaf invalidates incoming calls.
+Both call indices must be reported, even with the same target. -/
+private def repeated : Program :=
+  ⟨[], [⟨task, task, 0, false, false⟩, ⟨task, task, 3, false, false⟩],
+   [⟨0, task, .call 1 1⟩, ⟨0, task, .call 1 2⟩, ⟨0, task, .ret⟩, ⟨1, task, .ret⟩]⟩
+
+private def allTrusted : Boundary :=
+  {members .trusted with member := fun _ => some .trusted}
+
+example : check repeated = true ∧ Publication.violations repeated allTrusted = [] ∧
+    Publication.recheck repeated allTrusted (members .trusted).member = [0, 1] := by decide
+
+example : Publication.violations repeated (members .verified) = [] ∧
+    Publication.recheck repeated (members .verified) (members .trusted).member = [0, 1] := by decide
+
+/- An unchanged edge can still be invalid if the prior table was
+never checked. Rechecking the empty change alone cannot admit it. -/
+example : Publication.violations pair (members .trusted) = [0] ∧
+    Publication.recheck pair (members .trusted) (members .trusted).member = [] := by decide
+
+/- Only the second call is indirect. Changing the ABI permission
+requires a fresh check even though the two targets are identical. -/
+private def externalPair : Program :=
+  {repeated with
+    functions := [⟨task, task, 0, false, false⟩, ⟨task, task, 0, true, false⟩]
+    nodes := repeated.nodes.take 3}
+
+private def registered (abi : Bool) : Boundary :=
+  ⟨fun i => if i = 0 then some .verified else none,
+   fun _ => some ⟨true, true, abi, true, false⟩, fun pc => pc == 1⟩
+
+example : check externalPair = true ∧
+    Publication.violations externalPair (registered true) = [] ∧
+    Publication.violations externalPair (registered false) = [1] := by decide
+
+example : Publication.violations {pair with functions := pair.functions.take 1}
+    (members .verified) = [0] := by decide
 
 -- A declaration cannot hide a resident primitive's blocking behavior.
 example : ¬ Target pair
@@ -293,17 +467,8 @@ private def start : Machine := ⟨0, task, []⟩
 
 private theorem checked : check prog = true := by decide
 private theorem admitted : Admitted prog boundary := by
-  intro pc n target resume f lookup _ action called
-  have node := lookup_member lookup
-  simp only [prog, List.mem_cons, List.not_mem_nil, or_false] at node
-  rcases node with rfl | rfl | rfl | rfl <;> cases action
-  · have eq : f = inner := Option.some.inj (called.symm.trans rfl)
-    subst f
-    exact ⟨rfl, nested, rfl, rfl⟩
-  · have eq : f = external := Option.some.inj (called.symm.trans rfl)
-    subst f
-    refine ⟨rfl, contract, rfl, ?_, fun _ => rfl⟩
-    simp [Contract.allowed, contract]
+  rw [← Publication.clean_iff checked]
+  decide
 
 private def arbitrary (_ : ContextTyping.Function)
     (_ _ : ContextTyping.State) : Prop := True

@@ -188,6 +188,27 @@ kernel contract. The latter follows the registered and primitive cases in
 A registered target needs permission for this program and, for an indirect
 call, the native ABI. A blocking contract requires a sleepable declaration.
 
+`Publication.violations` lists every failing call index in program order.
+It checks each resolved target separately, including repeated calls to
+the same function. `violation_iff` characterizes each reported index.
+A missing function is reported even if the context check has yet to run.
+For a context-checked program, `clean_iff` proves that the list is empty
+exactly when `Admitted` holds.
+
+When only the member tiers change, `Publication.recheck` scans all nodes
+but repeats the target decision only where the caller or callee changed.
+Promoting a wrapper exposes its outgoing calls. Demoting a leaf can
+invalidate every incoming call. Given an initially clean list,
+`recheck_eq` proves equality with a fresh list, including the order of
+the indices. `published_call` excludes trusted targets at every call
+depth for a new execution starting at a verified entry.
+
+This reuse applies only to the call boundary. A change to the program,
+resolved targets, call forms or resident contracts needs a fresh check.
+Other obligations, including the B1 blocking check, remain separate.
+The [typed call cases](../../../runtime/tests/test_typed_calls.py)
+exercise kernel admission independently.
+
 Given a checked program and an initial verified scope including saved returns,
 `execution_in_scope` preserves that scope and `no_trusted_target` excludes
 calls to trusted members. Starting at an existing verified node with an
