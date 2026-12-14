@@ -9,3 +9,7 @@ tcp_reno_undo_cwnd,livepatch,1,1,1,0,
 cubictcp_recalc_ssthresh,livepatch,1,1,1,0,
 cubictcp_cwnd_event_tx_start,livepatch,1,1,1,0,
 cubictcp_init,livepatch,1,1,1,0,
+cubictcp_state,safe,1,1,0,0,safe policy: write to non-allowlisted shared field off=1272 size=4
+cubictcp_state,livepatch,1,1,1,0,
+cubictcp_acked,safe,0,,0,0,safe policy: write to non-allowlisted shared field off=1248 size=4
+cubictcp_acked,livepatch,0,,0,0,R1 invalid mem access 'untrusted_ptr_or_null_'

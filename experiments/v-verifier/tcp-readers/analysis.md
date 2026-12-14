@@ -4,9 +4,9 @@ Can the TCP subsystem establish the socket type needed by the original Reno and 
 
 ## Setup
 
-The experiment uses the prepared one-argument callbacks from the shared 04-isolation Native build, kernel `b3793db081bbe`, four virtual CPUs and 2048 MiB. It links each retained body into its own TCP slot. The subsystem supplies argument zero. The fixture adds no write permissions and requests no trusted retry.
+The experiment uses the prepared callbacks from the shared 04-isolation Native build, kernel `b3793db081bbe`, four virtual CPUs and 2048 MiB. It links each retained body into its own TCP slot. The subsystem supplies the socket and, where applicable, a state or ACK sample. The fixture adds no write permissions and requests no trusted retry.
 
-To repeat the callback loads and loopback recovery from the project root, set `TREE` to the existing build tree and `OUT` to a fresh results directory. The prepared inputs must include the source provider index and object argument bitcode for the five individual callbacks and the three growth functions below. The expected store offsets and widths describe this build.
+To repeat the callback loads and loopback recovery from the project root, set `TREE` to the existing build tree and `OUT` to a fresh results directory. The prepared inputs must include the source provider index and object argument bitcode for the seven individual callbacks and the three growth functions below. Operation IDs are resolved against the matching `inputs/native.vmlinux`. The expected store offsets and widths describe this build.
 
 ```sh
 .venv/bin/python -m pytest -q --guest --runtime-tree="$TREE" \
@@ -16,7 +16,7 @@ To repeat the callback loads and loopback recovery from the project root, set `T
 
 ## Observations
 
-Job 4385 paired ordinary process-scoped publication with callback loading in the same boot. Job 4386 repeated the callback loads independently. The [results](results.csv) record both policies from the paired boot. The ordinary and callback columns describe different operations.
+Job 4385 paired ordinary process-scoped publication with callback loading in the same boot. Job 4386 repeated the callback loads independently. The [results](results.csv) record both policies from job 4385 and the two additional methods in job 4466. The ordinary and callback columns describe different operations.
 
 | Function | Ordinary safe publication | Safe TCP callback load |
 | --- | --- | --- |
@@ -29,6 +29,17 @@ Job 4385 paired ordinary process-scoped publication with callback loading in the
 All five livepatch publications and all five livepatch callback loads verified. All six successful publications rolled back with matching IDs. The final listing was empty.
 
 In the paired boot, each TCP entry had one extra context load. The remaining instructions and relocations matched the ordinary bodies after accounting for this displacement and the exchange of registers 1 and 2 in the undo callback. None called a helper or another function.
+
+## Two-argument methods
+
+Job 4460 stopped before the first ACK instruction because a retained operation ID no longer named a function. Job 4466 repeated both methods after resolving operation names against this kernel. Only the four per-CPU accounting call IDs changed. The linked Reno inputs repeat identical operation records, which the fixture consolidates before resolution.
+
+| Method | Ordinary safe publication | Safe TCP callback load | Livepatch publication and load |
+| --- | --- | --- | --- |
+| cubictcp_state | Verified | Write denied at 1272, width 4 | Both verified |
+| cubictcp_acked | Nullable socket | Write denied at 1248, width 4 | Both refused a nullable network namespace |
+
+Both successful publications rolled back with matching IDs. Both policies identified the ACK arguments as a TCP socket and an ACK sample. Livepatch read a nullable network namespace at socket offset 48, then rejected the access at namespace offset 728. Typing the entry arguments does not establish that the nested pointer is non-null. Neither method ran in this boot.
 
 ## Loopback recovery
 
@@ -58,6 +69,8 @@ The loader passes the object's 4288-byte native payload with the first program. 
 
 Only loaded programs are counted. Each process used one native timeout and one native clean transfer before exercising its own table. Each test timeout recovered the window from 10 through 1 to 10 and the threshold from 2147483647 through 5 to its original value. Both detach probes returned ENOENT. The [cumulative counters](growth.csv) recorded 680 ns over the four livepatch growth calls on the clean connection.
 
+Job 4472 repeated all fourteen individual loads and both loopback cases. The seven disassemblies and relocations matched their respective paired runs. The livepatch growth method again ran four times on the clean transfer, taking 510 ns in aggregate. Each table again recorded three threshold calls and three undo calls.
+
 ## Limits
 
-The subsystem resolved the two Reno field reads. All three CUBIC slots reached shared-field write restrictions, including the initializer that published at the ordinary entry. These results do not justify transferring the TCP contract to arbitrary callers. Only livepatch ran the intact Reno table. Callback counts do not show whether any warning branch ran. Times include accounting overhead and provide no speed comparison with native Reno.
+The subsystem resolved the two Reno field reads. All five CUBIC slots reached shared-field write restrictions, including the initializer and state callback that published at the ordinary entry. These results do not justify transferring the TCP contract to arbitrary callers. Only livepatch ran the intact Reno table. Callback counts do not show whether any warning branch ran. Times include accounting overhead and provide no speed comparison with native Reno.
