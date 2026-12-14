@@ -97,9 +97,21 @@ def read_run(out):
     return run
 
 
+def check_config(config, baseline):
+    if baseline is None:
+        return
+    expected = baseline['config'].copy()
+    # Only the guest export tells us which CPU the guest saw.
+    if 'cpu' not in config:
+        expected.pop('cpu', None)
+    differences = expected.keys() ^ config.keys()
+    differences.update(k for k in expected.keys() & config.keys() if expected[k] != config[k])
+    if differences:
+        raise ValueError('guest configuration differs for ' + ', '.join(sorted(differences)))
+
+
 def comparison(run, baseline, labels=None):
-    if baseline and run['config'] != baseline['config']:
-        raise ValueError('guest configuration or sample counts differ')
+    check_config(run['config'], baseline)
     report = table(run['medians'], baseline['medians'] if baseline else None, labels)
     left, right = labels or ('main', 'this PR')
     columns = [(left, baseline), (right, run)] if baseline else [(left, run)]
@@ -144,13 +156,16 @@ def main():
         return
     image = args.image.resolve(strict=True)
     out = args.output.resolve()
+    if out.exists():
+        parser.error(f'--output must be a fresh directory: {out}')
+    config = dict(scope='cgroup', cpus=4, memory_mib=2048, rounds=ROUNDS, warmup=WARMUP, calls=CALLS)
+    check_config(config, baseline)
     with tempfile.TemporaryDirectory(dir='/var/tmp') as scratch:
         work = Path(scratch)
         files = prepare(work)
         if args.prepare_only:
             return
         out.mkdir(parents=True)
-        config = dict(scope='cgroup', cpus=4, memory_mib=2048, rounds=ROUNDS, warmup=WARMUP, calls=CALLS)
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         # A prebuilt image and a shared library may both predate this checkout.
         run = dict(revision=revision, image=str(image), config=config, input_revisions=revisions)
