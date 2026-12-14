@@ -109,7 +109,9 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
     from concurrent.futures import ThreadPoolExecutor
     from tools.aot.outputs import restore_retained
     identities=json.loads(Path(source_identities).read_text())['functions']if source_identities else []
-    stream_rows={row['commit']:row for row in csv.DictReader((ROOT/'experiments/usecases/update-stream-20261124/stream.csv').open())}
+    if include_changed_providers:
+        with (ROOT / 'experiments/usecases/update-stream-20261124/stream.csv').open(newline='') as stream:
+            stream_rows = {row['commit']: row for row in csv.DictReader(stream)}
     # Macro-generated definitions can be absent from the original Native
     # function inventory and the patch's named C functions. A source-qualified
     # request selects its existing retained TU without guessing a provider.
