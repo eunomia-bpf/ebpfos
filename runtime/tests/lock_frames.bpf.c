@@ -7,7 +7,7 @@
 struct bpf_spin_lock guard __hidden SEC(".data.guard");
 #define LOCK() bpf_spin_lock(&guard)
 #define UNLOCK() bpf_spin_unlock(&guard)
-#define ENTRY "socket"
+#define ENTRY "tc"
 #else
 extern void console_lock(void) __ksym;
 extern void console_unlock(void) __ksym;

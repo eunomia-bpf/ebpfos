@@ -45,12 +45,14 @@ def lock_frames(tmp_path_factory):
 
 @pytest.mark.parametrize('kind', KINDS)
 def test_lock_frame_objects(lock_frames, kind):
+    entry = 'tc' if kind == 'spin' else 'syscall'
     lock, unlock = ('console_lock', 'console_unlock') if kind == 'native' else (93, 94)
     expected = {'keep': [], 'local': [lock, unlock], 'take': [unlock], 'middle': [unlock],
                 'replace': [unlock, lock], 'leave': [lock]}
     for name in CASES:
         with lock_frames[f'{kind}-{name}.o'].open('rb') as stream:
             elf = ELFFile(stream)
+            assert elf.get_section_by_name(entry) is not None, name
             symbols = elf.get_section_by_name('.symtab')
             leaf, = symbols.get_symbol_by_name('leaf')
             assert leaf['st_info']['bind'] == 'STB_LOCAL'
