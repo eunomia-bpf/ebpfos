@@ -12,6 +12,11 @@ ifneq ($(undo),)
 name := tcp-recovery
 inputs += $(tree)/inputs/prepared/$(undo)/object-arguments.bc
 bodies += tcp_reno_undo_cwnd
+ifneq ($(growth),)
+name := tcp-reno
+inputs += $(foreach id,$(growth),$(tree)/inputs/prepared/$(id)/object-arguments.bc)
+bodies += tcp_reno_cong_avoid tcp_slow_start tcp_cong_avoid_ai
+endif
 endif
 
 .PHONY: all
@@ -21,11 +26,11 @@ all: $(unit)/$(name).o $(if $(undo),$(lib)/bin/tcp-recovery)
 # subsystem context. Do not call the exported native functions as kfuncs.
 $(unit)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)callbacks.py $(backend)
 	clang-18 -target bpf -O2 -g -fshort-wchar $(includes) -DSLOT=$(slot) -DREADER=$(body) -DRESULT=$(result) \
-		$(if $(undo),-DRECOVERY) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
+		$(if $(undo),-DRECOVERY) $(if $(growth),-DGROWTH) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
 	llvm-link-18 --only-needed $(@D)/$(name)-slot.bc $(inputs) -o $(@D)/$(name).bc
 	opt-18 -passes=forceattrs,internalize,always-inline,globaldce,verify \
 		$(foreach fn,$(bodies),-force-remove-attribute=$(fn):noinline -force-attribute=$(fn):alwaysinline) \
-		-internalize-public-api-list=reader_ops,read_socket,undo_window,no_growth,LICENSE \
+		-internalize-public-api-list=reader_ops,read_socket,undo_window,grow_window,LICENSE \
 		$(@D)/$(name).bc -o $(@D)/$(name)-body.bc
 	$(backend) -mtriple=bpf -mcpu=v4 -filetype=obj -stack-size-section \
 		--aot-pool-namespace=$(provider) --source-invariants $(@D)/$(name)-body.bc -o $@
