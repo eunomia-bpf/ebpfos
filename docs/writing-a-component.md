@@ -65,6 +65,15 @@ the directory. For a missing BTF file over MCP, read
 `structuredContent.log` and resend `component_build` with the corrected
 `btf` and the same `out`.
 
+In MCP requests, pass each path as a string. Omit `btf` or `catalog` to
+use the bundle default for a build. A null value or an array of paths
+returns JSON-RPC error `-32602` before the build starts. For multiple
+compiler flags, use a string array such as `{"cflag":["-g","-DVALUE=2"]}`.
+
+For selection by entry point, omit `--component` (MCP `component`).
+An empty ID produces a build error before the catalog scan. Supply a
+catalog ID or omit the option and retry with the same output directory.
+
 If compilation has started, the directory stays in place for diagnosis.
 Use a fresh `--out` after fixing the source. A saved `component.json`
 records the selection even if compilation failed. It does not establish
