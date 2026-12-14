@@ -149,3 +149,47 @@ def test_installed_cli_cgroup(request):
     assert data['cpus'] == 4 and data['publications'] == data['rollbacks'] == 1
     assert len(data['observations']) == 3 and data['observations'][1]['inside'] == 63001
     (output/'readback.json').write_text(json.dumps(dict(data,kvm_guests=1,image='aot',observed_calls=6))+'\n')
+
+
+@pytest.mark.guest
+def test_mcp_hello(request, tmp_path):
+    """Use the release kernel and library with the current command and Python bindings."""
+    from runtime.cli import Bundle, SETUP
+    from tools.kvm_guest import guest
+
+    path = case_option(request, '--bundle', type=Path)
+    component = case_option(request, '--component', type=Path)
+    if not path or not component:
+        pytest.skip('supply --bundle and the built hello --component through --guest-config')
+    bundle = Bundle(path)
+    out = request.config.getoption('--guest-results')
+    out.mkdir(parents=True, exist_ok=True)
+    files = {'usr/lib/ebpfos/'+name: ROOT/name
+             for name in ('runtime/cli.py', 'runtime/link/component_version.py')}
+    files['workspace/run.py'] = ROOT/'examples/hello/run.py'
+    for name in ('component.json', 'version.o'):
+        files['workspace/syscall.component/'+name] = component/name
+    legacy = case_option(request, '--legacy', flag=True)
+    launch = SETUP+'set -e\npython3 run.py --mcp livepatch > /output/livepatch.json 2> /output/livepatch.err\n'
+    if legacy:
+        # Request safe explicitly even on releases predating the policy interface.
+        call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='publish',
+                    arguments=dict(component='syscall.component', scope='pid', pid=1, policy='safe')))
+        launch += f"echo '{json.dumps(call)}' | ebpfos mcp > /output/refusal.json\n"
+    else:
+        launch += 'python3 run.py --mcp safe > /output/safe.json 2> /output/safe.err\n'
+    guest(tmp_path, out, bundle.path('aot'), files, launch, 'hello', rootfs=bundle.path('rootfs'),
+          timeout_seconds=180, export_transport='ram')
+
+    def read(name):
+        return gzip.decompress((out/'hello'/(name+'.gz')).read_bytes()).decode()
+
+    assert int(read('launch.rc')) == 0, [read(p.stem) for p in (out/'hello').glob('*.err.gz')]
+    for policy in (['livepatch'] if legacy else ['livepatch', 'safe']):
+        data = json.loads(read(policy+'.json'))
+        assert data['publications'] == data['rollbacks'] == 1
+        assert data['observations'][1]['inside'] == 63001
+    if legacy:
+        refusal = json.loads(read('refusal.json'))['result']
+        assert refusal['isError'] and refusal['structuredContent']['result'] is None
+        assert 'predates the safety-policy profiles' in refusal['structuredContent']['log']

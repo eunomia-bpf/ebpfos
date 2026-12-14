@@ -13,6 +13,14 @@ ebpfos --bundle "$BUNDLE" vm --image aot --command 'python3 run.py'
 
 Expected: `0/0`, `63001/0`, `0/0` in this guest, one publication and one rollback. The original process-group value can vary.
 
+With a guest that includes the current `ebpfos mcp`, run the same example
+with `python3 run.py --mcp livepatch`. Use `--mcp safe` with a kernel and
+library that support the safe policy. The example checks the entry tier,
+lists the cgroup publication and passes its rollback arguments back to the
+server. The original release predates MCP. The
+[KVM test](../../runtime/tests/test_cli_kvm.py) supplies the current command
+when testing that release.
+
 Recorded output, job 3219 (2026-12-01), AOT bundle kernel, four vCPUs: guest command exit 0; `scopes.json` reported:
 
 | Phase | `inside` | `outside` |

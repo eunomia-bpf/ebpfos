@@ -104,6 +104,8 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert replies[0]['result']['protocolVersion'] == '2025-06-18'
     assert [tool['name'] for tool in replies[1]['result']['tools']] == [
         'fetch', 'component_build', 'publish', 'list', 'rollback']
+    policy = replies[1]['result']['tools'][2]['inputSchema']['properties']['policy']
+    assert policy['enum'] == ['safe', 'livepatch'] and policy['default'] == 'livepatch'
     fetched = replies[2]['result']
     assert not fetched['isError']
     assert fetched['structuredContent']['result'] == dict(bundle=str(destination), files=1)
@@ -116,7 +118,9 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert replies[6]['error']['code'] == -32600
 
 
-def test_mcp_arguments_map_to_the_command_line(tmp_path):
+def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
+    from unittest.mock import MagicMock
+    from runtime.link import component_version
     from runtime.cli import parser, tool_arguments
     args = parser().parse_args(['--bundle', str(tmp_path), 'mcp', '--state', 's', '--pins', 'p'])
     assert tool_arguments(args, 'publish', dict(component='c', scope='pid', pid=7)) == [
@@ -130,3 +134,45 @@ def test_mcp_arguments_map_to_the_command_line(tmp_path):
         parser().parse_args(tool_arguments(args, name, values))
     with pytest.raises(ValueError):
         tool_arguments(args, 'list', dict(scope='global'))
+    for invalid in ('other', None, [], ['safe', 'livepatch']):
+        with pytest.raises(ValueError, match='policy'):
+            tool_arguments(args, 'publish', dict(component='c', scope='global', policy=invalid))
+
+    args.state, args.pins = tmp_path/'state', tmp_path/'pins'
+    component = dict(id='pair', entry_points=['f', 'g'])
+    (tmp_path/'component.json').write_text(json.dumps(component))
+    ctor = MagicMock()
+    monkeypatch.setattr(component_version, 'ComponentVersion', ctor)
+    version = ctor.return_value.__enter__.return_value
+    version.component = component
+    version.programs.return_value = [dict(member='f', fd=3), dict(member='g', fd=4)]
+    links = MagicMock()
+    monkeypatch.setattr(component_version, 'ComponentLink', links)
+    link = links.open.return_value.__enter__.return_value
+    link.info.return_value = dict(detached=False)
+
+    def call(name, **values):
+        assert main(tool_arguments(args, name, values)) == 0
+        return json.loads(capsys.readouterr().out)
+
+    def query(fd, info, size):
+        info._obj.tier = reported[fd-3]
+        if fd == 4 and expected is None:
+            size._obj.value = 224  # Kernel without the tier extension.
+        return 0
+
+    version.lib.bpf_prog_get_info_by_fd.side_effect = query
+    for options, reported, expected in [
+        (dict(policy='safe'), [0, 0], 'verified'),
+        (dict(policy='livepatch'), [1, 1], 'trusted'),
+        ({}, [0, 2], 'mixed'),
+        ({}, [0, 0], None),
+    ]:
+        receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='pid', pid=42, **options)
+        assert receipt['policy'] == ctor.call_args.kwargs['policy'] == options.get('policy', 'livepatch')
+        assert receipt['tier'] == expected
+        assert receipt['scope'] == 'pid' and receipt['pid'] == 42
+        assert call('list') == [dict(receipt, kernel=dict(detached=False))]
+        assert receipt['rollback'] == dict(publication=receipt['id'])
+        assert call('rollback', **receipt['rollback']) == dict(rolled_back=receipt['id'])
+        assert call('list') == []

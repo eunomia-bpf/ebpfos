@@ -42,7 +42,7 @@ so you can pass it to `ebpfos rollback`. Read the component's load output and
 verifier logs separately: publication success alone does not establish a
 verified tier.
 
-## Drive the commands from an agent
+## Drive the commands over MCP
 
 `ebpfos mcp` is a Model Context Protocol server on standard input and output.
 Its tools `fetch`, `component_build`, `publish`, `list` and `rollback` take
@@ -52,5 +52,24 @@ the JSON it printed and its other output. `--bundle`, `--state` and `--pins`
 given to `ebpfos mcp` apply to every call. The output shapes are not a stable
 interface yet, and the server keeps no history beyond the live publications
 that `list` reads.
+
+For example, send these arguments to `publish` inside a matching guest:
+
+```json
+{"component":"syscall.component","scope":"cgroup","cgroup":"/sys/fs/cgroup/hello","policy":"safe"}
+```
+
+The optional `policy` matches `publish --policy` and defaults to `livepatch`.
+An older bundle without policy support rejects `safe`. On success,
+`structuredContent.result` contains the component, scope, selected PID or
+cgroup, policy and publication ID. Pass its `rollback` object unchanged as
+the arguments to `rollback`. For example, an ID of `abc` gives
+`{"publication":"abc"}`.
+
+`tier` reports what the kernel loaded for the entry programs, independently
+of policy. It is `verified`, `trusted`, `native`, `mixed` for different tiers,
+or `null` when information is missing. See `entry_tiers` for each entry.
+This says nothing about the tiers of its callees. `list` preserves these
+fields for new publications.
 
 If setup fails, use [troubleshooting](troubleshooting.md).

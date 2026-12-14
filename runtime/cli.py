@@ -262,6 +262,31 @@ def library(args):
     return args.library or Bundle(args.bundle).path('library')
 
 
+POLICIES = ('safe', 'livepatch')
+
+
+def entry_tiers(version):
+    """Read bpf_prog_info.tier for each loaded entry while its fd is open."""
+    import ctypes as C
+    # x86-64 UAPI through the u32 tier immediately following attach_btf_id.
+    class Info(C.Structure):
+        _fields_ = [('prefix', C.c_ubyte * 228), ('tier', C.c_uint32)]
+
+    query = getattr(version.lib, 'bpf_prog_get_info_by_fd', None)
+    tiers = dict.fromkeys(version.component['entry_points'])
+    if query is None:
+        return tiers
+    try:
+        programs = version.programs()
+    except OSError:
+        return tiers
+    for program in programs:
+        info, size = Info(), C.c_uint32(C.sizeof(Info))
+        if query(program['fd'], C.byref(info), C.byref(size)) == 0 and size.value >= C.sizeof(Info):
+            tiers[program['member']] = {0: 'verified', 1: 'trusted', 2: 'native'}.get(info.tier)
+    return tiers
+
+
 def publish(args):
     from runtime.link.component_version import ComponentVersion
     if args.scope == 'pid' and (args.pid is None or args.pid <= 0):
@@ -278,14 +303,20 @@ def publish(args):
         identity = uuid.uuid4().hex
         args.pins.mkdir(parents=True, exist_ok=True)
         pin = args.pins/identity
-        with ComponentVersion(component, args.component/'version.o', library=lib,
-                              policy=getattr(args, 'policy', 'livepatch')) as version:
+        with ComponentVersion(component, args.component/'version.o', library=lib, policy=args.policy) as version:
             (args.component/'verifier').mkdir(exist_ok=True)
             version.load(logs=args.component/'verifier', module=args.module)
+            tiers = entry_tiers(version)
+            kinds = set(tiers.values())
+            tier = None
+            if kinds and None not in kinds:
+                tier = kinds.pop() if len(kinds) == 1 else 'mixed'
             with version.bind(scope=args.scope, cgroup=args.cgroup, pid=args.pid, module=args.module) as link:
                 try:
                     link.pin(pin)
                     record = dict(id=identity, component=component['id'], scope=args.scope,
+                                  policy=args.policy, tier=tier, entry_tiers=tiers,
+                                  rollback=dict(publication=identity),
                                   pid=args.pid, cgroup=str(args.cgroup) if args.cgroup else None,
                                   pin=str(pin), library=str(lib))
                     (args.state/(identity+'.json')).write_text(json.dumps(record)+'\n')
@@ -333,10 +364,7 @@ def rollback(args):
         output(dict(rolled_back=record['id']))
 
 
-# Agent tools over the subcommands above. Each call runs one subcommand in a child process, so
-# the compiler output that `component build` inherits never reaches the protocol stream, and
-# returns the JSON value the subcommand printed. The tier is read from the load output and the
-# verifier logs, as for the command; nothing here keeps a history of publications.
+# Run each subcommand in a child so compiler output stays off the protocol stream.
 TOOLS = {
     'fetch': ('Download the release bundle to --bundle and check member sizes.',
               dict(url=('string', 'release archive URL; defaults to the v0.1.0 release')), []),
@@ -346,8 +374,9 @@ TOOLS = {
                    catalog=('string', 'catalog path; defaults to the bundle catalog'),
                    out=('string', 'new output directory'),
                    cflag=('array', 'extra clang flags')), ['target']),
-    'publish': ('Load and publish one built component for a scope; returns the publication ID for rollback.',
+    'publish': ('Publish one component. Pass the returned rollback object as the arguments to rollback.',
               dict(component=('string', 'component directory from component_build'),
+                   policy=('string', 'admission policy, defaults to livepatch'),
                    scope=('string', 'global, pid, cgroup or object'),
                    pid=('integer', 'process for scope pid'),
                    cgroup=('string', 'cgroup directory for scope cgroup or object'),
@@ -369,6 +398,8 @@ def tool_arguments(args, name, values):
     for key, value in values.items():
         if key not in TOOLS[name][1]:
             raise ValueError('unknown argument for '+name+': '+key)
+        if key == 'policy' and value not in POLICIES:
+            raise ValueError('policy must be safe or livepatch')
         if value is None:
             continue
         if key == POSITIONAL.get(name):
@@ -420,6 +451,9 @@ def mcp(args):
                               for key, (kind, text) in properties.items()},
                   required=required, additionalProperties=False))
              for name, (description, properties, required) in TOOLS.items()]
+    for tool in tools:
+        if tool['name'] == 'publish':
+            tool['inputSchema']['properties']['policy'].update(enum=POLICIES, default='livepatch')
     for line in sys.stdin:
         if not line.strip():
             continue
@@ -492,7 +526,7 @@ def parser():
     command.add_argument('--module')
     command.add_argument('--cgroup', type=Path)
     command.add_argument('--library', type=Path)
-    command.add_argument('--policy', choices=('safe', 'livepatch'), default='livepatch',
+    command.add_argument('--policy', choices=POLICIES, default='livepatch',
                          help='admission profile of the load: safe enforces the static sleepable, '
                               'lock/refcount pairing and field-write allowlist checks (verified tier only); '
                               'livepatch keeps the existing publication behavior')
