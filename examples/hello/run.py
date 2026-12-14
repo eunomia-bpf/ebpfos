@@ -32,14 +32,18 @@ def command(*arguments):
 request_ids = count(1)
 
 
-def rpc(method, **params):
+def rpc(method, *, expected_error=None, **params):
     request = dict(jsonrpc='2.0', id=next(request_ids), method=method, params=params)
     server.stdin.write(json.dumps(request)+'\n')
     server.stdin.flush()
     reply = json.loads(server.stdout.readline())
     with Path('/output/commands.jsonl').open('a') as stream:
         stream.write(json.dumps(dict(request=request, reply=reply))+'\n')
-    assert reply['id'] == request['id'] and 'error' not in reply, reply
+    assert reply['id'] == request['id'], reply
+    if expected_error is not None:
+        assert reply['error']['code'] == expected_error, reply
+        return
+    assert 'error' not in reply, reply
     return reply['result']
 
 
@@ -93,6 +97,9 @@ try:
     else:
         publication = command('publish','syscall.component','--scope','cgroup','--cgroup',str(group))
     publications = 1
+    if server:
+        # A missing value in a supplied handle must leave the publication attached.
+        rpc('tools/call', name='rollback', arguments=dict(publication=None), expected_error=-32602)
     listing = listings()
     assert len(listing) == 1 and listing[0]['id'] == publication['id']
     assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)

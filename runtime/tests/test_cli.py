@@ -117,6 +117,13 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert replies[5]['error']['code'] == -32602
     assert replies[6]['error']['code'] == -32600
 
+    # Only an omitted ID selects the latest publication.
+    invalid = [None, [], '', dict(publication=None), dict(publication=''), dict(publication=42)]
+    replies = serve(destination, *(dict(jsonrpc='2.0', id=i, method='tools/call',
+                                      params=dict(name='rollback', arguments=value))
+                                   for i, value in enumerate(invalid)))
+    assert [r['error']['code'] for r in replies] == [-32602] * len(invalid)
+
 
 def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
     from unittest.mock import MagicMock

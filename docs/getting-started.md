@@ -64,7 +64,8 @@ An older bundle without policy support rejects `safe`. On success,
 `structuredContent.result` contains the component, scope, selected PID or
 cgroup, policy and publication ID. Pass its `rollback` object unchanged as
 the arguments to `rollback`. For example, an ID of `abc` gives
-`{"publication":"abc"}`.
+`{"publication":"abc"}`. Omitting the ID selects the latest publication.
+An explicit null or empty ID is an error.
 
 `tier` reports what the kernel loaded for the entry programs, independently
 of policy. It is `verified`, `trusted`, `native`, `mixed` for different tiers,

@@ -262,9 +262,6 @@ def library(args):
     return args.library or Bundle(args.bundle).path('library')
 
 
-POLICIES = ('safe', 'livepatch')
-
-
 def entry_tiers(version):
     """Read bpf_prog_info.tier for each loaded entry while its fd is open."""
     import ctypes as C
@@ -352,7 +349,7 @@ def rollback(args):
     from runtime.link.component_version import ComponentLink
     with state_lock(args.state):
         records = sorted(args.state.glob('*.json'), key=lambda p: p.stat().st_mtime_ns)
-        if args.publication:
+        if args.publication is not None:
             records = [p for p in records if p.stem == args.publication]
         if not records:
             raise ValueError('no matching publication')
@@ -391,6 +388,7 @@ TOOLS = {
 
 
 POSITIONAL = {'component_build': 'target', 'publish': 'component', 'rollback': 'publication'}
+POLICIES = ('safe', 'livepatch')
 
 
 def tool_arguments(args, name, values):
@@ -400,6 +398,8 @@ def tool_arguments(args, name, values):
             raise ValueError('unknown argument for '+name+': '+key)
         if key == 'policy' and value not in POLICIES:
             raise ValueError('policy must be safe or livepatch')
+        if key == 'publication' and (not isinstance(value, str) or not value):
+            raise ValueError('publication must be a nonempty ID')
         if value is None:
             continue
         if key == POSITIONAL.get(name):
@@ -481,7 +481,7 @@ def mcp(args):
             reply['result'] = dict(tools=tools)
         elif method == 'tools/call':
             try:
-                reply['result'] = call_tool(args, params.get('name'), params.get('arguments') or {})
+                reply['result'] = call_tool(args, params.get('name'), params.get('arguments', {}))
             except ValueError as error:
                 reply['error'] = dict(code=-32602, message=str(error))
         else:
@@ -526,7 +526,7 @@ def parser():
     command.add_argument('--module')
     command.add_argument('--cgroup', type=Path)
     command.add_argument('--library', type=Path)
-    command.add_argument('--policy', choices=POLICIES, default='livepatch',
+    command.add_argument('--policy', choices=('safe', 'livepatch'), default='livepatch',
                          help='admission profile of the load: safe enforces the static sleepable, '
                               'lock/refcount pairing and field-write allowlist checks (verified tier only); '
                               'livepatch keeps the existing publication behavior')
