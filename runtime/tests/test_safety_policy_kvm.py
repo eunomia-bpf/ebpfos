@@ -147,12 +147,13 @@ def test_safety_policy_profiles(request, tmp_path):
 
     The safe profile must reject B1 (sleepable call outside a sleepable
     program), every B2 imbalance and the non-allowlisted B3 write, while
-    the paired controls load. Separate boots vary the granted field.
+    the paired controls load. This guest has no boot write grants.
     The livepatch profile keeps every existing verdict unchanged.
     """
     image, output, run = profile_inputs(request, 'safety-policy')
     files, includes = build_fixtures(tmp_path, run, CASES)
     safe_verdicts = run_profiles(tmp_path, image, output, files, CASES)['safe']
+    # Separate boots vary the granted field for the same tagged object.
     check_write_grants(tmp_path, image, output, files, includes, run)
     names = list(CASES)
     checks = {
