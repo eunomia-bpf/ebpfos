@@ -166,4 +166,150 @@ example : fits ⟨8, 8⟩ (-4) 4 12 = true ∧ fits ⟨0, 0⟩ (-4) 4 12 = false
 example : fits ⟨4, 12⟩ (-4) 4 12 = true ∧ fits ⟨8, 8⟩ 0 8 12 = false := by decide
 example : fits ⟨3, 12⟩ (-4) 4 12 = false ∧ fits ⟨4, 13⟩ (-4) 4 12 = false := by decide
 
+/-- A straight-line callback prefix loads one pointer from R1's context
+and adjusts it in place with signed 32-bit immediates. -/
+def displacement : Program → Int
+  | [] => 0
+  | op :: rest => (BitVec.ofNat 32 op.immediate).toInt + displacement rest
+
+local instance (op : Instruction) : Decidable (Encodable op) := by
+  unfold Encodable
+  infer_instance
+
+/-- Reject unencodable fields, including immediates that would truncate
+when written to the eight-byte instruction image. -/
+def checkPath (kernel : Resident) (entry : Entry)
+    (arg : Instruction) (adds : Program) (read : Instruction) : Bool :=
+  let reg := arg.destination
+  let d := displacement adds
+  (arg :: (adds ++ [read])).all (fun op => decide (Encodable op)) &&
+  decide (arg = ⟨0x79, reg, 1, 8 * (entry.argument : Int), 0⟩ ∧ reg < 10) &&
+  adds.all (fun op => decide (op = ⟨0x07, reg, 0, 0, op.immediate⟩)) &&
+  decide (read.source = reg ∧ read.destination < 10 ∧ read.immediate = 0) &&
+  check kernel entry ⟨d, d⟩ read
+
+/-- Register provenance from actual instruction fetches. The context
+contract supplies the words indexed by argument number. -/
+inductive Carries (code : Bytes.Memory) (args : Nat → Word) (start : Nat) :
+    Nat → Nat → Word → Prop where
+  | context {reg slot : Nat}
+      (fetch : instructionAt code start = ⟨0x79, reg, 1, 8 * (slot : Int), 0⟩) :
+      Carries code args start (start + 8) reg (args slot)
+  | add {pc reg value imm}
+      (before : Carries code args start pc reg value)
+      (fetch : instructionAt code pc = ⟨0x07, reg, 0, 0, imm⟩) :
+      Carries code args start (pc + 8) reg (value + (BitVec.ofNat 32 imm).signExtend 64)
+
+private theorem Carries.later {code args start pc reg value}
+    (path : Carries code args start pc reg value) : start < pc := by
+  induction path <;> omega
+
+/-- With the same context, entry PC and load PC, two derivations must
+agree on both the callback register and its value. -/
+theorem Carries.unique {code args start pc reg value other alternative}
+    (path : Carries code args start pc reg value)
+    (second : Carries code args start pc other alternative) :
+    reg = other ∧ value = alternative := by
+  induction path generalizing other alternative with
+  | context first =>
+    cases second with
+    | context next =>
+      have same := first.symm.trans next
+      simp only [Instruction.mk.injEq] at same
+      obtain ⟨_, rfl, _, slots, _⟩ := same
+      exact ⟨rfl, congrArg args (by omega)⟩
+    | add before _ => have := before.later; omega
+  | add before first ih =>
+    cases second with
+    | context _ => have := before.later; omega
+    | add old next =>
+      obtain ⟨rfl, rfl⟩ := ih old
+      have same := first.symm.trans next
+      simp only [Instruction.mk.injEq] at same
+      rw [same.2.2.2.2]
+      exact ⟨rfl, rfl⟩
+
+private theorem carry_adds {code args start pc reg value} {adds : Program} {read : Instruction}
+    (before : Carries code args start pc reg value)
+    (image : Image code pc (adds ++ [read]))
+    (valid : ∀ op ∈ adds ++ [read], Encodable op)
+    (shape : adds.all (fun op => decide (op = ⟨0x07, reg, 0, 0, op.immediate⟩)) = true) :
+    Carries code args start (pc + 8 * adds.length) reg
+      (value + BitVec.ofInt 64 (displacement adds)) ∧
+    instructionAt code (pc + 8 * adds.length) = read := by
+  induction adds generalizing pc value with
+  | nil =>
+    have last := fetched_instruction code pc read (valid read (by simp))
+      (image_head code pc read [] image)
+    simpa [displacement] using And.intro before last
+  | cons op rest ih =>
+    have head := fetched_instruction code pc op (valid op (by simp))
+      (image_head code pc op (rest ++ [read]) image)
+    rw [List.all_cons] at shape
+    obtain ⟨step, tail⟩ := Bool.and_eq_true_iff.mp shape
+    have next := Carries.add before (head.trans (of_decide_eq_true step))
+    have result := ih next (image_tail code pc op (rest ++ [read]) image)
+      (fun x member => valid x (List.mem_cons_of_mem _ member)) tail
+    rw [List.length_cons, Nat.mul_succ, Nat.add_comm (8 * rest.length), ← Nat.add_assoc,
+      displacement, BitVec.ofInt_add, ← BitVec.add_assoc]
+    exact result
+
+/-- For this prefix the register origin and its singleton interval are
+conclusions. No caller-supplied delta or final register fact is needed. -/
+theorem path_read {code : Bytes.Memory} {args : Nat → Word} {pc : Nat}
+    {arg read : Instruction} {adds : Program} {readable : Nat → Prop}
+    (image : Image code pc (arg :: (adds ++ [read])))
+    (ok : checkPath kernel entry arg adds read = true)
+    (extent : kernel.extent entry = some size)
+    (live : (args entry.argument).toNat + size ≤ 2^64)
+    (owned : ∀ j, j < size → readable ((args entry.argument).toNat + j)) :
+    let atLoad := pc + 8 + 8 * adds.length
+    let op := instructionAt code atLoad
+    let value := args entry.argument + BitVec.ofInt 64 (displacement adds)
+    op = read ∧ Carries code args pc atLoad op.source value ∧
+    ∃ bytes, loadWidth op.opcode = some bytes ∧
+      ∀ i, i < bytes → readable ((value + BitVec.ofInt 64 op.offset).toNat + i) := by
+  simp only [checkPath, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨⟨⟨all, first, _⟩, shape⟩, source, _, _⟩, bounds⟩ := ok
+  have valid : ∀ op ∈ arg :: (adds ++ [read]), Encodable op := by
+    simpa only [List.all_eq_true, decide_eq_true_eq] using all
+  have head := fetched_instruction code pc arg (valid arg (by simp))
+    (image_head code pc arg (adds ++ [read]) image)
+  have initial := Carries.context (args := args) (slot := entry.argument) (head.trans first)
+  obtain ⟨carried, fetched⟩ := carry_adds initial (image_tail code pc arg (adds ++ [read]) image)
+    (fun x member => valid x (List.mem_cons_of_mem _ member)) shape
+  dsimp only
+  refine ⟨fetched, ?_, ?_⟩
+  · rw [fetched, source]
+    exact carried
+  cases widthEq : loadWidth read.opcode with
+  | none => simp [check, extent, widthEq] at bounds
+  | some bytes =>
+    refine ⟨bytes, by rw [fetched, widthEq], ?_⟩
+    exact fetched_read (r := ⟨displacement adds, displacement adds⟩)
+      (pc := pc + 8 + 8 * adds.length) (memory := code) (delta := displacement adds)
+      (by rw [fetched]; exact bounds) extent (by rw [fetched, widthEq]) live owned rfl
+      (Int.le_refl _) (Int.le_refl _)
+
+section
+
+private def callback : Entry := ⟨1, 2, 1⟩
+private def layout : Resident :=
+  ⟨fun e => if e = callback then some 0 else none, fun _ _ => none, fun _ => some 12⟩
+private def sample : Instruction := ⟨0x79, 2, 1, 8, 0⟩
+private def previous : Instruction := ⟨0x61, 0, 2, -4, 0⟩
+private def advance : Instruction := ⟨0x07, 2, 0, 0, 8⟩
+
+-- Advance eight bytes, then subtract four using a signed immediate.
+example : checkPath layout callback sample [advance, {advance with immediate := 0xfffffffc}]
+    previous = true := by decide
+example : checkPath layout callback sample [] previous = false := by decide
+example : checkPath layout callback {sample with offset := 0} [advance] previous = false := by decide
+example : checkPath layout callback sample [{advance with destination := 1}] previous = false := by decide
+example : checkPath layout callback sample [advance] {previous with source := 1} = false := by decide
+example : checkPath layout callback sample [{advance with immediate := 2^32 + 8}]
+    previous = false := by decide
+
+end
+
 end Replacement.EBPFOS.SafeEntry

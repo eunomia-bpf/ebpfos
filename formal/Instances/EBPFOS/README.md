@@ -119,10 +119,20 @@ each byte of the final 64-bit effective address. `fetched_read` uses the
 decoded displacement and load width. `word_borrow` connects aligned
 four-byte reads to the existing field reader.
 
-These results assume correct resident layouts and entry binding, a live
-readable object, and sound register provenance and bounds. They cover
-the extent check only. Field permissions, relocation correctness and
-the rest of verifier admission are separate obligations.
+For straight-line callbacks, `checkPath` checks the context slot selected
+by the first load, any sequence of signed immediate additions to the
+same register, and the source register of the field load. It rejects
+instruction fields that would truncate during encoding. Given the
+relocated instruction image, `path_read` derives the register value
+from the fetched instructions and proves every loaded byte readable.
+`Carries.unique` proves that the same context and instruction addresses
+determine a unique register and value.
+
+These results assume correct resident layouts, context words and entry
+binding, plus a live readable object. Other instruction sequences still
+need independent register provenance and bounds for `fetched_read`.
+Field permissions, relocation correctness and the rest of verifier
+admission are separate obligations.
 
 ## Rules and mechanisms
 
