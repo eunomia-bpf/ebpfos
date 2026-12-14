@@ -1,0 +1,15 @@
+function,policy,published,restored,callback_loaded,callback_runs,callback_refusal
+tcp_reno_ssthresh,safe,0,,1,0,
+tcp_reno_undo_cwnd,safe,0,,1,0,
+cubictcp_recalc_ssthresh,safe,0,,0,0,safe policy: write to non-allowlisted shared field off=1252 size=4
+cubictcp_cwnd_event_tx_start,safe,0,,0,0,safe policy: write to non-allowlisted shared field off=1252 size=4
+cubictcp_init,safe,1,1,0,0,safe policy: write to non-allowlisted shared field off=1256 size=8
+tcp_reno_ssthresh,livepatch,1,1,1,0,
+tcp_reno_undo_cwnd,livepatch,1,1,1,0,
+cubictcp_recalc_ssthresh,livepatch,1,1,1,0,
+cubictcp_cwnd_event_tx_start,livepatch,1,1,1,0,
+cubictcp_init,livepatch,1,1,1,0,
+cubictcp_state,safe,1,1,0,0,safe policy: write to non-allowlisted shared field off=1272 size=4
+cubictcp_state,livepatch,1,1,1,0,
+cubictcp_acked,safe,0,,0,0,safe policy: write to non-allowlisted shared field off=1248 size=4
+cubictcp_acked,livepatch,0,,0,0,R1 invalid mem access 'untrusted_ptr_or_null_'

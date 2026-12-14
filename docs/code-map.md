@@ -85,7 +85,7 @@ than a second source of module ownership.
 | Open component versions and publish entry links; the default library uses the shared installed SDK product | [runtime/link/component_version.py](../runtime/link/component_version.py) |
 | Prepare source layout updates, including exact IR members retained in producer archives without another frontend or ABI projection; `packages.py --prepare-stream-layouts` dispatches the same compiler over retained TU/version inputs and writes their existing refresh manifests | [runtime/link/layout_update.py](../runtime/link/layout_update.py) |
 | Prepare native source imports | [runtime/native/native_imports.py](../runtime/native/native_imports.py) |
-| Build configured images through one orchestration make dependency walk; canonical queue entry records memory/CPU/stages and forwards journals explicitly. The old step-loop path delegates to this entry; its implementation is archived. | [tools/aot/tree.mk](../tools/aot/tree.mk), [pipeline_run.sh](../tools/aot/pipeline_run.sh), [tree_steps.sh](../tools/aot/tree_steps.sh), [retired loop](../archive/tools/aot/tree_steps.sh), [edit_loop.sh](../tools/aot/edit_loop.sh) |
+| Build configured images through one orchestration make dependency walk; canonical queue entry records memory/CPU/stages and forwards journals explicitly. The old step-loop path delegates to this entry; its implementation is archived. | [tools/aot/tree.mk](../tools/aot/tree.mk), [pipeline_run.sh](../tools/aot/pipeline_run.sh), [tree_steps.sh](../tools/aot/tree_steps.sh), [retired loop](../archive/experiments/edit-loop/tree_steps.sh), [edit_loop.sh](../tools/aot/edit_loop.sh) |
 | Stage stream/exit records for the one make graph, CPU counters and the common process-tree RSS/PSS sampler; append-only timing/memory evidence across restarts. | [tools/aot/step_profile.py](../tools/aot/step_profile.py) |
 | Kernel zeroing and fill paths from user space, Native against compiled | [tools/eval/correctness/widen.py](../tools/eval/correctness/widen.py) |
 | The live transaction of the measurement (every entry published through the component entry points, then restored, per export batch); retained diagnostic plans rebind target functions to the current export; optional same-image continuation reuses completed exports and preserves interrupted raw before retry. A step of the measurement command (`python3 -m tools.eval live`), reached by the recipe's live command and by the `live-in-window` tree target | [tools/eval/live_transaction.py](../tools/eval/live_transaction.py) |
@@ -151,6 +151,10 @@ Standalone verifier work is indexed by [verifier/README.md](../verifier/README.m
 [`SafeCalls.lean`](../formal/Instances/EBPFOS/SafeCalls.lean) connects resolved
 call targets and kernel permissions to the existing context and return-stack
 proofs in `Core/ContextTyping.lean`.
+
+[`SafeSleep.lean`](../formal/Instances/EBPFOS/SafeSleep.lean) derives B1
+sleepability from resident contracts and checks transitive calls against
+the caller's current context.
 
 The existing `formal/Instances/EBPFOS/Scalar.lean` also owns the bpfel eight-byte
 instruction codec and whole-source-image split/fetch proofs. The existing
@@ -958,7 +962,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Job | Module |
 |---|---|
 | Compiler driver: run an area command or import componentizer as a library. | [compiler.py](../tools/compiler.py) |
-| Component loading and shared native build tools. | [rt.py](../tools/rt.py) |
+| Component lifecycle and image launcher. | [runtime/cli.py](../runtime/cli.py) |
 
 ### tools/componentizer/abi
 
