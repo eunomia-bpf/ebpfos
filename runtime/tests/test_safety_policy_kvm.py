@@ -33,7 +33,7 @@ def test_safety_policy_profiles(request, tmp_path):
 
     The safe profile must reject B1 (sleepable call outside a sleepable
     program), every B2 imbalance and the non-allowlisted B3 write, while
-    the paired controls load. A second boot grants one shared field.
+    the paired controls load. Separate boots vary the granted field.
     The livepatch profile keeps every existing verdict unchanged.
     """
     image = request.config.getoption('--kernel-image')
@@ -140,25 +140,34 @@ def test_safety_policy_profiles(request, tmp_path):
                                                    'b3_plain_write.o')})
     launch = ('set -e\n/driver --safe /b3_allowlisted_write.o /b3_plain_write.o '
               '/other-owner.o /protocol.o > /output/safe.csv 2> /output/safe.log\n'
-              'mv /output/control-0.verifier /output/allowed.verifier\n'
+              'mv /output/control-0.verifier /output/requested.verifier\n'
               '/driver /protocol.o > /output/livepatch.csv 2> /output/livepatch.log\n')
-    guest(tmp_path/'guest', output, Path(image).resolve(), controls, launch, 'operator',
-          kernel_args='ebpfos_safe_writes=task_struct.pid', timeout_seconds=120,
-          retire_staging=True)
+    # A nonempty policy for a different member must not authorize pid.
+    for label, field in [('other-field', 'tgid'), ('operator', 'pid')]:
+        guest(tmp_path/'guest', output, Path(image).resolve(), controls, launch, label,
+              kernel_args=f'ebpfos_safe_writes=task_struct.{field}', timeout_seconds=120,
+              retire_staging=True)
+    check_operator_loads(output/'operator', '1')
+    check_operator_loads(output/'other-field', '0')
 
-    def operator(name):
-        return gzip.decompress((output/'operator'/(name+'.gz')).read_bytes()).decode()
 
-    assert operator('launch.rc').strip() == '0', operator('safe.log')
-    data = list(csv.DictReader(io.StringIO(operator('safe.csv'))))
+def check_operator_loads(directory, expected):
+    def read(name):
+        return gzip.decompress((directory/(name+'.gz')).read_bytes()).decode()
+
+    assert read('launch.rc').strip() == '0', read('safe.log')
+    data = list(csv.DictReader(io.StringIO(read('safe.csv'))))
     assert [(r['object'], r['loaded'], r['runs']) for r in data] == [
-        ('/b3_allowlisted_write.o', '1', '0'), ('/b3_plain_write.o', '0', '0'),
+        ('/b3_allowlisted_write.o', expected, '0'), ('/b3_plain_write.o', '0', '0'),
         ('/other-owner.o', '0', '0'), ('/protocol.o', '0', '0')]
-    for index in (1, 2):
-        log = operator(f'control-{index}.verifier')
+    denied = ['control-1.verifier', 'control-2.verifier']
+    if expected == '0':
+        denied.append('requested.verifier')
+    for name in denied:
+        log = read(name)
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
-    assert 'infinite loop detected' in operator('control-3.verifier')
-    live, = csv.DictReader(io.StringIO(operator('livepatch.csv')))
+    assert 'infinite loop detected' in read('control-3.verifier')
+    live, = csv.DictReader(io.StringIO(read('livepatch.csv')))
     assert live['loaded'] == '1' and live['runs'] == '0'
 
 
