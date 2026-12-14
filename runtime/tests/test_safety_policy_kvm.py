@@ -113,7 +113,8 @@ def test_write_control_metadata(tmp_path):
     from runtime.tests.test_safety_policy import toolchain_path
     from tools.aot.elf import ELF
 
-    includes = ['-I'+str(toolchain_path().parent/'uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+    includes = ['-I'+str(toolchain_path()), '-I'+str(toolchain_path().parent/'uapi'),
+                '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
     files = build_write_controls(tmp_path, includes, lambda argv: subprocess.run(argv, check=True))
     owner, walked, protocol = [{s.name: s.data for s in ELF(files[name], machine=247).sections}
