@@ -6,6 +6,14 @@ The host needs Python 3.12, LLVM 18, QEMU and access to `/dev/kvm`.
 The bundle supplies the Native and AOT kernels, compiler helpers and guest
 userspace, including Redis and PostgreSQL. No kernel build is needed.
 
+For a quick host check, activate the [development environment](../CONTRIBUTING.md#build-your-checkout)
+and run `make -f examples/Makefile -j"$(nproc)" smoke` from the repository
+root. This reads each catalog, compiles the standalone C sources for hello,
+mmap-min-addr and pg-wakeup to BPF, checks the documented commands and
+inputs for all seven examples, and runs the CLI and MCP tests. It skips
+release packaging, kernel verification and guest execution. Follow each
+example's instructions for those steps.
+
 | Example | Selected behavior |
 |---|---|
 | [hello](hello/README.md) | Change one cgroup's `getpgid(0)` result and roll it back. |

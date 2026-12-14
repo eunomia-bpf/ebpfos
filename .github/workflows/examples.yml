@@ -1,0 +1,58 @@
+name: Component examples
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /docs/
+            /examples/
+            /runtime/
+            /tests/
+            /tools/
+            /experiments/release-examples-20261201/analysis.md
+            /experiments/release-examples-fastpath-20261201/analysis.md
+            /experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md
+            /experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md
+            /experiments/usecases/uc1-specialized/redis-tcp-20261127/analysis.md
+            /experiments/usecases/pg-point-read/analysis.md
+            /experiments/case1-per-process-config/analysis.md
+            /experiments/perf/tcp-congestion-20261130/analysis.md
+      - name: Install the command and test dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -e . -r requirements-test.txt
+      - name: Compile standalone examples, read catalogs and exercise CLI and MCP
+        run: |
+          . .venv/bin/activate
+          make -f examples/Makefile -j"$(nproc)" smoke
+      - name: Check local guide and contribution links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
+        with:
+          lycheeVersion: v0.20.1
+          args: >-
+            --offline --hidden --include-fragments
+            --remap 'https://github.com/eunomia-bpf/ebpfos/blob/main/ file://${{ github.workspace }}/'
+            CONTRIBUTING.md docs/getting-started.md docs/writing-a-component.md
+            docs/scopes-and-rollback.md .github/pull_request_template.md
+            .github/ISSUE_TEMPLATE/bug_report.md examples/README.md
