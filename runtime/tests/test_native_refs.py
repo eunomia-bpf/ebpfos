@@ -18,6 +18,11 @@ INCOMPATIBLE = 'safe policy: incompatible native pointer arg#0'
 GET, PUT = 'dget_parent', 'dput'
 CASES = {
     'parent': ([], [GET, PUT], None),
+    'indirect-get': (['INDIRECT_GET'], [GET, PUT], None),
+    'indirect-put': (['INDIRECT_PUT'], [GET, PUT], None),
+    'indirect-pair': (['INDIRECT_GET', 'INDIRECT_PUT'], [GET, PUT], None),
+    'indirect-leak': (['INDIRECT_GET', 'LEAK'], [GET], LEAK),
+    'indirect-object': (['INDIRECT_PUT', 'WRONG_OBJECT'], [GET, PUT], f'dput {UNMATCHED}'),
     'inode': (['INODE'], ['igrab', 'iput'], None),
     'file': (['FILE_REF'], ['get_file', 'fput'], None),
     'two': (['TWO'], [GET, GET, PUT, PUT], None),
@@ -63,11 +68,17 @@ def test_native_ref_objects(native_refs):
                            symbols.get_symbol(rel['r_info_sym'])['st_shndx'] == elf.get_section_index('.text')
                            for rel in entry.iter_relocations()), name
             rels = elf.get_section_by_name('.rel' + section)
-            calls = [(rel['r_offset'], symbols.get_symbol(rel['r_info_sym']).name)
-                     for rel in rels.iter_relocations() if rel['r_info_type'] == 10]
-            assert [symbol for _, symbol in calls] == expected, (name, calls)
-            if name in ('parent', 'inode', 'file', 'nested-pair', 'conditional'):
-                code = elf.get_section_by_name(section).data()[calls[0][0]+8:calls[1][0]]
+            targets = [(symbols.get_symbol(rel['r_info_sym']).name, rel['r_info_type'])
+                       for rel in rels.iter_relocations()]
+            indirect = {GET: 'INDIRECT_GET' in flags, PUT: 'INDIRECT_PUT' in flags}
+            assert targets == [(fn, 1 if indirect.get(fn) else 10) for fn in expected], (name, targets)
+            # An indirect relocation identifies the symbol load, not the call.
+            code = elf.get_section_by_name(section).data()
+            calls = [(i, op) for i, op in enumerate(code[::8]) if op in (0x85, 0x8d)]
+            assert [op for _, op in calls] == [0x8d if indirect.get(fn) else 0x85
+                                               for fn in expected], (name, calls)
+            if expected == [GET, PUT] or name in ('inode', 'file'):
+                code = code[(calls[0][0]+1)*8:calls[1][0]*8]
                 assert any(op in (0x15, 0x55) and imm == 0
                            for op, _, _, imm in struct.iter_unpack('<BBhi', code)), name
 
