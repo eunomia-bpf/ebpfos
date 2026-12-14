@@ -180,6 +180,41 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     assert reply['result']['structuredContent']['result']['id'] == 'function:__x64_sys_getpgid'
 
 
+@pytest.mark.guest
+def test_incremental_hello(request, tmp_path, monkeypatch):
+    """Boot a policy-capable base and rebuild hello with no previous object in the guest."""
+    from runtime.cli import main
+
+    bundle = case_option(request, '--bundle', type=Path)
+    previous = case_option(request, '--component', type=Path)
+    library = case_option(request, '--library', type=Path)
+    image = request.config.getoption('--kernel-image')
+    if not all((bundle, previous, library, image)):
+        pytest.skip('supply --kernel-image and a matching --bundle, --component and --library')
+    out = request.config.getoption('--guest-results').resolve()
+    for name in ('syscall.c', 'run.py'):
+        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    selection = tmp_path/'syscall.component'
+    selection.mkdir()
+    (selection/'component.json').symlink_to((previous/'component.json').resolve())
+    (tmp_path/'libcomponent.so').symlink_to(library.resolve())
+    args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--kernel-image',
+            str(image.resolve()), '--out', str(out)]
+    monkeypatch.chdir(tmp_path)
+    assert main([*args, '--command', 'python3 run.py --edit 63002 --library ./libcomponent.so']) == 0
+    data = json.loads(gzip.decompress((out/'vm/stdout.gz').read_bytes()))
+    assert data['policy'] == 'safe' and data['tier'] == 'verified'
+    assert data['observations'][1]['inside'] == 63002
+    assert data['publications'] == data['rollbacks'] == 1
+    rows = [json.loads(line) for line in gzip.decompress((out/'vm/commands.jsonl.gz').read_bytes()).splitlines()]
+    publish, = [row for row in rows if row.get('argv', [])[:1] == ['publish']]
+    assert '--safe' in publish['argv']
+    publication = json.loads(publish['stdout'])
+    rollbacks = [row['request']['params']['arguments'] for row in rows
+                 if row.get('request', {}).get('params', {}).get('name') == 'rollback']
+    assert rollbacks == [publication['rollback']] == [dict(publication=data['rolled_back'])]
+
+
 def prepare(work):
     """Host preflight uses the shipped producer and installed console entry."""
     work.mkdir()

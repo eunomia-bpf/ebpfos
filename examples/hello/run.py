@@ -1,4 +1,5 @@
 
+import argparse
 import ctypes
 from itertools import count
 import json
@@ -23,9 +24,12 @@ if sys.argv[1:] == ['worker']:
     raise SystemExit(0)
 
 def command(*arguments):
+    start = time.monotonic_ns()
     result = subprocess.run(['ebpfos', *arguments], text=True, capture_output=True)
+    elapsed = time.monotonic_ns() - start
     with Path('/output/commands.jsonl').open('a') as stream:
-        stream.write(json.dumps(dict(argv=arguments,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))+'\n')
+        stream.write(json.dumps(dict(argv=arguments, rc=result.returncode, stdout=result.stdout,
+                                     stderr=result.stderr, elapsed_ns=elapsed))+'\n')
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)
 
@@ -58,14 +62,23 @@ def invoke(name, **arguments):
     return content['result']
 
 
+parser = argparse.ArgumentParser(description='Exercise one getpgid change inside a guest cgroup.')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--mcp', choices=('safe', 'livepatch'), help='publish the prepared component through MCP')
+mode.add_argument('--edit', type=int, metavar='VALUE', help='rebuild for VALUE and publish with --safe')
+parser.add_argument('--library', help='path to the matching guest component library')
+args = parser.parse_args()
+
 server = None
 component = Path('syscall.component')
 results = Path('/output')
-if sys.argv[1:2] == ['--mcp']:
-    policy = sys.argv[2]
-    if policy not in ('safe', 'livepatch'):
-        raise SystemExit('expected --mcp safe or --mcp livepatch')
-    results = results/policy
+if args.edit is not None:
+    built = command('component', 'build', 'syscall.c:__x64_sys_getpgid',
+                    '--catalog', str(component), '--btf', '/sys/kernel/btf/vmlinux',
+                    f'--cflag=-DHELLO_RESULT={args.edit}', '--out', 'edited.component')
+    component = Path(built['component'])
+if args.mcp or args.edit is not None:
+    results = results/(args.mcp or 'edit')
     results.mkdir(exist_ok=True)
     server = subprocess.Popen(['ebpfos', 'mcp'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
     rpc('initialize', protocolVersion='2025-06-18', capabilities={}, clientInfo=dict(name='hello', version='1'))
@@ -97,23 +110,29 @@ try:
     (group/'cgroup.procs').write_text(str(worker.pid))
     original = sample('original')
     assert original['inside'] >= 0 and original['outside'] >= 0
-    if server:
+    if args.mcp:
+        library = dict(library=args.library) if args.library else {}
         publication = invoke('publish', component=str(component), scope='cgroup',
-                             cgroup=str(group), policy=policy)
-        assert publication['policy'] == policy and publication['tier'] in ('verified', None), publication
-        assert publication['entry_tiers'] == {'__x64_sys_getpgid': publication['tier']}
-        assert publication['rollback'] == dict(publication=publication['id'])
+                             cgroup=str(group), policy=args.mcp, **library)
     else:
-        publication = command('publish','syscall.component','--scope','cgroup','--cgroup',str(group))
+        options = ['--safe'] if args.edit is not None else []
+        if args.library:
+            options.extend(['--library', args.library])
+        publication = command('publish', str(component), '--scope', 'cgroup', '--cgroup', str(group), *options)
     publications = 1
     if server:
+        assert publication['policy'] == (args.mcp or 'safe'), publication
+        assert publication['tier'] in ('verified', None), publication
+        assert publication['entry_tiers'] == {'__x64_sys_getpgid': publication['tier']}
+        assert publication['rollback'] == dict(publication=publication['id'])
+    if args.mcp:
         # A missing value in a supplied handle must leave the publication attached.
         rpc('tools/call', name='rollback', arguments=dict(publication=None), expected_error=-32602)
     listing = listings()
     assert len(listing) == 1 and listing[0]['id'] == publication['id']
     assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
     selected = sample('published')
-    assert selected['inside'] == 63001
+    assert selected['inside'] == (args.edit if args.edit is not None else 63001)
     assert selected['outside'] == original['outside']
     if server:
         assert all(listing[0][key] == value for key, value in publication.items())
@@ -125,7 +144,10 @@ try:
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
     assert listings() == []
-    print(json.dumps(dict(cpus=4,observations=observations,publications=1,rollbacks=1)))
+    summary = dict(cpus=4, observations=observations, publications=publications, rollbacks=rollbacks)
+    if args.edit is not None:
+        summary.update(policy=publication['policy'], tier=publication['tier'], rolled_back=rolled['rolled_back'])
+    print(json.dumps(summary))
 finally:
     if server:
         server.stdin.close()
