@@ -76,6 +76,33 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     assert 'private member of one' in capsys.readouterr().err
     assert main([*args, str(source)+':left', '--out', str(previous)]) == 1
     assert 'Use --out with a new directory' in capsys.readouterr().err
+    # A missing build input must leave the requested output available for a retry.
+    out = tmp_path/'next'
+    build = [*args, str(source)+':left', '--out', str(out)]
+    assert main(build) == 1
+    assert 'bundle has no btf asset' in capsys.readouterr().err
+    assert not out.exists()
+    btf = tmp_path/'target.btf'
+    call = dict(name='component_build', arguments=dict(target=str(source)+':left',
+                catalog=str(previous), btf=str(btf), out=str(out)))
+    reply, = serve(tmp_path, dict(jsonrpc='2.0', id=1, method='tools/call', params=call))
+    failure = reply['result']['structuredContent']
+    assert reply['result']['isError'] and failure['returncode'] == 1 and failure['result'] is None
+    assert '--btf' in failure['log'] and str(btf) in failure['log']
+    assert not out.exists()
+
+    # No default BTF is needed when the caller supplies the target file.
+    btf.touch()
+    paths = {key: key for key in ('driver', 'packager', 'codegen')}
+    (tmp_path/'manifest.json').write_text(json.dumps(dict(paths=paths)))
+    for name in paths:
+        assert main([*build, '--btf', str(btf)]) == 1
+        assert 'missing bundle member: '+name in capsys.readouterr().err
+        assert not out.exists()
+        (tmp_path/name).touch(mode=0o755)
+    assert main([*build, '--btf', str(btf), '--clang', str(tmp_path/'absent-clang')]) == 1
+    assert 'absent-clang' in capsys.readouterr().err
+    assert not out.exists()
     assert json.loads((previous/'component.json').read_text()) == rows[0]
 
 

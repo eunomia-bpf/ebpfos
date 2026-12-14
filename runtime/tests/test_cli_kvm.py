@@ -299,8 +299,11 @@ def test_saved_selection_hello(request, tmp_path, monkeypatch):
         (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
     monkeypatch.chdir(tmp_path)
     cli = ['--bundle', str(bundle.root)]
-    assert main([*cli, 'component', 'build', 'syscall.c:__x64_sys_getpgid', '--catalog', 'previous',
-                 '--btf', str(bundle.path('btf')), '--out', 'syscall.component']) == 0
+    build = [*cli, 'component', 'build', 'syscall.c:__x64_sys_getpgid', '--catalog', 'previous',
+             '--out', 'syscall.component']
+    assert main([*build, '--btf', 'missing.btf']) == 1
+    assert not Path('syscall.component').exists()
+    assert main([*build, '--btf', str(bundle.path('btf'))]) == 0
     assert json.loads(Path('syscall.component/component.json').read_text()) == json.loads(
         (selection/'component.json').read_text())
     assert main([*cli, 'vm', '--out', str(out), '--command', 'python3 run.py']) == 0

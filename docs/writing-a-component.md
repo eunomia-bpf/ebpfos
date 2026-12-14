@@ -50,6 +50,19 @@ The output directory holds the selected component description, intermediate
 compiler output, and `version.o`. Building a component does not publish it.
 Use a new output directory for another build.
 
+### Retry a failed build
+
+If the command cannot find the BTF file, a required bundle member or a
+compiler executable, correct that path and retry with the same `--out`.
+The build resolves those inputs before creating the directory. For a
+missing BTF file over MCP, read `structuredContent.log` and resend
+`component_build` with the corrected `btf` and the same `out`.
+
+If compilation has started, the directory stays in place for diagnosis.
+Use a fresh `--out` after fixing the source. A saved `component.json`
+records the selection even if compilation failed. It does not establish
+that a usable `version.o` was produced.
+
 ## Repeat an edit against the same base
 
 The first build saves the selected catalog row in `component.json`. For a
