@@ -30,11 +30,17 @@ void BPF_PROG(entry_bounds, struct sock *sk, const struct ack_sample *sample)
 {
 #if defined(TCP)
 	__u32 value = ((struct tcp_sock *)sk)->snd_cwnd;
-#elif defined(INTERIOR)
+#elif defined(INTERIOR) || defined(PREVIOUS)
 	const __u32 *member = &sample->in_flight;
 
 	asm volatile("" : "+r"(member));
-	__u32 value = container_of(member, struct ack_sample, in_flight)->pkts_acked;
+	const struct ack_sample *base = container_of(member, struct ack_sample, in_flight);
+#ifdef PREVIOUS
+	/* Same displacement as BEFORE, starting at the last member. */
+	__s32 value = base->rtt_us;
+#else
+	__u32 value = base->pkts_acked;
+#endif
 #elif defined(BEFORE)
 	__u32 value = container_of(sample, struct wrapper, sample)->prefix;
 #elif defined(AFTER)
