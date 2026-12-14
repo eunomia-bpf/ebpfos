@@ -1,11 +1,21 @@
-"""Check reporting independently of guest execution."""
+"""Check preparation and reporting without booting a guest."""
 import gzip
 import json
 import sys
 
 import pytest
+from elftools.elf.elffile import ELFFile
 
 from tools.eval import pr_latency as bench
+
+
+def test_prepare_latency_pair(tmp_path):
+    files = bench.prepare(tmp_path)
+    with files['pair.o'].open('rb') as stream:
+        pair = ELFFile(stream)
+        assert pair['e_machine'] == 'EM_BPF'
+        for entry in ('getpgid', 'getsid'):
+            assert pair.get_section_by_name('component/__x64_sys_' + entry) is not None
 
 
 def test_latency_report():
