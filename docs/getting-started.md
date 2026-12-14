@@ -37,15 +37,15 @@ Start with one small component and a test command whose result you know.
 
 ## Check what happened
 
-Use `ebpfos list` to read the installed kernel links. Keep the publication ID
-so you can pass it to `ebpfos rollback`. Read the component's load output and
-verifier logs separately: publication success alone does not establish a
-verified tier.
-
 Use the same state directory for publication, listing and rollback. New
 publications record an absolute link path even with a relative `--pins`
 directory. If an older record has a relative `pin`, run `list` and
 `rollback` from the directory where you published it.
+
+Use `ebpfos list` to read the installed kernel links. Keep the publication ID
+so you can pass it to `ebpfos rollback`. Read the component's load output and
+verifier logs separately: publication success alone does not establish a
+verified tier.
 
 ## Drive the commands from an agent
 
