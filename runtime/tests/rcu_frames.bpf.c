@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Load-only controls. The total RCU depth is balanced at program exit. */
+/* Load-only RCU ownership controls. */
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>
 
@@ -44,7 +44,8 @@ SEC("syscall") int rcu_entry(void *ctx)
 {
 	int result;
 
-#ifndef LEAVE
+	/* The loop may skip its callback. Keep the caller balanced on that path. */
+#if !defined(LEAVE) || defined(CALLBACK)
 	bpf_rcu_read_lock();
 #endif
 #ifdef NESTED
