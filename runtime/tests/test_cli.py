@@ -71,20 +71,21 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
     (tmp_path/'manifest.json').write_text('{"paths": {}}')
     source = tmp_path/'edit.c'
     source.touch()
-    args = ['--bundle', str(tmp_path), 'component', 'build', '--catalog', str(previous)]
-    assert main([*args, str(source)+':right']) == 1
-    assert 'private member of one' in capsys.readouterr().err
-    assert main([*args, str(source)+':left', '--out', str(previous)]) == 1
+    args = ['--bundle', str(tmp_path), 'component', 'build']
+    # Reading past the first row of partial would fail. Path errors should
+    # surface before the build scans the catalog for a unique match.
+    target = [*args, str(source)+':left', '--catalog', str(partial)]
+    assert main([*target, '--out', str(previous)]) == 1
     assert 'Use --out with a new directory' in capsys.readouterr().err
     # A missing build input must leave the requested output available for a retry.
     out = tmp_path/'next'
-    build = [*args, str(source)+':left', '--out', str(out)]
+    build = [*target, '--out', str(out)]
     assert main(build) == 1
     assert 'bundle has no btf asset' in capsys.readouterr().err
     assert not out.exists()
     btf = tmp_path/'target.btf'
     call = dict(name='component_build', arguments=dict(target=str(source)+':left',
-                catalog=str(previous), btf=str(btf), out=str(out)))
+                catalog=str(partial), btf=str(btf), out=str(out)))
     reply, = serve(tmp_path, dict(jsonrpc='2.0', id=1, method='tools/call', params=call))
     failure = reply['result']['structuredContent']
     assert reply['result']['isError'] and failure['returncode'] == 1 and failure['result'] is None
@@ -102,6 +103,12 @@ def test_catalog_streaming_keeps_whole_components(tmp_path, capsys):
         (tmp_path/name).touch(mode=0o755)
     assert main([*build, '--btf', str(btf), '--clang', str(tmp_path/'absent-clang')]) == 1
     assert 'absent-clang' in capsys.readouterr().err
+    assert not out.exists()
+    # With all paths available, selection still diagnoses a private member.
+    tool = str(tmp_path/'driver')
+    assert main([*args, str(source)+':right', '--catalog', str(previous), '--btf', str(btf),
+                 '--clang', tool, '--opt', tool, '--out', str(out)]) == 1
+    assert 'private member of one' in capsys.readouterr().err
     assert not out.exists()
     assert json.loads((previous/'component.json').read_text()) == rows[0]
 

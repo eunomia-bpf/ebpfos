@@ -237,6 +237,19 @@ def build(args):
         raise ValueError('expected an existing file.c:function')
     bundle = Bundle(args.bundle)
     catalog = args.catalog or bundle.path('catalog')
+    # A full image catalog can take longer to scan than the build itself.
+    # Resolve paths first, but only create the output after selecting a row.
+    destination = (args.out or Path(Path(source).stem+'.component')).resolve()
+    if destination.exists():
+        raise ValueError(f'output already exists: {destination}. Use --out with a new directory')
+    btf = args.btf or bundle.path('btf')
+    if args.btf and not btf.is_file():
+        raise ValueError(f'--btf needs a target kernel BTF file: {btf}')
+    driver = build_tool(bundle.path('driver'))
+    packager = build_tool(bundle.path('packager'))
+    codegen = build_tool(bundle.path('codegen'))
+    clang, opt = build_tool(args.clang), build_tool(args.opt)
+
     component, matches, holders = None, 0, []
     for row in catalog_rows(catalog):
         if function in row['members'] and function not in row['entry_points']:
@@ -253,19 +266,7 @@ def build(args):
         raise ValueError('function selects '+str(matches)+' components; select --component')
     if function not in component['members']:
         raise ValueError('function is outside the selected component')
-    destination = (args.out or Path(Path(source).stem+'.component')).resolve()
-    if destination.exists():
-        raise ValueError(f'output already exists: {destination}. Use --out with a new directory')
 
-    # Resolve the selected inputs before claiming the output name. A corrected
-    # path can then be retried without touching any earlier build.
-    btf = args.btf or bundle.path('btf')
-    if args.btf and not btf.is_file():
-        raise ValueError(f'--btf needs a target kernel BTF file: {btf}')
-    driver = build_tool(bundle.path('driver'))
-    packager = build_tool(bundle.path('packager'))
-    codegen = build_tool(bundle.path('codegen'))
-    clang, opt = build_tool(args.clang), build_tool(args.opt)
     destination.mkdir()
     (destination/'component.json').write_text(json.dumps(component, indent=2)+'\n')
     ir = destination/'source.bc'
