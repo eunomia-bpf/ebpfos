@@ -48,15 +48,32 @@ def test_mcp_hello(request, tmp_path, monkeypatch):
     legacy = case_option(request, '--legacy', flag=True)
     policies = ['livepatch'] if legacy else ['safe', 'livepatch']
     # Keep the same component active for another cgroup throughout the example.
-    launch += """mkdir /sys/fs/cgroup/hello
+    launch += """publication_id() {
+    python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["id"])' "$1"
+}
+mkdir /sys/fs/cgroup/hello
 ebpfos publish syscall.component --scope cgroup --cgroup /sys/fs/cgroup/hello > /output/peer.json
-peer=$(python3 -c 'import json; print(json.load(open("/output/peer.json"))["id"])')
+peer=$(publication_id /output/peer.json)
 ebpfos list --publication "$peer" > /output/before.json
 """
     for policy in policies:
         launch += f'python3 run.py --mcp {policy} > /output/{policy}.json 2> /output/{policy}.err\n'
+    # Use the older receipt in a fresh session, then retry it with a live successor.
     launch += """ebpfos list > /output/after.json
-ebpfos rollback "$peer" > /output/cleanup.json
+mkdir /sys/fs/cgroup/newer
+ebpfos publish syscall.component --scope cgroup --cgroup /sys/fs/cgroup/newer > /output/newer.json
+newer=$(publication_id /output/newer.json)
+ebpfos list --publication "$newer" > /output/active.json
+python3 - <<'PY' > /output/requests.jsonl
+import json
+handle = json.load(open('/output/peer.json'))['rollback']
+for seq in (1, 2):
+    print(json.dumps(dict(jsonrpc='2.0', id=seq, method='tools/call',
+                          params=dict(name='rollback', arguments=handle))))
+PY
+ebpfos mcp < /output/requests.jsonl > /output/replies.jsonl
+ebpfos list > /output/surviving.json
+ebpfos rollback "$newer" > /output/cleanup.json
 ebpfos list > /output/remaining.json
 """
     if legacy:
@@ -83,13 +100,26 @@ ebpfos list > /output/remaining.json
         assert data == json.loads(read(policy+'/scopes.json'))
         assert data['publications'] == data['rollbacks'] == 1
         assert data['observations'][1]['inside'] == 63001
+
+    def check_survivor(receipt, initial, final):
+        before, = json.loads(read(initial))
+        after, = json.loads(read(final))
+        assert before['id'] == after['id'] == receipt['id']
+        assert after['kernel']['program_id'] == before['kernel']['program_id']
+        assert not after['kernel']['detached']
+
     peer = json.loads(read('peer.json'))
-    before, = json.loads(read('before.json'))
-    after, = json.loads(read('after.json'))
-    assert before['id'] == after['id'] == peer['id']
-    assert after['kernel']['program_id'] == before['kernel']['program_id']
-    assert not after['kernel']['detached']
-    assert json.loads(read('cleanup.json')) == dict(rolled_back=peer['id'])
+    check_survivor(peer, 'before.json', 'after.json')
+    first, retry = map(json.loads, read('replies.jsonl').splitlines())
+    assert (first['id'], retry['id']) == (1, 2)
+    assert not first['result']['isError']
+    assert first['result']['structuredContent']['result'] == dict(rolled_back=peer['id'])
+    rejection = retry['result']
+    assert rejection['isError'] and rejection['structuredContent']['result'] is None
+    assert 'no matching publication' in rejection['structuredContent']['log']
+    newer = json.loads(read('newer.json'))
+    check_survivor(newer, 'active.json', 'surviving.json')
+    assert json.loads(read('cleanup.json')) == dict(rolled_back=newer['id'])
     assert json.loads(read('remaining.json')) == []
     lookups = [row['request']['params']['arguments'] for row in rows
                if row['request']['params'].get('name') == 'list']
