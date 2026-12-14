@@ -46,7 +46,7 @@ jobs:
         with:
           submodules: false
           # Keep the archived reporters, example links and host fixtures.
-          # The rest of these two directories contains historical run data.
+          # Some historical result directories also end in .c.
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -56,6 +56,7 @@ jobs:
             /experiments/**/analysis.md
             /experiments/**/config.json
             /experiments/**/*.c
+            !/experiments/**/*.c/
             /experiments/**/*.ll
             /experiments/**/*.py
       - name: Fetch the pinned kernel source
