@@ -2,6 +2,7 @@
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import tarfile
 
@@ -176,11 +177,13 @@ def test_publish_image_dry_run_checks_the_plan_on_the_host(tmp_path, capsys):
 
 def serve(bundle, *requests):
     import select, subprocess, sys
-    command = [sys.executable, '-c', 'import sys\nfrom runtime.cli import main\nsys.exit(main())',
-               '--bundle', str(bundle), 'mcp', '--state', str(bundle.parent/'state')]
+    installed = os.environ.get('EBPFOS_TEST_CLI')
+    command = [installed] if installed else [
+        sys.executable, '-c', 'import sys\nfrom runtime.cli import main\nsys.exit(main())']
+    command += ['--bundle', str(bundle), 'mcp', '--state', str(bundle.parent/'state')]
     replies = []
     with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
-                          cwd=Path(__file__).resolve().parents[2]) as server:
+                          cwd=bundle.parent if installed else Path(__file__).resolve().parents[2]) as server:
         for request in requests:
             line = request if isinstance(request, str) else json.dumps(request)
             server.stdin.write(line+'\n')
