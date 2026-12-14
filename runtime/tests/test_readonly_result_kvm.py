@@ -188,6 +188,36 @@ def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline
                 assert message in log,(i,log[-3000:])
 
 
+def _check_result_tags(obj, group, case):
+    """Check the function and span of every emitted byte result before loading."""
+    if group == 'readonly_result':
+        sizes = {3: (64,), 7: (0,), 8: (4, 8), 9: (), 10: ()}.get(case, (4,))
+        expected = [('get_bytes', f'ret:ro_mem:{size}') for size in sizes]
+    elif group == 'readonly_native':
+        # The forwarded slice skips ten bytes of the 17-byte native array.
+        tag = {4: 'ret:ro_mem:18', 5: 'ret:ro_kernel_mem:2048', 6: 'ret:ro_mem:4',
+               7: 'ret:ro_kernel_mem:16', 8: 'ret:ro_kernel_mem:1',
+               9: 'ret:ro_mem:17'}.get(case, 'ret:ro_kernel_mem:17')
+        expected = [('native_bytes', tag),
+                    ('forward_bytes', 'ret:ro_kernel_mem:7' if case == 1 else tag)]
+    else:
+        assert group == 'readonly_chain'
+        span = {1: 3, 4: 5}.get(case, 4)
+        expected = [('leaf', 'ret:ro_mem:4'), ('borrow', 'ret:ro_mem:4'),
+                    ('middle', f'ret:ro_mem:{span}'), ('outer', f'ret:ro_mem:{span}')]
+
+    types = btf_types(obj)
+    actual = []
+    for tag in types.values():
+        if tag['kind'] != 17 or not tag['name'].startswith('ret:'):
+            continue
+        target = types[tag['target']]
+        # A function declaration has component index -1. Keep duplicate tags.
+        assert target['kind'] == 12 and tag['payload'] == b'\xff' * 4, (obj.name, tag)
+        actual.append((target['name'], tag['name']))
+    assert sorted(actual) == sorted(expected), (obj.name, actual, expected)
+
+
 @pytest.mark.guest
 def test_readonly_admission(request, tmp_path):
     """Compare both policies on identical objects without executing a program."""
@@ -234,9 +264,7 @@ def test_readonly_admission(request, tmp_path):
             run(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}',
                  *includes, '-emit-llvm', '-c', source, '-o', bc])
             run([generator, bc, '-o', obj])
-            tags = [t['name'] for t in btf_types(obj).values()
-                    if t['kind'] == 17 and t['name'].startswith(('ret:ro_mem:', 'ret:ro_kernel_mem:'))]
-            assert bool(tags) == (group != 'readonly_result' or case not in (9, 10)), (name, tags)
+            _check_result_tags(obj, group, case)
             files[obj.name] = obj
             expected[name] = reasons
 
@@ -252,7 +280,11 @@ def test_readonly_admission(request, tmp_path):
                     assert row['loaded'] == '1' and row['error'] == '0', detail
                 else:
                     assert row['loaded'] == '0' and int(row['error']) == -errno.EACCES, detail
-                    assert reason in log, detail
+                    assert any(line.endswith(reason) for line in log.splitlines()), detail
+                if policy == 'safe' and name == 'readonly_chain-case-1':
+                    assert 'rdonly_mem(sz=4,imm=1)' in log and 'rdonly_mem(sz=3)' in log, detail
+                if policy == 'safe' and name == 'readonly_native-case-1':
+                    assert 'rdonly_mem(sz=17,imm=10)' in log, detail
                 # The untagged control retains the actual map pointer in the caller.
                 if policy == 'safe' and name == 'readonly_result-case-10':
                     assert 'in caller context' in log and '.data,' in log, detail
