@@ -266,22 +266,36 @@ def build(args):
     codegen = build_tool(bundle.path('codegen'))
     clang, opt = build_tool(args.clang), build_tool(args.opt)
 
-    component, matches, holders = None, 0, []
+    component, matches, entries, holders = None, 0, [], []
     for row in catalog_rows(catalog):
-        if function in row['members'] and function not in row['entry_points']:
+        entry = function in row['entry_points']
+        if entry and len(entries) < 5:
+            entries.append(row['id'])
+        if not entry and len(holders) < 5 and function in row['members']:
             holders.append(row['id'])
-        selected = row['id'] == args.component if args.component else function in row['entry_points']
+        selected = row['id'] == args.component if args.component else entry
         if selected:
             component, matches = row, matches+1
             if args.component:
                 break
-    if not matches and holders and not args.component:
-        raise ValueError(function+' has no entry of its own in the image; it is a private member of '
-                         +', '.join(holders[:5])+'; publish a version of one of them (--component)')
-    if matches != 1:
-        raise ValueError('function selects '+str(matches)+' components; select --component')
+    if not matches:
+        if args.component:
+            message = f'component {args.component} not found in {catalog}'
+            candidates = entries or holders
+            if len(candidates) == 1:
+                message += f'. For {function} try --component {candidates[0]}'
+            elif candidates:
+                message += f'. For {function} choose one with --component: '+', '.join(candidates)
+            raise ValueError(message)
+        if holders:
+            raise ValueError(f'{function} is a private member of '+', '.join(holders)
+                             +'. Select its owner with --component')
+        raise ValueError(f'{function} not found in {catalog}. Check the function name and --catalog')
+    if matches > 1:
+        raise ValueError(f'{function} selects {matches} components. Choose one with --component: '
+                         +', '.join(entries))
     if function not in component['members']:
-        raise ValueError('function is outside the selected component')
+        raise ValueError(f"{function} is outside the selected component {component['id']} in {catalog}")
 
     try:
         destination.mkdir()

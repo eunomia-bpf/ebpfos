@@ -86,6 +86,8 @@ LIBRARY=$(python3 -m tools.toolchain libcomponent.so)
 
 The guest builds the example in a temporary directory using the running
 kernel's BTF. A previous host build can stay in place.
+To check the entry and component ID before booting, run
+`ebpfos list --catalog examples/hello/catalog.json --summary`.
 
 ```sh
 OUT=$(mktemp -d)
