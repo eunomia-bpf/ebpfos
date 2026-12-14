@@ -53,6 +53,10 @@ def _library(path=None):
     if policy is not None:
         policy.argtypes = [pointer, C.c_int]
         policy.restype = C.c_int
+    report = getattr(lib, 'rt_component_version_boundary_report', None)
+    if report is not None:
+        report.argtypes = [pointer]
+        report.restype = C.c_char_p
     for name in ('pin', 'unpin'):
         function = getattr(lib, 'rt_component_version_'+name)
         function.argtypes = [pointer, C.c_char_p]
@@ -94,13 +98,11 @@ def _library(path=None):
     lib.rt_component_version_link.restype = C.c_int
     lib.rt_component_version_bind_cgroup.argtypes = [pointer, C.c_char_p]
     lib.rt_component_version_bind_cgroup.restype = C.c_int
-    lib.rt_component_version_bind_process.argtypes = [pointer, C.c_uint64]
-    lib.rt_component_version_bind_process.restype = C.c_int
     lib.rt_component_version_update.argtypes = [pointer, C.c_int, pointer]
     lib.rt_component_version_update.restype = C.c_int
-    # Existing libraries keep their ordinary operations. Epoch operations
-    # require these additive symbols; old libraries omit epoch listing fields.
+    # Older libraries can inspect objects without process or epoch support.
     for name, arguments in {
+        'rt_component_version_bind_process': [pointer, C.c_uint64],
         'rt_component_version_link_epoch': [pointer, C.c_char_p],
         'rt_component_version_update_epoch': [pointer, C.c_int, pointer, C.c_int, C.c_int],
         'rt_component_link_epoch_info': [C.c_int, u32, u32, u32],
@@ -400,6 +402,8 @@ class ComponentVersion:
                 setter = getattr(self.lib, 'rt_component_version_set_policy', None)
                 if setter is None:
                     raise ValueError('component library predates the safety-policy profiles')
+                if not hasattr(self.lib, 'rt_component_version_boundary_report'):
+                    raise ValueError('component library predates safe call boundary enforcement')
                 _check(setter(self.handle, 1))
             for binding in component.get('entry_bindings', []):
                 target = self.lib.rt_component_version_add_target
@@ -447,7 +451,12 @@ class ComponentVersion:
         if previous is not None:
             sharing = self.lib.rt_component_version_reuse_side_fields
             _check(sharing(self._open(), previous._open()))
-        _check(self.lib.rt_component_version_load(self._open(), _text(logs), _text(module)))
+        result = self.lib.rt_component_version_load(self._open(), _text(logs), _text(module))
+        if result == -errno.EACCES and hasattr(self.lib, 'rt_component_version_boundary_report'):
+            report = self.lib.rt_component_version_boundary_report(self.handle)
+            if report:
+                raise PermissionError(errno.EACCES, report.decode(errors='replace').rstrip())
+        _check(result)
         return self
 
     def pin(self, path):
@@ -530,10 +539,15 @@ class ComponentVersion:
         return ComponentLink(_check(function(self._open(), _text(module))), self.lib)
 
     def bind(self, *, scope='global', module=None, cgroup=None, pid=None, epoch=False, state_families=(), context_contract=None):
+        if epoch and scope in ('pid', 'object', 'cgroup'):
+            raise OSError(errno.EOPNOTSUPP, 'epoch binding requires global scope')
         if scope == 'pid':
             if pid is None or pid <= 0:
                 raise ValueError('a positive pid is required')
-            return ComponentRuleLink(_check(self.lib.rt_component_version_bind_process(self._open(), pid)), self.lib)
+            bind_process = getattr(self.lib, 'rt_component_version_bind_process', None)
+            if bind_process is None:
+                raise OSError(errno.EOPNOTSUPP, 'component library lacks process binding')
+            return ComponentRuleLink(_check(bind_process(self._open(), pid)), self.lib)
         if scope == 'object':
             link_type = ComponentRuleLink if cgroup is not None else ComponentLink
             return link_type(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)

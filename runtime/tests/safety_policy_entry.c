@@ -2,7 +2,7 @@
 /* Safety-policy profile fixtures: B1 sleepable calls, B2 lock pairing and
  * B3 allowlisted field writes, loaded under both admission profiles.
  */
-#include <linux/types.h>
+#include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 
 /* Real vmlinux functions, none registered as a kfunc: the component program
@@ -39,14 +39,19 @@ SEC("syscall") int policy_b1_sleep(void *ctx)
 {
  return schedule_timeout(1) < 0;
 }
-#elif CASE == 2
+#elif CASE == 2 || CASE == 56
 /* B2 cases run as sleepable syscall programs: console_lock is a
  * mutex (fn:sleepable), so B1 admits it only in a sleepable
  * program, and B2's pairing checks are what the cases exercise. */
 SEC("syscall") int policy_b2_pair(void *ctx)
 {
- console_lock();
- console_unlock();
+ typeof(&console_lock) lock = console_lock;
+ typeof(&console_unlock) unlock = console_unlock;
+#if CASE == 56
+ asm volatile("" : "+r"(lock), "+r"(unlock));
+#endif
+ lock();
+ unlock();
  return 0;
 }
 #elif CASE == 3
@@ -211,6 +216,50 @@ __attribute__((btf_decl_tag("component.write/init_task/tgid")))
 SEC("kprobe/finish_task_switch") int policy_b3_other(void *ctx)
 {
  WRITE_TASK_PID(bpf_get_current_task_btf());
+ return 0;
+}
+#elif CASE == 50 || CASE == 52
+extern unsigned int get_random_u32(void) __ksym;
+SEC("kprobe/finish_task_switch") int policy_external(void *ctx)
+{
+ typeof(&get_random_u32) target = get_random_u32;
+#if CASE == 52
+ asm volatile("" : "+r"(target));
+#endif
+ return target();
+}
+#elif CASE == 53 || CASE == 54
+/* Same resident provider and arguments, different program permission. */
+extern long copy_from_kernel_nofault(void *, const void *, unsigned long) __ksym;
+#if CASE == 53
+SEC("syscall")
+#else
+SEC("kprobe/finish_task_switch")
+#endif
+int policy_provider(void *ctx)
+{
+ __u64 value = 0;
+ typeof(&copy_from_kernel_nofault) copy = copy_from_kernel_nofault;
+ asm volatile("" : "+r"(copy));
+ return copy(&value, 0, sizeof(value)) ? 0 : (int)value;
+}
+#elif CASE == 55
+SEC("kprobe/finish_task_switch") int policy_indirect_sleep(void *ctx)
+{
+ typeof(&schedule_timeout) target = schedule_timeout;
+ asm volatile("" : "+r"(target));
+ return target(1) < 0;
+}
+#elif CASE == 51
+struct {
+ __uint(type, BPF_MAP_TYPE_PROG_ARRAY);
+ __uint(max_entries, 1);
+ __type(key, __u32);
+ __type(value, __u32);
+} targets SEC(".maps");
+SEC("kprobe/finish_task_switch") int policy_tail(void *ctx)
+{
+ bpf_tail_call(ctx, &targets, 0);
  return 0;
 }
 #else

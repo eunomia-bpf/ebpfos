@@ -784,6 +784,27 @@ imports the three runtime builder modules with their guest cases deselected.
 Their journals now reuse `run_logged` with the original schema and failure
 ordering. No new item or compiler/guest execution is involved.
 
+## Safe call boundary
+
+Run the same proof build as [formal CI](../.github/workflows/formal.yml)
+from the repository root.
+
+```sh
+(cd formal && lake build --wfail)
+```
+
+[`SafeCalls.lean`](../formal/Instances/EBPFOS/SafeCalls.lean) checks a
+two-function program whose context check succeeds. Keeping the program
+fixed, the boundary admits the call exactly when its local callee is
+`verified`. Other examples cover a hidden blocking effect, a denied
+registration despite a matching primitive name, and the native ABI
+requirement for indirect calls.
+
+The [proof premises](../formal/Instances/EBPFOS/README.md#static-premises-and-their-checks)
+include complete resolution of the call targets. To check what a particular
+kernel actually accepts, run the guest tests against that kernel and keep
+the verifier log with the image revision.
+
 ## Component latency comparison
 
 Run the same diagnostic twice on the same host with matching guest settings.
@@ -817,7 +838,7 @@ or changing either directory.
 python3 -m tools.eval.pr_latency --replay "$NEW" --baseline "$BASE"
 ```
 
-The default headings match the PR template. When comparing two revisions
+With a baseline, the default headings match the PR template. When comparing two revisions
 on the same branch, add `--labels parent candidate` to the comparison.
 This changes only the column names and their references in the report.
 Pass the same labels on replay to reproduce the named table. For example,
@@ -829,7 +850,17 @@ python3 -m tools.eval.pr_latency --replay "$NEW" --baseline "$BASE" --labels par
 Both live and replay comparisons read `run.json` and the compressed guest
 files in `latency/`. They recompute medians from the recorded rounds and
 warmups, ignoring cached summaries. The guest settings and CPU must match.
-Omit `--baseline` to report one retained run.
+Omit `--baseline` to see a single `Recorded run` column. For example, to
+inspect the candidate alone, run
+
+```sh
+python3 -m tools.eval.pr_latency --replay "$NEW"
+```
+
+The report includes the guest CPU and recorded sampling settings. Each
+column keeps its own benchmark source revision separate from the kernel
+and library build revisions. Older runs can omit settings. Replay never
+fills them in from the current checkout.
 
 Copy `benchmark.md` into the PR. Positive deltas mean slower. The guest
 pins its thread to vCPU 0, alternates the two load orders, and records two
