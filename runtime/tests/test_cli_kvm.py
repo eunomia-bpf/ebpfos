@@ -252,7 +252,7 @@ finally:
 
 
 @pytest.mark.guest
-def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
+def test_current_cli_in_release_guest(request, tmp_path, monkeypatch, capsys):
     """Use the host command and ELF reader with the guest's bundled compiler."""
     from runtime.cli import main
 
@@ -265,8 +265,10 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     if image:
         args.extend(['--kernel-image', str(image.resolve())])
     # This source needs the compiler's bundled stdbool.h even in the minimal guest.
-    for name in ('component.c', 'catalog.json'):
-        (tmp_path/name).symlink_to(ROOT/'examples/pg-wakeup'/name)
+    example = ROOT/'examples/pg-wakeup'
+    (tmp_path/'component.c').symlink_to(example/'component.c')
+    assert main(['list', '--catalog', str(example/'catalog.json'), '--limit', '1']) == 0
+    (tmp_path/'catalog.json').write_text(capsys.readouterr().out)
     monkeypatch.chdir(tmp_path)
     entry = 'ttwu_queue_wakelist'
     component = 'function:'+entry
@@ -290,7 +292,7 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     failure = blank['result']['structuredContent']
     assert blank['result']['isError'] and failure['result'] is None and '--component' in failure['log']
     assert reply['result']['structuredContent']['result']['id'] == component
-    assert page['result']['structuredContent']['result'] == json.loads(Path('catalog.json').read_text())['components']
+    assert page['result']['structuredContent']['result'] == json.loads((example/'catalog.json').read_text())['components']
 
 
 @pytest.mark.guest

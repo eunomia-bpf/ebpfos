@@ -308,6 +308,15 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
     assert [r['error']['code'] for r in pages[:-2]] == [-32602] * (len(options) - 2)
     assert pages[-2]['result']['structuredContent']['result'] == [rows[2]]
     assert pages[-1]['result']['structuredContent']['result'] == [dict(id='c', entry_points=['f', 'g'])]
+    saved = [tmp_path/'page.json.gz', tmp_path/'summary.json.gz']
+    for path, reply in zip(saved, pages[-2:]):
+        page = reply['result']['structuredContent']['result']
+        path.write_bytes(gzip.compress(json.dumps(page).encode()))
+    full, summary = serve(destination, *(dict(jsonrpc='2.0', id=i, method='tools/call',
+                         params=dict(name='list', arguments=dict(catalog=str(path), entry='g')))
+                         for i, path in enumerate(saved)))
+    assert full['result']['structuredContent']['result'] == [rows[2]]
+    assert summary['result']['isError'] and '--summary' in summary['result']['structuredContent']['log']
 
     # Only an omitted ID selects the latest publication.
     invalid = [None, [], '', dict(publication=None), dict(publication=''), dict(publication=42)]

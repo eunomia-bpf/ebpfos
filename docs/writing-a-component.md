@@ -28,6 +28,20 @@ same catalog. This lets the build stop at that ID. Without a limit, `list`
 returns all matching rows. These options apply only to catalogs, including
 saved build directories.
 
+To avoid scanning the same catalog again for the first build, save the
+full rows from a successful query against the target kernel. Choose the
+component ID explicitly from the saved page.
+
+```sh
+ebpfos list --catalog catalog.json.gz --entry kernel_function --limit 2 > matches.json
+ebpfos list --catalog matches.json --summary
+ebpfos component build change.c:kernel_function --catalog matches.json --component COMPONENT_ID
+```
+
+For MCP, save the `structuredContent.result` array from `list` and pass
+the file path as `catalog` to `component_build`. Omit `--summary` (MCP
+`summary`) when saving the page because summaries omit component members.
+
 Use an entry listed in that catalog. Preserve its C prototype and the
 contracts of functions and storage it shares with the rest of the kernel.
 A renamed function or a guessed address does not establish compatibility.
