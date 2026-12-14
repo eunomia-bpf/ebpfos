@@ -41,7 +41,8 @@ SEC("syscall") int joined(void *ctx)
 	unsigned long address = (unsigned long)&cpu_number + offset;
 #ifdef DELAYED_GUARD
 	/* A separate source access can precede the address test. */
-	(void)request[1];
+	if (request[1] < 0)
+		return -1;
 #endif
 #ifdef INTEGER_GUARD
 	if (!address)
