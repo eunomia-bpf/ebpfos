@@ -11,7 +11,7 @@ int main(int argc, char **argv)
 {
  if (argc != 4) return 2;
  bool load_only = !std::strcmp(argv[3], "unchecked") || !std::strcmp(argv[3], "bounded");
- bool shifted = !std::strcmp(argv[3], "shifted");
+ bool shifted = !std::strcmp(argv[3], "shifted") || !std::strcmp(argv[3], "extended");
  bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined");
  unsigned errors = 0;
  std::puts("route,load_rc,comparisons,failures,null_returns");

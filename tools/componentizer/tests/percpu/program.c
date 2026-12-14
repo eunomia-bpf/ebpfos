@@ -19,11 +19,20 @@ SEC("syscall") int joined(void *ctx)
 	cpu &= 3;
 #endif
 #ifdef SHIFTED_INDEX
+#ifdef EXTEND_JOIN
+	/* Code motion can put the sign extension after the bitmap join. */
+	if (request[1])
+		index = cpu & 7;
+	else
+		index = 7;
+	index = (long)((unsigned long)index << 32) >> 32;
+#else
 	/* A bounded, sign-extended index on one edge, a constant on the other. */
 	if (request[1])
 		index = (long)((unsigned long)(cpu & 7) << 32) >> 32;
 	else
 		index = 7;
+#endif
 #else
 	if (request[1])
 		index = (long)cpu;
