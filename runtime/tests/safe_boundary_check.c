@@ -39,8 +39,32 @@ static void calls(const char *path)
  btf__free(types);
 }
 
+/* Exercise the native load entry directly, without publisher metadata.
+ * Only the safety flag changes between the two loads. Neither fd is bound. */
+static void native_policy(void)
+{
+ struct btf *base = btf__load_vmlinux_btf();
+ assert(base && !libbpf_get_error(base));
+ int target = btf__find_by_name_kind(base,"__x64_sys_getpgid",BTF_KIND_FUNC);
+ assert(target > 0);
+ btf__free(base);
+ union bpf_attr attr = {.prog_type=BPF_PROG_TYPE_NATIVE,.expected_attach_type=BPF_TRACE_ENTRY,
+                        .attach_btf_id=target};
+ int fd = syscall(SYS_bpf,BPF_PROG_LOAD,&attr,sizeof(attr));
+ uint32_t id, type, tier;
+ assert(fd >= 0 && !rt_component_program_info_with_tier(fd,&id,&type,&tier));
+ assert(type == BPF_PROG_TYPE_NATIVE && tier == BPF_PROG_TIER_NATIVE);
+ close(fd);
+ attr.prog_flags = BPF_F_SAFETY_POLICY;
+ fd = syscall(SYS_bpf,BPF_PROG_LOAD,&attr,sizeof(attr));
+ int error = fd < 0 ? -errno : 0;
+ if (fd >= 0) close(fd);
+ printf("livepatch=native safe=%d\n",error);
+}
+
 int main(int argc, char **argv)
 {
+ if (argc == 2 && !strcmp(argv[1],"--native")) { native_policy();return 0; }
  if (argc == 2) { calls(argv[1]);return 0; }
  assert(argc == 5 || argc == 6);
  const char *names[] = {"__x64_sys_getpgid","__x64_sys_getsid","nested","check_sid"};

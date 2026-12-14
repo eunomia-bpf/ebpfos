@@ -99,7 +99,7 @@ def test_safe_component_boundary(request, tmp_path):
         files[obj.name] = obj
         if variant in cli_cases:
             files[variant+'/component.json'] = catalog
-    launch = 'set -e\n'
+    launch = 'set -e\n/boundary --native > /output/native-policy 2> /output/native-policy.err\n'
     for name, args, variant in [('missing', 'safe 2', 'nested'), ('native', 'livepatch 3', 'unaudited'),
                                 ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
                                 ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper'),
@@ -126,6 +126,7 @@ echo "$rc" > /output/{case}.rc
     def read(name):
         return gzip.decompress((output/'calls'/(name+'.gz')).read_bytes()).decode()
 
+    assert read('native-policy') == 'livepatch=native safe=-22\n', read('native-policy.err')
     for name in ('missing', 'helper_missing'):
         missing = read(name)
         assert 'load=-13' in missing and 'published=' not in missing, (missing, read(name+'.err'))
