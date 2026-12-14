@@ -1,6 +1,8 @@
 # One syscall, one cgroup
 
-The component changes `getpgid(0)` to 63001 for one cgroup. A peer keeps the original answer; rollback restores both.
+The component changes `getpgid(0)` to 63001 for a worker in a fresh cgroup.
+A peer keeps the original answer. The example looks up and rolls back its
+own publication by ID, so other cgroups can keep their versions installed.
 
 Set `BUNDLE="$HOME/.local/share/ebpfos/bundle"` to a new directory for the first download, then reuse it across examples. Install the `ebpfos` command, Python 3.12, LLVM 18 and QEMU with KVM on the host. Run these commands from this folder. The bundle contains the frozen kernels and application dependencies; no kernel build is needed.
 

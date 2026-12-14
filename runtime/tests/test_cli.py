@@ -168,6 +168,7 @@ def test_mcp_tools_return_the_subcommand_json(tmp_path):
             [('a', ['f']), ('b', ['other']), ('c', ['f', 'g']), ('d', ['f'])]]
     catalog.write_bytes(gzip.compress(json.dumps(dict(components=rows)).encode()))
     schema = replies[1]['result']['tools'][3]['inputSchema']['properties']
+    assert schema['publication']['type'] == 'string'
     assert schema['limit']['minimum'] == 1 and schema['offset']['minimum'] == 0
     assert schema['summary']['type'] == 'boolean'
     query = dict(catalog=str(catalog), entry='f', offset=1, limit=1)
@@ -243,8 +244,18 @@ def test_mcp_arguments_and_publication_receipt(tmp_path, monkeypatch, capsys):
         receipt = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='object', cgroup='leaf')
     assert receipt['cgroup'] == str(tmp_path/'leaf')
     assert receipt['pin'] == str(tmp_path/'pins'/receipt['id'])
-    assert call('list') == [dict(receipt, kernel=dict(detached=False))]
+    peer = call('publish', component=tmp_path, library=tmp_path/'lib.so', scope='pid', pid=7)
+    assert {row['id'] for row in call('list')} == {peer['id'], receipt['id']}
+    links.open.reset_mock()
+    assert call('list', **receipt['rollback']) == [dict(receipt, kernel=dict(detached=False))]
+    links.open.assert_called_once_with(receipt['pin'], library=receipt['library'])
+    assert call('list', publication='*') == []
+    with pytest.raises(SystemExit):
+        cli.parse_args(['list', '--publication', receipt['id'], '--catalog', 'catalog.json'])
     assert call('rollback', **receipt['rollback']) == dict(rolled_back=receipt['id'])
+    assert call('list', **receipt['rollback']) == []
+    assert call('list') == [dict(peer, kernel=dict(detached=False))]
+    assert call('rollback') == dict(rolled_back=peer['id'])
 
     for options, reported, expected in [
         (dict(policy='safe'), ['verified', 'verified'], 'verified'),

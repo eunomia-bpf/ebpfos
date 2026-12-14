@@ -89,13 +89,14 @@ if args.mcp or args.edit is not None:
     server.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
 
 
-def listings():
-    return invoke('list') if server else command('list')
+def listings(publication):
+    if server:
+        return invoke('list', **publication['rollback'])
+    # The original release can only list all links.
+    return [row for row in command('list') if row['id'] == publication['id']]
 
 assert os.cpu_count() == 4
-assert listings() == []
-group = Path('/sys/fs/cgroup/hello')
-group.mkdir()
+group = Path(tempfile.mkdtemp(prefix='hello-', dir='/sys/fs/cgroup'))
 worker = subprocess.Popen([sys.executable, __file__, 'worker'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 observations = []
 publications = rollbacks = 0
@@ -135,7 +136,7 @@ try:
         if args.mcp:
             # A missing value in a supplied handle must leave the publication attached.
             rpc('tools/call', name='rollback', arguments=dict(publication=None), expected_error=-32602)
-        listing = listings()
+        listing = listings(publication)
         assert len(listing) == 1 and listing[0]['id'] == publication['id']
         assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
         selected = sample('published')
@@ -153,7 +154,7 @@ try:
         rollbacks = 1
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
-    assert listings() == []
+    assert listings(publication) == []
     summary = dict(cpus=4, observations=observations, publications=publications, rollbacks=rollbacks)
     if args.edit is not None:
         summary.update(policy=publication['policy'], tier=publication['tier'],
