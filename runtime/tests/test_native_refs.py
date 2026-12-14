@@ -1,0 +1,111 @@
+"""Native reference pairs must balance on every safe exit."""
+import csv
+import gzip
+import io
+import struct
+import subprocess
+
+import pytest
+from elftools.elf.elffile import ELFFile
+
+from runtime.tests.fixtures.safety_policy import build_driver, profile_inputs
+from tests.toolchain import ROOT, libbpf
+from tools.kvm_guest import guest
+
+LEAK = 'Unreleased native refcount dget_parent acquired at insn'
+UNMATCHED = 'without a matching reference to this object'
+INCOMPATIBLE = 'safe policy: incompatible native pointer arg#0'
+GET, PUT = 'dget_parent', 'dput'
+CASES = {
+    'parent': ([], [GET, PUT], None),
+    'inode': (['INODE'], ['igrab', 'iput'], None),
+    'file': (['FILE_REF'], ['get_file', 'fput'], None),
+    'two': (['TWO'], [GET, GET, PUT, PUT], None),
+    'nested-pair': (['NESTED'], [GET, PUT], None),
+    'partial': (['TWO', 'PARTIAL'], [GET, GET, PUT], LEAK),
+    'leak': (['LEAK'], [GET], LEAK),
+    'conditional': (['CONDITIONAL'], [GET, PUT], LEAK),
+    'nested': (['NESTED', 'LEAK'], [GET], LEAK),
+    'unmatched': (['UNMATCHED'], [PUT], f'dput {UNMATCHED}'),
+    'double': (['DOUBLE_PUT'], [GET, PUT, PUT], INCOMPATIBLE),
+    'object': (['WRONG_OBJECT'], [GET, PUT], f'dput {UNMATCHED}'),
+    'family': (['WRONG_FAMILY'], [GET, 'iput'], INCOMPATIBLE),
+}
+
+
+@pytest.fixture(scope='module')
+def native_refs(tmp_path_factory):
+    work = tmp_path_factory.mktemp('native-refs')
+    includes = ['-I' + str(libbpf().parent), '-I' + str(ROOT/'kernel/tools/lib'),
+                '-I' + str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
+    files = {}
+    for name, (flags, _, _) in CASES.items():
+        obj = work/f'{name}.o'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes,
+                        *['-D' + flag for flag in flags], '-c', ROOT/'runtime/tests/native_refs.bpf.c',
+                        '-o', obj], check=True)
+        files[obj.name] = obj
+    return files
+
+
+def test_native_ref_objects(native_refs):
+    for name, (flags, expected, _) in CASES.items():
+        with native_refs[f'{name}.o'].open('rb') as stream:
+            elf = ELFFile(stream)
+            symbols = elf.get_section_by_name('.symtab')
+            program = 'component.s/native_refs'
+            btf = elf.get_section_by_name('.BTF').data()
+            assert b'arg:trusted\0' in btf and b'bpf:stack-args:0:0:0:8\0' in btf, name
+            section = '.text' if 'NESTED' in flags else program
+            if 'NESTED' in flags:
+                entry = elf.get_section_by_name('.rel' + program)
+                assert any(rel['r_info_type'] == 10 and
+                           symbols.get_symbol(rel['r_info_sym'])['st_shndx'] == elf.get_section_index('.text')
+                           for rel in entry.iter_relocations()), name
+            rels = elf.get_section_by_name('.rel' + section)
+            calls = [(rel['r_offset'], symbols.get_symbol(rel['r_info_sym']).name)
+                     for rel in rels.iter_relocations() if rel['r_info_type'] == 10]
+            assert [symbol for _, symbol in calls] == expected, (name, calls)
+            if name in ('parent', 'inode', 'file', 'nested-pair', 'conditional'):
+                code = elf.get_section_by_name(section).data()[calls[0][0]+8:calls[1][0]]
+                assert any(op in (0x15, 0x55) and imm == 0
+                           for op, _, _, imm in struct.iter_unpack('<BBhi', code)), name
+
+
+@pytest.mark.guest
+def test_native_refs(request, tmp_path, native_refs):
+    image, output, run = profile_inputs(request, 'native-refs')
+    driver, _ = build_driver(tmp_path, run)
+    objects = ' '.join(f'/{name}.o' for name in CASES)
+    launch = 'set -e\n'
+    for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
+        prefix = f'/output/{policy}'
+        launch += f'/driver {flag} {objects} > {prefix}.csv 2> {prefix}.log\n'
+        for index, name in enumerate(CASES):
+            launch += f'mv /output/control-{index}.verifier {prefix}-{name}.verifier\n'
+    guest(tmp_path/'guest', output, image, {**native_refs, 'driver': driver}, launch,
+          'loads', timeout_seconds=120, retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output/'loads'/f'{name}.gz').read_bytes()).decode()
+
+    assert read('launch.rc').strip() == '0'
+    for policy in ('safe', 'livepatch'):
+        rows = csv.DictReader(io.StringIO(read(f'{policy}.csv')))
+        for (name, (_, calls, reason)), row in zip(CASES.items(), rows, strict=True):
+            log = read(f'{policy}-{name}.verifier')
+            reject = policy == 'safe' and reason is not None
+            assert row['object'] == f'/{name}.o' and row['runs'] == '0'
+            assert row['loaded'] == ('0' if reject else '1'), (policy, row, log[-1200:])
+            if not reject:
+                assert row['error'] == '0', row
+            elif reason == INCOMPATIBLE:
+                # Typed calls reject the invalidated alias or wrong type at
+                # the final release, before the pairing check runs.
+                assert row['error'] == '-13', (row, log[-1200:])
+                release = f'call {calls[-1]}#'
+                trace = log.split('\n0: ', 1)[-1]
+                assert trace.count(release) == calls.count(calls[-1]), (row, log[-1200:])
+                assert reason in trace.rsplit(release, 1)[1], (row, log[-1200:])
+            else:
+                assert row['error'] == '-22' and reason in log, (row, log[-1200:])
