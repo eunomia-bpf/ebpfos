@@ -797,6 +797,14 @@ python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_la
 python3 -m tools.jobs submit --kvm --task latency -- python3 -m tools.eval.pr_latency --image "$IMAGE" --output "$NEW" --baseline "$BASE"
 ```
 
+When the build records are available, append
+`--kernel-revision "$KERNEL_COMMIT" --library-revision "$LIBRARY_COMMIT"`
+to each image run. Both options are independent. They record the supplied
+source revisions in `run.json`, `summary.json` and the Markdown report.
+The checkout revision identifies the benchmark source. The command cannot
+infer the build revisions from a reused image path or a shared library.
+Replay uses the recorded values and accepts older runs without them.
+
 To reproduce the table after replacing the image, keep both run directories
 and run the following command. It prints Markdown without starting a guest
 or changing either directory.

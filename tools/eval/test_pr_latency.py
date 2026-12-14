@@ -28,19 +28,22 @@ def test_latency_report():
         bench.summarize(raw.replace('active', 'ordinary'))
 
 
+def write_samples(data, timings):
+    data.mkdir(parents=True)
+    samples = ['round,' + ','.join(bench.METRICS)]
+    samples.extend(str(i) + f',{value}' * len(bench.METRICS)
+                   for i, value in enumerate(timings))
+    for key, text in [('cpuinfo', 'model name : cpu'), ('version', 'same release'),
+                      ('times.csv', '\n'.join(samples)), ('launch.rc', '0')]:
+        (data/(key+'.gz')).write_bytes(gzip.compress(text.encode()))
+
+
 def test_replay(tmp_path, monkeypatch, capsys):
     def recorded(name, value):
         root = tmp_path/name
-        data = root/'latency'
-        data.mkdir(parents=True)
+        write_samples(root/'latency', (900, value, value + 2))
         config = dict(rounds=2, warmup=1, calls=200000)
         (root/'run.json').write_text(json.dumps(dict(config=config)))
-        samples = ['round,' + ','.join(bench.METRICS)]
-        for i, timing in enumerate((900, value, value + 2)):
-            samples.append(str(i) + f',{timing}' * len(bench.METRICS))
-        for key, text in [('cpuinfo', 'model name : cpu'), ('version', name),
-                          ('times.csv', '\n'.join(samples)), ('launch.rc', '0')]:
-            (data/(key+'.gz')).write_bytes(gzip.compress(text.encode()))
         return root
 
     base = recorded('old', 4)
@@ -57,3 +60,33 @@ def test_replay(tmp_path, monkeypatch, capsys):
     (current/'latency/cpuinfo.gz').write_bytes(gzip.compress(b'model name : other'))
     with pytest.raises(ValueError, match='configuration'):
         bench.main()
+
+
+def test_record_build_revisions(tmp_path, monkeypatch, capsys):
+    def export(work, out, image, files, launch, label, **kwargs):
+        write_samples(out/label, [1] * (bench.WARMUP + bench.ROUNDS))
+
+    def invoke(*args):
+        monkeypatch.setattr(sys, 'argv', ['pr_latency', *map(str, args)])
+        bench.main()
+        return capsys.readouterr().out
+
+    monkeypatch.setattr(bench, 'prepare', lambda work: {})
+    monkeypatch.setattr(bench, 'guest', export)
+    base, current = tmp_path/'base', tmp_path/'current'
+    args = ['--image', __file__, '--kernel-revision', 'kernel-a']
+    invoke(*args, '--output', base, '--library-revision', 'lib-a')
+    report = invoke(*args, '--output', current, '--library-revision', 'lib-b',
+                    '--baseline', base)
+    for name in ('run.json', 'summary.json'):
+        record = json.loads((current/name).read_text())
+        assert record['input_revisions'] == {'kernel': 'kernel-a', 'library': 'lib-b'}
+    assert 'main uses kernel `kernel-a` and component library `lib-a`' in report
+    assert 'this PR uses kernel `kernel-a` and component library `lib-b`' in report
+    assert invoke('--replay', current, '--baseline', base) == report
+    partial = invoke('--image', __file__, '--library-revision', 'lib-c',
+                     '--output', tmp_path/'partial')
+    assert 'main uses kernel `unrecorded` and component library `lib-c`' in partial
+    with pytest.raises(SystemExit) as error:
+        invoke('--replay', current, '--kernel-revision', 'other')
+    assert error.value.code == 2

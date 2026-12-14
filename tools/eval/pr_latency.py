@@ -99,7 +99,16 @@ def read_run(out):
 def comparison(run, baseline):
     if baseline and run['config'] != baseline['config']:
         raise ValueError('guest configuration or sample counts differ')
-    return table(run['medians'], baseline['medians'] if baseline else None)
+    report = table(run['medians'], baseline['medians'] if baseline else None)
+    columns = [('main', baseline), ('this PR', run)] if baseline else [('main', run)]
+    if any(record.get('input_revisions') for _, record in columns):
+        report += '\nReported build revisions\n\n'
+        for column, record in columns:
+            inputs = record.get('input_revisions', {})
+            kernel = inputs.get('kernel', 'unrecorded')
+            library = inputs.get('library', 'unrecorded')
+            report += f'- {column} uses kernel `{kernel}` and component library `{library}`\n'
+    return report
 
 
 def main():
@@ -110,9 +119,13 @@ def main():
     parser.add_argument('--output', type=Path, help='fresh directory for an image run')
     parser.add_argument('--baseline', type=Path, help='previous run directory')
     parser.add_argument('--prepare-only', action='store_true')
+    parser.add_argument('--kernel-revision', help='source revision used to build the image')
+    parser.add_argument('--library-revision', help='source revision used to build libcomponent.so')
     args = parser.parse_args()
-    if args.replay and (args.output or args.prepare_only):
-        parser.error('--output and --prepare-only require --image')
+    revisions = {name: rev for name, rev in [('kernel', args.kernel_revision),
+                                             ('library', args.library_revision)] if rev}
+    if args.replay and (args.output or args.prepare_only or revisions):
+        parser.error('output, preparation and build revisions require --image')
     if args.image and not args.output:
         parser.error('--image requires --output')
     baseline = read_run(args.baseline) if args.baseline else None
@@ -129,7 +142,8 @@ def main():
         out.mkdir(parents=True)
         config = dict(scope='cgroup', cpus=4, memory_mib=2048, rounds=ROUNDS, warmup=WARMUP, calls=CALLS)
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-        run = dict(revision=revision, image=str(image), config=config)
+        # A prebuilt image and a shared library may both predate this checkout.
+        run = dict(revision=revision, image=str(image), config=config, input_revisions=revisions)
         (out/'run.json').write_text(json.dumps(run, indent=2)+'\n')
         launch = f"""set -e
 /bin/busybox mkdir -p /sys/fs/cgroup
