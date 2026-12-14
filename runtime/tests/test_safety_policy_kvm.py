@@ -22,7 +22,7 @@ CASES = {
     'b2_leaked_lock': (5, '0', '1'),
     'b2_call_under_lock': (6, '0', '1'),
     'b3_plain_write': (7, '0', '1'),
-    'b3_allowlisted_write': (8, '1', '1'),
+    'b3_allowlisted_write': (8, '0', '1'),
     'b3_livepatch_write': (9, '0', '1'),
 }
 
@@ -33,8 +33,8 @@ def test_safety_policy_profiles(request, tmp_path):
 
     The safe profile must reject B1 (sleepable call outside a sleepable
     program), every B2 imbalance and the non-allowlisted B3 write, while
-    the paired and allowlisted controls load. The livepatch profile keeps
-    every existing verdict unchanged.
+    the paired controls load. A second boot grants one shared field.
+    The livepatch profile keeps every existing verdict unchanged.
     """
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
@@ -125,9 +125,64 @@ def test_safety_policy_profiles(request, tmp_path):
         'b2_leaked_lock': 'spin_lock-ed region',
         'b2_call_under_lock': 'not allowed while holding a lock',
         'b3_plain_write': 'safe policy: write to non-allowlisted',
+        'b3_allowlisted_write': 'safe policy: write to non-allowlisted',
     }
     for name, needle in checks.items():
         assert needle in safe_verdicts[name], (name, safe_verdicts[name][-800:])
     (output/'rejection-messages.json').write_text(
         json.dumps({name: safe_verdicts[name][-2000:] for name in names}, indent=2)+'\n')
-    print(json.dumps(dict(policy_profiles=2, cases=len(CASES), rejections=6)))
+    print(json.dumps(dict(policy_profiles=2, cases=len(CASES),
+                          rejections=sum(safe == '0' for _, safe, _ in CASES.values()))))
+
+    # Same image, same tagged object, with a boot-only grant in a load-only guest.
+    controls = build_write_controls(tmp_path, includes, run)
+    controls.update({name: files[name] for name in ('driver', 'b3_allowlisted_write.o',
+                                                   'b3_plain_write.o')})
+    launch = ('set -e\n/driver --safe /b3_allowlisted_write.o /b3_plain_write.o '
+              '/other-owner.o /protocol.o > /output/safe.csv 2> /output/safe.log\n'
+              'mv /output/control-0.verifier /output/allowed.verifier\n'
+              '/driver /protocol.o > /output/livepatch.csv 2> /output/livepatch.log\n')
+    guest(tmp_path/'guest', output, Path(image).resolve(), controls, launch, 'operator',
+          kernel_args='ebpfos_safe_writes=task_struct.pid', timeout_seconds=120,
+          retire_staging=True)
+
+    def operator(name):
+        return gzip.decompress((output/'operator'/(name+'.gz')).read_bytes()).decode()
+
+    assert operator('launch.rc').strip() == '0', operator('safe.log')
+    data = list(csv.DictReader(io.StringIO(operator('safe.csv'))))
+    assert [(r['object'], r['loaded'], r['runs']) for r in data] == [
+        ('/b3_allowlisted_write.o', '1', '0'), ('/b3_plain_write.o', '0', '0'),
+        ('/other-owner.o', '0', '0'), ('/protocol.o', '0', '0')]
+    for index in (1, 2):
+        log = operator(f'control-{index}.verifier')
+        assert 'safe policy: write to non-allowlisted' in log, log[-800:]
+    assert 'infinite loop detected' in operator('control-3.verifier')
+    live, = csv.DictReader(io.StringIO(operator('livepatch.csv')))
+    assert live['loaded'] == '1' and live['runs'] == '0'
+
+
+def build_write_controls(tmp_path, includes, run):
+    files = {}
+    for name, source, flag in (
+            ('other-owner', 'runtime/tests/safety_policy_entry.c', '-DCASE=20'),
+            ('protocol', 'tools/componentizer/tests/protocol_loops/program.c', '-DTAG=1')):
+        obj = tmp_path/f'{name}.o'
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, flag, '-c',
+             ROOT/source, '-o', obj])
+        files[obj.name] = obj
+    return files
+
+
+def test_write_control_metadata(tmp_path):
+    from tools.aot.elf import ELF
+
+    includes = ['-I'+str(libbpf().parent.parent/'uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+                '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
+    files = build_write_controls(tmp_path, includes, lambda argv: subprocess.run(argv, check=True))
+    owner, protocol = [{s.name: s.data for s in ELF(files[name], machine=247).sections}
+                       for name in ('other-owner.o', 'protocol.o')]
+    assert owner['.text'] and owner['kprobe/finish_task_switch']
+    assert b'component.write/init_task/pid\0' in owner['.BTF']
+    assert b'caller-validated\0' in owner['.BTF']
+    assert b'loop:kernel_protocol\0' in protocol['.BTF']
