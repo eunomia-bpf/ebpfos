@@ -49,8 +49,10 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
       auto *global=dyn_cast<GlobalVariable>(loaded->getPointerOperand()->stripPointerCasts());
       if(!global || !boundGlobals.contains(global))continue;
       auto ids=image.storageVariables(global->getName());if(ids.size()!=1)continue;
-      unsigned value=globalStorageValue(image.data,image.type(ids.front())->type);
-      if(!value || !kernelCpuPointer(image,value))continue;
+      // The bound VAR can describe the pointer directly or through a storage view.
+      unsigned storage=image.type(ids.front())->type;
+      unsigned value=globalStorageValue(image.data,storage);
+      if(!kernelCpuPointer(image,value ? value : storage))continue;
       // Retain this exact load (including volatile/atomic ordering). The
       // common helper-argument rule checks NULL before selection; ordinary
       // pointer provenance and per-CPU lifetime remain verifier obligations.
