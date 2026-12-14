@@ -153,7 +153,7 @@ def test_installed_cli_cgroup(request):
 
 @pytest.mark.guest
 def test_mcp_hello(request, tmp_path):
-    """Use the release kernel and library with the current command and Python bindings."""
+    """Run with the release or a prebuilt kernel and its matching component library."""
     from runtime.cli import Bundle, SETUP
     from tools.kvm_guest import guest
 
@@ -167,6 +167,10 @@ def test_mcp_hello(request, tmp_path):
     files = {'usr/lib/ebpfos/'+name: ROOT/name
              for name in ('runtime/cli.py', 'runtime/link/component_version.py')}
     files['workspace/run.py'] = ROOT/'examples/hello/run.py'
+    image = request.config.getoption('--kernel-image') or bundle.path('aot')
+    library = case_option(request, '--library', type=Path)
+    if library:
+        files['usr/share/ebpfos/libcomponent.so'] = library
     for name in ('component.json', 'version.o'):
         files['workspace/syscall.component/'+name] = component/name
     legacy = case_option(request, '--legacy', flag=True)
@@ -178,7 +182,7 @@ def test_mcp_hello(request, tmp_path):
         launch += f"echo '{json.dumps(call)}' | ebpfos mcp > /output/refusal.json\n"
     else:
         launch += 'python3 run.py --mcp safe > /output/safe.json 2> /output/safe.err\n'
-    guest(tmp_path, out, bundle.path('aot'), files, launch, 'hello', rootfs=bundle.path('rootfs'),
+    guest(tmp_path, out, image, files, launch, 'hello', rootfs=bundle.path('rootfs'),
           timeout_seconds=180, export_transport='ram')
 
     def read(name):
