@@ -125,6 +125,17 @@ def test_mcp_arguments_map_to_the_command_line(tmp_path):
         '--bundle', str(tmp_path), 'component', 'build', '--component=x', '--cflag=-DA', '--cflag=-DB', '--', 'a.c:f']
     assert tool_arguments(args, 'rollback', dict(publication='id')) == [
         '--bundle', str(tmp_path), 'rollback', '--state', 's', '--', 'id']
+    cli = parser()
+    publish = ['publish', 'c', '--scope', 'global']
+    assert cli.parse_args(publish).policy == 'livepatch'
+    for name in ('safe', 'livepatch'):
+        assert cli.parse_args([*publish, '--'+name]).policy == name
+        assert cli.parse_args([*publish, '--policy', name]).policy == name
+    for flags in (['--safe', '--livepatch'], ['--livepatch', '--safe'],
+                  ['--policy', 'livepatch', '--safe'], ['--livepatch', '--policy=safe']):
+        with pytest.raises(SystemExit) as error:
+            cli.parse_args([*publish, *flags])
+        assert error.value.code == 2
     for name, values in [('publish', dict(component='c', scope='global')), ('component_build', dict(target='a.c:f')),
                          ('rollback', {}), ('list', dict(catalog='k')), ('fetch', dict(url='u'))]:
         parser().parse_args(tool_arguments(args, name, values))

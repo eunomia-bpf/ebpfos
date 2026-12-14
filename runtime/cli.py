@@ -492,10 +492,17 @@ def parser():
     command.add_argument('--module')
     command.add_argument('--cgroup', type=Path)
     command.add_argument('--library', type=Path)
-    command.add_argument('--policy', choices=('safe', 'livepatch'), default='livepatch',
-                         help='admission profile of the load: safe enforces the static sleepable, '
-                              'lock/refcount pairing and field-write allowlist checks (verified tier only); '
-                              'livepatch keeps the existing publication behavior')
+    policy = command.add_mutually_exclusive_group()
+    # Keep the default on the opposite flag so explicit livepatch selections
+    # still count as conflicting arguments on Python 3.12.
+    policy.add_argument('--safe', dest='policy', action='store_const', const='safe', default='livepatch',
+                        help='equivalent to --policy safe')
+    policy.add_argument('--livepatch', dest='policy', action='store_const', const='livepatch',
+                        help='equivalent to --policy livepatch (default)')
+    policy.add_argument('--policy', choices=('safe', 'livepatch'),
+                        help='admission profile of the load: safe enforces the static sleepable, '
+                             'lock/refcount pairing and field-write allowlist checks (verified tier only); '
+                             'livepatch keeps the existing publication behavior')
     command.set_defaults(handler=publish)
     command = commands.add_parser('list', help='read published kernel links or a compiler catalog')
     command.add_argument('--catalog', type=Path)
