@@ -80,6 +80,10 @@ SETUP = ('/bin/busybox --install -s /bin\n'
     '/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
     '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'
     'export PATH=/usr/local/bin:/usr/bin:/bin\nexport PYTHONPATH=/usr/lib/ebpfos\n'
+    # The release relocates clang-18 to /usr/bin but keeps its built-in headers under llvm-18.
+    'if [ -d /usr/lib/llvm-18/lib/clang ] && [ ! -e /usr/lib/clang ]; then\n'
+    '  /bin/busybox ln -s llvm-18/lib/clang /usr/lib/clang\n'
+    'fi\n'
     'cd /workspace\n')
 
 # Every shard is one image-link process: it loads its objects, publishes them through one

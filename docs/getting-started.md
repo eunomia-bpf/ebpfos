@@ -42,8 +42,10 @@ For a single boot with the installed host command, run
 `ebpfos --bundle "$BUNDLE" vm --current-cli` from your component folder.
 This supplies the host's Python sources for `runtime`, `tools` and
 `elftools` together on a separate guest import path. The release's
-compiler, native library and BTF remain in use. An older library still
-cannot provide newer publication policies.
+compiler, native library and BTF remain in use. The VM makes the bundled
+compiler's built-in headers available for guest builds, including
+`<stdbool.h>` in [pg-wakeup](../examples/pg-wakeup/README.md).
+An older library still cannot provide newer publication policies.
 
 Use `--kernel-image "$IMAGE"` in place of `--image` to boot a prebuilt
 kernel with that userspace. Add `--library "$LIBRARY"` to replace

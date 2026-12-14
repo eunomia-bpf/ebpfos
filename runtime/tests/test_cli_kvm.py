@@ -183,21 +183,24 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch):
     image = request.config.getoption('--kernel-image')
     if image:
         args.extend(['--kernel-image', str(image.resolve())])
-    for name in ('syscall.c', 'catalog.json'):
-        (tmp_path/name).symlink_to(ROOT/'examples/hello'/name)
+    # This source needs the compiler's bundled stdbool.h even in the minimal guest.
+    for name in ('component.c', 'catalog.json'):
+        (tmp_path/name).symlink_to(ROOT/'examples/pg-wakeup'/name)
     monkeypatch.chdir(tmp_path)
-    component = 'function:__x64_sys_getpgid'
+    entry = 'ttwu_queue_wakelist'
+    component = 'function:'+entry
     selection = dict(jsonrpc='2.0', id=0, method='tools/call', params=dict(name='list',
                      arguments=dict(catalog='catalog.json', limit=1, summary=True)))
     call = dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='component_build',
-                arguments=dict(target='syscall.c:__x64_sys_getpgid', catalog='catalog.json', component=component)))
+                arguments=dict(target='component.c:'+entry, catalog='catalog.json', component=component,
+                               out='wakeup.component')))
     lookup = dict(jsonrpc='2.0', id=2, method='tools/call', params=dict(name='list',
-                  arguments=dict(catalog='syscall.component', entry='__x64_sys_getpgid', limit=1)))
+                  arguments=dict(catalog='wakeup.component', entry=entry, limit=1)))
     requests = ' '.join(f"'{json.dumps(msg)}'" for msg in (selection, call, lookup))
-    command = f"printf '%s\\n' {requests} | ebpfos mcp && test -s syscall.component/version.o"
+    command = f"printf '%s\\n' {requests} | ebpfos mcp && test -s wakeup.component/version.o"
     assert main([*args, '--command', command]) == 0
     summary, reply, page = map(json.loads, gzip.decompress((out/'vm/stdout.gz').read_bytes()).splitlines())
-    assert summary['result']['structuredContent']['result'] == [dict(id=component, entry_points=['__x64_sys_getpgid'])]
+    assert summary['result']['structuredContent']['result'] == [dict(id=component, entry_points=[entry])]
     assert reply['result']['structuredContent']['result']['id'] == component
     assert page['result']['structuredContent']['result'] == json.loads(Path('catalog.json').read_text())['components']
 
