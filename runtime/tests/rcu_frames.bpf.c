@@ -12,6 +12,11 @@ static __noinline int leaf(__u32 index, void *ctx)
 	if (bpf_ktime_get_ns() & 1)
 		return 0;
 #endif
+#ifdef LOCAL_PAIR
+	/* Return to the inherited depth before the next operation. */
+	bpf_rcu_read_lock();
+	bpf_rcu_read_unlock();
+#endif
 #if defined(REPLACE)
 	bpf_rcu_read_unlock();
 	bpf_rcu_read_lock();
