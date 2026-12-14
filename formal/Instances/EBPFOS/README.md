@@ -180,6 +180,38 @@ the response annotation and per-step work classification.
 
 ## Static premises and their checks
 
+[`SafeFrames.lean`](SafeFrames.lean) covers the B2 profile with no resource
+transfers between frames. Each nested RCU reader and each reference has a
+separate token, even on the same object. The context check alone permits a
+declared transfer. `B2.balanced` requires identical entry and exit tokens for
+each function. Combined with the existing continuity check, it also rules
+out dropping a borrowed token and reacquiring it before return.
+
+Given a checked, admitted program, a typed machine at a verified location
+with matched frames and sound native effects, `B2.reached_frames` protects
+every suspended caller's tokens and gives a lower bound on the current
+depth of each resource kind. `B2.release_local` proves that an explicit
+release consumes a held token absent at frame entry and from every saved
+caller. `B2.release_above_entry` shows that the active depth of that kind
+strictly exceeds both the current frame's entry depth and the depth saved
+by each caller. For example, a callback inheriting two RCU readers may
+release a third reader it acquires, but cannot release again at depth two.
+`B2.depth_after_release` counts exactly one fewer token of the released
+kind and leaves every other count unchanged.
+`B2.return_exact` restores the exact entry tokens at every return,
+including the outermost one. Pairing operations must be represented by
+explicit primitives. Token assignment and the behavior inside opaque calls
+remain assumptions. Intentional ownership transfers are outside this profile.
+
+`B2.reference_origin` traces any held reference back through a finite
+execution to a reference to the same object at the start. A retain may
+use a new token only if its parent is live and names that object.
+`B2.reference_objects` proves the converse from a verified local entry.
+The original tokens remain protected even while the entry is suspended,
+so the set of referenced objects stays fixed as individual counts change.
+This result covers same-object retains. A lookup that produces a first
+reference to a different object requires a separate contract.
+
 [`SafeCalls.lean`](SafeCalls.lean) uses the existing context machine for
 one fixed component and kernel. `Admitted` requires every call from a
 verified member to enter the exact verified local body or use a resident
@@ -265,6 +297,45 @@ is possible, `mixed_has_no_fixed_action` proves that its provider cannot occur
 under the operation's snapshot, and `unsafe_boundary_rejected` proves that
 the switch fails the quiescence condition. These are checked symbolic proofs,
 not claims about a deployed plugin host or a KVM execution.
+
+## Buffer contracts and shared field grants
+
+[`SafeFields.lean`](SafeFields.lean) checks each resolved call to a contracted
+target separately. A concrete call site supplies a buffer and an inclusive
+interval of possible byte counts. The lower bound must cover the body's
+minimum. The upper bound must fit both the available capacity and the
+declared scalar maximum. `B3.accepts_iff` proves that the endpoint checks
+succeed exactly when the bounds are ordered and every count in the
+interval meets the contract. A nonnull empty span can satisfy a zero-byte
+demand.
+
+A forwarding call instead uses the enclosing function's entry contract.
+`B3.relay_step` requires a zero base offset and matching nonzero identities
+for the buffer size and the count being passed. The callee cannot require
+more bytes, lower the scalar maximum or ask for write access through a
+read-only argument. These checks apply to unchanged forwarding without
+additional branch refinements. A fresh concrete span needs its own proof.
+
+`B3.relay_path` composes those checks along any finite chain, even when
+different frames assign different scalar identities. `B3.reached_site`
+resolves the initial call and proves the last callee's contract for every
+count at that site. The empty chain covers a direct use. A particular
+caller passing eight bytes cannot justify an eight-byte limit downstream
+if the intermediate function accepts larger counts.
+
+For a certified four-byte access, the body offset must fit the declared
+minimum length. `B3.load_frame` proves readability and unchanged memory.
+A store also requires a writable contract, a trusted owned resident type,
+an operator grant and a request for the exact target, type, offset and
+width. `B3.store_frame` preserves every byte outside the writable,
+operator-authorized region regardless of the submitted requests.
+
+These results assume complete resolution of direct and indirect targets,
+correct binding of contracts and certified bodies, and accurate argument
+facts for every execution of each node. The verifier must establish the
+base offset and scalar identities for each forwarding edge. Layout resolution, pointer
+provenance, alignment and the lifetime of the backing span are premises.
+Calls without a buffer contract receive no buffer guarantee.
 
 ## Original field stores
 
