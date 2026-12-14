@@ -111,7 +111,7 @@ def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable):
     image, output, run = profile_inputs(request, directory)
     driver, _ = build_driver(tmp_path, run)
     groups = [('', ' --sleepable' if sleepable else '', list(cases))]
-    profiles = _load_profiles(tmp_path, image, output, {**objects, 'driver': driver},
+    profiles = load_profiles(tmp_path, image, output, {**objects, 'driver': driver},
                               groups, 'loads', trusted_control=False)
     for policy, records in profiles.items():
         for name, (row, log) in records.items():
@@ -132,7 +132,7 @@ def run_profiles(tmp_path, image, output, files, cases):
                   if 1 <= case <= 6 or 12 <= case <= 17 or case in (53, 56)]
     plains = [name for name in names if name not in sleepables]
     groups = [('-plain', '', plains), ('-sleep', ' --sleepable', sleepables)]
-    profiles = _load_profiles(tmp_path, image, output, files, groups, 'profiles',
+    profiles = load_profiles(tmp_path, image, output, files, groups, 'profiles',
                               trusted_control='b2_pair' in cases)
     for policy, records in profiles.items():
         results = {}
@@ -152,7 +152,7 @@ def run_profiles(tmp_path, image, output, files, cases):
             for policy, records in profiles.items()}
 
 
-def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_control):
+def load_profiles(tmp_path, image, output, files, groups, label, *, trusted_control):
     launch = 'set -e\n'
     for policy, flag in (('safe', '--safe'), ('livepatch', '')):
         for suffix, extra, group_names in groups:

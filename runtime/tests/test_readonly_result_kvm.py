@@ -1,11 +1,13 @@
 """Checked buffer results retain bounds, read-only rights and stable storage."""
 from tools import toolchain
 import csv
+import errno
 import gzip
 import io
 from pathlib import Path
 
 import pytest
+from runtime.tests.fixtures.safety_policy import build_driver, load_profiles, profile_inputs
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.aot.elf import btf_types
@@ -184,3 +186,73 @@ def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline
             for i,message in expected.items():
                 log=gzip.decompress((output/label/f'control-{i}.verifier.gz').read_bytes()).decode()
                 assert message in log,(i,log[-3000:])
+
+
+@pytest.mark.guest
+def test_readonly_admission(request, tmp_path):
+    """Compare both policies on identical objects without executing a program."""
+    storage = 'safe policy: read-only result requires stable read-only storage'
+    write = 'cannot write into rdonly_mem'
+    short = 'mem_size=4 off=4 size=1'
+    end = 'mem_size=17 off=17 size=1'
+    scalar = "invalid mem access 'scalar'"
+    # Indexed by CASE. Columns are safe (both modes), plain livepatch,
+    # component livepatch. None means that the load must succeed.
+    ok = (None, None, None)
+    readonly = (write, write, None)
+    unstable = (storage, None, None)
+    cases = {
+        'readonly_result': [
+            ok, (short, short, short), readonly,
+            ('value_size=12 off=0 size=64', None, None),
+            unstable, unstable, unstable,
+            ('safe policy: invalid read-only result size', None, None),
+            ('safe policy: conflicting read-only result contract', None, None),
+            (scalar, scalar, scalar), ok, unstable, unstable,
+        ],
+        'readonly_native': [
+            ok, ok, (end, end, end), readonly,
+            ('mem_size=17 off=0 size=18', None, None), unstable, unstable, ok,
+            ('safe policy: invalid scalar result span off=0 size=1', None, None),
+            ('safe policy: invalid scalar result span off=0 size=17', None, None),
+        ],
+        'readonly_chain': [
+            ok, ok, unstable, unstable, ('mem_size=4 off=0 size=5', None, None), readonly,
+        ],
+    }
+    image, output, run = profile_inputs(request, 'readonly-admission')
+    driver, includes = build_driver(tmp_path, run)
+    generator = toolchain.path('test-whole_kernel-bpf_codegen')
+    files = {'driver': driver}
+    expected = {}
+    for group, rows in cases.items():
+        source = ROOT/f'runtime/measure/{group}.bpf.c'
+        for case, reasons in enumerate(rows):
+            name = f'{group}-case-{case}'
+            obj = tmp_path/f'{name}.o'
+            bc = obj.with_suffix('.bc')
+            run(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}',
+                 *includes, '-emit-llvm', '-c', source, '-o', bc])
+            run([generator, bc, '-o', obj])
+            tags = [t['name'] for t in btf_types(obj).values()
+                    if t['kind'] == 17 and t['name'].startswith(('ret:ro_mem:', 'ret:ro_kernel_mem:'))]
+            assert bool(tags) == (group != 'readonly_result' or case not in (9, 10)), (name, tags)
+            files[obj.name] = obj
+            expected[name] = reasons
+
+    for mode, flag in [('plain', ' --plain'), ('component', '')]:
+        profiles = load_profiles(tmp_path/mode, image, output, files,
+                                 [('', flag, list(expected))], mode, trusted_control=False)
+        for policy, records in profiles.items():
+            for name, (row, log) in records.items():
+                safe, plain, component = expected[name]
+                reason = safe if policy == 'safe' else (plain if mode == 'plain' else component)
+                detail = (mode, policy, name, row, log[-1200:])
+                if reason is None:
+                    assert row['loaded'] == '1' and row['error'] == '0', detail
+                else:
+                    assert row['loaded'] == '0' and int(row['error']) == -errno.EACCES, detail
+                    assert reason in log, detail
+                # The untagged control retains the actual map pointer in the caller.
+                if policy == 'safe' and name == 'readonly_result-case-10':
+                    assert 'in caller context' in log and '.data,' in log, detail
