@@ -84,6 +84,19 @@ def test_record_build_revisions(tmp_path, monkeypatch, capsys):
     assert 'main uses kernel `kernel-a` and component library `lib-a`' in report
     assert 'this PR uses kernel `kernel-a` and component library `lib-b`' in report
     assert invoke('--replay', current, '--baseline', base) == report
+    labels = ['--labels', 'parent', 'updated build']
+    replay = ['--replay', current, '--baseline', base]
+    named = invoke(*replay, *labels)
+    assert invoke(*args, '--output', tmp_path/'named', '--library-revision', 'lib-b',
+                  '--baseline', base, *labels) == named
+    assert '| Benchmark / metric | parent | updated build | change |' in named
+    assert 'parent uses kernel `kernel-a` and component library `lib-a`' in named
+    assert 'updated build uses kernel `kernel-a` and component library `lib-b`' in named
+    assert named.splitlines()[1:8] == report.splitlines()[1:8]
+    assert (current/'benchmark.md').read_text() == report
+    for invalid in [('--replay', current, *labels), (*replay, '--labels', 'a|b', 'c')]:
+        with pytest.raises(SystemExit):
+            invoke(*invalid)
     partial = invoke('--image', __file__, '--library-revision', 'lib-c',
                      '--output', tmp_path/'partial')
     assert 'main uses kernel `unrecorded` and component library `lib-c`' in partial

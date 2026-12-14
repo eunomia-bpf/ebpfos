@@ -64,8 +64,9 @@ def summarize(raw, *, rounds=ROUNDS, warmup=WARMUP):
     return {k: median(values[warmup:]) for k, values in samples.items()}
 
 
-def table(current, baseline):
-    lines = ['| Benchmark / metric | `main` | this PR | change |', '| --- | --- | --- | --- |']
+def table(current, baseline, labels=None):
+    left, right = labels or ('`main`', 'this PR')
+    lines = [f'| Benchmark / metric | {left} | {right} | change |', '| --- | --- | --- | --- |']
     for key, title in METRICS.items():
         value = current[key]
         if baseline is None:
@@ -96,11 +97,12 @@ def read_run(out):
     return run
 
 
-def comparison(run, baseline):
+def comparison(run, baseline, labels=None):
     if baseline and run['config'] != baseline['config']:
         raise ValueError('guest configuration or sample counts differ')
-    report = table(run['medians'], baseline['medians'] if baseline else None)
-    columns = [('main', baseline), ('this PR', run)] if baseline else [('main', run)]
+    report = table(run['medians'], baseline['medians'] if baseline else None, labels)
+    left, right = labels or ('main', 'this PR')
+    columns = [(left, baseline), (right, run)] if baseline else [(left, run)]
     if any(record.get('input_revisions') for _, record in columns):
         report += '\nReported build revisions\n\n'
         for column, record in columns:
@@ -118,6 +120,8 @@ def main():
     source.add_argument('--replay', type=Path, help='print a report from a saved run without booting')
     parser.add_argument('--output', type=Path, help='fresh directory for an image run')
     parser.add_argument('--baseline', type=Path, help='previous run directory')
+    parser.add_argument('--labels', nargs=2, metavar=('BEFORE', 'AFTER'),
+                        help='override the two comparison headings for this report')
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--kernel-revision', help='source revision used to build the image')
     parser.add_argument('--library-revision', help='source revision used to build libcomponent.so')
@@ -128,9 +132,15 @@ def main():
         parser.error('output, preparation and build revisions require --image')
     if args.image and not args.output:
         parser.error('--image requires --output')
+    if args.labels:
+        if not args.baseline:
+            parser.error('--labels requires --baseline')
+        args.labels = [label.strip() for label in args.labels]
+        if any('|' in label or len(label.splitlines()) != 1 for label in args.labels):
+            parser.error('use nonempty single-line headings without pipes')
     baseline = read_run(args.baseline) if args.baseline else None
     if args.replay:
-        print(comparison(read_run(args.replay), baseline), end='')
+        print(comparison(read_run(args.replay), baseline, args.labels), end='')
         return
     image = args.image.resolve(strict=True)
     out = args.output.resolve()
@@ -157,7 +167,7 @@ LD_LIBRARY_PATH=/ /bench {ROUNDS+WARMUP} {CALLS} > /output/times.csv 2> /output/
 
     run = read_run(out)
     (out/'summary.json').write_text(json.dumps(run, indent=2)+'\n')
-    report = comparison(run, baseline)
+    report = comparison(run, baseline, args.labels)
     (out/'benchmark.md').write_text(report)
     print(report, end='')
 

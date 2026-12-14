@@ -813,6 +813,15 @@ or changing either directory.
 python3 -m tools.eval.pr_latency --replay "$NEW" --baseline "$BASE"
 ```
 
+The default headings match the PR template. When comparing two revisions
+on the same branch, add `--labels parent candidate` to the comparison.
+This changes only the column names and their references in the report.
+Pass the same labels on replay to reproduce the named table. For example,
+
+```sh
+python3 -m tools.eval.pr_latency --replay "$NEW" --baseline "$BASE" --labels parent candidate
+```
+
 Both live and replay comparisons read `run.json` and the compressed guest
 files in `latency/`. They recompute medians from the recorded rounds and
 warmups, ignoring cached summaries. The guest settings and CPU must match.
