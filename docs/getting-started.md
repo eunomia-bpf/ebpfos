@@ -25,15 +25,36 @@ and [examples](../examples/README.md)), or build from source following the
 [developer build guide](dev/building.md). Run `ebpfos fetch --help` and
 `ebpfos vm --help` for download, image, memory, and output options.
 
+For another edit against the same base, keep the first build's
+`component.json` and pass its directory as `--catalog`. See
+[repeating an edit](writing-a-component.md#repeat-an-edit-against-the-same-base)
+for the build command and BTF selection.
+
 ## Work inside the matching guest
 
 Publication changes a running eBPFOS kernel. Run the publication commands
 inside that kernel as root, rather than on an arbitrary host kernel.
 Use a component built from the matching catalog and type information.
 
+For a single boot with the installed host command, run
+`ebpfos --bundle "$BUNDLE" vm --current-cli` from your component folder.
+This supplies the host's Python sources for `runtime`, `tools` and
+`elftools` together on a separate guest import path. The release's
+compiler, native library and BTF remain in use. An older library still
+cannot provide newer publication policies.
+
+Use `--kernel-image "$BZIMAGE"` in place of `--image` to boot a prebuilt
+kernel with that userspace. Supply matching build inputs and a compatible
+library before publishing. The kernel option alone does not replace them.
+
 Read [writing a component](writing-a-component.md) for preparation and
 [scopes and rollback](scopes-and-rollback.md) for selecting a test process.
 Start with one small component and a test command whose result you know.
+
+On a matching guest with policy support, `ebpfos publish change.component
+--scope pid --pid PID --safe` selects the same policy as `--policy safe`.
+Replace `PID` with the test process ID. Use one policy option per command.
+`--livepatch` and `--policy livepatch` select the default behavior.
 
 ## Check what happened
 
@@ -47,7 +68,7 @@ so you can pass it to `ebpfos rollback`. Read the component's load output and
 verifier logs separately: publication success alone does not establish a
 verified tier.
 
-## Drive the commands from an agent
+## Drive the commands over MCP
 
 `ebpfos mcp` is a Model Context Protocol server on standard input and output.
 Its tools `fetch`, `component_build`, `publish`, `list` and `rollback` take
@@ -57,5 +78,26 @@ the JSON it printed and its other output. `--bundle`, `--state` and `--pins`
 given to `ebpfos mcp` apply to every call. The output shapes are not a stable
 interface yet, and the server keeps no history beyond the live publications
 that `list` reads.
+
+For example, send these arguments to `publish` inside a matching guest:
+
+```json
+{"component":"syscall.component","scope":"cgroup","cgroup":"/sys/fs/cgroup/hello","policy":"safe"}
+```
+
+The optional `policy` matches `publish --policy` and defaults to `livepatch`.
+An older bundle without policy support rejects `safe`. On success,
+`structuredContent.result` contains the component, scope, selected PID or
+cgroup, policy and publication ID. Pass its `rollback` object unchanged as
+the arguments to `rollback`. For example, an ID of `abc` gives
+`{"publication":"abc"}`. Omitting the ID selects the latest publication.
+An explicit null or empty ID is an error.
+
+`tier` reports what the kernel loaded for the entry programs, independently
+of policy. It is `verified`, `trusted`, `native`, `mixed` for different tiers,
+or `null` when information is missing, including with older libraries
+that expose only the program ID and type. See `entry_tiers` for each entry.
+This says nothing about the tiers of its callees. `list` preserves these
+fields for new publications.
 
 If setup fails, use [troubleshooting](troubleshooting.md).
