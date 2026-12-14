@@ -94,13 +94,11 @@ def _library(path=None):
     lib.rt_component_version_link.restype = C.c_int
     lib.rt_component_version_bind_cgroup.argtypes = [pointer, C.c_char_p]
     lib.rt_component_version_bind_cgroup.restype = C.c_int
-    lib.rt_component_version_bind_process.argtypes = [pointer, C.c_uint64]
-    lib.rt_component_version_bind_process.restype = C.c_int
     lib.rt_component_version_update.argtypes = [pointer, C.c_int, pointer]
     lib.rt_component_version_update.restype = C.c_int
-    # Existing libraries keep their ordinary operations. Epoch operations
-    # require these additive symbols; old libraries omit epoch listing fields.
+    # Older libraries can inspect objects without process or epoch support.
     for name, arguments in {
+        'rt_component_version_bind_process': [pointer, C.c_uint64],
         'rt_component_version_link_epoch': [pointer, C.c_char_p],
         'rt_component_version_update_epoch': [pointer, C.c_int, pointer, C.c_int, C.c_int],
         'rt_component_link_epoch_info': [C.c_int, u32, u32, u32],
@@ -530,10 +528,15 @@ class ComponentVersion:
         return ComponentLink(_check(function(self._open(), _text(module))), self.lib)
 
     def bind(self, *, scope='global', module=None, cgroup=None, pid=None, epoch=False, state_families=(), context_contract=None):
+        if epoch and scope in ('pid', 'object', 'cgroup'):
+            raise OSError(errno.EOPNOTSUPP, 'epoch binding requires global scope')
         if scope == 'pid':
             if pid is None or pid <= 0:
                 raise ValueError('a positive pid is required')
-            return ComponentRuleLink(_check(self.lib.rt_component_version_bind_process(self._open(), pid)), self.lib)
+            bind_process = getattr(self.lib, 'rt_component_version_bind_process', None)
+            if bind_process is None:
+                raise OSError(errno.EOPNOTSUPP, 'component library lacks process binding')
+            return ComponentRuleLink(_check(bind_process(self._open(), pid)), self.lib)
         if scope == 'object':
             link_type = ComponentRuleLink if cgroup is not None else ComponentLink
             return link_type(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)

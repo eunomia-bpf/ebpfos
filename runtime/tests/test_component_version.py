@@ -38,6 +38,15 @@ def test_open_is_read_only_and_root_names_do_not_define_members(artifacts):
         assert not version.handle.value
 
 
+def test_epoch_requires_global_scope(artifacts):
+    work, library = artifacts
+    with ComponentVersion(COMPONENT, work/'same.o', library=library) as version:
+        for scope in ('pid', 'cgroup', 'object'):
+            with pytest.raises(OSError) as failure:
+                version.bind(scope=scope, pid=1, cgroup='/unused', epoch=True)
+            assert failure.value.errno == errno.EOPNOTSUPP
+
+
 def test_missing_program_cannot_be_opened(artifacts):
     work, library = artifacts
     with pytest.raises(OSError) as missing:

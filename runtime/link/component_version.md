@@ -105,6 +105,11 @@ Its `update(program_fd, expected=old_program_fd)` changes the verified policy.
 The prepared version catalog stays immutable. Global `ComponentLink` objects
 keep their program-array updates and listing interface.
 
+`version.bind(epoch=True)` requires global scope. A PID, cgroup or object
+scope returns `EOPNOTSUPP` before creating a link. Libraries without process
+binding can still inspect component objects. They return `EOPNOTSUPP` for
+PID binding. Selecting `safe` still requires library support for that policy.
+
 A version owns its program fds; a link owns
 one multi-target `bpf_link` fd. Closing Python/C owners closes those fds. Pins
 retain them independently. Reopen a version with `pinned=True`, or a link with
