@@ -148,6 +148,31 @@ int policy_wait(void *ctx)
 {
  return wait_once();
 }
+#elif CASE >= 25 && CASE <= 27
+/* The caller always supplies a writable word. Only the callee's declared
+ * permission distinguishes the two otherwise identical store programs.
+ */
+#if CASE == 27
+#define WORD_ACCESS
+#else
+#define WORD_ACCESS __attribute__((btf_decl_tag("arg:readonly")))
+#endif
+__noinline int access_word(__u64 *word __arg_nonnull WORD_ACCESS)
+{
+ __u64 previous = *word;
+
+#if CASE != 25
+ *word = previous + 1;
+#endif
+ return previous;
+}
+
+SEC("syscall") int policy_word(void *ctx)
+{
+ __u64 value = 0;
+
+ return access_word(&value);
+}
 #elif CASE == 13 || CASE == 14
 /* A failed operation must drop the lock just like the success path. */
 SEC("syscall") int policy_cleanup(void *ctx)
