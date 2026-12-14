@@ -496,16 +496,21 @@ class MeasurementIOAssertions:
             from tools.aot import export
             plan = root/'image.tsv'; plan.write_text('object.o\troot\troot\tauto\t-\n')
             args = SimpleNamespace(run=root/'export-run', driver=root/'retained-exporter',
-                kernel_image=root/'retained-kernel', verify_only=True, verifier_log_level=15,
-                load_cpu_seconds=60, load_jobs=4, memory_mib=6144, timeout_seconds=600,syscall_loader=True)
+                kernel_image=root/'retained-kernel', verify_only=True,
+                load_cpu_seconds=60, load_jobs=4, memory_mib=6144, timeout_seconds=600)
             with patch.object(export, 'guest', side_effect=RuntimeError('preview only')) as transport, \
                     patch('tools.eval.workloads.applications.python_runtime_files',return_value={}):
-                with self.assertRaisesRegex(RuntimeError, 'preview only'):
-                    export.export_units({'image.tsv':plan,'object.o':root/'object.o'}, args)
-            self.assertIn('--level 15 --cpu-seconds 60 -- /image_export --verify-only --load-cpu-seconds 60', transport.call_args.args[4])
-            self.assertNotIn('--verifier-log-level',transport.call_args.args[4])
-            self.assertIn('census-load.py',transport.call_args.args[3])
-            subprocess.run(['sh','-n'],input=transport.call_args.args[4],text=True,check=True)
+                for explicit, level, expected in ((False, None, None), (False, 0, 0), (False, 15, 15),
+                                                  (True, None, 21), (True, 15, 15)):
+                    args.syscall_loader, args.verifier_log_level = explicit, level
+                    with self.assertRaisesRegex(RuntimeError, 'preview only'):
+                        export.export_units({'image.tsv':plan,'object.o':root/'object.o'}, args)
+                    supplied, launch = transport.call_args.args[3:5]
+                    self.assertEqual('census-load.py' in supplied, expected is not None)
+                    self.assertNotIn('--verifier-log-level', launch)
+                    prefix = '' if expected is None else f'--level {expected} --cpu-seconds 60 -- '
+                    self.assertIn(prefix+'/image_export --verify-only --load-cpu-seconds 60', launch)
+                    subprocess.run(['sh','-n'],input=launch,text=True,check=True)
             from runtime.measure.census_load import Load, copy_load, trace_loads
             import ctypes as C
             import struct
@@ -528,8 +533,9 @@ class MeasurementIOAssertions:
             self.assertEqual(C.string_at(copied.func_info,8),bytes(range(8)))
             self.assertEqual(C.string_at(copied.fd_array,12),struct.pack('<3i',109,110,111))
             self.assertEqual(C.string_at(copied.ebpfos_field_accesses,16),bytes(range(16)))
-            self.assertEqual(trace_loads(['/bin/sh','-c','/bin/true & /bin/true & wait'],plan,root/'trace-control'),0)
-            self.assertEqual(json.loads((root/'trace-control/summary.json').read_text())['captured_loads'],0)
+            self.assertEqual(trace_loads(['/bin/sh','-c','/bin/true & /bin/true & wait'],plan,root/'trace-control',level=0),0)
+            summary = json.loads((root/'trace-control/summary.json').read_text())
+            self.assertEqual((summary['captured_loads'],summary['log_level'],summary['log_bytes']),(0,0,0))
             from tools.aot.elf import ELF
             image=ELF.empty(); image.header[2]=247; image.write(root/'object.o')
             captured=root/'export-run/run'
