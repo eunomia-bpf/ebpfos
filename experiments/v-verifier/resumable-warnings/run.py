@@ -26,7 +26,7 @@ def build(tree, out):
     flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
                                      'core', 'irreader', 'bitwriter', '--system-libs'], text=True)
     run('clang++-18', HERE / 'lower.cpp', *flags.split(), '-std=c++17', '-O1', '-o', out / 'lower')
-    names = sorted({n for group in CASES.values() for n in group})
+    names = sorted({n for group in CASES.values() for n in group['inputs']})
     with (out / 'sites.tsv').open('w') as stream:
         run(sys.executable, HERE / 'sites.py', native, *names, stdout=stream)
     for name in names:
@@ -37,19 +37,14 @@ def build(tree, out):
             '-passes=ebpfos-btf-native-object-descriptions,verify', rebound, '-o', out / (name + '.bc'),
             env=dict(os.environ, EBPFOS_TYPE_BTF=str(native)))
 
-    for label, (root, *callees) in CASES.items():
+    for label, case in CASES.items():
+        root, *callees = case['inputs']
         work = out / label
         work.mkdir()
         unit = providers[root][0]
         ir = out / (root + '.bc')
-        members = [root, *callees]
-        if label == 'fair':
-            members.append('update_cfs_rq_load_avg')
-        if label == 'cubic':
-            members.extend(['__ebpfos_scalar_computation.' + root,
-                            '__ebpfos_scalar_computation.' + root + '.1'])
         manifest = work / 'component.json'
-        manifest.write_text(json.dumps(dict(id=label, members=members, entry_points=[root])))
+        manifest.write_text(json.dumps(dict(id=label, members=case['members'], entry_points=[root])))
         run(BIN / 'census-unit', '--bindings', ir, root, work / 'bindings.tsv')
         with (work / 'bindings.tsv').open() as src, (work / 'ids.csv').open('w') as dst:
             run(tree / 'compiler/koperation-ids', native, stdin=src, stdout=dst)
@@ -91,7 +86,7 @@ def compare(tree, out):
                        f'echo "$rc" > {prefix}.rc',
                        f'if [ "$rc" = 0 ]; then ebpfos rollback > {prefix}.rollback; fi',
                        f'ebpfos list > {prefix}.list']
-    guest(out / 'work', out, tree / 'inputs/native.bzImage', files, launch, 'paired',
+    guest(out / 'work', out, tree / 'inputs/native.bzImage', files, '\n'.join(launch), 'paired',
           memory_mib=1024, retire_staging=True)
 
     def read(name):
@@ -106,7 +101,11 @@ def compare(tree, out):
             assert json.loads(read(label + '.rollback'))['rolled_back'] == result['id']
             print(label, 'verified')
         else:
-            print(label, read(label + '.err'))
+            error = read(label + '.err')
+            expected = ('cannot find address for kernel function bpf_ebpfos_warn_once'
+                        if label.endswith('-lowered') else 'load failed: -EINVAL')
+            assert expected in error, (label, error)
+            print(label, expected)
 
 
 if __name__ == '__main__':

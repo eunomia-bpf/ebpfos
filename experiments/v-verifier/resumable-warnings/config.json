@@ -1,6 +1,6 @@
 {
-  "reno": ["tcp_reno_cong_avoid", "tcp_slow_start", "tcp_cong_avoid_ai"],
-  "cubic": ["cubictcp_cong_avoid", "tcp_slow_start", "tcp_cong_avoid_ai"],
-  "fair": ["set_next_task_fair"],
-  "clock": ["update_rq_clock"]
+  "reno": {"inputs": ["tcp_reno_cong_avoid", "tcp_slow_start", "tcp_cong_avoid_ai"], "members": ["tcp_reno_cong_avoid", "tcp_slow_start", "tcp_cong_avoid_ai"]},
+  "cubic": {"inputs": ["cubictcp_cong_avoid", "tcp_slow_start", "tcp_cong_avoid_ai"], "members": ["cubictcp_cong_avoid", "tcp_slow_start", "tcp_cong_avoid_ai", "__ebpfos_scalar_computation.cubictcp_cong_avoid", "__ebpfos_scalar_computation.cubictcp_cong_avoid.1"]},
+  "fair": {"inputs": ["set_next_task_fair"], "members": ["set_next_task_fair", "update_cfs_rq_load_avg"]},
+  "clock": {"inputs": ["update_rq_clock"], "members": ["update_rq_clock"]}
 }
