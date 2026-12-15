@@ -55,6 +55,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    selected slot must save the same complete pointer on every path
    into a call. Across finite nested branches, checking shared stores
    once after each join agrees with replaying every path separately.
+   For a complete write sequence with accurate pointer payloads,
+   `loaded_borrow` derives the caller's read bounds from the eight
+   bytes loaded at the selected slot and the signed displacement.
    A nullable typed result needs a null check before use. Each
    physical return register supplies its own read-only bound. Decoding
    and complete coverage of return sources remain assumptions.

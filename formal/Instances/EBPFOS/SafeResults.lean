@@ -1,3 +1,4 @@
+import Core.NativeCells
 import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.FieldReader
 
@@ -1101,6 +1102,101 @@ theorem result_borrow {base : BitVec 64} {size view field : Nat} {readable : Nat
     simpa using (within 0 view).mpr (by simpa using fits)
   exact ⟨bound, addr, by rw [addr]; omega, inside, by rwa [addr], by rwa [addr]⟩
 
+/-- Store payloads are independent of the spill classification. The
+bytes of a scalar or partial write can have arbitrary values. -/
+structure Write where
+  store : Store
+  data : Bytes.Memory
+
+def Write.apply (base : Nat) (mem : Bytes.Memory) (w : Write) : Bytes.Memory :=
+  fun addr =>
+    let start := base + w.store.start
+    if start ≤ addr ∧ addr < start + w.store.bytes then w.data (addr - start)
+    else mem addr
+
+/-- A decoded full pointer store writes the actual address bits for
+its frame. Equal bytes alone do not confer pointer provenance. -/
+def Write.Faithful (top : Nat → BitVec 64) (w : Write) : Prop :=
+  ∀ p, w.store.value = some p → w.store.bytes = 8 →
+    ∀ i, i < 8 → w.data i = Bytes.byte (top p.frame + BitVec.ofInt 64 p.offset) i
+
+private theorem last_bytes {top : Nat → BitVec 64} {writes : List Write}
+    {pos : Nat} {p : Pointer} (base : Nat) (mem : Bytes.Memory)
+    (faithful : ∀ w ∈ writes, w.Faithful top)
+    (last : (writes.map Write.store).reverse.find? (fun w => w.touches pos) =
+      some ⟨pos, 8, some p⟩) :
+    ∀ i, i < 8 → writes.foldl (Write.apply base) mem (base + pos + i) =
+      Bytes.byte (top p.frame + BitVec.ofInt 64 p.offset) i := by
+  rw [← List.map_reverse] at last
+  rw [← List.reverse_reverse writes]
+  rw [← List.reverse_reverse writes] at faithful
+  generalize writes.reverse = ws at *
+  induction ws with
+  | nil => contradiction
+  | cons w ws ih =>
+    rw [List.reverse_cons, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    rw [List.map_cons, List.find?_cons] at last
+    intro i small
+    rw [List.reverse_cons] at faithful
+    by_cases hit : w.store.touches pos = true
+    · rw [hit] at last
+      have saved := Option.some.inj last
+      have bytes := faithful w (by simp) p (by rw [saved]) (by rw [saved]) i small
+      simp [Write.apply, saved, small, show base + pos + i - (base + pos) = i by omega, bytes]
+    · rw [Bool.eq_false_iff.mpr hit] at last
+      have prior := ih (fun v hv => faithful v (List.mem_append.mpr (.inl hv))) last i small
+      simp only [Store.touches, decide_eq_true_eq] at hit
+      simp only [Write.apply]
+      rw [if_neg (by omega)]
+      exact prior
+
+/-- Read the selected eight bytes from the resulting memory using the
+native little-endian reader. The whole slot must fit without wrap. -/
+theorem Flow.read_spill {flow : Flow} {pos outgoing incoming : Nat} {p : Pointer}
+    {top : Nat → BitVec 64} {writes : List Write} {base : BitVec 64} (mem : Bytes.Memory)
+    (ok : recover (flow.run outgoing incoming) pos = some p)
+    (path : writes.map Write.store ∈ flow.paths)
+    (faithful : ∀ w ∈ writes, w.Faithful top) (room : base.toNat + outgoing ≤ 2^64) :
+    X86Control.readWord (writes.foldl (Write.apply base.toNat) mem)
+      (base + BitVec.ofNat 64 pos) = top p.frame + BitVec.ofInt 64 p.offset := by
+  obtain ⟨_, fits, _, last⟩ := flow.recover_iff.mp ok _ path
+  apply NativeCells.read_word_of_bytes
+  intro i small
+  have addr : (base + BitVec.ofNat 64 pos + BitVec.ofNat 64 i).toNat =
+      base.toNat + pos + i := by
+    rw [BitVec.toNat_add, BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show pos < 2^64 by omega),
+      Nat.mod_eq_of_lt (show base.toNat + pos < 2^64 by omega),
+      Nat.mod_eq_of_lt (show i < 2^64 by omega), Nat.mod_eq_of_lt (by omega)]
+  rw [addr]
+  exact last_bytes _ mem faithful last i small
+
+/-- The actual word loaded from the argument slot, adjusted by the
+wrapper's signed displacement, yields the bounded caller borrow. -/
+theorem loaded_borrow {flow : Flow} {pos outgoing incoming : Nat}
+    {top : Nat → BitVec 64} {writes : List Write} {argBase base : BitVec 64}
+    {size view field : Nat} {readable : Nat → Prop} (mem : Bytes.Memory)
+    (ok : checkPath limit sizes actual (first :: rest) = true)
+    {call : Call} (member : call ∈ first :: rest)
+    (slot : call.slots[call.index]? = some (recover (flow.run outgoing incoming) pos))
+    (path : writes.map Write.store ∈ flow.paths)
+    (faithful : ∀ w ∈ writes, w.Faithful top) (room : argBase.toNat + outgoing ≤ 2^64)
+    (frame : sizes[actual.frame]? = some size) (extent : base.toNat + size ≤ 2^64)
+    (layout : top actual.frame = base + BitVec.ofNat 64 size)
+    (fits : actual.offset + view ≤ 0) (inside : field + 4 ≤ view)
+    (aligned : (base.toNat + (size + actual.offset).toNat + field) % 4 = 0)
+    (live : ∀ i, i < view → readable (base.toNat + (size + actual.offset).toNat + i)) :
+    let word := X86Control.readWord (writes.foldl (Write.apply argBase.toNat) mem)
+      (argBase + BitVec.ofNat 64 pos)
+    let addr := word + BitVec.ofInt 64 call.delta
+    addr.toNat = base.toNat + (size + actual.offset).toNat ∧
+      FieldReader.Borrow readable addr view field := by
+  obtain ⟨off, found, _, _, delta⟩ := (path_iff.mp ok).2 call member
+  have load := Flow.read_spill mem (Option.some.inj (slot.symm.trans found)) path faithful room
+  dsimp only at load ⊢
+  rw [load, BitVec.add_assoc _ (BitVec.ofInt 64 off), ← BitVec.ofInt_add, delta, layout]
+  exact (result_borrow ok frame extent fits inside aligned live).2
+
 /- The seventh slot supplies an interior pointer. Both wrappers return
 the same byte, one by moving backwards and the other forwards. -/
 private def outer : Call :=
@@ -1130,6 +1226,16 @@ example : checkPath 512 [16] ⟨0, -8⟩ [seventh outgoing, inner] = true ∧
 -- Crossing the slot boundary changes just one byte of the argument.
 -- A complete store after the join can supply a fresh pointer again.
 private def saveArg : Store := ⟨8, 8, some ⟨0, -4⟩⟩
+-- Even a one-byte scalar overwrite that leaves the word unchanged
+-- removes the spill evidence for that slot.
+example :
+    let ptr : BitVec 64 := 0x1122334455667788
+    let save : Write := ⟨saveArg, Bytes.byte ptr⟩
+    let same : Write := ⟨⟨15, 1, none⟩, fun _ => 0x11⟩
+    let writes := [save, same]
+    X86Control.readWord (writes.foldl (Write.apply 0) (fun _ => 0)) 8 = ptr ∧
+      recover (Area.record 16 16 (writes.map Write.store)) 8 = none := by decide
+
 private def damaged := Area.record 16 16 [saveArg, ⟨7, 2, none⟩]
 private def intact := Area.record 16 16 [saveArg, ⟨0, 8, none⟩]
 private def joined := intact.merge damaged

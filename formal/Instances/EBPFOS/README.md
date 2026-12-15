@@ -357,6 +357,18 @@ The proof assumes correct argument areas, pointer classification
 and complete decoded store sequences, including all incoming paths.
 It does not infer the control-flow graph or check store permission.
 
+`Stack.Flow.read_spill` connects recovery to the eight little-endian
+bytes read from memory after a concrete sequence of writes. The
+initial bytes are arbitrary. An ordinary one-byte store invalidates
+the spill even if it writes back exactly the original byte.
+`Stack.loaded_borrow` adds the wrapper's signed displacement to the
+loaded word and derives the caller's bounded read from that address.
+
+This requires a complete ordered trace of writes at nonwrapping
+addresses, correct frame tops and accurate bytes for classified
+pointer stores. Mapping, lifetime and readability remain premises.
+The result does not cover concurrent modification of the slot.
+
 The [borrowed stack check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L14207),
 the [independent exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L23557)
 and the [result cases](../../../runtime/tests/test_readonly_result_kvm.py)
