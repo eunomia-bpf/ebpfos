@@ -32,7 +32,7 @@ SEC("syscall") int check(void *ctx)
     return EXPR;
 }
 
-char license[] SEC("license") = "GPL";
+char LICENSE[] SEC("license") = "GPL";
 """
 
 
