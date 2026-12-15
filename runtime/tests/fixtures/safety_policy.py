@@ -329,6 +329,55 @@ def check_readonly_arguments(tmp_path, output, image, files, positive, refusals,
     check_readonly_execution(tmp_path, output, image, inputs, results)
 
 
+def readonly_result_cases():
+    """Expected read-only verdicts for paired and default program loads."""
+    storage = 'safe policy: read-only result requires stable read-only storage'
+    write = 'cannot write into rdonly_mem'
+    short = 'mem_size=4 off=4 size=1'
+    end = 'mem_size=17 off=17 size=1'
+    scalar = "invalid mem access 'scalar'"
+    # Indexed by CASE. Columns are safe (both modes), plain livepatch,
+    # component livepatch. None means that the load must succeed.
+    ok = (None, None, None)
+    readonly = (write, write, None)
+    unstable = (storage, None, None)
+    return {
+        'readonly_result': [
+            ok, (short, short, short), readonly,
+            ('value_size=12 off=0 size=64', None, None),
+            unstable, unstable, unstable,
+            ('safe policy: invalid read-only result size', None, None),
+            ('safe policy: conflicting read-only result contract', None, None),
+            (scalar, scalar, scalar), ok, unstable, unstable,
+        ],
+        'readonly_native': [
+            ok, ok, (end, end, end), readonly,
+            ('mem_size=17 off=0 size=18', None, None), unstable, unstable, ok,
+            ('safe policy: invalid scalar result span off=0 size=1', None, None),
+            ('safe policy: invalid scalar result span off=0 size=17', None, None),
+        ],
+        'readonly_chain': [
+            ok, ok, unstable, unstable, ('mem_size=4 off=0 size=5', None, None), readonly,
+        ],
+    }
+
+
+def check_default_results(directory, group, cases):
+    """Match load-only controls against the plain livepatch column."""
+    expected = readonly_result_cases()[group]
+    with gzip.open(directory / 'negative.csv.gz', 'rt') as stream:
+        rows = list(csv.DictReader(stream))
+    for index, (case, row) in enumerate(zip(cases, rows, strict=True)):
+        assert row['case'] == f'/case-{case}.o' and 'run_error' not in row, row
+        _, plain, _ = expected[case]
+        if plain is None:
+            assert row['loaded'] == '1' and row['error'] == '0', row
+        else:
+            log = gzip.decompress((directory / f'control-{index}.verifier.gz').read_bytes()).decode()
+            assert row['loaded'] == '0' and int(row['error']) == -errno.EACCES, row
+            assert any(line.endswith(plain) for line in log.splitlines()), (row, log[-1200:])
+
+
 def check_readonly_execution(tmp_path, output, image, files, results):
     # An accepted load alone must never select a program for execution.
     objects = [f'{name}.o' for name in results]
