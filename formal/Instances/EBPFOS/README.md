@@ -66,6 +66,41 @@ that retained values agree. The selected scalar leaves access no heap cells,
 so their code requires no field relocation. This does not certify layout
 changes for arbitrary kernel bodies or a concrete native migration routine.
 
+## Polling a volatile flag
+
+[`SafePoll.lean`](SafePoll.lean) covers two loop blocks in the
+[polling controls](../../../tools/componentizer/tests/protocol_loops/program.c)
+after a successful map lookup. `fetch_block` uses the instruction decoder
+on the block image. `shape_unique` rules out substituting a counted poll
+for a plain one or changing the initial counter in a progress claim.
+
+The counted block tests the old low word after a 64-bit decrement.
+`counted_back` proves exactly when it branches back, including the final
+iteration where the decrement wraps. An initial counter of seven permits
+at most eight flag reads. `busy_exact` shows that a permanently busy flag
+uses all eight reads and prevents the plain loop from exiting.
+
+The safe profile supplies no protocol grants. `safe_plain` rejects the
+plain block for every claimed shape, independently of declaration tags.
+`checked_stops` also covers a conditional extension with a resident
+contract for the exact entry, block and observed cell. It needs a bound
+on producer work, bounded service and visibility of completion. This
+extension is a proof premise only. The kernel does not consume this table.
+
+`checked_run` connects this bound to the fetched instructions. Starting
+with arbitrary values in R1 through R3, each flag load consumes one
+observation. A plain poll takes two instructions per observation. A
+counted poll initializes once, then takes nine instructions for a busy
+sample or two for a clear sample. For a count of seven, `busy_run` gives
+exactly 73 instructions on a permanently busy flag. An immediately clear
+flag needs only three. Both paths stop just before the following value
+load. `past_exit` excludes any longer run of the same block.
+
+The proof assumes a stable code image, correct entry and cell binding,
+and a readable flag at the address in R0. It covers only these instruction
+forms. Instruction counts imply no scheduling latency bound or guarantee
+about translation to native instructions.
+
 ## Object lifetime and factory return
 
 The general extension is `Core/Objects.lean`; `Core/ObjectSystem.lean` shares
