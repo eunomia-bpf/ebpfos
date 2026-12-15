@@ -367,7 +367,10 @@ return reaches the right node with the wrong state.
 
 [`SafeSleep.lean`](SafeSleep.lean) adds the B1 check on the same graph.
 `B1.blocking_iff` proves that a target is marked exactly when a finite call
-path leads to a blocking resident contract. Each productive pass removes
+path leads to a blocking resident contract, an explicit sleep or a mutex
+acquisition. The resource table distinguishes mutexes from spin locks.
+The context check at the operation alone cannot rule out a wrapper that
+enables interrupts before taking a mutex. Each productive pass removes
 at least one edge, so the node count suffices even for cycles and shared
 callees. `B1.declarations_irrelevant` shows that replacing the function
 table leaves this check unchanged for fixed nodes, resources and boundary.
@@ -378,9 +381,33 @@ this check to the state reached before the call. In the shared-leaf example
 the direct native call can sleep in both programs. Only the program that
 releases its RCU read lock before calling the wrapper passes B1.
 
-Complete target resolution (including callbacks), correct membership and
-kernel facts are premises. These proofs do not cover extraction, calls
-inside native code, later replacements or `livepatch`.
+For an unmarked verified entry, `B1.nonblocking_entry` excludes blocking
+instructions at the current PC and every saved continuation after any
+finite execution. Each suspended callee is also unmarked. The proof
+restricts the verified scope to unmarked members and shows that every
+outgoing call from that scope keeps its original permission. It uses
+context checking and call admission, without assuming `B1.checkCalls`
+or native state postconditions. The converse does not hold. A function
+can be marked because it contains an unreachable sleep instruction.
+
+Starting with an empty stack at a verified entry, `B1.blocking_stack`
+traces each suspended call back to its original input state. If the
+current body is marked, every suspended callee is marked and its checked
+entry context permits sleep. A return continuation alone would give the
+state after the call. The result concerns declared entry contexts.
+Relating them to runtime states also requires sound native effects.
+
+With balanced frames, a typed start and sound native effects,
+`B1.blocking_frames_clear` covers explicit sleep, mutex acquisition and
+calls to marked targets. At each such instruction, the running state
+permits sleep. Spin, IRQ-shared spin and RCU depths are zero there and
+at every suspended caller's return point. This does not grant permission
+to sleep at the return point. In the `irqReturn` example the callee
+disables interrupts after sleeping and returns with interrupts off.
+
+Complete target resolution (including callbacks), correct membership,
+resource kinds and kernel facts are premises. These proofs do not cover
+extraction, calls inside native code, later replacements or `livepatch`.
 
 | Lean premise | Check that must discharge it | Current limit |
 |---|---|---|
