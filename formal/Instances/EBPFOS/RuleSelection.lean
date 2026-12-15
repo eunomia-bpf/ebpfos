@@ -470,6 +470,143 @@ theorem removal_orders (live : h.attached = true) (next : Nat) :
     result.2.offline.active = h.offline.active := by
   simp [update, replace, offline, active, live, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
+/-- Serialized operations on one open descriptor, indexed by the number
+of installed programs. A failed comparison or detached update is still a
+step. Attachments and publications through other handles are excluded. -/
+inductive History : Handle → Nat → Handle → Prop where
+  | done (h) : History h 0 h
+  | update {h u n} (expected : Option Nat) (next : Nat)
+      (tail : History (h.update expected next).2 n u) :
+      History h ((if (h.update expected next).1 = .installed then 1 else 0) + n) u
+  | unlink {h u n} (tail : History h.unlink n u) : History h n u
+  | offline {h u n} (nonempty : h.link.ancestry ≠ []) (tail : History h.offline n u) :
+      History h n u
+
+variable {u : Handle} {n : Nat}
+
+/-- No subsequent operation on a detached descriptor can install a
+program or recover its reservations. Offlining can still remove peers. -/
+theorem History.detached (steps : History h n u) (gone : h.attached = false) :
+    n = 0 ∧ u.attached = false ∧ u.link = h.link := by
+  induction steps with
+  | done => exact ⟨rfl, gone, rfl⟩
+  | @update h u n expected next _ ih =>
+    have failed : h.update expected next = (.detached, h) := by simp [Handle.update, gone, replace]
+    rw [failed] at ih
+    simpa [failed] using ih gone
+  | unlink _ ih => exact ih rfl
+  | offline _ _ ih => exact ih rfl
+
+private theorem update_count (h : Handle) (expected : Option Nat) (next : Nat) :
+    let result := h.update expected next
+    result.2.active.length = h.active.length ∧
+      result.2.epoch = h.epoch + (if result.1 = .installed then 1 else 0) := by
+  cases live : h.attached with
+  | false => simp [update, live, replace]
+  | true =>
+    by_cases ok : expected = none ∨ expected = some h.link.program <;>
+      simp [update, live, replace, ok, active]
+
+private theorem offline_count (h : Handle) :
+    h.offline.active.length ≤ h.active.length ∧
+    h.offline.epoch + h.offline.active.length = h.epoch + h.active.length := by
+  obtain ⟨links, ticks⟩ := offline_effect h
+  have partition := List.length_eq_countP_add_countP
+    (l := h.active) (fun l => l.ancestry == h.link.ancestry)
+  have flip (v : Bool) : decide (¬ v = true) = !v := by cases v <;> rfl
+  simp only [flip] at partition
+  rw [links, ticks, ← List.countP_eq_length_filter]
+  simp only [bne]
+  omega
+
+/-- An epoch advances once for every successful replacement and once
+for every link actually removed, even across repeated cleanup. -/
+theorem History.accounting (steps : History h n u) :
+    u.active.length ≤ h.active.length ∧
+      u.epoch = h.epoch + n + (h.active.length - u.active.length) := by
+  induction steps with
+  | done => simp
+  | @update h u n expected next _ ih =>
+    have counts := update_count h expected next
+    dsimp only at counts
+    omega
+  | @unlink h u n _ ih =>
+    have counts : h.unlink.epoch + h.unlink.active.length = h.epoch + h.active.length ∧
+        h.unlink.active.length ≤ h.active.length := by
+      cases live : h.attached <;> simp [active, Handle.unlink, live] <;> omega
+    omega
+  | @offline h u n _ _ ih =>
+    have counts := offline_count h
+    omega
+
+/-- The initial ownership check and prepared alternatives remain
+valid at every prefix, including after removal of the scoped group. -/
+theorem History.preserves (steps : History h n u) (published : Published h.active) :
+    Published u.active ∧
+    checkAlternatives q tiers bindings u.link = checkAlternatives q tiers bindings h.link := by
+  induction steps with
+  | done => exact ⟨published, rfl⟩
+  | update expected next _ ih =>
+    obtain ⟨valid, same, _⟩ := update_preserves (q := q) (tiers := tiers)
+      (bindings := bindings) published expected next
+    obtain ⟨final, kept⟩ := ih valid
+    exact ⟨final, kept.trans same⟩
+  | unlink _ ih => exact ih (unlink_preserves published).1
+  | @offline h _ _ nonempty _ ih => exact ih (offline_preserves (a := h.link) published nonempty).1
+
+private theorem offline_same (equal : h.offline.epoch = h.epoch) : h.offline = h := by
+  have keep (ls : List Link) (zero : ls.countP (fun l => l.ancestry == h.link.ancestry) = 0) :
+      ls.filter (fun l => l.ancestry != h.link.ancestry) = ls := by
+    apply List.filter_eq_self.mpr
+    intro l mem
+    have miss := List.countP_eq_zero.mp zero l mem
+    simpa [bne] using miss
+  simp only [offline] at equal
+  cases live : h.attached with
+  | true => simp [live] at equal; omega
+  | false =>
+    have left : h.pre.countP (fun l => l.ancestry == h.link.ancestry) = 0 := by omega
+    have right : h.post.countP (fun l => l.ancestry == h.link.ancestry) = 0 := by omega
+    simp [offline, keep _ left, keep _ right, left, right, live]
+    cases h
+    simp_all
+
+/-- An unchanged epoch certifies the entire handle is unchanged.
+Comparing program identities alone would miss a change and restore. -/
+theorem History.same_epoch (steps : History h n u) :
+    u.epoch = h.epoch ↔ u = h := by
+  refine ⟨?_, fun eq => by rw [eq]⟩
+  induction steps with
+  | done => exact fun _ => rfl
+  | @update h u n expected next tail ih =>
+    intro equal
+    have ticks := tail.accounting
+    have count := update_count h expected next
+    dsimp only at count
+    have unchanged := ih (by omega)
+    rw [unchanged]
+    cases live : h.attached with
+    | false => simp [Handle.update, live, replace]
+    | true =>
+      by_cases ok : expected = none ∨ expected = some h.link.program
+      · simp [Handle.update, live, replace, ok] at ticks
+        omega
+      · simp [Handle.update, live, replace, ok]
+  | @unlink h u n tail ih =>
+    intro equal
+    have ticks := tail.accounting
+    have count : h.unlink.epoch = h.epoch + h.attached.toNat := rfl
+    rw [ih (by omega)]
+    have gone : h.attached.toNat = 0 := by omega
+    cases h with
+    | mk pre link post live epoch =>
+      cases live <;> simp [Handle.unlink] at gone ⊢
+  | @offline h u n _ tail ih =>
+    intro equal
+    have ticks := tail.accounting
+    have count := offline_count h
+    exact (ih (by omega)).trans (offline_same (by omega))
+
 end Handle
 
 /-- A verified local entry together with its call boundary in the

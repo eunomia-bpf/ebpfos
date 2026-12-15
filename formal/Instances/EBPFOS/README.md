@@ -847,6 +847,21 @@ successful allocation, no unrelated publications and no epoch wrap.
 The [group lifecycle cases](../../../runtime/tests/component_cgroup_guest.py)
 exercise these orders separately in a guest.
 
+`Handle.History` follows one open descriptor through any finite sequence
+of these operations, without new attachments or unrelated publications.
+`History.accounting` computes the epoch increase as the number of
+installed programs plus the decrease in the active link count. Failed
+updates and repeated cleanup add nothing. After detachment the retained
+program stays fixed, even when taking the group offline removes peers.
+
+`History.same_epoch` shows that if the epoch stays fixed, the entire
+handle stays fixed. Comparing just the program cannot establish this.
+For example, installing a different program and restoring the original
+advances the epoch twice. A later update expecting the original program
+can still succeed. The comparison tests program identity alone.
+`History.preserves` carries ownership and the prepared entry checks
+through every such sequence.
+
 `checkAlternatives` checks the required entry slots for every target
 in every version of one link. Two versions can name the same table but
 resolve its slots to different functions. Even a version with no call
