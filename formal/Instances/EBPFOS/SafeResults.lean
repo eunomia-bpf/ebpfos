@@ -756,6 +756,79 @@ theorem check_iff (narrow : width ≤ 64) (used : uses ≠ []) :
         cases equal <;> simpa [observe, onNull] using h
       exact beq_iff_eq.mpr zero.symm
 
+/-- Both integral addresses are converted before an ordinary bitwise
+OR. Only the comparison observes the combined word. -/
+def paired (x y : BitVec 64) : Use width → Option Bool
+  | .compare equal k =>
+    some (((BitVec.ofNat width x.toNat ||| BitVec.ofNat width y.toNat) == k) == equal)
+  | .other => none
+
+private theorem paired_eq (x y : BitVec 64) (use : Use width) :
+    paired x y use = observe (x ||| y) use := by
+  cases use <;> simp only [paired, observe, BitVec.toNat_or, BitVec.ofNat_or]
+
+private theorem or_null (x y : BitVec 64) : x ||| y = 0 ↔ x = 0 ∧ y = 0 :=
+  BitVec.or_eq_zero_iff
+
+private theorem or_nil (x : BitVec 64) : x ||| 0 = x := BitVec.or_zero
+
+private theorem paired_observes (ok : check integral [u] = true) (x y : BitVec 64) :
+    paired x y u = some (if x = 0 ∧ y = 0 then onNull u else !onNull u) := by
+  simp only [paired_eq, observes ok (List.mem_singleton_self u), or_null]
+
+/-- Checking the final comparison is exact for the pair too. Fixing
+the other input at zero recovers the single-address necessity result. -/
+theorem paired_iff (narrow : width ≤ 64) :
+    check true [u] = true ↔
+      ∀ x y, paired x y u = some (if x = 0 ∧ y = 0 then onNull u else !onNull u) := by
+  constructor
+  · exact paired_observes
+  · intro exactPair
+    apply (check_iff narrow (by simp)).mpr
+    intro v mem x
+    obtain rfl := List.mem_singleton.mp mem
+    simpa only [paired_eq, or_nil, and_true, eq_self] using exactPair x 0
+
+/-- After both operands have been evaluated, equality splits into
+two tests joined by AND and inequality into two tests joined by OR. -/
+theorem split_pair (ok : check integral [u] = true) (x y : BitVec 64) :
+    paired x y u = (do
+      let a ← observe x u
+      let b ← observe y u
+      return if onNull u then a && b else a || b) := by
+  have test := observes ok (List.mem_singleton_self u)
+  rw [paired_observes ok, test, test]
+  by_cases hx : x = 0 <;> by_cases hy : y = 0 <;> cases h : onNull u <;>
+    simp [hx, hy, h]
+
+/-- Exact information about either input when its sibling is unknown.
+On the nonzero branch every left address remains possible, including
+zero. The right witness need not come from any particular program. -/
+theorem possible_iff (ok : check integral [u] = true) (x : BitVec 64) (bit : Bool) :
+    (∃ y, paired x y u = some bit) ↔ (bit = onNull u → x = 0) := by
+  constructor
+  · rintro ⟨y, pair⟩ rfl
+    rw [paired_observes ok] at pair
+    split at pair
+    · exact ‹x = 0 ∧ y = 0›.1
+    · cases h : onNull u <;> simp [h] at pair
+  · intro valid
+    by_cases zero : bit = onNull u
+    · exact ⟨0, by rw [paired_observes ok, if_pos (And.intro (valid zero) (rfl : (0 : BitVec 64) = 0)), zero]⟩
+    · refine ⟨1, ?_⟩
+      rw [paired_observes ok, if_neg (fun h => (by decide : (1 : BitVec 64) ≠ 0) h.2)]
+      cases bit <;> cases h : onNull u <;> simp [h] at zero ⊢
+
+/-- Recover the premise for classification or borrowing. A nonzero
+pair requires an independent null fact about the other address. -/
+theorem recover_test {x y : BitVec 64} {bit : Bool} (ok : check integral [u] = true)
+    (pair : paired x y u = some bit) (guard : bit ≠ onNull u → y = 0) :
+    observe x u = some bit := by
+  by_cases zero : bit = onNull u
+  · have hx := (possible_iff ok x bit).mp ⟨y, pair⟩ zero
+    rw [observes ok (List.mem_singleton_self u), if_pos hx, zero]
+  · simpa only [paired_eq, guard zero, or_nil] using pair
+
 /-- Recover the selected source of a nullable result, including
 forwarded choices. A comparison alone cannot supply a core type. -/
 theorem classify {inputs : Nullable.Inputs} {c : Nullable.Claim} {b : Boundary}

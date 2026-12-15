@@ -66,6 +66,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    inequality against zero can discharge the null guard for a selected
    result. The argument identity and read extent still need independent
    evidence.
+   If the bitwise OR of two full-width addresses is zero,
+   both are null. A nonzero OR alone cannot identify which result is
+   nonnull. An independent null test on one recovers the other guard.
    For a choice among nullable returns, the proof follows all incoming
    edges, including cycles. At least one producer must be reachable.
    Each possible producer must be verified and declare either null

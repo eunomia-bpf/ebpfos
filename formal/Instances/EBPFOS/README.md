@@ -324,6 +324,21 @@ use must compare the full word with zero for equality or inequality.
 the nonzero address `2^w` yield the same word. Wider conversions fall
 outside this characterization.
 
+For two integral addresses, `AddressTest.paired_iff` characterizes
+a single comparison after an ordinary bitwise OR. Both addresses have
+already been evaluated. `split_pair` turns equality with zero into
+two equalities joined by AND, and inequality into two inequalities
+joined by OR. This assumes both conversions feed only the OR and the
+combined word feeds only that comparison. It does not check the use
+graph or justify skipping either evaluation.
+
+`possible_iff` describes the information in the combined result.
+When the OR is nonzero, every value of the left address is possible
+if the right address is unconstrained. When the OR is zero, both
+addresses are zero. With independent evidence that the other address
+is zero on the nonzero branch, `recover_test` supplies the individual
+observation needed by `classify_choice` or `borrow`.
+
 For a checked nullable result, `AddressTest.classify` identifies the
 selected source as scalar zero or a permanent object of the declared
 type. For an argument-relative result, `AddressTest.borrow` uses the
