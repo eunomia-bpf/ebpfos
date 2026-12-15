@@ -6,6 +6,7 @@ import io
 from pathlib import Path
 
 import pytest
+from runtime.tests.fixtures.safety_policy import check_default_results
 from tests.toolchain import libbpf
 from tools.aot.elf import btf_types
 from tools.kvm_guest import guest
@@ -55,11 +56,4 @@ def test_readonly_native(request,tmp_path, *, baseline=None):
             log=gzip.decompress((output/label/'control-0.verifier.gz').read_bytes()).decode()
             assert ('read-only result requires stable unmanaged array storage' in log or 'return value not void or scalar' in log),log[-3000:]
         else:
-            rejected=rows(output/label/'negative.csv.gz')
-            assert len(rejected)==7 and all(row['loaded']=='0' for row in rejected),rejected
-            for case in (5,6):
-                log=gzip.decompress((output/label/f'control-{case-2}.verifier.gz').read_bytes()).decode()
-                assert ('record pointer result requires permanent native storage' if case==5 else 'read-only result requires stable unmanaged array storage') in log,log[-3000:]
-
-            log=gzip.decompress((output/label/'control-5.verifier.gz').read_bytes()).decode()
-            assert 'read-only result overlaps typed or managed fields' in log,log[-3000:]
+            check_default_results(output / label, 'readonly_native', (2, 3, 4, 5, 6, 8, 9))

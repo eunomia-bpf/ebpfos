@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from runtime.tests.fixtures.safety_policy import (
     build_driver, check_readonly_execution, load_objects, profile_inputs, result_declarations,
+    check_default_results, readonly_result_cases,
 )
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
@@ -41,7 +42,6 @@ def test_readonly_result(request,tmp_path, *, baseline=None):
     arms=[('baseline',Path(baseline),False)] if baseline else []
     arms.append(('candidate',image,True))
     for label,kernel,accepted in arms:
-        selected=range(13) if accepted else range(1)
         launch='/loader '+('--execute ' if accepted else '')+'/case-0.o > /output/results.csv 2> /output/loader.log\n'
         if accepted:
             launch+='mv /output/control-0.verifier /output/positive.verifier\n'
@@ -49,22 +49,12 @@ def test_readonly_result(request,tmp_path, *, baseline=None):
 
         guest(tmp_path/label,output,kernel.resolve(),files,launch,label,memory_mib=2048,timeout_seconds=240,retire_staging=True)
         rows=list(csv.DictReader(io.StringIO(gzip.decompress((output/label/'results.csv.gz').read_bytes()).decode())))
+        positive, = rows
+        assert positive['case'] == '/case-0.o'
+        assert positive['loaded'] == ('1' if accepted else '0'), positive
         if accepted:
-            rows+=list(csv.DictReader(io.StringIO(gzip.decompress((output/label/'negative.csv.gz').read_bytes()).decode())))
-        assert len(rows)==len(selected)
-        for case,row in zip(selected,rows):
-            assert (row['loaded']=='1')==(accepted and case==0),row
-            if accepted and case==0:
-                assert row['run_error']=='0' and row['return_value']=='21',row
-
-        if accepted:
-            expected={3:'invalid access to map value',4:'read-only result requires stable unmanaged array storage',
-                      5:'read-only result requires stable unmanaged array storage',
-                      6:'read-only result requires stable unmanaged array storage',
-                      11:'read-only result requires stable unmanaged array storage',12:'read from map forbidden'}
-            for case,message in expected.items():
-                log=gzip.decompress((output/label/f'control-{case-1}.verifier.gz').read_bytes()).decode()
-                assert message in log,(case,log[-2000:])
+            assert positive['run_error'] == '0' and positive['return_value'] == '21', positive
+            check_default_results(output / label, 'readonly_result', range(1, 13))
 
 
 def _argument_objects(request, tmp_path, directory, group, cases, generator, baseline):
@@ -270,35 +260,7 @@ def _check_result_tags(obj, group, case):
 @pytest.mark.guest
 def test_readonly_admission(request, tmp_path):
     """Compare both policies on identical objects without executing a program."""
-    storage = 'safe policy: read-only result requires stable read-only storage'
-    write = 'cannot write into rdonly_mem'
-    short = 'mem_size=4 off=4 size=1'
-    end = 'mem_size=17 off=17 size=1'
-    scalar = "invalid mem access 'scalar'"
-    # Indexed by CASE. Columns are safe (both modes), plain livepatch,
-    # component livepatch. None means that the load must succeed.
-    ok = (None, None, None)
-    readonly = (write, write, None)
-    unstable = (storage, None, None)
-    cases = {
-        'readonly_result': [
-            ok, (short, short, short), readonly,
-            ('value_size=12 off=0 size=64', None, None),
-            unstable, unstable, unstable,
-            ('safe policy: invalid read-only result size', None, None),
-            ('safe policy: conflicting read-only result contract', None, None),
-            (scalar, scalar, scalar), ok, unstable, unstable,
-        ],
-        'readonly_native': [
-            ok, ok, (end, end, end), readonly,
-            ('mem_size=17 off=0 size=18', None, None), unstable, unstable, ok,
-            ('safe policy: invalid scalar result span off=0 size=1', None, None),
-            ('safe policy: invalid scalar result span off=0 size=17', None, None),
-        ],
-        'readonly_chain': [
-            ok, ok, unstable, unstable, ('mem_size=4 off=0 size=5', None, None), readonly,
-        ],
-    }
+    cases = readonly_result_cases()
     image, output, run = profile_inputs(request, 'readonly-admission')
     driver, includes = build_driver(tmp_path, run)
     generator = toolchain.path('test-whole_kernel-bpf_codegen')
