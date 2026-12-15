@@ -58,7 +58,16 @@ with the kernel verifier serving as the sole safety trust anchor:
    The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
    bounds a forwarded read by the extent promised at each call. A stack
    result must still point into a live outer frame at the declared signed
-   offset. A nullable typed result needs a null check before use. Each
+   offset. For stack-passed arguments, the last store touching the
+   selected slot must save the same complete pointer on every path
+   into a call. Across finite nested branches, checking shared stores
+   once after each join agrees with replaying every path separately.
+   For a complete write sequence with accurate pointer payloads,
+   `loaded_borrow` derives the caller's read bounds from the eight
+   bytes loaded at the selected slot and the signed displacement.
+   If the argument stores also miss the selected field, the certified
+   reader returns the value that preceded those stores.
+   A nullable typed result needs a null check before use. Each
    physical return register supplies its own read-only bound. Decoding
    and complete coverage of return sources remain assumptions.
 4. **Policy-owned B3 write allowlists.**
