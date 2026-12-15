@@ -333,18 +333,21 @@ private theorem root_location (pc : Nat) (stack : List Frame) :
 
 /-- Every token borrowed at the outer entry survives while the root
 executes, including time spent in nested calls and after matched returns. -/
+private theorem root_after {id : Nat} (checked : check p = true)
+    (root : Root p id m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    Root p id u.pc u.stack := by
+  induction run with
+  | nil => exact root
+  | cons step _ ih => exact ih (root_step checked root step)
+
 private theorem root_kept (checked : check p = true) (balance : balanced p = true)
     (safe : Admitted p b) (effects : NativeSound native)
     (typed : Typed p m) (here : Located p b m.pc m.stack)
     (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
     {id f} (fn : p.functions[id]? = some f) (root : Root p id m.pc m.stack) :
     Keeps f.before u.state := by
-  have final : Root p id u.pc u.stack := by
-    induction run with
-    | nil => exact root
-    | cons step _ ih =>
-      exact ih (checked_step checked effects typed step) (step_located checked safe here step)
-        (root_step checked root step)
+  have final := root_after checked root run
   obtain ⟨n, found, owner⟩ := final
   have fn' : p.functions[n.owner]? = some f := owner.symm ▸ fn
   have current := checked_execution checked effects typed run
@@ -465,6 +468,15 @@ private theorem instruction {i : Nat} {n : Node} (ok : r.checkAt p q i = true)
     refine ⟨t, rfl, ?_⟩
     simpa [checkAt, found, h, and_assoc] using ok
 
+private theorem actions_at {i : Nat} (ok : r.checkAt p q i = true) :
+    ∃ a, (p.nodes[i]?).map Node.action = some a ∧
+      (q.nodes[r.pc i]?).map Node.action = some (r.action a) := by
+  cases found : p.nodes[i]? with
+  | none => simp [checkAt, found] at ok
+  | some n =>
+    obtain ⟨_, atPC, _, same, _⟩ := instruction ok found
+    exact ⟨n.action, rfl, by rw [atPC, ← same]; rfl⟩
+
 private theorem move_step (ok : r.checkAt p q m.pc = true)
     (step : ContextTyping.Step p native m u) :
     ContextTyping.Step q native (r.machine m) (r.machine u) := by
@@ -514,18 +526,12 @@ theorem replay (ok : r.checkTrace p q pcs = true)
     obtain ⟨moved, events⟩ := ih tail later
     refine ⟨⟨rfl, _, move_step here step, moved⟩, fun token => ?_⟩
     have change : tokenChange q token (r.pc m.pc) = tokenChange p token m.pc := by
-      cases found : p.nodes[m.pc]? with
-      | none => simp [checkAt, found] at here
-      | some n =>
-        obtain ⟨_, atPC, _, same, _⟩ := instruction here found
-        have src : (p.nodes[m.pc]?).map Node.action = some n.action := by rw [found]; rfl
-        have dst : (q.nodes[r.pc m.pc]?).map Node.action = some (r.action n.action) := by
-          rw [atPC, ← same]; rfl
-        unfold tokenChange
-        rw [src, dst]
-        cases n.action with
-        | primitive op _ => cases op <;> rfl
-        | _ => rfl
+      obtain ⟨a, src, dst⟩ := Relocation.actions_at here
+      unfold tokenChange
+      rw [src, dst]
+      cases a with
+      | primitive op _ => cases op <;> rfl
+      | _ => rfl
     simp only [List.map_cons, List.filterMap_cons, change, events]
 
 open Publication
@@ -846,6 +852,25 @@ private theorem append_path {v : Machine} {more : List Nat}
     obtain ⟨rfl, next, step, rest⟩ := first
     exact ⟨rfl, next, step, ih rest⟩
 
+private theorem rollback_trace {s : ContextTyping.State} {v : Machine} {more : List Nat}
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (before : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u)
+    (after : Follows (ContextTyping.Step q native) (r.machine u) more v) :
+    Follows (ContextTyping.Step p native) u (more.map back.pc) (back.machine v) ∧
+    r.machine (back.machine v) = v ∧
+    back.checkTrace q p more = true := by
+  have moved := (replay (region_covers ok before).1 before).1
+  have whole : Follows (ContextTyping.Step q native) ⟨r.pc entry, s, []⟩
+      (pcs.map r.pc ++ more) v := append_path moved after
+  have rev := reverse_region ok inv
+  have all := (region_covers rev whole).1
+  simp only [checkTrace, List.all_append, Bool.and_eq_true] at all
+  have tail : back.checkTrace q p more = true := Bool.and_eq_true_iff.mpr ⟨all.1, all.2.2⟩
+  obtain ⟨run, _⟩ := replay tail after
+  rw [undo_pause ok inv before] at run
+  exact ⟨run, undo_pause rev (inverse_image ok inv) whole, tail⟩
+
 /-- Work performed after publication corresponds to a continuation
 from the exact old pause. The new endpoint is recovered by translating
 that continuation's endpoint, even after more calls or returns. -/
@@ -858,16 +883,8 @@ theorem rollback_after {s : ContextTyping.State} {v : Machine} {more : List Nat}
     r.machine (back.machine v) = v ∧
     ∀ token, (more.map back.pc).filterMap (tokenChange p token) =
       more.filterMap (tokenChange q token) := by
-  have moved := (replay (region_covers ok before).1 before).1
-  have whole : Follows (ContextTyping.Step q native) ⟨r.pc entry, s, []⟩
-      (pcs.map r.pc ++ more) v := append_path moved after
-  have rev := reverse_region ok inv
-  have all := (region_covers rev whole).1
-  simp only [checkTrace, List.all_append, Bool.and_eq_true] at all
-  have tail : back.checkTrace q p more = true := Bool.and_eq_true_iff.mpr ⟨all.1, all.2.2⟩
-  obtain ⟨run, events⟩ := replay tail after
-  rw [undo_pause ok inv before] at run
-  exact ⟨run, undo_pause rev (inverse_image ok inv) whole, events⟩
+  obtain ⟨run, same, tail⟩ := rollback_trace ok inv before after
+  exact ⟨run, same, (replay tail after).2⟩
 
 /-- Rollback still checks policy and root contracts in the restored
 snapshot. The forward binding and inverse checks provide the reverse
@@ -1729,6 +1746,703 @@ theorem return_releases (checked : check p = true) (balance : balanced p = true)
         cases op <;> simp [tokenChange, lookup, act] at change ⊢ <;> simp [change]
       | _ => simp [tokenChange, lookup, act] at change
 
+namespace Counted
+
+/-- Group distinct tokens by both resident identity and kind. Two
+references to one object remain two slots, even under the same name. -/
+def slots (p : Program) (resolve : String → Nat) (key : Nat) (kind : ResourceKind) : List Nat :=
+  (List.range p.resources.length).filter fun i =>
+    (p.resources[i]?).any fun r => decide (resolve r.object = key ∧ r.kind = kind)
+
+def heldCount (s : ContextTyping.State) (ids : List Nat) : Nat :=
+  ids.countP (owns s)
+
+/-- Project the original instruction sequence in execution order.
+A retain adds only the new reference, never its parent. -/
+def change (p : Program) (ids : List Nat) (pc : Nat) : Option Bool :=
+  match (p.nodes[pc]?).map Node.action with
+  | some (.primitive (.acquire t) _) | some (.primitive (.getRef t _) _) =>
+    if t ∈ ids then some true else none
+  | some (.primitive (.release t) _) => if t ∈ ids then some false else none
+  | _ => none
+
+private theorem split_change {i : Nat} {ids : List Nat} (fresh : i ∉ ids) (pc : Nat) :
+    (change p (i :: ids) pc).toList =
+      (tokenChange p i pc).toList ++ (change p ids pc).toList := by
+  unfold change tokenChange
+  cases (p.nodes[pc]?).map Node.action with
+  | none => rfl
+  | some a =>
+    cases a with
+    | primitive op _ =>
+      cases op <;> simp [List.mem_cons] <;> split <;> split <;> simp_all
+    | _ => rfl
+
+private theorem split_count {i : Nat} {ids : List Nat} (fresh : i ∉ ids)
+    (pcs : List Nat) (bit : Bool) :
+    (pcs.filterMap (change p (i :: ids))).count bit =
+      (pcs.filterMap (tokenChange p i)).count bit + (pcs.filterMap (change p ids)).count bit := by
+  induction pcs with
+  | nil => rfl
+  | cons pc tail ih =>
+    have cons (f : Nat → Option Bool) :
+        (pc :: tail).filterMap f = (f pc).toList ++ tail.filterMap f := by
+      cases h : f pc <;> simp [h]
+    simp only [cons, split_change fresh, List.count_append, ih]
+    omega
+
+private theorem token_count (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object i kind} (resource : p.resources[i]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u) :
+    (if owns m.state i then 1 else 0) + (pcs.filterMap (tokenChange p i)).count true =
+      (if owns u.state i then 1 else 0) + (pcs.filterMap (tokenChange p i)).count false := by
+  obtain ⟨n, paired⟩ := token_pairs checked balance effects typed resource ordinary path
+  have both (bit : Bool) : (List.replicate n [true, false]).flatten.count bit = n := by
+    clear paired
+    induction n with
+    | zero => rfl
+    | succ n ih => cases bit <;> simp [List.replicate_succ, List.count_cons, ih]
+  have takes := congrArg (List.count true) paired
+  have drops := congrArg (List.count false) paired
+  cases a : owns m.state i <;> cases b : owns u.state i <;>
+    simp [a, b, both] at takes drops ⊢ <;> omega
+
+variable {kind : ResourceKind}
+
+/-- Conservation for an arbitrary typed execution, even one that starts
+or stops inside a call. Each visit contributes at most one event. -/
+theorem conservation (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (resolve : String → Nat) (key : Nat) :
+    let ids := slots p resolve key kind
+    let events := pcs.filterMap (change p ids)
+    heldCount m.state ids + events.count true = heldCount u.state ids + events.count false := by
+  have nodup : (slots p resolve key kind).Nodup :=
+    List.nodup_range.sublist List.filter_sublist
+  have member : ∀ i ∈ slots p resolve key kind, ∃ name, p.resources[i]? = some ⟨name, kind⟩ := by
+    intro i hit
+    have keep := (List.mem_filter.mp hit).2
+    cases found : p.resources[i]? with
+    | none => simp [found] at keep
+    | some r =>
+      obtain ⟨name, mode⟩ := r
+      simp [found] at keep
+      exact ⟨name, by rw [keep.2]⟩
+  dsimp only
+  generalize slots p resolve key kind = ids at *
+  induction ids with
+  | nil =>
+    have silent : change p [] = fun _ => none := by
+      funext pc
+      unfold change
+      split <;> simp
+    have empty : pcs.filterMap (change p []) = [] := by
+      clear path
+      induction pcs <;> simp_all only [List.filterMap_nil, List.filterMap_cons, silent]
+    simp [heldCount, empty]
+  | cons i ids ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.mp nodup
+    obtain ⟨⟨name, resource⟩, tail⟩ := List.forall_mem_cons.mp member
+    have one := token_count checked balance effects typed resource ordinary path
+    have others := ih rest tail
+    rw [split_count fresh, split_count fresh]
+    simp only [heldCount, List.countP_cons] at others ⊢
+    omega
+
+/-- In every finite prefix from a verified local entry, releases for
+one object never outnumber new acquisitions of that kind. At the
+outermost return the counts are equal, even for inherited objects. -/
+theorem frame_balance (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ pcs u)
+    (resolve : String → Nat) (key : Nat) :
+    let events := pcs.filterMap (change p (slots p resolve key kind))
+    events.count false ≤ events.count true ∧
+      ∀ n, u.stack = [] → p.nodes[u.pc]? = some n → n.action = .ret →
+        events.count false = events.count true := by
+  obtain ⟨typed, here, root⟩ := local_start checked fn found owner body tier
+  have run := follows_iff.mpr ⟨_, path⟩
+  have kept := root_kept checked balance safe effects typed here run fn root
+  have counts := conservation checked balance effects typed ordinary path resolve key
+  have lower : heldCount f.before (slots p resolve key kind) ≤
+      heldCount u.state (slots p resolve key kind) :=
+    List.countP_mono_left fun i _ hit => kept i hit
+  dsimp only at counts ⊢
+  refine ⟨by omega, ?_⟩
+  intro n empty lookup ret
+  have final := root_after checked root run
+  simp [Root, rootPC, empty, lookup] at final
+  have exit := (return_exact checked balance effects typed run lookup ret (final.symm ▸ fn)).1
+  have same : heldCount u.state (slots p resolve key kind) =
+      heldCount f.before (slots p resolve key kind) := by
+    have eq : owns u.state = owns f.before := by funext i; simp [owns, exit]
+    rw [heldCount, heldCount, eq]
+  omega
+
+/-- Replay a single object's changes without saturating or wrapping.
+Check the initial value even for an empty history. -/
+def replay (limit : Nat) : Nat → List Bool → Option Nat
+  | n, [] => if n ≤ limit then some n else none
+  | n, true :: rest => if n < limit then replay limit (n+1) rest else none
+  | n, false :: rest => if 0 < n ∧ n ≤ limit then replay limit (n-1) rest else none
+
+private theorem replay_high {limit n : Nat} (high : limit < n) (events : List Bool) :
+    replay limit n events = none := by
+  cases events with
+  | nil => simp [replay, Nat.not_le_of_lt high]
+  | cons bit tail =>
+    cases bit <;> simp [replay, Nat.not_le_of_lt high, Nat.not_lt_of_ge (Nat.le_of_lt high)]
+
+private theorem replay_step {before after : Nat} (event : Option Bool)
+    (eq : before + event.toList.count true = after + event.toList.count false)
+    (limit : Nat) (rest : List Bool) :
+    replay limit before (event.toList ++ rest) =
+      if before ≤ limit then replay limit after rest else none := by
+  by_cases high : limit < before
+  · rw [replay_high high, if_neg (Nat.not_le_of_lt high)]
+  rw [if_pos (by omega)]
+  cases event with
+  | none =>
+    simp at eq
+    subst after
+    rfl
+  | some bit =>
+    cases bit <;> simp [List.count_cons] at eq
+    · have pos : 0 < before := by omega
+      have sub : before - 1 = after := by omega
+      simp [replay, pos, sub, Nat.le_of_not_lt high]
+    · have add : before + 1 = after := by omega
+      simp only [Option.toList_some, List.cons_append, List.nil_append, replay, add]
+      split
+      · rfl
+      · exact (replay_high (by omega) rest).symm
+
+/-- The limit applies to the slots held together at a program point,
+including those inherited from a caller. -/
+def fits (p : Program) (ids : List Nat) (limit pc : Nat) : Bool :=
+  (p.nodes[pc]?).any fun n => decide (heldCount n.before ids ≤ limit)
+
+private theorem fits_state (typed : Typed p m) (ids : List Nat) (limit : Nat) :
+    fits p ids limit m.pc = decide (heldCount m.state ids ≤ limit) := by
+  obtain ⟨⟨n, found, same⟩, _⟩ := typed
+  simp [fits, found, same]
+
+/-- Exact on a path. Include the final PC since the last step may
+acquire a token. A balanced history can still exceed the limit. -/
+theorem replay_eq (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (resolve : String → Nat) (key limit : Nat) :
+    let ids := slots p resolve key kind
+    replay limit (heldCount m.state ids) (pcs.filterMap (change p ids)) =
+      if (pcs ++ [u.pc]).all (fits p ids limit) then some (heldCount u.state ids) else none := by
+  dsimp only
+  induction pcs generalizing m with
+  | nil =>
+    have same : m = u := path
+    subst u
+    simp [fits_state typed, replay]
+  | cons pc tail ih =>
+    obtain ⟨rfl, next, step, rest⟩ := path
+    have one : Follows (ContextTyping.Step p native) m [m.pc] next :=
+      ⟨rfl, next, step, rfl⟩
+    have counts := conservation checked balance effects typed ordinary one resolve key
+    dsimp only at counts
+    let ids := slots p resolve key kind
+    have head (xs : List Nat) :
+        (m.pc :: xs).filterMap (change p ids) =
+          (change p ids m.pc).toList ++ xs.filterMap (change p ids) := by
+      cases h : change p ids m.pc <;> simp [h]
+    rw [head] at counts ⊢
+    simp only [List.filterMap_nil, List.append_nil] at counts
+    rw [replay_step _ counts, ih (checked_step checked effects typed step) rest]
+    simp only [List.cons_append, List.all_cons, fits_state typed, Bool.and_eq_true, decide_eq_true_eq]
+    split <;> simp_all only [true_and, false_and, not_false_eq_true, if_false]
+
+/-- Every finite prefix, including the empty one, can replay its
+changes from the actual initial count without exhausting capacity. -/
+def Suffices (p : Program)
+    (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+    (m : Machine) (ids : List Nat) (limit : Nat) : Prop :=
+  ∀ pcs u, Follows (ContextTyping.Step p native) m pcs u →
+    replay limit (heldCount m.state ids) (pcs.filterMap (change p ids)) =
+      some (heldCount u.state ids)
+
+theorem suffices_iff (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    (resolve : String → Nat) (key limit : Nat) :
+    let ids := slots p resolve key kind
+    Suffices p native m ids limit ↔
+      ∀ u, ContextTyping.Execution (ContextTyping.Step p native) m u →
+        heldCount u.state ids ≤ limit := by
+  dsimp only
+  constructor
+  · intro enough u run
+    have final := checked_execution checked effects typed run
+    obtain ⟨pcs, path⟩ := follows_iff.mp run
+    have ok := enough pcs u path
+    rw [replay_eq checked balance effects typed ordinary path resolve key limit] at ok
+    split at ok
+    · rename_i fitsAll
+      have last := List.all_eq_true.mp fitsAll u.pc (by simp)
+      simpa [fits_state final] using last
+    · contradiction
+  · intro bounded pcs u path
+    rw [replay_eq checked balance effects typed ordinary path resolve key limit]
+    apply if_pos
+    induction pcs generalizing m with
+    | nil =>
+      have same : m = u := path
+      subst u
+      simp [fits_state typed, bounded m (.nil _)]
+    | cons i rest ih =>
+      obtain ⟨rfl, t, step, tail⟩ := path
+      have later := ih (checked_step checked effects typed step)
+        (fun v run => bounded v (.cons step run)) tail
+      simp [fits_state typed, bounded m (.nil _), later]
+
+/-- Check only the proposed region. A suspended call needs all saved
+return addresses, including those not reached by following edges from
+the current instruction. -/
+def checkRegion (p : Program) (m : Machine) (region ids : List Nat) (limit : Nat) : Bool :=
+  decide (m.pc ∈ region) && m.stack.all (fun f => decide (f.resume ∈ region)) &&
+    region.all (Relocation.closedAt p region) && region.all (fits p ids limit)
+
+theorem region_suffices (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    (resolve : String → Nat) (key limit : Nat) {region : List Nat}
+    (ok : checkRegion p m region (slots p resolve key kind) limit = true) :
+    Suffices p native m (slots p resolve key kind) limit := by
+  simp only [checkRegion, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨⟨start, stack⟩, closed⟩, bounds⟩ := ok
+  apply (suffices_iff checked balance effects typed ordinary resolve key limit).mpr
+  intro u run
+  have here : Relocation.Covered region m :=
+    ⟨start, fun f mem => of_decide_eq_true (List.all_eq_true.mp stack f mem)⟩
+  have final : Relocation.Covered region u := by
+    clear typed start stack
+    induction run with
+    | nil => exact here
+    | cons step _ ih => exact ih (Relocation.covered_step closed here step)
+  have atEnd := List.all_eq_true.mp bounds u.pc final.1
+  simpa [fits_state (checked_execution checked effects typed run)] using atEnd
+
+/-- A closed region can include unreachable states. A single execution
+attaining its bound certifies the least capacity for all executions
+from this entry or pause, without requiring every node to be reachable. -/
+theorem region_minimum (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    (resolve : String → Nat) (key peak : Nat) {region : List Nat}
+    (ok : checkRegion p m region (slots p resolve key kind) peak = true)
+    (reached : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    (attained : heldCount u.state (slots p resolve key kind) = peak) (limit : Nat) :
+    Suffices p native m (slots p resolve key kind) limit ↔ peak ≤ limit := by
+  have exactBound := suffices_iff checked balance effects typed ordinary resolve key limit
+  dsimp only at exactBound
+  rw [exactBound]
+  constructor
+  · intro all
+    rw [← attained]
+    exact all u reached
+  · intro wide v path
+    have enough := region_suffices checked balance effects typed ordinary resolve key peak ok
+    exact Nat.le_trans ((suffices_iff checked balance effects typed ordinary resolve key peak).mp
+      enough v path) wide
+
+/-- A sufficient static check. Unreachable nodes can make it
+conservative. Disjoint lifetimes can share the same capacity. -/
+def checkLimit (p : Program) (ids : List Nat) (limit : Nat) : Bool :=
+  p.nodes.all fun n => decide (heldCount n.before ids ≤ limit)
+
+theorem replay_checked (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (resolve : String → Nat) (key limit : Nat)
+    (bounded : checkLimit p (slots p resolve key kind) limit = true) :
+    let ids := slots p resolve key kind
+    replay limit (heldCount m.state ids) (pcs.filterMap (change p ids)) =
+      some (heldCount u.state ids) := by
+  have enough : Suffices p native m (slots p resolve key kind) limit := by
+    apply (suffices_iff checked balance effects typed ordinary resolve key limit).mpr
+    intro v run
+    obtain ⟨⟨n, found, same⟩, _⟩ := checked_execution checked effects typed run
+    simpa [same] using of_decide_eq_true (List.all_eq_true.mp bounded n (lookup_member found))
+  exact enough pcs u path
+
+/-- A segment needs at least `need` holdings and `spare` free slots
+at entry. At the minimum entry count it leaves `finish` holdings. -/
+structure Capacity where
+  need : Nat
+  spare : Nat
+  finish : Nat
+  deriving DecidableEq
+
+namespace Capacity
+
+def apply (a : Capacity) (limit start : Nat) : Option Nat :=
+  if a.need ≤ start ∧ start + a.spare ≤ limit then
+    some (start - a.need + a.finish)
+  else none
+
+/-- The second segment can spend the holdings left by the first.
+Only the uncovered part of its demand raises the entry requirement. -/
+def join (a b : Capacity) : Capacity :=
+  ⟨a.need + (b.need - a.finish),
+   max a.spare (a.finish + b.spare - a.need),
+   b.finish + (a.finish - b.need)⟩
+
+theorem apply_join (a b : Capacity) (limit start : Nat) :
+    (a.join b).apply limit start =
+      (a.apply limit start).bind (b.apply limit) := by
+  by_cases ok : a.need ≤ start ∧ start + a.spare ≤ limit
+  · have first : a.apply limit start = some (start - a.need + a.finish) :=
+      if_pos ok
+    rw [first]
+    change (a.join b).apply limit start = b.apply limit (start - a.need + a.finish)
+    simp only [apply, join]
+    split <;> split
+    · congr 1 <;> omega
+    · omega
+    · omega
+    · rfl
+  · have first : a.apply limit start = none := if_neg ok
+    rw [first]
+    exact if_neg (by simp only [join]; omega)
+
+theorem join_assoc (a b c : Capacity) :
+    (a.join b).join c = a.join (b.join c) := by
+  simp only [join]
+  congr 1 <;> omega
+
+def summarize : List Bool → Capacity
+  | [] => ⟨0, 0, 0⟩
+  | true :: tail => join ⟨0, 1, 1⟩ (summarize tail)
+  | false :: tail => join ⟨1, 0, 0⟩ (summarize tail)
+
+theorem summarize_append (xs ys : List Bool) :
+    summarize (xs ++ ys) = (summarize xs).join (summarize ys) := by
+  induction xs with
+  | nil => simp [summarize, join]
+  | cons bit tail ih => cases bit <;> simp only [List.cons_append, summarize, ih, join_assoc]
+
+theorem apply_eq (events : List Bool) (limit start : Nat) :
+    (summarize events).apply limit start = replay limit start events := by
+  induction events generalizing start with
+  | nil => simp [summarize, apply, replay]
+  | cons bit tail ih =>
+    cases bit
+    · rw [summarize, apply_join, replay]
+      by_cases ok : 0 < start ∧ start ≤ limit
+      · simp [apply, show 1 ≤ start from ok.1, ok, ok.2, ← ih]
+      · have bad : ¬ (1 ≤ start ∧ start ≤ limit) := by omega
+        simp [apply, bad, ok]
+    · rw [summarize, apply_join, replay]
+      by_cases ok : start < limit
+      · simp [apply, ok, Nat.succ_le_of_lt ok, ← ih]
+      · simp [apply, ok, show ¬ start + 1 ≤ limit by omega]
+
+/-- The exact limit on this typed path includes holdings already
+present at entry. The final state counts even when the last instruction
+acquires a token. -/
+theorem path_iff (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (resolve : String → Nat) (key limit : Nat) :
+    let ids := slots p resolve key kind
+    let summary := summarize (pcs.filterMap (change p ids))
+    (pcs ++ [u.pc]).all (fits p ids limit) = true ↔
+      heldCount m.state ids + summary.spare ≤ limit := by
+  let ids := slots p resolve key kind
+  have enough : checkLimit p ids ids.length = true := by
+    apply List.all_eq_true.mpr
+    intro n _
+    exact decide_eq_true (List.countP_le_length)
+  have wide := replay_checked checked balance effects typed ordinary path resolve key _ enough
+  have exactPath := replay_eq checked balance effects typed ordinary path resolve key limit
+  dsimp only at wide exactPath ⊢
+  rw [← apply_eq, apply] at wide exactPath
+  split at wide
+  · rename_i good
+    simp only [good.1, true_and] at exactPath
+    split at exactPath <;> split at exactPath
+    · exact iff_of_true (by assumption) (by assumption)
+    · contradiction
+    · contradiction
+    · exact iff_of_false (by assumption) (by assumption)
+  · contradiction
+
+/-- Checking the executed sites preserves the interleaving of changes
+to different slots of one object. Separate per-token lists would lose
+the distinction between retaining before and after a release. -/
+theorem relocated {r : Relocation} {q : Program} {pcs : List Nat}
+    (ok : r.checkTrace p q pcs = true) (resolve : String → Nat) (key : Nat)
+    (kind : ResourceKind) :
+    (pcs.map r.pc).filterMap (change q (slots q resolve key kind)) =
+      pcs.filterMap (change p (slots p resolve key kind)) := by
+  simp only [Relocation.checkTrace, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨layout, sites⟩ := ok
+  have same : slots q resolve key kind = slots p resolve key kind := by
+    unfold slots
+    rw [layout]
+  rw [same]
+  induction pcs with
+  | nil => rfl
+  | cons i rest ih =>
+    obtain ⟨here, later⟩ := Bool.and_eq_true_iff.mp sites
+    have event : change q (slots p resolve key kind) (r.pc i) =
+        change p (slots p resolve key kind) i := by
+      obtain ⟨a, src, dst⟩ := Relocation.actions_at here
+      unfold change
+      rw [src, dst]
+      cases a with
+      | primitive op _ => cases op <;> rfl
+      | _ => rfl
+    simp only [List.map_cons, List.filterMap_cons, event, ih later]
+
+/-- Combine a saved prefix and work done in the replacement. The
+joined capacity test is exact for the entire restored path, including
+both sides of the pause and the final state. Only the restored program
+needs typing here. The bound concerns its states. -/
+theorem rollback_iff {q : Program} {r back : Relocation} {entry : Nat}
+    {region pcs more : List Nat} {s : ContextTyping.State} {v : Machine}
+    (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p ⟨entry, s, []⟩)
+    (ordinary : kind ≠ .irqSave)
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (before : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u)
+    (after : Follows (ContextTyping.Step q native) (r.machine u) more v)
+    (resolve : String → Nat) (key limit : Nat) :
+    let ids := slots p resolve key kind
+    let first := summarize (pcs.filterMap (change p ids))
+    let last := summarize (more.filterMap (change q (slots q resolve key kind)))
+    (pcs ++ more.map back.pc ++ [(back.machine v).pc]).all (fits p ids limit) = true ↔
+      heldCount s ids + (first.join last).spare ≤ limit := by
+  obtain ⟨tail, _, valid⟩ := Relocation.rollback_trace ok inv before after
+  have exactPath := path_iff checked balance effects typed ordinary
+    (Relocation.append_path before tail) resolve key limit
+  dsimp only at exactPath ⊢
+  rw [List.filterMap_append, summarize_append, relocated valid] at exactPath
+  exact exactPath
+
+-- These segments have zero net change, but only the second can
+-- start at zero. The first can run at a full counter.
+example :
+    summarize [false, true] = ⟨1, 0, 1⟩ ∧
+    summarize [true, false] = ⟨0, 1, 0⟩ ∧
+    summarize [false, true, true, false] = ⟨1, 1, 1⟩ := by decide
+
+end Capacity
+
+end Counted
+
+namespace Locks
+
+/-- The resident resolver maps aliases to one lock identity. Independent
+site facts record that identity, the lock kind and acquisition (true)
+or release (false). Other instructions have no lock event. -/
+abbrev Event := Nat × ResourceKind × Bool
+
+def exclusive : ResourceKind → Bool
+  | .spin | .spinIRQ | .mutex => true
+  | _ => false
+
+private def key (resolve : String → Option Nat) (r : Resource) : Option Nat :=
+  if exclusive r.kind then resolve r.object else none
+
+/-- Require a unique slot for each exclusive lock, even across kinds.
+Reader and reference slots can repeat an object. -/
+def checkKeys (p : Program) (resolve : String → Option Nat) : Bool :=
+  p.resources.zipIdx.all fun (r, i) =>
+    !exclusive r.kind || (resolve r.object).any fun k =>
+      decide (p.resources.findIdx (fun s => key resolve s == some k) = i)
+
+private def event (p : Program) (resolve : String → Option Nat) (token : Nat) (take : Bool) :
+    Option Event := do
+  let r ← p.resources[token]?
+  let k ← key resolve r
+  return (k, r.kind, take)
+
+private def project (p : Program) (resolve : String → Option Nat) (n : Node) : Option Event :=
+  match n.action with
+  | .primitive (.acquire t) _ | .primitive (.getRef t _) _ => event p resolve t true
+  | .primitive (.release t) _ => event p resolve t false
+  | _ => none
+
+/-- Compare the entire instruction list, including silent sites. This
+also rejects missing or extra observations. Context typing separately
+checks which operations are permitted for each resource kind. -/
+def checkSites (p : Program) (resolve : String → Option Nat) (sites : List (Option Event)) : Bool :=
+  checkKeys p resolve && decide (p.nodes.map (project p resolve) = sites)
+
+def change (sites : List (Option Event)) (k pc : Nat) : Option Bool :=
+  match sites[pc]?.getD none with
+  | some (id, _, bit) => if id = k then some bit else none
+  | none => none
+
+variable {resolve : String → Option Nat} {sites : List (Option Event)}
+  {object : String} {kind : ResourceKind} {token k : Nat}
+
+private theorem canonical (checked : checkKeys p resolve = true)
+    (resource : p.resources[token]? = some ⟨object, kind⟩) (lock : exclusive kind = true) :
+    ∃ id, resolve object = some id ∧
+      p.resources.findIdx (fun s => key resolve s == some id) = token := by
+  have member : (⟨object, kind⟩, token) ∈ p.resources.zipIdx :=
+    List.mem_zipIdx_iff_getElem?.mpr resource
+  have ok := List.all_eq_true.mp checked _ member
+  cases h : resolve object with
+  | none => simp [lock, h] at ok
+  | some id => exact ⟨id, rfl, by simpa [lock, h] using ok⟩
+
+theorem unique (checked : checkKeys p resolve = true)
+    (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (lock : exclusive kind = true) (bound : resolve object = some k)
+    {other name mode} (second : p.resources[other]? = some ⟨name, mode⟩)
+    (also : exclusive mode = true) (alias : resolve name = some k) : other = token := by
+  obtain ⟨_, h, first⟩ := canonical checked resource lock
+  obtain ⟨_, g, next⟩ := canonical checked second also
+  rw [bound] at h
+  rw [alias] at g
+  cases h
+  cases g
+  exact next.symm.trans first
+
+private theorem event_at (checked : checkKeys p resolve = true)
+    (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (lock : exclusive kind = true) (bound : resolve object = some k)
+    (i : Nat) (take : Bool) :
+    (match event p resolve i take with
+      | some (id, _, bit) => if id = k then some bit else none
+      | none => none) = if i = token then some take else none := by
+  by_cases eq : i = token
+  · subst i
+    simp [event, resource, key, lock, bound]
+  cases found : p.resources[i]? with
+  | none => simp [event, found, eq]
+  | some r =>
+    cases r with
+    | mk name mode =>
+      cases isLock : exclusive mode with
+      | false => simp [event, found, key, isLock, eq]
+      | true =>
+        cases h : resolve name with
+        | none => simp [event, found, key, isLock, h, eq]
+        | some id =>
+          have different : id ≠ k := by
+            intro same
+            subst id
+            exact eq (unique checked resource lock bound found isLock h)
+          simp [event, found, key, isLock, h, different, eq]
+
+/-- Projecting the independently resolved events by lock identity gives
+the same history as tracking the token, including repeated visits. -/
+theorem change_eq (ok : checkSites p resolve sites = true)
+    (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (lock : exclusive kind = true) (bound : resolve object = some k) :
+    change sites k = tokenChange p token := by
+  obtain ⟨checked, agree⟩ := Bool.and_eq_true_iff.mp ok
+  rw [← of_decide_eq_true agree]
+  funext pc
+  cases found : p.nodes[pc]? with
+  | none => simp [change, tokenChange, found]
+  | some n =>
+    cases act : n.action with
+    | primitive op next =>
+      cases op <;> simp [change, tokenChange, found, project, act] <;>
+        exact event_at checked resource lock bound _ _
+    | _ => simp [change, tokenChange, found, project, act]
+
+private theorem event_key {i : Nat} {take bit : Bool}
+    (hit : event p resolve i take = some (k, kind, bit)) :
+    ∃ name, p.resources[i]? = some ⟨name, kind⟩ ∧ exclusive kind = true ∧
+      resolve name = some k := by
+  cases found : p.resources[i]? with
+  | none => simp [event, found] at hit
+  | some r =>
+    obtain ⟨name, mode⟩ := r
+    cases lock : exclusive mode with
+    | false => simp [event, found, key, lock] at hit
+    | true =>
+      cases bound : resolve name with
+      | none => simp [event, found, key, lock, bound] at hit
+      | some id =>
+        simp [event, found, key, lock, bound] at hit
+        obtain ⟨rfl, rfl, _⟩ := hit
+        exact ⟨name, rfl, lock, bound⟩
+
+/-- Every reported operation has a token. The identity determines it
+uniquely even if a different name or lock kind is proposed. -/
+theorem site_binding (ok : checkSites p resolve sites = true)
+    {pc : Nat} {take : Bool} (hit : sites[pc]? = some (some (k, kind, take))) :
+    ∃ (token : Nat) (name : String), p.resources[token]? = some ⟨name, kind⟩ ∧ exclusive kind = true ∧
+      resolve name = some k ∧ tokenChange p token pc = some take ∧
+      ∀ j other mode, p.resources[j]? = some ⟨other, mode⟩ → exclusive mode = true →
+        resolve other = some k → j = token := by
+  have origin : ∃ (i : Nat) (name : String), p.resources[i]? = some ⟨name, kind⟩ ∧ exclusive kind = true ∧
+      resolve name = some k := by
+    rw [← of_decide_eq_true (Bool.and_eq_true_iff.mp ok).2, List.getElem?_map] at hit
+    cases found : p.nodes[pc]? with
+    | none => simp [found] at hit
+    | some n =>
+      have op : project p resolve n = some (k, kind, take) := by simpa [found] using hit
+      cases act : n.action with
+      | primitive prim next =>
+        cases prim <;> simp only [project, act, reduceCtorEq] at op <;>
+          exact ⟨_, event_key op⟩
+      | _ => simp [project, act] at op
+  obtain ⟨i, name, resource, lock, bound⟩ := origin
+  refine ⟨i, name, resource, lock, bound, ?_, fun _ _ _ => ?_⟩
+  · rw [← change_eq ok resource lock bound]
+    simp [change, hit]
+  · exact unique (Bool.and_eq_true_iff.mp ok).1 resource lock bound
+
+private theorem ordinary (lock : exclusive kind = true) : kind ≠ .irqSave := by
+  intro eq
+  subst kind
+  contradiction
+
+/-- For every exclusive token the checked table supplies an identity.
+Changes at all sites for that identity alternate, with exactly one
+open acquisition at the end if the lock is still held. -/
+theorem pairs (ok : checkSites p resolve sites = true)
+    (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    (resource : p.resources[token]? = some ⟨object, kind⟩) (lock : exclusive kind = true)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u) :
+    ∃ id count, resolve object = some id ∧
+      (if owns m.state token then [true] else []) ++ pcs.filterMap (change sites id) =
+        (List.replicate count [true, false]).flatten ++
+          (if owns u.state token then [true] else []) := by
+  obtain ⟨id, bound, _⟩ := canonical (Bool.and_eq_true_iff.mp ok).1 resource lock
+  obtain ⟨count, paired⟩ := token_pairs checked balance effects typed resource (ordinary lock) path
+  exact ⟨id, count, bound, by rwa [change_eq ok resource lock bound]⟩
+
+/-- No resolved acquisition or release through any alias of an
+inherited lock occurs in a finite prefix, even across local calls. -/
+theorem inherited (ok : checkSites p resolve sites = true)
+    (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified)
+    (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (lock : exclusive kind = true) (held : owns f.before token = true)
+    {pcs} (path : Follows (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ pcs u) :
+    ∃ key, resolve object = some key ∧ pcs.filterMap (change sites key) = [] := by
+  obtain ⟨key, bound, _⟩ := canonical (Bool.and_eq_true_iff.mp ok).1 resource lock
+  refine ⟨key, bound, ?_⟩
+  rw [change_eq ok resource lock bound]
+  exact inherited_history checked balance safe effects fn found owner body tier resource
+    (ordinary lock) held path
+
+end Locks
+
 /- Both paths hold exactly one mutex at the last unlock. Only the
 identity of the unlock argument changes. -/
 private def switchLock (last : Nat) : Program :=
@@ -1744,10 +2458,35 @@ example : check (switchLock 1) = true ∧ check (switchLock 0) = false ∧
     lastChange (switchLock 1) 0 [0, 1, 2] = some (1, false) ∧
     lastChange (switchLock 1) 1 [0, 1, 2] = some (2, true) := by decide
 
-/- Two retains of the same object. After either first release the depth
-is two, but the remaining local reference comes from a different PC. -/
 private def refStart : ContextTyping.State := ⟨.task, true, false, [true, false, false], []⟩
 
+-- The first root makes a nested call that retains one reference.
+-- The other root enters with all three held. At a pause in the callee
+-- the saved return still matters even though the call site is past.
+private def separateRoots : Program :=
+  let one := refStart
+  let two := ContextTyping.execute one (.getRef 1 0)
+  let three := ContextTyping.execute two (.getRef 2 0)
+  ⟨List.replicate 3 ⟨"file", .reference⟩,
+   [⟨one, one, 0, false, false⟩, ⟨one, one, 2, false, false⟩, ⟨three, three, 5, false, false⟩],
+   [⟨0, one, .call 1 1⟩, ⟨0, one, .ret⟩, ⟨1, one, .primitive (.getRef 1 0) 3⟩,
+    ⟨1, two, .primitive (.release 1) 4⟩, ⟨1, one, .ret⟩, ⟨2, three, .ret⟩]⟩
+
+example :
+    let p := separateRoots
+    let ids := Counted.slots p (fun _ => 0) 0 .reference
+    let root : Machine := ⟨0, refStart, []⟩
+    let pause : Machine := ⟨3, ContextTyping.execute refStart (.getRef 1 0), [⟨1, 1⟩]⟩
+    check p = true ∧ balanced p = true ∧
+    Counted.checkLimit p ids 2 = false ∧
+    Counted.checkRegion p root [0, 1, 2, 3, 4] ids 2 = true ∧
+    Counted.checkRegion p root [0, 1, 2, 3, 4] ids 1 = false ∧
+    Counted.checkRegion p root [0, 1] ids 2 = false ∧
+    Counted.checkRegion p pause [3, 4] ids 2 = false ∧
+    Counted.checkRegion p pause [1, 3, 4] ids 2 = true := by decide
+
+/- Two retains of the same object. After either first release the depth
+is two, but the remaining local reference comes from a different PC. -/
 private def aliases (first second : Nat) : Program :=
   let rs : List Resource := List.replicate 3 ⟨"file", .reference⟩
   let start := refStart
@@ -1763,6 +2502,32 @@ example : check (aliases 1 2) = true ∧ check (aliases 2 1) = true ∧
     check (aliases 1 1) = false ∧ check (aliases 2 2) = false ∧
     lastChange (aliases 1 2) 2 [0, 1, 2] = some (1, true) ∧
     lastChange (aliases 2 1) 1 [0, 1, 2] = some (0, true) := by decide
+
+-- The last two drops restore the initial count. A limit of two
+-- still fails at the second retain, even if the trace ends there.
+example :
+    let p := aliases 1 2
+    let ids := Counted.slots p (fun _ => 7) 7 .reference
+    let events := [0, 1, 2, 3].filterMap (Counted.change p ids)
+    Counted.checkLimit p ids 2 = false ∧ Counted.checkLimit p ids 3 = true ∧
+    Counted.replay 2 1 (events.take 2) = none ∧ Counted.replay 2 1 events = none ∧
+    Counted.replay 3 1 events = some 1 := by decide
+
+-- The token check accepts both mutex slots. The resident mapping
+-- can still reveal that the two names identify the same lock.
+private def mutexSites : List (Option Locks.Event) :=
+  [some (7, .mutex, true), some (7, .mutex, false),
+   some (8, .mutex, true), some (8, .mutex, false), none]
+
+example :
+    let resolve := fun name => some (if name = "a" then 7 else 8)
+    Locks.checkSites (switchLock 1) resolve mutexSites = true ∧
+    Locks.checkSites (switchLock 1) resolve
+      (mutexSites.set 3 (some (7, .mutex, false))) = false ∧
+    Locks.checkKeys (switchLock 1) (fun _ => some 7) = false ∧
+    Locks.checkKeys {switchLock 1 with resources := [⟨"a", .spin⟩, ⟨"b", .spinIRQ⟩]}
+      (fun _ => some 7) = false ∧
+    Locks.checkSites (aliases 1 2) (fun _ => none) (List.replicate 5 none) = true := by decide
 
 /- Reusing the first slot makes the second retain its only live origin. -/
 private def reused : Program :=
@@ -1800,6 +2565,17 @@ private def paired : Program :=
 
 example : check paired = true ∧ balanced paired = true ∧
     depth paired locked .rcu = 2 ∧ depth paired locked .reference = 2 := by decide
+
+-- An inherited reader and reference are still held after the nested
+-- call. The local operations balance separately, even for the same key.
+example :
+    let pcs := [0, 2, 3, 4, 5, 6, 7, 8]
+    let readers := Counted.slots paired (fun _ => 7) 7 .rcu
+    let refs := Counted.slots paired (fun _ => 7) 7 .reference
+    Counted.heldCount base readers = 1 ∧ Counted.heldCount locked readers = 2 ∧
+    (pcs.take 3).filterMap (Counted.change paired refs) = [true] ∧
+    pcs.filterMap (Counted.change paired refs) = [true, false] ∧
+    pcs.filterMap (Counted.change paired readers) = [true, false] := by decide
 
 /- The call graph and entry/exit depths still match if the destination
 slot is assigned to a different object. The retain must then fail. -/

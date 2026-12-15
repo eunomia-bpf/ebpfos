@@ -2322,6 +2322,25 @@ int main(int argc,char **argv) {
       else {
         SmallPtrSet<Value *,32> path;
         auto binding=pointerBinding(destination,function,signature,image,path);
+        // One report row can describe several instances of the same field.
+        // Require all incoming addresses to agree on the source coordinate.
+        // Keep the load declarations and pointer facts independent of this report.
+        if (!binding.root && binding.reason=="unknown_pointer" &&
+            isa<SelectInst,PHINode>(getUnderlyingObject(destination))) {
+          auto choices=loadingBindingsImpl(destination,function,signature,image,true,path);
+          if (!choices.empty()) {
+            const auto &first=choices.front();
+            // A shared layout alone cannot identify a returned allocation,
+            // indirect pointer or global. Keep those joins unresolved.
+            if ((first.origin=="argument" || first.origin=="percpu_object") &&
+                llvm::all_of(choices,[&](const Binding &other) {
+                  return other.root==first.root && other.loadRoot()==first.loadRoot() &&
+                         other.offset==first.offset && other.origin==first.origin &&
+                         other.argument==first.argument;
+                }))
+              binding=first;
+          }
+        }
         root=binding.root;origin=binding.origin;argument=binding.argument;
         offset=binding.offset;detail=binding.reason;
         if (root) {
