@@ -59,6 +59,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    inequality against zero can discharge the null guard for a selected
    result. The argument identity and read extent still need independent
    evidence.
+   For a choice among nullable returns, the proof follows all incoming
+   edges, including cycles. At least one producer must be reachable.
+   Each possible producer must be verified and declare either null
+   alone or the requested type.
 4. **Policy-owned B3 write allowlists.**
    Move shared-object field write allowlists from component-emitted decl tags
    to kernel/operator policy definitions (or statically verified private

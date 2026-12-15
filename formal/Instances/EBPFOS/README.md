@@ -332,6 +332,19 @@ The comparison must observe the selected result itself. Accurate use
 enumeration, the target representation and complete return alternatives
 are assumptions. The comparison supplies no storage lifetime or extent.
 
+`AddressTest.owners_exact` follows the incoming edges of a pointer
+choice. The discovered owners are exactly those reachable by a finite
+selection, including paths that revisit the same join. Repeated inputs
+and shared subgraphs need no acyclicity assumption. The graph must
+represent every alternative and pass the selected pointer unchanged.
+
+`AddressTest.choice_iff` requires a valid common declaration and at least
+one reachable producer. All possible producers must be verified, with
+a matching declaration or a null-only result. A cycle with no path to
+a producer supplies no evidence. This does not prove termination.
+`AddressTest.classify_choice` applies the comparison to the selected
+return and preserves the verified status of its full provider chain.
+
 `ReadOnly.Relative.validate` checks a result declared relative to a pointer
 argument. It requires a single declaration with an in-range argument
 index. Both arms of a branch must return that argument at the declared

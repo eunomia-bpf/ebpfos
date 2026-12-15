@@ -1,5 +1,6 @@
 import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.FieldReader
+import Core.RootDiscovery
 
 /-! Read-only byte results for local functions. The analysis supplies the
 possible origins at each return, including the precise producing call for
@@ -807,6 +808,139 @@ theorem borrow {args : Nat → BitVec 64} {body : Relative.Expr} {src : Option N
   intro eq
   rw [observes ok mem, if_pos eq] at nonzero
   cases h : onNull u <;> simp [h] at nonzero
+
+/-- A pointer choice preserves the selected value unchanged. Follow
+edges from the tested pointer back to the return that supplied it. -/
+inductive Choice (n : Nat) where
+  | source (owner : Nat)
+  | join (first : Fin n) (rest : List (Fin n))
+
+variable {n : Nat} {graph : Fin n → Choice n} {root : Fin n}
+
+/-- A finite selection can visit a join repeatedly. It must end at
+an actual producer, regardless of whether other paths terminate. -/
+inductive Selects (graph : Fin n → Choice n) : Fin n → Nat → Prop where
+  | source {i id} : graph i = .source id → Selects graph i id
+  | join {i j id first rest} : graph i = .join first rest → j ∈ first :: rest →
+      Selects graph j id → Selects graph i id
+
+private def incoming (graph : Fin n → Choice n) (i j : Fin n) : Bool :=
+  match graph i with
+  | .source _ => false
+  | .join first rest => (first :: rest).contains j
+
+def owners (graph : Fin n → Choice n) (root : Fin n) : List Nat :=
+  (RootDiscovery.discover [root] (incoming graph)).filterMap fun i =>
+    match graph i with
+    | .source id => some id
+    | .join .. => none
+
+/-- Enumerating the finite graph preserves exactly the possible
+producer identities, including choices with cycles and shared inputs. -/
+theorem owners_exact : owner ∈ owners graph root ↔ Selects graph root owner := by
+  constructor
+  · intro mem
+    obtain ⟨i, found, value⟩ := List.mem_filterMap.mp mem
+    have selected : Selects graph i owner := by
+      cases h : graph i with
+      | source id =>
+        simp [h] at value
+        exact .source (value ▸ h)
+      | join => simp [h] at value
+    have reach := (RootDiscovery.discovery_exact ..).mp found
+    clear value found
+    induction reach with
+    | root mem =>
+      simp at mem
+      exact mem ▸ selected
+    | @next before after _ edge ih =>
+      cases h : graph before with
+      | source => simp [incoming, h] at edge
+      | join first rest => exact ih (.join h (by simpa [incoming, h] using edge) selected)
+  · intro path
+    apply List.mem_filterMap.mpr
+    suffices ∀ i, Selects graph i owner → RootDiscovery.Reached [root] (incoming graph) i →
+        ∃ j, RootDiscovery.Reached [root] (incoming graph) j ∧ graph j = .source owner by
+      obtain ⟨j, reached, src⟩ := this root path (.root (by simp))
+      exact ⟨j, (RootDiscovery.discovery_exact ..).mpr reached, by simp [src]⟩
+    clear path
+    intro i sel
+    induction sel with
+    | source h => exact fun reach => ⟨_, reach, h⟩
+    | join h mem _ ih =>
+      intro reach
+      exact ih (.next reach (by simpa [incoming, h] using mem))
+
+variable {inputs : Nullable.Inputs} {b : Boundary} {c : Nullable.Claim}
+
+/-- Check all possible return declarations against the requested
+type. A null-only producer is compatible with either kind of claim. -/
+def checkChoice (graph : Fin n → Choice n) (root : Fin n)
+    (b : Boundary) (inputs : Nullable.Inputs) (c : Nullable.Claim) : Bool :=
+  let ids := owners graph root
+  decide (Nullable.decode [c] = some c) &&
+    (!ids.isEmpty && ids.all fun id =>
+      decide (b.member id = some .verified) &&
+        (Nullable.decode (inputs.claims id)).any fun sub => decide (sub = .nullOnly ∨ sub = c))
+
+theorem choice_iff : checkChoice graph root b inputs c = true ↔
+    Nullable.decode [c] = some c ∧ (∃ id, Selects graph root id) ∧
+    ∀ id, Selects graph root id → b.member id = some .verified ∧
+      ∃ sub, Nullable.decode (inputs.claims id) = some sub ∧ (sub = .nullOnly ∨ sub = c) := by
+  have nonempty : (!(owners graph root).isEmpty) = true ↔ ∃ id, Selects graph root id := by
+    simp only [← owners_exact]
+    cases owners graph root <;> simp
+  simp only [checkChoice, Bool.and_eq_true, nonempty, List.all_eq_true, owners_exact,
+    decide_eq_true_eq]
+  apply and_congr_right
+  intro _
+  apply and_congr_right
+  intro _
+  apply forall_congr'
+  intro id
+  cases tag : Nullable.decode (inputs.claims id) <;> simp
+
+/-- Classify the actual selected return, retaining the provider chain
+of that return. A zero comparison on a sibling is insufficient. -/
+theorem classify_choice {v : Nullable.Value} {bit : Bool}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (tested : observe v.address u = some bit)
+    (common : checkChoice graph root b inputs c = true)
+    (selected : Selects graph root owner)
+    (valid : Nullable.checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (safe : Admitted p b) (row : inputs.storage slot = some v) :
+    off = 0 ∧ (∀ id ∈ owner :: providers, b.member id = some .verified) ∧
+      if bit = onNull u then v = .scalar 0 else
+        ∃ id base, c = .core id ∧ v = .object id base true ∧ base ≠ 0 := by
+  obtain ⟨tier, sub, tag, refines⟩ := (choice_iff.mp common).2.2 owner selected
+  obtain ⟨zero, chain, value⟩ := classify ok mem tested valid result tag safe tier row
+  refine ⟨zero, List.forall_mem_cons.mpr ⟨tier, chain⟩, ?_⟩
+  by_cases isNull : bit = onNull u
+  · simpa only [if_pos isNull] using value
+  · rw [if_neg isNull] at value ⊢
+    obtain ⟨id, base, ty, actual, pos⟩ := value
+    rcases refines with rfl | rfl
+    · contradiction
+    · exact ⟨id, base, ty, actual, pos⟩
+
+-- A loop can choose the null arm or either occurrence of the same
+-- typed return. A different reachable type invalidates the join.
+private def diamond (i : Fin 4) : Choice 4 :=
+  match i.val with
+  | 0 => .join 1 [2]
+  | 1 => .join 0 [2, 3]
+  | 2 => .source 7
+  | _ => .source 8
+
+example :
+    let b : Boundary := ⟨fun _ => some .verified, fun _ => none, fun _ => false⟩
+    let facts := fun alt : Nullable.Claim =>
+      (⟨fun _ => none, fun i => if i = 7 then [.core 3] else [alt], fun _ => []⟩ : Nullable.Inputs)
+    checkChoice diamond 0 b (facts .nullOnly) (.core 3) = true ∧
+    checkChoice diamond 0 b (facts (.core 4)) (.core 3) = false ∧
+    checkChoice diamond 2 b (facts (.core 4)) (.core 3) = true ∧
+    checkChoice (fun i : Fin 1 => .join i []) 0 b (facts .nullOnly) (.core 3) = false := by decide
 
 example :
     check true [Use.compare (width := 64) true 0, .compare false 0] = true ∧
