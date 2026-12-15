@@ -32,7 +32,7 @@ def libbpf():
     return toolchain.path('libbpf')
 
 
-def build(relative, *, plugin=False, companions=(), defines=()):
+def build(relative, *, plugin=False, companions=(), defines=(), directory=None):
     # Retained lit specifications still carry source names and old options.
     libbpf()
     name = 'test-' + str(relative).removeprefix('../').removesuffix('.cpp').replace('/', '-')
@@ -42,4 +42,9 @@ def build(relative, *, plugin=False, companions=(), defines=()):
         defines = ('EBPFOS_ASM_BATCH_PLUGIN',)
     if defines:
         name += '-' + '-'.join(defines)
-    return toolchain.path(name)
+    if directory is None:
+        return toolchain.path(name)
+    # Parallel cases can relink the shared target between two invocations.
+    output = directory / name
+    toolchain.install(name, output)
+    return output
