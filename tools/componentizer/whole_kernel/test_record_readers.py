@@ -112,7 +112,8 @@ unsigned mixed(struct record *a, struct record *b, int which) {
     unsigned long word = (unsigned long)p;
     return word && word != 1 ? p->value : 0;
 }
-unsigned store(struct record *p) {
+struct scalar { unsigned value; };
+unsigned store(struct scalar *p) {
     if ((unsigned long)p) p->value = 1;
     return 0;
 }
