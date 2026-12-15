@@ -139,7 +139,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    non-transferring frames. For interrupt saves, `IRQ.history` proves
    each restore consumes the latest local save and restores its bit.
    Inherited saves survive every prefix and local saves are gone at
-   outer return. Opaque contracts must preserve the saved stack.
+   outer return. `IRQ.externalOK_iff` limits the saved stack check to
+   external targets called from verified bodies. In a scope without
+   native grants, call admission implies this check.
    For each lock, reader or reference held on
    local entry, `inherited_history` excludes both acquisition and release
    of that token throughout every finite prefix, including nested calls.

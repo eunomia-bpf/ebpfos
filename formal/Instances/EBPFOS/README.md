@@ -626,12 +626,20 @@ followed by the original stack, including across nested calls. Each
 pending token was absent at entry. At an outer return the replay
 result is empty.
 
-For opaque calls, sound native effects and `B2.IRQ.externalOK` are
-required. The latter checks equality of the complete saved stacks in
-each external contract. Equal held bits alone allow a contract to
-change a saved interrupt bit. The proof covers the boundary of such
-a call. It does not constrain its internal steps or require the live
-interrupt bit to stay fixed across explicit enables and disables.
+For opaque calls the proof assumes sound native effects.
+`B2.IRQ.externalOK_iff` identifies exactly which contracts must
+preserve the complete saved stack. Check each external target of a
+call from a verified body, even on a path that may never execute.
+The caller determines the scope because an admitted native callee
+has no local tier. Changing the selected callers requires checking
+the new scope. Context checking separately rejects missing targets.
+With no resident grants, `B2.IRQ.closed` derives the stack check
+from call admission alone.
+
+Equal held bits alone allow a contract to change a saved interrupt
+bit. The proof covers the boundary of an opaque call. It does not
+constrain its internal steps or require the live interrupt bit to
+stay fixed across explicit enables and disables.
 
 `B2.token_pairs` checks the whole history of a slot. Count a token
 held at the start as an initial acquisition. The resulting sequence is

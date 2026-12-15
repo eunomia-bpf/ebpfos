@@ -1051,10 +1051,53 @@ theorem inherited_history (checked : check p = true) (balance : balanced p = tru
 
 namespace IRQ
 
-/-- Only opaque calls need a contract for the saved stack. For local
-calls the proof follows the instructions, including nested returns. -/
-def externalOK (p : Program) : Bool :=
-  p.functions.all fun f => !f.external || decide (f.before.saved = f.after.saved)
+/-- Only calls from verified bodies can occur on the paths below.
+Context checking separately rules out unresolved indices. -/
+def externalOK (p : Program) (b : Boundary) : Bool :=
+  p.nodes.all fun n =>
+    match n.action with
+    | .call target _ =>
+      if b.member n.owner = some .verified then
+        (p.functions[target]?).all fun f => !f.external || decide (f.before.saved = f.after.saved)
+      else true
+    | _ => true
+
+/-- The obligation depends on the caller's tier. Native callees
+themselves have no local tier in an admitted program. -/
+theorem externalOK_iff :
+    externalOK p b = true ↔
+      ∀ {pc : Nat} {n : Node} {target resume : Nat} {f : ContextTyping.Function},
+        p.nodes[pc]? = some n → b.member n.owner = some .verified →
+        n.action = .call target resume → p.functions[target]? = some f →
+        f.external = true → f.before.saved = f.after.saved := by
+  constructor
+  · intro ok pc n target resume f found tier action callee ext
+    have test := List.all_eq_true.mp ok n (lookup_member found)
+    simpa [action, tier, callee, ext] using test
+  · intro preserves
+    apply List.all_eq_true.mpr
+    intro n mem
+    obtain ⟨pc, found⟩ := List.mem_iff_getElem?.mp mem
+    cases action : n.action with
+    | call target resume =>
+      by_cases tier : b.member n.owner = some .verified
+      · cases callee : p.functions[target]? with
+        | none => simp [tier, callee]
+        | some f =>
+          cases ext : f.external with
+          | false => simp [tier, callee, ext]
+          | true => simp [tier, callee, ext, preserves found tier action callee ext]
+      · simp [tier]
+    | _ => rfl
+
+/-- With no native grants, call admission discharges the stack check
+even when the program contains unrelated external declarations. -/
+theorem closed (safe : Admitted p b) (localOnly : ∀ id, b.resident id = none) :
+    externalOK p b = true := by
+  apply externalOK_iff.mpr
+  intro pc n target resume f found tier action callee ext
+  have allowed := safe found tier action callee
+  simp [Target, ext, localOnly] at allowed
 
 abbrev Saves := List (Nat × Bool)
 
@@ -1081,8 +1124,9 @@ private theorem saved_held {s : ContextTyping.State} (valid : validState p.resou
     {w} (mem : w ∈ s.saved) : owns s w.1 = true := by
   exact (Bool.and_eq_true_iff.mp (List.all_eq_true.mp (Bool.and_eq_true_iff.mp valid).2 w mem)).2
 
-private theorem advance_ok (checked : check p = true) (opaqueOK : externalOK p = true)
+private theorem advance_ok (checked : check p = true) (opaqueOK : externalOK p b = true)
     (effects : NativeSound native) (typed : Typed p m)
+    (here : Located p b m.pc m.stack)
     {base : ContextTyping.State} (valid : validState p.resources base = true)
     (before : Keeps base m.state) (after : Keeps base u.state)
     {pending} (above : Above base m.state pending) (step : ContextTyping.Step p native m u) :
@@ -1138,8 +1182,10 @@ private theorem advance_ok (checked : check p = true) (opaqueOK : externalOK p =
     subst current
     have entry := state.trans (call_facts (checked_node checked found) action callee).1
     have exit := effects _ _ _ external entry executed
-    have preserves := List.all_eq_true.mp opaqueOK _ (lookup_member callee)
-    simp [external] at preserves
+    obtain ⟨node, atPC, tier, _⟩ := here
+    have eq := Option.some.inj (atPC.symm.trans found)
+    subst node
+    have preserves := externalOK_iff.mp opaqueOK found tier action callee external
     refine ⟨pending, by simp [advance, found, action], ?_, above.2⟩
     simpa [exit, entry, preserves] using above.1
   | call found action _ _ | branch found action _ | ret found action _ =>
@@ -1148,7 +1194,7 @@ private theorem advance_ok (checked : check p = true) (opaqueOK : externalOK p =
 /-- Every prefix replays above the inherited stack. The result contains
 only tokens absent at entry. At an outer return no local saves remain. -/
 theorem history (checked : check p = true) (balance : balanced p = true)
-    (opaqueOK : externalOK p = true) (safe : Admitted p b) (effects : NativeSound native)
+    (opaqueOK : externalOK p b = true) (safe : Admitted p b) (effects : NativeSound native)
     {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
     (owner : entry.owner = id) (body : f.external = false)
     (tier : b.member id = some .verified)
@@ -1176,7 +1222,7 @@ theorem history (checked : check p = true) (balance : balanced p = true)
       have before := root_kept checked balance safe effects typed here (.nil _) fn root
       have after := root_kept checked balance safe effects typed here
         (.cons step (.nil _)) fn root
-      obtain ⟨middle, update, kept⟩ := advance_ok checked opaqueOK effects typed valid
+      obtain ⟨middle, update, kept⟩ := advance_ok checked opaqueOK effects typed here valid
         before after above step
       obtain ⟨pending, result, final, bottom⟩ := ih (checked_step checked effects typed step)
         (step_located checked safe here step) (root_step checked root step) kept tail
@@ -1270,7 +1316,7 @@ Only the original snapshot needs a balance and external stack check
 for this region, since every replacement step maps back to it. -/
 theorem rollback_history {pcs more region : List Nat} {v : Machine}
     (checked : check p = true) (target : check q = true) (balance : balanced p = true)
-    (opaqueOK : externalOK p = true) (safe : Admitted p b) (effects : NativeSound native)
+    (opaqueOK : externalOK p b = true) (safe : Admitted p b) (effects : NativeSound native)
     {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
     (owner : entry.owner = id) (body : f.external = false)
     (tier : b.member id = some .verified)
@@ -1328,7 +1374,8 @@ private def nestedSave : Program :=
     ⟨1, c, .primitive (.restoreIRQ 2) 7⟩, ⟨1, b, .primitive .disableIRQ 8⟩,
     ⟨1, a, .ret⟩]⟩
 
-example : check nestedSave = true ∧ balanced nestedSave = true ∧ externalOK nestedSave = true ∧
+example : check nestedSave = true ∧ balanced nestedSave = true ∧
+    externalOK nestedSave ⟨fun _ => some .verified, fun _ => none, fun _ => false⟩ = true ∧
     replay nestedSave [0, 1, 4, 5] [] = some [(2, false), (1, true)] ∧
     replay nestedSave [0, 1, 4, 5, 6, 7, 8, 2] [] = some [] ∧
     replay nestedSave [0, 1, 4, 5, 2] [] = none ∧ replay nestedSave [2] [] = none := by decide
@@ -1348,14 +1395,25 @@ example : check (oneSave false) = true ∧ check (oneSave true) = true ∧
     replay (oneSave false) [1] [(1, false)] = some [] ∧
     replay (oneSave true) [1] [(1, false)] = none := by decide
 
--- Matching token bits alone do not constrain the saved interrupt bit
--- at the boundary of a native call.
+-- The first body calls a native function which changes a saved bit.
+-- The second has no calls. Both selections pass ordinary call admission.
 private def changedBit : Program :=
   let other := {inheritedSave with saved := [(0, true)]}
-  ⟨List.replicate 3 ⟨"flags", .irqSave⟩, [⟨inheritedSave, other, 0, true, false⟩], []⟩
+  ⟨nestedSave.resources,
+   [⟨inheritedSave, other, 0, false, false⟩,
+    ⟨inheritedSave, inheritedSave, 2, false, false⟩,
+    ⟨inheritedSave, other, 0, true, false⟩],
+   [⟨0, inheritedSave, .call 2 1⟩, ⟨0, other, .ret⟩, ⟨1, inheritedSave, .ret⟩]⟩
+
+private def selectBody (id : Nat) : Boundary :=
+  ⟨fun i => if i = id then some .verified else none,
+   fun _ => some ⟨true, true, true, false, false⟩, fun _ => false⟩
 
 example : check changedBit = true ∧ balanced changedBit = true ∧
-    externalOK changedBit = false := by decide
+    Publication.violations changedBit (selectBody 0) = [] ∧
+    Publication.violations changedBit (selectBody 1) = [] ∧
+    externalOK changedBit (selectBody 0) = false ∧
+    externalOK changedBit (selectBody 1) = true := by decide
 
 end IRQ
 
