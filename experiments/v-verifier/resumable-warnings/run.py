@@ -36,7 +36,8 @@ def build(tree, out, packager, *, entries=False):
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
     names = sorted({n for group in CASES.values() for n in group['inputs']})
     with (out / 'sites.tsv').open('w') as stream:
-        run(sys.executable, HERE / 'sites.py', native, *names, stdout=stream)
+        run(sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
+            native, *names, stdout=stream)
     groups = CASES.copy()
     if entries:
         groups[CONTROL] = dict(inputs=[CONTROL], members=[CONTROL])

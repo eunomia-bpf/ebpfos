@@ -15,11 +15,17 @@ sites do not override compiler-private ABI or noinstr placement; the existing
 component planner attaches those bodies to their holders. This selection occurs
 after compilation and supplies no replacement/rollback evidence by itself.
 
-Use `native-component --warning-sites INPUT_BC SITES_TSV OUTPUT_BC` after
-packing and before object emission to lower returning, no-message once
-warnings. The [site reader](../../../experiments/v-verifier/resumable-warnings/sites.py)
-extracts candidate ordinals and complete inline locations from the matching
-image. Index zero is the first record at `__start___bug_table`. Count
+The proposed returning warning mode runs after packing and before object
+emission. From the repository root, select the owners of the returning,
+no-message once warnings in the matching image.
+
+```sh
+python3 -m tools.componentizer.component_link.warning_sites IMAGE OWNER [OWNER ...] > SITES_TSV
+native-component --warning-sites INPUT_BC SITES_TSV OUTPUT_BC
+```
+
+The [site reader](warning_sites.py) emits candidate ordinals and complete
+inline locations. Index zero is the first record at `__start___bug_table`. Count
 all records before filtering. The index is local to that image and must
 be regenerated after relinking. The packager emits a constant `u32` argument to
 `void bpf_ebpfos_warn_once(u32 site)` and retains the original continuation.
