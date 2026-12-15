@@ -1197,6 +1197,41 @@ theorem loaded_borrow {flow : Flow} {pos outgoing incoming : Nat}
   rw [load, BitVec.add_assoc _ (BitVec.ofInt 64 off), ← BitVec.ofInt_add, delta, layout]
   exact (result_borrow ok frame extent fits inside aligned live).2
 
+/-- The address and borrow from `loaded_borrow` describe the read after
+the argument stores. If every store misses the selected field, the
+certified reader sees the original value. Other frame bytes may change. -/
+theorem load_after_spills {writes : List Write} {argBase target view field : Nat}
+    {addr : BitVec 64} {readable : Nat → Prop} {program : FieldReader.Program}
+    (mem : Bytes.Memory) (result : FieldReader.Word)
+    (resolved : addr.toNat = target ∧ FieldReader.Borrow readable addr view field)
+    (cert : FieldReader.Certificate program field)
+    (apart : ∀ w ∈ writes, argBase + w.store.start + w.store.bytes ≤ target + field ∨
+      target + field + 4 ≤ argBase + w.store.start) :
+    let bytes := writes.foldl (Write.apply argBase) mem
+    let value := Bytes.readNat mem (target + field)
+    Replacement.Execution (FieldReader.Step program) ⟨0, result, addr, bytes, false⟩ [value]
+      ⟨2, BitVec.ofNat 64 value, addr, bytes, true⟩ ∧
+    ∀ i, i < 4 → readable (target + field + i) := by
+  obtain ⟨eq, borrow⟩ := resolved
+  have same : Bytes.read (writes.foldl (Write.apply argBase) mem) (target + field) =
+      Bytes.read mem (target + field) := by
+    apply Bytes.read_frame
+    intro i small
+    induction writes generalizing mem with
+    | nil => rfl
+    | cons w tail ih =>
+      obtain ⟨miss, rest⟩ := List.forall_mem_cons.mp apart
+      rw [List.foldl_cons, ih _ rest]
+      unfold Write.apply
+      rw [if_neg (by omega)]
+  have run := FieldReader.field_execution cert (writes.foldl (Write.apply argBase) mem)
+    addr result view borrow.extent borrow.field
+  rw [eq, ← Bytes.read_toNat, same, Bytes.read_toNat] at run
+  refine ⟨run, ?_⟩
+  intro i small
+  have live := FieldReader.access_readable borrow i small
+  rwa [Bytes.address_no_wrap addr field view borrow.extent borrow.field, eq] at live
+
 /- The seventh slot supplies an interior pointer. Both wrappers return
 the same byte, one by moving backwards and the other forwards. -/
 private def outer : Call :=

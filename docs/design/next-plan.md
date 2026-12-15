@@ -58,6 +58,8 @@ with the kernel verifier serving as the sole safety trust anchor:
    For a complete write sequence with accurate pointer payloads,
    `loaded_borrow` derives the caller's read bounds from the eight
    bytes loaded at the selected slot and the signed displacement.
+   If the argument stores also miss the selected field, the certified
+   reader returns the value that preceded those stores.
    A nullable typed result needs a null check before use. Each
    physical return register supplies its own read-only bound. Decoding
    and complete coverage of return sources remain assumptions.

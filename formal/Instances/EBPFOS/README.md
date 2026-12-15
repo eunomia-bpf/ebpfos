@@ -392,6 +392,11 @@ initial bytes are arbitrary. An ordinary one-byte store invalidates
 the spill even if it writes back exactly the original byte.
 `Stack.loaded_borrow` adds the wrapper's signed displacement to the
 loaded word and derives the caller's bounded read from that address.
+Given that address and borrow, `Stack.load_after_spills` executes the
+certified reader on memory after the argument writes. If every write
+misses the selected four bytes, the reader returns their original
+value. Writes to adjacent fields are allowed. Recovering the pointer
+alone does not establish that the field contents stayed unchanged.
 
 This requires a complete ordered trace of writes at nonwrapping
 addresses, correct frame tops and accurate bytes for classified
