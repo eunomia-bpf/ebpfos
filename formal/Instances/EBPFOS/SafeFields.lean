@@ -288,6 +288,132 @@ theorem store_frame {writable : Nat → Prop} (sites : checkCalls p demand args 
 
 namespace Resident
 
+/-- Start a candidate at every comma. A leading comma supplied by the
+decoder gives the first item the same boundary as all later items. -/
+private def entries : List Char → List (List Char)
+  | [] => []
+  | c :: cs =>
+    if c = ',' then cs.takeWhile (· != ',') :: entries cs else entries cs
+
+private theorem mem_entries {item raw : List Char} :
+    item ∈ entries raw ↔
+      ∃ left right, raw = left ++ ',' :: right ∧ item = right.takeWhile (· != ',') := by
+  induction raw with
+  | nil =>
+    constructor
+    · simp [entries]
+    · rintro ⟨left, right, eq, _⟩
+      cases left <;> contradiction
+  | cons c cs ih =>
+    constructor
+    · intro hit
+      have tail : item ∈ entries cs ∨ (c = ',' ∧ item = cs.takeWhile (· != ',')) := by
+        by_cases sep : c = ','
+        · simp [entries, sep, or_comm] at hit ⊢
+          exact hit
+        · exact .inl (by simpa [entries, sep] using hit)
+      rcases tail with later | ⟨rfl, eq⟩
+      · obtain ⟨left, right, eq, take⟩ := ih.mp later
+        exact ⟨c :: left, right, by rw [eq]; rfl, take⟩
+      · exact ⟨[], cs, rfl, eq⟩
+    · rintro ⟨left, right, eq, take⟩
+      cases left with
+      | nil =>
+        simp at eq
+        obtain ⟨rfl, rfl⟩ := eq
+        simp [entries, take]
+      | cons d ds =>
+        have later := ih.mpr ⟨ds, right, (List.cons.inj eq).2, take⟩
+        by_cases sep : c = ',' <;> simp [entries, sep, later]
+
+/-- A complete operator entry, with both delimiter boundaries. -/
+def Whole (raw : String) (key : List Char) : Prop :=
+  ∃ left right, ',' :: raw.toList = left ++ ',' :: (key ++ right) ∧
+    (right = [] ∨ ∃ rest, right = ',' :: rest)
+
+private theorem take_iff {key rest : List Char} (clean : ',' ∉ key) :
+    key = rest.takeWhile (· != ',') ↔
+      ∃ right, rest = key ++ right ∧ (right = [] ∨ ∃ tail, right = ',' :: tail) := by
+  induction key generalizing rest with
+  | nil =>
+    cases rest with
+    | nil => simp
+    | cons c cs => by_cases h : c = ',' <;> simp [h]
+  | cons c cs ih =>
+    simp at clean
+    cases rest with
+    | nil => simp
+    | cons d ds =>
+      by_cases sep : d = ','
+      · subst d
+        simp [clean.1]
+      · by_cases same : c = d
+        · subst d
+          simpa [sep] using ih clean.2 (rest := ds)
+        · simp [sep, same, Ne.symm same]
+
+/-- Names are nonempty and contain neither delimiter. The input is the
+operator value after command-line processing, up to the first NUL. -/
+def NameOK (s : String) : Prop :=
+  s ≠ "" ∧ '.' ∉ s.toList ∧ ',' ∉ s.toList
+
+instance (s : String) : Decidable (NameOK s) := by unfold NameOK; infer_instance
+
+private def pair (item : List Char) : Option (String × String) := do
+  let name := String.mk (item.takeWhile (· != '.'))
+  let '.' :: suffix := item.dropWhile (· != '.') | none
+  let member := String.mk suffix
+  if NameOK name ∧ NameOK member then some (name, member) else none
+
+private theorem pair_iff {item : List Char} {name member : String} :
+    pair item = some (name, member) ↔
+      NameOK name ∧ NameOK member ∧ item = name.toList ++ '.' :: member.toList := by
+  constructor
+  · intro hit
+    unfold pair at hit
+    split at hit
+    · rename_i suffix eq
+      dsimp only at hit
+      split at hit
+      · rename_i ok
+        obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj hit)
+        refine ⟨ok.1, ok.2, ?_⟩
+        have both := (List.takeWhile_append_dropWhile (p := (· != '.')) (l := item)).symm
+        rw [eq] at both
+        exact both
+      · contradiction
+    · contradiction
+  · rintro ⟨a, b, rfl⟩
+    have good : ∀ c ∈ name.toList, (c != '.') = true := by
+      intro c mem
+      exact bne_iff_ne.mpr (fun eq => a.2.1 (eq ▸ mem))
+    unfold pair
+    rw [List.takeWhile_append_of_pos good, List.dropWhile_append_of_pos good]
+    cases name
+    cases member
+    simp [a, b]
+
+def bootPolicy (raw : String) : List (String × String) :=
+  (entries (',' :: raw.toList)).filterMap pair
+
+theorem bootPolicy_iff {raw name member : String} :
+    (name, member) ∈ bootPolicy raw ↔
+      NameOK name ∧ NameOK member ∧ Whole raw (name.toList ++ '.' :: member.toList) := by
+  have clean (a : NameOK name) (b : NameOK member) :
+      ',' ∉ name.toList ++ '.' :: member.toList := by
+    simp only [List.mem_append, List.mem_cons, a.2.2, b.2.2]
+    decide
+  rw [bootPolicy, List.mem_filterMap]
+  constructor
+  · rintro ⟨item, mem, hit⟩
+    obtain ⟨a, b, rfl⟩ := pair_iff.mp hit
+    obtain ⟨left, rest, eq, take⟩ := mem_entries.mp mem
+    obtain ⟨right, rfl, tail⟩ := (take_iff (clean a b)).mp take
+    exact ⟨a, b, left, right, eq, tail⟩
+  · rintro ⟨a, b, left, right, eq, tail⟩
+    exact ⟨_, mem_entries.mpr ⟨left, _, eq, (take_iff (clean a b)).mpr ⟨right, rfl, tail⟩⟩,
+      pair_iff.mpr ⟨a, b, rfl⟩⟩
+
 structure IntegerLayout where
   bytes : Nat
   bitOffset : Nat
@@ -385,6 +511,31 @@ theorem allows_iff :
       d.write = true ∧ ∃ id, a.writeType = some id ∧ Selected layout policy id offset ∧
         (owner, ⟨id, offset, 4⟩) ∈ requests := by
   cases ty : a.writeType <;> simp [allows, writeAllowed, ty, resolve_iff, and_assoc]
+
+/-- A successful store request has a single complete entry that would
+authorize the very same store on its own. Other entries cannot supply
+part of a name, a different member or a missing subprogram request. -/
+theorem boot_allows_iff {raw : String} :
+    allows layout (bootPolicy raw) requests owner a d offset = true ↔
+      ∃ name member, NameOK name ∧ NameOK member ∧
+        Whole raw (name.toList ++ '.' :: member.toList) ∧
+        allows layout [(name, member)] requests owner a d offset = true := by
+  constructor
+  · intro ok
+    obtain ⟨write, id, ty, selected, row⟩ := allows_iff.mp ok
+    obtain ⟨r, m, pre, post, found, named, bound, parts, skip, valid, plain, pos, word, grant⟩ :=
+      selected
+    obtain ⟨name, member, whole⟩ := bootPolicy_iff.mp grant
+    exact ⟨r.name, m.name, name, member, whole, allows_iff.mpr ⟨write, id, ty,
+      ⟨r, m, pre, post, found, named, bound, parts, skip, valid, plain, pos, word, by simp⟩, row⟩⟩
+  · rintro ⟨name, member, aName, aMember, whole, ok⟩
+    obtain ⟨write, id, ty, selected, row⟩ := allows_iff.mp ok
+    obtain ⟨r, m, pre, post, found, named, bound, parts, skip, valid, plain, pos, word, grant⟩ :=
+      selected
+    have same := List.mem_singleton.mp grant
+    exact allows_iff.mpr ⟨write, id, ty,
+      ⟨r, m, pre, post, found, named, bound, parts, skip, valid, plain, pos, word,
+        by rw [same]; exact bootPolicy_iff.mpr ⟨aName, aMember, whole⟩⟩, row⟩
 
 /-- Even with other grants at adjacent offsets, a changed byte must
 belong to this requested member of the actual resident type. -/
@@ -591,6 +742,15 @@ private def word : Member := ⟨"count", 32, false, some ⟨4, 0, 32⟩⟩
 private def policy := [("item", "count")]
 private def table (members : List Member) (size : Nat) (id : Nat) : Option Record :=
   if id = 7 then some ⟨"item", size, members⟩ else none
+
+example : bootPolicy ",item.count,,item.count," = policy ++ policy ∧
+    bootPolicy "item.,.count,item..count,item,count" = [] := by decide
+
+example : allows (table [word] 8) (bootPolicy "item.counted,other.count") rows 1 buffer writer 4 =
+      false ∧
+    allows (table [word] 8) (bootPolicy "xitem.count, item.count") rows 1 buffer writer 4 = false ∧
+    allows (table [word] 8) (bootPolicy "item.counted,item.count,x") rows 1 buffer writer 4 = true ∧
+    allows (table [word] 8) (bootPolicy "item.count") rows 0 buffer writer 4 = false := by decide
 
 /- A matching request cannot supply a missing operator grant, use a
 different structure's grant or delegate the request to a sibling. -/

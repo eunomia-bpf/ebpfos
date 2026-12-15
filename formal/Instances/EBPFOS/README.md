@@ -402,6 +402,21 @@ an operator grant and a request for the exact target, type, offset and
 width. `B3.store_frame` preserves every byte outside the writable,
 operator-authorized region regardless of the submitted requests.
 
+`B3.Resident.bootPolicy` takes the value of `ebpfos_safe_writes` after
+command-line processing. `bootPolicy_iff` requires the complete
+`structure.member` key between comma or string boundaries. For example,
+`item.counted` cannot authorize `item.count`. Leading spaces are significant.
+`boot_allows_iff` proves that every permitted request has a single complete
+entry that would suffice on its own, and that surrounding entries cannot
+cancel that grant.
+
+The [kernel lookup](https://github.com/eunomia-bpf/ebpfos-linux/blob/466d79b874f1375584e4267437533450ae5d7582/kernel/bpf/verifier.c#L9218)
+uses [comma-delimited matching](https://github.com/eunomia-bpf/ebpfos-linux/blob/466d79b874f1375584e4267437533450ae5d7582/lib/cmdline.c#L203).
+Correspondence assumes nonempty resident identifiers containing neither
+dot nor comma, a faithful string up to the first NUL and successful
+construction of the lookup key. An unset option is represented by the
+empty string.
+
 `B3.Resident.resolve` derives the grant for one word store from a
 resident type index and the operator's list of structure and member
 names. It takes the first named member at the exact bit offset that is
@@ -413,9 +428,8 @@ a later integer at the same offset from supplying the grant.
 in layout order. `allows_iff` also requires a writable demand and an exact
 request by the storing subprogram. `named_store` proves that each changed
 byte lies in that member and is writable, even when the operator also
-grants adjacent fields. The proof starts with decoded name pairs and
-resident structures with resolved leaf types. Parsing the boot option
-and decoding type metadata remain separate obligations.
+grants adjacent fields. Decoding the resident layout and resolving leaf
+types remain separate obligations.
 
 For repeated stores, `Resident.Compatible` requires each writer's span
 to be disjoint from the observed object or to agree on its base and
