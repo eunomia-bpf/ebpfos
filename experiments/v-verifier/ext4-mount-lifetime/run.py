@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-2.0-only
+"""Check ext4 mount lifetimes around safe publication on a disposable snapshot."""
+import json
+from pathlib import Path
+import sys
+
+from runtime.tests.fixtures.safety_policy import component_files
+from tools.aot.elf import ELF
+from tools.eval.workloads.applications import runtime_dependencies
+from tools.kvm_guest import guest
+
+from check import check
+
+HERE = Path(__file__).resolve().parent
+
+
+def check_sites(vmlinux):
+    """Reject a different x86-64 layout before arming the guest probes."""
+    kernel = ELF(vmlinux, relocatable=False)
+    bodies = {}
+    addresses = {}
+    for _, name, index, addr, size in kernel.functions():
+        if name in {"ext4_fill_super", "ext4_put_super", "__brelse", "ext4_has_journal_option"}:
+            section = kernel.sections[index]
+            pos = addr - section.header[3]
+            assert name not in bodies
+            bodies[name] = section.data[pos:pos + size]
+            addresses[name] = addr
+    fill = bodies["ext4_fill_super"]
+    put = bodies["ext4_put_super"]
+    assert bodies["ext4_has_journal_option"].startswith(bytes.fromhex("8b 4f 78 48 c7 c0"))
+    # b_data into rcx/rax, then s_es into the same private object in r14.
+    assert fill[0x3a2:0x3ae] == bytes.fromhex("498b4d28 4a8d0421 49894668")
+    assert fill[0x9b8:0x9c4] == bytes.fromhex("498b4528 488d0c30 49894e68")
+    assert put[0x2ef:0x2fa] == bytes.fromhex("49c786 58030000 00000000")
+    offset = int.from_bytes(fill[0x1118:0x111c], "little", signed=True)
+    assert fill[0x1117] == 0xe8
+    assert addresses["ext4_fill_super"] + 0x111c + offset == addresses["ext4_has_journal_option"]
+    for name, pos in (("ext4_fill_super", 0x430), ("ext4_fill_super", 0x927),
+                      ("ext4_fill_super", 0x7f1), ("ext4_put_super", 0x2ea)):
+        call = bodies[name][pos:pos + 5]
+        assert call[0] == 0xe8
+        disp = int.from_bytes(call[1:], "little", signed=True)
+        assert addresses[name] + pos + 5 + disp == addresses["__brelse"]
+
+
+def run(tree, component, perf, slang, out):
+    if not __debug__:
+        raise RuntimeError("Mount checks require assertions")
+    check_sites(tree / "inputs/native.vmlinux")
+    out.mkdir()
+    name = "ext4_has_journal_option"
+    config = component / "component.json"
+    obj = component / "version.o"
+    manifest = json.loads(config.read_text())
+    assert manifest["entry_points"] == manifest["members"] == [name]
+    image = ELF(obj, machine=247)
+    assert not any(s.name == ".bpf.native" and s.data for s in image.sections)
+    code, = (s.data for s in image.sections if s.name == "component/" + name)
+    assert code and len(code) % 8 == 0 and 0x85 not in code[::8]
+    files = component_files(out)
+    files.update({"reader/component.json": config, "reader/version.o": obj})
+    files.update(runtime_dependencies({"perf": perf}, ()))
+    files.update({"perf": perf, "lib/x86_64-linux-gnu/libslang.so.2": slang})
+    disk = tree / "inputs/workloads/compilation/workload-data.ext4"
+    before = disk.stat()
+    args = ["-drive", "if=virtio,format=raw,snapshot=on,file=" + str(disk)]
+    (out / "inputs.json").write_text(json.dumps(dict(args=args, size=before.st_size,
+        mtime=before.st_mtime_ns, instructions=len(code) // 8, component=str(component))))
+    guest(out / "staging", out, tree / "inputs/native.bzImage", files,
+          (HERE / "launch.sh").read_text(), "guest", memory_mib=4096,
+          extra_qemu_args=args, retire_staging=True)
+    after = disk.stat()
+    assert (before.st_size, before.st_mtime_ns) == (after.st_size, after.st_mtime_ns)
+    check(out)
+
+
+if __name__ == "__main__":
+    run(*(Path(arg).resolve() for arg in sys.argv[1:]))

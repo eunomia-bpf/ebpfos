@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: GPL-2.0-only
+set -eu
+exec 2>/output/launch.err
+echo 1 > /proc/sys/net/core/bpf_jit_kallsyms
+export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/
+b=/bin/busybox
+$b mount -t bpf bpf /sys/fs/bpf
+$b mkdir -p /trace /mnt
+$b mount -t tracefs none /trace
+cd /trace
+echo 0 > tracing_on
+echo 'p:lifes/start ext4_fill_super sb=%di:x64' > kprobe_events
+echo 'r:lifes/finish ext4_fill_super rc=$retval:s32' >> kprobe_events
+echo 'r:lifes/got __ext4_sb_bread_gfp bh=$retval:x64' >> kprobe_events
+echo 'p:lifes/resize sb_set_blocksize sb=%di:x64 size=%si:u32' >> kprobe_events
+echo 'p:lifes/put ext4_put_super sb=%di:x64' >> kprobe_events
+echo 'r:lifes/done ext4_put_super' >> kprobe_events
+echo 'p:lifes/initial ext4_fill_super+0x3ae sbi=%r14:x64 bh=%r13:x64 data=%cx:x64 es=+104(%r14):x64' >> kprobe_events
+echo 'p:lifes/reload ext4_fill_super+0x9c4 sbi=%r14:x64 bh=%r13:x64 data=%ax:x64 es=+104(%r14):x64' >> kprobe_events
+echo 'p:lifes/reject ext4_fill_super+0x430 bh=%di:x64' >> kprobe_events
+echo 'p:lifes/replace ext4_fill_super+0x927 bh=%di:x64' >> kprobe_events
+echo 'p:lifes/unload ext4_put_super+0x2ea bh=%di:x64 sbi=+856(%r14):x64' >> kprobe_events
+echo 'p:lifes/clear_info ext4_put_super+0x2fa sbi=+856(%r14):x64' >> kprobe_events
+# Observe the return. The call instruction itself must be available for redirection.
+echo 'p:lifes/result ext4_fill_super+0x111c option=%ax:x64' >> kprobe_events
+echo 'p:lifes/abort_mount ext4_fill_super+0x7f1 bh=%di:x64' >> kprobe_events
+echo 1 > events/lifes/enable
+ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
+
+exercise() {
+    prefix=/output/$1
+    ebpfos list > "$prefix.list"
+    native=$($b awk '$3=="ext4_has_journal_option" {print $1}' /proc/kallsyms)
+    test -n "$native"
+    body=$($b printf '%x' "$((0x$native + 3))")
+    set -- -e "mem:0x$body:x"
+    echo "$body" > "$prefix.sites"
+    if [ "$prefix" = /output/active ]; then
+        jit=$($b awk '$3 ~ /^bpf_prog_.*_ext4_has_journal_option$/ {print $1}' /proc/kallsyms)
+        test -n "$jit"
+        set -- "$@" -e "mem:0x$jit:x"
+        echo "$jit" >> "$prefix.sites"
+    fi
+    echo > trace
+    echo 1 > tracing_on
+    if $b mount -t ext4 -o ro,sb=2 /dev/vda /mnt 2> "$prefix.invalid"; then exit 1; fi
+    /perf record -q -a -g -c 1 -o "$prefix.data" "$@" -- $b sh -ec '
+        if /bin/busybox mount -t ext4 -o ro,noload,commit=10 /dev/vda /mnt; then exit 1; fi
+        /bin/busybox mount -t ext4 -o ro,noload /dev/vda /mnt
+    '
+    $b umount /mnt
+    echo 0 > tracing_on
+    $b cat trace > "$prefix.trace"
+    /perf script -i "$prefix.data" > "$prefix.samples"
+}
+exercise before
+ebpfos publish /reader --policy safe --library /libcomponent.so --scope global > /output/publish.json
+exercise active
+ebpfos rollback > /output/rollback
+exercise after
+$b cat kprobe_profile > /output/profile
