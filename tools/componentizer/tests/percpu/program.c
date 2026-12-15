@@ -32,7 +32,17 @@ SEC("syscall") int joined(void *ctx)
 #else
 		number = (void *)((unsigned long)&cpu_number + __per_cpu_offset[cpu ^ 4]);
 #endif
-#ifdef REPEATED_GUARD
+#ifdef SPLIT_GUARD
+	/* Neither non-null edge dominates the read on the other path. */
+	unsigned long address = (unsigned long)number;
+	if (cpu & 1)
+		return address ? *number : -1;
+	if (!address)
+		return -1;
+	if (*number < 0)
+		return -1;
+	return *number;
+#elif defined(REPEATED_GUARD)
 	/* One address word guards two independent reads. */
 	unsigned long address = (unsigned long)number;
 	if (address != 0)
