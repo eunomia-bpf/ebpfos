@@ -5,6 +5,7 @@ import gzip
 import json
 from pathlib import Path
 import re
+import struct
 import sys
 
 
@@ -78,6 +79,53 @@ def mounts(trace):
     return tasks, reuse
 
 
+def recorded_symbol(data, entry, name):
+    """Read the BPF symbol registered at the published entry in this x86-64 recording."""
+    assert data.startswith(b"PERFILE2") and len(data) >= 56
+    header, = struct.unpack_from("<Q", data, 8)
+    pos, size = struct.unpack_from("<QQ", data, 40)
+    end = pos + size
+    assert 56 <= header <= pos <= end <= len(data)
+    symbol = None
+    while pos < end:
+        assert end - pos >= 8
+        kind, _, length = struct.unpack_from("<IHH", data, pos)
+        assert 8 <= length <= end - pos
+        if kind == 17:  # PERF_RECORD_KSYMBOL
+            assert length > 24
+            address, extent, category, flags = struct.unpack_from("<QIHH", data, pos + 8)
+            if address == entry:
+                # A single BPF registration, with no removal or address reuse.
+                assert symbol is None and extent and category == 1 and flags == 0
+                raw, nul, _ = data[pos + 24:pos + length].partition(b"\0")
+                assert nul
+                symbol = raw.decode("ascii")
+                assert re.fullmatch(r"bpf_prog_[0-9a-f]{16}_" + re.escape(name), symbol)
+        pos += length
+    assert symbol is not None, "missing BPF symbol for the published entry"
+    return symbol
+
+
+def check_samples(samples, tasks, address, name, recording):
+    expected = name + "+0x3"
+    expected_origin = None
+    if recording is not None:
+        symbol = recorded_symbol(recording, int(address, 16), name)
+        expected = symbol + "+0x0"
+        expected_origin = f"({symbol})"
+    assert samples.count("mem:") == len(tasks)
+    hits = re.findall(r"busybox\s+(\d+)\s+\[.*?mem:0x(\w+):x:[ \t]*\n"
+                      r"\s*(\w+) (\S+) (.*?)\n((?:[ \t]+.*\n)+)", samples)
+    assert len(hits) == len(tasks)
+    for task, (pid, site, ip, frame, origin, stack) in zip(tasks, hits):
+        assert int(pid) == task and site == ip == address
+        assert frame == expected, "sampled frame differs from the expected symbol"
+        assert stack.count("get_tree_bdev_flags+") == 1
+        if expected_origin is not None:
+            assert origin == expected_origin, "sample origin differs from the registered symbol"
+    return len(hits)
+
+
 def check(out):
     if not __debug__:
         raise RuntimeError("Mount checks require assertions")
@@ -118,17 +166,10 @@ def check(out):
         verified = phase == "active"
         assert sites == ([native, format(program["entry"], "x")] if verified else [native])
         assert len(set(sites)) == len(sites)
-        symbol = rf"bpf_prog_[0-9a-f]{{16}}_{name}\+0x0" if verified else rf"{name}\+0x3"
-        samples = read(phase + ".samples")
-        assert samples.count("mem:") == len(tasks)
-        hits = re.findall(r"busybox\s+(\d+)\s+\[.*?mem:0x(\w+):x:[ \t]*\n"
-                          r"\s*(\w+) (\S+) .*?\n((?:[ \t]+.*\n)+)", samples)
-        assert len(hits) == len(tasks)
-        for task, (pid, site, ip, frame, stack) in zip(tasks, hits):
-            assert int(pid) == task and site == ip == sites[-1], phase
-            assert re.fullmatch(symbol, frame) and stack.count("get_tree_bdev_flags+") == 1
+        recording = gzip.decompress((out / "guest/active.data.gz").read_bytes()) if verified else None
+        hits = check_samples(read(phase + ".samples"), tasks, sites[-1], name, recording)
         body = "verified" if verified else "native"
-        results.append((phase, len(tasks), reuse, body, len(hits)))
+        results.append((phase, len(tasks), reuse, body, hits))
     return results
 
 

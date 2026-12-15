@@ -157,6 +157,10 @@ RCU or reference leaks under the B2 balance check.
 call targets and kernel permissions to the existing context and return-stack
 proofs in `Core/ContextTyping.lean`.
 
+[`SafeWarnings.lean`](../formal/Instances/EBPFOS/SafeWarnings.lean) checks
+returning warning requests against the running image and relates a normal
+return to the verified continuation and protected heap cells.
+
 [`SafeSleep.lean`](../formal/Instances/EBPFOS/SafeSleep.lean) derives B1
 sleepability from resident contracts and checks transitive calls against
 the caller's current context.
@@ -213,6 +217,10 @@ local-stack layout and full global CALL/RET correspondence remain separate.
 [`SafeEntry.lean`](../formal/Instances/EBPFOS/SafeEntry.lean) relates
 subsystem callback types and signed pointer ranges to the byte bounds
 of loads from the original argument object.
+
+[`EntryStores.lean`](../formal/Instances/EBPFOS/EntryStores.lean) checks
+the same entry bounds for word stores and ties each store to a named
+field grant and the writing subprogram's request.
 
 `formal/Instances/EBPFOS/FrameGlobal.lean` joins the actual captured header to
 the existing `X86Program.Global` and its finite/infinite all-CPU field/TSO/

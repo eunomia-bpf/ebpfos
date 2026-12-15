@@ -192,6 +192,78 @@ each byte of the final 64-bit effective address. `fetched_read` uses the
 decoded displacement and load width. `word_borrow` connects aligned
 four-byte reads to the existing field reader.
 
+[`EntryStores.lean`](EntryStores.lean) checks a certified word store
+through the same argument. The [TCP entry rule](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/net/ipv4/bpf_tcp_ca.c#L43-L60)
+can promote a callback's socket argument to `tcp_sock`. A direct entry
+whose prototype supplies only `sock` cannot use a `tcp_sock.snd_cwnd`
+grant to obtain the missing extent. Conversely, a larger extent alone
+supplies no field authority.
+
+`EntryStores.check_iff` requires the buffer's write type to match the
+resolved object, including when two types have the same size. Both
+the operator's field selection and the actual owner's request use
+the offset from the object base. The instruction uses the displacement
+from the argument. `requires_promotion` derives the enclosing type
+when the store crosses the prototype end. For a certified STXW and
+exit, `instruction` gives the exact store event, the resulting word and
+preservation of every byte outside it, even for an interior argument.
+
+This assumes accurate resident layouts and entry bindings, a live
+buffer with independently established write type and permissions, a
+scalar value and the actual subprogram identity. The instruction
+certificate restricts the displacement to a nonnegative signed
+16-bit value. The proof covers the word writer, without establishing
+kernel admission of a complete callback.
+
+For a writer shared by multiple callbacks, `publish` checks the same
+body, owner and displacement at every registration. Each registration
+may place the argument at a different offset. For example, a store
+at displacement four writes at byte four of an object with a leading
+argument and at byte twelve if the argument starts eight bytes in.
+The owner needs both requests and the operator must grant both fields.
+
+The shared check assumes word-aligned object bases. It uses the least
+nonzero such address (four) and just the resolved size. By `admits_iff`,
+this check succeeds exactly when some aligned buffer would pass.
+An object too large to fit anywhere therefore fails. By `relocate`,
+any live, writable binding of the same type with enough capacity gives
+the same permission. With a complete, nonempty registration list and
+the selected argument supplied in R1, `shared_execution` derives the
+single store event and final memory through exit. Changing the bindings
+or policy requires rechecking the affected registrations.
+
+Given a live object table accepted by `B3.Resident.checkObjects`,
+`lookup_iff` recovers the binding from R1 and the resident entry.
+Subtracting the member offset in 64-bit arithmetic finds a writable
+object exactly when the original argument is at that offset without
+wraparound and the type, size and alignment agree. The lookup describes
+the proof obligation for a concrete call. It adds no runtime search.
+For every step of the published writer, `resident_instruction` excludes
+even partial overlap with any other listed object and preserves every
+byte there. The table must accurately describe the live allocations
+and their permissions. An address alone cannot establish lifetime
+or distinguish reuse of the same storage.
+
+`Retention.History` interleaves context instructions with the
+[object transitions](../../Core/Objects.lean) and records each resulting
+object state, including changes with no visible event. Before each
+object transition, an abstract reference to the tracked allocation
+must correspond to a real reference in that state. The reference slot
+can change. Starting with a reference at the use site, B2 traces it back
+to every transition. The removal rule then gives `descriptor_history`, which proves that
+the original descriptor survives throughout. Removing an object and
+recreating it with the same layout would break this property even if
+the address and the final lookup result were identical.
+
+For a verified entry that borrows the reference, `retained_lookup`
+derives the use-site reference and transports a successful lookup to
+every recorded table. Other objects may come and go. This requires a
+complete history, an accurate correspondence between references and
+allocations, and checked tables that represent the surviving allocation
+with stable storage and permissions. The argument value and resident
+entry facts stay fixed. The proof does not recover allocation identities
+from addresses or cover unrecorded changes inside opaque calls.
+
 For straight-line callbacks, `checkPath` checks the context slot selected
 by the first load, any sequence of signed immediate additions to the
 same register, and the source register of the field load. It rejects
@@ -579,6 +651,103 @@ kernel contract. The latter follows the registered and primitive cases in
 [`safe_unverified_target`](https://github.com/eunomia-bpf/ebpfos-linux/blob/a8014245a3b10b26029ad42ad29bcc50dffe0574/kernel/bpf/verifier.c#L6015).
 A registered target needs permission for this program and, for an indirect
 call, the native ABI. A blocking contract requires a sleepable declaration.
+
+[`SafeWarnings.lean`](SafeWarnings.lean) specializes this boundary to
+`bpf_ebpfos_warn_once(u32 site)`. For one submitted entry, `scan` covers
+every resolved call to that function in the program, including unreachable
+nodes. The resident lookup must select one original site and ordinal
+before considering the operand. A missing or ambiguous binding fails.
+`reached` derives program permission and checks the actual calling context
+even if the warning never returns. The original flags are `0x903`, the
+record occupies 12 bytes and the warning returns without a message.
+
+`Linked.policy` derives the ordinal from a complete decoded image.
+A unique pair of defined start and stop symbols must match the section.
+The table can contain at most 2^32 slots. Each slot keeps its position
+even if the record has no eligible warning.
+`Linked.approved_iff` requires one resident grant and exactly one matching
+record in the entire table. A request cannot choose between duplicates.
+`Linked.record_address` proves that the complete record fits in the linked
+section and that dividing its byte offset by 12 recovers the operand.
+`Linked.stale_after_prepend` rules out reuse of the old number after
+inserting any nonempty prefix, for the same grant and original identity.
+Extracting every slot and its immutable facts from the linked image
+remains a premise.
+
+`shared_once` uses a single bit per image ordinal across entries. Panic on a
+first report stops the reporting context. A deferred request can already
+have returned to its caller. For the 16-bit flags in
+[`__report_bug` and `clear_once_table`](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/lib/bug.c#L204-L390),
+`Once.stable` proves that marking or clearing changes only bit 2.
+`Once.mark_delivery` relates the updated flags to the shared once state.
+After any serialized history, `Once.approved_delivery` gives the exact
+word for an approved site, assuming the initial flags agree with the
+linked records outside bit 2. A mark at the site suppresses later reports
+until a full clear. Without either event the initial bit decides.
+The word is `0x903` when fresh and `0x907` when suppressed. Both yield
+taint code 9. This covers serialized updates to one fixed image.
+
+For [deferred reporting](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/lib/bug.c#L279-L354),
+`Deferred.pending_iff` identifies exactly when the bitmap contains a site.
+An enqueue that observed a clear DONE bit must follow the last take of
+that site, if any. Multiple requests may share one pending bit.
+`Deferred.validate` checks the [entry and ordinal grants](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/kernel/bpf/verifier.c#L19283-L19337) on
+the same resolved calls as `scan`. An entry may have several grants.
+Each warning needs its own constant, a matching image record and the
+same resolved entry at request and publication. This check does not
+require the stronger inline binding used by `scan`.
+
+`Deferred.published_take` derives the grant and eligible record for a
+worker take from validated versions, including earlier versions whose
+requests are still pending. Every request in the history must come
+from a resolved call with that constant in a listed version. The image
+and boot grants stay fixed. Function and operations-slot identities must
+be resolved accurately and kept distinct. The ordinary program permission
+check remains separate. The record supplies the eligibility premise for
+`Once.approved_delivery`. The worker uses the flags at report time,
+including intervening native reports and resets.
+
+`Deferred.Worker.covered` accounts for the interval between setting a
+fresh bit and submitting the work. The cursor marks the first ordinal
+the current pass has yet to examine. A pending bit behind it requires
+either a queued pass or an outstanding submission. A request arriving
+just after a take can therefore require another pass. A repeated request
+while the bit is still set creates no additional scheduling obligation.
+
+Once all submissions have completed and no new requests arrive,
+`Worker.drain` proves that the remaining visits and at most one queued
+pass take each pending ordinal exactly once. For a table with `n` slots,
+`Worker.budget` bounds this by `2 * n + 1` abstract steps, counting a
+pass start and expanding the set-bit iterator into ordinal visits.
+`Worker.published_drain` traces each take to an authorized source.
+This assumes serialized bitmap operations, a single advancing worker
+and the ability to queue another pass while one runs. The bound counts
+neither elapsed time nor kernel instructions. It requires the worker
+to keep advancing and says nothing about reports after a panic.
+
+For a normal return, `Deferred.returning_request` ties the published
+entry to a required root slot and derives the constant at the reached
+instruction. It supplies a `Source` for that entry and ordinal. The
+ordinary call check establishes permission for the program, while
+`validate` establishes the entry grant. Neither check alone suffices.
+This result needs no unique inline identity. It does require the
+published destination to match the actual slot.
+
+Both `Deferred.returning_request` and the inline rule's `returning_site`
+preserve the resolved root, resource state and caller stack at the
+instruction's successor. Given a complete list of writes to private
+scalar cells, the heap remains well typed for the same live objects
+and every protected cell retains its value.
+
+The [candidate records](../../../experiments/v-verifier/resumable-warnings/analysis.md)
+provide no authority. The argument decoder, exact target and signature,
+successor, resident context policy and immutable image facts must be
+accurate for this snapshot. The inline rule also requires the original
+inline chain to be bound correctly.
+The proof assumes sound native effects and serialized access to the
+original once state. It does not establish reporting, taint, panic policy,
+worker scheduling, concurrent implementation behavior or successful
+kernel publication.
 
 `Publication.violations` lists every failing call index in program order.
 It checks each resolved target separately, including repeated calls to
