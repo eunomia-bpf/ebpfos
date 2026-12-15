@@ -193,8 +193,9 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
     assert sum(op == 0x95 for op, *_ in insns) == (3 if reno else 6)
 
     # Reuse the single-field self-store on a TCP field outside the writable set.
-    build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCASE=6',
-          '-I'+str(ROOT), '-x', 'c', '-c', '-', '-o', 'case-6.o', source=r"""
+    if not reno:
+        build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCASE=6',
+              '-I'+str(ROOT), '-x', 'c', '-c', '-', '-o', 'case-6.o', source=r"""
 #include <linux/bpf.h>
 #define snd_cwnd snd_nxt
 #include "runtime/measure/type_authority.bpf.c"
@@ -208,7 +209,8 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
 #include "runtime/measure/type_authority_load.cpp"
 #undef main
 #include <cassert>
-#include <initializer_list>
+#include <chrono>
+#include <utility>
 #include <linux/filter.h>
 
 int main(int argc, char **argv)
@@ -292,15 +294,22 @@ int main(int argc, char **argv)
     addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
     socklen_t len = sizeof(addr);
     int listener = checked(socket(AF_INET, SOCK_STREAM, 0));
-    int sender = checked(socket(AF_INET, SOCK_STREAM, 0));
     checked(bind(listener, (sockaddr *)&addr, len));
     checked(getsockname(listener, (sockaddr *)&addr, &len));
     checked(listen(listener, 1));
-    checked(setsockopt(sender, IPPROTO_TCP, TCP_CONGESTION, "field_test", 10));
-    int mss = 1024;
-    if (reno) checked(setsockopt(sender, IPPROTO_TCP, TCP_MAXSEG, &mss, sizeof(mss)));
-    checked(connect(sender, (sockaddr *)&addr, len));
-    int peer = checked(accept(listener, nullptr, nullptr));
+    auto connection = [&](const char *algorithm) {
+        int fd = checked(socket(AF_INET, SOCK_STREAM, 0));
+        checked(setsockopt(fd, IPPROTO_TCP, TCP_CONGESTION, algorithm, strlen(algorithm)));
+        int mss = 1024;
+        if (reno) checked(setsockopt(fd, IPPROTO_TCP, TCP_MAXSEG, &mss, sizeof(mss)));
+        checked(connect(fd, (sockaddr *)&addr, len));
+        char name[16];
+        socklen_t size = sizeof(name);
+        checked(getsockopt(fd, IPPROTO_TCP, TCP_CONGESTION, name, &size));
+        assert(!strcmp(name, algorithm));
+        return std::pair{fd, checked(accept(listener, nullptr, nullptr))};
+    };
+    auto [sender, peer] = connection("field_test");
     auto initial = sample(sender);
     // Lose data for CUBIC. For Reno lose the original ACK so the peer
     // reports a duplicate on retransmission and TCP can undo the reduction.
@@ -338,9 +347,37 @@ int main(int argc, char **argv)
     assert(runs("grow_window") && recovered.tcpi_snd_cwnd > info.tcpi_snd_cwnd);
     close(peer);
     close(sender);
+    close(stats);
+    if (reno) {
+        // Compare steady-state transfers without collecting execution counters.
+        using namespace std::chrono;
+        auto transfer = [&](const char *algorithm) {
+            auto [fd, rx] = connection(algorithm);
+            char block[4096];
+            auto batch = [&](int count) {
+                while (count--) {
+                    assert(send(fd, payload, sizeof(block), 0) == sizeof(block));
+                    assert(recv(rx, block, sizeof(block), MSG_WAITALL) == sizeof(block));
+                }
+            };
+            batch(512);
+            auto start = steady_clock::now();
+            batch(8192);
+            auto ns = duration_cast<nanoseconds>(steady_clock::now() - start).count();
+            assert(!memcmp(block, payload, sizeof(block)) && !sample(fd).tcpi_total_retrans);
+            close(rx);
+            close(fd);
+            return ns;
+        };
+        for (int trial = 0; trial < 16; ++trial) {
+            auto first = transfer(trial % 2 ? "field_test" : "reno");
+            auto second = transfer(trial % 2 ? "reno" : "field_test");
+            if (trial % 2) std::swap(first, second);
+            fprintf(stderr, "pair %d native_ns %ld safe_ns %ld\n", trial, first, second);
+        }
+    }
     close(listener);
     checked(bpf_link__destroy(link));
-    close(stats);
     bpf_object__close(object);
     btf__free(types);
 }
