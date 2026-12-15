@@ -39,6 +39,7 @@ def test_guest(guest_arguments):
              'nested': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNESTED_CHOICE'],
              'optional': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNULL_ARM'],
              'optional_word': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNULL_ARM', '-DINTEGER_GUARD'],
+             'repeated': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNULL_ARM', '-DREPEATED_GUARD'],
              'choice': ['-DJOINED_INDEX', '-DJOINED_POINTER'],
              'local': ['-DJOINED_INDEX', '-DINTEGER_GUARD', '-DLOCAL_GUARDS'],
              'pointer': ['-DJOINED_INDEX', '-DPOINTER_GUARD'],

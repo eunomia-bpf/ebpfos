@@ -15,7 +15,8 @@ int main(int argc, char **argv)
  bool nested = !std::strcmp(argv[3], "nested");
  bool inner_null = !std::strcmp(argv[3], "inner_null");
  bool choice = nested || inner_null || !std::strcmp(argv[3], "choice");
- bool optional = !std::strcmp(argv[3], "optional") || !std::strcmp(argv[3], "optional_word");
+ bool optional = !std::strcmp(argv[3], "optional") || !std::strcmp(argv[3], "optional_word") ||
+                 !std::strcmp(argv[3], "repeated");
  bool checked = optional || choice || !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed") ||
                 !std::strcmp(argv[3], "pointer") || !std::strcmp(argv[3], "local");
  bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined") || checked;

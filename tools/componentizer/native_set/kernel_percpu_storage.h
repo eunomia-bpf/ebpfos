@@ -56,22 +56,25 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
   }
 }
 
-inline llvm::ICmpInst *cpuNullTest(llvm::Use &use) {
+inline bool cpuZeroComparison(llvm::Use &use) {
   using namespace llvm;
-  Use *operand=&use;
-  // A zero comparison can precede pointer canonicalization. Redirect the
-  // cast only when it preserves the whole address and has no other observer.
+  auto *cmp=dyn_cast<ICmpInst>(use.getUser());
+  if(!cmp || !cmp->isEquality())return false;
+  auto *other=dyn_cast<Constant>(cmp->getOperand(1-use.getOperandNo()));
+  return other && other->isNullValue();
+}
+
+inline bool cpuNullTest(llvm::Use &use) {
+  using namespace llvm;
+  // Redirect the entire word only if every observer tests the full
+  // address for zero. A mixed use still needs the original field.
   if(auto *word=dyn_cast<PtrToIntInst>(use.getUser())) {
     auto &layout=word->getModule()->getDataLayout();
-    if(!word->hasOneUse() || layout.isNonIntegralPointerType(use->getType()) ||
-        !word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(use->getType())))
-      return nullptr;
-    operand=&*word->use_begin();
+    return !word->use_empty() && !layout.isNonIntegralPointerType(use->getType()) &&
+        word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(use->getType())) &&
+        all_of(word->uses(),cpuZeroComparison);
   }
-  auto *cmp=dyn_cast<ICmpInst>(operand->getUser());
-  if(!cmp || !cmp->isEquality())return nullptr;
-  auto *other=dyn_cast<Constant>(cmp->getOperand(1-operand->getOperandNo()));
-  return other && other->isNullValue() ? cmp:nullptr;
+  return cpuZeroComparison(use);
 }
 
 // Adding a field displacement to an explicit null arm would change its
@@ -79,8 +82,8 @@ inline llvm::ICmpInst *cpuNullTest(llvm::Use &use) {
 inline bool guardedCpuFieldUses(llvm::Instruction *join) {
   using namespace llvm;
   DominatorTree dom(*join->getFunction());
-  for(Use &use:join->uses()) {
-    auto *cmp=cpuNullTest(use);if(!cmp)continue;
+  auto guardsField=[&](User *cmpUser) {
+    auto *cmp=cast<ICmpInst>(cmpUser);
     for(User *user:cmp->users()) {
       auto *branch=dyn_cast<BranchInst>(user);
       if(!branch || !branch->isConditional() || branch->getCondition()!=cmp)continue;
@@ -88,6 +91,13 @@ inline bool guardedCpuFieldUses(llvm::Instruction *join) {
       if(all_of(join->uses(),[&](Use &u){return cpuNullTest(u) || dom.dominates(edge,u);}))
         return true;
     }
+    return false;
+  };
+  for(Use &use:join->uses()) {
+    if(!cpuNullTest(use))continue;
+    if(auto *word=dyn_cast<PtrToIntInst>(use.getUser())) {
+      if(any_of(word->users(),guardsField))return true;
+    } else if(guardsField(use.getUser()))return true;
   }
   return false;
 }

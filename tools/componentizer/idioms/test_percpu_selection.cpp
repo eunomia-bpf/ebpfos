@@ -254,8 +254,8 @@ int main(int argc,char **argv) {
   // nonzero comparison must keep the original field pointer.
   // A nested null arm must stay intact if another use observes it,
   // the outer field differs or the final null edge exposes the value.
-  for(unsigned mode=0;mode<14;++mode) {
-    bool nested=mode>=10;
+  for(unsigned mode=0;mode<16;++mode) {
+    bool nested=mode>=10 && mode<=13;
     bool nullArm=mode>=4 && !nested;
     auto *f=Function::Create(FunctionType::get(wide,{word,word},false),
         GlobalValue::ExternalLinkage,"choice",module);
@@ -279,6 +279,17 @@ int main(int argc,char **argv) {
     ICmpInst *test;
     if(mode>=6 && !nested) {
       bits=b.CreatePtrToInt(choice,mode==7 ? word:wide);
+      // Only the second comparison guards the load. Both comparisons
+      // must test zero for the word to identify the selected area.
+      if(mode>=14) {
+        auto *next=BasicBlock::Create(context,"next",f);
+        auto *side=BasicBlock::Create(context,"side",f);
+        b.CreateCondBr(b.CreateICmpNE(bits,b.getInt64(mode==15)),side,next);
+        b.SetInsertPoint(side);
+        b.CreateLoad(wide,table,true);
+        b.CreateBr(next);
+        b.SetInsertPoint(next);
+      }
       auto *constant=ConstantInt::get(bits->getType(),mode==9 ? 1:0);
       test=cast<ICmpInst>(b.CreateICmpEQ(constant,bits));
     } else {
@@ -298,7 +309,7 @@ int main(int argc,char **argv) {
     expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==(mode==2 || nullArm ? 1:2));
     auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
     if(mode==3)base=cast<SelectInst>(base)->getTrueValue();
-    bool factored=mode==0 || mode==4 || mode==6 || mode==10;
+    bool factored=mode==0 || mode==4 || mode==6 || mode==10 || mode==14;
     expect(base==(bits ? cast<PtrToIntInst>(bits)->getPointerOperand():test->getOperand(0)));
     expect(displacement==(factored ? 16:0));
     auto *select=cast<SelectInst>(base);
