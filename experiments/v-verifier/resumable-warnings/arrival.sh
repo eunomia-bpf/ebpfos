@@ -45,10 +45,16 @@ import json
 from pathlib import Path
 from runtime.measure.host_contention import guest_program_snapshot
 active, = json.loads(Path("/output/active.list").read_text())
-member = active["kernel"]
-program, = guest_program_snapshot(member["program_id"], jit_details=True)["programs"]
-entry, = program["jited_ksyms"]
-Path("/output/program.json").write_text(json.dumps(dict(id=program["id"], entry=entry)))
+# The rule ID names the selector. Resolve the function independently.
+import re
+pattern = r"([0-9a-f]+) [tT] (bpf_prog_[0-9a-f]{16}___accumulate_pelt_segments)\b"
+(address, symbol), = re.findall(pattern, Path("/proc/kallsyms").read_text())
+entry = int(address, 16)
+snapshot = guest_program_snapshot(jit_details=True)
+assert not snapshot["errors"]
+program, = (p for p in snapshot["programs"] if p.get("jited_ksyms") == [entry])
+assert program["id"] != active["kernel"]["program_id"]
+Path("/output/program.json").write_text(json.dumps(dict(id=program["id"], entry=entry, symbol=symbol)))
 print(format(entry, "x"))')
         set -- "$@" -e "mem:0x$jit:x"
     fi

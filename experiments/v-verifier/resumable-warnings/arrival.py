@@ -33,7 +33,9 @@ def check(raw, sections):
     assert active['kernel']['type'] == 'kernel_rule' and not active['kernel']['detached']
     member = active['kernel']
     program = json.loads(read('program.json'))
-    assert program['id'] == member['program_id'] > 0 and program['entry'] > 0
+    assert member['versions'] == 1 and member['program_id'] > 0
+    assert program['id'] > 0 and program['id'] != member['program_id'] and program['entry'] > 0
+    assert re.fullmatch(r'bpf_prog_[0-9a-f]{16}_' + SEGMENTS, program['symbol'])
     native, jit = read('body'), format(program['entry'], 'x')
     assert native != jit
     for phase in ('before', 'active', 'after'):
@@ -45,6 +47,7 @@ def check(raw, sections):
         expected = jit if phase == 'active' else native
         for task, site, ip, frame, stack in hits:
             assert int(task) == pid and site == ip == expected, (phase, frame)
+            assert frame == (program['symbol'] + '+0x0' if phase == 'active' else SEGMENTS + '+0x7')
             assert 'update_load_avg' in stack
         print(phase, len(hits), 'samples')
 
