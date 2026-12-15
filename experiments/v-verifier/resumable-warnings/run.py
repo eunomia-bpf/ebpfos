@@ -274,12 +274,14 @@ def entry_result(raw, case, variant, missing, read):
         reason, = (line for line in details if line.startswith('warning site not granted for '))
         assert reason.removeprefix('warning site not granted for ') in missing[case], reason
         return reason
-    if case in ('fair', 'clock'):
+    if case in ('fair', 'clock', 'with_idle'):
         edges = sorted(line.split('verified -> unverified: ')[1] for line in details
                        if 'verified -> unverified: ' in line)
         expected = (['sched_clock_cpu', '_update_idle_rq_clock_pelt'] if case == 'clock' else
                     ['__dequeue_entity', '__update_load_avg_se', 'hrtick_start_fair',
                      '__update_load_avg_cfs_rq'])
+        if case == 'with_idle':
+            expected = ['sched_clock_cpu']
         assert edges == sorted(expected), details
         return 'unverified callees ' + ' '.join(edges)
     reason = {'reno': 'unsatisfied argument contract for tcp_slow_start arg#0',
@@ -288,10 +290,34 @@ def entry_result(raw, case, variant, missing, read):
     return reason
 
 
-def check_entries(tree, out, *, replay=False):
+def clock_pair(tree, out, *, replay):
+    """Hold the entry and policy fixed while supplying one real callee."""
+    idle = '_update_idle_rq_clock_pelt'
+    entry = CASES['clock']['inputs'][0]
+    CASES.clear()
+    for label, names in [('clock', [entry]), ('with_idle', [entry, idle])]:
+        CASES[label] = dict(inputs=names, members=names)
+    if not replay:
+        out.mkdir()
+        build(tree, out, toolchain.path('native-component'), entries=True)
+    sites = {}
+    for case in CASES:
+        work = out / case
+        with (work / 'requests.tsv').open() as stream:
+            sites[case] = [(int(n), owner) for n, owner, _, _ in csv.reader(stream, delimiter='\t')]
+        assert object_counts(work, 'original')[0] > 0
+        assert object_counts(work, 'lowered')[0] == 0
+    assert len(sites['clock']) == 1 and sites['clock'][0][1] == entry
+    assert [s for s in sites['with_idle'] if s[1] == entry] == sites['clock']
+    assert len({n for n, owner in sites['with_idle'] if owner == idle}) == 3
+    args = 'ebpfos_safe_warn_once=' + ','.join(f'{entry}:{n}' for n, _ in sites['with_idle'])
+    check_entries(tree, out, replay=replay, boots=[('linked', args, {})])
+
+
+def check_entries(tree, out, *, replay=False, boots=None):
     sections = ELF(tree / 'inputs/native.vmlinux').sections
     files = None if replay else component_files(out)
-    for boot, args, missing in entry_boots(out):
+    for boot, args, missing in (entry_boots(out) if boots is None else boots):
         if not replay:
             compare(tree, out, files, boot=boot, grants=args)
         raw = out / boot
@@ -337,7 +363,10 @@ def measurements(out):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] in ('--entries', '--replay-entries'):
+    if sys.argv[1] in ('--clock-pair', '--replay-clock-pair'):
+        tree, out = (Path(arg).resolve() for arg in sys.argv[2:])
+        clock_pair(tree, out, replay=sys.argv[1] == '--replay-clock-pair')
+    elif sys.argv[1] in ('--entries', '--replay-entries'):
         for name in LEAVES:
             CASES[name] = dict(inputs=[name], members=[name])
         tree, out = (Path(arg).resolve() for arg in sys.argv[2:])
