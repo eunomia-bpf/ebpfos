@@ -198,6 +198,15 @@ use the same configuration, with keys matching their test directories.
 An omitted prepared case is reported as skipped. These cases neither replace
 nor rebuild the kernel image automatically.
 
+The [field grant test](../runtime/tests/test_type_authority_kvm.py) checks
+task and TCP stores under both policies across six guest boots. Only the
+safe TCP table with both requested fields and both boot grants runs.
+On three fresh loopback connections, the first transfer grows the window
+by two segments. The second transfer must run the callback again without
+further growth. The guest then detaches the table and checks that a new
+socket cannot select it. This bounded callback tests field writes and
+per-socket state independently of the Reno growth implementation.
+
 Host tests and mocks are diagnostics. Kernel execution evidence comes from
 real KVM tests, with each run appended to the workstream CSV and a milestone analysis when the
 milestone finishes, as required by [CONTRIBUTING.md](../CONTRIBUTING.md).
