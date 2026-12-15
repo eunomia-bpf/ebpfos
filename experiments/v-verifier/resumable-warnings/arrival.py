@@ -27,15 +27,17 @@ def check(raw, sections):
     pid = int(read('target'))
     result = json.loads(read('publish'))
     assert result['policy'] == 'safe' and result['entry_tiers'] == {SEGMENTS: 'verified'}
+    assert result['component'] == SEGMENTS and result['tier'] == 'verified'
     assert result['scope'] == 'pid' and result['pid'] == pid
     assert json.loads(read('before.list')) == json.loads(read('after.list')) == []
     active, = json.loads(read('active.list'))
     assert active['id'] == result['id'] == json.loads(read('rollback'))['rolled_back']
-    assert active['kernel']['type'] == 'kernel_rule' and not active['kernel']['detached']
-    member = active['kernel']
+    assert all(active[key] == value for key, value in result.items())
+    rule = active['kernel']
+    assert rule['type'] == 'kernel_rule' and not rule['detached']
     program = json.loads(read('program.json'))
-    assert member['versions'] == 1 and member['program_id'] > 0
-    assert program['id'] > 0 and program['id'] != member['program_id'] and program['entry'] > 0
+    assert rule['versions'] == 1 and rule['program_id'] > 0
+    assert program['id'] > 0 and program['id'] != rule['program_id'] and program['entry'] > 0
     assert re.fullmatch(r'bpf_prog_[0-9a-f]{16}_' + SEGMENTS, program['symbol'])
     native, se, rq = read('sites').split()
     jit = format(program['entry'], 'x')
@@ -61,7 +63,7 @@ def check(raw, sections):
         print(phase, 'entries', sites.count(expected), 'returns', sites.count(se), sites.count(rq),
               'paired', pairs[se], pairs[rq])
         assert pairs[se] and pairs[rq]
-
+        assert 2 * sum(pairs.values()) == len(sites)
 
 
 def main(tree, source, out, *, replay):
@@ -100,4 +102,6 @@ def main(tree, source, out, *, replay):
 
 
 if __name__ == '__main__':
-    main(*map(Path, sys.argv[1:4]), replay=sys.argv[4:] == ['--replay'])
+    if len(sys.argv) < 4 or sys.argv[4:] not in ([], ['--replay']):
+        sys.exit('usage: arrival.py TREE SCHEDULER_RESULTS OUT [--replay]')
+    main(*map(Path, sys.argv[1:4]), replay=bool(sys.argv[4:]))
