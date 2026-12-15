@@ -113,6 +113,10 @@ path calls into a `trusted` callee (see issue #2).
    steps under renumbering and sound native effects under the same
    relation, `published_replay` derives reachability from the new
    entry and supplies the resume condition for that slot.
+   Alternatively, `published_region` checks a finite set closed under
+   branches, local calls and returns. A single check then covers all
+   reachable pauses from the slot, including those inside loops,
+   without requiring a log of executed instructions.
    Migration of active stacks remains open.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes

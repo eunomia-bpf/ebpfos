@@ -592,6 +592,95 @@ theorem published_replay {next : Boundary} {old resolve : Nat → Option Nat}
   exact resume_preserved checked (recheck_admits checked clean updated) initial sound
     (follows_iff.mpr ⟨_, moved⟩)
 
+/-- A finite set of old instruction indices can cover all pauses from
+one entry. A call reserves its continuation even before the callee runs.
+Only a local target needs a body in this set. -/
+def closedAt (p : Program) (region : List Nat) (i : Nat) : Bool :=
+  (p.nodes[i]?).any fun n =>
+    match n.action with
+    | .primitive _ next => decide (next ∈ region)
+    | .branch next => next.all fun pc => decide (pc ∈ region)
+    | .call id resume =>
+      decide (resume ∈ region) && (p.functions[id]?).any fun f =>
+        f.external || decide (f.entry ∈ region)
+    | .ret => true
+
+def checkRegion (r : Relocation) (p q : Program) (entry : Nat) (region : List Nat) : Bool :=
+  decide (entry ∈ region) && region.all (closedAt p region) && r.checkTrace p q region
+
+/-- A return obtains its destination from the saved frame, so closing
+the region requires tracking the whole stack as well as the current pc. -/
+def Covered (region : List Nat) (s : Machine) : Prop :=
+  s.pc ∈ region ∧ ∀ frame ∈ s.stack, frame.resume ∈ region
+
+variable {region : List Nat} {entry : Nat}
+
+private theorem covered_step (closed : region.all (closedAt p region) = true)
+    (here : Covered region m) (step : ContextTyping.Step p native m u) :
+    Covered region u := by
+  have atPC := List.all_eq_true.mp closed m.pc here.1
+  cases step with
+  | primitive found act =>
+    exact ⟨by simpa [closedAt, found, act] using atPC, here.2⟩
+  | branch found act chosen =>
+    simp [closedAt, found, act, List.all_eq_true] at atPC
+    exact ⟨atPC _ chosen, here.2⟩
+  | call found act lookup localFn =>
+    simp [closedAt, found, act, lookup, localFn] at atPC
+    refine ⟨atPC.2, ?_⟩
+    intro frame member
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact atPC.1
+    · exact here.2 frame tail
+  | nativeCall found act lookup ext _ =>
+    exact ⟨by simpa [closedAt, found, act, lookup, ext] using atPC, here.2⟩
+  | ret _ _ _ =>
+    exact ⟨here.2 _ (List.mem_cons_self ..),
+      fun frame member => here.2 frame (List.mem_cons_of_mem _ member)⟩
+
+/-- The finite check covers every finite execution from the entry,
+including repeated visits, nested calls and early pauses. -/
+theorem region_covers {s : ContextTyping.State}
+    (ok : r.checkRegion p q entry region = true)
+    (path : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u) :
+    r.checkTrace p q pcs = true ∧ Covered region u := by
+  simp only [checkRegion, checkTrace, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨start, closed⟩, layout, matchesAll⟩ := ok
+  have walk {m : Machine} {trace : List Nat} (here : Covered region m)
+      (run : Follows (ContextTyping.Step p native) m trace u) :
+      trace.all (r.checkAt p q) = true ∧ Covered region u := by
+    induction trace generalizing m with
+    | nil =>
+      have eq : m = u := run
+      exact ⟨rfl, eq ▸ here⟩
+    | cons i tail ih =>
+      obtain ⟨rfl, t, step, rest⟩ := run
+      obtain ⟨later, final⟩ := ih (covered_step closed here step) rest
+      exact ⟨Bool.and_eq_true_iff.mpr ⟨List.all_eq_true.mp matchesAll _ here.1, later⟩, final⟩
+  obtain ⟨all, final⟩ := walk ⟨start, by simp⟩ path
+  exact ⟨Bool.and_eq_true_iff.mpr ⟨decide_eq_true layout, all⟩, final⟩
+
+/-- Publication can use a closed region instead of an execution log.
+The old pause must actually be reachable from the resolved slot. The
+sequence witnessing reachability is needed only in the proof. -/
+theorem published_region {next : Boundary} {old resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Publication.Root} {root : Publication.Root}
+    {id : Nat}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q next = [])
+    (roots : checkRoots q next.member resolve resources required = true)
+    (needed : root ∈ required) (sound : NativeSound native)
+    (bound : r.checkBinding p q old resolve root.slot = true)
+    (slot : binding p old root.slot = some (id, entry))
+    (ok : r.checkRegion p q entry region = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨entry, root.before, []⟩ u) :
+    (∃ trace, RootTrace q resolve root native trace (r.machine u)) ∧
+    (resolve root.slot).any (fun target => checkResume q next target (r.machine u)) = true := by
+  obtain ⟨pcs, path⟩ := follows_iff.mp run
+  obtain ⟨moved, resume⟩ := published_replay checked clean updated roots needed sound bound
+    (region_covers ok path).1 ⟨id, entry, slot, path⟩
+  exact ⟨⟨_, moved⟩, resume⟩
+
 /-- A valid slot and matching saved call do not establish reachability.
 Moving the entry to the return leaves the original call in a dead block. -/
 private def entryChange (entry : Nat) : Program :=
@@ -611,6 +700,15 @@ example :
     checkResume after policy 0 ⟨2, s, [⟨1, 1⟩]⟩ = true ∧
     same.checkTrace before after [0] = true ∧
     same.checkBinding before after slot slot 0 = false := by decide
+
+/-- The two executed instructions can match even if the proposed
+region omits the pending return address. -/
+example :
+    let same : Relocation := ⟨id, id⟩
+    let p := entryChange 0
+    same.checkTrace p p [0, 2] = true ∧
+    same.checkRegion p p 0 [0, 2] = false ∧
+    same.checkRegion p p 0 [0, 1, 2] = true := by decide
 
 end Relocation
 

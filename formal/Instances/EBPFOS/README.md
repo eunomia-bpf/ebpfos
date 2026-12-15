@@ -543,6 +543,21 @@ trace checks to derive a path from the new slot and the resume condition
 for `published_resume`. The new path can be used again if another update
 arrives while the call is still paused.
 
+A publication can also check a finite region once for all pauses
+from the same slot. `Relocation.checkRegion` requires the old entry,
+every branch destination, each local callee entry and every call's
+return address. Native calls need their continuation and matching
+function record. They need no local body. A return follows the address
+saved by its caller. `region_covers` keeps every saved address and the
+current instruction inside the region, even through loops.
+
+`published_region` derives reachability and the resume check for any
+reachable pause without taking a log of executed instructions as input.
+The region check is conservative. Changing a reachable but unvisited
+branch can fail the check even if replay of the actual prefix succeeds.
+It establishes no termination bound and still requires the old pause
+to be reachable from the resolved slot.
+
 The path witnesses possible execution without repeating native effects
 on the running system. Register values, stack bytes and pointers still
 need a separate transfer argument.
