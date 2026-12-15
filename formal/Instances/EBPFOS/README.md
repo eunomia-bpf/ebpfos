@@ -617,6 +617,22 @@ reader or reference token from its last acquisition or release, falling
 back to the initial bit if neither occurred. Interrupt save slots use
 separate stack operations and are outside this replay.
 
+`B2.IRQ.history` handles those slots separately. Start
+`B2.IRQ.replay` with an empty stack at a verified local entry. Each
+save pushes its token and the interrupt bit at that point. A restore
+must match the top token and the successor must carry the saved bit.
+At every prefix, the actual save stack consists of the replay result
+followed by the original stack, including across nested calls. Each
+pending token was absent at entry. At an outer return the replay
+result is empty.
+
+For opaque calls, sound native effects and `B2.IRQ.externalOK` are
+required. The latter checks equality of the complete saved stacks in
+each external contract. Equal held bits alone allow a contract to
+change a saved interrupt bit. The proof covers the boundary of such
+a call. It does not constrain its internal steps or require the live
+interrupt bit to stay fixed across explicit enables and disables.
+
 `B2.token_pairs` checks the whole history of a slot. Count a token
 held at the start as an initial acquisition. The resulting sequence is
 a list of acquisition and release pairs, with one final acquisition

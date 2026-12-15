@@ -1049,6 +1049,189 @@ theorem inherited_history (checked : check p = true) (balance : balanced p = tru
   obtain ⟨typed, here, root⟩ := local_start checked fn found owner body tier
   exact quiet typed here root path
 
+namespace IRQ
+
+/-- Only opaque calls need a contract for the saved stack. For local
+calls the proof follows the instructions, including nested returns. -/
+def externalOK (p : Program) : Bool :=
+  p.functions.all fun f => !f.external || decide (f.before.saved = f.after.saved)
+
+abbrev Saves := List (Nat × Bool)
+
+/-- Replay just the saves made since entry. A restore must match a
+local save and the successor must have the interrupt bit saved then. -/
+def advance (p : Program) (pc : Nat) (pending : Saves) : Option Saves := do
+  let n ← p.nodes[pc]?
+  match n.action with
+  | .primitive (.saveIRQ t) _ => some ((t, n.before.irqOff) :: pending)
+  | .primitive (.restoreIRQ t) next =>
+    let (token, off) :: rest := pending | none
+    let dest ← p.nodes[next]?
+    if token = t ∧ dest.before.irqOff = off then some rest else none
+  | _ => some pending
+
+def replay (p : Program) : List Nat → Saves → Option Saves
+  | [], pending => some pending
+  | pc :: rest, pending => (advance p pc pending).bind (replay p rest)
+
+private def Above (base now : ContextTyping.State) (pending : Saves) : Prop :=
+  now.saved = pending ++ base.saved ∧ ∀ w ∈ pending, owns base w.1 = false
+
+private theorem saved_held {s : ContextTyping.State} (valid : validState p.resources s = true)
+    {w} (mem : w ∈ s.saved) : owns s w.1 = true := by
+  exact (Bool.and_eq_true_iff.mp (List.all_eq_true.mp (Bool.and_eq_true_iff.mp valid).2 w mem)).2
+
+private theorem advance_ok (checked : check p = true) (opaqueOK : externalOK p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {base : ContextTyping.State} (valid : validState p.resources base = true)
+    (before : Keeps base m.state) (after : Keeps base u.state)
+    {pending} (above : Above base m.state pending) (step : ContextTyping.Step p native m u) :
+    ∃ next, advance p m.pc pending = some next ∧ Above base u.state next := by
+  cases step with
+  | primitive found action =>
+    rename_i n op next
+    have allowed := checked_primitive_obligations checked typed found action
+    have basic := (Bool.and_eq_true_iff.mp allowed).1
+    obtain ⟨current, lookup, state⟩ := typed.1
+    have same := Option.some.inj (lookup.symm.trans found)
+    subst current
+    cases op with
+    | saveIRQ t =>
+      have fresh : owns base t = false := by
+        cases h : owns base t with
+        | false => rfl
+        | true => simp [basicPermitted, before t h] at basic
+      refine ⟨(t, m.state.irqOff) :: pending, by simp [advance, found, action, state], ?_⟩
+      exact ⟨by simp [ContextTyping.execute, above.1], List.forall_mem_cons.mpr ⟨fresh, above.2⟩⟩
+    | restoreIRQ t =>
+      cases pending with
+      | nil =>
+        have eq : m.state.saved = base.saved := by simpa using above.1
+        cases saved : base.saved with
+        | nil => simp [basicPermitted, eq, saved] at basic
+        | cons w rest =>
+          obtain ⟨token, off⟩ := w
+          have held := saved_held (p := p) valid (w := (token, off)) (by simp [saved])
+          simp [basicPermitted, eq, saved] at basic
+          have matchToken : token = t := basic.2
+          subst token
+          have kept := after t held
+          cases bit : m.state.held[t]? <;>
+            simp [owns, ContextTyping.execute, List.getElem?_set_self', bit] at kept
+      | cons w rest =>
+        obtain ⟨token, off⟩ := w
+        have eq : m.state.saved = (token, off) :: (rest ++ base.saved) := above.1
+        simp [basicPermitted, eq] at basic
+        have matchToken : token = t := basic.2
+        subst token
+        obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+        have cont := (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+        obtain ⟨dest, atDest, destState⟩ := continues_sound cont
+        have bit : dest.before.irqOff = off := by
+          simp [destState, ← state, ContextTyping.execute, eq]
+        exact ⟨rest, by simp [advance, found, action, atDest, bit],
+          by simp [ContextTyping.execute, eq], (List.forall_mem_cons.mp above.2).2⟩
+    | _ => exact ⟨pending, by simp [advance, found, action], above.1, above.2⟩
+  | nativeCall found action callee external executed =>
+    obtain ⟨current, lookup, state⟩ := typed.1
+    have same := Option.some.inj (lookup.symm.trans found)
+    subst current
+    have entry := state.trans (call_facts (checked_node checked found) action callee).1
+    have exit := effects _ _ _ external entry executed
+    have preserves := List.all_eq_true.mp opaqueOK _ (lookup_member callee)
+    simp [external] at preserves
+    refine ⟨pending, by simp [advance, found, action], ?_, above.2⟩
+    simpa [exit, entry, preserves] using above.1
+  | call found action _ _ | branch found action _ | ret found action _ =>
+    exact ⟨pending, by simp [advance, found, action], above⟩
+
+/-- Every prefix replays above the inherited stack. The result contains
+only tokens absent at entry. At an outer return no local saves remain. -/
+theorem history (checked : check p = true) (balance : balanced p = true)
+    (opaqueOK : externalOK p = true) (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified)
+    {pcs} (path : Follows (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ pcs u) :
+    ∃ pending, replay p pcs [] = some pending ∧ u.state.saved = pending ++ f.before.saved ∧
+      (∀ w ∈ pending, owns f.before w.1 = false) ∧
+      (∀ n, p.nodes[u.pc]? = some n → u.stack = [] → n.action = .ret → pending = []) := by
+  have valid : validState p.resources f.before = true := by
+    have ok := checked_function checked fn
+    simp only [functionOK, Bool.and_eq_true] at ok
+    exact ok.1.1.1.1
+  have follow {m : Machine} {trace : List Nat} {initial : Saves}
+      (typed : Typed p m) (here : Located p b m.pc m.stack) (root : Root p id m.pc m.stack)
+      (above : Above f.before m.state initial)
+      (run : Follows (ContextTyping.Step p native) m trace u) :
+      ∃ pending, replay p trace initial = some pending ∧ Above f.before u.state pending ∧
+        Root p id u.pc u.stack := by
+    induction trace generalizing m initial with
+    | nil =>
+      have eq : m = u := run
+      subst m
+      exact ⟨initial, rfl, above, root⟩
+    | cons pc rest ih =>
+      obtain ⟨rfl, next, step, tail⟩ := run
+      have before := root_kept checked balance safe effects typed here (.nil _) fn root
+      have after := root_kept checked balance safe effects typed here
+        (.cons step (.nil _)) fn root
+      obtain ⟨middle, update, kept⟩ := advance_ok checked opaqueOK effects typed valid
+        before after above step
+      obtain ⟨pending, result, final, bottom⟩ := ih (checked_step checked effects typed step)
+        (step_located checked safe here step) (root_step checked root step) kept tail
+      exact ⟨pending, by simp [replay, update, result], final, bottom⟩
+  obtain ⟨typed, here, root⟩ := local_start checked fn found owner body tier
+  obtain ⟨pending, result, final, bottom⟩ := follow (initial := []) typed here root
+    (by simp [Above]) path
+  refine ⟨pending, result, final.1, final.2, ?_⟩
+  intro n lookup empty ret
+  have same : n.owner = id := by simpa [Root, rootPC, empty, lookup] using bottom
+  have exit := checked_returns_preserve_obligations checked effects typed
+    (follows_iff.mpr ⟨pcs, path⟩) lookup ret (same.symm ▸ fn : p.functions[n.owner]? = some f)
+  have ok := checked_function checked fn
+  simp only [functionOK, Bool.and_eq_true] at ok
+  apply List.eq_nil_iff_forall_not_mem.mpr
+  intro w mem
+  have live : w ∈ f.after.saved := by rw [← exit, final.1]; exact List.mem_append_left _ mem
+  have held := saved_held (p := p) ok.1.1.1.2 live
+  have absent := final.2 w mem
+  have old : owns f.before w.1 = true := by simpa only [owns, same_tokens balance fn] using held
+  simp [old] at absent
+
+-- The outer save inherited at entry records interrupts enabled. A
+-- nested save must restore the disabled state even after an enable.
+private def inheritedSave : ContextTyping.State :=
+  ⟨.task, true, true, [true, false, false], [(0, false)]⟩
+
+private def nestedSave : Program :=
+  let a := ContextTyping.execute inheritedSave (.saveIRQ 1)
+  let b := ContextTyping.execute a .enableIRQ
+  let c := ContextTyping.execute b (.saveIRQ 2)
+  ⟨List.replicate 3 ⟨"flags", .irqSave⟩,
+   [⟨inheritedSave, inheritedSave, 0, false, false⟩, ⟨a, a, 4, false, false⟩],
+   [⟨0, inheritedSave, .primitive (.saveIRQ 1) 1⟩, ⟨0, a, .call 1 2⟩,
+    ⟨0, a, .primitive (.restoreIRQ 1) 3⟩, ⟨0, inheritedSave, .ret⟩,
+    ⟨1, a, .primitive .enableIRQ 5⟩, ⟨1, b, .primitive (.saveIRQ 2) 6⟩,
+    ⟨1, c, .primitive (.restoreIRQ 2) 7⟩, ⟨1, b, .primitive .disableIRQ 8⟩,
+    ⟨1, a, .ret⟩]⟩
+
+example : check nestedSave = true ∧ balanced nestedSave = true ∧ externalOK nestedSave = true ∧
+    replay nestedSave [0, 1, 4, 5] [] = some [(2, false), (1, true)] ∧
+    replay nestedSave [0, 1, 4, 5, 6, 7, 8, 2] [] = some [] ∧
+    replay nestedSave [0, 1, 4, 5, 2] [] = none ∧ replay nestedSave [2] [] = none := by decide
+
+-- Matching token bits alone do not constrain the saved interrupt bit
+-- at the boundary of a native call.
+private def changedBit : Program :=
+  let other := {inheritedSave with saved := [(0, true)]}
+  ⟨List.replicate 3 ⟨"flags", .irqSave⟩, [⟨inheritedSave, other, 0, true, false⟩], []⟩
+
+example : check changedBit = true ∧ balanced changedBit = true ∧
+    externalOK changedBit = false := by decide
+
+end IRQ
+
 /-- Keep only changes of one slot. Crediting a token held at the start
 gives complete acquisition/release pairs followed by exactly one open
 acquisition if the token is held at the end. This includes repeated

@@ -136,7 +136,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    explicit ops-table / subsystem entry contracts rather than unconstrained
    compiler annotations.
    The [B2 proof](../../formal/Instances/EBPFOS/SafeFrames.lean) covers
-   non-transferring frames. For each lock, reader or reference held on
+   non-transferring frames. For interrupt saves, `IRQ.history` proves
+   each restore consumes the latest local save and restores its bit.
+   Inherited saves survive every prefix and local saves are gone at
+   outer return. Opaque contracts must preserve the saved stack.
+   For each lock, reader or reference held on
    local entry, `inherited_history` excludes both acquisition and release
    of that token throughout every finite prefix, including nested calls.
    This assumes consistent token identities across aliases.
