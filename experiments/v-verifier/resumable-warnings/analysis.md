@@ -92,3 +92,49 @@ Other call and store checks remain in force.
 The prototype removed the native payloads and preserved the continuations.
 The missing resident function still prevents safe admission. No trusted
 or livepatch retry was used.
+
+## Which native records belong to the packaged functions?
+
+An entry and its direct callees contain more warnings than the four
+objects request. In the first comparison at `e423e2aa13`, the clock had
+three additional records and the fair scheduler had one. All four are
+in imported functions. Counting them as part of the packaged bodies
+would assign those bodies warnings they do not contain.
+
+| Entry | Own records | Direct call to a packaged function | Direct jump to a packaged function | Imported records |
+| --- | ---: | ---: | ---: | ---: |
+| update_rq_clock | 1 | 0 | 0 | 3 |
+| set_next_task_fair | 4 | 0 | 0 | 1 |
+| tcp_reno_cong_avoid | 0 | 1 | 3 | 0 |
+| cubictcp_cong_avoid | 0 | 1 | 3 | 0 |
+
+The [resident rows](resident.csv) identify the two imported owners as
+`_update_idle_rq_clock_pelt` and `hrtick_start_fair`. Both TCP entries
+reach the same four records. Their shared state belongs to the original
+records, including across changes of entry.
+
+Run 3811 at `64472d9af0` used the setup above with kernel `042feaa668`
+(the same source tree as `eafb0c23d0`). No entry published. The four
+lowered loads processed zero instructions. The original objects contained
+14,664 native bytes and the replacements contained zero. Run 3818 at
+`0e26eca5ac` used the same image and saved objects. The 4,997,796 bytes
+of BTF read from the booted kernel matched the image section exactly.
+
+To reproduce the table with the prepared tree and the saved run directory
+from the paired test, use the following command.
+
+```sh
+PYTHONPATH=. python3 experiments/v-verifier/resumable-warnings/sites.py --compare "$tree/inputs/native.vmlinux" "$out"
+```
+
+The comparison starts with only the four entry names. It decodes one
+direct call or unconditional jump from each entry in the native image
+and includes the entry itself. It resolves the warning records and
+function IDs before reading the objects. For these fixtures, call
+relocations follow request order. The comparison checks the containing
+function of each call and the multiset of requested ordinals per owner.
+
+The table measures static relationships. It cannot establish that an
+individual warning condition holds, that a particular context permits
+reporting, or that a submitted object is entitled to trigger a record.
+It does not follow indirect or transitive calls or grant any permission.

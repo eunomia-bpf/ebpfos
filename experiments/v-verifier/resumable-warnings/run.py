@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from sites import checked_calls, report
 from runtime.tests.fixtures.safety_policy import component_files
 from tools import toolchain
 from tools.aot.elf import ELF
@@ -118,33 +119,20 @@ def object_counts(work, variant):
         if section.header[2] & 4:  # SHF_EXECINSTR includes local subprograms in .text
             assert len(section.data) % 8 == 0
             slots += len(section.data) // 8
-    sites = []
-    for index, section in enumerate(elf.sections):
-        if section.header[1] != 9:  # SHT_REL
-            continue
-        code = elf.sections[section.header[7]]
-        if not (code.header[2] & 4):
-            continue
-        for offset, info in elf.relocation_entries(index):
-            if elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once':
-                assert info & 0xffffffff == 10 and code.data[offset] == 0x85  # R_BPF_64_32, CALL
-                # In these fixtures, the only intervening instructions
-                # between the site constant and the call are register moves.
-                pos = offset - 8
-                while pos >= 0 and code.data[pos] == 0xbf and code.data[pos + 1] & 15 != 1:
-                    pos -= 8
-                assert pos >= 0 and code.data[pos:pos + 4] == b'\xb4\x01\0\0'
-                sites.append(int.from_bytes(code.data[pos + 4:pos + 8], 'little'))
-    requests = (work / 'requests.tsv').read_text().splitlines()
+    with (work / 'requests.tsv').open() as stream:
+        requests = list(csv.reader(stream, delimiter='\t'))
     assert slots and requests and bool(native) == (variant == 'original')
-    expected = [int(row.split('\t')[0]) for row in requests] if variant == 'lowered' else []
-    assert sites == expected
-    return native, slots, len(sites)
+    calls = checked_calls(elf, requests if variant == 'lowered' else [])
+    return native, slots, len(calls)
 
 
 def compare(tree, out):
+    native = tree / 'inputs/native.vmlinux'
+    with (out / 'resident.csv').open('w') as stream:
+        report(native, out, stream)
     files = component_files(out)
-    launch = ['set -e', 'export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1',
+    launch = ['set -e', '/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf',
+              'export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1',
               '/bin/busybox mount -t bpf bpf /sys/fs/bpf',
               """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }"""]
     for case in CASES:
@@ -161,6 +149,10 @@ def compare(tree, out):
                        f'ebpfos list > {prefix}.list']
     guest(out / 'work', out, tree / 'inputs/native.bzImage', files, '\n'.join(launch), 'paired',
           memory_mib=1024, retire_staging=True)
+    btf, = (s.data for s in ELF(native).sections if s.name == '.BTF')
+    with gzip.open(out / 'paired/kernel.btf.gz', 'rb') as stream:
+        if not btf or btf != stream.read():
+            raise ValueError('guest BTF differs from the selected native image')
 
 
 def measurements(out):

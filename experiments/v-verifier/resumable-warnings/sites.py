@@ -1,4 +1,6 @@
 """Find candidate no-message warning sites in one native image."""
+from collections import Counter, defaultdict
+import csv
 import json
 from pathlib import Path
 import struct
@@ -6,14 +8,16 @@ import subprocess
 import sys
 
 from tools.aot.btf import record_sizes
-from tools.aot.elf import ELF
+from tools.aot.elf import ELF, btf_dump
+from tools.aot.x86 import relative_branches
 
 
-def candidates(image, owners):
-    elf = ELF(image)
+def candidates(image, owners, *, elf=None):
+    if elf is None:
+        elf = ELF(image)
     table, = (s for s in elf.sections if s.name == '__bug_table')
-    spans = [(sym[4], sym[4] + sym[5], elf.symbol_name(sym)) for sym in elf.symbols
-             if sym[1] & 15 == 2 and elf.symbol_name(sym) in owners]
+    spans = [(base, base + size, name) for _, name, _, base, size in elf.functions()
+             if name in owners]
     record = struct.Struct('<iiH2x')
     if record_sizes(image.parent / 'btf-ids', image)['__bug_table'] != record.size:
         raise ValueError('expected relative address, format and flags')
@@ -50,5 +54,111 @@ def main(image, owners):
         print(index, *(item for frame in fields for item in frame), sep='\t')
 
 
+def resident_sites(image, roots):
+    """Measure self and one direct native edge without reading component inputs."""
+    elf = ELF(image)
+    text, = (s for s in elf.sections if s.name == '.text')
+    symbols = defaultdict(list)
+    addresses = defaultdict(list)
+    for _, name, _, base, size in elf.functions():
+        symbols[name].append((base, size))
+        addresses[base].append(name)
+
+    edges = defaultdict(set)
+    for root in sorted(roots):
+        (base, size), = symbols[root]
+        start = base - text.header[3]
+        if start < 0 or start + size > len(text.data) or addresses[base] != [root]:
+            raise ValueError(f'ambiguous or non-text entry {root}')
+        edges[root].add((root, 'self'))
+        code = text.data[start:start + size]
+        for branch in relative_branches(image.parent / 'native-insn.so', code, [(0, size)], ()):
+            kind = {0xe8: 'call', 0xe9: 'jump', 0xeb: 'jump'}.get(code[branch['start']])
+            if not kind or not branch['control_flow'] or 0 <= branch['target'] < size:
+                continue
+            for owner in addresses.get(base + branch['target'], ()):
+                edges[owner].add((root, kind))
+
+    ids = defaultdict(list)
+    for row in btf_dump(image):
+        if row['kind'] == 'FUNC' and row['name'] in edges:
+            ids[row['name']].append(row['id'])
+    for ordinal, pc, owner in candidates(image, edges, elf=elf):
+        (base, size), = symbols[owner]
+        if addresses[base] != [owner] or not base <= pc < base + size:
+            raise ValueError(f'ambiguous warning owner {owner}')
+        owner_id, = ids[owner]
+        for root, kind in sorted(edges[owner]):
+            root_id, = ids[root]
+            yield root, root_id, kind, owner, owner_id, ordinal
+
+
+def warning_calls(obj):
+    """Read each fixture call and its constant within one function extent."""
+    for i, rel in enumerate(obj.sections):
+        if rel.header[1] != 9:  # SHT_REL
+            continue
+        sec = rel.header[7]
+        code = obj.sections[sec]
+        if not code.header[2] & 4:
+            continue
+        for off, info in obj.relocation_entries(i):
+            if obj.symbol_name(obj.symbols[info >> 32]) != 'bpf_ebpfos_warn_once':
+                continue
+            if info & 0xffffffff != 10 or off % 8 or code.data[off] != 0x85:
+                raise ValueError('expected a relocated call')
+            (owner, start), = ((name, base) for _, name, section, base, size in obj.functions()
+                               if section == sec and base <= off and off + 8 <= base + size)
+            # These fixtures can move unrelated registers before the call.
+            pos = off - 8
+            while pos >= start and code.data[pos] == 0xbf and code.data[pos + 1] & 15 != 1:
+                pos -= 8
+            if pos < start or code.data[pos:pos + 4] != b'\xb4\x01\0\0':
+                raise ValueError(f'expected a site constant in {owner}')
+            yield owner, int.from_bytes(code.data[pos + 4:pos + 8], 'little')
+
+
+def checked_calls(obj, requests):
+    calls = list(warning_calls(obj))
+    expected = [(owner, int(ordinal)) for ordinal, owner, _, _ in requests]
+    if calls != expected:
+        raise ValueError(f'object calls {calls}, requests {expected}')
+    return calls
+
+
+def compare(rows, obj, requests):
+    defined = Counter(name for _, name, *_ in obj.functions())
+    imports = {obj.symbol_name(sym) for sym in obj.symbols if not sym[3]}
+    expected = Counter()
+    for root, _, _, owner, _, ordinal in rows:
+        if defined[root] != 1 or defined[owner] + (owner in imports) != 1:
+            raise ValueError(f'unresolved entry or owner {root} {owner}')
+        if owner in defined:
+            expected[owner, ordinal] += 1
+    actual = Counter(checked_calls(obj, requests))
+    if not actual or actual != expected:
+        raise ValueError(f'missing {expected - actual}, unexpected {actual - expected}')
+    return [(*row, 'definition' if row[3] in defined else 'import') for row in rows]
+
+
+def report(image, out, stream):
+    cases = json.loads(Path(__file__).with_name('config.json').read_text())
+    roots = {label: case['inputs'][0] for label, case in cases.items()}
+    native = list(resident_sites(image, set(roots.values())))
+    rows = []
+    for label, root in roots.items():
+        obj = ELF(out / label / 'lowered.o', machine=247)
+        with (out / label / 'requests.tsv').open() as requests:
+            rows.extend(compare([r for r in native if r[0] == root], obj,
+                                csv.reader(requests, delimiter='\t')))
+    writer = csv.writer(stream, lineterminator='\n')
+    writer.writerow(['entry', 'entry_btf_id', 'edge', 'owner', 'owner_btf_id', 'ordinal', 'binding'])
+    writer.writerows(rows)
+
+
 if __name__ == '__main__':
-    main(Path(sys.argv[1]), set(sys.argv[2:]))
+    if sys.argv[1] == '--compare':
+        _, _, image, out = sys.argv
+        report(Path(image), Path(out), sys.stdout)
+    else:
+        main(Path(sys.argv[1]), set(sys.argv[2:]))
