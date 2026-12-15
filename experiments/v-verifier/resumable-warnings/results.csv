@@ -1,0 +1,17 @@
+case,variant,native_bytes,instruction_slots,warning_calls,published,first_diagnostic,job
+reno,original,4288,68,0,0,load failed: -EINVAL,5559
+reno,lowered,0,76,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,5559
+cubic,original,4288,382,0,0,load failed: -EINVAL,5559
+cubic,lowered,0,390,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,5559
+fair,original,4288,299,0,0,load failed: -EINVAL,5559
+fair,lowered,0,307,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,5559
+clock,original,1072,62,0,0,load failed: -EINVAL,5559
+clock,lowered,0,63,1,0,cannot find address for kernel function bpf_ebpfos_warn_once,5559
+reno,original,4288,68,0,0,load failed: -EINVAL,5595
+reno,lowered,0,76,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,5595
+cubic,original,4288,382,0,0,load failed: -EINVAL,5595
+cubic,lowered,0,390,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,5595
+fair,original,4288,299,0,0,load failed: -EINVAL,5595
+fair,lowered,0,307,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,5595
+clock,original,1072,62,0,0,load failed: -EINVAL,5595
+clock,lowered,0,63,1,0,cannot find address for kernel function bpf_ebpfos_warn_once,5595
