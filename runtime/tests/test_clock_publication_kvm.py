@@ -88,13 +88,20 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
         disk = tmp_path/'nojournal.img'
         subprocess.run(['mkfs.ext4', '-q', '-O', '^has_journal', '-F', disk, '16M'], check=True)
         files[disk.name] = disk
-        exercise = dict(ext4_buffer_uptodate='mount_test buffer', ext4_has_journal_option='mount_test journal')
+        readers = {'buffer': 'ext4_buffer_uptodate', 'journal': 'ext4_has_journal_option'}
+        exercise = {name: f'mount_test {label}' for label, name in readers.items()}
         # Sample the native bodies past the entry patch. Each unchanged reader
         # is a positive control for the other on the same cold mount.
+        launch += '/bin/busybox mount -t tracefs tracefs /trace\n'
+        for label, name in readers.items():
+            code = subprocess.check_output(['objdump', '-d', '--no-show-raw-insn',
+                                            f'--disassemble={name}', native], text=True)
+            insns = [line.split() for line in code.splitlines() if ':\t' in line]
+            entry = int(insns[0][0][:-1], 16)
+            end = entry + 5 + (4 if insns[0][1] == 'endbr64' else 0)
+            offset = next(int(pc[:-1], 16) - entry for pc, *_ in insns if int(pc[:-1], 16) >= end)
+            launch += f"echo 'p:{label}_native {name}+{offset}' >> /trace/kprobe_events\n"
         launch += """
-/bin/busybox mount -t tracefs tracefs /trace
-echo 'p:buffer_native ext4_buffer_uptodate+7' > /trace/kprobe_events
-echo 'p:journal_native ext4_has_journal_option+10' >> /trace/kprobe_events
 echo 1 > /trace/events/kprobes/enable
 /bin/busybox mkdir /lower
 mount_test() {
@@ -121,7 +128,6 @@ mount_test before
             assert expected and stream.read() == expected
     check_publications(raw, cases, policies)
     if exercise:
-        readers = {'buffer', 'journal'}
         for phase in ('before', 'buffer', 'journal', 'after'):
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
-            assert {r for r in readers if f'{r}_native:' in trace} == readers - {phase}, trace
+            assert {r for r in readers if f'{r}_native:' in trace} == readers.keys() - {phase}, trace
