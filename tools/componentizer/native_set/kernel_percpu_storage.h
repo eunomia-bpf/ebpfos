@@ -61,26 +61,47 @@ inline bool cpuNullTest(llvm::Use &use) {
       llvm::isa<llvm::ConstantPointerNull>(cmp->getOperand(1-use.getOperandNo()));
 }
 
-// A source null test can follow a choice between CPU instances. Factor
-// the common field displacement only when every arm came from a bound
-// selection. Keep each helper on its original path and test the chosen base.
+// Adding a field displacement to an explicit null arm would change its
+// value. Only form the field for uses reached through the non-null edge.
+inline bool guardedCpuFieldUses(llvm::Instruction *join) {
+  using namespace llvm;
+  DominatorTree dom(*join->getFunction());
+  for(Use &use:join->uses()) {
+    if(!cpuNullTest(use))continue;
+    auto *cmp=cast<ICmpInst>(use.getUser());
+    for(User *user:cmp->users()) {
+      auto *branch=dyn_cast<BranchInst>(user);
+      if(!branch || !branch->isConditional() || branch->getCondition()!=cmp)continue;
+      BasicBlockEdge edge(branch->getParent(),branch->getSuccessor(cmp->getPredicate()==ICmpInst::ICMP_EQ));
+      if(all_of(join->uses(),[&](Use &u){return cpuNullTest(u) || dom.dominates(edge,u);}))
+        return true;
+    }
+  }
+  return false;
+}
+
+// Factor a common displacement from bound selections, keeping each
+// helper on its original path and testing the chosen base.
 inline llvm::Value *joinCpuSelections(llvm::Instruction *join,
                               const llvm::SmallPtrSetImpl<llvm::Value *> &fields) {
   using namespace llvm;
   unsigned first=isa<SelectInst>(join) ? 1:0;
   Value *offset=nullptr;
+  bool nullableArm=false;
   for(unsigned i=first;i<join->getNumOperands();++i) {
     Value *input=join->getOperand(i);
+    if(isa<ConstantPointerNull>(input)) {nullableArm=true;continue;}
     if(!fields.contains(input))return nullptr;
     auto *index=cast<GetElementPtrInst>(input)->getOperand(1);
     if(offset && offset!=index)return nullptr;
     offset=index;
   }
   auto *point=isa<PHINode>(join) ? join->getParent()->getFirstNonPHI():join->getNextNode();
-  if(!offset || point->isEHPad())return nullptr;
+  if(!offset || point->isEHPad() || (nullableArm && !guardedCpuFieldUses(join)))return nullptr;
   auto *base=join->clone();
   for(unsigned i=first;i<join->getNumOperands();++i)
-    base->setOperand(i,cast<GetElementPtrInst>(join->getOperand(i))->getPointerOperand());
+    if(auto *field=dyn_cast<GetElementPtrInst>(join->getOperand(i)))
+      base->setOperand(i,field->getPointerOperand());
   base->insertBefore(join);
   IRBuilder<> builder(point);
   auto *field=builder.CreateGEP(builder.getInt8Ty(),base,offset,"kernel.cpu.field");

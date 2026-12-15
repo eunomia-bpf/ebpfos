@@ -249,7 +249,9 @@ int main(int argc,char **argv) {
   }
   // A choice may test the area only if both inputs select the same
   // coordinate. An unrelated address or a different field stays intact.
-  for(unsigned mode=0;mode<4;++mode) {
+  // A null alternative may only contribute to a guarded field access.
+  for(unsigned mode=0;mode<6;++mode) {
+    bool nullArm=mode>=4,observeNull=mode==5;
     auto *f=Function::Create(FunctionType::get(wide,{word,word},false),
         GlobalValue::ExternalLinkage,"choice",module);
     IRBuilder<> b(BasicBlock::Create(context,"entry",f));
@@ -259,25 +261,30 @@ int main(int argc,char **argv) {
       return b.CreateIntToPtr(sum,b.getPtrTy());
     };
     auto *first=instance(f->getArg(0),counter);
-    Value *second=mode==2 ? counter:instance(f->getArg(1),mode==1 ?
+    Value *second=nullArm ? Constant::getNullValue(b.getPtrTy()) :
+        mode==2 ? counter:instance(f->getArg(1),mode==1 ?
         b.CreateGEP(b.getInt8Ty(),counter,b.getInt64(1)):counter);
     auto *choice=b.CreateSelect(b.CreateIsNull(f->getArg(0)),first,second);
     // A second choice alone does not imply a null check.
-    auto *test=cast<ICmpInst>(mode==3 ? b.CreateICmpNE(choice,counter):b.CreateIsNotNull(choice));
+    auto *test=cast<ICmpInst>(nullArm ? b.CreateIsNull(choice) :
+        mode==3 ? b.CreateICmpNE(choice,counter):b.CreateIsNotNull(choice));
     auto *yes=BasicBlock::Create(context,"yes",f),*no=BasicBlock::Create(context,"no",f);
-    b.CreateCondBr(test,yes,no);
-    b.SetInsertPoint(no);b.CreateRet(b.getInt64(0));
+    b.CreateCondBr(test,nullArm ? no:yes,nullArm ? yes:no);
+    b.SetInsertPoint(no);
+    b.CreateRet(observeNull ? b.CreatePtrToInt(choice,wide):b.getInt64(0));
     b.SetInsertPoint(yes);
     auto *used=mode==3 ? b.CreateSelect(b.CreateIsNull(f->getArg(1)),choice,counter):choice;
     auto *load=b.CreateLoad(b.getInt8Ty(),used);
     b.CreateRet(b.CreateZExt(load,wide));
-    expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==(mode==2 ? 1:2));
+    expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==(mode==2 || nullArm ? 1:2));
     auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
     if(mode==3)base=cast<SelectInst>(base)->getTrueValue();
-    expect(base==test->getOperand(0) && displacement==(mode ? 0:16));
+    bool factored=mode==0 || (nullArm && !observeNull);
+    expect(base==test->getOperand(0) && displacement==(factored ? 16:0));
     auto *select=cast<SelectInst>(base);
-    expect(isa<CallInst>(select->getTrueValue())==!mode);
-    expect(isa<CallInst>(select->getFalseValue())==!mode);
+    expect(isa<CallInst>(select->getTrueValue())==factored);
+    if(nullArm)expect(isa<ConstantPointerNull>(select->getFalseValue()));
+    else expect(isa<CallInst>(select->getFalseValue())==factored);
   }
   expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
