@@ -417,6 +417,133 @@ def tokenChange (p : Program) (token pc : Nat) : Option Bool :=
   | some (.primitive (.release t) _) => if t = token then some false else none
   | _ => none
 
+/-- A translation of instruction indices and function indices between
+snapshots. Resource indices and the native effect relation stay fixed. -/
+structure Relocation where
+  pc : Nat → Nat
+  fn : Nat → Nat
+
+namespace Relocation
+
+variable {q : Program} {r : Relocation} {pcs : List Nat}
+
+def machine (r : Relocation) (s : Machine) : Machine :=
+  ⟨r.pc s.pc, s.state, s.stack.map fun f => ⟨r.fn f.callee, r.pc f.resume⟩⟩
+
+def action (r : Relocation) : Action → Action
+  | .primitive op next => .primitive op (r.pc next)
+  | .branch next => .branch (next.map r.pc)
+  | .call id resume => .call (r.fn id) (r.pc resume)
+  | .ret => .ret
+
+deriving instance DecidableEq for ContextTyping.Action, ContextTyping.Function
+
+/-- A native step may depend on the entire function record. Remap
+only local entry points, leaving native records unchanged. -/
+def checkTarget (r : Relocation) (p q : Program) : Action → Bool
+  | .call id _ => (p.functions[id]?).any fun f =>
+    decide (q.functions[r.fn id]? = some (if f.external then f else {f with entry := r.pc f.entry}))
+  | _ => true
+
+def checkAt (r : Relocation) (p q : Program) (i : Nat) : Bool :=
+  (p.nodes[i]?).any fun n => (q.nodes[r.pc i]?).any fun t =>
+    decide (t.owner = r.fn n.owner) && decide (t.action = r.action n.action) &&
+      r.checkTarget p q n.action
+
+/-- Compare the sources of executed steps. The paused instruction
+need not match unless the execution visited it earlier. -/
+def checkTrace (r : Relocation) (p q : Program) (pcs : List Nat) : Bool :=
+  decide (p.resources = q.resources) && pcs.all (r.checkAt p q)
+
+private theorem instruction {i : Nat} {n : Node} (ok : r.checkAt p q i = true)
+    (found : p.nodes[i]? = some n) :
+    ∃ t, q.nodes[r.pc i]? = some t ∧ t.owner = r.fn n.owner ∧
+      t.action = r.action n.action ∧ r.checkTarget p q n.action = true := by
+  cases h : q.nodes[r.pc i]? with
+  | none => simp [checkAt, found, h] at ok
+  | some t =>
+    refine ⟨t, rfl, ?_⟩
+    simpa [checkAt, found, h, and_assoc] using ok
+
+private theorem move_step (ok : r.checkAt p q m.pc = true)
+    (step : ContextTyping.Step p native m u) :
+    ContextTyping.Step q native (r.machine m) (r.machine u) := by
+  cases step with
+  | primitive found act =>
+    obtain ⟨_, atPC, _, same, _⟩ := instruction ok found
+    rw [act] at same
+    exact .primitive atPC same
+  | branch found act chosen =>
+    obtain ⟨_, atPC, _, same, _⟩ := instruction ok found
+    rw [act] at same
+    exact .branch atPC same (List.mem_map.mpr ⟨_, chosen, rfl⟩)
+  | call found act lookup localFn =>
+    obtain ⟨_, atPC, _, same, target⟩ := instruction ok found
+    rw [act] at same
+    simp only [act, checkTarget, lookup, Option.any_some, localFn, Bool.false_eq_true,
+      if_false, decide_eq_true_eq] at target
+    exact .call atPC same target rfl
+  | nativeCall found act lookup ext effect =>
+    obtain ⟨_, atPC, _, same, target⟩ := instruction ok found
+    rw [act] at same
+    simp only [act, checkTarget, lookup, Option.any_some, ext, if_true, decide_eq_true_eq] at target
+    exact .nativeCall atPC same target ext effect
+  | ret found act owner =>
+    obtain ⟨_, atPC, sameOwner, same, _⟩ := instruction ok found
+    rw [act] at same
+    rw [owner] at sameOwner
+    exact .ret atPC same sameOwner
+
+/-- A witness from the old execution gives a path in the new snapshot
+with the same token history and the translated stack, even across returns. -/
+theorem replay (ok : r.checkTrace p q pcs = true)
+    (path : Follows (ContextTyping.Step p native) m pcs u) :
+    Follows (ContextTyping.Step q native) (r.machine m) (pcs.map r.pc) (r.machine u) ∧
+    ∀ token, (pcs.map r.pc).filterMap (tokenChange q token) = pcs.filterMap (tokenChange p token) := by
+  obtain ⟨_, all⟩ := Bool.and_eq_true_iff.mp ok
+  clear ok
+  induction pcs generalizing m with
+  | nil =>
+    have eq : m = u := path
+    subst m
+    exact ⟨rfl, fun _ => rfl⟩
+  | cons i rest ih =>
+    obtain ⟨rfl, t, step, tail⟩ := path
+    rw [List.all_cons] at all
+    obtain ⟨here, later⟩ := Bool.and_eq_true_iff.mp all
+    obtain ⟨moved, events⟩ := ih tail later
+    refine ⟨⟨rfl, _, move_step here step, moved⟩, fun token => ?_⟩
+    have change : tokenChange q token (r.pc m.pc) = tokenChange p token m.pc := by
+      cases found : p.nodes[m.pc]? with
+      | none => simp [checkAt, found] at here
+      | some n =>
+        obtain ⟨_, atPC, _, same, _⟩ := instruction here found
+        have src : (p.nodes[m.pc]?).map Node.action = some n.action := by rw [found]; rfl
+        have dst : (q.nodes[r.pc m.pc]?).map Node.action = some (r.action n.action) := by
+          rw [atPC, ← same]; rfl
+        unfold tokenChange
+        rw [src, dst]
+        cases n.action with
+        | primitive op _ => cases op <;> rfl
+        | _ => rfl
+    simp only [List.map_cons, List.filterMap_cons, change, events]
+
+open Publication
+
+/-- Starting from an accepted translated state, replay constructs an
+accepted pause and preserves the depth of each resource kind. -/
+theorem replay_resume {id : Nat} (checked : check q = true) (safe : Admitted q b)
+    (initial : checkResume q b id (r.machine m) = true) (sound : NativeSound native)
+    (ok : r.checkTrace p q pcs = true) (path : Follows (ContextTyping.Step p native) m pcs u) :
+    checkResume q b id (r.machine u) = true ∧
+    ∀ k, depth q (r.machine u).state k = depth p u.state k := by
+  have layout := of_decide_eq_true (Bool.and_eq_true_iff.mp ok).1
+  refine ⟨resume_preserved checked safe initial sound
+    (follows_iff.mpr ⟨_, (replay ok path).1⟩), fun k => ?_⟩
+  simp only [depth, machine, layout]
+
+end Relocation
+
 private theorem token_step (checked : check p = true) (balance : balanced p = true)
     (effects : NativeSound native) (typed : Typed p m)
     {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)

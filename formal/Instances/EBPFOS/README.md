@@ -514,11 +514,27 @@ contracts and the new call and entry checks pass.
 in verified scope, excludes trusted targets and returns to the resolved
 root if the stack empties at a return. Sound native effects give the
 root's return state and let `resume_preserved` revalidate later pauses.
-The proposed state already uses the new snapshot's program indices and
-resource identities. A matching call need not be reachable from entry.
-The check proves neither historical reachability nor correspondence to
-old register values, stack bytes or pointers. Live transfer of those
-values remains outside the proof.
+A saved call can match an unreachable instruction. For example, a
+replacement might return at entry and leave the old call in a dead
+block. The stack check alone would still find the call.
+
+[Trace replay](SafeFrames.lean) gives a sufficient condition for
+reachability from a translated start. Given an actual old execution,
+`Relocation.checkTrace` compares the resource table and each executed
+instruction after renumbering functions, branch destinations and return
+addresses. Local calls must still enter the corresponding body. Native
+calls keep their complete function record and use the same effect
+relation. An instruction at the pause can change if it has yet to run.
+
+`Relocation.replay` constructs a path with the translated stack and the
+same sequence of acquisitions, retains and releases for every token.
+If the translated start passes the replacement's resume check, then
+`replay_resume` proves the pause passes too, under context checking,
+call admission and sound native effects. Each resource kind retains its
+depth. Entry reachability requires the translated start to be the new
+entry. The path witnesses possible execution without repeating native
+effects on the running system. Register values, stack bytes and pointers
+still need a separate transfer argument.
 
 The [typed call cases](../../../runtime/tests/test_typed_calls.py)
 exercise kernel admission independently.

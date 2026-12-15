@@ -95,8 +95,11 @@ path calls into a `trusted` callee (see issue #2).
    For a proposed continuation in the new snapshot, `published_resume`
    checks the current resource state and every saved local call against
    its callee and return position. It preserves the verified call
-   boundary through the return to the required root. This assumes a
-   faithful translation of the paused state into the new snapshot.
+   boundary through the return to the required root. For an actual
+   execution from entry, [trace replay](../../formal/Instances/EBPFOS/SafeFrames.lean)
+   proves the translated pause reachable when entries correspond,
+   the resource table is unchanged and the executed steps match under
+   renumbering. Native effects must use the same relation.
    Migration of active stacks remains open.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes
