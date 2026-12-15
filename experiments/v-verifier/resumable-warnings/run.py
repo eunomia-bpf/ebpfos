@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Compare original and lowered objects from one prepared tree in a single safe guest."""
+import csv
 import gzip
+from itertools import product
 import json
 import os
 from pathlib import Path
@@ -8,6 +10,7 @@ import subprocess
 import sys
 
 from runtime.tests.fixtures.safety_policy import component_files
+from tools.aot.elf import ELF
 from tools.kvm_guest import guest
 
 HERE = Path(__file__).resolve().parent
@@ -62,10 +65,75 @@ def build(tree, out):
                 '--aot-pool-namespace=' + unit, '--source-invariants', source, '-o', obj)
             asm = subprocess.check_output(['llvm-objdump-18', '-drh', obj], text=True)
             (work / (variant + '.asm')).write_text(asm)
-            assert (' .bpf.native ' in asm) == (variant == 'original')
-            if variant == 'lowered':
-                rows = (work / 'requests.tsv').read_text().splitlines()
-                assert rows and asm.count('R_BPF_64_32\tbpf_ebpfos_warn_once') == len(rows)
+
+
+def check_refusals(out):
+    """Change one property of the single clock warning in each trial."""
+    work = out / 'refusals'
+    work.mkdir()
+    owner, = CASES['clock']['inputs']
+    ir = subprocess.check_output(['llvm-dis-18', out / (owner + '.bc'), '-o', '-'], text=True)
+    table = (out / 'sites.tsv').read_text()
+    row, = (r for r in table.splitlines(keepends=True) if r.split('\t')[-5] == owner)
+    fields = row.rstrip('\n').split('\t')
+    call, = (line for line in ir.splitlines() if 'asm sideeffect' in line and '__bug_table' in line)
+    fmt, file, line, flags, size = call.rsplit('(', 1)[1].split(')', 1)[0].split(', ')
+
+    def trial(name, expected, source=ir, sites=table):
+        path = work / name
+        target = path.with_suffix('.bc')
+        path.with_suffix('.ll').write_text(source)
+        path.with_suffix('.tsv').write_text(sites)
+        result = subprocess.run([out / 'lower', path.with_suffix('.ll'), path.with_suffix('.tsv'),
+                                 target], capture_output=True, text=True)
+        if result.returncode != expected or target.exists() != (expected == 0):
+            raise RuntimeError((name, result.returncode, result.stderr))
+        print(name, result.returncode)
+
+    def change(index, value):
+        edited = fields.copy()
+        edited[index] = value
+        return '\t'.join(edited) + '\n'
+
+    trial('unchanged', 0)
+    trial('missing', 3, sites=table.replace(row, ''))
+    new_id = 1 + max(int(r.split('\t')[0]) for r in table.splitlines())
+    trial('duplicate-location', 2, sites=table + change(0, str(new_id)))
+    trial('duplicate-id', 2, sites=table + change(-5, owner + '_other'))
+    for label, index in [('path', -4), ('column', -2), ('owner', -5)]:
+        value = str(int(fields[index]) + 1) if label == 'column' else fields[index] + '_other'
+        trial(label, 3, sites=table.replace(row, change(index, value)))
+    for label, old, new in [('terminal', flags, 'i32 0'), ('plain', flags, 'i32 2305'),
+                            ('width', size, 'i64 16'), ('line', line, 'i32 ' + str(int(fields[-3]) + 1)),
+                            ('format', fmt, file)]:
+        edited = call.replace(old, new, 1)
+        assert edited != call
+        trial(label, 3, source=ir.replace(call, edited))
+
+
+def object_counts(work, variant):
+    elf = ELF(work / (variant + '.o'), machine=247)
+    native = sum(len(s.data) for s in elf.sections if s.name == '.bpf.native')
+    slots = 0
+    for section in elf.sections:
+        if section.header[2] & 4:  # SHF_EXECINSTR includes local subprograms in .text
+            assert len(section.data) % 8 == 0
+            slots += len(section.data) // 8
+    calls = 0
+    for index, section in enumerate(elf.sections):
+        if section.header[1] != 9:  # SHT_REL
+            continue
+        code = elf.sections[section.header[7]]
+        if not (code.header[2] & 4):
+            continue
+        for offset, info in elf.relocation_entries(index):
+            if elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once':
+                assert info & 0xffffffff == 10 and code.data[offset] == 0x85  # R_BPF_64_32, CALL
+                calls += 1
+    requests = (work / 'requests.tsv').read_text().splitlines()
+    assert slots and requests and bool(native) == (variant == 'original')
+    assert calls == (len(requests) if variant == 'lowered' else 0)
+    return native, slots, calls
 
 
 def compare(tree, out):
@@ -73,11 +141,9 @@ def compare(tree, out):
     launch = ['set -e', 'export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1',
               '/bin/busybox mount -t bpf bpf /sys/fs/bpf',
               """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }"""]
-    labels = []
     for case in CASES:
         for variant in ['original', 'lowered']:
             label = case + '-' + variant
-            labels.append(label)
             files[label + '/component.json'] = out / case / 'component.json'
             files[label + '/version.o'] = out / case / (variant + '.o')
             prefix = '/output/' + label
@@ -90,31 +156,46 @@ def compare(tree, out):
     guest(out / 'work', out, tree / 'inputs/native.bzImage', files, '\n'.join(launch), 'paired',
           memory_mib=1024, retire_staging=True)
 
+
+def measurements(out):
     def read(name):
         return gzip.open(out / 'paired' / (name + '.gz'), 'rt').read().strip()
 
     assert read('launch.rc') == '0'
-    for label in labels:
+    for case, variant in product(CASES, ('original', 'lowered')):
+        label = case + '-' + variant
+        counts = object_counts(out / case, variant)
         assert json.loads(read(label + '.list')) == []
         if read(label + '.rc') == '0':
             result = json.loads(read(label + '.out'))
             assert result['policy'] == 'safe' and result['tier'] == 'verified'
-            assert result['entry_tiers'] == {CASES[label.split('-')[0]]['inputs'][0]: 'verified'}
+            assert result['entry_tiers'] == {CASES[case]['inputs'][0]: 'verified'}
             assert json.loads(read(label + '.rollback'))['rolled_back'] == result['id']
-            print(label, 'verified')
+            yield case, variant, *counts, 1, 'verified'
         else:
             assert read(label + '.rc') == '1'
             error = read(label + '.err')
             for log in (out / 'paired' / (label + '.logs')).glob('*/*.gz'):
                 error += gzip.open(log, 'rt').read()
             expected = ('cannot find address for kernel function bpf_ebpfos_warn_once'
-                        if label.endswith('-lowered') else 'load failed: -EINVAL')
+                        if variant == 'lowered' else 'load failed: -EINVAL')
             assert expected in error, (label, error)
-            print(label, expected)
+            yield case, variant, *counts, 0, expected
 
 
 if __name__ == '__main__':
-    tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
-    out.mkdir()
-    build(tree, out)
-    compare(tree, out)
+    if sys.argv[1] == '--report':
+        _, _, job, output = sys.argv
+        writer = csv.writer(sys.stdout, lineterminator='\n')
+        writer.writerow(['case', 'variant', 'native_bytes', 'instruction_slots', 'warning_calls',
+                         'published', 'first_diagnostic', 'job'])
+        for row in measurements(Path(output)):
+            writer.writerow((*row, int(job)))
+    else:
+        tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
+        out.mkdir()
+        build(tree, out)
+        check_refusals(out)
+        compare(tree, out)
+        for row in measurements(out):
+            print(*row)
