@@ -265,6 +265,20 @@ either hint fails, a full scan recovers any newly readable bytes.
 including empty or unresolved replacement lists. The resident layout
 must stay fixed. Argument positions still need a separate check.
 
+After a layout change, two endpoints alone can miss a third entry
+whose range shrank. `refresh_across` permits skipping a live entry
+only with evidence that it belonged to the old set and resolves to
+the same view. Removed entries need no such evidence.
+
+For fixed prototypes and promotion bindings, `refreshSizes` uses the
+resident set of changed type sizes to decide which entries to revisit.
+A larger prototype can stop fitting inside its enclosing object. A
+smaller enclosing type can move the upper bound even if the prototype
+still fits. `refreshSizes_eq` proves agreement with a full scan for
+any endpoint hints, provided the set covers every change to the size
+table. Extra types are harmless. A size becoming unavailable counts
+as a change.
+
 These results assume correct resident layouts, context words and entry
 binding. The subsystem must supply a live readable object and pass the
 address of the specified member. Other instruction sequences still

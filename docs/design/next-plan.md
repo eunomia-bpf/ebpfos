@@ -39,6 +39,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    after intersecting the old window with new registrations. With a
    full scan on failure, `refresh_eq` gives the exact updated window
    for any pair of hints under the same resident layout.
+   When type sizes change but the bindings stay fixed, `refreshSizes_eq`
+   proves the same result by revisiting new registrations and those
+   whose prototype or enclosing type may have changed size. The resident
+   change set must include every size change, including missing sizes.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel

@@ -354,15 +354,12 @@ theorem argument_byte {w : Window} (ok : sharedWindow kernel entries = some w) :
     omega
   simpa [ok] using all
 
-/-- A new registration set preserves all previous byte bounds exactly
-when it still admits the first and last bytes of the old window.
-Context slot agreement is checked separately by checkSharedPath. -/
-theorem reuse_iff {old new : Window} (ok : sharedWindow kernel entries = some old) :
+private theorem covers_iff {old new : Window} (valid : old.lo ≤ 0 ∧ 0 < old.hi) :
     (∀ (range : Range) (op : Instruction), old.accepts range op = true →
       new.accepts range op = true) ↔ new.lo ≤ old.lo ∧ old.hi ≤ new.hi := by
   constructor
   · intro preserve
-    obtain ⟨low, high⟩ := argument_byte ok
+    obtain ⟨low, high⟩ := valid
     have first := (byte_at new old.lo).mp
       (preserve _ _ ((byte_at old old.lo).mpr (by omega)))
     have last := (byte_at new (old.hi - 1)).mp
@@ -375,6 +372,14 @@ theorem reuse_iff {old new : Window} (ok : sharedWindow kernel entries = some ol
       simp only [Window.accepts, h, Option.any_some, decide_eq_true_eq] at valid ⊢
       omega
 
+/-- A new registration set preserves all previous byte bounds exactly
+when it still admits the first and last bytes of the old window.
+Context slot agreement is checked separately by checkSharedPath. -/
+theorem reuse_iff {old new : Window} (ok : sharedWindow kernel entries = some old) :
+    (∀ (range : Range) (op : Instruction), old.accepts range op = true →
+      new.accepts range op = true) ↔ new.lo ≤ old.lo ∧ old.hi ≤ new.hi := by
+  exact covers_iff (argument_byte ok)
+
 /-- Intersect new registrations with an already resolved window.
 A removed registration may still restrict this candidate. -/
 private def extend (kernel : Resident) (old : Window) : List Entry → Option Window
@@ -383,18 +388,34 @@ private def extend (kernel : Resident) (old : Window) : List Entry → Option Wi
     let v ← kernel.resolve e
     return v.window.intersect (← extend kernel old rest)
 
-private theorem extend_eq {old : Window} (known : sharedWindow kernel entries = some old)
-    (added : List Entry) :
-    extend kernel old added = sharedWindow kernel (added ++ entries) := by
-  have live : entries ≠ [] := by
-    rintro rfl
-    simp [sharedWindow] at known
-  induction added with
-  | nil => simp [extend, known]
+private theorem extend_bounds {old w : Window} (valid : old.lo ≤ 0 ∧ 0 < old.hi)
+    {added : List Entry} (found : extend kernel old added = some w) :
+    (w.lo ≤ 0 ∧ 0 < w.hi) ∧ ∀ range op, w.accepts range op = true →
+      old.accepts range op = true ∧ ∀ e ∈ added, check kernel e range op = true := by
+  induction added generalizing w with
+  | nil =>
+    simp only [extend, Option.some.injEq] at found
+    subst w
+    exact ⟨valid, fun _ _ h => ⟨h, by simp⟩⟩
   | cons e rest ih =>
-    have active : (rest ++ entries).isEmpty = false := by simp [live]
-    rw [List.cons_append, sharedWindow, active, extend, ih]
-    rfl
+    cases head : kernel.resolve e with
+    | none => simp [extend, head] at found
+    | some v =>
+      cases tail : extend kernel old rest with
+      | none => simp [extend, head, tail] at found
+      | some t =>
+        have eq : v.window.intersect t = w := by simpa [extend, head, tail] using found
+        subst w
+        obtain ⟨ht, keep⟩ := ih tail
+        have hv := argument_byte (kernel := kernel) (entries := [e]) (w := v.window)
+          (by simp [sharedWindow, head])
+        constructor
+        · simp only [Window.intersect]
+          omega
+        · intro range op ok
+          rw [Window.intersect_accepts, Bool.and_eq_true, one_window head] at ok
+          obtain ⟨prior, restOk⟩ := keep range op ok.2
+          exact ⟨prior, List.forall_mem_cons.mpr ⟨ok.1, restOk⟩⟩
 
 /-- Check both endpoint witnesses against the current registrations.
 The two entries may coincide. -/
@@ -412,10 +433,9 @@ private theorem member_bounds {w : Window} (known : sharedWindow kernel entries 
   exact (shared_iff.mp (by simpa [known] using ok :
     (sharedWindow kernel entries).any (fun a => a.accepts range op) = true)).2 e mem
 
-/-- For a candidate computed over a superset, both endpoint checks
-force the exact window, including any newly available bytes. -/
-theorem checked_ends_exact {next : List Entry} {w : Window} {left right : Entry}
-    (known : sharedWindow kernel entries = some w) (sub : ∀ e ∈ next, e ∈ entries)
+private theorem exact_of_bounds {next : List Entry} {w : Window} {left right : Entry}
+    (valid : w.lo ≤ 0 ∧ 0 < w.hi)
+    (bounds : ∀ range op, w.accepts range op = true → ∀ e ∈ next, check kernel e range op = true)
     (ok : checkEnds kernel next w left right = true) :
     sharedWindow kernel next = some w := by
   obtain ⟨l, fl⟩ : ∃ v, kernel.resolve left = some v := by
@@ -427,15 +447,13 @@ theorem checked_ends_exact {next : List Entry} {w : Window} {left right : Entry}
   obtain ⟨⟨⟨hl, hr⟩, low⟩, high⟩ := ok
   have keep {range : Range} {op : Instruction} (accepted : w.accepts range op = true) :
       (sharedWindow kernel next).any (fun t => t.accepts range op) = true := by
-    have all := (shared_iff.mp (by simpa [known] using accepted :
-      (sharedWindow kernel entries).any (fun t => t.accepts range op) = true)).2
-    exact shared_iff.mpr ⟨List.ne_nil_of_mem hl, fun e mem => all e (sub e mem)⟩
+    exact shared_iff.mpr ⟨List.ne_nil_of_mem hl, bounds range op accepted⟩
   cases result : sharedWindow kernel next with
   | none =>
-    have hit := keep ((byte_at w 0).mpr (argument_byte known))
+    have hit := keep ((byte_at w 0).mpr valid)
     simp [result] at hit
   | some t =>
-    have outer := (reuse_iff (new := t) known).mp (fun _ _ h => by simpa [result] using keep h)
+    have outer := (covers_iff (new := t) valid).mp (fun _ _ h => by simpa [result] using keep h)
     have x := member_bounds result hl fl
     have y := member_bounds result hr fr
     have lo : t.lo = w.lo := by omega
@@ -445,6 +463,17 @@ theorem checked_ends_exact {next : List Entry} {w : Window} {left right : Entry}
     cases w
     simp only [Window.mk.injEq]
     exact ⟨lo, hi⟩
+
+/-- For a candidate computed over a superset, both endpoint checks
+force the exact window, including any newly available bytes. -/
+theorem checked_ends_exact {next : List Entry} {w : Window} {left right : Entry}
+    (known : sharedWindow kernel entries = some w) (sub : ∀ e ∈ next, e ∈ entries)
+    (ok : checkEnds kernel next w left right = true) :
+    sharedWindow kernel next = some w := by
+  refine exact_of_bounds (argument_byte known) ?_ ok
+  intro range op accepted e mem
+  exact (shared_iff.mp (by simpa [known] using accepted :
+    (sharedWindow kernel entries).any (fun t => t.accepts range op) = true)).2 e (sub e mem)
 
 private theorem end_found {w : Window} (known : sharedWindow kernel entries = some w)
     (bound : Window → Int)
@@ -498,20 +527,75 @@ def refresh (kernel : Resident) (prior next : List Entry) (old : Window)
   | some w =>
     if checkEnds kernel next w left right then some w else sharedWindow kernel next
 
+/-- Only retained entries that are still live need a stable view.
+Removed entries can leave either endpoint too narrow, even when
+their old view no longer resolves in the new layout. -/
+theorem refresh_across {target : Resident} {old : Window} {retained next : List Entry}
+    (known : sharedWindow kernel entries = some old)
+    (stable : ∀ e ∈ next, e ∈ retained → e ∈ entries ∧ target.resolve e = kernel.resolve e)
+    (left right : Entry) :
+    refresh target retained next old left right = sharedWindow target next := by
+  simp only [refresh]
+  cases candidate : extend target old (next.filter fun e => decide (e ∉ retained)) with
+  | none => rfl
+  | some w =>
+    change (if checkEnds target next w left right then some w else sharedWindow target next) = _
+    split
+    · rename_i hints
+      obtain ⟨valid, keep⟩ := extend_bounds (argument_byte known) candidate
+      refine (exact_of_bounds valid ?_ hints).symm
+      intro range op accepted e mem
+      obtain ⟨prior, added⟩ := keep range op accepted
+      by_cases seen : e ∈ retained
+      · obtain ⟨oldMem, same⟩ := stable e mem seen
+        have h := (shared_iff.mp (by simpa [known] using prior :
+          (sharedWindow kernel entries).any (fun a => a.accepts range op) = true)).2 e oldMem
+        simpa only [check, same] using h
+      · exact added e (by simp [mem, seen])
+    · rfl
+
 theorem refresh_eq {old : Window} (known : sharedWindow kernel entries = some old)
     (next : List Entry) (left right : Entry) :
-    refresh kernel entries next old left right = sharedWindow kernel next := by
-  let added := next.filter fun e => decide (e ∉ entries)
-  have sub (e : Entry) (mem : e ∈ next) : e ∈ added ++ entries := by
-    by_cases seen : e ∈ entries <;> simp [added, mem, seen]
-  simp only [refresh, extend_eq known]
-  cases candidate : sharedWindow kernel (added ++ entries) with
-  | some w =>
-    change (if checkEnds kernel next w left right then some w else sharedWindow kernel next) = _
-    split
-    · exact (checked_ends_exact (left := left) (right := right) candidate sub (by assumption)).symm
-    · rfl
-  | none => rfl
+    refresh kernel entries next old left right = sharedWindow kernel next :=
+  refresh_across known (fun _ _ h => ⟨h, rfl⟩) left right
+
+/-- The prototype and the optional enclosing type are the only size
+dependencies of a registration. The resident change set can include
+extra types, for example when a layout is rebuilt without resizing. -/
+private def unaffected (kernel : Resident) (changed : Nat → Bool) (e : Entry) : Bool :=
+  match kernel.prototype e with
+  | none => true
+  | some src => !changed src && !(kernel.promote e src).any (fun g => changed g.target)
+
+/-- For a size table update with fixed bindings, revisit new entries
+and those depending on a changed size. The hints refer to the new
+layout, even when the registration list itself did not change. -/
+def refreshSizes (kernel : Resident) (sizes : Nat → Option Nat) (changed : Nat → Bool)
+    (prior next : List Entry) (old : Window) (left right : Entry) : Option Window :=
+  refresh {kernel with size := sizes} (prior.filter (unaffected kernel changed))
+    next old left right
+
+theorem refreshSizes_eq {old : Window} {sizes : Nat → Option Nat} {changed : Nat → Bool}
+    (known : sharedWindow kernel entries = some old)
+    (complete : ∀ t, changed t = false → sizes t = kernel.size t)
+    (next : List Entry) (left right : Entry) :
+    refreshSizes kernel sizes changed entries next old left right =
+      sharedWindow {kernel with size := sizes} next := by
+  unfold refreshSizes
+  refine refresh_across known ?_ left right
+  intro e _ kept
+  obtain ⟨mem, clean⟩ := List.mem_filter.mp kept
+  refine ⟨mem, ?_⟩
+  cases src : kernel.prototype e with
+  | none => simp [Resident.resolve, src]
+  | some t =>
+    cases binding : kernel.promote e t with
+    | none =>
+      simp [unaffected, src, binding] at clean
+      simp [Resident.resolve, src, binding, complete t clean]
+    | some g =>
+      simp [unaffected, src, binding] at clean
+      simp [Resident.resolve, src, binding, complete t clean.1, complete g.target clean.2]
 
 /-- Reject unencodable fields, including immediates that would truncate
 when written to the eight-byte instruction image. -/
@@ -1097,6 +1181,19 @@ example :
 private def large : Resident :=
   ⟨fun _ => some 0, fun e _ => some ⟨e.member, 0⟩,
     fun t => some (if t = 0 then 12 else 32778 - t)⟩
+
+-- Both hints can still describe the old endpoints when a different
+-- registration shrinks. A larger prototype can also stop fitting.
+example :
+    let both := [callback, other]
+    let old : Window := ⟨0, 32775⟩
+    let smaller := fun t => if t = 2 then some 12 else large.size t
+    let larger := fun t => if t = 0 then some 32776 else large.size t
+    (sharedWindow large both).any (fun w => w.lo == old.lo && w.hi == old.hi) = true ∧
+    checkEnds {large with size := smaller} both old other other = true ∧
+    (refreshSizes large smaller (· == 2) both both old other other).any
+      (fun w => w.lo == 0 && w.hi == 12) = true ∧
+    (refreshSizes large larger (· == 0) both both old other other).isNone = true := by decide
 
 example : firstLoss large [callback] [other] sample = some 1 ∧
     firstLoss large [other] [callback] sample = none ∧
