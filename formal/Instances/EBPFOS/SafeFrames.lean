@@ -769,6 +769,106 @@ theorem reverse_region (ok : r.checkRegion p q entry region = true)
   exact ⟨⟨List.mem_map.mpr ⟨entry, start, rfl⟩, fun j h => (both j h).1⟩,
     layout.symm, fun j h => (both j h).2⟩
 
+private theorem undo_stack (inv : region.all (r.inverseAt back p) = true)
+    (closed : region.all (closedAt p region) = true)
+    (here : Covered region m)
+    (saved : ∀ f ∈ m.stack, back.fn (r.fn f.callee) = f.callee)
+    (path : Follows (ContextTyping.Step p native) m pcs u) :
+    ∀ f ∈ u.stack, back.fn (r.fn f.callee) = f.callee := by
+  induction pcs generalizing m with
+  | nil =>
+    have eq : m = u := path
+    exact eq ▸ saved
+  | cons pc tail ih =>
+    obtain ⟨rfl, t, step, rest⟩ := path
+    apply ih (covered_step closed here step) _ rest
+    have atPC := List.all_eq_true.mp inv _ here.1
+    cases step with
+    | primitive | branch | nativeCall => exact saved
+    | ret => exact fun f mem => saved f (List.mem_cons_of_mem _ mem)
+    | call found act _ _ =>
+      intro f mem
+      rcases List.mem_cons.mp mem with rfl | old
+      · simp only [inverseAt, found, Option.any_some, act, Bool.and_eq_true,
+          decide_eq_true_eq] at atPC
+        exact atPC.2
+      · exact saved f old
+
+/-- A round trip restores the precise pause, including each saved
+callee and return address. The maps need only agree on the region. -/
+theorem undo_pause {s : ContextTyping.State}
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (path : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u) :
+    back.machine (r.machine u) = u := by
+  have initial := (Bool.and_eq_true_iff.mp ok).1
+  obtain ⟨start, closed⟩ := Bool.and_eq_true_iff.mp initial
+  have saved := undo_stack inv closed ⟨of_decide_eq_true start, by simp⟩ (by simp) path
+  obtain ⟨here, stack⟩ := (region_covers ok path).2
+  simp only [machine, inverse_pc inv here, List.map_map]
+  suffices (u.stack.map fun f => (⟨back.fn (r.fn f.callee), back.pc (r.pc f.resume)⟩ : Frame)) =
+      u.stack by
+    simp only [Function.comp_def, this]
+  exact (List.map_congr_left (g := id) fun f mem => by
+    simp only [saved f mem, inverse_pc inv (stack f mem), id_eq]).trans (List.map_id _)
+
+private theorem inverse_image (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true) :
+    (region.map r.pc).all (back.inverseAt r q) = true := by
+  apply List.all_eq_true.mpr
+  intro j hit
+  obtain ⟨i, member, rfl⟩ := List.mem_map.mp hit
+  have here := List.all_eq_true.mp inv i member
+  have matched := List.all_eq_true.mp
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).2).2 i member
+  cases found : p.nodes[i]? with
+  | none => simp [inverseAt, found] at here
+  | some n =>
+    obtain ⟨_, dst, owner, same, _⟩ := instruction matched found
+    simp only [inverseAt, found, Option.any_some, Bool.and_eq_true, decide_eq_true_eq] at here
+    obtain ⟨⟨pc, fn⟩, callee⟩ := here
+    simp only [inverseAt, dst, Option.any_some, owner, same, pc, fn, decide_true, Bool.true_and]
+    cases act : n.action with
+    | call id resume =>
+      have target : back.fn (r.fn id) = id := by simpa [act] using callee
+      simp [action, target]
+    | _ => rfl
+
+private theorem append_path {v : Machine} {more : List Nat}
+    (first : Follows (ContextTyping.Step p native) m pcs u)
+    (last : Follows (ContextTyping.Step p native) u more v) :
+    Follows (ContextTyping.Step p native) m (pcs ++ more) v := by
+  induction pcs generalizing m with
+  | nil =>
+    have same : m = u := first
+    exact same.symm ▸ last
+  | cons i tail ih =>
+    obtain ⟨rfl, next, step, rest⟩ := first
+    exact ⟨rfl, next, step, ih rest⟩
+
+/-- Work performed after publication corresponds to a continuation
+from the exact old pause. The new endpoint is recovered by translating
+that continuation's endpoint, even after more calls or returns. -/
+theorem rollback_after {s : ContextTyping.State} {v : Machine} {more : List Nat}
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (before : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u)
+    (after : Follows (ContextTyping.Step q native) (r.machine u) more v) :
+    Follows (ContextTyping.Step p native) u (more.map back.pc) (back.machine v) ∧
+    r.machine (back.machine v) = v ∧
+    ∀ token, (more.map back.pc).filterMap (tokenChange p token) =
+      more.filterMap (tokenChange q token) := by
+  have moved := (replay (region_covers ok before).1 before).1
+  have whole : Follows (ContextTyping.Step q native) ⟨r.pc entry, s, []⟩
+      (pcs.map r.pc ++ more) v := append_path moved after
+  have rev := reverse_region ok inv
+  have all := (region_covers rev whole).1
+  simp only [checkTrace, List.all_append, Bool.and_eq_true] at all
+  have tail : back.checkTrace q p more = true := Bool.and_eq_true_iff.mpr ⟨all.1, all.2.2⟩
+  obtain ⟨run, events⟩ := replay tail after
+  rw [undo_pause ok inv before] at run
+  exact ⟨run, undo_pause rev (inverse_image ok inv) whole, events⟩
+
 /-- Rollback still checks policy and root contracts in the restored
 snapshot. The forward binding and inverse checks provide the reverse
 entry and replay conditions for any pause reached in the replacement. -/

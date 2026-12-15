@@ -126,9 +126,12 @@ path calls into a `trusted` callee (see issue #2).
    without requiring a log of executed instructions.
    For rollback, checking the inverse mapping on the region's instruction
    indices, owners and call targets also covers pauses reached after
-   the replacement continues running. The restored snapshot must pass
-   its own admission checks. Moving live data remains open.
-   Migration of active stacks remains open.
+   the replacement continues running. Immediate rollback recovers
+   every saved callee and return address. After further execution,
+   `rollback_after` gives a continuation from the original pause
+   with the same per-token changes. The restored snapshot must pass
+   its own admission checks. Moving live register values, pointers
+   and stack bytes between native frames remains open.
    The [scoped rule proof](../../formal/Instances/EBPFOS/RuleSelection.lean)
    checks ownership across all prepared versions, including inactive
    ones. Replacing only the selector preserves the entry checks. An

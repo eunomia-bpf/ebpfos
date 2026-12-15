@@ -601,6 +601,17 @@ and validates the translated continuation for the same required
 slot. The restored snapshot must still pass its policy, entry and
 context checks. No prior trace from the old program is needed.
 
+For a pause reached before publication, `Relocation.undo_pause`
+restores the exact instruction, resource state and ordered stack of
+callee indices and return addresses. The proof tracks newly pushed
+callees as well as the continuations in the closed region.
+
+`Relocation.rollback_after` also covers any finite continuation from
+the translated pause. Mapping that continuation back yields a path
+starting at the original pause with the same sequence of changes for
+each resource token. Translating the restored endpoint again gives
+the exact endpoint reached in the replacement.
+
 The path witnesses possible execution without repeating native effects
 on the running system. Register values, stack bytes and pointers still
 need a separate transfer argument.
