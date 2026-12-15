@@ -171,6 +171,11 @@ path calls into a `trusted` callee (see issue #2).
    passes exactly when some selection passes. Every passing selection
    contains it. This minimum counts all call sites in a selected body,
    even on paths that do not execute.
+   For fixed code, slot bindings and contracts, `LocalOnly.requirements`
+   computes the bodies that must be verified. Failure means that no
+   tier assignment can satisfy this local scope. On success,
+   `LocalOnly.gaps_iff` proves that a selection can pass exactly when
+   the current table verifies every listed body.
    For a proposed continuation in the new snapshot, `published_resume`
    checks the current resource state and every saved local call against
    its callee and return position. It preserves the verified call

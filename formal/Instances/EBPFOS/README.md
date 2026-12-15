@@ -752,6 +752,20 @@ brings the call into scope. The minimum is over the resolved call
 graph with fixed bindings and tiers, including every call site of
 each selected verified body.
 
+To compare tier tables for the same program, bindings, resource layout
+and required slots, compute `LocalOnly.requirements` once. It checks
+the discovered set under a hypothetical assignment that marks every
+body verified. The check still enforces the root contracts, local
+entry ownership and the ban on external calls. If it returns `none`,
+`LocalOnly.impossible_iff` rules out every choice of tiers and bodies.
+
+A returned list records obligations. Run `LocalOnly.gaps` with the
+actual table to find trusted or unclassified bodies in that list.
+For a context-checked program, `LocalOnly.gaps_iff` equates an empty
+gap list with existence of a passing selection. Changing tiers outside
+the list cannot affect this decision. Recompute the requirements if
+the program, bindings or contracts change.
+
 For a checked program and a clean scan, `LocalOnly.reached` resolves
 each reached call to a selected verified body with the correct entry
 owner. This includes a call that has yet to take a step. Given a

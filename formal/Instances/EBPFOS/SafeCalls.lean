@@ -804,14 +804,10 @@ theorem least (checked : check p = true)
     have target := target_iff.mp (safe found tier call fn)
     exact ⟨target.2.1, target.2.2.1⟩
 
-/-- For a context-checked program, discovery succeeds exactly when
-some selection passes both checks. Unrelated verified functions may
-have external calls without preventing a local scope for these roots. -/
-theorem discover_iff (checked : check p = true) :
-    accepts p b resolve resources required (discover p resolve required) = true ↔
-      ∃ ids, accepts p b resolve resources required ids = true := by
-  refine ⟨fun ok => ⟨_, ok⟩, ?_⟩
-  rintro ⟨ids, ok⟩
+private theorem transfer {next : Boundary} (checked : check p = true)
+    (ok : accepts p b resolve resources required ids = true)
+    (tiers : ∀ i ∈ discover p resolve required, next.member i = some .verified) :
+    accepts p next resolve resources required (discover p resolve required) = true := by
   obtain ⟨roots, clean⟩ := Bool.and_eq_true_iff.mp ok
   have safe : Admitted p (boundary b ids) := (clean_iff checked).mp (of_decide_eq_true clean)
   apply Bool.and_eq_true_iff.mpr
@@ -826,20 +822,75 @@ theorem discover_iff (checked : check p = true) :
       seed_iff.mpr ⟨r, needed, binding⟩
     have hit : id ∈ discover p resolve required :=
       List.mem_map.mpr ⟨_, RootDiscovery.discovered_root _ _ seed, rfl⟩
-    have same := (selected (b := b)).mpr ⟨hit, (selected.mp tier).2⟩
+    have same := (selected (b := next)).mpr ⟨hit, tiers id hit⟩
     simpa only [binding, Option.any_some, tier, same] using List.all_eq_true.mp all r needed
   · apply decide_eq_true
     apply (clean_iff checked).mpr
     intro pc n target resume f found tier call lookup
     have hit := (selected.mp tier).1
     have prior := safe found (selected.mpr (least checked ok hit)) call lookup
-    obtain ⟨body, _, verified, owned⟩ := target_iff.mp prior
+    obtain ⟨body, _, _, owned⟩ := target_iff.mp prior
     obtain ⟨i, mem, owner⟩ := List.mem_map.mp hit
     obtain ⟨lt, _⟩ := List.getElem?_eq_some_iff.mp lookup
     have link : edge p i ⟨target, lt⟩ = true :=
       edge_iff.mpr ⟨n, lookup_member found, owner.symm, resume, call⟩
-    exact target_iff.mpr ⟨body, List.mem_map.mpr
-      ⟨_, RootDiscovery.discovered_successor _ _ mem link, rfl⟩, verified, owned⟩
+    have reached : target ∈ discover p resolve required :=
+      List.mem_map.mpr ⟨_, RootDiscovery.discovered_successor _ _ mem link, rfl⟩
+    exact target_iff.mpr ⟨body, reached, tiers target reached, owned⟩
+
+/-- For a context-checked program, discovery succeeds exactly when
+some selection passes both checks. Unrelated verified functions may
+have external calls without preventing a local scope for these roots. -/
+theorem discover_iff (checked : check p = true) :
+    accepts p b resolve resources required (discover p resolve required) = true ↔
+      ∃ ids, accepts p b resolve resources required ids = true := by
+  refine ⟨fun ok => ⟨_, ok⟩, ?_⟩
+  rintro ⟨ids, ok⟩
+  exact transfer checked ok (fun _ hit => (least checked ok hit).2)
+
+/-- Compute the obligations before consulting any actual tier table.
+The hypothetical classification only tests the shape of the local
+scope. In particular it cannot turn an external call into a local one. -/
+def requirements (p : Program) (resolve : Nat → Option Nat) (resources : List Resource)
+    (required : List Root) : Option (List Nat) :=
+  let needs := discover p resolve required
+  let candidate : Boundary := ⟨fun _ => some .verified, fun _ => none, fun _ => false⟩
+  if accepts p candidate resolve resources required needs then some needs else none
+
+/-- A failed structural check rules out every tier assignment. -/
+theorem impossible_iff (checked : check p = true) :
+    requirements p resolve resources required = none ↔
+      ¬ ∃ next ids, accepts p next resolve resources required ids = true := by
+  unfold requirements
+  dsimp only
+  split
+  · next ok => exact iff_of_false (by simp) (fun h => h ⟨_, _, ok⟩)
+  · next fail =>
+    refine iff_of_true rfl ?_
+    rintro ⟨next, ids, ok⟩
+    exact fail (transfer checked ok (fun _ _ => rfl))
+
+/-- Reuse the requirements only while the program, bindings and root
+contracts stay fixed. Missing tier entries and trusted bodies both
+count as gaps. No grant or indirect-call flag can fill a gap. -/
+def gaps (b : Boundary) (needs : List Nat) : List Nat :=
+  needs.filter fun i => decide (b.member i ≠ some .verified)
+
+theorem gaps_iff (checked : check p = true) {needs : List Nat}
+    (shape : requirements p resolve resources required = some needs) :
+    gaps b needs = [] ↔ ∃ ids, accepts p b resolve resources required ids = true := by
+  unfold requirements at shape
+  dsimp only at shape
+  split at shape
+  · next ok =>
+    cases shape
+    simp only [gaps, List.filter_eq_nil_iff, decide_eq_true_eq]
+    constructor
+    · intro tiers
+      exact ⟨_, transfer checked ok (fun i hit => Classical.byContradiction (tiers i hit))⟩
+    · rintro ⟨ids, pass⟩ i hit
+      exact fun gap => gap (least checked pass hit).2
+  · contradiction
 
 /-- Even a call that has not taken a step must have an exact local
 entry. In particular a missing native effect cannot hide a blocked call. -/
@@ -1035,6 +1086,15 @@ example :
     test (some 4) = false ∧ test none = false ∧
     LocalOnly.accepts isolated (members .verified) (slots (some 0)) [] required [0, 1, 2] =
       false := by decide
+
+-- A repeated callee leaves one obligation. The external call from
+-- the third body rules out every tier assignment.
+example :
+    let needs := LocalOnly.requirements repeated (slots (some 0)) [] required
+    needs.map (LocalOnly.gaps (members .trusted)) = some [1] ∧
+    needs.map (LocalOnly.gaps (members .verified)) = some [] ∧
+    LocalOnly.requirements isolated (slots (some 2)) [] required = none ∧
+    LocalOnly.requirements isolated (slots none) [] required = none := by decide
 
 -- An approved native target still leaves two outstanding local calls.
 -- Switching to a verified body closes both only if the scope includes it.
