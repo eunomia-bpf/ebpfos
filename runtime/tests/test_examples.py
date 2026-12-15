@@ -11,8 +11,8 @@ import subprocess
 
 import pytest
 from elftools.elf.elffile import ELFFile
-from runtime.cli import parser
-from tools.kvm_guest import case_option
+from runtime.cli import Bundle, parser
+from tools.kvm_guest import case_option, vm_overrides
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "examples"
@@ -62,6 +62,27 @@ def test_documented_commands_and_inputs(name):
         assert targets == {entry for item in catalog["components"] for entry in item["entry_points"]}
 
 
+@pytest.mark.parametrize("default", ["aot", "native"])
+def test_vm_inputs_before_changing_directory(request, tmp_path, monkeypatch, default):
+    monkeypatch.chdir(tmp_path)
+    config = tmp_path / "inputs.json"
+    options = request.config.option
+    monkeypatch.setattr(options, "guest_config", config)
+    for image in (None, Path("local.bzImage")):
+        monkeypatch.setattr(options, "kernel_image", image)
+        for library in (None, Path("libcomponent.so")):
+            args = ["--library", str(library)] if library else []
+            config.write_text(json.dumps({request.node.nodeid: args}))
+            flags = vm_overrides(request, default_image=default)
+            parsed = parser().parse_args(["vm", *flags])
+            if image:
+                assert "--image" not in flags
+                assert parsed.kernel_image == tmp_path / image
+            else:
+                assert parsed.kernel_image is None and parsed.image == default
+            assert parsed.library == (tmp_path / library if library else None)
+
+
 @pytest.mark.guest
 @pytest.mark.parametrize("name", NAMES)
 def test_release_example(request, name, tmp_path):
@@ -82,14 +103,19 @@ def test_release_example(request, name, tmp_path):
         shutil.copytree(case / "payload", tmp_path / "payload", copy_function=os.symlink)
         case = tmp_path
     shell = "sh run.sh" if name in ("bbr-local-port", "pg-wakeup", *LOCAL_PACKAGES) else "python3 run.py"
+    default = "aot" if name == "hello" else "native"
+    overrides = vm_overrides(request, default_image=default)
     environment = dict(os.environ, PYTHONPATH=str(ROOT))
     with (output / "console.log").open("w") as log:
         result = subprocess.run(
-            [str(console), "--bundle", str(bundle), "vm",
-             "--image", "aot" if name == "hello" else "native", "--out", str(output),
+            [str(console.resolve()), "--bundle", str(bundle.resolve()), "vm",
+             *overrides, "--out", str(output),
              "--idle-timeout", "180", "--command", shell],
             cwd=case, env=environment, stdout=log, stderr=subprocess.STDOUT)
     assert result.returncode == 0, (output / "console.log").read_text()[-4000:]
+    image = request.config.getoption("--kernel-image") or Bundle(bundle).path(default)
+    argv = json.loads(gzip.decompress((output / "vm-command.json.gz").read_bytes()))["argv"]
+    assert Path(argv[argv.index("-kernel") + 1]).samefile(image)
     filename = "scopes.json" if name == "hello" else "result.json"
     data = json.loads(gzip.decompress((output / "vm" / (filename + ".gz")).read_bytes()))
     (output / "readback.json").write_text(json.dumps(data, indent=2) + "\n")
