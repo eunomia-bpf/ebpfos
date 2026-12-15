@@ -64,26 +64,28 @@ inline bool cpuNullTest(llvm::Use &use) {
 // A source null test can follow a choice between CPU instances. Factor
 // the common field displacement only when every arm came from a bound
 // selection. Keep each helper on its original path and test the chosen base.
-inline void joinCpuSelections(llvm::Instruction *join,
+inline llvm::Value *joinCpuSelections(llvm::Instruction *join,
                               const llvm::SmallPtrSetImpl<llvm::Value *> &fields) {
   using namespace llvm;
-  if(!any_of(join->uses(),cpuNullTest))return;
+  if(!any_of(join->uses(),cpuNullTest) &&
+      !any_of(join->users(),[](User *user){return isa<PHINode,SelectInst>(user);}))return nullptr;
   unsigned first=isa<SelectInst>(join) ? 1:0;
   Value *offset=nullptr;
   for(unsigned i=first;i<join->getNumOperands();++i) {
     Value *input=join->getOperand(i);
-    if(!fields.contains(input))return;
+    if(!fields.contains(input))return nullptr;
     auto *index=cast<GetElementPtrInst>(input)->getOperand(1);
-    if(offset && offset!=index)return;
+    if(offset && offset!=index)return nullptr;
     offset=index;
   }
   auto *point=isa<PHINode>(join) ? join->getParent()->getFirstNonPHI():join->getNextNode();
-  if(!offset || point->isEHPad())return;
+  if(!offset || point->isEHPad())return nullptr;
   for(unsigned i=first;i<join->getNumOperands();++i)
     join->setOperand(i,cast<GetElementPtrInst>(join->getOperand(i))->getPointerOperand());
   IRBuilder<> builder(point);
   auto *field=builder.CreateGEP(builder.getInt8Ty(),join,offset,"kernel.cpu.field");
   join->replaceUsesWithIf(field,[&](Use &use){return use.getUser()!=field && !cpuNullTest(use);});
+  return field;
 }
 
 // Select the same original CPU instance as Linux's offset-array expression.
@@ -101,6 +103,11 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     if(auto *address=dyn_cast<IntToPtrInst>(&instruction))addresses.push_back(address);
   SmallPtrSet<Value *,16> fields;
   SmallSetVector<Instruction *,8> joins;
+  auto rememberField=[&](Value *field) {
+    fields.insert(field);
+    for(User *user:field->users())
+      if(isa<PHINode,SelectInst>(user))joins.insert(cast<Instruction>(user));
+  };
   unsigned changed=0;
   for(auto &candidate:addresses) {
     auto *address=dyn_cast_or_null<IntToPtrInst>(candidate);if(!address)continue;
@@ -144,19 +151,20 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     // The helper selects the enclosing area, not the source symbol. Preserve
     // existing null tests on that selection: adding the symbol displacement
     // to a null result would turn it into a non-null address.
-    if(field)for(Use &use:make_early_inc_range(address->uses())) {
+    if(field)for(Use &use:make_early_inc_range(address->uses()))
       if(cpuNullTest(use))use.set(selected);
-      else if(isa<PHINode,SelectInst>(use.getUser()))joins.insert(cast<Instruction>(use.getUser()));
-    }
     // Stock bpf_per_cpu_ptr remains nullable; the verifier checks every use.
     Value *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
         field ? builder.CreateAdd(x86_effects::cpuAreaDisplacement(*field->global),
             builder.getInt64(displacement-x86_effects::cpuAreaNumber(*field->global,2))) :
             builder.getInt64(displacement),"kernel.cpu.field");
-    if(field)fields.insert(replacement);
     eraseAddress(replacement);++changed;
+    if(field)rememberField(replacement);
   }
-  for(auto *join:joins)joinCpuSelections(join,fields);
+  // Revisit a downstream choice when its last incoming field is ready.
+  // Cycles cannot supply their own missing input.
+  while(!joins.empty())
+    if(auto *field=joinCpuSelections(joins.pop_back_val(),fields))rememberField(field);
   return changed;
 }
 } // namespace ebpfos::native_set

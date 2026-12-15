@@ -12,7 +12,8 @@ int main(int argc, char **argv)
  if (argc != 4) return 2;
  bool load_only = !std::strcmp(argv[3], "unchecked") || !std::strcmp(argv[3], "bounded");
  bool shifted = !std::strcmp(argv[3], "shifted") || !std::strcmp(argv[3], "extended");
- bool choice = !std::strcmp(argv[3], "choice");
+ bool nested = !std::strcmp(argv[3], "nested");
+ bool choice = nested || !std::strcmp(argv[3], "choice");
  bool checked = choice || !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed") ||
                 !std::strcmp(argv[3], "pointer");
  bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined") || checked;
@@ -70,6 +71,7 @@ int main(int argc, char **argv)
     unsigned requested = indexed ? (cpu + repeat / 2) % 8 : cpu;
     unsigned slot = shifted && !(repeat & 1) ? 7 : requested;
     if (choice && !(repeat & 1)) slot ^= 4;
+    if (nested && (repeat & 1) && (requested & 2)) slot ^= 1;
     unsigned expected = slot < 4 ? slot : ~0U;
     unsigned context[] = {indexed ? requested : repeat & 1, repeat & 1};
     bpf_test_run_opts run{};

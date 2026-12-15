@@ -35,6 +35,7 @@ def test_guest(guest_arguments):
     modes = {'defined': [], 'external': ['-DEXTERNAL_OFFSET'],
              'joined': ['-DJOINED_INDEX'], 'shifted': ['-DJOINED_INDEX', '-DSHIFTED_INDEX'],
              'integer': ['-DJOINED_INDEX', '-DINTEGER_GUARD'],
+             'nested': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNESTED_CHOICE'],
              'choice': ['-DJOINED_INDEX', '-DJOINED_POINTER'],
              'pointer': ['-DJOINED_INDEX', '-DPOINTER_GUARD'],
              'delayed': ['-DJOINED_INDEX', '-DINTEGER_GUARD', '-DDELAYED_GUARD'],
