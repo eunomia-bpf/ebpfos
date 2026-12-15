@@ -45,6 +45,14 @@ pass `--kernel-image` and set `--library` to the matching component library
 in the case configuration. Rebuild the prepared controller when updating
 the test. The second guest writes its results under `safe/`.
 
+The guest check `runtime/tests/test_address_predicates_kvm.py::test_address_predicates`
+needs only the kernel image and guest results directory. It checks two independent
+map lookups under `safe` for all four hit and miss combinations. The objects test
+whether either address is nonzero or both are zero, with separate comparisons,
+a bitwise OR before the zero test, and a mixed pointer and integer case.
+Inspect `address-predicates/run/load.csv.gz` for admission and
+`run-0.csv.gz` through `run-4.csv.gz` in the same directory for return values.
+
 For `runtime/tests/test_cli_kvm.py::test_saved_selection_hello`, supply
 `--bundle` and `--component` in the case configuration. The test rebuilds
 from the saved component row using the bundle's BTF. To run it against a
