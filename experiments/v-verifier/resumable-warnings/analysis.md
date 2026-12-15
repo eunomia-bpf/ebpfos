@@ -304,3 +304,43 @@ separate directory. The last column gives the directory to pass to
 
 Packaging and replay both read the defined functions from the rebound
 bitcode saved alongside each run. Replay needs no prepared source tree.
+
+### Can fair scheduling bring the timer start into the component?
+
+Yes. The third group links the four remaining targets with prepared
+bodies from the second group's rejection log. Three other targets are
+trace trampolines. The timer input also defines five private functions.
+Looking up warnings by input name alone found site 1724 in
+`hrtimer_start_range_ns` but missed site 1727 in `hrtimer_reprogram`.
+Run 6114 stopped at the missing location before producing that pair.
+Looking up all manifest members found both sites in the same image.
+
+Run 6120 used revision `85b7b8080e`, image `2c8f409ec852`, four virtual
+CPUs and 1024 MiB. All eight objects matched the corresponding objects
+from run 6117 byte for byte. Removing the private location or duplicating
+it under a new ordinal stopped conversion. Reversing the rows preserved
+both the requests and the converted bitcode.
+
+| Case | Members | Local calls | External calls | Warning calls after conversion | Rejected calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| fair2 | 13 | 13 | 10 | 5 | 7 |
+| fair3 | 22 | 24 | 26 | 7 | 18 |
+
+The [measurements](scheduler.csv) show why linking more bodies alone
+does not establish admission. Five rejected calls now target trace
+trampolines, one targets `generic_exec_single` and twelve come from the
+timer paths, including two calls to `__do_trace_hrtimer_start`. The
+original `fair3` had 7504 native bytes. Conversion left zero, with 2803
+instruction slots. Under PID-scoped `safe` all four originals returned
+`-EINVAL` and all four conversions returned `-EACCES`. Nothing published
+or ran. Each listing was empty.
+
+Paired runs use the depths shared by both roots. To repeat the fair
+entry alone through its third group, use the same environment as above
+and a fresh output path. For replay, `final` is the directory in
+`results/verified-scopes/85b7b8080e-fair-2c8f409ec852/raw.tar.gz`.
+
+```sh
+.venv/bin/python "$run" --fair /workspaces/store/trees/edit-loop-native "$d/final"
+.venv/bin/python "$run" --fair --report 6120 "$d/final"
+```
