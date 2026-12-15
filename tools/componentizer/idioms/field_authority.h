@@ -17,6 +17,11 @@ struct ebpfos_named_field_access {
 #ifdef __cplusplus
 extern "C" {
 #endif
+/* Resolve a slice of an embedded integer array against the loading image.
+ * The result is a request, subject to owner binding and kernel policy.
+ */
+int ebpfos_array_write_request(const struct btf *image, __u32 root, const char *path,
+	const char *function, __u32 at, __u32 size, struct ebpfos_named_field_access *out);
 int ebpfos_bind_field_authority(const struct btf *types,
 	const void *func_info, __u32 func_info_cnt, __u32 func_info_rec_size,
 	const struct ebpfos_named_field_access *writes, size_t write_count,

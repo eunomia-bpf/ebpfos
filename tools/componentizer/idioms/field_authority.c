@@ -66,3 +66,54 @@ int ebpfos_bind_field_authority(const struct btf *types,
 	*bound_count = count;
 	return 0;
 }
+
+int ebpfos_array_write_request(const struct btf *image, __u32 root, const char *path,
+	const char *function, __u32 at, __u32 size, struct ebpfos_named_field_access *out)
+{
+	const struct btf_type *type = btf__type_by_id(image, root);
+	uint64_t offset = 0;
+
+	if (!type || !btf_is_struct(type) || !size || size > 8 || (size & (size - 1)))
+		return -EINVAL;
+	for (;;) {
+		const char *dot = strchr(path, '.');
+		size_t length = dot ? (size_t)(dot - path) : strlen(path);
+		const struct btf_member *member = NULL;
+		unsigned bits = 0;
+
+		if (!length || !type || !btf_is_struct(type))
+			return -EINVAL;
+		for (unsigned i = 0; i < btf_vlen(type); ++i) {
+			const struct btf_member *m = btf_members(type) + i;
+			const char *name = btf__name_by_offset(image, m->name_off);
+
+			if (!name || strlen(name) != length || memcmp(path, name, length))
+				continue;
+			bits = btf_member_bit_offset(type, i);
+			if (member || bits % 8 || btf_member_bitfield_size(type, i))
+				return -EINVAL;
+			member = m;
+		}
+		if (!member)
+			return -ENOENT;
+		int64_t bytes = btf__resolve_size(image, member->type);
+		if (bytes <= 0 || bits / 8 + bytes > type->size)
+			return -EINVAL;
+		offset += bits / 8;
+		type = btf__type_by_id(image, btf__resolve_type(image, member->type));
+		if (!dot)
+			break;
+		path = dot + 1;
+	}
+	if (!type || !btf_is_array(type))
+		return -EINVAL;
+	const struct btf_array *array = btf_array(type);
+	const struct btf_type *elem = btf__type_by_id(image, btf__resolve_type(image, array->type));
+
+	if (!elem || !btf_is_int(elem) || !elem->size || btf_int_offset(elem) ||
+	    btf_int_bits(elem) != elem->size * 8 || at / elem->size >= array->nelems ||
+	    size > elem->size - at % elem->size || offset + at > UINT32_MAX)
+		return -EINVAL;
+	*out = (struct ebpfos_named_field_access){function, root, offset + at, size};
+	return 0;
+}

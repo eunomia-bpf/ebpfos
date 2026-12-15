@@ -132,3 +132,119 @@ def check_requests(directory, policy):
                 assert 'safe policy: write to non-allowlisted shared field' in text, detail
             # The retired type-wide grant must never account for a load.
             assert 'relies on verifier option F' not in text, detail
+
+
+@pytest.mark.guest
+def test_cubic_array_writes(request, tmp_path):
+    """Use the prepared TCP bodies in their actual subsystem slots."""
+    import json
+    import subprocess
+    from runtime.tests.fixtures.safety_policy import _fixture_includes
+
+    tree = request.config.getoption('--runtime-tree')
+    if not tree:
+        pytest.skip('provide --runtime-tree with prepared CUBIC callbacks')
+    prepared = tree / 'inputs/prepared'
+    providers = json.loads((prepared / 'source-providers.json').read_text())['units']
+    names = ('cubictcp_cwnd_event_tx_start', 'cubictcp_recalc_ssthresh', 'tcp_reno_undo_cwnd')
+    library = libbpf()
+    includes = _fixture_includes(library)
+    out = request.config.getoption('--guest-results') / 'cubic-fields'
+    out.mkdir(parents=True, exist_ok=True)
+
+    def build(*args, source=None):
+        subprocess.run(args, cwd=tmp_path, check=True, input=source, text=True)
+
+    build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCUBIC', '-fshort-wchar',
+          '-emit-llvm', '-c', ROOT/'runtime/tests/entry_bounds.bpf.c', '-o', 'slots.bc')
+    build('llvm-link-18', '--only-needed', '--internalize', 'slots.bc',
+          *(prepared/providers[name][0]/'load.bc' for name in names), '-o', 'linked.bc')
+    build('opt-18', '-passes=forceattrs,always-inline,globaldce,verify',
+          '-force-remove-attribute=noinline', *(f'-force-attribute={n}:alwaysinline' for n in names),
+          'linked.bc', '-o', 'inline.bc')
+    build(toolchain.path('bpf-codegen'), '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
+          '-stack-size-section', 'inline.bc', '-o', 'cubic.o')
+    obj = tmp_path/'cubic.o'
+    sections = {s.name: s.data for s in ELF(obj, machine=247).sections}
+    assert not sections.get('.bpf.native')
+    insns = list(struct.iter_unpack('<BBhi', sections['struct_ops']))
+    assert not any(op == 0x85 for op, *_ in insns)
+    assert sum(op in (0x62, 0x63) for op, *_ in insns) == 3
+
+    # Reuse the TCP loopback exercise and its per-program policy readback.
+    build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
+          '-o', 'fields.o')
+    build('clang++-18', '-std=c++17', '-O2', '-static', *includes, '-I'+str(ROOT),
+          '-x', 'c++', '-', '-x', 'none', 'fields.o', library, '-lelf', '-lz', '-lzstd',
+          '-o', 'loader', source=r"""
+#define main field_controls
+#include "runtime/measure/type_authority_load.cpp"
+#undef main
+#include <cassert>
+
+int main(int argc, char **argv)
+{
+    safe = true;
+    btf *types = btf__load_vmlinux_btf();
+    int root = btf__find_by_name_kind(types, "tcp_sock", BTF_KIND_STRUCT);
+    assert(root > 0);
+    object = bpf_object__open_file("/cubic.o", nullptr);
+    assert(!libbpf_get_error(object));
+    bpf_program *p;
+    bpf_object__for_each_program(p, object) {
+        checked(bpf_program__set_flags(p, BPF_F_EBPFOS_COMPONENT));
+        checked(bpf_program__set_safety_policy(p, BPF_POLICY_SAFE));
+    }
+    checked(bpf_object__prepare(object));
+    bpf_ebpfos_field_access rows[3];
+    unsigned used = 0;
+    bpf_object__for_each_program(p, object) {
+        const char *name = bpf_program__name(p);
+        bool tx = !strcmp(name, "tx_start");
+        if (!tx && strcmp(name, "threshold")) continue;
+        ebpfos_named_field_access writes[2];
+        const char *path = "inet_conn.icsk_ca_priv";
+        checked(ebpfos_array_write_request(types, root, path, name, 28, 4, writes));
+        checked(ebpfos_array_write_request(types, root, path, name, 4, 4, writes + 1));
+        __u32 count;
+        checked(ebpfos_bind_field_authority(bpf_object__btf(object), bpf_program__func_info(p),
+                bpf_program__func_info_cnt(p), sizeof(bpf_func_info), writes,
+                tx || argc > 1 ? 1 : 2, rows + used, 3 - used, &count));
+        checked(bpf_program__set_ebpfos_field_accesses(p, rows + used, count));
+        used += count;
+        checked(bpf_program__set_log_buf(p, verifier_log, sizeof(verifier_log)));
+        checked(bpf_program__set_log_level(p, 2));
+    }
+    int error = bpf_object__load(object);
+    if (error) {
+        fputs(verifier_log, stderr);
+        return -error;
+    }
+    bpf_object__for_each_program(p, object) profile(p);
+    exercise(bpf_object__find_program_by_name(object, "tx_start"));
+    bpf_object__close(object);
+    btf__free(types);
+}
+""")
+    prefix = 'tcp_sock.inet_conn.icsk_ca_priv'
+    image = request.config.getoption('--kernel-image')
+    for label, fields in [('default', ''), ('width', f'{prefix}+28/8,{prefix}+4/4'),
+                          ('exact', f'{prefix}+28/4,{prefix}+4/4')]:
+        launch = 'set -e\n/bin/busybox ip link set lo up\n'
+        cases = ['partial', 'full'] if label == 'exact' else ['full']
+        for case in cases:
+            launch += (f'rc=0; /loader {"partial" if case == "partial" else ""} '
+                       f'2>/output/{case}.log || rc=$?; echo $rc >/output/{case}.rc\n')
+        guest(tmp_path/label, out, image.resolve(), {'loader': tmp_path/'loader', 'cubic.o': obj},
+              launch, label, kernel_args=f'ebpfos_safe_writes={fields}' if fields else '',
+              memory_mib=1024, retire_staging=True)
+        for case in cases:
+            rc = int(gzip.decompress((out/label/f'{case}.rc.gz').read_bytes()))
+            log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
+            if label != 'exact' or case == 'partial':
+                assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
+            else:
+                assert rc == 0, log[-1500:]
+                with gzip.open(out/label/'connections.csv.gz', 'rt') as stream:
+                    rows = list(csv.DictReader(stream))
+                assert len(rows) == 6 and all(int(row['runs']) > 0 for row in rows)
