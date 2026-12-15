@@ -22,6 +22,7 @@ struct wrapper {
 };
 
 #ifdef CUBIC
+extern void cubictcp_cong_avoid(struct sock *, __u32, __u32);
 extern void cubictcp_init(struct sock *);
 extern void cubictcp_state(struct sock *, __u8);
 extern void cubictcp_cwnd_event_tx_start(struct sock *);
@@ -68,10 +69,10 @@ void BPF_PROG(state, struct sock *sk, __u8 next)
 	cubictcp_state(sk, next);
 }
 
-/* Keep the window fixed during the transmit-start exercise. */
 SEC("struct_ops")
-void BPF_PROG(fixed_window, struct sock *sk, __u32 ack, __u32 acked)
+void BPF_PROG(grow_window, struct sock *sk, __u32 ack, __u32 acked)
 {
+	cubictcp_cong_avoid(sk, ack, acked);
 }
 
 SEC(".struct_ops")
@@ -81,7 +82,7 @@ struct tcp_congestion_ops field_ops = {
 	.cwnd_event_tx_start = (void *)tx_start,
 	.ssthresh = (void *)threshold,
 	.undo_cwnd = (void *)undo,
-	.cong_avoid = (void *)fixed_window,
+	.cong_avoid = (void *)grow_window,
 	.name = "field_test",
 };
 #else
