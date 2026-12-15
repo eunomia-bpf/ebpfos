@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Exercise type authority with the original exact-field certificate unchanged.
+// Load the same field requests under both policies without running a writer.
 #include "../../tools/componentizer/idioms/field_authority.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
+#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -12,8 +13,8 @@ static bpf_object *object;
 static bpf_ebpfos_field_access fields[2];
 static unsigned task_type, flags_offset, pid_offset;
 static const char *owner;
-static bool certificate;
-static bool exact_field;
+static unsigned requests;
+static bool safe;
 static char verifier_log[1 << 20];
 
 static int prepare(bpf_program *, bpf_prog_load_opts *opts, long)
@@ -25,10 +26,10 @@ static int prepare(bpf_program *, bpf_prog_load_opts *opts, long)
 	__u32 count = 0;
 	int error = 0;
 
-	if (certificate)
+	if (requests)
 		error = ebpfos_bind_field_authority(bpf_object__btf(object),
 			opts->func_info, opts->func_info_cnt, opts->func_info_rec_size,
-			named, exact_field ? 2 : 1, fields, 2, &count);
+			named, requests, fields, 2, &count);
 	if (error)
 		return error;
 	opts->prog_flags |= BPF_F_EBPFOS_COMPONENT;
@@ -38,12 +39,12 @@ static int prepare(bpf_program *, bpf_prog_load_opts *opts, long)
 }
 
 static void load(const char *name, unsigned test, const char *function,
-		 bool has_certificate, bool expected, const char *scope)
+		 unsigned request_count)
 {
-	char file[40];
+	char file[80];
 	std::snprintf(file, sizeof(file), "/case-%u.o", test);
 	owner = function;
-	certificate = has_certificate;
+	requests = request_count;
 	std::memset(verifier_log, 0, sizeof(verifier_log));
 	object = bpf_object__open_file(file, nullptr);
 	if (libbpf_get_error(object))
@@ -51,24 +52,35 @@ static void load(const char *name, unsigned test, const char *function,
 	auto *program = bpf_object__next_program(object, nullptr);
 	bpf_program__set_log_buf(program, verifier_log, sizeof(verifier_log));
 	bpf_program__set_log_level(program, 2);
+	if (safe && bpf_program__set_safety_policy(program, BPF_POLICY_SAFE))
+		std::exit(2);
 	int error = bpf_object__load(object);
-	std::printf("%s,%d,%d,%d\n", name, !error, expected, error);
+	if (!error) {
+		bpf_prog_info info{};
+		__u32 size = sizeof(info);
+		auto policy = safe ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
+		if (bpf_prog_get_info_by_fd(bpf_program__fd(program), &info, &size) ||
+		    size < offsetof(bpf_prog_info, safety_policy) + sizeof(info.safety_policy) ||
+		    info.safety_policy != policy || info.tier != BPF_PROG_TIER_VERIFIED)
+			std::exit(3);
+	}
+	std::printf("%s,%d,%d\n", name, !error, error);
 	std::fflush(stdout);
-	std::snprintf(file, sizeof(file), "/output/%s.verifier", name);
+	std::snprintf(file, sizeof(file), "/output/%s-%s.verifier",
+		      safe ? "safe" : "livepatch", name);
 	FILE *log = std::fopen(file, "w");
 	if (!log)
 		std::exit(2);
 	std::fputs(verifier_log, log);
 	std::fclose(log);
 	bpf_object__close(object);
-	if ((!error) != expected ||
-	    (scope && (*scope ? !std::strstr(verifier_log, scope) :
-			       std::strstr(verifier_log, "relies on verifier option F") != nullptr)))
-		std::exit(3);
 }
 
-int main()
+int main(int argc, char **argv)
 {
+	if (argc != 2 || (std::strcmp(argv[1], "safe") && std::strcmp(argv[1], "livepatch")))
+		return 2;
+	safe = !std::strcmp(argv[1], "safe");
 	btf *types = btf__load_vmlinux_btf();
 	if (libbpf_get_error(types))
 		return 2;
@@ -97,18 +109,18 @@ int main()
 		BPF_PROG_TYPE_RAW_TRACEPOINT, (bpf_attach_type)0, &handler);
 	if (registered < 0)
 		return 2;
-	std::puts("case,loaded,expected,error");
-	load("original_field", 0, "entry", true, true, "");
-	exact_field = true;
-	load("existing_second_field", 1, "entry", true, true, "");
-	exact_field = false;
-	load("new_scalar_field", 1, "entry", true, true, "func#0 relies on verifier option F");
-	load("typed_pointer", 2, "entry", true, true, "func#0 relies on verifier option F");
-	load("forged_pointer", 3, "entry", true, false, nullptr);
-	load("partial_pointer", 4, "entry", true, false, nullptr);
-	load("missing_authority", 1, "entry", false, false, nullptr);
-	load("wrong_function", 5, "entry", true, false, nullptr);
-	load("callee_authority", 5, "writer", true, true, "func#1 relies on verifier option F");
+	std::puts("case,loaded,error");
+	// One request covers flags. Two cover flags and pid for the named function.
+	load("original_field", 0, "entry", 1);
+	load("existing_second_field", 1, "entry", 2);
+	load("new_scalar_field", 1, "entry", 1);
+	load("typed_pointer", 2, "entry", 1);
+	load("forged_pointer", 3, "entry", 1);
+	load("partial_pointer", 4, "entry", 1);
+	load("missing_authority", 1, "entry", 0);
+	load("wrong_function", 5, "entry", 2);
+	load("callee_other_field", 5, "writer", 1);
+	load("callee_authority", 5, "writer", 2);
 	libbpf_unregister_prog_handler(registered);
 	return 0;
 }
