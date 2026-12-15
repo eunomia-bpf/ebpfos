@@ -56,40 +56,56 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
   }
 }
 
-inline llvm::ICmpInst *cpuNullTest(llvm::Use &use) {
+inline bool cpuZeroComparison(llvm::Use &use) {
   using namespace llvm;
-  Use *operand=&use;
-  // A zero comparison can precede pointer canonicalization. Redirect the
-  // cast only when it preserves the whole address and has no other observer.
+  auto *cmp=dyn_cast<ICmpInst>(use.getUser());
+  if(!cmp || !cmp->isEquality())return false;
+  auto *other=dyn_cast<Constant>(cmp->getOperand(1-use.getOperandNo()));
+  return other && other->isNullValue();
+}
+
+inline bool cpuNullTest(llvm::Use &use) {
+  using namespace llvm;
+  // Redirect the entire word only if every observer tests the full
+  // address for zero. A mixed use still needs the original field.
   if(auto *word=dyn_cast<PtrToIntInst>(use.getUser())) {
     auto &layout=word->getModule()->getDataLayout();
-    if(!word->hasOneUse() || layout.isNonIntegralPointerType(use->getType()) ||
-        !word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(use->getType())))
-      return nullptr;
-    operand=&*word->use_begin();
+    return !word->use_empty() && !layout.isNonIntegralPointerType(use->getType()) &&
+        word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(use->getType())) &&
+        all_of(word->uses(),cpuZeroComparison);
   }
-  auto *cmp=dyn_cast<ICmpInst>(operand->getUser());
-  if(!cmp || !cmp->isEquality())return nullptr;
-  auto *other=dyn_cast<Constant>(cmp->getOperand(1-operand->getOperandNo()));
-  return other && other->isNullValue() ? cmp:nullptr;
+  return cpuZeroComparison(use);
 }
 
 // Adding a field displacement to an explicit null arm would change its
 // value. Only form the field for uses reached through the non-null edge.
 inline bool guardedCpuFieldUses(llvm::Instruction *join) {
   using namespace llvm;
-  DominatorTree dom(*join->getFunction());
-  for(Use &use:join->uses()) {
-    auto *cmp=cpuNullTest(use);if(!cmp)continue;
+  SmallVector<BasicBlockEdge,4> nonnull;
+  auto collect=[&](User *test) {
+    auto *cmp=cast<ICmpInst>(test);
     for(User *user:cmp->users()) {
       auto *branch=dyn_cast<BranchInst>(user);
       if(!branch || !branch->isConditional() || branch->getCondition()!=cmp)continue;
-      BasicBlockEdge edge(branch->getParent(),branch->getSuccessor(cmp->getPredicate()==ICmpInst::ICMP_EQ));
-      if(all_of(join->uses(),[&](Use &u){return cpuNullTest(u) || dom.dominates(edge,u);}))
-        return true;
+      auto *target=branch->getSuccessor(cmp->getPredicate()==ICmpInst::ICMP_EQ);
+      nonnull.emplace_back(branch->getParent(),target);
     }
+  };
+  for(Use &use:join->uses()) {
+    if(!cpuNullTest(use))continue;
+    if(auto *word=dyn_cast<PtrToIntInst>(use.getUser())) {
+      for(User *test:word->users())collect(test);
+    } else collect(use.getUser());
   }
-  return false;
+  if(nonnull.empty())return false;
+  // Independent branches can guard different reads of the same choice.
+  // Every field use still needs a dominating non-null edge of its own.
+  DominatorTree dom(*join->getFunction());
+  return all_of(join->uses(),[&](Use &use) {
+    return cpuNullTest(use) || any_of(nonnull,[&](const BasicBlockEdge &edge) {
+      return dom.dominates(edge,use);
+    });
+  });
 }
 
 // Factor a common displacement from bound selections, keeping each
