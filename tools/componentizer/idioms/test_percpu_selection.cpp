@@ -250,8 +250,10 @@ int main(int argc,char **argv) {
   // A choice may test the area only if both inputs select the same
   // coordinate. An unrelated address or a different field stays intact.
   // A null alternative may only contribute to a guarded field access.
-  for(unsigned mode=0;mode<6;++mode) {
-    bool nullArm=mode>=4,observeNull=mode==5;
+  // A full address word may carry the test. A truncated, observed or
+  // nonzero comparison must keep the original field pointer.
+  for(unsigned mode=0;mode<10;++mode) {
+    bool nullArm=mode>=4,observeNull=mode==5 || mode==8;
     auto *f=Function::Create(FunctionType::get(wide,{word,word},false),
         GlobalValue::ExternalLinkage,"choice",module);
     IRBuilder<> b(BasicBlock::Create(context,"entry",f));
@@ -268,10 +270,17 @@ int main(int argc,char **argv) {
     // A second choice alone does not imply a null check.
     auto *test=cast<ICmpInst>(nullArm ? b.CreateIsNull(choice) :
         mode==3 ? b.CreateICmpNE(choice,counter):b.CreateIsNotNull(choice));
+    Value *bits=nullptr;
+    if(mode>=6) {
+      test->eraseFromParent();
+      bits=b.CreatePtrToInt(choice,mode==7 ? word:wide);
+      auto *constant=ConstantInt::get(bits->getType(),mode==9 ? 1:0);
+      test=cast<ICmpInst>(b.CreateICmpEQ(constant,bits));
+    }
     auto *yes=BasicBlock::Create(context,"yes",f),*no=BasicBlock::Create(context,"no",f);
     b.CreateCondBr(test,nullArm ? no:yes,nullArm ? yes:no);
     b.SetInsertPoint(no);
-    b.CreateRet(observeNull ? b.CreatePtrToInt(choice,wide):b.getInt64(0));
+    b.CreateRet(mode==8 ? bits:observeNull ? b.CreatePtrToInt(choice,wide):b.getInt64(0));
     b.SetInsertPoint(yes);
     auto *used=mode==3 ? b.CreateSelect(b.CreateIsNull(f->getArg(1)),choice,counter):choice;
     auto *load=b.CreateLoad(b.getInt8Ty(),used);
@@ -279,8 +288,9 @@ int main(int argc,char **argv) {
     expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==(mode==2 || nullArm ? 1:2));
     auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
     if(mode==3)base=cast<SelectInst>(base)->getTrueValue();
-    bool factored=mode==0 || (nullArm && !observeNull);
-    expect(base==test->getOperand(0) && displacement==(factored ? 16:0));
+    bool factored=mode==0 || mode==4 || mode==6;
+    expect(base==(bits ? cast<PtrToIntInst>(bits)->getPointerOperand():test->getOperand(0)));
+    expect(displacement==(factored ? 16:0));
     auto *select=cast<SelectInst>(base);
     expect(isa<CallInst>(select->getTrueValue())==factored);
     if(nullArm)expect(isa<ConstantPointerNull>(select->getFalseValue()));
