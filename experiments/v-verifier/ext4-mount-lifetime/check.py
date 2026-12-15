@@ -34,8 +34,8 @@ def mounts(trace):
 
     reuse = 0
     tasks = []
-    for attempt in ("bad_magic", "bad_option", "ok"):
-        pid, first = take("resize", size=4096)
+    for attempt in ("bad_magic", "short", "bad_option", "ok"):
+        pid, first = take("resize", size=2048 if attempt == "short" else 4096)
         sb = first["sb"]
         take("start", pid, sb=sb)
         take("resize", pid, sb=sb, size=1024)
@@ -50,8 +50,15 @@ def mounts(trace):
         take("resize", pid, sb=sb, size=4096)
         _, second = take("got", pid)
         sbi = initial["sbi"]
+        assert sbi
+        take("retry", pid, sbi=sbi, es=initial["es"], bh=second["bh"])
+        if attempt == "short":
+            # A block beyond the end of this device gives ERR_PTR(-ENOMEM).
+            assert second["bh"] == (1 << 64) - 12
+            take("finish", pid, rc=-12)
+            continue
         _, reload = take("reload", pid, bh=second["bh"], sbi=sbi)
-        assert sbi and reload["es"] == reload["data"] + 1024
+        assert reload["es"] == reload["data"] + 1024
         reuse += reload["es"] == initial["es"] and read["bh"] != second["bh"]
         tasks.append(pid)
         _, result = take("result", pid)
@@ -94,6 +101,8 @@ def check(out):
     assert program["id"] == member["program_id"] > 0 and program["entry"] > 0
     assert json.loads(read("before.list")) == json.loads(read("after.list")) == []
     assert read("kernel.log").count("can't mount with commit=, fs mounted w/o journal") == 3
+    assert int(read("sectors")) == 4
+    assert read("kernel.log").count("Can't read superblock on 2nd try") == 3
     profile = read("profile").splitlines()
     assert profile
     for row in profile:

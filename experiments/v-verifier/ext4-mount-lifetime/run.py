@@ -20,7 +20,8 @@ def check_sites(vmlinux):
     bodies = {}
     addresses = {}
     for _, name, index, addr, size in kernel.functions():
-        if name in {"ext4_fill_super", "ext4_put_super", "__brelse", "ext4_has_journal_option"}:
+        if name in {"ext4_fill_super", "ext4_put_super", "__brelse", "ext4_has_journal_option",
+                    "__ext4_sb_bread_gfp"}:
             section = kernel.sections[index]
             pos = addr - section.header[3]
             assert name not in bodies
@@ -33,15 +34,19 @@ def check_sites(vmlinux):
     assert fill[0x3a2:0x3ae] == bytes.fromhex("498b4d28 4a8d0421 49894668")
     assert fill[0x9b8:0x9c4] == bytes.fromhex("498b4528 488d0c30 49894e68")
     assert put[0x2ef:0x2fa] == bytes.fromhex("49c786 58030000 00000000")
-    offset = int.from_bytes(fill[0x1118:0x111c], "little", signed=True)
-    assert fill[0x1117] == 0xe8
-    assert addresses["ext4_fill_super"] + 0x111c + offset == addresses["ext4_has_journal_option"]
-    for name, pos in (("ext4_fill_super", 0x430), ("ext4_fill_super", 0x927),
-                      ("ext4_fill_super", 0x7f1), ("ext4_put_super", 0x2ea)):
+    # Capture the second return before checking for an error or storing s_es.
+    assert fill[0x989:0x98c] == bytes.fromhex("4989c5")
+    assert fill[0x993:0x999] == bytes.fromhex("483d00f0ffff")
+    for name, pos, target in (("ext4_fill_super", 0x984, "__ext4_sb_bread_gfp"),
+                              ("ext4_fill_super", 0x1117, "ext4_has_journal_option"),
+                              ("ext4_fill_super", 0x430, "__brelse"),
+                              ("ext4_fill_super", 0x927, "__brelse"),
+                              ("ext4_fill_super", 0x7f1, "__brelse"),
+                              ("ext4_put_super", 0x2ea, "__brelse")):
         call = bodies[name][pos:pos + 5]
         assert call[0] == 0xe8
         disp = int.from_bytes(call[1:], "little", signed=True)
-        assert addresses[name] + pos + 5 + disp == addresses["__brelse"]
+        assert addresses[name] + pos + 5 + disp == addresses[target]
 
     notes, = (section.data for section in kernel.sections if section.name == ".notes")
     assert notes and b"GNU\0" in notes
