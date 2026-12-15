@@ -172,6 +172,23 @@ from the fetched instructions and proves every loaded byte readable.
 `Carries.unique` proves that the same context and instruction addresses
 determine a unique register and value.
 
+A callback used by several operations tables must work for every
+registration. `sharedWindow` intersects their byte ranges relative to
+the argument. For example, two twenty-byte objects with member offsets
+eight and four give ranges [−8, 12) and [−4, 16). Their common range
+is [−4, 12). Taking the smaller object size alone would miss both
+limits. An empty list or an unresolved registration yields no range.
+
+`shared_path_iff` proves that checking the instruction shape once,
+matching each context slot and checking the common range agrees with
+checking the path separately at every entry of a nonempty list.
+`shared_read` applies the result to the register carried by the fetched
+code at any listed entry. When registrations change, `reuse_iff` shows
+that all previous byte bounds remain valid exactly when the new range
+contains the first and last bytes of the old range. The argument slot
+still needs its own check. These guarantees require a complete list of
+registrations from the resident subsystem.
+
 These results assume correct resident layouts, context words and entry
 binding. The subsystem must supply a live readable object and pass the
 address of the specified member. Other instruction sequences still

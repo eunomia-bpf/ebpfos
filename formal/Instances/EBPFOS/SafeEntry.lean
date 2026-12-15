@@ -250,17 +250,165 @@ local instance (op : Instruction) : Decidable (Encodable op) := by
   unfold Encodable
   infer_instance
 
+/-- A half-open interval of byte offsets from a callback argument.
+The enclosing base can differ between registrations of one function. -/
+structure Window where
+  lo : Int
+  hi : Int
+
+def View.window (v : View) : Window :=
+  ⟨-(v.offset : Int), (v.size : Int) - v.offset⟩
+
+def Window.intersect (a b : Window) : Window :=
+  ⟨max a.lo b.lo, min a.hi b.hi⟩
+
+def Window.accepts (w : Window) (r : Range) (op : Instruction) : Bool :=
+  (loadWidth op.opcode).any fun (bytes : Nat) =>
+    decide (r.lo ≤ r.hi ∧ w.lo ≤ r.lo + op.offset ∧ r.hi + op.offset + bytes ≤ w.hi)
+
+private theorem one_window {v : View} (found : kernel.resolve entry = some v) :
+    v.window.accepts r insn = check kernel entry r insn := by
+  cases h : loadWidth insn.opcode with
+  | none => simp [Window.accepts, check, found, h]
+  | some n =>
+    rw [Bool.eq_iff_iff]
+    simp only [Window.accepts, View.window, check, found, h, fits, Range.rebase,
+      Option.any_some, decide_eq_true_eq]
+    omega
+
+theorem Window.intersect_accepts (a b : Window) :
+    (a.intersect b).accepts r insn = (a.accepts r insn && b.accepts r insn) := by
+  cases h : loadWidth insn.opcode with
+  | none => simp [accepts, h]
+  | some n =>
+    rw [Bool.eq_iff_iff]
+    simp only [accepts, h, Option.any_some, intersect, Bool.and_eq_true, decide_eq_true_eq]
+    omega
+
+/-- The resident registration set must be complete. Both an empty set
+and an unresolved registration fail closed. -/
+def sharedWindow (kernel : Resident) : List Entry → Option Window
+  | [] => none
+  | e :: rest => do
+    let view ← kernel.resolve e
+    if rest.isEmpty then return view.window
+    return view.window.intersect (← sharedWindow kernel rest)
+
+variable {entries : List Entry}
+
+theorem shared_iff :
+    (sharedWindow kernel entries).any (fun w => w.accepts r insn) = true ↔
+      entries ≠ [] ∧ ∀ e ∈ entries, check kernel e r insn = true := by
+  induction entries with
+  | nil => simp [sharedWindow]
+  | cons e rest ih =>
+    cases h : kernel.resolve e with
+    | none => simp [sharedWindow, h, check]
+    | some v =>
+      cases rest with
+      | nil => simp [sharedWindow, h, one_window h]
+      | cons a tail =>
+        have sub : (sharedWindow kernel (a :: tail)).any (fun w => w.accepts r insn) = true ↔
+            ∀ x ∈ a :: tail, check kernel x r insn = true := by simpa using ih
+        rw [List.forall_mem_cons, ← sub, sharedWindow]
+        cases rest : sharedWindow kernel (a :: tail) <;>
+          simp [h, rest, Window.intersect_accepts, one_window h]
+
+private def byteLoad : Instruction := ⟨0x71, 0, 1, 0, 0⟩
+
+private theorem byte_at (w : Window) (i : Int) :
+    w.accepts ⟨i, i⟩ byteLoad = true ↔ w.lo ≤ i ∧ i < w.hi := by
+  simp [Window.accepts, byteLoad, loadWidth]
+  omega
+
+/-- Even an intersection of different enclosing objects contains
+the first byte of the argument. -/
+theorem argument_byte {w : Window} (ok : sharedWindow kernel entries = some w) :
+    w.lo ≤ 0 ∧ 0 < w.hi := by
+  rw [← byte_at]
+  have resolved : entries ≠ [] ∧ ∀ e ∈ entries, ∃ v, kernel.resolve e = some v := by
+    induction entries generalizing w with
+    | nil => simp [sharedWindow] at ok
+    | cons e rest ih =>
+      rw [sharedWindow] at ok
+      cases h : kernel.resolve e with
+      | none => simp [h] at ok
+      | some v =>
+        refine ⟨List.cons_ne_nil _ _, ?_⟩
+        rw [List.forall_mem_cons]
+        refine ⟨⟨v, h⟩, ?_⟩
+        cases rest with
+        | nil => simp
+        | cons a tail =>
+          cases sub : sharedWindow kernel (a :: tail) with
+          | none => simp [h, sub] at ok
+          | some t => exact (ih sub).2
+  have all : (sharedWindow kernel entries).any
+      (fun t => t.accepts ⟨0, 0⟩ byteLoad) = true := by
+    refine shared_iff.mpr ⟨resolved.1, ?_⟩
+    intro e mem
+    obtain ⟨⟨bias, size⟩, found⟩ := resolved.2 e mem
+    obtain ⟨_, _, _, _, positive, contained, _⟩ := member_layout found
+    rw [← one_window found, byte_at]
+    simp only [View.window]
+    omega
+  simpa [ok] using all
+
+/-- A new registration set preserves all previous byte bounds exactly
+when it still admits the first and last bytes of the old window.
+Context slot agreement is checked separately by checkSharedPath. -/
+theorem reuse_iff {old new : Window} (ok : sharedWindow kernel entries = some old) :
+    (∀ (range : Range) (op : Instruction), old.accepts range op = true →
+      new.accepts range op = true) ↔ new.lo ≤ old.lo ∧ old.hi ≤ new.hi := by
+  constructor
+  · intro preserve
+    obtain ⟨low, high⟩ := argument_byte ok
+    have first := (byte_at new old.lo).mp
+      (preserve _ _ ((byte_at old old.lo).mpr (by omega)))
+    have last := (byte_at new (old.hi - 1)).mp
+      (preserve _ _ ((byte_at old (old.hi - 1)).mpr (by omega)))
+    omega
+  · intro covers range op valid
+    cases h : loadWidth op.opcode with
+    | none => simp [Window.accepts, h] at valid
+    | some n =>
+      simp only [Window.accepts, h, Option.any_some, decide_eq_true_eq] at valid ⊢
+      omega
+
 /-- Reject unencodable fields, including immediates that would truncate
 when written to the eight-byte instruction image. -/
-def checkPath (kernel : Resident) (entry : Entry)
+private def pathShape
     (arg : Instruction) (adds : Program) (read : Instruction) : Bool :=
   let reg := arg.destination
-  let d := displacement adds
   (arg :: (adds ++ [read])).all (fun op => decide (Encodable op)) &&
-  decide (arg = ⟨0x79, reg, 1, 8 * (entry.argument : Int), 0⟩ ∧ reg < 10) &&
+  decide (arg = ⟨0x79, reg, 1, arg.offset, 0⟩ ∧ reg < 10) &&
   adds.all (fun op => decide (op = ⟨0x07, reg, 0, 0, op.immediate⟩)) &&
-  decide (read.source = reg ∧ read.destination < 10 ∧ read.immediate = 0) &&
-  check kernel entry ⟨d, d⟩ read
+  decide (read.source = reg ∧ read.destination < 10 ∧ read.immediate = 0)
+
+def checkPath (kernel : Resident) (entry : Entry)
+    (arg : Instruction) (adds : Program) (read : Instruction) : Bool :=
+  pathShape arg adds read && decide (arg.offset = 8 * (entry.argument : Int)) &&
+  check kernel entry ⟨displacement adds, displacement adds⟩ read
+
+/-- Check the instruction sequence once. Every registration must
+identify the same argument slot in the context load. -/
+def checkSharedPath (kernel : Resident) (entries : List Entry)
+    (arg : Instruction) (adds : Program) (read : Instruction) : Bool :=
+  pathShape arg adds read &&
+  entries.all (fun e => decide (arg.offset = 8 * (e.argument : Int))) &&
+  (sharedWindow kernel entries).any fun w =>
+    w.accepts ⟨displacement adds, displacement adds⟩ read
+
+theorem shared_path_iff {arg read : Instruction} {adds : Program} :
+    checkSharedPath kernel entries arg adds read = true ↔
+      entries ≠ [] ∧ ∀ e ∈ entries, checkPath kernel e arg adds read = true := by
+  simp only [checkSharedPath, Bool.and_eq_true, shared_iff, List.all_eq_true, checkPath]
+  constructor
+  · rintro ⟨⟨shape, slots⟩, nonempty, bounds⟩
+    exact ⟨nonempty, fun e mem => ⟨⟨shape, slots e mem⟩, bounds e mem⟩⟩
+  · rintro ⟨nonempty, all⟩
+    obtain ⟨e, mem⟩ := List.exists_mem_of_ne_nil entries nonempty
+    exact ⟨⟨(all e mem).1.1, fun x hx => (all x hx).1.2⟩, nonempty, fun x hx => (all x hx).2⟩
 
 /-- Register provenance from actual instruction fetches. The context
 contract supplies the words indexed by argument number. -/
@@ -344,8 +492,9 @@ theorem path_read {code : Bytes.Memory} {args : Nat → Word} {pc : Nat}
     op = read ∧ Carries code args pc atLoad op.source value ∧
     ∃ bytes, loadWidth op.opcode = some bytes ∧
       ∀ i, i < bytes → readable ((value + BitVec.ofInt 64 op.offset).toNat + i) := by
-  simp only [checkPath, Bool.and_eq_true, decide_eq_true_eq] at ok
-  obtain ⟨⟨⟨⟨all, first, _⟩, shape⟩, source, _, _⟩, bounds⟩ := ok
+  simp only [checkPath, pathShape, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨⟨⟨⟨all, first, _⟩, shape⟩, source, _, _⟩, slot⟩, bounds⟩ := ok
+  rw [slot] at first
   have valid : ∀ op ∈ arg :: (adds ++ [read]), Encodable op := by
     simpa only [List.all_eq_true, decide_eq_true_eq] using all
   have head := fetched_instruction code pc arg (valid arg (by simp))
@@ -366,6 +515,25 @@ theorem path_read {code : Bytes.Memory} {args : Nat → Word} {pc : Nat}
       (by rw [fetched]; exact bounds) extent (by rw [fetched, widthEq]) live owned
       (by rw [binding, BitVec.add_assoc, BitVec.ofInt_add, BitVec.ofInt_natCast])
       (Int.le_refl _) (Int.le_refl _)
+
+/-- A fetched path can be used at any listed registration. The value
+in its source register is fixed by the actual context and code image. -/
+theorem shared_read {code : Bytes.Memory} {args : Nat → Word} {pc : Nat}
+    {arg read : Instruction} {adds : Program} {readable : Nat → Prop} {value : Word}
+    (image : Image code pc (arg :: (adds ++ [read])))
+    (ok : checkSharedPath kernel entries arg adds read = true) (mem : entry ∈ entries)
+    (extent : kernel.resolve entry = some ⟨bias, size⟩)
+    (binding : args entry.argument = base + BitVec.ofNat 64 bias)
+    (live : base.toNat + size ≤ 2^64)
+    (owned : ∀ j, j < size → readable (base.toNat + j))
+    (carried : Carries code args pc (pc + 8 + 8 * adds.length) read.source value) :
+    ∃ bytes, loadWidth read.opcode = some bytes ∧
+      ∀ i, i < bytes → readable ((value + BitVec.ofInt 64 read.offset).toNat + i) := by
+  have single := (shared_path_iff.mp ok).2 entry mem
+  obtain ⟨fetched, actual, bytes⟩ := path_read image single extent binding live owned
+  rw [fetched] at actual bytes
+  rw [(carried.unique actual).2]
+  exact bytes
 
 section
 
@@ -405,6 +573,21 @@ example : checkPath (embedded 8) callback sample [back] first = true ∧
 example : checkPath (embedded 8) callback sample [advance] first = true ∧
     checkPath (embedded 8) callback sample [] {first with offset := 12} = false ∧
     checkPath (embedded 9) callback sample [] first = false := by decide
+
+-- The first slot admits [-8, 12), the second [-4, 16).
+-- Each slot rules out a different end of the combined span.
+private def other : Entry := {callback with member := 3}
+private def paired : Resident :=
+  {embedded 8 with promote := fun e _ => some ⟨1, if e = callback then 8 else 4⟩}
+
+example : checkSharedPath paired [callback, other] sample [] previous = true ∧
+    checkSharedPath paired [other, callback] sample [advance] first = true ∧
+    checkPath paired callback sample [back] first = true ∧
+    checkSharedPath paired [callback, other] sample [back] first = false ∧
+    checkPath paired other sample [] {first with offset := 12} = true ∧
+    checkSharedPath paired [callback, other] sample [] {first with offset := 12} = false ∧
+    checkSharedPath paired [callback, {other with argument := 0}] sample [] first = false ∧
+    checkSharedPath paired [] sample [] first = false := by decide
 
 end
 

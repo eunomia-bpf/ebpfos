@@ -22,6 +22,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    For callback downcasts, the [entry proof](../../formal/Instances/EBPFOS/SafeEntry.lean)
    requires a resident binding for the table, slot, argument and member
    offset. The component cannot enlarge the object by changing the load.
+   For one callback registered at several slots, `shared_path_iff` proves
+   that intersecting the relative byte ranges and matching each argument
+   slot is equivalent to checking every registration. The resident
+   subsystem must supply the complete, nonempty set of entries.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel
