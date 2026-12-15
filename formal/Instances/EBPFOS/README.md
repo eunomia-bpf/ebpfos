@@ -173,6 +173,21 @@ an admitted call and proves the address is nonzero without wrapping.
 declared range and proves that its instruction preserves memory. The
 result carries no write grant.
 
+`ReadOnly.Nullable.checkResults` uses the same return sites and source
+chains for null-only and nullable typed results. Every alternative must
+produce a known zero or the base of a permanent object of the declared
+core type. Equal address bits in an ordinary scalar do not establish
+object identity. A wrapper can forward a null-only result as nullable.
+It cannot narrow a nullable declaration to null-only or change the type.
+
+`Nullable.origin` proves that a finite chain starting in a verified
+member retains zero displacement and uses verified providers under call
+admission. After a nonzero address check, `Nullable.guarded` identifies
+the permanent base. Its read-only buffer projection cannot meet a write
+demand or carry a shared field grant. Pointer prototype checks, unique
+core type resolution, actual storage lifetime and readable field bounds
+remain independent obligations.
+
 `ReadOnly.Relative.validate` checks a result declared relative to a pointer
 argument. It requires a single declaration with an in-range argument
 index. Both arms of a branch must return that argument at the declared

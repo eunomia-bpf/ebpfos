@@ -1,4 +1,4 @@
-import Instances.EBPFOS.SafeCalls
+import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.FieldReader
 
 /-! Read-only byte results for local functions. The analysis supplies the
@@ -65,10 +65,12 @@ inductive Source where
   | root (slot offset : Nat)
   | via (callPC offset : Nat)
 
-structure Facts where
-  storage : Nat → Option Storage
-  claims : Nat → List Span
+structure ResultFacts (Claim Value : Type) where
+  storage : Nat → Option Value
+  claims : Nat → List Claim
   sources : Nat → List Source
+
+abbrev Facts := ResultFacts Span Storage
 
 /-- This proof discharges results using local bodies. A permission to
 call a resident function does not certify its return storage. -/
@@ -88,18 +90,23 @@ def accepts (p : Program) (facts : Facts) (owner : Nat) (view : Span) : Source �
 /-- A missing declaration is allowed only outside the result discipline.
 Each annotated return needs at least one origin, and every alternative
 must justify the same declaration. -/
-def checkResults (p : Program) (facts : Facts) : Bool :=
+private def checkExits {α β : Type} (p : Program) (facts : ResultFacts α β)
+    (decode : List α → Option α) (accept : Nat → α → Source → Bool) : Bool :=
   p.nodes.zipIdx.all fun (n, pc) =>
     match n.action, facts.claims n.owner with
-    | .ret, tags@(_ :: _) => (summary tags).any fun view =>
+    | .ret, tags@(_ :: _) => (decode tags).any fun view =>
       localBody p n.owner && (!(facts.sources pc).isEmpty &&
-        (facts.sources pc).all (accepts p facts n.owner view))
+        (facts.sources pc).all (accept n.owner view))
     | _, _ => true
+
+def checkResults (p : Program) (facts : Facts) : Bool :=
+  checkExits p facts summary (accepts p facts)
 
 /-- Finite return provenance, independent of claims and storage checks.
 The list records the successive callees, starting with the first
 forwarded call and ending at the function that supplies storage. -/
-inductive Returns (p : Program) (facts : Facts) : Nat → Nat → Nat → List Nat → Prop where
+inductive Returns {α β : Type} (p : Program) (facts : ResultFacts α β) :
+    Nat → Nat → Nat → List Nat → Prop where
   | root {pc n slot off} (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
       (source : Source.root slot off ∈ facts.sources pc) :
       Returns p facts n.owner slot off []
@@ -112,19 +119,28 @@ inductive Returns (p : Program) (facts : Facts) : Nat → Nat → Nat → List N
 
 variable {p : Program} {facts : Facts} {owner slot off : Nat} {view : Span} {providers : List Nat}
 
-private theorem checked_exit (ok : checkResults p facts = true)
+private theorem exit_source {α β : Type} {inputs : ResultFacts α β}
+    {decode : List α → Option α} {accept : Nat → α → Source → Bool} {result : α}
+    (empty : decode [] = none) (ok : checkExits p inputs decode accept = true)
     {pc : Nat} {n : Node} {src : Source} (atPC : p.nodes[pc]? = some n)
-    (ret : n.action = .ret) (source : src ∈ facts.sources pc)
-    (claim : summary (facts.claims n.owner) = some view) :
-    localBody p n.owner = true ∧ accepts p facts n.owner view src = true := by
+    (ret : n.action = .ret) (source : src ∈ inputs.sources pc)
+    (claim : decode (inputs.claims n.owner) = some result) :
+    localBody p n.owner = true ∧ accept n.owner result src = true := by
   have member : (n, pc) ∈ p.nodes.zipIdx := List.mem_zipIdx_iff_getElem?.mpr atPC
   have valid := List.all_eq_true.mp ok _ member
-  cases tags : facts.claims n.owner with
-  | nil => simp [tags, summary] at claim
+  cases tags : inputs.claims n.owner with
+  | nil => simp [tags, empty] at claim
   | cons h t =>
     rw [tags] at claim
     simp [ret, tags, claim] at valid
     exact ⟨valid.1, valid.2.2 src source⟩
+
+private theorem checked_exit (ok : checkResults p facts = true)
+    {pc : Nat} {n : Node} {src : Source} (atPC : p.nodes[pc]? = some n)
+    (ret : n.action = .ret) (source : src ∈ facts.sources pc)
+    (claim : summary (facts.claims n.owner) = some view) :
+    localBody p n.owner = true ∧ accepts p facts n.owner view src = true :=
+  exit_source rfl ok atPC ret source claim
 
 private theorem local_verified {b : Boundary} {site target : Nat} {f : ContextTyping.Function}
     (body : localBody p target = true) (fn : p.functions[target]? = some f)
@@ -280,6 +296,120 @@ theorem load_frame {readable : Nat → Prop} {a : Storage} {field : Nat}
   have step := FieldReader.instruction_refines certificate valid view.size extent inside actual
   rw [argument]
   exact ⟨step.2.1, FieldReader.access_readable read⟩
+
+namespace Nullable
+
+/-- A core type index is resolved against the resident table. Only
+a unique declaration on a pointer prototype can supply a summary. -/
+inductive Claim where
+  | nullOnly
+  | core (id : Nat)
+  deriving DecidableEq
+
+def decode : List Claim → Option Claim
+  | [.nullOnly] => some .nullOnly
+  | [.core (id + 1)] => some (.core (id + 1))
+  | _ => none
+
+/-- The producer supplies the value independently of its declaration.
+A scalar must be exactly zero. Only the base of a permanent core
+object can justify the nonnull arm. -/
+inductive Value where
+  | scalar (bits : BitVec 64)
+  | object (id : Nat) (base : BitVec 64) (permanent : Bool)
+  deriving DecidableEq
+
+def Value.address : Value → BitVec 64
+  | .scalar bits => bits
+  | .object _ base _ => base
+
+def Supports (c : Claim) : Value → Prop
+  | .scalar bits => bits = 0
+  | .object id base permanent => c = .core id ∧ base ≠ 0 ∧ permanent = true
+
+instance (c : Claim) (v : Value) : Decidable (Supports c v) := by
+  cases v <;> unfold Supports <;> infer_instance
+
+abbrev Inputs := ResultFacts Claim Value
+
+def accepts (p : Program) (inputs : Inputs) (owner : Nat) (c : Claim) : Source → Bool
+  | .root slot off => off == 0 && (inputs.storage slot).any fun v => decide (Supports c v)
+  | .via pc off =>
+    off == 0 && (p.nodes[pc]?).any fun n => n.owner == owner &&
+      match n.action with
+      | .call target _ => localBody p target &&
+        (decode (inputs.claims target)).any fun sub => decide (sub = .nullOnly ∨ sub = c)
+      | _ => false
+
+def checkResults (p : Program) (inputs : Inputs) : Bool :=
+  checkExits p inputs decode (accepts p inputs)
+
+variable {inputs : Inputs} {c : Claim} {b : Boundary}
+
+/-- No wrapper may change a nonnull type, add an interior displacement
+or turn a callee that may return a pointer into a constant null. -/
+theorem origin (ok : checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (claim : decode (inputs.claims owner) = some c)
+    (safe : Admitted p b) (verified : b.member owner = some .verified) :
+    off = 0 ∧ (∀ id ∈ providers, b.member id = some .verified) ∧
+      ∃ v, inputs.storage slot = some v ∧ Supports c v := by
+  induction result generalizing c with
+  | @root pc n slot off atPC ret source =>
+    have hit := (exit_source rfl ok atPC ret source claim).2
+    cases row : inputs.storage slot with
+    | none => simp [accepts, row] at hit
+    | some v =>
+      simp [accepts, row] at hit
+      exact ⟨hit.1, by simp, v, rfl, hit.2⟩
+  | @via pc n site call target resume slot start off rest atPC ret source atCall action _ ih =>
+    have hit := (exit_source rfl ok atPC ret source claim).2
+    cases tag : decode (inputs.claims target) with
+    | none => simp [accepts, atCall, action, tag] at hit
+    | some sub =>
+      simp [accepts, atCall, action, tag] at hit
+      obtain ⟨zero, same, body, refines⟩ := hit
+      have tier : b.member target = some .verified := by
+        cases fn : p.functions[target]? with
+        | none => simp [localBody, fn] at body
+        | some f => exact local_verified body fn (safe atCall (same.symm ▸ verified) action fn)
+      obtain ⟨base, chain, v, row, value⟩ := ih tag tier
+      refine ⟨by simp [base, zero], List.forall_mem_cons.mpr ⟨tier, chain⟩, v, row, ?_⟩
+      rcases refines with rfl | rfl
+      · cases v <;> simp_all only [Supports, reduceCtorEq, false_and]
+      · exact value
+
+/-- After a null test the exact object is known. Projecting it to a
+read-only buffer cannot meet a writer's demand or grant a shared store.
+The extent of any readable scalar region still needs independent proof. -/
+theorem guarded {v : Value} (ok : checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (claim : decode (inputs.claims owner) = some c)
+    (safe : Admitted p b) (verified : b.member owner = some .verified)
+    (row : inputs.storage slot = some v) (nonnull : v.address ≠ 0) :
+    off = 0 ∧ ∃ id base, c = .core id ∧ v = .object id base true ∧ base ≠ 0 ∧
+      ∀ size, let arg : B3.Buffer := ⟨base, size, false, none⟩
+        (∀ count d, B3.Meets arg count d → d.write = false) ∧
+        ∀ grants requests writer d field,
+          B3.writeAllowed grants requests writer arg d field = false := by
+  obtain ⟨zero, _, actual, storage, value⟩ := origin ok result claim safe verified
+  have same := Option.some.inj (storage.symm.trans row)
+  subst actual
+  cases v with
+  | scalar bits =>
+    have eq : bits = 0 := value
+    exact False.elim (nonnull eq)
+  | object id base permanent =>
+    obtain ⟨ty, pos, stable⟩ := value
+    refine ⟨zero, id, base, ty, by rw [stable], pos, ?_⟩
+    intro size
+    refine ⟨?_, by intros; rfl⟩
+    intro count d meets
+    cases write : d.write with
+    | false => rfl
+    | true => exact (Bool.noConfusion (meets.2.2.2.2.2 write))
+
+end Nullable
 
 namespace Relative
 
@@ -609,6 +739,36 @@ example : checkResults program (fixture (.array true false true) word) = false :
 example : checkResults program (fixture (.array true true false) word) = false := by decide
 example : checkResults program (fixture array (word ++ word)) = false := by decide
 example : summary [⟨0, false⟩] = none ∧ summary [⟨2^29, false⟩] = none := by decide
+
+/- A wrapper forwards a choice between zero and a permanent object.
+A matching null arm cannot compensate for an invalid second arm. -/
+private def typedInputs (other : Nullable.Value) (outer : List Nullable.Claim)
+    (shift : Nat := 0) : Nullable.Inputs :=
+  ⟨fun slot => [Nullable.Value.scalar 0, other][slot]?,
+   fun id => if id = 0 then outer else [.core 7],
+   fun pc => if pc = 1 then [.via 0 shift] else [.root 0 0, .root 1 0]⟩
+
+private def symbol : Nullable.Value := .object 7 4096 true
+
+example : Nullable.checkResults program (typedInputs symbol [.core 7]) = true ∧
+    Nullable.checkResults program (typedInputs symbol [.core 7] 4) = false ∧
+    Nullable.checkResults program (typedInputs symbol [.core 8]) = false ∧
+    Nullable.checkResults program (typedInputs symbol [.nullOnly]) = false ∧
+    Nullable.checkResults program (typedInputs symbol [.core 7, .nullOnly]) = false ∧
+    Nullable.checkResults external (typedInputs symbol [.core 7]) = false := by decide
+
+example : Nullable.checkResults program (typedInputs (.scalar 4096) [.core 7]) = false ∧
+    Nullable.checkResults program (typedInputs (.object 7 4096 false) [.core 7]) = false ∧
+    Nullable.checkResults program (typedInputs (.object 8 4096 true) [.core 7]) = false ∧
+    Nullable.checkResults program (typedInputs (.object 7 0 true) [.core 7]) = false ∧
+    Nullable.decode [.core 0] = none := by decide
+
+example : Nullable.checkResults program
+    {typedInputs (.scalar 0) [.core 7] with
+      claims := fun id => if id = 0 then [.core 7] else [.nullOnly]} = true ∧
+    Nullable.checkResults program
+    {typedInputs symbol [.core 7] with
+      claims := fun id => if id = 0 then [.core 7] else [.nullOnly]} = false := by decide
 
 end
 
