@@ -1153,6 +1153,74 @@ theorem batch_iff (checked : check p = true) :
   · rintro ⟨layout, each⟩
     exact ⟨layout, fun r mem => (each r mem).2 r rfl⟩
 
+/-- A structurally impossible batch has either the wrong shared resource
+layout or a single impossible slot. Checking the layout separately matters
+for an empty batch. -/
+theorem impossible_batch_iff (checked : check p = true) :
+    requirements p resolve resources required = none ↔
+      p.resources ≠ resources ∨
+        ∃ r ∈ required, requirements p resolve resources [r] = none := by
+  let candidate : Boundary := ⟨fun _ => some .verified, fun _ => none, fun _ => false⟩
+  have fails (rs : List Root) :
+      requirements p resolve resources rs = none ↔
+        ¬ ∃ ids, accepts p candidate resolve resources rs ids = true := by
+    rw [← discover_iff checked]
+    simp [requirements, candidate]
+  simp only [fails]
+  rw [batch_iff checked]
+  constructor
+  · intro fail
+    by_cases layout : p.resources = resources
+    · right
+      apply Classical.byContradiction
+      intro none
+      exact fail ⟨layout, fun r mem => Classical.byContradiction fun impossible =>
+        none ⟨r, mem, impossible⟩⟩
+    · exact .inl layout
+  · rintro (layout | ⟨r, mem, fail⟩) ⟨same, each⟩
+    · exact layout same
+    · exact fail (each r mem)
+
+/-- Withhold just one body in a hypothetical table. Failure then tests
+whether that body is necessary, independently of the actual tiers. -/
+private theorem necessary (checked : check p = true) {needs : List Nat}
+    (shape : requirements p resolve resources required = some needs) (i : Nat) :
+    i ∈ needs ↔ ¬ ∃ ids, accepts p
+      ⟨fun j => if j = i then none else some .verified, fun _ => none, fun _ => false⟩
+      resolve resources required ids = true := by
+  rw [← gaps_iff checked shape]
+  simp [gaps, List.filter_eq_nil_iff]
+
+/-- The missing evidence for a batch is exactly the union of the gaps
+for its individual slots. This is membership equality, independent of
+traversal order, duplicate slots and sharing between callees. -/
+theorem gap_origin_iff (checked : check p = true) {needs : List Nat}
+    (shape : requirements p resolve resources required = some needs) (i : Nat) :
+    i ∈ gaps b needs ↔ ∃ r ∈ required, ∃ single,
+      requirements p resolve resources [r] = some single ∧ i ∈ gaps b single := by
+  have possible := mt (impossible_batch_iff checked (resolve := resolve)
+    (resources := resources) (required := required)).mpr (by simp [shape])
+  have layout : p.resources = resources :=
+    Classical.byContradiction fun mismatch => possible (.inl mismatch)
+  simp only [gaps, List.mem_filter, decide_eq_true_eq]
+  constructor
+  · rintro ⟨hit, missing⟩
+    have fail := (necessary checked shape i).mp hit
+    rw [batch_iff checked] at fail
+    apply Classical.byContradiction
+    intro none
+    refine fail ⟨layout, fun r mem => ?_⟩
+    cases found : requirements p resolve resources [r] with
+    | none => exact False.elim (possible (.inr ⟨r, mem, found⟩))
+    | some single =>
+      apply Classical.byContradiction
+      intro blocked
+      exact none ⟨r, mem, single, found, (necessary checked found i).mpr blocked, missing⟩
+  · rintro ⟨r, mem, single, found, hit, missing⟩
+    refine ⟨(necessary checked shape i).mpr ?_, missing⟩
+    intro ok
+    exact (necessary checked found i).mp hit (((batch_iff checked).mp ok).2 r mem)
+
 /-- Even a call that has not taken a step must have an exact local
 entry. In particular a missing native effect cannot hide a blocked call. -/
 theorem reached (checked : check p = true) (clean : violations p (boundary b ids) = [])

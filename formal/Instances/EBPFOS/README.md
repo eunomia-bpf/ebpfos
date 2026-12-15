@@ -950,6 +950,17 @@ searching all selections. By `LocalOnly.batch_iff`, if the resource
 layout matches, a group passes exactly when each slot passes alone.
 Even the empty group requires a matching layout.
 
+The same decomposition explains why a group fails. First check the
+resource layout. If it matches, `LocalOnly.impossible_batch_iff`
+shows that a group has no possible tier assignment exactly when
+some individual slot has none. Once the group passes this structural
+check, `LocalOnly.gap_origin_iff` lets a reviewer trace each missing
+body to one or more slots. For example, if two slots call the same
+trusted leaf and all other required bodies are verified, that leaf
+appears in both individual gap lists and is the only gap for the
+group. The theorem compares membership and does not require the
+walks to visit functions in the same order.
+
 After an update, `LocalOnly.refresh` takes the current program and tiers
 and an optional list of previously excluded indices. Start with an empty
 list. The result contains the selection and an exclusion order for the

@@ -195,6 +195,11 @@ path calls into a `trusted` callee (see issue #2).
    every group of slots that can pass. With a matching resource table,
    `LocalOnly.batch_iff` shows that slots admitted separately can be
    admitted together, even when they share callees.
+   With a matching resource layout, `LocalOnly.impossible_batch_iff`
+   attributes any structural failure to at least one slot. Otherwise
+   the layout alone rules out the batch. For a structurally feasible
+   batch, `LocalOnly.gap_origin_iff` identifies each missing body with
+   a verification obligation of at least one individual slot.
    After a code or tier change, `LocalOnly.refresh_eq` proves that
    rechecking old exclusions and completing the reverse walk gives
    the same selection as a new walk for any supplied list. With
