@@ -24,6 +24,7 @@ def run(*args, **kwargs):
 
 
 CONTROL = 'cubictcp_init'
+SEGMENTS = '__accumulate_pelt_segments'
 LEAVES = ('tcp_slow_start', 'tcp_cong_avoid_ai', '_update_idle_rq_clock_pelt')
 
 
@@ -63,7 +64,7 @@ def build(tree, out, packager, *, entries=False):
             ir = work / 'packed.bc'
             run(packager, '--ir', manifest, work / 'join.bc', ir)
         variants = {'original': ir}
-        if label != CONTROL:
+        if label not in (CONTROL, SEGMENTS):
             variants['lowered'] = work / 'lowered.bc'
             with (work / 'requests.tsv').open('w') as stream:
                 run(packager, '--warning-sites', ir, out / 'sites.tsv', variants['lowered'], stdout=stream)
@@ -197,7 +198,10 @@ def entry_pairs(boot):
         for name in LEAVES:
             yield name, 'lowered'
     else:
-        yield from product(CASES, ('original', 'lowered'))
+        for case in CASES:
+            yield case, 'original'
+            if case != SEGMENTS:
+                yield case, 'lowered'
 
 
 def compare(tree, out, files=None, *, boot='paired', grants=''):
@@ -254,7 +258,7 @@ def entry_result(raw, case, variant, missing, read):
     assert json.loads(read(label + '.list')) == []
     status = read(label + '.rc')
     owner = CONTROL if case == CONTROL else CASES[case]['inputs'][0]
-    if case == CONTROL or (case in LEAVES and variant == 'lowered' and not missing.get(case)):
+    if case in (CONTROL, SEGMENTS) or (case in LEAVES and variant == 'lowered' and not missing.get(case)):
         assert status == '0', (label, read(label + '.err'))
         result = json.loads(read(label + '.out'))
         assert result['scope'] == 'pid' and result['pid'] == int(read('target'))
@@ -274,15 +278,10 @@ def entry_result(raw, case, variant, missing, read):
         reason, = (line for line in details if line.startswith('warning site not granted for '))
         assert reason.removeprefix('warning site not granted for ') in missing[case], reason
         return reason
-    if case in ('fair', 'clock', 'with_idle'):
+    if case in SCHEDULER_EDGES:
         edges = sorted(line.split('verified -> unverified: ')[1] for line in details
                        if 'verified -> unverified: ' in line)
-        expected = {
-            'clock': ['sched_clock_cpu', '_update_idle_rq_clock_pelt'],
-            'with_idle': ['sched_clock_cpu'],
-            'fair': ['__dequeue_entity', '__update_load_avg_se', 'hrtick_start_fair',
-                     '__update_load_avg_cfs_rq'],
-        }[case]
+        expected = SCHEDULER_EDGES[case]
         assert edges == sorted(expected), details
         return 'unverified callees ' + ' '.join(edges)
     reason = {'reno': 'unsatisfied argument contract for tcp_slow_start arg#0',
@@ -291,7 +290,7 @@ def entry_result(raw, case, variant, missing, read):
     return reason
 
 
-def clock_bodies(work, idle):
+def clock_bodies(work, idle=None):
     """Compare by function, since the internal body moves to .text."""
     obj = ELF(work / 'lowered.o', machine=247)
     assert not any(s.data for s in obj.sections if s.name == '.bpf.native')
@@ -307,42 +306,88 @@ def clock_bodies(work, idle):
                     continue
                 symbol = obj.symbols[info >> 32]
                 target = obj.symbol_name(symbol)
-                if target == idle:
+                if idle is not None and target == idle:
                     assert bool(symbol[3]) == (work.name == 'with_idle')
                 relocs.append((pos - start, info & 0xffffffff, target))
         bodies[name] = obj.sections[sec].data[start:start + size], sorted(relocs)
     return bodies
 
 
-def scheduler_groups(name):
+# A list preserves repeated calls to the same symbol.
+SCHEDULER_EDGES = {
+    'clock': ['sched_clock_cpu', '_update_idle_rq_clock_pelt'],
+    'with_idle': ['sched_clock_cpu'],
+    'with_cpu': ['sched_clock', 'sched_clock', 'bpf_ebpfos_x86_rdtsc'],
+    'with_clock': ['bpf_ebpfos_x86_rdtsc'],
+    'fair': ['__dequeue_entity', '__update_load_avg_se', 'hrtick_start_fair', '__update_load_avg_cfs_rq'],
+    'with_dequeue': ['__rb_erase_color', '__update_load_avg_se', 'hrtick_start_fair', '__update_load_avg_cfs_rq'],
+    'with_erase': ['__update_load_avg_se', 'hrtick_start_fair', '__update_load_avg_cfs_rq'],
+    'with_entity_avg': [SEGMENTS, '__do_trace_pelt_se_tp', 'hrtick_start_fair', '__update_load_avg_cfs_rq'],
+    'with_segments': ['__do_trace_pelt_se_tp', 'hrtick_start_fair', '__update_load_avg_cfs_rq'],
+    'with_cfs_avg': ['__do_trace_pelt_se_tp', 'hrtick_start_fair', '__SCT__tp_func_pelt_cfs_tp'],
+    'with_tick': ['__do_trace_pelt_se_tp', '__SCT__tp_func_pelt_cfs_tp', '__resched_curr', 'hrtick_start'],
+}
+
+
+def scheduler_groups(name, tree):
     """Keep the entry fixed as each requested source definition is linked."""
     if name == 'fair':
         root = 'set_next_task_fair'
-        shared = ['update_cfs_rq_load_avg']
         steps = [('with_dequeue', '__dequeue_entity'), ('with_erase', '__rb_erase_color'),
-                 ('with_entity_avg', '__update_load_avg_se'),
-                 ('with_segments', '__accumulate_pelt_segments'),
-                 ('with_cfs_avg', '__update_load_avg_cfs_rq'),
-                 ('with_tick', 'hrtick_start_fair')]
+                 ('with_entity_avg', '__update_load_avg_se'), ('with_segments', SEGMENTS),
+                 ('with_cfs_avg', '__update_load_avg_cfs_rq'), ('with_tick', 'hrtick_start_fair')]
     elif name == 'clock':
         root = 'update_rq_clock'
-        shared = []
         steps = [('with_idle', '_update_idle_rq_clock_pelt'), ('with_cpu', 'sched_clock_cpu'),
                  ('with_clock', 'sched_clock')]
     else:
         raise ValueError(name)
-    groups = {}
-    inputs = [root]
-    for label, callee in [(name, None), *steps]:
-        if callee:
-            inputs.append(callee)
-        # These definitions travel in the provider of their caller.
-        if callee == 'sched_clock_cpu':
-            shared.append('native_sched_clock')
-        if callee == '__update_load_avg_cfs_rq':
-            shared.append('__do_trace_pelt_cfs_tp.5156')
-        groups[label] = dict(inputs=inputs.copy(), members=inputs + shared)
+    prepared = tree / 'inputs/prepared'
+    providers = json.loads((prepared / 'source-providers.json').read_text())['units']
+    groups, inputs, members = {}, [], []
+    for label, callee in [(name, root), *steps]:
+        inputs.append(callee)
+        # Some units supply private definitions with build-specific names.
+        path = prepared / providers[callee][0] / 'load.bc'
+        symbols = subprocess.check_output(['llvm-nm-18', '--defined-only', path], text=True)
+        definitions = [row.split()[-1] for row in symbols.splitlines()
+                       if len(row.split()) == 3 and row.split()[1] in ('T', 't')]
+        assert callee in definitions
+        members.extend(fn for fn in definitions if fn not in members)
+        groups[label] = dict(inputs=inputs.copy(), members=members.copy())
     return groups
+
+
+def scheduler(tree, out, *, replay):
+    for name in ('clock', 'fair'):
+        groups = scheduler_groups(name, tree)
+        CASES.clear()
+        CASES.update(groups)
+        if name == 'fair':
+            CASES[SEGMENTS] = dict(inputs=[SEGMENTS], members=[SEGMENTS])
+        work = out / name
+        if not replay:
+            work.mkdir(parents=True)
+            build(tree, work, toolchain.path('native-component'), entries=True)
+        previous, grants = {}, []
+        for label, spec in groups.items():
+            folder = work / label
+            assert json.loads((folder / 'component.json').read_text()) == dict(
+                id=label, members=spec['members'], entry_points=spec['inputs'][:1])
+            assert object_counts(folder, 'original')[0] > 0
+            current = clock_bodies(folder)
+            assert current.keys() == set(spec['members']), (label, current.keys())
+            for fn, body in previous.items():
+                assert current[fn] == body, (label, fn)
+            previous = current
+            requests = list(csv.reader((folder / 'requests.tsv').read_text().splitlines(), delimiter='\t'))
+            assert sum(target == 'bpf_ebpfos_warn_once' for _, relocs in current.values()
+                       for _, _, target in relocs) == len(requests) > 0
+            for site, owner, _, _ in requests:
+                assert owner in current
+                grants.append(f"{spec['inputs'][0]}:{int(site)}")
+        args = 'ebpfos_safe_warn_once=' + ','.join(dict.fromkeys(grants))
+        check_entries(tree, work, replay=replay, boots=[('scheduler', args, {})])
 
 
 def clock_pair(tree, out, *, replay):
@@ -426,7 +471,10 @@ def measurements(out):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] in ('--clock-pair', '--replay-clock-pair'):
+    if sys.argv[1] in ('--scheduler', '--replay-scheduler'):
+        tree, out = (Path(arg).resolve() for arg in sys.argv[2:])
+        scheduler(tree, out, replay=sys.argv[1] == '--replay-scheduler')
+    elif sys.argv[1] in ('--clock-pair', '--replay-clock-pair'):
         tree, out = (Path(arg).resolve() for arg in sys.argv[2:])
         clock_pair(tree, out, replay=sys.argv[1] == '--replay-clock-pair')
     elif sys.argv[1] in ('--entries', '--replay-entries'):
