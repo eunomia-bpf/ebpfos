@@ -1,0 +1,6 @@
+{
+  "reno": ["tcp_reno_cong_avoid", "tcp_slow_start", "tcp_cong_avoid_ai"],
+  "cubic": ["cubictcp_cong_avoid", "tcp_slow_start", "tcp_cong_avoid_ai"],
+  "fair": ["set_next_task_fair"],
+  "clock": ["update_rq_clock"]
+}
