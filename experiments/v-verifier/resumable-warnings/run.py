@@ -118,8 +118,8 @@ def check_refusals(out, packager):
         trial(label, 3, source=ir.replace(call, edited))
 
 
-def object_counts(work, variant):
-    elf = ELF(work / (variant + '.o'), machine=247)
+def object_counts(work, variant, *, obj=None):
+    elf = ELF(obj or work / (variant + '.o'), machine=247)
     native = sum(len(s.data) for s in elf.sections if s.name == '.bpf.native')
     slots = 0
     for section in elf.sections:

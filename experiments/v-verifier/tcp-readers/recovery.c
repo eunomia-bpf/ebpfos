@@ -113,8 +113,16 @@ static unsigned int transfer(const char *algorithm, int loss,
 		struct bpf_map *table;
 		struct bpf_object *full = prepare_table(0, BPF_POLICY_SAFE, &table);
 
+		char log[65536] = {};
+		struct bpf_program *growth = bpf_object__find_program_by_name(full, "grow_window");
+
+		if (!growth)
+			errx(1, "missing growth callback");
+		check(bpf_program__set_log_buf(growth, log, sizeof(log)));
 		snapshot(active, "loss", BPF_POLICY_SAFE);
 		int rc = bpf_object__load(full);
+		if (rc && log[0])
+			fprintf(stderr, "%s\n", log);
 		fprintf(stderr, "safe Reno load=%d during loss\n", rc);
 		bpf_object__close(full);
 		if (rc != -EINVAL || sample(sender).tcpi_ca_state != TCP_CA_Loss)
@@ -145,14 +153,62 @@ static unsigned int transfer(const char *algorithm, int loss,
 	return loss ? during.tcpi_snd_ssthresh : after.tcpi_snd_cwnd > before.tcpi_snd_cwnd;
 }
 
+#ifdef FIELD_REQUESTS
+#include "tools/componentizer/idioms/field_authority.h"
+
+struct requests {
+	const struct btf *types;
+	struct ebpfos_field_authority *fields;
+};
+
+static int bind_fields(struct bpf_program *prog, struct bpf_prog_load_opts *opts, long cookie)
+{
+	struct requests *req = (void *)cookie;
+	int rc = ebpfos_field_authority_prepare(req->types, opts, req->fields);
+
+	if (rc)
+		return rc;
+	printf("%s,%u", bpf_program__name(prog), opts->ebpfos_field_access_cnt);
+	for (__u32 i = 0; i < opts->ebpfos_field_access_cnt; ++i) {
+		const struct bpf_ebpfos_field_access *row = &opts->ebpfos_field_accesses[i];
+
+		printf(",%u:%u:%u:%u", row->func_info_idx, row->btf_id, row->offset, row->size);
+	}
+	putchar('\n');
+	return 0;
+}
+
+/* Inspect the final function bindings without attaching any program. */
+static int load_fields(struct bpf_object *obj)
+{
+	struct requests req = { .types = bpf_object__btf(obj) };
+	struct bpf_program *prog;
+	char log[65536] = {};
+
+	check(ebpfos_field_authority_open("/fields.tsv", &req.fields));
+	bpf_object__for_each_program(prog, obj) {
+		if (!bpf_program__autoload(prog))
+			continue;
+		check(bpf_program__set_prepare_load_fn(prog, bind_fields, (long)&req));
+		if (!strcmp(bpf_program__name(prog), "grow_window"))
+			check(bpf_program__set_log_buf(prog, log, sizeof(log)));
+	}
+	int rc = bpf_object__load(obj);
+	fprintf(stderr, "%s\n", log);
+	ebpfos_field_authority_close(req.fields);
+	return rc;
+}
+#endif
+
 int main(int argc, char **argv)
 {
 	if (argc != 2)
 		return 2;
 	int control = !strcmp(argv[1], "recovery");
-	if (!control && strcmp(argv[1], "livepatch"))
+	int fields = !strcmp(argv[1], "fields") || !strcmp(argv[1], "denied");
+	if (!control && !fields && strcmp(argv[1], "livepatch"))
 		return 2;
-	__u32 policy = control ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
+	__u32 policy = control || fields ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
 	struct bpf_map *table;
 	struct bpf_link *link;
 	int stats;
@@ -160,7 +216,18 @@ int main(int argc, char **argv)
 	alarm(20);
 	setbuf(stdout, NULL);
 	struct bpf_object *obj = prepare_table(control, policy, &table);
-	check(bpf_object__load(obj));
+#ifdef FIELD_REQUESTS
+	if (fields) {
+		int rc = load_fields(obj);
+
+		if (!strcmp(argv[1], "denied")) {
+			bpf_object__close(obj);
+			return rc != -EACCES;
+		}
+		check(rc);
+	} else
+#endif
+		check(bpf_object__load(obj));
 	link = bpf_map__attach_struct_ops(table);
 	if (!link)
 		err(1, "attach");
