@@ -1017,6 +1017,8 @@ host records the last CPU reported for each visible vCPU thread, its
 thread ID and the monotonic timestamp. The report lists the host CPUs
 observed for vCPU 0 over the whole boot. Polls can miss migrations and
 cannot locate individual rounds. Placement may differ across runs.
+If thread names are unavailable or unrecognized, the report shows
+`unavailable` for that boot.
 
 Copy `benchmark.md` into the PR. Positive deltas mean slower. The guest
 pins its thread to vCPU 0, alternates the two load orders, and records two

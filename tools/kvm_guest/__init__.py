@@ -337,6 +337,8 @@ def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()
         shutil.copyfile(source, target)
         target.chmod(0o755)
     input_args = list(map(str, extra_qemu_args))
+    if record_placement:
+        input_args.extend(['-name', 'guest,debug-threads=on'])
     clock_wait = '''
 # TSC calibration may still be completing when PID1 starts.
 attempt=0
