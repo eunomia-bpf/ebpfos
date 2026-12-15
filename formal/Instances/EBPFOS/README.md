@@ -569,6 +569,92 @@ matches the resident postcondition. The proof assumes the required list
 is complete and the resolved bindings are the ones actually invoked.
 It does not prove termination or authorize switching a running stack.
 
+For a proposed continuation, `Publication.checkResume` checks the
+current instruction and its resource state, then follows every saved
+return to the required root. Each frame must name a verified local
+callee and a matching call with that return position in the replacement
+program. The context check at that call supplies the expected state at
+the return position. Redirecting a call from one verified function to
+another can invalidate a saved frame even if both have identical
+contracts and the new call and entry checks pass.
+
+`published_resume` proves that execution from an accepted state stays
+in verified scope, excludes trusted targets and returns to the resolved
+root if the stack empties at a return. Sound native effects give the
+root's return state and let `resume_preserved` revalidate later pauses.
+A saved call can match an unreachable instruction. For example, a
+replacement might return at entry and leave the old call in a dead
+block. The stack check alone would still find the call.
+
+[Trace replay](SafeFrames.lean) gives a sufficient condition for
+reachability from a translated start. Given an actual old execution,
+`Relocation.checkTrace` compares the resource table and each executed
+instruction after renumbering functions, branch destinations and return
+addresses. Local calls must still enter the corresponding body. Native
+calls keep their complete function record and use the same effect
+relation. An instruction at the pause can change if it has yet to run.
+
+`Relocation.replay` constructs a path with the translated stack and the
+same sequence of acquisitions, retains and releases for every token.
+If the translated start passes the replacement's resume check, then
+`replay_resume` proves the pause passes too, under context checking,
+call admission and sound native effects. Each resource kind retains its
+depth.
+
+For a required slot, `Relocation.checkBinding` resolves the function
+and its entry in each snapshot. Both indices must match the proposed
+translation, even for a pause before the first step. Otherwise a change
+to the entry alone could leave every visited instruction intact while
+making the old path unreachable. Given a path from the old slot and a
+successful publication check, `published_replay` uses the binding and
+trace checks to derive a path from the new slot and the resume condition
+for `published_resume`. The new path can be used again if another update
+arrives while the call is still paused.
+
+A publication can also check a finite region once for all pauses
+from the same slot. `Relocation.checkRegion` requires the old entry,
+every branch destination, each local callee entry and every call's
+return address. Native calls need their continuation and matching
+function record. They need no local body. A return follows the address
+saved by its caller. `region_covers` keeps every saved address and the
+current instruction inside the region, even through loops.
+
+`published_region` derives reachability and the resume check for any
+reachable pause without taking a log of executed instructions as input.
+The region check is conservative. Changing a reachable but unvisited
+branch can fail the check even if replay of the actual prefix succeeds.
+It establishes no termination bound and still requires the old pause
+to be reachable from the resolved slot.
+
+For rollback, `Relocation.inverseAt` checks that the return map
+recovers each instruction index, its owner and any call target in
+the old region. It includes native targets because they may have no
+body in the region. Indices outside these sets can change freely.
+`reverse_region` proves that the translated region is closed in the
+replacement and passes the replay checks in the opposite direction.
+
+A task can keep running in the replacement and pause on a different
+branch or inside a nested call. Given a path from the replacement
+entry, `published_rollback` derives a path in the restored program
+and validates the translated continuation for the same required
+slot. The restored snapshot must still pass its policy, entry and
+context checks. No prior trace from the old program is needed.
+
+For a pause reached before publication, `Relocation.undo_pause`
+restores the exact instruction, resource state and ordered stack of
+callee indices and return addresses. The proof tracks newly pushed
+callees as well as the continuations in the closed region.
+
+`Relocation.rollback_after` also covers any finite continuation from
+the translated pause. Mapping that continuation back yields a path
+starting at the original pause with the same sequence of changes for
+each resource token. Translating the restored endpoint again gives
+the exact endpoint reached in the replacement.
+
+The path witnesses possible execution without repeating native effects
+on the running system. Register values, stack bytes and pointers still
+need a separate transfer argument.
+
 The [typed call cases](../../../runtime/tests/test_typed_calls.py)
 exercise kernel admission independently.
 
