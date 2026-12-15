@@ -215,6 +215,23 @@ certificate restricts the displacement to a nonnegative signed
 16-bit value. The proof covers the word writer, without establishing
 kernel admission of a complete callback.
 
+For a writer shared by multiple callbacks, `publish` checks the same
+body, owner and displacement at every registration. Each registration
+may place the argument at a different offset. For example, a store
+at displacement four writes at byte four of an object with a leading
+argument and at byte twelve if the argument starts eight bytes in.
+The owner needs both requests and the operator must grant both fields.
+
+The shared check assumes word-aligned object bases. It uses the least
+nonzero such address (four) and just the resolved size. By `admits_iff`,
+this check succeeds exactly when some aligned buffer would pass.
+An object too large to fit anywhere therefore fails. By `relocate`,
+any live, writable binding of the same type with enough capacity gives
+the same permission. With a complete, nonempty registration list and
+the selected argument supplied in R1, `shared_execution` derives the
+single store event and final memory through exit. Changing the bindings
+or policy requires rechecking the affected registrations.
+
 For straight-line callbacks, `checkPath` checks the context slot selected
 by the first load, any sequence of signed immediate additions to the
 same register, and the source register of the field load. It rejects

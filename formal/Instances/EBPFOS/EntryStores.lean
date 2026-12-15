@@ -133,4 +133,101 @@ theorem instruction {program : FieldWriter.Program} {s u : FieldWriter.Machine}
     by rw [written, Bytes.write_read], fun point outside => by
       rw [written]; exact Bytes.write_frame _ _ _ _ outside⟩
 
+/-- A caller supplies a live, word-aligned object of the resolved type.
+The address, capacity and contents need not be known at publication. -/
+structure Binding (c : Context) (e : SafeEntry.Entry) (v : SafeEntry.View)
+    (a : B3.Buffer) : Prop where
+  view : c.bounds.resolve e = some v
+  typed : a.writeType = c.objectType e
+  rights : a.writable = true
+  nonnull : a.base.toNat ≠ 0
+  aligned : a.base.toNat % 4 = 0
+  capacity : v.size ≤ a.capacity
+  extent : a.base.toNat + a.capacity ≤ 2^64
+
+/-- Changing the address or unused capacity cannot affect permission. -/
+theorem relocate {b : B3.Buffer} {v : SafeEntry.View}
+    (ok : check c e a policy requests owner off = true)
+    (aligned : a.base.toNat % 4 = 0) (live : Binding c e v b) :
+    check c e b policy requests owner off = true := by
+  obtain ⟨u, id, view, type, _, _, _, _, _, inside, start, grant, row⟩ := check_iff.mp ok
+  have eq := Option.some.inj (view.symm.trans live.view)
+  subst u
+  refine check_iff.mpr ⟨v, id, live.view, type, live.typed.trans type, live.rights,
+    live.nonnull, live.extent, live.capacity, inside, ?_, grant, row⟩
+  have := live.aligned
+  omega
+
+/-- Four is the least nonzero aligned address. A minimum-size buffer
+there witnesses that the entry can have a live binding at all. -/
+def admits (c : Context) (e : SafeEntry.Entry) (policy : List (String × String))
+    (requests : List (Nat × B3.Field)) (owner off : Nat) : Bool :=
+  (c.bounds.resolve e).any fun v =>
+    check c e ⟨4, v.size, true, c.objectType e⟩ policy requests owner off
+
+theorem admits_iff :
+    admits c e policy requests owner off = true ↔
+      ∃ a : B3.Buffer, a.base.toNat % 4 = 0 ∧ check c e a policy requests owner off = true := by
+  have four : (4 : BitVec 64).toNat % 4 = 0 := by decide
+  constructor
+  · intro ok
+    cases h : c.bounds.resolve e with
+    | none => simp [admits, h] at ok
+    | some v =>
+      exact ⟨⟨4, v.size, true, c.objectType e⟩, four, by simpa [admits, h] using ok⟩
+  · rintro ⟨a, aligned, ok⟩
+    obtain ⟨v, _, view, _, _, _, nonnull, extent, capacity, _⟩ := check_iff.mp ok
+    rw [admits, view, Option.any_some]
+    apply relocate ok aligned (v := v)
+    have nonzero : (4 : BitVec 64).toNat ≠ 0 := by decide
+    refine ⟨view, rfl, rfl, nonzero, four, Nat.le_refl _, ?_⟩
+    change 4 + v.size ≤ 2^64
+    omega
+
+/-- One writer body, one owner and one displacement across the complete
+nonempty list of registrations. Each entry rebases the field separately. -/
+def publish (c : Context) (entries : List SafeEntry.Entry) (program : FieldWriter.Program)
+    (policy : List (String × String)) (requests : List (Nat × B3.Field))
+    (owner off : Nat) : Bool :=
+  decide (FieldWriter.Certificate program off) && !entries.isEmpty &&
+    entries.all fun entry => admits c entry policy requests owner off
+
+variable {entries : List SafeEntry.Entry} {program : FieldWriter.Program}
+
+theorem publish_iff :
+    publish c entries program policy requests owner off = true ↔
+      FieldWriter.Certificate program off ∧ entries ≠ [] ∧
+      ∀ e ∈ entries, ∃ a : B3.Buffer, a.base.toNat % 4 = 0 ∧
+        check c e a policy requests owner off = true := by
+  simp [publish, List.all_eq_true, admits_iff, and_assoc]
+
+/-- A published body executes the selected store once and exits. The
+argument may point to a different subobject at each registration. -/
+theorem shared_execution {v : SafeEntry.View}
+    (ok : publish c entries program policy requests owner off = true)
+    (member : e ∈ entries) (live : Binding c e v a)
+    (bytes : Bytes.Memory) (value : FieldWriter.Word) :
+    let arg := a.base + BitVec.ofNat 64 v.offset
+    let start := a.base.toNat + (v.offset + off)
+    ∃ id, a.writeType = some id ∧ B3.Resident.Selected c.layout policy id (v.offset + off) ∧
+      (owner, ⟨id, v.offset + off, 4⟩) ∈ requests ∧
+      start + 4 ≤ a.base.toNat + v.size ∧ start + 4 ≤ 2^64 ∧
+      Execution (FieldWriter.Step program) ⟨0, arg, value, bytes, false⟩
+        [(start, FieldWriter.data value)]
+        ⟨2, arg, value, Bytes.write bytes start (FieldWriter.data value), true⟩ := by
+  obtain ⟨cert, _, all⟩ := publish_iff.mp ok
+  obtain ⟨_, aligned, accepted⟩ := all e member
+  obtain ⟨u, id, view, _, ty, _, _, extent, capacity, inside, _, grant, row⟩ :=
+    check_iff.mp (relocate accepted aligned live)
+  have eq := Option.some.inj (view.symm.trans live.view)
+  subst u
+  dsimp only
+  refine ⟨id, ty, grant, row, by omega, by omega, ?_⟩
+  have arg := (SafeEntry.recover_base (base := a.base) live.view (by omega)
+    (arg := a.base + BitVec.ofNat 64 v.offset) rfl).1
+  have run := FieldWriter.field_execution cert bytes (a.base + BitVec.ofNat 64 v.offset)
+    value (v.size - v.offset) (by omega) (by omega)
+  rw [arg, Nat.add_assoc] at run
+  exact run
+
 end Replacement.EBPFOS.EntryStores

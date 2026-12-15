@@ -80,6 +80,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    matching write request cannot extend a direct entry's prototype.
    Even when a callback can use a larger enclosing object, the store
    still needs write permission for the field on that type.
+   A shared writer must pass at every registered entry. For aligned
+   objects, the check is independent of the eventual base address
+   and covers the store through exit at each entry.
    The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
    field grants and buffer requirements across forwarding calls.
    For certified word stores, it resolves the operator's field names
