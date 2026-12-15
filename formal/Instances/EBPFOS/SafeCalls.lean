@@ -383,6 +383,13 @@ theorem recheck_eq (clean : violations p b = []) (q : Program)
     · unfold next at same
       simp [found, siteOK, same]
 
+theorem recheck_admits {q : Program} {tiers : Nat → Option TrustTier}
+    {indirect : Nat → Bool} (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q tiers indirect = []) :
+    Admitted q {b with member := tiers, indirect := indirect} := by
+  rw [← clean_iff checked, ← recheck_eq clean]
+  exact updated
+
 /-- A new execution starts in the replacement program. Its own context
 check is required even if every call decision could be reused. -/
 theorem published_call {q : Program} {tiers : Nat → Option TrustTier}
@@ -396,12 +403,133 @@ theorem published_call {q : Program} {tiers : Nat → Option TrustTier}
     ∃ f, q.functions[target]? = some f ∧
       Target q {b with member := tiers, indirect := indirect} u.pc target f ∧
       tiers target ≠ some .trusted := by
-  rw [recheck_eq clean] at updated
-  have safe : Admitted q {b with member := tiers, indirect := indirect} := by
-    rw [← clean_iff checked]
-    exact updated
-  exact calls_resolve (m := ⟨pc, st, []⟩) checked safe
+  exact calls_resolve (m := ⟨pc, st, []⟩) checked (recheck_admits checked clean updated)
     ⟨entry, start, verified, trivial⟩ run found call
+
+/-- Required entry slots and their contexts come from resident policy.
+The resolved function index for a slot may change on publication. -/
+structure Root where
+  slot : Nat
+  before : ContextTyping.State
+  after : ContextTyping.State
+
+/-- Check the full required list even if no verified call changed.
+A required entry must have a local body owned by the resolved member. -/
+def checkRoots (q : Program) (tiers : Nat → Option TrustTier)
+    (resolve : Nat → Option Nat) (resources : List Resource) (required : List Root) : Bool :=
+  decide (q.resources = resources) && required.all fun r => (resolve r.slot).any fun id =>
+    decide (tiers id = some .verified) &&
+    (q.functions[id]?).any fun f =>
+      !f.external && decide (f.before = r.before) && decide (f.after = r.after) &&
+        (q.nodes[f.entry]?).any fun n => n.owner == id
+
+/-- While the initial call is suspended, its continuation is in
+the oldest frame. A return exposes the very same instruction. -/
+private def bottom (pc : Nat) : List Frame → Nat
+  | [] => pc
+  | frame :: rest => bottom frame.resume rest
+
+private def Rooted (q : Program) (id pc : Nat) (stack : List Frame) : Prop :=
+  ∀ n, q.nodes[bottom pc stack]? = some n → n.owner = id
+
+private theorem advance_root {id pc next : Nat} {stack : List Frame} {n : Node} {s}
+    (root : Rooted p id pc stack) (found : p.nodes[pc]? = some n)
+    (cont : continues p n.owner next s = true) : Rooted p id next stack := by
+  cases stack with
+  | cons => exact root
+  | nil =>
+    intro node lookup
+    change p.nodes[next]? = some node at lookup
+    have eq : node.owner = n.owner ∧ node.before = s := by simpa [continues, lookup] using cont
+    exact eq.1.trans (root n found)
+
+private theorem execution_rooted {id : Nat} (checked : check p = true)
+    (root : Rooted p id m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    Rooted p id u.pc u.stack := by
+  induction run with
+  | nil => exact root
+  | cons step _ ih =>
+    apply ih
+    cases step with
+    | primitive found action =>
+      obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+      exact advance_root root found (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+    | branch found action member =>
+      obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+      have all := (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+      exact advance_root root found (List.all_eq_true.mp all _ member)
+    | call found action callee _ =>
+      have saved := advance_root root found (call_facts (checked_node checked found) action callee).2
+      exact saved
+    | nativeCall found action callee _ _ =>
+      exact advance_root root found (call_facts (checked_node checked found) action callee).2
+    | ret => exact root
+
+private theorem witness {α : Type} {item : Option α} {test : α → Bool}
+    (hit : item.any test = true) : ∃ x, item = some x ∧ test x = true := by
+  cases item <;> simp_all
+
+/-- Each required slot supplies its own verified start, without assuming
+the replacement retained the previous tier or entry index. At an empty
+stack return the active owner is the resolved root again. Only the
+postcondition on actual state needs sound native effects. -/
+theorem published_root {q : Program} {tiers : Nat → Option TrustTier}
+    {indirect : Nat → Bool} {resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Root} {r : Root}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q tiers indirect = [])
+    (roots : checkRoots q tiers resolve resources required = true) (needed : r ∈ required) :
+    q.resources = resources ∧
+    ∃ id f, resolve r.slot = some id ∧ q.functions[id]? = some f ∧
+      tiers id = some .verified ∧ f.external = false ∧
+      f.before = r.before ∧ f.after = r.after ∧ Typed q ⟨f.entry, r.before, []⟩ ∧
+      ∀ (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+        (u : Machine), ContextTyping.Execution (ContextTyping.Step q native)
+          ⟨f.entry, r.before, []⟩ u →
+        Located q {b with member := tiers, indirect := indirect} u.pc u.stack ∧
+        ∀ n, q.nodes[u.pc]? = some n →
+          (∀ target resume, n.action = .call target resume → tiers target ≠ some .trusted) ∧
+          (u.stack = [] → n.action = .ret → n.owner = id ∧ (NativeSound native → u.state = r.after)) := by
+  obtain ⟨layout, bindings⟩ := Bool.and_eq_true_iff.mp roots
+  refine ⟨of_decide_eq_true layout, ?_⟩
+  have ok := List.all_eq_true.mp bindings r needed
+  obtain ⟨id, binding, ok⟩ := witness ok
+  obtain ⟨tier, fn⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨f, lookup, valid⟩ := witness fn
+  obtain ⟨test, node⟩ := Bool.and_eq_true_iff.mp valid
+  obtain ⟨entry, found, owner⟩ := witness node
+  simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at test
+  obtain ⟨⟨internal, pre⟩, post⟩ := test
+  have same : entry.owner = id := by simpa using owner
+  have verified : tiers id = some .verified := of_decide_eq_true tier
+  have before : entry.before = f.before := by
+    have spec := (Bool.and_eq_true_iff.mp (checked_function checked lookup)).2
+    simpa [internal, found] using spec
+  have typed : Typed q ⟨f.entry, r.before, []⟩ :=
+    ⟨⟨entry, found, (before.trans pre).symm⟩, by simp⟩
+  refine ⟨id, f, binding, lookup, verified, internal, pre, post, typed, ?_⟩
+  intro native u run
+  have start : tiers entry.owner = some .verified := same.symm ▸ verified
+  have safe : Admitted q {b with member := tiers, indirect := indirect} :=
+    recheck_admits checked clean updated
+  refine ⟨from_entry checked safe found start run, ?_⟩
+  intro n atPC
+  constructor
+  · intro target resume call
+    obtain ⟨_, _, _, allowed⟩ := calls_resolve (m := ⟨f.entry, r.before, []⟩)
+      checked safe ⟨entry, found, start, trivial⟩ run atPC call
+    exact allowed
+  · intro empty ret
+    have initial : Rooted q id f.entry [] := by
+      intro node h
+      exact Option.some.inj (found.symm.trans h) ▸ same
+    have root := execution_rooted (m := ⟨f.entry, r.before, []⟩) checked initial run
+    rw [empty] at root
+    have final := root n atPC
+    refine ⟨final, fun effects => ?_⟩
+    exact (checked_returns_preserve_obligations checked effects typed run atPC ret
+      (final.symm ▸ lookup)).trans post
 
 end Publication
 
@@ -468,6 +596,26 @@ private def wrongOwner : Program :=
 example : check wrongOwner = true ∧ Publication.violations pair splitTiers = [] ∧
     Publication.recheck pair splitTiers wrongOwner
       splitTiers.member splitTiers.indirect = [0] := by decide
+
+/- Demoting the root removes the call from the set of verified callers.
+The call scan alone cannot establish that an entry is still verified. -/
+private def required : List Publication.Root := [⟨7, task, task⟩, ⟨9, task, task⟩]
+
+private def slots (second : Option Nat) (slot : Nat) : Option Nat :=
+  if slot = 7 then some 0 else if slot = 9 then second else none
+
+example : Publication.violations pair (members .verified) = [] ∧
+    Publication.recheck pair (members .verified) pair allTrusted.member allTrusted.indirect = [] ∧
+    Publication.checkRoots pair allTrusted.member (slots (some 1)) [] required = false := by decide
+
+/- Rebinding is allowed, but a missing slot, wrong owner or changed
+return context fails even when the replacement passes context typing. -/
+example : Publication.checkRoots pair splitTiers.member (slots (some 1)) [] required = true ∧
+    Publication.checkRoots pair splitTiers.member (slots (some 0)) [] required = true ∧
+    Publication.checkRoots pair splitTiers.member (slots none) [] required = false ∧
+    Publication.checkRoots wrongOwner splitTiers.member (slots (some 1)) [] required = false ∧
+    Publication.checkRoots pair splitTiers.member (slots (some 1)) []
+      [⟨9, task, {task with irqOff := true}⟩] = false := by decide
 
 /- Only the second call is indirect. Changing the ABI permission
 requires a fresh check even though the two targets are identical. -/

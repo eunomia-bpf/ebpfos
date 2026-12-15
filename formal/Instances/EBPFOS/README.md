@@ -243,6 +243,23 @@ execution starting at a verified entry in the context-checked replacement.
 This assumes complete target resolution and stable resident identities.
 It does not cover migration of live stacks. The context and B1 blocking
 checks remain separate obligations.
+
+A clean call scan alone can be vacuous. Demoting every caller to
+`trusted` leaves no verified calls to check. `Publication.checkRoots`
+takes the required entry slots, their input and return contexts and
+the resource layout from resident policy. Every slot must resolve to
+a verified local function that owns its entry node. Its index may change
+as long as the binding meets those requirements.
+
+`published_root` derives a typed start for each required slot. Every
+finite execution from that start stays in verified scope and excludes
+trusted call targets. While a nested call runs, the oldest saved
+continuation identifies the root. At an empty-stack return the active
+owner is again that root. With sound native effects the returned state
+matches the resident postcondition. The proof assumes the required list
+is complete and the resolved bindings are the ones actually invoked.
+It does not prove termination or authorize switching a running stack.
+
 The [typed call cases](../../../runtime/tests/test_typed_calls.py)
 exercise kernel admission independently.
 
