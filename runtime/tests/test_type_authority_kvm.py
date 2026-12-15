@@ -171,7 +171,8 @@ def test_cubic_array_writes(request, tmp_path):
     build(toolchain.path('native-component'), '--warning-sites', 'linked.bc', sites, 'lowered.bc')
     helpers = ('__ebpfos_scalar_computation.cubictcp_cong_avoid',
                '__ebpfos_scalar_computation.cubictcp_cong_avoid.1')
-    build('opt-18', '-load-pass-plugin=' + str(toolchain.path('loop-counts.so')), '-passes=forceattrs,always-inline,function(ebpfos-subtraction-loops),globaldce,verify',
+    build('opt-18', '-load-pass-plugin=' + str(toolchain.path('loop-counts.so')),
+          '-passes=forceattrs,always-inline,function(ebpfos-subtraction-loops),globaldce,verify',
           '-force-remove-attribute=noinline', *(f'-force-attribute={n}:alwaysinline' for n in names + helpers),
           'lowered.bc', '-o', 'inline.bc')
     build(toolchain.path('bpf-codegen'), '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
@@ -254,7 +255,7 @@ int main(int argc, char **argv)
         checked(bpf_program__set_ebpfos_field_accesses(p, rows + used, count));
         used += count;
         checked(bpf_program__set_log_buf(p, verifier_log, sizeof(verifier_log)));
-        checked(bpf_program__set_log_level(p, 2));
+        checked(bpf_program__set_log_level(p, 1));
     }
     int error = bpf_object__load(object);
     if (error) {
@@ -304,10 +305,14 @@ int main(int argc, char **argv)
     // Default CUBIC decrease with the initial window of this connection.
     unsigned expected = initial.tcpi_snd_cwnd * 717 / 1024;
     assert(info.tcpi_snd_ssthresh == (expected < 2 ? 2 : expected));
-    assert(send(sender, "y", 1, 0) == 1);
-    assert(recv(peer, &data, 1, 0) == 1 && data == 'y');
-    while (!profile(growth).run_cnt) usleep(1000);
-    fprintf(stderr, "growth=%llu\n", profile(growth).run_cnt);
+    // Queue more than the reduced window so the sender is cwnd limited.
+    static char payload[256 * 1024];
+    assert(send(sender, payload, sizeof(payload), 0) == sizeof(payload));
+    assert(recv(peer, payload, sizeof(payload), MSG_WAITALL) == sizeof(payload));
+    auto recovered = sample(sender);
+    fprintf(stderr, "growth=%llu cwnd=%u->%u\n", profile(growth).run_cnt,
+            info.tcpi_snd_cwnd, recovered.tcpi_snd_cwnd);
+    assert(profile(growth).run_cnt && recovered.tcpi_snd_cwnd > info.tcpi_snd_cwnd);
     close(peer);
     close(sender);
     close(listener);
