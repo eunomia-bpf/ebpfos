@@ -33,6 +33,8 @@ def check_sites(vmlinux):
     # b_data into rcx/rax, then s_es into the same private object in r14.
     assert fill[0x3a2:0x3ae] == bytes.fromhex("498b4d28 4a8d0421 49894668")
     assert fill[0x9b8:0x9c4] == bytes.fromhex("498b4528 488d0c30 49894e68")
+    # Store the accepted buffer in s_sbh, immediately before the installed probe.
+    assert fill[0x524:0x528] == bytes.fromhex("4d896e60")
     assert put[0x2ef:0x2fa] == bytes.fromhex("49c786 58030000 00000000")
     # Capture the second return before checking for an error or storing s_es.
     assert fill[0x989:0x98c] == bytes.fromhex("4989c5")

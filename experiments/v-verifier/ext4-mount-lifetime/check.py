@@ -40,7 +40,7 @@ def mounts(trace):
         take("start", pid, sb=sb)
         take("resize", pid, sb=sb, size=1024)
         _, read = take("got", pid)
-        _, initial = take("initial", pid, bh=read["bh"])
+        _, initial = take("initial", pid, bh=read["bh"], held=0)
         assert initial["es"] == initial["data"] != 0
         if attempt == "bad_magic":
             take("reject", pid, bh=read["bh"])
@@ -51,14 +51,15 @@ def mounts(trace):
         _, second = take("got", pid)
         sbi = initial["sbi"]
         assert sbi
-        take("retry", pid, sbi=sbi, es=initial["es"], bh=second["bh"])
+        take("retry", pid, sbi=sbi, held=0, es=initial["es"], bh=second["bh"])
         if attempt == "short":
             # A block beyond the end of this device gives ERR_PTR(-ENOMEM).
             assert second["bh"] == (1 << 64) - 12
             take("finish", pid, rc=-12)
             continue
-        _, reload = take("reload", pid, bh=second["bh"], sbi=sbi)
+        _, reload = take("reload", pid, bh=second["bh"], sbi=sbi, held=0)
         assert reload["es"] == reload["data"] + 1024
+        take("installed", pid, sbi=sbi, es=reload["es"], held=second["bh"])
         reuse += reload["es"] == initial["es"] and read["bh"] != second["bh"]
         tasks.append(pid)
         _, result = take("result", pid)
