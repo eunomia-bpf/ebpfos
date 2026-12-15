@@ -21,7 +21,7 @@ def check_sites(vmlinux):
     addresses = {}
     for _, name, index, addr, size in kernel.functions():
         if name in {"ext4_fill_super", "ext4_put_super", "__brelse", "ext4_has_journal_option",
-                    "__ext4_sb_bread_gfp", "kfree", "__kmalloc_cache_noprof",
+                    "__ext4_sb_bread_gfp", "kfree", "__kmalloc_cache_noprof", "ext4_group_desc_init",
                     "ext4_block_bitmap", "ext4_inode_bitmap", "ext4_inode_table",
                     "ext4_free_group_clusters", "ext4_free_inodes_count", "ext4_itable_unused_count"}:
             section = kernel.sections[index]
@@ -49,6 +49,11 @@ def check_sites(vmlinux):
                       ("itable_unused_count", "1c")):
         assert bodies["ext4_" + name].startswith(bytes.fromhex(
             "0fb74e" + low + "488b9758030000 31c0 48833a40"))
+    group = bodies["ext4_group_desc_init"]
+    for pos, code in ((0x23f, "488b8b58030000 48833940 4889442410 7209 8b4020"),
+                      (0x2d4, "488b8358030000 48833840 720e 488b4c2410 8b4124"),
+                      (0x36c, "488b8358030000 48833840 720e 488b4c2410 8b4128")):
+        assert group[pos - 7:].startswith(bytes.fromhex(code))
     # The parent in rbx receives r15, then clears it on failed mounts.
     assert fill[0x7b:0x82] == bytes.fromhex("4c89bb 58030000")
     assert fill[0x832:0x83d] == bytes.fromhex("48c783 58030000 00000000")

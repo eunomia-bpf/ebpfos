@@ -26,10 +26,14 @@ def events(trace):
 
 def mounts(trace):
     rows = iter(events(trace))
+    groups = []
+    sequence = ("group_block", "group_bitmap", "group_table")
 
     def take(kind, pid=None, **expected):
         actual, task, values = next(rows)
-        while actual.startswith("desc_"):
+        while actual.startswith("group_"):
+            assert actual == sequence[len(groups) % len(sequence)]
+            groups.append(actual)
             # The first event after a clear must never be another reader.
             assert live and (values["sb"], values["object"]) == live
             assert values["sbi"] == values["object"] and values["width"] in (32, 64)
@@ -95,6 +99,7 @@ def mounts(trace):
             live = None
             take("put_free", task, sb=sb, sbi=0, object=sbi)
             take("done", task)
+    assert groups and len(groups) % len(sequence) == 0
     assert next(rows, None) is None
     return tasks, reuse
 
@@ -175,8 +180,9 @@ def check(out):
     profile = read("profile").splitlines()
     assert profile
     for row in profile:
-        _, hits, missed = row.split()
-        assert int(hits) and not int(missed)
+        probe, hits, missed = row.split()
+        assert not int(missed)
+        assert int(hits) == 0 if probe.startswith("desc_") else int(hits) > 0
     results = []
     for phase in ("before", "active", "after"):
         tasks, reuse = mounts(read(phase + ".trace"))

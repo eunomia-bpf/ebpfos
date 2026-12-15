@@ -48,6 +48,10 @@ for spec in block_bitmap:9:ax inode_bitmap:10:ax inode_table:10:ax free_group_cl
     reg=${rest#*:}
     echo "p:lifes/desc_$name ext4_$name+${rest%:*} sb=%di:x64 object=%$reg:x64 sbi=+856(%di):x64 width=+0(%$reg):u64" >> kprobe_events
 done
+# This image inlines descriptor reads in group initialization.
+echo 'p:lifes/group_block ext4_group_desc_init+0x23f sb=%bx:x64 object=%cx:x64 sbi=+856(%bx):x64 width=+0(%cx):u64' >> kprobe_events
+echo 'p:lifes/group_bitmap ext4_group_desc_init+0x2d4 sb=%bx:x64 object=%ax:x64 sbi=+856(%bx):x64 width=+0(%ax):u64' >> kprobe_events
+echo 'p:lifes/group_table ext4_group_desc_init+0x36c sb=%bx:x64 object=%ax:x64 sbi=+856(%bx):x64 width=+0(%ax):u64' >> kprobe_events
 echo 1 > events/lifes/enable
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
 
