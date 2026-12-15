@@ -410,6 +410,181 @@ theorem shared_path_iff {arg read : Instruction} {adds : Program} :
     obtain ⟨e, mem⟩ := List.exists_mem_of_ne_nil entries nonempty
     exact ⟨⟨(all e mem).1.1, fun x hx => (all x hx).1.2⟩, nonempty, fun x hx => (all x hx).2⟩
 
+/-- Signed offsets reachable with at most the given number of 32-bit
+additions and the final signed 16-bit displacement. -/
+private def reachable (limit : Nat) (x : Int) : Prop :=
+  -32768 - 2147483648 * (limit : Int) ≤ x ∧ x ≤ 32767 + 2147483647 * (limit : Int)
+
+private theorem path_offset {arg read : Instruction} {adds : Program} {limit : Nat}
+    (shape : pathShape arg adds read = true) (short : adds.length ≤ limit) :
+    reachable limit (displacement adds + read.offset) := by
+  have all := (Bool.and_eq_true_iff.mp
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp shape).1).1).1
+  have enc := of_decide_eq_true (List.all_eq_true.mp all read (by simp))
+  have bounds : -2147483648 * (adds.length : Int) ≤ displacement adds ∧
+      displacement adds ≤ 2147483647 * (adds.length : Int) := by
+    clear shape all short
+    induction adds with
+    | nil => simp [displacement]
+    | cons op rest ih =>
+      have low := BitVec.le_toInt (BitVec.ofNat 32 op.immediate)
+      have high := BitVec.toInt_lt (x := BitVec.ofNat 32 op.immediate)
+      simp only [List.length_cons, displacement]
+      omega
+  unfold Encodable at enc
+  unfold reachable
+  omega
+
+/-- Split off one signed immediate, leaving the remaining offset
+reachable with one fewer addition. Every intermediate sum is exact
+in the signed displacement calculation used by checkPath. -/
+private theorem realize (reg : Nat) (valid : reg < 10) (limit : Nat) (x : Int)
+    (within : reachable limit x) :
+    ∃ (adds : Program) (off : Int), adds.length = limit ∧ -32768 ≤ off ∧ off < 32768 ∧
+      displacement adds + off = x ∧
+      ∀ op ∈ adds, Encodable op ∧ op = ⟨0x07, reg, 0, 0, op.immediate⟩ := by
+  induction limit generalizing x with
+  | zero =>
+    unfold reachable at within
+    exact ⟨[], x, rfl, by omega, by omega, by simp [displacement], by simp⟩
+  | succ n ih =>
+    let d := max (-2147483648 : Int) (min x 2147483647)
+    have tail : reachable n (x - d) := by
+      unfold reachable at within ⊢
+      unfold d
+      omega
+    obtain ⟨rest, off, len, lo, hi, eq, ops⟩ := ih _ tail
+    let imm := BitVec.ofInt 32 d
+    let op : Instruction := ⟨0x07, reg, 0, 0, imm.toNat⟩
+    have decoded : (BitVec.ofNat 32 op.immediate).toInt = d := by
+      change (BitVec.ofNat 32 imm.toNat).toInt = d
+      rw [BitVec.ofNat_toNat, BitVec.setWidth_eq]
+      exact BitVec.toInt_ofInt_eq_self (by decide) (by unfold d; omega) (by unfold d; omega)
+    refine ⟨op :: rest, off, by simp [len], lo, hi, ?_, ?_⟩
+    · rw [displacement, decoded]
+      omega
+    · rw [List.forall_mem_cons]
+      refine ⟨⟨?_, rfl⟩, ops⟩
+      simp [Encodable, op, imm.isLt, show reg < 16 by omega]
+
+private def loads : List Nat := [0x71, 0x69, 0x61, 0x79]
+
+private theorem supported {code : Nat} (ok : loadWidth code = some width) : code ∈ loads := by
+  unfold loadWidth at ok
+  split at ok <;> simp_all [loads]
+
+/-- For each width intersect the old legal start positions with the
+reachable displacements. An empty intersection imposes no obligation. -/
+def Window.reusable (old next : Window) (limit : Nat) : Bool :=
+  loads.all fun code => (loadWidth code).any fun (bytes : Nat) =>
+    let lo := max old.lo (-32768 - 2147483648 * (limit : Int))
+    let hi := min (old.hi - bytes) (32767 + 2147483647 * (limit : Int))
+    decide (lo ≤ hi → next.lo ≤ lo ∧ hi + bytes ≤ next.hi)
+
+private theorem reusable_iff {old next : Window} {limit : Nat} :
+    old.reusable next limit = true ↔
+    ∀ code bytes, loadWidth code = some bytes → ∀ x, reachable limit x →
+      old.lo ≤ x → x + bytes ≤ old.hi → next.lo ≤ x ∧ x + bytes ≤ next.hi := by
+  rw [Window.reusable, List.all_eq_true]
+  constructor
+  · intro all code bytes load x reach lo hi
+    have test := all code (supported load)
+    simp only [load, Option.any_some, decide_eq_true_eq] at test
+    unfold reachable at reach
+    have bounds := test (by omega)
+    omega
+  · intro all code mem
+    cases load : loadWidth code with
+    | none =>
+      simp [loads] at mem
+      rcases mem with rfl | rfl | rfl | rfl <;> contradiction
+    | some bytes =>
+      simp only [Option.any_some, decide_eq_true_eq]
+      intro overlap
+      have first := all code bytes load (max old.lo (-32768 - 2147483648 * (limit : Int)))
+        (by unfold reachable; omega) (by omega) (by omega)
+      have last := all code bytes load (min (old.hi - bytes) (32767 + 2147483647 * (limit : Int)))
+        (by unfold reachable; omega) (by omega) (by omega)
+      omega
+
+private theorem realize_path {arg seed : Instruction} {limit code : Nat} {x : Int}
+    (ready : pathShape arg [] seed = true) (load : loadWidth code = some width)
+    (within : reachable limit x) :
+    ∃ (adds : Program) (read : Instruction), adds.length = limit ∧
+      pathShape arg adds read = true ∧ loadWidth read.opcode = some width ∧
+      displacement adds + read.offset = x := by
+  simp only [pathShape, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at ready
+  obtain ⟨⟨⟨valid, first⟩, _⟩, _⟩ := ready
+  have small : code < 256 := by
+    have h := supported load
+    simp [loads] at h
+    omega
+  obtain ⟨adds, off, len, lo, hi, pos, ops⟩ := realize arg.destination first.2 limit x within
+  let read : Instruction := ⟨code, 0, arg.destination, off, 0⟩
+  have enc : Encodable read := by
+    simp only [Encodable, read]
+    omega
+  refine ⟨adds, read, len, ?_, load, pos⟩
+  simp only [pathShape, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
+  refine ⟨⟨⟨?_, first⟩, fun op mem => (ops op mem).2⟩, rfl, by simp [read], rfl⟩
+  intro op mem
+  simp at mem
+  rcases mem with rfl | member | rfl
+  · exact valid _ (by simp)
+  · exact (ops _ member).1
+  · exact enc
+
+/-- Reuse of the same context load across a registration change.
+The limit counts additions between the context and field loads. -/
+def checkReuse (kernel : Resident) (prior next : List Entry) (arg : Instruction)
+    (limit : Nat) : Bool :=
+  (sharedWindow kernel prior).any fun old =>
+    (sharedWindow kernel next).any fun w =>
+      next.all (fun e => decide (arg.offset = 8 * (e.argument : Int))) &&
+      old.reusable w limit
+
+/-- One accepted direct load establishes a usable original context.
+Checking four pairs of endpoints then characterizes preservation of
+all accepted paths up to the addition limit, including the empty prefix. -/
+theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat}
+    (ready : checkSharedPath kernel entries arg [] seed = true) :
+    checkReuse kernel entries next arg limit = true ↔
+      ∀ (adds : Program) (read : Instruction), adds.length ≤ limit →
+        checkSharedPath kernel entries arg adds read = true →
+        checkSharedPath kernel next arg adds read = true := by
+  cases before : sharedWindow kernel entries with
+  | none => simp [checkSharedPath, before] at ready
+  | some old =>
+    cases after : sharedWindow kernel next with
+    | none =>
+      constructor
+      · simp [checkReuse, before, after]
+      · intro preserve
+        have invalid := preserve [] seed (by simp) ready
+        simp [checkSharedPath, after] at invalid
+    | some w =>
+      simp only [checkReuse, before, after, Option.any_some, Bool.and_eq_true, reusable_iff]
+      constructor
+      · rintro ⟨slots, bounds⟩ adds read short ok
+        simp only [checkSharedPath, before, after, Option.any_some, Bool.and_eq_true] at ok ⊢
+        obtain ⟨⟨shape, _⟩, fit⟩ := ok
+        refine ⟨⟨shape, slots⟩, ?_⟩
+        cases load : loadWidth read.opcode with
+        | none => simp [Window.accepts, load] at fit
+        | some bytes =>
+          simp only [Window.accepts, load, Option.any_some, decide_eq_true_eq] at fit ⊢
+          exact ⟨fit.1, bounds _ _ load _ (path_offset shape short) fit.2.1 fit.2.2⟩
+      · intro preserve
+        have base := preserve [] seed (by simp) ready
+        simp only [checkSharedPath, before, after, Option.any_some, Bool.and_eq_true] at ready base
+        refine ⟨base.1.2, ?_⟩
+        intro code bytes load x reach lo hi
+        obtain ⟨adds, read, len, shape, fetched, pos⟩ := realize_path ready.1.1 load reach
+        have ok := preserve adds read (by omega)
+        simp only [checkSharedPath, before, after, Option.any_some, Bool.and_eq_true,
+          Window.accepts, fetched, decide_eq_true_eq, pos] at ok
+        exact (ok ⟨⟨shape, ready.1.2⟩, Int.le_refl _, lo, hi⟩).2.2
+
 /-- Register provenance from actual instruction fetches. The context
 contract supplies the words indexed by argument number. -/
 inductive Carries (code : Bytes.Memory) (args : Nat → Word) (start : Nat) :
@@ -588,6 +763,18 @@ example : checkSharedPath paired [callback, other] sample [] previous = true ∧
     checkSharedPath paired [callback, other] sample [] {first with offset := 12} = false ∧
     checkSharedPath paired [callback, {other with argument := 0}] sample [] first = false ∧
     checkSharedPath paired [] sample [] first = false := by decide
+
+-- At the largest signed load displacement, an eight-byte read ends
+-- at 32775 (exclusive). One addition can reach the next byte.
+private def large : Resident :=
+  ⟨fun _ => some 0, fun e _ => some ⟨e.member, 0⟩,
+    fun t => some (if t = 0 then 12 else 32778 - t)⟩
+
+example : checkReuse large [callback] [other] sample 0 = true ∧
+    checkReuse large [callback] [other] sample 1 = false ∧
+    checkReuse large [callback] [{other with member := 4}] sample 0 = false ∧
+    checkReuse large [callback] [{other with argument := 0}] sample 0 = false ∧
+    checkReuse large [callback] [] sample 0 = false := by decide
 
 end
 

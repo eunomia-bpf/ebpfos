@@ -26,6 +26,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    that intersecting the relative byte ranges and matching each argument
    slot is equivalent to checking every registration. The resident
    subsystem must supply the complete, nonempty set of entries.
+   With a fixed context load that admits a direct read, `checkReuse_iff`
+   characterizes which registration changes preserve all accepted paths
+   up to a given number of signed immediate additions.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel

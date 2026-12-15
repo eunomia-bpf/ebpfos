@@ -186,8 +186,22 @@ checking the path separately at every entry of a nonempty list.
 code at any listed entry. When registrations change, `reuse_iff` shows
 that all previous byte bounds remain valid exactly when the new range
 contains the first and last bytes of the old range. The argument slot
-still needs its own check. These guarantees require a complete list of
-registrations from the resident subsystem.
+still needs its own check.
+
+For a fixed context load and a limit on the number of additions,
+`checkReuse` checks the argument slot and considers only reachable
+loads. For each width it intersects the old legal start positions
+with the sums of signed 32-bit immediates and a signed 16-bit load
+displacement. If any starts remain, the new range must contain the
+first and last such loads in full. With no additions, the last start
+is at most 32767, so an eight-byte load can still touch byte 32774.
+
+Given one accepted direct load in the original registrations,
+`checkReuse_iff` proves that this test is equivalent to preserving every
+accepted path within the limit. The reverse direction constructs an
+encodable sequence for each reachable start. This concerns the context
+load, additions and field load checked by `checkSharedPath`. It assumes
+complete registration lists from the resident subsystem.
 
 These results assume correct resident layouts, context words and entry
 binding. The subsystem must supply a live readable object and pass the
