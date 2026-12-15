@@ -244,6 +244,26 @@ byte there. The table must accurately describe the live allocations
 and their permissions. An address alone cannot establish lifetime
 or distinguish reuse of the same storage.
 
+`Retention.History` interleaves context instructions with the
+[object transitions](../../Core/Objects.lean) and records each resulting
+object state, including changes with no visible event. Before each
+object transition, an abstract reference to the tracked allocation
+must correspond to a real reference in that state. The reference slot
+can change. Starting with a reference at the use site, B2 traces it back
+to every transition. The removal rule then gives `descriptor_history`, which proves that
+the original descriptor survives throughout. Removing an object and
+recreating it with the same layout would break this property even if
+the address and the final lookup result were identical.
+
+For a verified entry that borrows the reference, `retained_lookup`
+derives the use-site reference and transports a successful lookup to
+every recorded table. Other objects may come and go. This requires a
+complete history, an accurate correspondence between references and
+allocations, and checked tables that represent the surviving allocation
+with stable storage and permissions. The argument value and resident
+entry facts stay fixed. The proof does not recover allocation identities
+from addresses or cover unrecorded changes inside opaque calls.
+
 For straight-line callbacks, `checkPath` checks the context slot selected
 by the first load, any sequence of signed immediate additions to the
 same register, and the source register of the field load. It rejects

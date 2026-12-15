@@ -1,3 +1,5 @@
+import Core.Objects
+import Instances.EBPFOS.SafeFrames
 import Instances.EBPFOS.SafeEntry
 import Instances.EBPFOS.SafeFields
 
@@ -338,5 +340,90 @@ theorem resident_instruction {s u : FieldWriter.Machine} {event : Option FieldWr
     intro overlap
     exact different (B3.Resident.overlap_unique checked hit seen (by omega) (by omega))
   exact ⟨disjoint, fun i h => frame _ (by omega)⟩
+
+namespace Retention
+
+open ContextTyping
+
+/-- The B2 resource name and the allocation identifier refer to the
+same object. At each ownership transition, a held reference must be
+backed by a real reference to that allocation. Its slot may change.
+Record every resulting world, including steps with no visible event. -/
+inductive History (p : Program)
+    (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+    (body : Body) (name : String) (id : Nat) :
+    Machine → Objects.World → List Objects.World → Machine → Objects.World → Prop where
+  | done (m w) : History p native body name id m w [] m w
+  | instruction {m n u w z worlds} :
+      ContextTyping.Step p native m n →
+      History p native body name id n w worlds u z →
+      History p native body name id m w worlds u z
+  | change {m u w next z worlds event} :
+      Objects.Step body w event next →
+      (B2.HasRef p m.state name → ∃ ref, w.references ref = some id) →
+      History p native body name id m next worlds u z →
+      History p native body name id m w (next :: worlds) u z
+
+variable {p : Program}
+  {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+  {body : Body} {name : String} {id : Nat} {m u : Machine}
+  {w z : Objects.World} {worlds : List Objects.World} {d : Objects.Descriptor}
+
+theorem History.execution (run : History p native body name id m w worlds u z) :
+    ContextTyping.Execution (ContextTyping.Step p native) m u := by
+  induction run with
+  | done => exact .nil _
+  | instruction step _ ih => exact .cons step ih
+  | change _ _ _ ih => exact ih
+
+/-- A reference at the use site suffices to protect the descriptor at
+every intermediate state. Checking the two endpoints alone would allow
+destruction and creation with the same layout at the same address. -/
+theorem descriptor_history (checked : ContextTyping.check p = true)
+    (balance : B2.balanced p = true) (effects : NativeSound native) (typed : Typed p m)
+    (wf : Objects.WellFormed w) (live : w.objects id = some d)
+    (run : History p native body name id m w worlds u z) (held : B2.HasRef p u.state name) :
+    z.objects id = some d ∧ ∀ t ∈ worlds, t.objects id = some d := by
+  induction run with
+  | done => exact ⟨live, by simp⟩
+  | instruction step _ ih => exact ih (checked_step checked effects typed step) wf live held
+  | @change m u w next z worlds event step covers rest ih =>
+    have before := B2.reference_origin checked balance effects typed rest.execution held
+    obtain ⟨ref, found⟩ := covers before
+    obtain ⟨_, old, kept⟩ := Objects.reference_keeps_object wf step ref id found
+    have same : next.objects id = some d := kept.trans (old.symm.trans live)
+    obtain ⟨last, later⟩ := ih typed (Objects.preservation wf step) same held
+    exact ⟨last, List.forall_mem_cons.mpr ⟨same, later⟩⟩
+
+/-- The allocation's descriptor fixes the buffer for this lifetime.
+Other allocations, their positions in the table and their permissions
+can change. Each snapshot must still describe the live allocations. -/
+theorem retained_lookup (checked : ContextTyping.check p = true)
+    (balance : B2.balanced p = true) {b : SafeCalls.Boundary} (safe : Admitted p b)
+    (effects : NativeSound native) {fn : Nat} {f : ContextTyping.Function} {entry : Node}
+    (function : p.functions[fn]? = some f) (start : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = fn) (localBody : f.external = false)
+    (tier : b.member fn = some .verified) (borrowed : B2.HasRef p f.before name)
+    (wf : Objects.WellFormed w) (live : w.objects id = some d)
+    (run : History p native body name id ⟨f.entry, f.before, []⟩ w worlds u z)
+    {table : Objects.World → List B3.Buffer} {buffer : Objects.Descriptor → B3.Buffer}
+    (tables : ∀ t ∈ w :: z :: worlds, B3.Resident.checkObjects c.layout (table t) = true)
+    (represents : ∀ t ∈ z :: worlds, ∀ desc, t.objects id = some desc → buffer desc ∈ table t)
+    (initial : lookup c e (table w) arg = some (buffer d)) :
+    ∀ t ∈ z :: worlds, t.objects id = some d ∧ lookup c e (table t) arg = some (buffer d) := by
+  have held := (B2.reference_objects checked balance safe effects function start owner
+    localBody tier run.execution name).mpr borrowed
+  have before : entry.before = f.before := by
+    simpa [localBody, start] using (Bool.and_eq_true_iff.mp (checked_function checked function)).2
+  have typed : Typed p ⟨f.entry, f.before, []⟩ := ⟨⟨entry, start, before.symm⟩, by simp⟩
+  have kept : ∀ t ∈ z :: worlds, t.objects id = some d :=
+    List.forall_mem_cons.mpr (descriptor_history checked balance effects typed wf live run held)
+  obtain ⟨_, binding⟩ := (lookup_iff (tables w (by simp))).mp initial
+  intro t seen
+  have same := kept t seen
+  exact ⟨same, (lookup_iff (tables t (List.mem_cons_of_mem _ seen))).mpr
+    ⟨represents t seen d same, binding⟩⟩
+
+end Retention
 
 end Replacement.EBPFOS.EntryStores

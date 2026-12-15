@@ -85,7 +85,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    and covers the store through exit at each entry. Given a checked
    table of live objects, the argument and resident member offset
    identify the writable object. Even a store of the existing value
-   must miss every other listed object.
+   must miss every other listed object. A borrowed B2 reference
+   preserves the lookup across table changes when each reference
+   corresponds to the live allocation and its storage and permissions
+   remain stable. This covers intermediate removals of other objects.
    The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
    field grants and buffer requirements across forwarding calls.
    For certified word stores, it resolves the operator's field names
