@@ -102,6 +102,20 @@ with the kernel verifier serving as the sole safety trust anchor:
    to kernel/operator policy definitions (or statically verified private
    ownership), so a submitted component cannot grant itself write access to
    arbitrary shared fields under `safe`.
+   The [entry store proof](../../formal/Instances/EBPFOS/EntryStores.lean)
+   applies entry load bounds to word stores. An operator grant and a
+   matching write request cannot extend a direct entry's prototype.
+   Even when a callback can use a larger enclosing object, the store
+   still needs write permission for the field on that type.
+   A shared writer must pass at every registered entry. For aligned
+   objects, the check is independent of the eventual base address
+   and covers the store through exit at each entry. Given a checked
+   table of live objects, the argument and resident member offset
+   identify the writable object. Even a store of the existing value
+   must miss every other listed object. A borrowed B2 reference
+   preserves the lookup across table changes when each reference
+   corresponds to the live allocation and its storage and permissions
+   remain stable. This covers intermediate removals of other objects.
    The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
    field grants and buffer requirements across forwarding calls.
    For certified word stores, it resolves the operator's field names
@@ -188,6 +202,31 @@ path calls into a `trusted` callee (see issue #2).
    with the same per-token changes. The restored snapshot must pass
    its own admission checks. Moving live register values, pointers
    and stack bytes between native frames remains open.
+   For a returning warning, the [site proof](../../formal/Instances/EBPFOS/SafeWarnings.lean)
+   requires a direct, permitted call with one constant 32-bit site number.
+   It binds the original no-message record to the entry, owner, instruction,
+   context and successor. The ordinal counts every 12-byte slot from the
+   start of the linked table. With a fixed grant, inserting records at the
+   front invalidates the old number even if it still lies in the table.
+   Across serialized updates, a mark by any entry sharing the site
+   suppresses another report until the next full clear. Neither operation
+   changes the taint code. A successful worker take requires a request
+   that observed a clear once bit since the previous take of that site.
+   For entry grants, `Deferred.published_take` traces the request to a
+   checked version with matching requested and published entries.
+   This assumes complete call attribution and fixed image and boot grants.
+   A bit behind the worker's cursor needs another queued pass or
+   a scheduling request still to be submitted. Once submissions finish
+   and requests stop, the remaining scan and at most one further pass
+   take each pending ordinal exactly once, assuming worker progress.
+   A take can still result in a suppressed report.
+   For a normal return, `Deferred.returning_request` derives the
+   constant from the reached call under the resolved root. Both the
+   entry grant and ordinary program permission are required. The
+   successor preserves the checked stack and resource state
+   independently of later reporting. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/analysis.md)
+   supplies candidate numbers. Resident authorization, the actual reporting
+   effects and their write footprint remain separate obligations.
    The [scoped rule proof](../../formal/Instances/EBPFOS/RuleSelection.lean)
    checks ownership across all prepared versions, including inactive
    ones. Replacing only the selector preserves the entry checks. An

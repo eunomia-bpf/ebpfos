@@ -157,6 +157,10 @@ RCU or reference leaks under the B2 balance check.
 call targets and kernel permissions to the existing context and return-stack
 proofs in `Core/ContextTyping.lean`.
 
+[`SafeWarnings.lean`](../formal/Instances/EBPFOS/SafeWarnings.lean) checks
+returning warning requests against the running image and relates a normal
+return to the verified continuation and protected heap cells.
+
 [`SafeSleep.lean`](../formal/Instances/EBPFOS/SafeSleep.lean) derives B1
 sleepability from resident contracts and checks transitive calls against
 the caller's current context.
@@ -213,6 +217,10 @@ local-stack layout and full global CALL/RET correspondence remain separate.
 [`SafeEntry.lean`](../formal/Instances/EBPFOS/SafeEntry.lean) relates
 subsystem callback types and signed pointer ranges to the byte bounds
 of loads from the original argument object.
+
+[`EntryStores.lean`](../formal/Instances/EBPFOS/EntryStores.lean) checks
+the same entry bounds for word stores and ties each store to a named
+field grant and the writing subprogram's request.
 
 `formal/Instances/EBPFOS/FrameGlobal.lean` joins the actual captured header to
 the existing `X86Program.Global` and its finite/infinite all-CPU field/TSO/
@@ -1099,6 +1107,8 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Discover final native owners and transitive private copies without merging holders; retain group roots and compute one closure at a time before streaming it. Indirect target sets remain open native boundaries. | [minimal_components.h](../tools/componentizer/component_link/minimal_components.h) |
 | Retain an entire source module, including its owned callback/data tables. This is source selection only, before the normal compiler and verifier. | [module_scope.cpp](../tools/componentizer/component_link/module_scope.cpp) |
 | BTF producers can coalesce fixed C array dimensions differently. Detect that representation difference only after the complete parameter layout has matched. This supplies no new element type, byte extent or capability. | [native_array_shapes.h](../tools/componentizer/component_link/native_array_shapes.h) |
+| Find candidate warning records and retain their full-table ordinals. | [warning_sites.py](../tools/componentizer/component_link/warning_sites.py) |
+| Lower returning, no-message once warnings to constant site requests before object emission. | [returning_warnings.h](../tools/componentizer/component_link/returning_warnings.h) |
 | Package compiler-selected resident bodies as one ordinary libbpf object. | [native_component.cpp](../tools/componentizer/component_link/native_component.cpp) |
 | A void/primitive input tagged solely untrusted has zero memory extent in ordinary global verification. Reuse scalar address words at a native entry with no compiled callers; retain all instructions and reverify every use. Typed objects and stronger argument contracts keep their original interface. | [native_entry_addresses.h](../tools/componentizer/component_link/native_entry_addresses.h) |
 | Compile against an explicitly selected native entry's existing interface. This narrows the global BPF precondition; it does not bless its callers. Source offsets and types stay intact. The ordinary verifier checks the body and every BPF caller; the native linker checks these requirements too. | [native_entry_contracts.h](../tools/componentizer/component_link/native_entry_contracts.h) |

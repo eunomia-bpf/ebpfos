@@ -11,6 +11,7 @@ import Instances.EBPFOS.InterleavedCalls
 import Instances.EBPFOS.TypedCalls
 import Instances.EBPFOS.SafeCalls
 import Instances.EBPFOS.SafeSleep
+import Instances.EBPFOS.SafeWarnings
 import Instances.EBPFOS.TypedFields
 import Instances.EBPFOS.SafeFrames
 import Core
@@ -38,6 +39,7 @@ import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.Operations
 import Instances.EBPFOS.FieldRecords
 import Instances.EBPFOS.FieldStores
+import Instances.EBPFOS.EntryStores
 import Instances.EBPFOS.SafeResults
 import Instances.EBPFOS.WordBridge
 import Instances.EBPFOS.ByteEpoch
