@@ -4,7 +4,9 @@ import csv
 import gzip
 import io
 import json
+from itertools import groupby
 from math import isfinite
+import os
 from pathlib import Path
 from statistics import median
 import subprocess
@@ -118,6 +120,15 @@ def check_config(config, baseline):
         raise ValueError('guest configuration differs for ' + ', '.join(sorted(differences)))
 
 
+def cpu_ranges(cpus):
+    """Format the sorted launch affinity as a compact CPU list."""
+    ranges = []
+    for _, group in groupby(enumerate(cpus), key=lambda item: item[1] - item[0]):
+        first, *rest = (cpu for _, cpu in group)
+        ranges.append(f'{first}-{rest[-1]}' if rest else str(first))
+    return ','.join(ranges)
+
+
 def comparison(run, baseline, labels=None):
     config = run['config']
     check_config(config, baseline)
@@ -140,6 +151,9 @@ def comparison(run, baseline, labels=None):
             report += (f'- {column} uses kernel `{kernel}` and component library `{library}`'
                        f' with benchmark source `{source}`\n')
     for column, record in columns:
+        if 'host_cpu_affinity' in record:
+            allowed = cpu_ranges(record['host_cpu_affinity'])
+            report += f'\n{column} host CPUs allowed at launch — {allowed}.\n'
         if 'vcpu0_host_cpus' in record:
             cpus = record['vcpu0_host_cpus']
             observed = ', '.join(map(str, sorted(set(cpus)))) or 'unavailable'
@@ -188,19 +202,28 @@ def paired_summary(runs, baselines, labels=None):
 
     def last_cpu(record):
         samples = record.get('vcpu0_host_cpus')
-        return samples[-1] if samples else 'unavailable'
+        last = samples[-1] if samples else 'unavailable'
+        if 'host_cpu_affinity' in record:
+            return f"{last} (allowed {cpu_ranges(record['host_cpu_affinity'])})"
+        return last
+
+    def timings(record):
+        values = record['medians']
+        return f"{values['active']:.2f} / {values['ordinary']:.2f} = {ratio(record):.5f}"
 
     changes = [ratio(run) / ratio(base) - 1 for base, run in pairs]
     summarize_changes('Active / ordinary getpid ratio', changes)
     left, right = labels or ('main', 'this PR')
     lines.extend(['', 'Last host CPU sampled for vCPU 0 during each boot. '
-                  'These samples cannot locate individual rounds.', '',
+                  'Parentheses show the launcher affinity when recorded. '
+                  'These samples cannot locate individual rounds. '
+                  'Getpid medians are in ns/call.', '',
                   f'| Pair | {left} CPU | {right} CPU | {left} active / ordinary | '
                   f'{right} active / ordinary | Ratio change |',
                   '| --- | --- | --- | --- | --- | --- |'])
     for i, ((base, run), change) in enumerate(zip(pairs, changes), 1):
         lines.append(f'| {i} | {last_cpu(base)} | {last_cpu(run)} | '
-                     f'{ratio(base):.5f} | {ratio(run):.5f} | {change:+.2%} |')
+                     f'{timings(base)} | {timings(run)} | {change:+.2%} |')
     return '\n'.join(lines) + '\n'
 
 
@@ -282,7 +305,8 @@ def main():
         out.mkdir(parents=True)
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         # A prebuilt image and a shared library may both predate this checkout.
-        run = dict(revision=revision, image=str(image), config=config, input_revisions=revisions)
+        run = dict(revision=revision, image=str(image), config=config, input_revisions=revisions,
+                   host_cpu_affinity=sorted(os.sched_getaffinity(0)))
         (out/'run.json').write_text(json.dumps(run, indent=2)+'\n')
         launch = f"""set -e
 /bin/busybox mkdir -p /sys/fs/cgroup

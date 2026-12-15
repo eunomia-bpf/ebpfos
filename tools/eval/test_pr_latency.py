@@ -228,7 +228,12 @@ def test_paired_getpid_context(tmp_path, monkeypatch, capsys):
         for flag, (ordinary, active) in zip(('--baseline', '--replay'), pair):
             root = tmp_path/f'{i}{flag}'
             write_samples(root/'latency', [999, ordinary], active=[999, active])
-            (root/'run.json').write_text(json.dumps(dict(config=dict(rounds=1, warmup=1))))
+            run = dict(config=dict(rounds=1, warmup=1))
+            if i == 0 and flag == '--baseline':
+                run['host_cpu_affinity'] = [0, 1, 2, 9]
+            if i == 1:
+                run['host_cpu_affinity'] = [0] if flag == '--baseline' else [8, 9]
+            (root/'run.json').write_text(json.dumps(run))
             samples = []
             if i == 0:
                 cpus = [9, 2, 0] if flag == '--baseline' else [2, 9]
@@ -244,9 +249,12 @@ def test_paired_getpid_context(tmp_path, monkeypatch, capsys):
     report = capsys.readouterr().out
     assert '| Active / ordinary getpid ratio | +0.00% | -25.00% | +50.00% |' in report
     assert '| Pair | before CPU | after CPU | before active / ordinary | after active / ordinary |' in report
-    assert '| 1 | 0 | 9 | 0.90000 | 0.90000 | +0.00% |' in report
-    assert '| 2 | unavailable | unavailable | 0.50000 | 0.75000 | +50.00% |' in report
-    assert '| 3 | unavailable | unavailable | 1.20000 | 0.90000 | -25.00% |' in report
+    assert ('| 1 | 0 (allowed 0-2,9) | 9 | 63.00 / 70.00 = 0.90000 | '
+            '108.00 / 120.00 = 0.90000 | +0.00% |') in report
+    assert ('| 2 | unavailable (allowed 0) | unavailable (allowed 8-9) | '
+            '10.00 / 20.00 = 0.50000 | 30.00 / 40.00 = 0.75000 | +50.00% |') in report
+    assert ('| 3 | unavailable | unavailable | 12.00 / 10.00 = 1.20000 | '
+            '18.00 / 20.00 = 0.90000 | -25.00% |') in report
 
 
 def test_host_cpu_samples(tmp_path):
@@ -280,12 +288,17 @@ def test_record_build_revisions(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(bench, 'guest', export)
     base, current = tmp_path/'base', tmp_path/'current'
     args = ['--image', __file__, '--kernel-revision', 'kernel-a']
+    monkeypatch.setattr('os.sched_getaffinity', lambda pid: {0, 1, 2, 3})
     invoke(*args, '--output', base, '--library-revision', 'lib-a')
+    monkeypatch.setattr('os.sched_getaffinity', lambda pid: {9, 3, 2})
     report = invoke(*args, '--output', current, '--library-revision', 'lib-b',
                     '--baseline', base)
     for name in ('run.json', 'summary.json'):
         record = json.loads((current/name).read_text())
         assert record['input_revisions'] == {'kernel': 'kernel-a', 'library': 'lib-b'}
+        assert record['host_cpu_affinity'] == [2, 3, 9]
+    assert 'main host CPUs allowed at launch — 0-3.' in report
+    assert 'this PR host CPUs allowed at launch — 2-3,9.' in report
     assert record['vcpu0_host_cpus'] == [9, 3, 9]
     assert 'main host CPUs observed for vCPU 0 over the boot (0 samples) — unavailable' in report
     assert 'this PR host CPUs observed for vCPU 0 over the boot (3 samples) — 3, 9' in report
@@ -294,7 +307,9 @@ def test_record_build_revisions(tmp_path, monkeypatch, capsys):
     assert 'cpu, 4 vCPUs, 2048 MiB, cgroup scope' in report
     assert '200000 calls per getpid sample' in report
     assert f"benchmark source `{record['revision']}`" in report
-    assert invoke('--replay', current, '--baseline', base) == report
+    with monkeypatch.context() as replay_host:
+        replay_host.setattr('os.sched_getaffinity', lambda pid: {42})
+        assert invoke('--replay', current, '--baseline', base) == report
     single = invoke('--replay', current)
     assert 'Recorded run uses kernel `kernel-a` and component library `lib-b`' in single
     assert 'main' not in single and 'this PR' not in single

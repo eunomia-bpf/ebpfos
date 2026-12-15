@@ -987,12 +987,20 @@ source revisions and kernel version must also agree.
 
 The paired report also divides each boot's active getpid median by its
 ordinary getpid median, then compares those ratios within each pair.
-If both times double, the ratio change is zero. Read the absolute timings
-alongside the ratio to see slowdowns shared by both paths. Pair numbers
+Each row shows both medians in ns/call alongside their ratio. If both
+times double, the ratio change is zero. The calculation uses the full
+precision of the medians before rounding for display. Pair numbers
 match the comparison headings. The last observed host CPU for vCPU 0
 comes from the recorded sample order and appears as `unavailable` if
 there was no observation. It cannot identify where a timed round ran.
-All pairs contribute regardless of placement.
+The allowed CPU list in parentheses comes from the launcher's affinity
+just before boot, saved in `run.json` as `host_cpu_affinity`. For example,
+`2 (allowed 0-7)` means the launcher could use CPUs 0 through 7 and the
+last sample of vCPU 0 was on CPU 2. Older runs omit the list. Replay
+never substitutes the current host's affinity. All pairs contribute
+regardless of placement. To compare two revisions on a host with different
+core speeds, give both runs of each pair the same CPU set and check the
+observed CPUs as well.
 The individual tables remain available to inspect outliers.
 
 To reproduce the table after replacing the image, keep both run directories
