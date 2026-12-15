@@ -319,7 +319,11 @@ def scheduler_groups(name):
     if name == 'fair':
         root = 'set_next_task_fair'
         shared = ['update_cfs_rq_load_avg']
-        steps = [('with_dequeue', '__dequeue_entity'), ('with_erase', '__rb_erase_color')]
+        steps = [('with_dequeue', '__dequeue_entity'), ('with_erase', '__rb_erase_color'),
+                 ('with_entity_avg', '__update_load_avg_se'),
+                 ('with_segments', '__accumulate_pelt_segments'),
+                 ('with_cfs_avg', '__update_load_avg_cfs_rq'),
+                 ('with_tick', 'hrtick_start_fair')]
     elif name == 'clock':
         root = 'update_rq_clock'
         shared = []
@@ -332,6 +336,11 @@ def scheduler_groups(name):
     for label, callee in [(name, None), *steps]:
         if callee:
             inputs.append(callee)
+        # These definitions travel in the provider of their caller.
+        if callee == 'sched_clock_cpu':
+            shared.append('native_sched_clock')
+        if callee == '__update_load_avg_cfs_rq':
+            shared.append('__do_trace_pelt_cfs_tp.5156')
         groups[label] = dict(inputs=inputs.copy(), members=inputs + shared)
     return groups
 
