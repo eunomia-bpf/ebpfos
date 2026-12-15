@@ -108,12 +108,10 @@ def check_readers(request, tmp_path, group, cases, policies):
             subprocess.run([tree / 'compiler/koperation-ids', native], stdin=src, stdout=dst,
                            check=True)
         obj = work / 'version.o'
-        emit = [codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
-                '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
-                '--source-invariants']
-        subprocess.run([*emit, body, '-o', obj], check=True)
-        elf = ELF(obj, machine=247)
-        sections = elf.sections
+        subprocess.run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
+                        '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
+                        '--source-invariants', body, '-o', obj], check=True)
+        sections = ELF(obj, machine=247).sections
         assert not any(s.data for s in sections if s.name == '.bpf.native')
         code, = (s.data for s in sections if s.name == 'component/' + name)
         # Require the checked operation itself, even if the source body changes.
@@ -126,11 +124,14 @@ def check_readers(request, tmp_path, group, cases, policies):
             # Keep the instructions, omit the shared field requests and nominal writer ABI.
             bounded = work / 'bounded.o'
             describe(passes[:-1], work / 'bounded.bc')
-            subprocess.run([*emit, work / 'bounded.bc', '-o', bounded], check=True)
+            subprocess.run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
+                            '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
+                            '--source-invariants', work / 'bounded.bc', '-o', bounded], check=True)
             alt = {s.name: s.data for s in ELF(bounded, machine=247).sections}
             assert alt['component/' + name] == code
             assert b'component.write/' not in alt['.BTF']
             calls = {i * 8 for i, (op, *_) in enumerate(struct.iter_unpack('<BBhi', code)) if op == 0x85}
+            elf = ELF(obj, machine=247)
             rel, = (i for i, s in enumerate(sections) if s.name == '.relcomponent/' + name)
             assert len(calls) == 3
             assert calls == {off for off, info in elf.relocation_entries(rel)
@@ -148,12 +149,18 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
         disk = tmp_path/'nojournal.img'
         subprocess.run(['mkfs.ext4', '-q', '-O', '^has_journal', '-F', disk, '16M'], check=True)
         files[disk.name] = disk
-        readers = {'buffer': 'ext4_buffer_uptodate', 'journal': 'ext4_has_journal_option'}
+        readers = {name.removeprefix('ext4_'): name for name, denials in cases.items()
+                   if 'safe' not in denials}
+        calls = {args[-1]: pc for pc, op, *args in instructions(native, 'ext4_fill_super')
+                 if op == 'call' and args}
         exercise = {name: f'mount_test {label}' for label, name in readers.items()}
         # Sample the native bodies past the entry patch. Each unchanged reader
         # is a positive control for the other on the same cold mount.
         launch += '/bin/busybox mount -t tracefs tracefs /trace\n'
         for label, name in readers.items():
+            if f'<{name}>' in calls:
+                site = calls[f'<{name}>']
+                launch += f"echo 'p:{label}_call ext4_fill_super+{site}' >> /trace/kprobe_events\n"
             offset = body_offset(native, name)
             launch += f"echo 'p:{label}_native {name}+{offset}' >> /trace/kprobe_events\n"
         launch += """
@@ -226,6 +233,9 @@ wake_test before
             calls = trace.count('idle_call:')
             assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
     if group == 'ext4':
-        for phase in ('before', 'buffer', 'journal', 'after'):
+        for phase in ('before', *readers, 'after'):
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
+            for label, name in readers.items():
+                if f'<{name}>' in calls:
+                    assert f'{label}_call:' in trace, trace
             assert {r for r in readers if f'{r}_native:' in trace} == readers.keys() - {phase}, trace
