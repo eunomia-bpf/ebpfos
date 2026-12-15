@@ -179,13 +179,18 @@ SEC("kprobe/finish_task_switch") int policy_b3_write(void *ctx)
  WRITE_TASK_PID(bpf_get_current_task_btf());
  return 0;
 }
-#elif CASE == 8
+#elif CASE == 8 || CASE == 38
 /* This request requires a matching operator grant. Load only. */
 __attribute__((btf_decl_tag("component.write/init_task/pid")))
 SEC("kprobe/finish_task_switch") int policy_b3_allowed(void *ctx)
 {
+#if CASE == 38
+ __u32 *pid = (__u32 *)((char *)bpf_get_current_task_btf() + TASK_PID_OFFSET);
+ return __sync_val_compare_and_swap(pid, 0, 1);
+#else
  WRITE_TASK_PID(bpf_get_current_task_btf());
  return 0;
+#endif
 }
 #elif CASE == 9
 /* Control: the identical write program under livepatch loads unchanged. */
