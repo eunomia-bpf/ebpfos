@@ -7,16 +7,29 @@ from pathlib import Path
 import sys
 
 import run
+from tools.eval.composition.version import defined_functions
 
 
-def configurations():
+def configurations(directory, *, replay=False):
+    # A prepared unit may carry private source bodies. Collect them from
+    # the selected inputs before packaging, never from guest diagnostics.
+    if not replay:
+        providers = json.loads((directory / 'source-providers.json').read_text())['units']
+
+    def bodies(name):
+        path = directory / (name + '.bc') if replay else directory / providers[name][0] / 'load.bc'
+        functions = defined_functions(path)
+        assert name in functions
+        return functions
+
     cases = {}
     for root, groups in json.loads((run.HERE / 'scheduler.json').read_text()).items():
         case = cases[root] = run.CASES[root]
         for depth, group in enumerate(groups, 1):
             inputs = group['inputs']
-            case = dict(inputs=case['inputs'] + inputs,
-                        members=case['members'] + inputs + group.get('bundled', []))
+            members = case['members'] + inputs + [f for n in inputs for f in bodies(n)]
+            case = dict(inputs=case['inputs'] + inputs, members=list(dict.fromkeys(members)),
+                        blocked=group['blocked'], parent=root if depth == 1 else root + str(depth - 1))
             cases[root + str(depth)] = case
     return cases
 
@@ -29,6 +42,7 @@ def edges(work, variant):
 
 def boundaries(out, cases):
     result = {}
+    seen = {}
     for label, case in cases.items():
         work = out / label
         for variant in ('original', 'lowered'):
@@ -40,7 +54,9 @@ def boundaries(out, cases):
         assert manifest['members'] == case['members']
         bodies = {name for _, name, local in current if local} | set(manifest['entry_points'])
         assert bodies == set(manifest['members']), (label, bodies ^ set(manifest['members']))
-        if label not in run.CASES:
+        if 'parent' in case:
+            previous = seen[case['parent']]
+            previous_case = cases[case['parent']]
             added = set(case['inputs']) - set(previous_case['inputs'])
             assert added <= {name for _, name, local in previous if not local}
             # Every earlier call must survive in the same caller. Only the
@@ -50,17 +66,17 @@ def boundaries(out, cases):
             expected = Counter((owner, name, local or name in added)
                                for owner, name, local in previous.elements())
             assert kept == expected, (label, kept - expected, expected - kept)
-        previous_case, previous = case, current
+        seen[label] = current
         external = [name for _, name, local in current.elements() if not local]
         result[label] = current.total() - len(external), len(external), ' '.join(sorted(set(external)))
     return result
 
 
 if __name__ == '__main__':
-    cases = configurations()
     if sys.argv[1] == '--report':
         _, _, job, output = sys.argv
         out = Path(output)
+        cases = configurations(out, replay=True)
         counts = boundaries(out, cases)
         rows = list(run.measurements(out, cases))
         writer = csv.writer(sys.stdout, lineterminator='\n')
@@ -71,6 +87,7 @@ if __name__ == '__main__':
             writer.writerow((*row, *counts[row[0]], int(job)))
     else:
         tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
+        cases = configurations(tree / 'inputs/prepared')
         out.mkdir()
         run.build(tree, out, run.toolchain.path('native-component'), cases)
         print(boundaries(out, cases))

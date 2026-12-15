@@ -207,7 +207,7 @@ def compare(tree, out, cases=CASES):
           memory_mib=1024, retire_staging=True)
 
 
-def resident_diagnostic(case, lines):
+def resident_diagnostic(case, lines, blocked=None):
     if case in ('reno', 'cubic'):
         reason = {'reno': 'unsatisfied argument contract for tcp_slow_start arg#0',
                   'cubic': "invalid mem access 'trusted_ptr_or_null_'"}[case]
@@ -219,7 +219,8 @@ def resident_diagnostic(case, lines):
     }
     edges = sorted(line.split('verified -> unverified: ')[1] for line in lines
                    if 'verified -> unverified: ' in line)
-    assert case in expected and edges == expected[case], (case, lines)
+    targets = expected[case] if blocked is None else sorted(blocked)
+    assert edges and edges == targets, (case, edges, targets)
     return 'unverified callees ' + ' '.join(edges)
 
 
@@ -260,7 +261,8 @@ def measurements(out, cases=CASES):
                 assert resident == (missing not in lines), label
                 status = '-EACCES' if resident else '-EINVAL'
                 assert 'load failed: ' + status in error, (label, error)
-                expected = resident_diagnostic(case, lines) if resident else missing
+                expected = (resident_diagnostic(case, lines, cases[case].get('blocked'))
+                            if resident else missing)
             yield case, variant, *counts, 0, expected
 
 
