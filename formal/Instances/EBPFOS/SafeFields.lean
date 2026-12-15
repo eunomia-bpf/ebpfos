@@ -618,6 +618,58 @@ inductive WriteStep (layout : Nat → Option Record) (policy : List (String × S
       FieldWriter.tick program s = some (event, u) →
       WriteStep layout policy root s.bytes event u.bytes
 
+private theorem written_byte (mem : Bytes.Memory) (addr i : Nat) (v : Bytes.Word)
+    (small : i < 4) : Bytes.write mem addr v (addr + i) = Bytes.byte v i := by
+  have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
+  rcases cases with rfl | rfl | rfl | rfl <;> simp [Bytes.write, put]
+
+/-- For any byte of the observed object, either no event touched it or
+the last covering store determines its value and has a resident grant.
+The byte itself need not be aligned. An equal-value store still counts. -/
+theorem byte_history {before after trace}
+    (run : Replacement.Execution (WriteStep layout policy root) before trace after)
+    {point : Nat} (low : root.base.toNat ≤ point)
+    (high : point < root.base.toNat + root.capacity) :
+    (after point = before point ∧
+      ∀ e ∈ trace, point < e.1 ∨ e.1 + 4 ≤ point) ∨
+    ∃ pre post id off value i,
+      trace = pre ++ (root.base.toNat + off, value) :: post ∧
+      root.writeType = some id ∧ Selected layout policy id off ∧
+      point = root.base.toNat + off + i ∧ i < 4 ∧ after point = Bytes.byte value i ∧
+      ∀ e ∈ post, point < e.1 ∨ e.1 + 4 ≤ point := by
+  induction run with
+  | nil => exact .inl ⟨rfl, by simp⟩
+  | @cons before mid after event tail first _ ih =>
+    cases first with
+    | @instruction a count d offset requests owner program s u event alias meets inside
+        aligned ok cert valid arg actual =>
+      obtain ⟨_, extent, minimum, capacity, _⟩ := meets
+      have bound : s.argument.toNat + count ≤ 2^64 := by rw [arg]; omega
+      rcases FieldWriter.instruction_effect cert valid count bound (by omega) actual with
+        ⟨rfl, same⟩ | ⟨rfl, stored⟩
+      · rw [same] at ih
+        exact ih
+      · rw [stored, arg] at ih
+        rw [arg]
+        rcases ih with ⟨unchanged, quiet⟩ | ⟨pre, post, id, off, v, i, split, rest⟩
+        · by_cases miss : point < a.base.toNat + offset ∨ a.base.toNat + offset + 4 ≤ point
+          · exact .inl ⟨unchanged.trans (Bytes.write_frame _ _ _ _ miss),
+              List.forall_mem_cons.mpr ⟨miss, quiet⟩⟩
+          rcases alias with left | right | ⟨base, ty⟩
+          · omega
+          · omega
+          obtain ⟨_, id, typed, selected, _⟩ := allows_iff.mp ok
+          rw [base] at unchanged miss ⊢
+          let i := point - (root.base.toNat + offset)
+          have atByte : point = root.base.toNat + offset + i := by unfold i; omega
+          have small : i < 4 := by unfold i; omega
+          refine .inr ⟨[], tail, id, offset, _, i, rfl, ty.symm.trans typed, selected,
+            atByte, small, unchanged.trans ?_, quiet⟩
+          rw [atByte]
+          exact written_byte _ _ _ _ small
+        · exact .inr ⟨(a.base.toNat + offset, FieldWriter.data s.value) :: pre,
+            post, id, off, v, i, by rw [split]; rfl, rest⟩
+
 /-- Preserve the full store trace, including stores of an unchanged
 value. Silent exits do not contribute a write. -/
 theorem protected_trace (guard : Protected layout policy root off)

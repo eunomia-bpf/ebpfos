@@ -446,6 +446,14 @@ and argument spans may vary while the layout and policy stay fixed.
 and recovers the original word. Every memory change must come from such
 a writer. Unrestricted environment writes are outside this guarantee.
 
+For an individual byte, `Resident.byte_history` identifies the last
+covering store in the trace, its granted field and the byte of the
+stored value that remains in memory. If no store covers that address,
+the original byte remains. The address can be unaligned or in padding.
+A store of the original value still appears in the history. The result
+uses the same fixed layout, policy and alias assumptions as the word
+guarantee above.
+
 These results assume complete resolution of direct and indirect targets,
 correct binding of contracts and certified bodies, and accurate argument
 facts for every execution of each node. The verifier must establish the
