@@ -573,8 +573,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
-        "plugin": false
+        "kernel_build": "vmlinux"
       }
     },
     "external": [],
@@ -668,8 +667,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
-        "plugin": false
+        "kernel_build": "vmlinux"
       }
     },
     "external": [],
@@ -777,8 +775,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
-        "plugin": false
+        "kernel_build": "vmlinux"
       }
     },
     "external": [],
