@@ -867,6 +867,115 @@ theorem frame_balance (checked : check p = true) (balance : balanced p = true)
     rw [heldCount, heldCount, eq]
   omega
 
+/-- Replay a single object's changes without saturating or wrapping.
+Check the initial value even for an empty history. -/
+def replay (limit : Nat) : Nat → List Bool → Option Nat
+  | n, [] => if n ≤ limit then some n else none
+  | n, true :: rest => if n < limit then replay limit (n+1) rest else none
+  | n, false :: rest => if 0 < n ∧ n ≤ limit then replay limit (n-1) rest else none
+
+private theorem replay_high {limit n : Nat} (high : limit < n) (events : List Bool) :
+    replay limit n events = none := by
+  cases events with
+  | nil => simp [replay, Nat.not_le_of_lt high]
+  | cons bit tail =>
+    cases bit <;> simp [replay, Nat.not_le_of_lt high, Nat.not_lt_of_ge (Nat.le_of_lt high)]
+
+private theorem replay_step {before after : Nat} (event : Option Bool)
+    (eq : before + event.toList.count true = after + event.toList.count false)
+    (limit : Nat) (rest : List Bool) :
+    replay limit before (event.toList ++ rest) =
+      if before ≤ limit then replay limit after rest else none := by
+  by_cases high : limit < before
+  · rw [replay_high high, if_neg (Nat.not_le_of_lt high)]
+  rw [if_pos (by omega)]
+  cases event with
+  | none =>
+    simp at eq
+    subst after
+    rfl
+  | some bit =>
+    cases bit <;> simp [List.count_cons] at eq
+    · have pos : 0 < before := by omega
+      have sub : before - 1 = after := by omega
+      simp [replay, pos, sub, Nat.le_of_not_lt high]
+    · have add : before + 1 = after := by omega
+      simp only [Option.toList_some, List.cons_append, List.nil_append, replay, add]
+      split
+      · rfl
+      · exact (replay_high (by omega) rest).symm
+
+/-- The limit applies to the slots held together at a program point,
+including those inherited from a caller. -/
+def fits (p : Program) (ids : List Nat) (limit pc : Nat) : Bool :=
+  (p.nodes[pc]?).any fun n => decide (heldCount n.before ids ≤ limit)
+
+private theorem fits_state (typed : Typed p m) (ids : List Nat) (limit : Nat) :
+    fits p ids limit m.pc = decide (heldCount m.state ids ≤ limit) := by
+  obtain ⟨⟨n, found, same⟩, _⟩ := typed
+  simp [fits, found, same]
+
+/-- Exact on a path. Include the final PC since the last step may
+acquire a token. A balanced history can still exceed the limit. -/
+theorem replay_eq (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (resolve : String → Nat) (key limit : Nat) :
+    let ids := slots p resolve key kind
+    replay limit (heldCount m.state ids) (pcs.filterMap (change p ids)) =
+      if (pcs ++ [u.pc]).all (fits p ids limit) then some (heldCount u.state ids) else none := by
+  dsimp only
+  induction pcs generalizing m with
+  | nil =>
+    have same : m = u := path
+    subst u
+    simp [fits_state typed, replay]
+  | cons pc tail ih =>
+    obtain ⟨rfl, next, step, rest⟩ := path
+    have one : Follows (ContextTyping.Step p native) m [m.pc] next :=
+      ⟨rfl, next, step, rfl⟩
+    have counts := conservation checked balance effects typed ordinary one resolve key
+    dsimp only at counts
+    let ids := slots p resolve key kind
+    have head (xs : List Nat) :
+        (m.pc :: xs).filterMap (change p ids) =
+          (change p ids m.pc).toList ++ xs.filterMap (change p ids) := by
+      cases h : change p ids m.pc <;> simp [h]
+    rw [head] at counts ⊢
+    simp only [List.filterMap_nil, List.append_nil] at counts
+    rw [replay_step _ counts, ih (checked_step checked effects typed step) rest]
+    simp only [List.cons_append, List.all_cons, fits_state typed, Bool.and_eq_true, decide_eq_true_eq]
+    split <;> simp_all only [true_and, false_and, not_false_eq_true, if_false]
+
+/-- A sufficient static check. Unreachable nodes can make it
+conservative. Disjoint lifetimes can share the same capacity. -/
+def checkLimit (p : Program) (ids : List Nat) (limit : Nat) : Bool :=
+  p.nodes.all fun n => decide (heldCount n.before ids ≤ limit)
+
+theorem replay_checked (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (resolve : String → Nat) (key limit : Nat)
+    (bounded : checkLimit p (slots p resolve key kind) limit = true) :
+    let ids := slots p resolve key kind
+    replay limit (heldCount m.state ids) (pcs.filterMap (change p ids)) =
+      some (heldCount u.state ids) := by
+  dsimp only
+  rw [replay_eq checked balance effects typed ordinary path resolve key limit]
+  apply if_pos
+  have atPC {v : Machine} (ok : Typed p v) :
+      fits p (slots p resolve key kind) limit v.pc = true := by
+    obtain ⟨⟨n, found, _⟩, _⟩ := ok
+    simpa [fits, found] using List.all_eq_true.mp bounded n (lookup_member found)
+  induction pcs generalizing m with
+  | nil =>
+    have same : m = u := path
+    subst u
+    simp [atPC typed]
+  | cons pc tail ih =>
+    obtain ⟨rfl, next, step, rest⟩ := path
+    simp [atPC typed, ih (checked_step checked effects typed step) rest]
+
 end Counted
 
 namespace Locks
@@ -1104,6 +1213,16 @@ example : check (aliases 1 2) = true ∧ check (aliases 2 1) = true ∧
     check (aliases 1 1) = false ∧ check (aliases 2 2) = false ∧
     lastChange (aliases 1 2) 2 [0, 1, 2] = some (1, true) ∧
     lastChange (aliases 2 1) 1 [0, 1, 2] = some (0, true) := by decide
+
+-- The last two drops restore the initial count. A limit of two
+-- still fails at the second retain, even if the trace ends there.
+example :
+    let p := aliases 1 2
+    let ids := Counted.slots p (fun _ => 7) 7 .reference
+    let events := [0, 1, 2, 3].filterMap (Counted.change p ids)
+    Counted.checkLimit p ids 2 = false ∧ Counted.checkLimit p ids 3 = true ∧
+    Counted.replay 2 1 (events.take 2) = none ∧ Counted.replay 2 1 events = none ∧
+    Counted.replay 3 1 events = some 1 := by decide
 
 -- The token check accepts both mutex slots. The resident mapping
 -- can still reveal that the two names identify the same lock.

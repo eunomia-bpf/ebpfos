@@ -86,6 +86,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    counts references and readers separately for each object. No prefix
    from a verified local entry releases more than it acquires, including
    inside nested calls. The counts agree at the outermost return.
+   Checking each node's simultaneous holdings against a limit suffices
+   for bounded replay. Along a given path, replay succeeds exactly when
+   every visited state fits, including the state after the last step.
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.

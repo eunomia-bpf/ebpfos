@@ -472,6 +472,19 @@ in every finite prefix, even inside nested calls. At the outermost
 return, acquisitions and releases match for each group. These results
 assume checked, balanced functions and sound native effects.
 
+`B2.Counted.replay_eq` characterizes a bounded counter for a single
+object and kind. Replay starts with the actual number of held slots.
+It returns the final count exactly when every visited state fits the
+limit. This includes the starting state on an empty path and the state
+after the last change. For example, retaining twice from one reference
+and then dropping both needs capacity three even though it returns one.
+
+`B2.Counted.replay_checked` gives a sufficient static check. It counts
+simultaneous holdings at every node, so slots used at disjoint times
+can share capacity. An unreachable node can make the check conservative.
+The bound covers tracked holdings only. Other owners and changes inside
+opaque calls are outside the count.
+
 `B2.inherited_history` starts at a verified local entry and follows
 any finite prefix, including calls made while the entry is suspended.
 For each ordinary token already held on entry, the list of changes is
