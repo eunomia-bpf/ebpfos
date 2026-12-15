@@ -615,14 +615,14 @@ def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
     output = request.config.getoption('--guest-results')/('trusted-source-'+native_kind)
     output.mkdir(parents=True, exist_ok=True)
     source, obj, check = (tmp_path/name for name in ('source.c', 'source.o', 'check.c'))
-    target, program = 'section_build_only_target', 'root'
+    target = 'section_build_only_target'
     if native_kind != "absent":
         codegen = case_option(request, '--codegen')
         if not codegen:
             pytest.skip('provide --codegen for native variadic source')
-        target, program = ('_printk' if native_kind == 'variadic' else
-                           'bpf_trace_run12' if native_kind == 'wide' else
-                           'section_'+native_kind+'_frame'), '__wk_load_test'
+        target = ('_printk' if native_kind == 'variadic' else
+                  'bpf_trace_run12' if native_kind == 'wide' else
+                  'section_'+native_kind+'_frame')
         if native_kind == 'variadic':
             source.write_text('#include <stdarg.h>\n'
                 '__attribute__((section(".init.text"),noinline)) int _printk(const char *fmt,...){'
@@ -658,41 +658,56 @@ def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
             'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
                         '-c', source, '-o', obj], check=True)
-    entries = [dict(object=str(obj), program=program, target=target, tier='auto')]
+    entries = [dict(object=str(obj), target=target, tier='auto')]
     files = prepare_inputs(tmp_path, entries)
     check.write_text('#define main image_link_main\n#include '+
         json.dumps(str(ROOT/'runtime/link/image_link.c'))+'\n#undef main\n'+
-        '#define ENTRY_NAME '+json.dumps(program)+'\n'+
-        '#define NATIVE_FRAME_TARGET '+str(int(native_kind in ('variadic', 'wide')))+'\n'+r'''
+        '#define RECORD_ARGUMENT '+str(int(native_kind in ('packed', 'tail_record')))+'\n'+r'''
 #include <assert.h>
 int main(int argc,char **argv) {
- assert(argc==2 && !read_plan(argv[1]) && count==1);
+ assert(argc==3 && !read_plan(argv[1]) && count==1);
+ load_verified_tiers = !strcmp(argv[2], "verify");
+ assert(entries[0].automatic && entries[0].tier==BPF_PROG_TIER_VERIFIED);
  assert(!load_object(objects));
  assert(!objects->nframes && !objects->frames && !entries[0].sizes);
- assert(entries[0].verified_error<0 && entries[0].tier==BPF_PROG_TIER_TRUSTED);
- struct bpf_program *p=bpf_object__find_program_by_name(objects->bpf,ENTRY_NAME);assert(p);
+ bool verified = load_verified_tiers && RECORD_ARGUMENT;
+ if(load_verified_tiers && !verified) {
+  assert(entries[0].verified_error<0 && entries[0].tier==BPF_PROG_TIER_TRUSTED);
+  assert(entries[0].rejection);
+ } else {
+  assert(!entries[0].verified_error && !entries[0].rejection);
+  assert(entries[0].tier==BPF_PROG_TIER_VERIFIED);
+ }
+ assert(entries[0].execution_tier==(verified ? BPF_PROG_TIER_VERIFIED : BPF_PROG_TIER_TRUSTED));
+ struct bpf_program *p=bpf_object__find_program_by_name(objects->bpf,entries[0].program);
+ assert(p && bpf_program__fd(p)==entries[0].fd);
  assert(bpf_program__type(p)==BPF_PROG_TYPE_TRACING);
  assert(bpf_program__expected_attach_type(p)==BPF_TRACE_REPLACE);
  struct bpf_prog_info info={};__u32 size=sizeof(info);
  assert(!bpf_prog_get_info_by_fd(entries[0].fd,&info,&size));
- assert(info.tier==BPF_PROG_TIER_TRUSTED && info.jited_prog_len);
+ assert(info.tier==entries[0].execution_tier && info.jited_prog_len);
  int link=bpf_link_create(entries[0].fd,0,BPF_TRACE_REPLACE,NULL);
- assert(link<0);
- if(NATIVE_FRAME_TARGET) assert(errno==EOPNOTSUPP);
- puts("trusted source emitted; fixed tracing attachment rejected");
+ /* With no target or saved trampoline, tracing rejects the link itself. */
+ assert(link==-EINVAL && errno==EINVAL);
+ puts("fixed tracing attachment rejected");
  bpf_object__close(objects->bpf);return 0;
 }
 ''')
     library = libbpf()
     subprocess.run(['cc', '-O2', '-static', '-ffunction-sections', '-fdata-sections',
                     '-Wl,--gc-sections', '-I'+str(library.parent.parent/'uapi'),
-                    '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/include/uapi'), check,
+                    '-I'+str(ROOT/'kernel/tools/lib'), '-idirafter', ROOT/'kernel/include/uapi', check,
                     ROOT/'runtime/link/entry_bpf.c', library,
                     '-lelf', '-lz', '-lzstd', '-o', tmp_path/'check'], check=True)
+    # Check direct image loads and verify-first selection in separate processes.
+    modes = ('direct', 'verify')
+    launch = ''.join(f'/check /image.tsv {mode} > /output/{mode}.stdout 2> /output/{mode}.stderr\n'
+                     f'echo $? > /output/{mode}.rc\n' for mode in modes)
     guest(tmp_path/'guest', output, kernel, {**files, 'check': tmp_path/'check'},
-          '/check /image.tsv > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n',
-          'run', memory_mib=1024, timeout_seconds=180, retire_staging=True)
-    assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
+          launch, 'run', memory_mib=1024, timeout_seconds=180, retire_staging=True)
+    for mode in modes:
+        assert read(output, mode+'.rc').strip() == b'0', read(output, mode+'.stderr').decode()
+        assert b'fixed tracing attachment rejected' in read(output, mode+'.stdout')
 
     if native_kind != "absent":
         exports = export_fixture(tmp_path, output, kernel,
