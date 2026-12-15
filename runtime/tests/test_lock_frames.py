@@ -30,6 +30,8 @@ for prefix, flags in [('plain', []), ('io', ['IO'])]:
     MUTEX_CASES[prefix + '-leak'] = (flags + ['LEAK'], 'cannot be used inside bpf_spin_lock-ed region')
     MUTEX_CASES[prefix + '-other'] = (flags + ['DIFFERENT'], UNMATCHED)
     MUTEX_CASES[prefix + '-reacquire'] = (flags + ['REACQUIRE'], None)
+    MUTEX_CASES[prefix + '-switch'] = (flags + ['SWITCH_LOCK'], None)
+    MUTEX_CASES[prefix + '-stale'] = (flags + ['SWITCH_LOCK', 'STALE_UNLOCK'], UNMATCHED)
     MUTEX_CASES[prefix + '-double-unlock'] = (flags + ['DOUBLE_UNLOCK'], UNMATCHED)
 MUTEX_CASES.update({f'indirect-{name}': (flags + ['INDIRECT'], reason)
                     for name, (flags, reason) in MUTEX_CASES.items()})
@@ -71,7 +73,7 @@ def test_mutex_objects(lock_frames):
             expected = ['mutex_lock_io' if 'IO' in flags else 'mutex_lock']
             if 'LEAK' not in flags:
                 expected.append('mutex_unlock')
-            if 'REACQUIRE' in flags:
+            if 'REACQUIRE' in flags or 'SWITCH_LOCK' in flags:
                 expected *= 2
             elif 'DOUBLE_UNLOCK' in flags:
                 expected.append('mutex_unlock')
@@ -82,19 +84,30 @@ def test_mutex_objects(lock_frames):
             assert all(rel['r_info_type'] == (1 if indirect else 10) for rel in relocations), name
             # Repeated indirect targets can be loaded before the first call.
             # Follow each address load to its callx in this straight-line fixture.
-            registers = {}
+            # Track the two entry arguments through register moves as well.
+            registers = {1: 'first', 2: 'second'}
+            arguments = []
             calls = []
             code = elf.get_section_by_name(section).data()
             for i, (op, regs, _, imm) in enumerate(struct.iter_unpack('<BBhi', code)):
                 if op == 0x18 and 8 * i in targets:
                     registers[regs & 15] = targets[8 * i]
+                elif op == 0xbf:  # MOV64 register
+                    registers[regs & 15] = registers.get(regs >> 4)
                 elif op == 0x8d:
                     assert indirect, name
                     calls.append(registers.pop(imm))
                 elif op == 0x85:
                     assert not indirect, name
                     calls.append(targets[8 * i])
+                if op in (0x85, 0x8d):
+                    arguments.append(registers.get(1))
+                    for reg in range(6):
+                        registers.pop(reg, None)
             assert calls == expected, (name, calls)
+            if 'SWITCH_LOCK' in flags:
+                release = 'first' if 'STALE_UNLOCK' in flags else 'second'
+                assert arguments == ['first', 'first', 'second', release], (name, arguments)
 
 
 @pytest.mark.parametrize('kind', ['native', 'spin'])
@@ -149,7 +162,7 @@ def test_lock_frames(request, tmp_path, lock_frames):
     for policy in ('safe', 'livepatch'):
         for kind, (_, _, _, cases) in KINDS.items():
             rows = csv.DictReader(io.StringIO(read(f'{policy}-{kind}.csv')))
-            for (name, (_, reason)), row in zip(cases.items(), rows, strict=True):
+            for (name, (flags, reason)), row in zip(cases.items(), rows, strict=True):
                 log = read(f'{policy}-{kind}-{name}.verifier')
                 reject = reason == DIFFERENT or (policy == 'safe' and reason is not None)
                 assert row['object'] == f'/{kind}-{name}.o' and row['runs'] == '0'
@@ -157,3 +170,8 @@ def test_lock_frames(request, tmp_path, lock_frames):
                 if reject:
                     assert row['error'] == '-22' and reason in log, (row, log[-1200:])
                     assert (DIFFERENT in log) == (reason == DIFFERENT)
+                    if 'STALE_UNLOCK' in flags:
+                        # The first pair must complete before the stale release fails.
+                        trace = log.split('\n0: ', 1)[-1].split(UNMATCHED, 1)[0]
+                        call = '(8d) callx ' if 'INDIRECT' in flags else '(85) call mutex_'
+                        assert trace.count(call) == 4, (row, trace[-1200:])

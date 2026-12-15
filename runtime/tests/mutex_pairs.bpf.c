@@ -33,10 +33,17 @@ int mutex_pairs(struct mutex *first __arg_trusted, struct mutex *second __arg_tr
 #elif !defined(LEAK)
 	call_mutex(mutex_unlock, first);
 #endif
-#ifdef REACQUIRE
-	call_mutex(ACQUIRE, first);
+#ifdef SWITCH_LOCK
+	call_mutex(ACQUIRE, second);
+#ifdef STALE_UNLOCK
+	call_mutex(mutex_unlock, first);
+#else
+	call_mutex(mutex_unlock, second);
 #endif
-#if defined(REACQUIRE) || defined(DOUBLE_UNLOCK)
+#elif defined(REACQUIRE)
+	call_mutex(ACQUIRE, first);
+	call_mutex(mutex_unlock, first);
+#elif defined(DOUBLE_UNLOCK)
 	call_mutex(mutex_unlock, first);
 #endif
 	return 0;
