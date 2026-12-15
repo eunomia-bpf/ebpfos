@@ -824,6 +824,20 @@ link publishes, the second passes exactly when the two do not conflict.
 leaves the other attempt stale. Reinstalling the same program advances
 the epoch but leaves the comparison valid.
 
+Explicit rollback removes one link and leaves the group live.
+`unlink_orders` covers unconditional and conditional updates. If rollback
+wins, an update reports detachment even with a stale expected program.
+A successful update before rollback leaves the replacement program on
+the open handle. Repeated unlink has no additional effect.
+
+`rebind_after_unlink` characterizes the next ownership check. The new
+link can use targets released by rollback and targets that were free.
+A different link in the same group keeps all its reservations.
+For any target previously reserved at the task's path,
+`selection_after_unlink` rules out any contribution from surviving
+links. After rebinding, only the new link can select that target.
+This describes new selections. Existing work retains its own provider.
+
 `offline_effect` counts one epoch increment per link removed from the
 group. In `removal_orders`, an update before removal adds one more
 increment and the open handle retains the new program. Removal first

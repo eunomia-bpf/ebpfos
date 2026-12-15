@@ -224,6 +224,12 @@ theorem selects_iff :
       cases Nat.succ.inj same
       simp [found, member]
 
+private theorem selects_cover (hit : selects path run ctx target a = true) :
+    covers (path ctx.cgroup) target a = true := by
+  obtain ⟨scope, _, v, _, found, contains⟩ := selects_iff.mp hit
+  exact Bool.and_eq_true_iff.mpr ⟨List.isPrefixOf_iff_prefix.mpr scope,
+    List.any_eq_true.mpr ⟨v, List.mem_of_getElem? found, decide_eq_true contains⟩⟩
+
 /-- In one published snapshot, even arbitrary selection programs
 cannot contribute two bindings for the same task address or table. -/
 theorem selected_once (published : Published links) (path : Nat → List Nat)
@@ -231,9 +237,7 @@ theorem selected_once (published : Published links) (path : Nat → List Nat)
     links.countP (selects path run ctx target) ≤ 1 := by
   refine Nat.le_trans (List.countP_mono_left ?_) (exclusive published (path ctx.cgroup) target)
   intro link _ hit
-  obtain ⟨scope, _, v, _, found, contains⟩ := selects_iff.mp hit
-  exact Bool.and_eq_true_iff.mpr ⟨List.isPrefixOf_iff_prefix.mpr scope,
-    List.any_eq_true.mpr ⟨v, List.mem_of_getElem? found, decide_eq_true contains⟩⟩
+  exact selects_cover hit
 
 open ContextTyping SafeCalls.Publication
 
@@ -341,6 +345,93 @@ theorem update_preserves (published : Published h.active) (expected : Option Nat
       simp only [update, live, if_true, ok]
       exact ⟨by simpa [active, live] using Published.update prior ok,
         replace_preserves ok, fun ne => False.elim (ne rfl)⟩
+
+/-- Explicit rollback unlinks only this handle. An open descriptor
+retains the program. Closing it again does not change the epoch. -/
+def unlink (h : Handle) : Handle :=
+  {h with attached := false, epoch := h.epoch + h.attached.toNat}
+
+theorem unlink_preserves (published : Published h.active) :
+    Published h.unlink.active ∧ h.unlink.unlink = h.unlink := by
+  refine ⟨?_, rfl⟩
+  cases live : h.attached with
+  | false => simpa [active, unlink, live] using published
+  | true =>
+    have prior : Published (h.pre ++ h.link :: h.post) := by simpa [active, live] using published
+    exact Published.detach prior
+
+/-- Both orders leave the same active list. Unlink first takes
+precedence even over a stale expectation. A successful update first
+adds one epoch increment and changes the retained program. -/
+theorem unlink_orders (live : h.attached = true) (expected : Option Nat) (next : Nat) :
+    let result := h.update expected next
+    h.unlink.update expected next = (.detached, h.unlink) ∧
+    result.2.unlink.active = h.unlink.active ∧
+    if expected = none ∨ expected = some h.link.program then
+      result.1 = .installed ∧
+      result.2.unlink = { h.unlink with
+        link := {h.link with program := next}
+        epoch := h.epoch + 2 }
+    else result = (.stale, h) := by
+  by_cases ok : expected = none ∨ expected = some h.link.program <;>
+    simp [update, replace, live, ok, unlink, active]
+
+private theorem count_unlink (live : h.attached = true) (pred : Link → Bool) :
+    h.active.countP pred = h.unlink.active.countP pred + (if pred h.link then 1 else 0) := by
+  simp [active, unlink, live, List.countP_append, List.countP_cons, Nat.add_assoc]
+
+/-- A replacement may reuse the released reservations and add free
+ones. It still cannot claim a neighboring link's target, even when
+that link is in the same group and its selector is inactive. -/
+theorem rebind_after_unlink (published : Published h.active) (live : h.attached = true) :
+    checkOwner a h.unlink.active = true ↔
+      ∀ path t, covers path t a = true →
+        covers path t h.link = true ∨ h.active.countP (covers path t) = 0 := by
+  have prior := exclusive published
+  have free := exclusive (unlink_preserves published).1
+  have iff : checkOwner a h.unlink.active = true ↔ Exclusive (a :: h.unlink.active) :=
+    ⟨fun ok => attach_iff.mpr ⟨free, ok⟩, fun ok => (attach_iff.mp ok).2⟩
+  rw [iff]
+  constructor
+  · intro unique path t hit
+    have bound := unique path t
+    rw [List.countP_cons, if_pos hit] at bound
+    rw [count_unlink live]
+    by_cases old : covers path t h.link = true
+    · exact .inl old
+    · right
+      rw [if_neg old]
+      omega
+  · intro allowed path t
+    rw [List.countP_cons]
+    split
+    · next hit =>
+      have bound := prior path t
+      rw [count_unlink live] at bound
+      rcases allowed path t hit with old | vacant
+      · rw [if_pos old] at bound
+        exact bound
+      · rw [count_unlink live] at vacant
+        omega
+    · exact free path t
+
+/-- For a target reserved by the old link, no other selector can
+supply a binding after rollback. Appending a new link leaves just
+its own selection decision for that target. -/
+theorem selection_after_unlink (published : Published h.active) (live : h.attached = true)
+    (reserved : covers (path ctx.cgroup) target h.link = true) (run : Nat → Context → Nat)
+    (fresh : Link) :
+    let chosen := selects path run ctx target
+    h.unlink.active.countP chosen = 0 ∧
+    (h.unlink.active ++ [fresh]).countP chosen = if chosen fresh then 1 else 0 := by
+  have bound := exclusive published (path ctx.cgroup) target
+  have none : h.unlink.active.countP (covers (path ctx.cgroup) target) = 0 := by
+    rw [count_unlink live, if_pos reserved] at bound
+    omega
+  have zero : h.unlink.active.countP (selects path run ctx target) = 0 :=
+    Nat.eq_zero_of_le_zero (Nat.le_trans
+      (List.countP_mono_left fun _ _ hit => selects_cover hit) (Nat.le_of_eq none))
+  exact ⟨zero, by simp [List.countP_append, List.countP_cons, zero]⟩
 
 theorem offline_effect (h : Handle) :
     h.offline.active = h.active.filter (fun l => l.ancestry != h.link.ancestry) ∧

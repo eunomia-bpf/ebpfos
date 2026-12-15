@@ -97,7 +97,9 @@ path calls into a `trusted` callee (see issue #2).
    checks ownership across all prepared versions, including inactive
    ones. Replacing only the selector preserves the entry checks. An
    update racing group removal can change the retained program only
-   if it publishes first. Both orders remove the same links. Work
+   if it publishes first. Both orders remove the same links. Explicit
+   rollback releases only one link's reservations. A new selection
+   for a released target can come only from a new binding. Work
    already holding a provider relies on its original verified body.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes
