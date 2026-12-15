@@ -2,6 +2,19 @@
 
 This file is baseline v1: the original text plus this supplement, as of 2026-10-25. Changes are added here as dated entries that record the operator's words. Implementation follows only what is written in this file.
 
+- **Returning once warnings, 2026-12-15.** For a returning, no-message
+  `WARN_ON_ONCE`, the component packager may request
+  `void bpf_ebpfos_warn_once(u32 site)`. The only argument is a constant
+  zero-based index into the running image's complete static `__bug_table`.
+  Filtering by owner or warning kind must preserve this index. The call
+  passes no pointers, cannot sleep and resumes at the original successor.
+  The packager refuses unsupported warning forms and ambiguous locations.
+  The verifier must independently validate the index, eligible warning,
+  original site and calling context. Source locations grant no authority.
+  The resident implementation must preserve shared once state, reporting,
+  taint and panic policy. No field grant or trust transition follows from
+  a warning request.
+
 - **2026-12-13:** recorded the post-baseline engineering roadmap in [next-plan.md](next-plan.md): treat the compiler as an untrusted hint/contract generator verified independently by the kernel verifier for `safe` runtime components and progressively for verified base-kernel subsystems, enforce zero-`trusted`-escape verified scopes on core hot paths, and standardize single-responsibility PRs with mandatory performance-impact reporting and CI checks. Existing `paper/` artifacts remain frozen.
   - **Polling progress, 2026-12-15.** The [counted poll proof](../../formal/Instances/EBPFOS/SafePoll.lean) distinguishes a clear final sample from counter exhaustion using R2 at block exit. It gives the exact initial count and instruction budget needed to guarantee a clear sample under the stated producer contract.
   - **Implementation status, 2026-12-14.** The [46 changes after the policy split](https://github.com/eunomia-bpf/ebpfos/compare/28c661be32...45bade7767) cover local call membership, paired policy tests, compiler fixes for per-CPU access and bounded loops, and [verified call and return scope](https://github.com/eunomia-bpf/ebpfos/pull/51). The [incremental workflow](../getting-started.md#run-hello-with-safe-publication) uses a prebuilt image and supports rollback across CLI and MCP clients. [Latency comparisons](../testing.md#component-latency-comparison) retain the recorded run settings.

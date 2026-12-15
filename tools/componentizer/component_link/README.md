@@ -19,7 +19,9 @@ Use `native-component --warning-sites INPUT_BC SITES_TSV OUTPUT_BC` after
 packing and before object emission to lower returning, no-message once
 warnings. The [site reader](../../../experiments/v-verifier/resumable-warnings/sites.py)
 extracts candidate ordinals and complete inline locations from the matching
-image. The packager emits a constant `u32` argument to
+image. Index zero is the first record at `__start___bug_table`. Count
+all records before filtering. The index is local to that image and must
+be regenerated after relinking. The packager emits a constant `u32` argument to
 `void bpf_ebpfos_warn_once(u32 site)` and retains the original continuation.
 It refuses ambiguous records and unsupported warning forms. Only the
 resident kernel can authorize a site. Without the resident function the

@@ -49,7 +49,8 @@ run=experiments/v-verifier/resumable-warnings/run.py
 The report reads the saved objects and guest logs without another boot.
 It sums the bytes in `.bpf.native` and counts eight-byte slots in every
 executable section, including `.text`. It checks each warning relocation
-against a call instruction and compares the count with the requests.
+against a call instruction and compares its constant argument with the
+request at the same position in the fixture.
 The publication column comes from the guest exit status after checking
 the diagnostic or the verified entry and rollback ID. To reconstruct
 the first eight rows, use `--report 5559` with the saved output directory
@@ -62,6 +63,13 @@ locations each returned 2. A missing site, changes to path, column or
 owner, a terminal trap, a repeatable warning, and changes to record size,
 line or format each returned 3. None of the eleven refusals emitted
 bitcode. The inputs remain in `refusals/` under the output directory.
+
+Run 5803 also checked the table boundaries against the linked start and
+stop symbols. The index counts every static record, starting at zero.
+Selecting the clock alone or reversing the input rows preserved index
+963 on this image. A negative index and an index of 2^32 both returned
+2 without output. All eight objects matched the previous run and the
+guest reported the same eight load failures.
 
 The experiment reads the image's relative bug table and matches the full
 inline chain, including file, line, column and discriminator. It accepts
