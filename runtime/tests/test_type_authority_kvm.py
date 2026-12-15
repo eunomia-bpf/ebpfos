@@ -189,7 +189,9 @@ def test_cubic_array_writes(request, tmp_path):
                      if elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once'}
     assert sum(op == 0x95 for op, *_ in insns) == 6
 
-    # Reuse the TCP policy and runtime counter readback.
+    # Reuse the single-field self-store on a TCP field outside the writable set.
+    build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCASE=6', '-Dsnd_cwnd=snd_nxt',
+          '-c', ROOT/'runtime/measure/type_authority.bpf.c', '-o', 'case-6.o')
     build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
           '-o', 'fields.o')
     build('clang++-18', '-std=c++17', '-O2', '-static', *includes, '-I'+str(ROOT),
@@ -206,6 +208,12 @@ int main(int argc, char **argv)
 {
     safe = true;
     btf *types = btf__load_vmlinux_btf();
+    if (argc == 2 && !strcmp(argv[1], "control")) {
+        select_fields(types, "tcp_sock", "snd_nxt", "snd_cwnd");
+        load("control", 6, "entry", FIRST);
+        btf__free(types);
+        return 0;
+    }
     int root = btf__find_by_name_kind(types, "tcp_sock", BTF_KIND_STRUCT);
     assert(root > 0);
     object = bpf_object__open_file("/cubic.o", nullptr);
@@ -324,17 +332,26 @@ int main(int argc, char **argv)
 """)
     prefix = 'tcp_sock.inet_conn.icsk_ca_priv'
     image = request.config.getoption('--kernel-image')
-    for label, fields in [('default', ''), ('array', prefix),
+    for label, fields in [('default', ''), ('array', f'{prefix},tcp_sock.snd_nxt'),
                           ('exact', f'{prefix},tcp_sock.snd_ssthresh,tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt')]:
         launch = 'set -e\n/bin/busybox ip link set lo up\n'
+        files = {'loader': tmp_path/'loader', 'cubic.o': obj}
+        if label == 'array':
+            files['case-6.o'] = tmp_path/'case-6.o'
+            launch += '/loader control >/output/control.csv\n'
         cases = ['partial', 'full'] if label == 'exact' else ['full']
         for case in cases:
             launch += (f'rc=0; /loader {"partial" if case == "partial" else ""} '
                        f'2>/output/{case}.log || rc=$?; echo $rc >/output/{case}.rc\n')
-        guest(tmp_path/label, out, image.resolve(), {'loader': tmp_path/'loader', 'cubic.o': obj},
+        guest(tmp_path/label, out, image.resolve(), files,
               launch, label, kernel_args=(f'ebpfos_safe_writes={fields} ' if fields else '') +
               'ebpfos_safe_warn_once=' + ','.join(warnings),
               memory_mib=1024, retire_staging=True)
+        if label == 'array':
+            with gzip.open(out/label/'control.csv.gz', 'rt') as stream:
+                assert stream.read().strip() == f'control,0,{-errno.EACCES}'
+            with gzip.open(out/label/'safe-control.verifier.gz', 'rt') as stream:
+                assert 'no write support to tcp_sock' in stream.read()
         for case in cases:
             rc = int(gzip.decompress((out/label/f'{case}.rc.gz').read_bytes()))
             log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
