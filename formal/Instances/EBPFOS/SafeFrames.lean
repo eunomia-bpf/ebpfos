@@ -358,6 +358,17 @@ private theorem root_kept (checked : check p = true) (balance : balanced p = tru
     have keep := saved_kept checked balance current (execution_located checked safe here run)
     exact fun i h => keep frame mem n found i (start i h)
 
+private theorem local_start (checked : check p = true)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified) :
+    Typed p ⟨f.entry, f.before, []⟩ ∧ Located p b f.entry [] ∧ Root p id f.entry [] := by
+  have before : entry.before = f.before := by
+    simpa [body, found] using (Bool.and_eq_true_iff.mp (checked_function checked fn)).2
+  have typed : Typed p ⟨f.entry, f.before, []⟩ := ⟨⟨entry, found, before.symm⟩, by simp⟩
+  have here : Located p b f.entry [] := ⟨entry, found, owner.symm ▸ tier, trivial⟩
+  exact ⟨typed, here, entry, found, owner⟩
+
 /-- Counts and token slots can change, but the set of referenced objects
 equals the entry set throughout every checked execution from that entry. -/
 theorem reference_objects (checked : check p = true) (balance : balanced p = true)
@@ -367,11 +378,8 @@ theorem reference_objects (checked : check p = true) (balance : balanced p = tru
     (tier : b.member id = some .verified)
     (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ u)
     (object : String) : HasRef p u.state object ↔ HasRef p f.before object := by
-  have before : entry.before = f.before := by
-    simpa [body, found] using (Bool.and_eq_true_iff.mp (checked_function checked fn)).2
-  have typed : Typed p ⟨f.entry, f.before, []⟩ := ⟨⟨entry, found, before.symm⟩, by simp⟩
-  have here : Located p b f.entry [] := ⟨entry, found, owner.symm ▸ tier, trivial⟩
-  have keep := root_kept checked balance safe effects typed here run fn ⟨entry, found, owner⟩
+  obtain ⟨typed, here, root⟩ := local_start checked fn found owner body tier
+  have keep := root_kept checked balance safe effects typed here run fn root
   refine ⟨reference_origin checked balance effects typed run, ?_⟩
   rintro ⟨i, ref, held⟩
   exact ⟨i, ref, keep i held⟩
@@ -466,6 +474,43 @@ private theorem change_requires (checked : check p = true) (typed : Typed p m)
       simp [basicPermitted] at basic
       simp [basic]
   | _ => simp [tokenChange, found, act] at change
+
+/-- An inherited slot has no acquisition or release in the entire
+recorded prefix, including nested calls. In particular, releasing a
+borrowed reader and acquiring it again cannot restore its history. -/
+theorem inherited_history (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified)
+    {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave) (held : owns f.before token = true)
+    {pcs} (path : Follows (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ pcs u) :
+    pcs.filterMap (tokenChange p token) = [] := by
+  have quiet {start : Machine} {trace : List Nat}
+      (typed : Typed p start) (here : Located p b start.pc start.stack)
+      (root : Root p id start.pc start.stack)
+      (run : Follows (ContextTyping.Step p native) start trace u) :
+      trace.filterMap (tokenChange p token) = [] := by
+    induction trace generalizing start with
+    | nil => rfl
+    | cons pc rest ih =>
+      obtain ⟨rfl, next, step, tail⟩ := run
+      have before := root_kept checked balance safe effects typed here (.nil _) fn root token held
+      have after := root_kept checked balance safe effects typed here
+        (.cons step (.nil _)) fn root token held
+      have unchanged : tokenChange p token start.pc = none := by
+        cases change : tokenChange p token start.pc with
+        | none => rfl
+        | some bit =>
+          have prior := change_requires checked typed change
+          have effect := token_step checked balance effects typed resource ordinary step
+          cases bit <;> simp [before, after, change] at prior effect
+      have later := ih (checked_step checked effects typed step)
+        (step_located checked safe here step) (root_step checked root step) tail
+      simp [unchanged, later]
+  obtain ⟨typed, here, root⟩ := local_start checked fn found owner body tier
+  exact quiet typed here root path
 
 /-- Keep only changes of one slot. Crediting a token held at the start
 gives complete acquisition/release pairs followed by exactly one open

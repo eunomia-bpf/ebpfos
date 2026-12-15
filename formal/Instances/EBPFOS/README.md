@@ -311,6 +311,14 @@ gives complete pairs for a slot absent both at the start of the path
 and in the returning function's entry contract. The sequence is per
 token, so two references to one object can be released in either order.
 
+`B2.inherited_history` starts at a verified local entry and follows
+any finite prefix, including calls made while the entry is suspended.
+For each ordinary token already held on entry, the list of changes is
+empty. A callback can acquire and release its own RCU reader. Releasing
+an inherited reader and reacquiring it would restore the depth but
+leave two changes in the inherited slot. The proof assumes a resolved
+callback body and a consistent mapping of nested readers to tokens.
+
 For an initially empty reference slot still held at the end,
 `B2.outstanding_retain` locates its retain on the path and proves there
 was no subsequent release or reuse. `B2.return_releases` finds a release
