@@ -641,6 +641,239 @@ theorem clear_budget_iff {memory pc} (budget : Budget) (n : BitVec 31)
     exact Classical.byContradiction fun nz =>
       (exhausted_iff done exited).mp nz i (Nat.le_trans early enough) clear
 
+namespace Publication
+
+open X86TSO
+
+/-- A single writer publishes a payload followed by one clear marker.
+Each address denotes a distinct aligned location. The flag observation
+uses its low 32 bits. A sample boundary can span any finite number of
+issues, flushes and reads, including none. -/
+structure Stream where
+  writer : Nat
+  reader : Nat
+  marker : Nat
+  initial : Nat → Word
+  payload : List (Write Nat Word)
+  separate : reader ≠ writer
+  busy : (initial marker).setWidth 32 ≠ 0
+  unique : ∀ w ∈ payload, w.1 ≠ marker
+  sample : Nat → TSOPublication.State Nat Word
+  start : TSOPublication.Invariant writer initial (payload ++ [(marker, 0)]) (sample 0)
+  between : ∀ i, ∃ trace,
+    Execution (TSOPublication.Step writer) (sample i) trace (sample (i + 1))
+
+namespace Stream
+
+variable (s : Stream)
+
+def flag : Samples := fun i => (read (s.sample i).machine s.reader s.marker).setWidth 32
+
+def unissued (i : Nat) : Nat := (s.sample i).remaining.length
+
+def outstanding (i : Nat) : Nat :=
+  s.unissued i + ((s.sample i).machine.buffers s.writer).length
+
+private theorem valid (i : Nat) :
+    TSOPublication.Invariant s.writer s.initial (s.payload ++ [(s.marker, 0)]) (s.sample i) := by
+  induction i with
+  | zero => exact s.start
+  | succ i ih =>
+    obtain ⟨_, run⟩ := s.between i
+    exact TSOPublication.history ih run
+
+private theorem counts {writer : Nat} {a b : TSOPublication.State Nat Word} {trace}
+    (run : Execution (TSOPublication.Step writer) a trace b) :
+    b.remaining.length ≤ a.remaining.length ∧
+    b.remaining.length + (b.machine.buffers writer).length ≤
+      a.remaining.length + (a.machine.buffers writer).length := by
+  induction run with
+  | nil => exact ⟨Nat.le_refl _, Nat.le_refl _⟩
+  | cons step _ ih =>
+    cases step with
+    | issue _ _ todo =>
+      simp only [enqueue, put_same, List.length_append, List.length_cons, List.length_nil] at ih
+      rw [todo]
+      simp only [List.length_cons]
+      omega
+    | flush _ _ head =>
+      simp only [put_same] at ih
+      rw [head]
+      simp only [List.length_cons]
+      omega
+    | observe => exact ih
+
+private theorem mono (i : Nat) :
+    s.unissued (i + 1) ≤ s.unissued i ∧ s.outstanding (i + 1) ≤ s.outstanding i := by
+  obtain ⟨_, run⟩ := s.between i
+  exact counts run
+
+private theorem complete {i : Nat} (done : s.outstanding i = 0) :
+    (s.sample i).remaining = [] ∧ (s.sample i).machine.buffers s.writer = [] ∧
+    (s.sample i).machine.memory = applyWrites (s.payload ++ [(s.marker, 0)]) s.initial := by
+  obtain ⟨⟨emitted, split, stored⟩, _⟩ := s.valid i
+  simp [outstanding, unissued] at done
+  rw [done.2, done.1, List.append_nil, List.append_nil] at split
+  exact ⟨done.1, done.2, by rw [split, stored]⟩
+
+/-- Issuing the clear is insufficient. The reader sees zero exactly
+when there are neither unissued nor buffered writes. -/
+theorem clear_iff (i : Nat) : s.flag i = 0 ↔ s.outstanding i = 0 := by
+  have inv := s.valid i
+  rw [flag, empty_read _ _ _ (inv.2 _ s.separate)]
+  constructor
+  · intro seen
+    apply Classical.byContradiction
+    intro unfinished
+    obtain ⟨⟨emitted, split, stored⟩, _⟩ := inv
+    have len := congrArg List.length split
+    simp only [List.length_append, List.length_cons, List.length_nil] at len
+    unfold outstanding unissued at unfinished
+    have pre : emitted <+: s.payload := List.prefix_of_prefix_length_le
+      (show emitted <+: s.payload ++ [(s.marker, 0)] from
+        ⟨_, by rw [split, List.append_assoc]⟩)
+      (List.prefix_append _ _) (by omega)
+    have away := pending_avoids emitted s.marker (fun w mem => s.unique w (pre.subset mem))
+    rw [stored, applyWrites_at, away] at seen
+    exact s.busy seen
+  · intro done
+    rw [(s.complete done).2.2, apply_append, applyWrites, applyWrites, put_same]
+    rfl
+
+/-- After a clear sample the only remaining actions in this publication
+are observations. Even a later load sees the last write to its location. -/
+theorem read_after {i : Nat} (clear : s.flag i = 0)
+    {u : TSOPublication.State Nat Word} {trace}
+    (later : Execution (TSOPublication.Step s.writer) (s.sample i) trace u)
+    (address : Nat) (away : address ≠ s.marker) :
+    read u.machine s.reader address = applyWrites s.payload s.initial address := by
+  obtain ⟨empty, drained, stored⟩ := s.complete ((s.clear_iff i).mp clear)
+  have stable : ∀ {a b : TSOPublication.State Nat Word} {events},
+      Execution (TSOPublication.Step s.writer) a events b →
+      a.remaining = [] → a.machine.buffers s.writer = [] → b = a := by
+    intro a b events run
+    induction run with
+    | nil => exact fun _ _ => rfl
+    | cons first _ ih =>
+      intro noIssue noFlush
+      cases first with
+      | issue _ _ todo => simp [noIssue] at todo
+      | flush _ _ head => simp [noFlush] at head
+      | observe => exact ih noIssue noFlush
+  rw [stable later empty drained, empty_read _ _ _ ((s.valid i).2 _ s.separate), stored,
+    apply_append, applyWrites, applyWrites]
+  simp [put, away]
+
+/-- R2 reports completion at the last load, even without a service
+guarantee. The writer may make further progress after a timeout. -/
+theorem exit_iff {n : BitVec 31} {steps : Nat} {a b c : Word} {t : State}
+    (done : run (block (.counted n)) s.flag steps ⟨0, 0, a, b, c⟩ = some t)
+    (exitPC : t.pc = 10) :
+    t.r2 = 0 ↔ s.outstanding (t.reads - 1) = 0 := by
+  rw [← s.clear_iff]
+  rcases exit_registers done exitPC with clear | busy
+  · obtain ⟨i, _, first, reads, _, _, zero⟩ := clear
+    have seen : s.flag i = 0 := by simpa [back] using first.2
+    simp [reads, zero, seen]
+  · obtain ⟨all, reads, _, _, wrapped, _⟩ := busy
+    have nz : (-1 : Word) ≠ 0 := by decide
+    rw [reads, Nat.add_sub_cancel, wrapped]
+    exact iff_of_false nz (all _ (Nat.le_refl _))
+
+/-- While stores remain to issue, each issue window reduces that count.
+After the last issue, each drain window makes a pending write visible.
+Windows count intervals between samples, with no wall-clock bound. -/
+def Service (issueGap drainGap : Nat) : Prop :=
+  FairProgress.BoundedTurns s.unissued (fun i => s.unissued (i + 1) < s.unissued i) issueGap ∧
+  ∀ start, s.unissued start = 0 → s.outstanding start ≠ 0 →
+    ∃ i, start ≤ i ∧ i < start + drainGap ∧ s.outstanding (i + 1) < s.outstanding i
+
+def deadline (issueGap drainGap : Nat) : Nat :=
+  s.unissued 0 * issueGap + s.outstanding 0 * drainGap
+
+/-- Allow the entire initial backlog to drain after the last issue.
+Earlier flushes can shorten this conservative deadline. -/
+theorem visible {issueGap drainGap : Nat} (service : s.Service issueGap drainGap) :
+    ∀ i, s.deadline issueGap drainGap ≤ i → s.flag i = 0 := by
+  obtain ⟨start, early, issued⟩ := FairProgress.bounded_zero s.unissued _ issueGap
+    (fun i => (s.mono i).1) (fun _ h => h) service.1
+  let left := fun i => s.outstanding (start + i)
+  have scheduled : FairProgress.BoundedTurns left (fun i => left (i + 1) < left i) drainGap := by
+    intro j pending
+    have empty : s.unissued (start + j) = 0 :=
+      Nat.eq_zero_of_le_zero (issued ▸ FairProgress.rank_le s.unissued
+        (fun i => (s.mono i).1) (Nat.le_add_right start j))
+    obtain ⟨i, lo, hi, drop⟩ := service.2 (start + j) empty pending
+    refine ⟨i - start, by omega, by omega, ?_⟩
+    dsimp only [left]
+    rw [← Nat.add_assoc, Nat.add_sub_of_le (show start ≤ i by omega)]
+    exact drop
+  obtain ⟨time, bound, drained⟩ := FairProgress.bounded_zero left _ drainGap
+    (fun i => (s.mono (start + i)).2) (fun _ h => h) scheduled
+  have backlog : left 0 ≤ s.outstanding 0 :=
+    FairProgress.rank_le s.outstanding (fun i => (s.mono i).2) (Nat.zero_le _)
+  have fits := Nat.le_trans bound (Nat.mul_le_mul_right drainGap backlog)
+  intro i late
+  unfold deadline at late
+  apply (s.clear_iff i).mpr
+  exact Nat.eq_zero_of_le_zero (Nat.le_trans
+    (FairProgress.rank_le s.outstanding (fun j => (s.mono j).2)
+      (show start + time ≤ i by omega)) (Nat.le_of_eq drained))
+
+/-- A fetched counted poll covering both windows reaches a clear exit.
+Any subsequent payload read in this publication sees the final value,
+including when the writer issued multiple stores to that address. -/
+theorem published_run {memory pc issueGap drainGap} {n : BitVec 31}
+    (image : Image memory pc (block (.counted n)))
+    (service : s.Service issueGap drainGap)
+    (enough : s.deadline issueGap drainGap ≤ n.toNat) (a b c : Word) :
+    ∃ i t, i ≤ s.deadline issueGap drainGap ∧
+      run (fetch memory pc (block (.counted n)).length) s.flag (3 + 9 * i)
+        ⟨0, 0, a, b, c⟩ = some t ∧ t.pc = 10 ∧ t.reads = i + 1 ∧ t.r2 = 0 ∧
+      ∀ u trace, Execution (TSOPublication.Step s.writer) (s.sample i) trace u →
+        ∀ address, address ≠ s.marker →
+          read u.machine s.reader address = applyWrites s.payload s.initial address := by
+  let budget : Budget := ⟨s.deadline issueGap drainGap, 1⟩
+  have progress : Progress budget s.flag := (progress_iff _ _).mpr (by
+    simpa [budget] using s.visible service)
+  obtain ⟨i, early, clear, _, t, done, exitPC, reads⟩ :=
+    deadline_run image progress (by simpa [budget] using enough) a b c
+  refine ⟨i, t, by simpa [budget] using early, done, exitPC, reads, ?_,
+    fun _ _ later => s.read_after clear later⟩
+  rw [fetch_block _ _ _ image] at done
+  apply (s.exit_iff done exitPC).mpr
+  simpa [reads] using (s.clear_iff i).mp clear
+
+end Stream
+
+-- Both writes have issued. The writer can already read zero from
+-- its buffer while the reader still sees the old flag and value.
+private def stalled : Stream where
+  writer := 0
+  reader := 1
+  marker := 0
+  initial := fun _ => 1
+  payload := [(8, 42)]
+  separate := by decide
+  busy := by decide
+  unique := by simp
+  sample := fun _ =>
+    ⟨⟨fun _ => 1, fun cpu => if cpu = 0 then [(8, 42), (0, 0)] else []⟩, []⟩
+  start := ⟨⟨[], rfl, rfl⟩, fun _ other => if_neg other⟩
+  between := fun _ => ⟨[], .nil _⟩
+
+example (n : BitVec 31) :
+    stalled.unissued 0 = 0 ∧ read (stalled.sample 0).machine 0 0 = 0 ∧
+    (∀ i, read (stalled.sample i).machine 1 8 = 1) ∧
+    ∃ t, run (block (.counted n)) stalled.flag (1 + 9 * (n.toNat + 1))
+      ⟨0, 0, 0, 0, 0⟩ = some t ∧ t.pc = 10 ∧ t.reads = n.toNat + 1 := by
+  refine ⟨rfl, rfl, fun _ => rfl, (timeout_iff ..).mpr ?_⟩
+  intro i _
+  change (1 : BitVec 32) ≠ 0
+  decide
+
+end Publication
+
 /-- A permanently busy cell attains the counted instruction bound. -/
 theorem busy_run (n : BitVec 31) (flag : Samples) (busy : ∀ i, flag i ≠ 0) (a b c : Word) :
     ∃ t, run (block (.counted n)) flag (1 + 9 * (n.toNat + 1)) ⟨0, 0, a, b, c⟩ = some t ∧

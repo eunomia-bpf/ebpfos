@@ -125,6 +125,31 @@ must be at least `d` and the budget must cover `3 + 9 * d` instructions.
 A stream that stays busy until index `d` attains that cost. Extra
 instructions cannot compensate for too few reads.
 
+`Publication.Stream` derives visibility for a single publication using
+the [FIFO publication semantics](../../Core/TSOPublication.lean).
+A distinct reader observes the low 32 bits of the flag. These start
+nonzero. The writer issues the payload stores in order, then clears
+the flag once. The flag and payload occupy distinct aligned locations.
+Observations can be separated by any finite number of issues, flushes
+and reads. Other writes and reuse of the cell are outside this result.
+
+`Stream.exit_iff` proves that R2 is zero exactly when all stores have
+reached memory by the final flag load. No fairness assumption is needed.
+A writer can see its own buffered clear while the reader still sees
+the old value. The stalled example exhibits this for every counter.
+After a clear sample, `Stream.read_after` gives the result of applying
+all payload writes in order, including repeated writes to one address.
+
+For a deadline, count transitions between observations. Let `u` be the
+initial number of unissued stores and `w` the total still unissued or
+buffered, including the final clear. While stores remain to issue,
+each window of `a` transitions must issue at least one. Once all stores
+have issued, each window of `b` transitions with pending stores must
+flush at least one. Then `Stream.published_run` gives a sufficient
+initial count of `u * a + w * b`. This allows all flushes to occur
+after the last issue. It assumes both service bounds and does not
+derive them from FIFO ordering or the volatile loads.
+
 The proof assumes a stable code image, correct entry and cell binding,
 and a readable flag at the address in R0. It covers only these instruction
 forms. Instruction counts imply no scheduling latency bound or guarantee

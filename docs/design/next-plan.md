@@ -136,6 +136,13 @@ with the kernel verifier serving as the sole safety trust anchor:
    exit R2 distinguishes the two outcomes. For a deadline at sample
    index `d`, a guaranteed clear exit also needs an instruction budget
    of at least `3 + 9 * d`.
+   With one writer and a distinct reader, `Publication.Stream.exit_iff`
+   relates R2 to the writes still outstanding at the final flag load.
+   The flag starts busy and the writer clears it last. Under FIFO
+   ordering, `published_run` derives a sufficient count from separate
+   bounds on issuing and draining stores. After a clear exit, a later
+   read in the same publication sees the final payload. A timeout
+   alone gives no such guarantee.
 6. **Real-bug negative corpus and KVM regression matrix.**
    Maintain reproducible KVM positive and negative test suites covering
    real Linux defect patterns (sleep-in-atomic, lock leak, double acquire,
