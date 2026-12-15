@@ -2,7 +2,6 @@
 """Compare original and lowered objects from one prepared tree in a single safe guest."""
 import csv
 import gzip
-from itertools import product
 import json
 import os
 from pathlib import Path
@@ -17,6 +16,7 @@ from tools.kvm_guest import guest
 
 HERE = Path(__file__).resolve().parent
 CASES = json.loads((HERE / 'config.json').read_text())
+CONTROL = 'cubictcp_init'
 BIN = Path('.build/toolchain/llvm-bpf/bin').resolve()
 
 
@@ -31,7 +31,7 @@ def build(tree, out, packager):
     names = sorted({n for group in CASES.values() for n in group['inputs']})
     with (out / 'sites.tsv').open('w') as stream:
         run(sys.executable, HERE / 'sites.py', native, *names, stdout=stream)
-    for name in names:
+    for name in [CONTROL, *names]:
         ir = prepared / providers[name][0] / 'load.bc'
         rebound = out / (name + '.rebound.bc')
         run(BIN / 'census-unit', '--type-btf', native, ir, name, rebound)
@@ -39,7 +39,8 @@ def build(tree, out, packager):
             '-passes=ebpfos-btf-native-object-descriptions,verify', rebound, '-o', out / (name + '.bc'),
             env=dict(os.environ, EBPFOS_TYPE_BTF=str(native)))
 
-    for label, case in CASES.items():
+    control = dict(inputs=[CONTROL], members=[CONTROL])
+    for label, case in {CONTROL: control, **CASES}.items():
         root, *callees = case['inputs']
         work = out / label
         work.mkdir()
@@ -55,9 +56,12 @@ def build(tree, out, packager):
                 '-o', work / 'join.bc')
             ir = work / 'packed.bc'
             run(packager, '--ir', manifest, work / 'join.bc', ir)
-        with (work / 'requests.tsv').open('w') as stream:
-            run(packager, '--warning-sites', ir, out / 'sites.tsv', work / 'lowered.bc', stdout=stream)
-        for variant, source in [('original', ir), ('lowered', work / 'lowered.bc')]:
+        variants = {'original': ir}
+        if label != CONTROL:
+            variants['lowered'] = work / 'lowered.bc'
+            with (work / 'requests.tsv').open('w') as stream:
+                run(packager, '--warning-sites', ir, out / 'sites.tsv', variants['lowered'], stdout=stream)
+        for variant, source in variants.items():
             obj = work / (variant + '.o')
             run(BIN / 'bpf-codegen', '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
                 '-stack-size-section', '--koperation-bindings=' + str(work / 'ids.csv'),
@@ -119,11 +123,22 @@ def object_counts(work, variant):
         if section.header[2] & 4:  # SHF_EXECINSTR includes local subprograms in .text
             assert len(section.data) % 8 == 0
             slots += len(section.data) // 8
+    if work.name == CONTROL:
+        assert slots and not native and variant == 'original'
+        return native, slots, len(checked_calls(elf, []))
     with (work / 'requests.tsv').open() as stream:
         requests = list(csv.reader(stream, delimiter='\t'))
     assert slots and requests and bool(native) == (variant == 'original')
     calls = checked_calls(elf, requests if variant == 'lowered' else [])
     return native, slots, len(calls)
+
+
+def pairs(include_control):
+    if include_control:
+        yield CONTROL, 'original'
+    for case in CASES:
+        yield case, 'original'
+        yield case, 'lowered'
 
 
 def compare(tree, out):
@@ -135,18 +150,17 @@ def compare(tree, out):
               'export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1',
               '/bin/busybox mount -t bpf bpf /sys/fs/bpf',
               """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }"""]
-    for case in CASES:
-        for variant in ['original', 'lowered']:
-            label = case + '-' + variant
-            files[label + '/component.json'] = out / case / 'component.json'
-            files[label + '/version.o'] = out / case / (variant + '.o')
-            prefix = '/output/' + label
-            launch += ['rc=0', f'ebpfos publish /{label} --policy safe --library /libcomponent.so '
-                       f'--scope pid --pid $$ > {prefix}.out 2> {prefix}.err || rc=$?',
-                       f'echo "$rc" > {prefix}.rc',
-                       f'if [ "$rc" = 0 ]; then ebpfos rollback > {prefix}.rollback; fi',
-                       f'if [ -d /{label}/verifier ]; then /bin/busybox mv /{label}/verifier {prefix}.logs; fi',
-                       f'ebpfos list > {prefix}.list']
+    for case, variant in pairs(True):
+        label = case + '-' + variant
+        files[label + '/component.json'] = out / case / 'component.json'
+        files[label + '/version.o'] = out / case / (variant + '.o')
+        prefix = '/output/' + label
+        launch += ['rc=0', f'ebpfos publish /{label} --policy safe --library /libcomponent.so '
+                   f'--scope pid --pid $$ > {prefix}.out 2> {prefix}.err || rc=$?',
+                   f'echo "$rc" > {prefix}.rc',
+                   f'if [ "$rc" = 0 ]; then ebpfos rollback > {prefix}.rollback; fi',
+                   f'if [ -d /{label}/verifier ]; then /bin/busybox mv /{label}/verifier {prefix}.logs; fi',
+                   f'ebpfos list > {prefix}.list']
     guest(out / 'work', out, tree / 'inputs/native.bzImage', files, '\n'.join(launch), 'paired',
           memory_mib=1024, retire_staging=True)
     btf, = (s.data for s in ELF(native).sections if s.name == '.BTF')
@@ -160,14 +174,16 @@ def measurements(out):
         return gzip.open(out / 'paired' / (name + '.gz'), 'rt').read().strip()
 
     assert read('launch.rc') == '0'
-    for case, variant in product(CASES, ('original', 'lowered')):
+    # Earlier captures have the eight paired objects only.
+    for case, variant in pairs((out / CONTROL).is_dir()):
         label = case + '-' + variant
         counts = object_counts(out / case, variant)
         assert json.loads(read(label + '.list')) == []
         if read(label + '.rc') == '0':
             result = json.loads(read(label + '.out'))
             assert result['policy'] == 'safe' and result['tier'] == 'verified'
-            assert result['entry_tiers'] == {CASES[case]['inputs'][0]: 'verified'}
+            entry = CONTROL if case == CONTROL else CASES[case]['inputs'][0]
+            assert result['entry_tiers'] == {entry: 'verified'}
             assert json.loads(read(label + '.rollback'))['rolled_back'] == result['id']
             yield case, variant, *counts, 1, 'verified'
         else:
@@ -175,6 +191,8 @@ def measurements(out):
             error = read(label + '.err')
             for log in (out / 'paired' / (label + '.logs')).glob('*/*.gz'):
                 error += gzip.open(log, 'rt').read()
+            if case == CONTROL:
+                raise ValueError(f'positive control failed: {error}')
             expected = ('cannot find address for kernel function bpf_ebpfos_warn_once'
                         if variant == 'lowered' else 'load failed: -EINVAL')
             assert expected in error, (label, error)
