@@ -46,6 +46,12 @@ of command arguments, in that precedence order. For example:
 }
 ```
 
+On x86, `test_clock_publication` uses `--runtime-tree` with prepared
+`rdtsc` and `native_sched_clock` bodies and the matching native image.
+It checks the clock operation in each emitted entry, publishes under
+both policies with PID scope and rolls back each version. This covers
+admission and publication only. It does not measure clock accuracy.
+
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
 case prepares its own inputs unless supplied explicitly. The
 `test_derived_state_families` case checks inode and socket summaries against
