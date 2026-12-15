@@ -145,6 +145,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    for each object and kind. With a checked inverse on a closed region,
    joining the saved prefix and the work done in the replacement gives
    the exact capacity needed along the restored path.
+   A closed region containing the current instruction and every saved
+   return address can bound all continuations from one entry or pause.
+   Unreachable nodes may inflate the bound. If one execution reaches
+   it, `region_minimum` proves that every smaller capacity fails.
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.

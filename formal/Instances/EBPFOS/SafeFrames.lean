@@ -1498,6 +1498,96 @@ theorem replay_eq (checked : check p = true) (balance : balanced p = true)
     simp only [List.cons_append, List.all_cons, fits_state typed, Bool.and_eq_true, decide_eq_true_eq]
     split <;> simp_all only [true_and, false_and, not_false_eq_true, if_false]
 
+/-- Every finite prefix, including the empty one, can replay its
+changes from the actual initial count without exhausting capacity. -/
+def Suffices (p : Program)
+    (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+    (m : Machine) (ids : List Nat) (limit : Nat) : Prop :=
+  ∀ pcs u, Follows (ContextTyping.Step p native) m pcs u →
+    replay limit (heldCount m.state ids) (pcs.filterMap (change p ids)) =
+      some (heldCount u.state ids)
+
+theorem suffices_iff (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    (resolve : String → Nat) (key limit : Nat) :
+    let ids := slots p resolve key kind
+    Suffices p native m ids limit ↔
+      ∀ u, ContextTyping.Execution (ContextTyping.Step p native) m u →
+        heldCount u.state ids ≤ limit := by
+  dsimp only
+  constructor
+  · intro enough u run
+    have final := checked_execution checked effects typed run
+    obtain ⟨pcs, path⟩ := follows_iff.mp run
+    have ok := enough pcs u path
+    rw [replay_eq checked balance effects typed ordinary path resolve key limit] at ok
+    split at ok
+    · rename_i fitsAll
+      have last := List.all_eq_true.mp fitsAll u.pc (by simp)
+      simpa [fits_state final] using last
+    · contradiction
+  · intro bounded pcs u path
+    rw [replay_eq checked balance effects typed ordinary path resolve key limit]
+    apply if_pos
+    induction pcs generalizing m with
+    | nil =>
+      have same : m = u := path
+      subst u
+      simp [fits_state typed, bounded m (.nil _)]
+    | cons i rest ih =>
+      obtain ⟨rfl, t, step, tail⟩ := path
+      have later := ih (checked_step checked effects typed step)
+        (fun v run => bounded v (.cons step run)) tail
+      simp [fits_state typed, bounded m (.nil _), later]
+
+/-- Check only the proposed region. A suspended call needs all saved
+return addresses, including those not reached by following edges from
+the current instruction. -/
+def checkRegion (p : Program) (m : Machine) (region ids : List Nat) (limit : Nat) : Bool :=
+  decide (m.pc ∈ region) && m.stack.all (fun f => decide (f.resume ∈ region)) &&
+    region.all (Relocation.closedAt p region) && region.all (fits p ids limit)
+
+theorem region_suffices (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    (resolve : String → Nat) (key limit : Nat) {region : List Nat}
+    (ok : checkRegion p m region (slots p resolve key kind) limit = true) :
+    Suffices p native m (slots p resolve key kind) limit := by
+  simp only [checkRegion, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨⟨start, stack⟩, closed⟩, bounds⟩ := ok
+  apply (suffices_iff checked balance effects typed ordinary resolve key limit).mpr
+  intro u run
+  have here : Relocation.Covered region m :=
+    ⟨start, fun f mem => of_decide_eq_true (List.all_eq_true.mp stack f mem)⟩
+  have final : Relocation.Covered region u := by
+    clear typed start stack
+    induction run with
+    | nil => exact here
+    | cons step _ ih => exact ih (Relocation.covered_step closed here step)
+  have atEnd := List.all_eq_true.mp bounds u.pc final.1
+  simpa [fits_state (checked_execution checked effects typed run)] using atEnd
+
+/-- A closed region can include unreachable states. A single execution
+attaining its bound certifies the least capacity for all executions
+from this entry or pause, without requiring every node to be reachable. -/
+theorem region_minimum (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    (resolve : String → Nat) (key peak : Nat) {region : List Nat}
+    (ok : checkRegion p m region (slots p resolve key kind) peak = true)
+    (reached : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    (attained : heldCount u.state (slots p resolve key kind) = peak) (limit : Nat) :
+    Suffices p native m (slots p resolve key kind) limit ↔ peak ≤ limit := by
+  have exactBound := suffices_iff checked balance effects typed ordinary resolve key limit
+  dsimp only at exactBound
+  rw [exactBound]
+  constructor
+  · intro all
+    rw [← attained]
+    exact all u reached
+  · intro wide v path
+    have enough := region_suffices checked balance effects typed ordinary resolve key peak ok
+    exact Nat.le_trans ((suffices_iff checked balance effects typed ordinary resolve key peak).mp
+      enough v path) wide
+
 /-- A sufficient static check. Unreachable nodes can make it
 conservative. Disjoint lifetimes can share the same capacity. -/
 def checkLimit (p : Program) (ids : List Nat) (limit : Nat) : Bool :=
@@ -1511,21 +1601,12 @@ theorem replay_checked (checked : check p = true) (balance : balanced p = true)
     let ids := slots p resolve key kind
     replay limit (heldCount m.state ids) (pcs.filterMap (change p ids)) =
       some (heldCount u.state ids) := by
-  dsimp only
-  rw [replay_eq checked balance effects typed ordinary path resolve key limit]
-  apply if_pos
-  have atPC {v : Machine} (ok : Typed p v) :
-      fits p (slots p resolve key kind) limit v.pc = true := by
-    obtain ⟨⟨n, found, _⟩, _⟩ := ok
-    simpa [fits, found] using List.all_eq_true.mp bounded n (lookup_member found)
-  induction pcs generalizing m with
-  | nil =>
-    have same : m = u := path
-    subst u
-    simp [atPC typed]
-  | cons pc tail ih =>
-    obtain ⟨rfl, next, step, rest⟩ := path
-    simp [atPC typed, ih (checked_step checked effects typed step) rest]
+  have enough : Suffices p native m (slots p resolve key kind) limit := by
+    apply (suffices_iff checked balance effects typed ordinary resolve key limit).mpr
+    intro v run
+    obtain ⟨⟨n, found, same⟩, _⟩ := checked_execution checked effects typed run
+    simpa [same] using of_decide_eq_true (List.all_eq_true.mp bounded n (lookup_member found))
+  exact enough pcs u path
 
 /-- A segment needs at least `need` holdings and `spare` free slots
 at entry. At the minimum entry count it leaves `finish` holdings. -/
@@ -1910,10 +1991,35 @@ example : check (switchLock 1) = true ∧ check (switchLock 0) = false ∧
     lastChange (switchLock 1) 0 [0, 1, 2] = some (1, false) ∧
     lastChange (switchLock 1) 1 [0, 1, 2] = some (2, true) := by decide
 
-/- Two retains of the same object. After either first release the depth
-is two, but the remaining local reference comes from a different PC. -/
 private def refStart : ContextTyping.State := ⟨.task, true, false, [true, false, false], []⟩
 
+-- The first root makes a nested call that retains one reference.
+-- The other root enters with all three held. At a pause in the callee
+-- the saved return still matters even though the call site is past.
+private def separateRoots : Program :=
+  let one := refStart
+  let two := ContextTyping.execute one (.getRef 1 0)
+  let three := ContextTyping.execute two (.getRef 2 0)
+  ⟨List.replicate 3 ⟨"file", .reference⟩,
+   [⟨one, one, 0, false, false⟩, ⟨one, one, 2, false, false⟩, ⟨three, three, 5, false, false⟩],
+   [⟨0, one, .call 1 1⟩, ⟨0, one, .ret⟩, ⟨1, one, .primitive (.getRef 1 0) 3⟩,
+    ⟨1, two, .primitive (.release 1) 4⟩, ⟨1, one, .ret⟩, ⟨2, three, .ret⟩]⟩
+
+example :
+    let p := separateRoots
+    let ids := Counted.slots p (fun _ => 0) 0 .reference
+    let root : Machine := ⟨0, refStart, []⟩
+    let pause : Machine := ⟨3, ContextTyping.execute refStart (.getRef 1 0), [⟨1, 1⟩]⟩
+    check p = true ∧ balanced p = true ∧
+    Counted.checkLimit p ids 2 = false ∧
+    Counted.checkRegion p root [0, 1, 2, 3, 4] ids 2 = true ∧
+    Counted.checkRegion p root [0, 1, 2, 3, 4] ids 1 = false ∧
+    Counted.checkRegion p root [0, 1] ids 2 = false ∧
+    Counted.checkRegion p pause [3, 4] ids 2 = false ∧
+    Counted.checkRegion p pause [1, 3, 4] ids 2 = true := by decide
+
+/- Two retains of the same object. After either first release the depth
+is two, but the remaining local reference comes from a different PC. -/
 private def aliases (first second : Nat) : Program :=
   let rs : List Resource := List.replicate 3 ⟨"file", .reference⟩
   let start := refStart

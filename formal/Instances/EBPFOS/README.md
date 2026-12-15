@@ -604,6 +604,21 @@ can share capacity. An unreachable node can make the check conservative.
 The bound covers tracked holdings only. Other owners and changes inside
 opaque calls are outside the count.
 
+`Counted.suffices_iff` relates replay of every finite prefix to the
+holdings at every reachable state. `Counted.checkRegion` restricts the
+capacity check to one entry or pause. The region must contain its
+current instruction and every saved return address. It must include
+all branch destinations, local callees and continuations. The whole
+program still needs to pass context typing and frame balance checks.
+
+For example, a caller holding one reference can reach a count of two
+during a nested call. A separate entry with three references does
+not raise the first caller's requirement. `region_suffices` proves
+the upper bound without requiring every node to be reachable.
+`region_minimum` also takes a path reaching the proposed count. This
+witness proves that the bound is exact across all finite prefixes
+from the given state, even if the peak occurs inside a callee.
+
 `B2.inherited_history` starts at a verified local entry and follows
 any finite prefix, including calls made while the entry is suspended.
 For each ordinary token already held on entry, the list of changes is
