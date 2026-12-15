@@ -541,8 +541,24 @@ its nodes. Otherwise two recursive callers could keep each other marked
 after losing their last path to a blocker. `valid_refresh` proves that
 the resulting cache agrees with a full computation on every target.
 The initial cache comes from `B1.initial`, and each result can feed
-the next update. The cache must belong to the previous graph under
-the same boundary. A different resident policy needs a fresh analysis.
+the next update. Direct reuse requires a valid cache for the previous
+graph under the same resident boundary.
+
+For an untrusted list, `certify` checks the previous graph in two
+directions. First, each listed owner must have a blocking operation
+or a call to a resident blocker or to an owner justified later in the
+list. Two recursive callers cannot justify each other without a path
+to a blocker. Second, no blocking operation or caller of a marked
+target may be missing. The first check excludes invented marks and
+the second catches omissions.
+
+`certify_initial` and `certify_refresh` prove that both full and
+incremental propagation produce certificates in the required order.
+The same set of marks in a different order can fail this check.
+`fromHint` then recomputes the replacement from scratch. For any
+supplied list, `checkHint_eq` proves that the final decision agrees
+with a full check, assuming complete resolved graphs and the same
+resident boundary throughout the comparison.
 
 `recheck_eq` gives the same admission decision as `B1.checkCalls`.
 All call contexts are checked again. Moving an RCU release across a

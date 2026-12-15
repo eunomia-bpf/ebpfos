@@ -200,16 +200,26 @@ private theorem changes (p q : Program) :
     removed p q ++ removed q p ⊆ affected p q :=
   (propagate_closed emptyBoundary q.nodes.length q.nodes _ (Nat.le_refl _)).1
 
+private theorem keep_seed {src dst : Program} {a : Nat}
+    (outside : a ∉ removed src dst) (hit : a ∈ seeds src) : a ∈ seeds dst := by
+  apply Classical.byContradiction
+  intro lost
+  exact outside (List.mem_append.mpr (.inl (List.mem_filter.mpr ⟨hit, decide_eq_true lost⟩)))
+
+private theorem keep_edge {src dst : Program} {a t : Nat}
+    (outside : a ∉ removed src dst) (edge : (a, t) ∈ edges src) :
+    (a, t) ∈ edges dst := by
+  apply Classical.byContradiction
+  intro lost
+  exact outside (List.mem_append.mpr (.inr (List.mem_map.mpr
+    ⟨_, List.mem_filter.mpr ⟨edge, decide_eq_true lost⟩, rfl⟩)))
+
 private theorem transfer {src dst : Program} {dirty : List Nat}
     (gone : removed src dst ⊆ dirty)
     (back : ∀ {a t}, (a, t) ∈ edges src → (a, t) ∈ edges dst → t ∈ dirty → a ∈ dirty)
     (path : Blocks src b i) (stable : i ∉ dirty) : Blocks dst b i := by
   have keep {a} (hit : a ∈ seeds src) (ok : a ∉ dirty) : Blocks dst b a := by
-    apply seeds_sound
-    apply Classical.byContradiction
-    intro lost
-    exact ok (gone (List.mem_append.mpr (.inl (List.mem_filter.mpr
-      ⟨hit, decide_eq_true lost⟩))))
+    exact seeds_sound _ (keep_seed (fun h => ok (gone h)) hit)
   induction path with
   | resident outside found blocks => exact .resident outside found blocks
   | sleep member act =>
@@ -221,11 +231,8 @@ private theorem transfer {src dst : Program} {dirty : List Nat}
   | @caller n target resume member act _ ih =>
     have edge : (n.owner, target) ∈ edges src :=
       edge_iff.mpr ⟨_, member, rfl, _, act⟩
-    have kept : (n.owner, target) ∈ edges dst := by
-      apply Classical.byContradiction
-      intro lost
-      exact stable (gone (List.mem_append.mpr (.inr (List.mem_map.mpr
-        ⟨_, List.mem_filter.mpr ⟨edge, decide_eq_true lost⟩, rfl⟩))))
+    have kept : (n.owner, target) ∈ edges dst :=
+      keep_edge (fun h => stable (gone h)) edge
     have same := ih (fun hit => stable (back edge kept hit))
     obtain ⟨node, present, owner, _, action⟩ := edge_iff.mp kept
     rw [← owner]
@@ -311,6 +318,161 @@ theorem valid_refresh (valid : Valid p b cache) : Valid q b (refresh p q b cache
         simp [marked, mem]
       · exact retained hit (.caller member act path)
 
+/-- A mark must have a local cause or an edge to a target already
+justified by the tail or by the resident boundary. A cycle without a
+blocking exit cannot justify its own marks. -/
+private def supports (p : Program) (b : Boundary) (tail : List Nat) (i : Nat) : Bool :=
+  (seeds p).contains i ||
+    (edges p).any fun e => decide (e.1 = i) && marked b tail e.2
+
+private def ordered (p : Program) (b : Boundary) : List Nat → Bool
+  | [] => true
+  | i :: rest => supports p b rest i && ordered p b rest
+
+private theorem supports_iff :
+    supports p b cache i = true ↔ i ∈ seeds p ∨
+      ∃ t, (i, t) ∈ edges p ∧ marked b cache t = true := by
+  simp only [supports, Bool.or_eq_true, List.contains_iff_mem, List.any_eq_true,
+    Bool.and_eq_true, decide_eq_true_eq]
+  apply or_congr_right
+  constructor
+  · rintro ⟨⟨a, t⟩, edge, eq, hit⟩
+    change a = i at eq
+    subst a
+    exact ⟨t, edge, hit⟩
+  · rintro ⟨t, edge, hit⟩
+    exact ⟨(i, t), edge, rfl, hit⟩
+
+private theorem ordered_sound (ok : ordered p b cache = true) :
+    ∀ a ∈ cache, Blocks p b a := by
+  induction cache with
+  | nil => simp
+  | cons a rest ih =>
+    obtain ⟨head, tail⟩ := Bool.and_eq_true_iff.mp ok
+    have prior := ih tail
+    rw [List.forall_mem_cons]
+    refine ⟨?_, prior⟩
+    rcases supports_iff.mp head with seed | ⟨t, edge, hit⟩
+    · exact seeds_sound _ seed
+    · obtain ⟨n, member, rfl, _, act⟩ := edge_iff.mp edge
+      exact .caller member act (marked_sound prior hit)
+
+/-- Check both directions against the supplied graph. Support excludes
+invented marks. Closure catches omitted primitives and callers. -/
+def certify (p : Program) (b : Boundary) (cache : List Nat) : Bool :=
+  ordered p b cache && (seeds p).all (marked b cache) &&
+    (edges p).all fun e => !marked b cache e.2 || marked b cache e.1
+
+private theorem certify_iff :
+    certify p b cache = true ↔ ordered p b cache = true ∧ Valid p b cache := by
+  simp only [certify, Bool.and_eq_true, List.all_eq_true]
+  constructor
+  · rintro ⟨⟨order, seed⟩, closed⟩
+    refine ⟨order, ?_⟩
+    change marked b cache = blocking p b
+    funext a
+    rw [Bool.eq_iff_iff, blocking_iff]
+    constructor
+    · exact marked_sound (ordered_sound order)
+    · intro path
+      induction path with
+      | resident outside found blocks => simp [marked, outside, found, blocks]
+      | sleep member act =>
+        exact seed _ (List.mem_map.mpr ⟨_, List.mem_filter.mpr
+          ⟨member, by simp [primitiveBlocks, act]⟩, rfl⟩)
+      | mutex member act kind =>
+        exact seed _ (List.mem_map.mpr ⟨_, List.mem_filter.mpr
+          ⟨member, by simp [primitiveBlocks, act, kind]⟩, rfl⟩)
+      | @caller n target resume member act _ ih =>
+        have edge : (n.owner, target) ∈ edges p := edge_iff.mpr ⟨_, member, rfl, _, act⟩
+        simpa [ih] using closed _ edge
+  · rintro ⟨order, valid⟩
+    unfold Valid at valid
+    rw [valid]
+    refine ⟨⟨order, fun a h => blocking_iff.mpr (seeds_sound a h)⟩, ?_⟩
+    rintro ⟨a, t⟩ edge
+    obtain ⟨n, member, rfl, _, act⟩ := edge_iff.mp edge
+    by_cases hit : blocking p b t = true
+    · have owner := blocking_iff.mpr (Blocks.caller member act (blocking_iff.mp hit))
+      simp [owner]
+    · simp [hit]
+
+theorem certified (ok : certify p b cache = true) : Valid p b cache :=
+  (certify_iff.mp ok).2
+
+private theorem prepend {fresh : List Nat} (ok : ordered p b cache = true)
+    (all : ∀ i ∈ fresh, supports p b cache i = true) :
+    ordered p b (fresh ++ cache) = true := by
+  induction fresh with
+  | nil => exact ok
+  | cons a rest ih =>
+    rw [List.forall_mem_cons] at all
+    refine Bool.and_eq_true_iff.mpr ⟨supports_iff.mpr ?_, ih all.2⟩
+    rcases supports_iff.mp all.1 with seed | ⟨t, edge, hit⟩
+    · exact .inl seed
+    · refine .inr ⟨t, edge, ?_⟩
+      simp only [marked, Bool.or_eq_true, List.contains_iff_mem] at hit ⊢
+      exact hit.imp_left (List.mem_append_right _)
+
+private theorem ordered_propagate {fuel : Nat} {pending : List Node}
+    (sub : pending ⊆ p.nodes) (ok : ordered p b cache = true) :
+    ordered p b (propagate b fuel pending cache) = true := by
+  induction fuel generalizing pending cache with
+  | zero => exact ok
+  | succ fuel ih =>
+    rw [propagate]
+    split
+    · apply ih (fun _ h => sub (List.mem_filter.mp h).1)
+      apply prepend ok
+      intro i h
+      obtain ⟨n, member, rfl⟩ := List.mem_map.mp h
+      obtain ⟨node, hit⟩ := List.mem_filter.mp member
+      unfold hits at hit
+      split at hit
+      · exact supports_iff.mpr (.inr ⟨_, edge_iff.mpr ⟨n, sub node, rfl, _, by assumption⟩, hit⟩)
+      · contradiction
+    · exact ok
+
+/-- Full propagation puts callers before the targets that justified
+them, so a fresh result always supplies its own certificate. -/
+theorem certify_initial (p : Program) (b : Boundary) :
+    certify p b (initial p b) = true := by
+  refine certify_iff.mpr ⟨ordered_propagate (List.Subset.refl _) ?_, valid_initial p b⟩
+  simpa using prepend (p := p) (b := b) (cache := []) (fresh := seeds p) rfl
+    (fun _ h => supports_iff.mpr (.inl h))
+
+private theorem kept_order (ok : ordered p b cache = true) :
+    ordered q b (cache.filter fun i => decide (i ∉ affected p q)) = true := by
+  induction cache with
+  | nil => rfl
+  | cons a rest ih =>
+    obtain ⟨head, tail⟩ := Bool.and_eq_true_iff.mp ok
+    rw [List.filter_cons]
+    split
+    · rename_i kept
+      have stable := of_decide_eq_true kept
+      have outside (h : a ∈ removed p q) : False :=
+        stable (changes p q (List.mem_append.mpr (.inl h)))
+      refine Bool.and_eq_true_iff.mpr ⟨supports_iff.mpr ?_, ih tail⟩
+      rcases supports_iff.mp head with seed | ⟨t, edge, hit⟩
+      · exact .inl (keep_seed outside seed)
+      · have next := keep_edge outside edge
+        refine .inr ⟨t, next, ?_⟩
+        simp only [marked, Bool.or_eq_true, List.contains_iff_mem] at hit ⊢
+        exact hit.imp_left fun h => List.mem_filter.mpr
+          ⟨h, decide_eq_true (fun bad => stable (callers next bad))⟩
+    · exact ih tail
+
+/-- Filtering retains each surviving witness edge and its supporting
+tail. Fresh propagation then restores the certificate for the next update. -/
+theorem certify_refresh (ok : certify p b cache = true) :
+    certify q b (refresh p q b cache) = true := by
+  refine certify_iff.mpr ⟨?_, valid_refresh (certified ok)⟩
+  unfold refresh
+  apply ordered_propagate (fun _ h => (List.mem_filter.mp h).1)
+  apply prepend (kept_order (certify_iff.mp ok).1)
+  exact fun _ h => supports_iff.mpr (.inl (List.mem_filter.mp h).1)
+
 end Incremental
 
 private def checkSites (p : Program) (b : Boundary) (blocks : Nat → Bool) : Bool :=
@@ -333,6 +495,31 @@ theorem Incremental.recheck_eq {q : Program} {cache : List Nat}
     (valid : Incremental.Valid p b cache) :
     Incremental.recheck p q b cache = checkCalls q b :=
   congrArg (checkSites q b) (Incremental.valid_refresh valid)
+
+namespace Incremental
+
+/-- An untrusted list may supply an ordered cache for the previous
+snapshot. If it fails validation, start over on the replacement. -/
+def fromHint (p q : Program) (b : Boundary) (hint : List Nat) : List Nat :=
+  if certify p b hint then refresh p q b hint else initial q b
+
+theorem certify_fromHint (p q : Program) (b : Boundary) (hint : List Nat) :
+    certify q b (fromHint p q b hint) = true := by
+  unfold fromHint
+  split
+  · exact certify_refresh (by assumption)
+  · exact certify_initial q b
+
+def checkHint (p q : Program) (b : Boundary) (hint : List Nat) : Bool :=
+  checkSites q b (marked b (fromHint p q b hint))
+
+/-- Arbitrary hints, including stale caches from other graphs, cannot
+change the decision at any call site in the replacement. -/
+theorem checkHint_eq (p q : Program) (b : Boundary) (hint : List Nat) :
+    checkHint p q b hint = checkCalls q b :=
+  congrArg (checkSites q b) (certified (certify_fromHint p q b hint))
+
+end Incremental
 
 theorem call_allowed (ok : checkCalls p b = true) {n : Node} {target resume}
     (member : n ∈ p.nodes) (verified : b.member n.owner = some .verified)
@@ -663,6 +850,15 @@ example :
     Incremental.affected (shared false) (shared true) = [] ∧
     Incremental.recheck (shared false) (shared true) boundary
       (initial (shared false) boundary) = false := by decide
+
+-- The unlinked cycle is closed under its own marks, but cannot
+-- supply an ordered witness. Dropping the marked leaf also fails.
+example :
+    Incremental.certify (cycle false) boundary [0, 1, 2] = false ∧
+    Incremental.certify (cycle false) boundary [] = false ∧
+    Incremental.certify (cycle false) boundary [2] = true ∧
+    Incremental.certify (cycle true) boundary [2, 1, 0] = false ∧
+    Incremental.certify (cycle true) boundary [0, 1, 2] = true := by decide
 
 /- A mark need not describe an executable path. The entry immediately
 returns, but its owner also has an unreachable sleep instruction. -/
