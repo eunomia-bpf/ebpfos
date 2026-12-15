@@ -2,6 +2,7 @@
 """Check ext4 mount lifetimes around safe publication on a disposable snapshot."""
 import json
 from pathlib import Path
+import struct
 import sys
 
 from runtime.tests.fixtures.safety_policy import component_files
@@ -119,6 +120,16 @@ def run(tree, component, perf, slang, out):
     files.update({"reader/component.json": config, "reader/version.o": obj})
     stage_recorder(files, perf, slang)
     disk = tree / "inputs/workloads/compilation/workload-data.ext4"
+    # Pin the snapshot geometry independently of the recorded hit counts.
+    with disk.open("rb") as stream:
+        stream.seek(1024)
+        sb = stream.read(1024)
+    assert struct.unpack_from("<H", sb, 56) == (0xef53,)
+    assert struct.unpack_from("<I", sb, 4) == (1048576,)
+    assert struct.unpack_from("<I", sb, 336) == (0,)
+    assert struct.unpack_from("<II", sb, 20) == (0, 2)
+    assert struct.unpack_from("<I", sb, 32) == (32768,)
+    assert struct.unpack_from("<H", sb, 254) == (64,)
     before = disk.stat()
     args = ["-drive", "if=virtio,format=raw,snapshot=on,file=" + str(disk)]
     (out / "inputs.json").write_text(json.dumps(dict(notes=notes.hex(), args=args, size=before.st_size,

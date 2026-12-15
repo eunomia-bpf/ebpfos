@@ -26,30 +26,18 @@ def events(trace):
 
 def mounts(trace):
     rows = iter(events(trace))
-    groups = []
-    sequence = ("group_block", "group_bitmap", "group_table")
 
     def take(kind, pid=None, **expected):
         actual, task, values = next(rows)
-        while actual.startswith("group_"):
-            assert actual == sequence[len(groups) % len(sequence)]
-            groups.append(actual)
-            # The first event after a clear must never be another reader.
-            assert live and (values["sb"], values["object"]) == live
-            assert values["sbi"] == values["object"] and values["width"] in (32, 64)
-            actual, task, values = next(rows)
         assert actual == kind and (pid is None or task == pid), (actual, kind)
         assert expected.items() <= values.items(), kind
         return task, values
 
     def failed(pid, sb, sbi, rc):
-        nonlocal live
         take("fail_clear", pid, sb=sb, sbi=sbi)
-        live = None
         take("fail_free", pid, sb=sb, sbi=0, object=sbi)
         take("finish", pid, rc=rc)
 
-    live = None
     reuse = 0
     tasks = []
     for attempt in ("bad_magic", "short", "bad_option", "ok"):
@@ -61,7 +49,6 @@ def mounts(trace):
         _, attached = take("attached", pid, sb=sb, object=allocation["object"])
         sbi = attached["sbi"]
         assert sbi == attached["object"] != 0
-        live = (sb, sbi)
         take("resize", pid, sb=sb, size=1024)
         _, read = take("got", pid)
         _, initial = take("initial", pid, sbi=sbi, bh=read["bh"], held=0)
@@ -84,6 +71,11 @@ def mounts(trace):
         take("installed", pid, sbi=sbi, es=reload["es"], held=second["bh"])
         reuse += reload["es"] == initial["es"] and read["bh"] != second["bh"]
         tasks.append(pid)
+        # The checked disk has 32 groups. All three comparisons execute
+        # in this task before it checks the mount options.
+        for _ in range(32):
+            for site in ("group_block", "group_bitmap", "group_table"):
+                take(site, pid, sb=sb, object=sbi, sbi=sbi, width=64)
         take("reader_arg", pid, sb=sb, sbi=sbi, arg=sbi)
         _, result = take("result", pid)
         if attempt == "bad_option":
@@ -96,10 +88,8 @@ def mounts(trace):
             task, _ = take("put", sb=sb)
             take("unload", task, bh=second["bh"], sbi=sbi)
             take("clear_info", task, sbi=0)
-            live = None
             take("put_free", task, sb=sb, sbi=0, object=sbi)
             take("done", task)
-    assert groups and len(groups) % len(sequence) == 0
     assert next(rows, None) is None
     return tasks, reuse
 
@@ -178,11 +168,18 @@ def check(out):
     assert int(read("sectors")) == 4
     assert read("kernel.log").count("Can't read superblock on 2nd try") == 3
     profile = read("profile").splitlines()
-    assert profile
+    unused = {"desc_" + name for name in ("block_bitmap", "inode_bitmap", "inode_table",
+              "free_group_clusters", "free_inodes_count", "itable_unused_count")}
+    seen = set()
     for row in profile:
         probe, hits, missed = row.split()
         assert not int(missed)
-        assert int(hits) == 0 if probe.startswith("desc_") else int(hits) > 0
+        if probe in unused:
+            assert int(hits) == 0
+            seen.add(probe)
+        else:
+            assert int(hits) > 0
+    assert seen == unused
     results = []
     for phase in ("before", "active", "after"):
         tasks, reuse = mounts(read(phase + ".trace"))
