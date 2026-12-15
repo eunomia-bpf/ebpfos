@@ -78,16 +78,13 @@ def test_native_source_stack(request, tmp_path):
 def _source_address_controls(request, tmp_path, kind):
     from concurrent.futures import ThreadPoolExecutor
     from tools import toolchain
-    tree = Path(request.config.getoption('--runtime-tree'))
-    work = tree/('inputs/source-address-'+kind)
-    work.mkdir(parents=True, exist_ok=True)
     driver = toolchain.path('native-call-check')
     library = libbpf()
     includes = ['-I'+str(library.parent.parent/'uapi'),
                 '-I'+str(ROOT/'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
 
     def build(case):
-        obj = work/f'case-{case}.o'
+        obj = tmp_path/f'case-{case}.o'
         subprocess.run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g',
                         *includes, f'-DCASE={case}', '-c',
                         ROOT/'runtime/tests/native_call_entry.c', '-o', obj], check=True)

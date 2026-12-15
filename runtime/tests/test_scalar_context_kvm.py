@@ -52,46 +52,59 @@ def test_scalar_context(request,tmp_path, *, supplied=None, scalar_context_basel
 def test_trampoline_publication(request, tmp_path):
     """Observe replacement, result tuples and sleeping retirement through C callers."""
     import subprocess
-    from runtime.native.native_build import additional_symbols
+    from runtime.native.native_build import observer_module
 
-    tree = Path(request.config.getoption('--runtime-tree'))
-    module = tree/'runtime-observer'
-    module.mkdir(exist_ok=True)
-    source = ROOT/'runtime/tests/scalar_context_fixture.c'
-    if not (module/source.name).exists():
-        (module/source.name).symlink_to(source)
-    recipe = 'include '+str(ROOT/'runtime/tests/scalar_context.mk')+chr(10)
-    makefile = module/'Makefile'
-    if not makefile.is_file() or makefile.read_text() != recipe:
-        makefile.write_text(recipe)
+    tree = request.config.getoption('--runtime-tree')
+    if tree is None:
+        image = request.config.getoption('--kernel-image')
+        if image and image.parts[-2:] == ('inputs', 'native.bzImage'):
+            tree = image.absolute().parent.parent
+        if tree is None or not (tree/'build/.config').is_file():
+            pytest.skip('provide --runtime-tree for the matching module build')
+
     build = tree/'build'
-    additional = additional_symbols(build/'vmlinux.symvers', build/'Module.symvers', module/'sdk.symvers')
-    release = (build/'include/generated/utsrelease.h').read_text().split('"')[1]
-    make = ['make', '-C', str(tree/'kernel'), 'O='+str(build), 'LLVM=-18',
-            'KERNELRELEASE='+release, 'PAHOLE='+str(ROOT/'scripts/pahole-globals.sh')]
-    subprocess.run([*make, 'modules_prepare'], check=True)
-    subprocess.run([*make, 'M='+str(module), 'KBUILD_EXTRA_SYMBOLS='+str(additional), 'modules'], check=True)
-    # The caller holds TREE/.lock, so the library and SDK match this Native image.
+    module = tmp_path/'module'
+    fixture = observer_module(build, tree/'kernel', module,
+                              fixture=ROOT/'runtime/tests/scalar_context_fixture.c',
+                              pahole=ROOT/'scripts/pahole-globals.sh')
     loader, obj = module/'trampoline-check', module/'trampoline.o'
     subprocess.run(['make', '-C', str(module), '-f', str(ROOT/'runtime/tests/scalar_context.mk'),
                     'ROOT='+str(ROOT), 'SDK='+str(tree/'toolchain/llvm-bpf'),
                     'trampoline-tools'], check=True)
     output = request.config.getoption('--guest-results')
-    launch = chr(10).join(['set -e', '/bin/busybox insmod /fixture.ko',
-                           '/check --trampoline > /output/controller.stdout 2> /output/controller.stderr',
-                           '''waited=0
+    launch = """set -e
+/bin/busybox insmod /fixture.ko
+/check --trampoline > /output/controller.stdout 2> /output/controller.stderr
+"""
+    config = (build/'.config').read_text().splitlines()
+    unload_disabled = '# CONFIG_MODULE_UNLOAD is not set' in config
+    if unload_disabled:
+        # Confirm the disposable guest agrees with the build configuration.
+        launch += """if /bin/busybox rmmod scalar_context_fixture 2>/output/module-unload.stderr; then
+    exit 1
+fi
+"""
+    else:
+        launch += '''waited=0
 while ! /bin/busybox rmmod scalar_context_fixture 2>/output/module-unload.stderr; do
  /bin/busybox cat /sys/module/scalar_context_fixture/refcnt >> /output/module-reference-drain.log
  test "$waited" -lt 30
  /bin/busybox sleep 1
  waited=$((waited+1))
-done''', ''])
-    guest(tmp_path, output, tree/'inputs/native.bzImage',
-          {'check': loader, 'trampoline.o': obj, 'fixture.ko': module/'scalar_context_fixture.ko'},
+done
+'''
+    guest(tmp_path/'guest', output, tree/'inputs/native.bzImage',
+          {'check': loader, 'trampoline.o': obj, 'fixture.ko': fixture},
           launch, 'trampoline', memory_mib=2048, cpus=4, timeout_seconds=180, retire_staging=True)
     def read(name):
         return gzip.decompress((output/'trampoline'/(name+'.gz')).read_bytes()).decode()
     assert read('launch.rc').strip() == '0', read('controller.stderr')
+    if unload_disabled:
+        assert read('module-unload.stderr').strip().endswith('Function not implemented')
     rows = list(csv.DictReader(io.StringIO(read('trampoline.csv'))))
     assert rows and all(row['passed']=='1' for row in rows), rows[-10:]
-    assert {'exit_second_word', 'sleeping_body_leased', 'body_reclaimed_after_return'} <= {row['check'] for row in rows}
+    checks = [row['check'] for row in rows]
+    assert {'exit_second_word', 'sleeping_body_leased', 'body_reclaimed_after_return',
+            'original_body_bytes_restored', 'original_pair_bytes_restored'} <= set(checks)
+    # Two bodies and three observers must all drain, even without module unload.
+    assert checks.count('all_closed_programs_reclaimed') == 5
