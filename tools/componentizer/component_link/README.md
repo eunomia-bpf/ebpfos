@@ -26,7 +26,10 @@ native-component --warning-sites INPUT_BC SITES_TSV OUTPUT_BC
 
 The [site reader](warning_sites.py) emits candidate ordinals and complete
 inline locations. Index zero is the first record at `__start___bug_table`. Count
-all records before filtering. The index is local to that image and must
+all records before filtering. Both instruction bytes must lie in
+`[_stext, _etext)` and the empty format string must begin in
+`[__start_rodata, __end_rodata)`. This excludes discarded initialization
+code without closing gaps in the table. The index is local to that image and must
 be regenerated after relinking. The packager emits a constant `u32` argument to
 `void bpf_ebpfos_warn_once(u32 site)` and retains the original continuation.
 It refuses ambiguous records and unsupported warning forms. Only the
