@@ -319,6 +319,9 @@ def test_source_assumption_entry_metadata(request, tmp_path, source_entry_contra
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'), files,
           launch, 'run', memory_mib=2048, timeout_seconds=180, retire_staging=True)
     assert gzip.decompress((output/'run/launch.rc.gz').read_bytes()).strip() == b'0'
+    matrix = gzip.decompress((output/'run/matrix.log.gz').read_bytes()).decode().splitlines()
+    assert matrix == ['callback object layouts: 11 cross-namespace controls passed',
+                      'native context contracts: 351 standalone controls passed'], matrix
     for label, _, _, _, verdict in cases:
         assert gzip.decompress((output/'run'/(label+'.log.gz')).read_bytes()).strip() == (
             'source entry context: '+verdict).encode()
