@@ -22,6 +22,12 @@ extern "C" {
  */
 int ebpfos_array_write_request(const struct btf *image, __u32 root, const char *path,
 	const char *function, __u32 at, __u32 size, struct ebpfos_named_field_access *out);
+/* Direct stores through the first context slot of a single inlined callback.
+ * The caller supplies the resident root and the only requested array path.
+ */
+int ebpfos_callback_array_writes(const struct btf *image, __u32 root, const char *path,
+	const char *function, const struct bpf_insn *code, size_t count,
+	struct ebpfos_named_field_access *out, size_t capacity, __u32 *used);
 int ebpfos_bind_field_authority(const struct btf *types,
 	const void *func_info, __u32 func_info_cnt, __u32 func_info_rec_size,
 	const struct ebpfos_named_field_access *writes, size_t write_count,

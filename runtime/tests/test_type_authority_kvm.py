@@ -135,7 +135,8 @@ def check_requests(directory, policy):
 
 
 @pytest.mark.guest
-def test_cubic_array_writes(request, tmp_path):
+@pytest.mark.parametrize('algorithm', ['cubic', 'reno'])
+def test_cubic_array_writes(request, tmp_path, algorithm):
     """Use the prepared TCP bodies in their actual subsystem slots."""
     import json
     import subprocess
@@ -143,21 +144,23 @@ def test_cubic_array_writes(request, tmp_path):
 
     tree = request.config.getoption('--runtime-tree')
     if not tree:
-        pytest.skip('provide --runtime-tree with prepared CUBIC callbacks')
+        pytest.skip('provide --runtime-tree with prepared TCP callbacks')
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
-    names = ('cubictcp_cwnd_event_tx_start', 'cubictcp_recalc_ssthresh',
-             'cubictcp_init', 'cubictcp_state', 'tcp_reno_undo_cwnd',
-             'cubictcp_cong_avoid', 'tcp_slow_start', 'tcp_cong_avoid_ai')
+    reno = algorithm == 'reno'
+    names = (('tcp_reno_cong_avoid', 'tcp_reno_ssthresh') if reno else
+             ('cubictcp_cwnd_event_tx_start', 'cubictcp_recalc_ssthresh',
+              'cubictcp_init', 'cubictcp_state', 'cubictcp_cong_avoid'))
+    names += ('tcp_reno_undo_cwnd', 'tcp_slow_start', 'tcp_cong_avoid_ai')
     library = libbpf()
     includes = _fixture_includes(library)
-    out = request.config.getoption('--guest-results') / 'cubic-fields'
+    out = request.config.getoption('--guest-results') / f'{algorithm}-fields'
     out.mkdir(parents=True, exist_ok=True)
 
     def build(*args, source=None):
         subprocess.run(args, cwd=tmp_path, check=True, input=source, text=True)
 
-    build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCUBIC', '-fshort-wchar',
+    build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-D'+algorithm.upper(), '-fshort-wchar',
           '-emit-llvm', '-c', ROOT/'runtime/tests/entry_bounds.bpf.c', '-o', 'slots.bc')
     build('llvm-link-18', '--only-needed', '--internalize', 'slots.bc',
           *(prepared/providers[name][0]/'load.bc' for name in names), '-o', 'linked.bc')
@@ -169,15 +172,15 @@ def test_cubic_array_writes(request, tmp_path):
                 for row in sites.read_text().splitlines()]
     assert len(warnings) == 4
     build(toolchain.path('native-component'), '--warning-sites', 'linked.bc', sites, 'lowered.bc')
-    helpers = ('__ebpfos_scalar_computation.cubictcp_cong_avoid',
+    helpers = () if reno else ('__ebpfos_scalar_computation.cubictcp_cong_avoid',
                '__ebpfos_scalar_computation.cubictcp_cong_avoid.1')
     build('opt-18', '-load-pass-plugin=' + str(toolchain.path('loop-counts.so')),
           '-passes=forceattrs,always-inline,function(ebpfos-subtraction-loops),globaldce,verify',
           '-force-remove-attribute=noinline', *(f'-force-attribute={n}:alwaysinline' for n in names + helpers),
           'lowered.bc', '-o', 'inline.bc')
     build(toolchain.path('bpf-codegen'), '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
-          '-stack-size-section', 'inline.bc', '-o', 'cubic.o')
-    obj = tmp_path/'cubic.o'
+          '-stack-size-section', 'inline.bc', '-o', 'callbacks.o')
+    obj = tmp_path/'callbacks.o'
     elf = ELF(obj, machine=247)
     sections = {s.name: s.data for s in elf.sections}
     assert not sections.get('.bpf.native')
@@ -187,9 +190,16 @@ def test_cubic_array_writes(request, tmp_path):
     assert len(calls) == 4
     assert calls == {off for off, info in elf.relocation_entries(rel)
                      if elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once'}
-    assert sum(op == 0x95 for op, *_ in insns) == 6
+    assert sum(op == 0x95 for op, *_ in insns) == (3 if reno else 6)
 
-    # Reuse the TCP policy and runtime counter readback.
+    # Reuse the single-field self-store on a TCP field outside the writable set.
+    if not reno:
+        build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCASE=6',
+              '-I'+str(ROOT), '-x', 'c', '-c', '-', '-o', 'case-6.o', source=r"""
+#include <linux/bpf.h>
+#define snd_cwnd snd_nxt
+#include "runtime/measure/type_authority.bpf.c"
+""")
     build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
           '-o', 'fields.o')
     build('clang++-18', '-std=c++17', '-O2', '-static', *includes, '-I'+str(ROOT),
@@ -199,16 +209,24 @@ def test_cubic_array_writes(request, tmp_path):
 #include "runtime/measure/type_authority_load.cpp"
 #undef main
 #include <cassert>
-#include <initializer_list>
+#include <chrono>
+#include <utility>
 #include <linux/filter.h>
 
 int main(int argc, char **argv)
 {
     safe = true;
     btf *types = btf__load_vmlinux_btf();
+    if (argc == 2 && !strcmp(argv[1], "control")) {
+        select_fields(types, "tcp_sock", "snd_nxt", "snd_cwnd");
+        load("control", 6, "entry", FIRST);
+        btf__free(types);
+        return 0;
+    }
+    bool reno = argc == 2 && !strcmp(argv[1], "reno");
     int root = btf__find_by_name_kind(types, "tcp_sock", BTF_KIND_STRUCT);
     assert(root > 0);
-    object = bpf_object__open_file("/cubic.o", nullptr);
+    object = bpf_object__open_file("/callbacks.o", nullptr);
     assert(!libbpf_get_error(object));
     bpf_program *p;
     bpf_object__for_each_program(p, object) {
@@ -222,30 +240,24 @@ int main(int argc, char **argv)
         const char *name = bpf_program__name(p);
         ebpfos_named_field_access writes[12];
         unsigned n = 0;
-        auto request = [&](unsigned at, unsigned size) {
-            checked(ebpfos_array_write_request(types, root, "inet_conn.icsk_ca_priv",
-                                               name, at, size, &writes[n++]));
+        if (!reno && strcmp(name, "undo")) {
+            assert(bpf_program__func_info_cnt(p) == 1);
+            checked(ebpfos_callback_array_writes(types, root, "inet_conn.icsk_ca_priv", name,
+                    bpf_program__insns(p), bpf_program__insn_cnt(p), writes, 11, &n));
+            assert(n);
+            if (!strcmp(name, "threshold") && argc == 2)
+                --n; // Omit the last distinct store in the partial request.
+        }
+        auto scalar = [&](const char *field) {
+            assert(n < 12);
+            writes[n++] = {name, unsigned(root), offset(types, btf__type_by_id(types, root), field), 4};
         };
-        bool init = !strcmp(name, "initialize");
-        if (!strcmp(name, "tx_start") || !strcmp(name, "threshold")) {
-            request(28, 4);
-            if (!strcmp(name, "threshold") && argc == 1) request(4, 4);
-        } else if (init || !strcmp(name, "state")) {
-            // The reset clears five words. The two adjacent sample bytes
-            // are combined only in the state callback.
-            for (unsigned at = 0; at < 40; at += 8) request(at, 8);
-            request(42, init ? 1 : 2);
-            if (init) request(43, 1);
-            for (unsigned at = 44; at < 60; at += 4) request(at, 4);
-            if (init)
-                writes[n++] = {name, unsigned(root),
-                    offset(types, btf__type_by_id(types, root), "snd_ssthresh"), 4};
-        } else if (!strcmp(name, "grow_window")) {
-            for (unsigned at : {0u, 8u, 12u, 16u, 20u, 28u, 32u, 36u}) request(at, 4);
-            for (auto field : {"snd_cwnd", "snd_cwnd_cnt"})
-                writes[n++] = {name, unsigned(root),
-                    offset(types, btf__type_by_id(types, root), field), 4};
-        } else continue;
+        if (!strcmp(name, "initialize")) scalar("snd_ssthresh");
+        if (!strcmp(name, "grow_window")) {
+            scalar("snd_cwnd");
+            scalar("snd_cwnd_cnt");
+        }
+        if (!n) continue;
         __u32 count;
         assert(used + n <= 40);
         checked(ebpfos_bind_field_authority(bpf_object__btf(object), bpf_program__func_info(p),
@@ -263,11 +275,9 @@ int main(int argc, char **argv)
         return -error;
     }
     bpf_object__for_each_program(p, object) profile(p);
-    auto *growth = bpf_object__find_program_by_name(object, "grow_window");
-    auto *tx = bpf_object__find_program_by_name(object, "tx_start");
-    auto *loss = bpf_object__find_program_by_name(object, "threshold");
-    auto *init = bpf_object__find_program_by_name(object, "initialize");
-    auto *state = bpf_object__find_program_by_name(object, "state");
+    auto runs = [](const char *name) {
+        return profile(bpf_object__find_program_by_name(object, name)).run_cnt;
+    };
     int stats = checked(bpf_enable_stats(BPF_STATS_RUN_TIME));
     auto *link = bpf_map__attach_struct_ops(bpf_object__find_map_by_name(object, "field_ops"));
     assert(link && !libbpf_get_error(link));
@@ -277,64 +287,122 @@ int main(int argc, char **argv)
     addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
     socklen_t len = sizeof(addr);
     int listener = checked(socket(AF_INET, SOCK_STREAM, 0));
-    int sender = checked(socket(AF_INET, SOCK_STREAM, 0));
     checked(bind(listener, (sockaddr *)&addr, len));
     checked(getsockname(listener, (sockaddr *)&addr, &len));
     checked(listen(listener, 1));
-    checked(setsockopt(sender, IPPROTO_TCP, TCP_CONGESTION, "field_test", 10));
-    checked(connect(sender, (sockaddr *)&addr, len));
-    int peer = checked(accept(listener, nullptr, nullptr));
+    auto connection = [&](const char *algorithm) {
+        int fd = checked(socket(AF_INET, SOCK_STREAM, 0));
+        checked(setsockopt(fd, IPPROTO_TCP, TCP_CONGESTION, algorithm, strlen(algorithm)));
+        int mss = 1024;
+        if (reno) checked(setsockopt(fd, IPPROTO_TCP, TCP_MAXSEG, &mss, sizeof(mss)));
+        checked(connect(fd, (sockaddr *)&addr, len));
+        char name[16];
+        socklen_t size = sizeof(name);
+        checked(getsockopt(fd, IPPROTO_TCP, TCP_CONGESTION, name, &size));
+        assert(!strcmp(name, algorithm));
+        return std::pair{fd, checked(accept(listener, nullptr, nullptr))};
+    };
+    auto [sender, peer] = connection("field_test");
     auto initial = sample(sender);
-    // A tail loss probe can recover a single drop without entering loss.
-    // Keep this peer blocked through the first threshold callback.
+    // Lose data for CUBIC. For Reno lose the original ACK so the peer
+    // reports a duplicate on retransmission and TCP can undo the reduction.
+    int blocked = reno ? sender : peer;
     sock_filter drop = BPF_STMT(BPF_RET | BPF_K, 0);
     sock_fprog filter = {1, &drop};
-    checked(setsockopt(peer, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
+    checked(setsockopt(blocked, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
     assert(send(sender, "x", 1, 0) == 1);
-    while (!profile(loss).run_cnt) usleep(1000);
-    checked(setsockopt(peer, SOL_SOCKET, SO_DETACH_FILTER, &filter, sizeof(filter)));
     char data;
-    assert(recv(peer, &data, 1, 0) == 1 && data == 'x');
+    if (reno) assert(recv(peer, &data, 1, 0) == 1 && data == 'x');
+    else while (!runs("threshold")) usleep(1000);
+    checked(setsockopt(blocked, SOL_SOCKET, SO_DETACH_FILTER, &filter, sizeof(filter)));
+    if (reno) while (sample(sender).tcpi_unacked) usleep(1000);
+    else assert(recv(peer, &data, 1, 0) == 1 && data == 'x');
     auto info = sample(sender);
-    fprintf(stderr, "tx=%llu threshold=%llu retrans=%u ssthresh=%u\n",
-            profile(tx).run_cnt, profile(loss).run_cnt, info.tcpi_total_retrans,
-            info.tcpi_snd_ssthresh);
-    fprintf(stderr, "init=%llu state=%llu\n", profile(init).run_cnt, profile(state).run_cnt);
-    assert(profile(init).run_cnt && profile(state).run_cnt);
-    assert(profile(tx).run_cnt && profile(loss).run_cnt && info.tcpi_total_retrans);
-    // Default CUBIC decrease with the initial window of this connection.
-    unsigned expected = initial.tcpi_snd_cwnd * 717 / 1024;
-    assert(info.tcpi_snd_ssthresh == (expected < 2 ? 2 : expected));
-    // Queue more than the reduced window so the sender is cwnd limited.
+    fprintf(stderr, "threshold=%llu undo=%llu retrans=%u ssthresh=%u\n",
+            runs("threshold"), runs("undo"), info.tcpi_total_retrans, info.tcpi_snd_ssthresh);
+    assert(runs("threshold") && info.tcpi_total_retrans);
+    if (reno) {
+        assert(runs("undo") && info.tcpi_snd_cwnd >= initial.tcpi_snd_cwnd);
+    } else {
+        fprintf(stderr, "init=%llu state=%llu tx=%llu\n",
+                runs("initialize"), runs("state"), runs("tx_start"));
+        assert(runs("initialize") && runs("state") && runs("tx_start"));
+        unsigned expected = initial.tcpi_snd_cwnd * 717 / 1024;
+        assert(info.tcpi_snd_ssthresh == (expected < 2 ? 2 : expected));
+    }
+    // Queue enough data to make the sender cwnd limited.
     static char payload[256 * 1024];
     assert(send(sender, payload, sizeof(payload), 0) == sizeof(payload));
     assert(recv(peer, payload, sizeof(payload), MSG_WAITALL) == sizeof(payload));
     auto recovered = sample(sender);
-    fprintf(stderr, "growth=%llu cwnd=%u->%u\n", profile(growth).run_cnt,
+    fprintf(stderr, "growth=%llu cwnd=%u->%u\n", runs("grow_window"),
             info.tcpi_snd_cwnd, recovered.tcpi_snd_cwnd);
-    assert(profile(growth).run_cnt && recovered.tcpi_snd_cwnd > info.tcpi_snd_cwnd);
+    assert(runs("grow_window") && recovered.tcpi_snd_cwnd > info.tcpi_snd_cwnd);
     close(peer);
     close(sender);
+    close(stats);
+    if (reno) {
+        // Compare steady-state transfers without collecting execution counters.
+        using namespace std::chrono;
+        auto transfer = [&](const char *algorithm) {
+            auto [fd, rx] = connection(algorithm);
+            char block[4096];
+            auto batch = [&](int count) {
+                while (count--) {
+                    assert(send(fd, payload, sizeof(block), 0) == sizeof(block));
+                    assert(recv(rx, block, sizeof(block), MSG_WAITALL) == sizeof(block));
+                }
+            };
+            batch(512);
+            auto start = steady_clock::now();
+            batch(8192);
+            auto ns = duration_cast<nanoseconds>(steady_clock::now() - start).count();
+            assert(!memcmp(block, payload, sizeof(block)) && !sample(fd).tcpi_total_retrans);
+            close(rx);
+            close(fd);
+            return ns;
+        };
+        for (int trial = 0; trial < 16; ++trial) {
+            auto first = transfer(trial % 2 ? "field_test" : "reno");
+            auto second = transfer(trial % 2 ? "reno" : "field_test");
+            if (trial % 2) std::swap(first, second);
+            fprintf(stderr, "pair %d native_ns %ld safe_ns %ld\n", trial, first, second);
+        }
+    }
     close(listener);
     checked(bpf_link__destroy(link));
-    close(stats);
     bpf_object__close(object);
     btf__free(types);
 }
 """)
     prefix = 'tcp_sock.inet_conn.icsk_ca_priv'
     image = request.config.getoption('--kernel-image')
-    for label, fields in [('default', ''), ('array', prefix),
-                          ('exact', f'{prefix},tcp_sock.snd_ssthresh,tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt')]:
+    window = 'tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt'
+    grants = [('exact', window)] if reno else [
+        ('default', ''), ('array', f'{prefix},tcp_sock.snd_nxt'),
+        ('exact', f'{prefix},tcp_sock.snd_ssthresh,{window}')]
+    for label, fields in grants:
         launch = 'set -e\n/bin/busybox ip link set lo up\n'
-        cases = ['partial', 'full'] if label == 'exact' else ['full']
+        if reno:
+            # Let the retransmission timeout fire before any tail loss probe.
+            launch += 'echo 0 >/proc/sys/net/ipv4/tcp_early_retrans\n'
+        files = {'loader': tmp_path/'loader', 'callbacks.o': obj}
+        if label == 'array':
+            files['case-6.o'] = tmp_path/'case-6.o'
+            launch += '/loader control >/output/control.csv\n'
+        cases = ['reno'] if reno else (['partial', 'full'] if label == 'exact' else ['full'])
         for case in cases:
-            launch += (f'rc=0; /loader {"partial" if case == "partial" else ""} '
+            launch += (f'rc=0; /loader {case if case != "full" else ""} '
                        f'2>/output/{case}.log || rc=$?; echo $rc >/output/{case}.rc\n')
-        guest(tmp_path/label, out, image.resolve(), {'loader': tmp_path/'loader', 'cubic.o': obj},
+        guest(tmp_path/label, out, image.resolve(), files,
               launch, label, kernel_args=(f'ebpfos_safe_writes={fields} ' if fields else '') +
               'ebpfos_safe_warn_once=' + ','.join(warnings),
-              memory_mib=1024, retire_staging=True)
+              memory_mib=512, retire_staging=True)
+        if label == 'array':
+            with gzip.open(out/label/'control.csv.gz', 'rt') as stream:
+                assert stream.read().strip() == f'control,0,{-errno.EACCES}'
+            with gzip.open(out/label/'safe-control.verifier.gz', 'rt') as stream:
+                assert 'no write support to tcp_sock' in stream.read()
         for case in cases:
             rc = int(gzip.decompress((out/label/f'{case}.rc.gz').read_bytes()))
             log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
@@ -344,4 +412,4 @@ int main(int argc, char **argv)
                 assert owner in log, log[-1500:]
             else:
                 assert rc == 0, log[-1500:]
-                assert 'tx=' in log and 'threshold=' in log
+                assert 'growth=' in log and 'threshold=' in log
