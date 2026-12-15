@@ -51,6 +51,14 @@ static bool resumeSite(CallInst &c) {
       "\t.word ${3:c}\t# bug_entry::flags\n"
       "\t.org 2b + ${4:c}\n.popsection\n")return false;
   auto *format=dyn_cast<GlobalVariable>(c.getArgOperand(0));
+  auto *file=dyn_cast<GlobalVariable>(c.getArgOperand(1));
+  auto *line=dyn_cast<ConstantInt>(c.getArgOperand(2));
+  if(!file || !file->isConstant() || !file->hasDefinitiveInitializer() ||
+     !line || !line->getType()->isIntegerTy(32) || !c.getDebugLoc() ||
+     !line->equalsInt(c.getDebugLoc().getLine()))return false;
+  auto *path=dyn_cast<ConstantDataArray>(file->getInitializer());
+  if(!path || !path->isCString() || path->getAsCString().empty() ||
+     !c.getDebugLoc()->getFilename().ends_with(("/"+path->getAsCString()).str()))return false;
   auto *flags=dyn_cast<ConstantInt>(c.getArgOperand(3));
   auto *size=dyn_cast<ConstantInt>(c.getArgOperand(4));
   return format && format->isConstant() && format->hasDefinitiveInitializer() &&
@@ -114,5 +122,7 @@ int main(int argc,char **argv) {
   if(verifyModule(*mod,&errs()))return 6;
   std::error_code ec;raw_fd_ostream out(argv[3],ec,sys::fs::OF_None);
   if(ec)return 7;
-  WriteBitcodeToFile(*mod,out);return 0;
+  WriteBitcodeToFile(*mod,out);
+  out.close();
+  return out.has_error() ? 7 : 0;
 }
