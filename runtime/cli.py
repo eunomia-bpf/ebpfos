@@ -355,6 +355,8 @@ def publish(args):
         raise ValueError('--pid requires --scope pid')
     if args.scope not in ('cgroup', 'object') and args.cgroup is not None:
         raise ValueError('--cgroup requires --scope cgroup or object')
+    if args.field_requests is not None and args.policy != 'safe':
+        raise ValueError('--field-requests requires --safe')
     component = document(args.component/'component.json')
     lib = Path(library(args)).resolve()
     with state_lock(args.state):
@@ -365,7 +367,7 @@ def publish(args):
             logs = args.component/'verifier'/identity
             logs.mkdir(mode=0o700, parents=True)
             try:
-                version.load(logs=logs, module=args.module)
+                version.load(logs=logs, module=args.module, field_requests=args.field_requests)
             except OSError as error:
                 raise OSError(error.errno, f'{error.strerror} (verifier log directory {logs})') from error
             tiers = entry_tiers(version)
@@ -666,6 +668,8 @@ def parser():
     command.add_argument('--module')
     command.add_argument('--cgroup', type=Path)
     command.add_argument('--library', type=Path)
+    command.add_argument('--field-requests', type=Path,
+                         help='compiler field write table for safe loading (requires matching boot grants)')
     policy = command.add_mutually_exclusive_group()
     # Keep the default on the opposite flag so explicit livepatch selections
     # still count as conflicting arguments on Python 3.12.

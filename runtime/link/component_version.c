@@ -4,6 +4,7 @@
 #include "btf_slots.h"
 #include "source_initializers.h"
 #include "object_side.h"
+#include "../../tools/componentizer/idioms/field_authority.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -52,6 +53,7 @@ struct rt_component_version {
  char *module,*side_source;
  enum bpf_safety_policy policy;
  char *boundary_report;
+ struct ebpfos_field_authority *requests;
 };
 static pthread_once_t handlers_once = PTHREAD_ONCE_INIT;
 static int handler_error;
@@ -95,6 +97,7 @@ void rt_component_version_close(struct rt_component_version *version)
 {
  if (!version) return;
  if (version->skeleton) bpf_object__destroy_skeleton(version->skeleton);
+ ebpfos_field_authority_close(version->requests);
  for (size_t i = 0; i < version->count; ++i) {
   if (!version->skeleton && version->members[i].fd >= 0) close(version->members[i].fd);
   for(size_t b=0;b<version->members[i].binding_count;++b)free(version->members[i].bindings[b]);
@@ -350,6 +353,13 @@ static size_t target_count(const struct rt_component_version *v)
   count+=v->members[i].binding_count?v->members[i].binding_count:1;
  return count;
 }
+int rt_component_version_request_fields(struct rt_component_version *v, const char *path)
+{
+ if (!v->skeleton || !path || v->policy != BPF_POLICY_SAFE) return -EINVAL;
+ if (v->requests || v->module) return -EBUSY;
+ return ebpfos_field_authority_open(path, &v->requests);
+}
+
 /* Compiler tags carry the original source writes. Resolve their actual
  * kernel object/field before verification and bind the final func_info owner.
  */
@@ -360,7 +370,7 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
   const struct btf_type *type=btf__type_by_id(program,id);
   if(btf_is_decl_tag(type)&&!strncmp(btf__name_by_offset(program,type->name_off),"component.write/",16))tagged=1;
  }
- if(!tagged)return 0;
+ if(!tagged && !v->requests)return 0;
  if(v->policy!=BPF_POLICY_SAFE) {
   error=bpf_object__prepare(v->object);if(error)return error;
  }
@@ -373,6 +383,22 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
   struct member *member=&v->members[m];if(!member->entry||member->kind==3)continue;
   const struct bpf_func_info *info=bpf_program__func_info(member->program);
   uint32_t count=bpf_program__func_info_cnt(member->program);
+  if (v->requests) {
+   struct bpf_prog_load_opts opts = {
+    .func_info = info, .func_info_cnt = count, .func_info_rec_size = sizeof(*info),
+   };
+   error = ebpfos_field_authority_prepare(program, &opts, v->requests);
+   if (error) break;
+   /* Binding reuses its output buffer. Each entry must retain its own
+    * final function indices until the skeleton finishes loading. */
+   if (opts.ebpfos_field_access_cnt) {
+    size_t bytes = opts.ebpfos_field_access_cnt * sizeof(*member->writes);
+    member->writes = malloc(bytes);
+    if (!member->writes) { error = -ENOMEM; break; }
+    memcpy(member->writes, opts.ebpfos_field_accesses, bytes);
+    member->write_count = opts.ebpfos_field_access_cnt;
+   }
+  }
   for(uint32_t id=1;id<btf__type_cnt(program)&&!error;++id) {
    const struct btf_type *tag=btf__type_by_id(program,id);
    if(!btf_is_decl_tag(tag)||btf_decl_tag(tag)->component_idx!=-1)continue;
@@ -422,6 +448,7 @@ static int prepare_callable_program(struct bpf_program *program,
 int rt_component_version_set_policy(struct rt_component_version *v, enum bpf_safety_policy policy)
 {
  if (policy != BPF_POLICY_SAFE && policy != BPF_POLICY_LIVEPATCH) return -EINVAL;
+ if (v->requests && policy != BPF_POLICY_SAFE) return -EINVAL;
  v->policy = policy;
  for (size_t i = 0; i < v->count; ++i) {
   if (!v->members[i].program || v->members[i].kind == 3) continue;

@@ -447,7 +447,14 @@ class ComponentVersion:
             self.lib.rt_component_version_close(self.handle)
             self.handle = C.c_void_p()
 
-    def load(self, *, logs=None, module=None, previous=None):
+    def load(self, *, logs=None, module=None, previous=None, field_requests=None):
+        if field_requests is not None:
+            request = getattr(self.lib, 'rt_component_version_request_fields', None)
+            if request is None:
+                raise ValueError('component library predates named field requests')
+            request.argtypes = [C.c_void_p, C.c_char_p]
+            request.restype = C.c_int
+            _check(request(self._open(), _text(field_requests)))
         if previous is not None:
             sharing = self.lib.rt_component_version_reuse_side_fields
             _check(sharing(self._open(), previous._open()))

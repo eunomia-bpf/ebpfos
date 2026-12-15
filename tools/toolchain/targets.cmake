@@ -963,6 +963,7 @@ tool(libcomponent.so OPT 2 PLUGIN NO_LLVM
   LIBRARIES pthread
   SOURCES runtime/link/component_version.c runtime/link/kernel_rule.c
           runtime/link/cgroup_rule.c runtime/link/entry_bpf.c)
+target_sources(libcomponent.so PRIVATE $<TARGET_OBJECTS:field-authority-objects>)
 set_target_properties(libcomponent.so PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
 
 foreach(name export image_export test-image-export-workers)

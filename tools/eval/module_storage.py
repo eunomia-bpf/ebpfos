@@ -76,6 +76,8 @@ def main():
         '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
         '-I'+str(source/'include/uapi'),
         ROOT/'runtime/tests/generated_operations_check.c',
+        ROOT/'tools/componentizer/idioms/field_authority.c',
+        ROOT/'tools/componentizer/idioms/field_authority_load.c',
         ROOT/'runtime/link/component_version.c', ROOT/'runtime/link/entry_bpf.c',
         ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
         library, '-lelf', '-lz', '-lzstd', '-o', out/'controller'])
