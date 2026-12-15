@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#pragma once
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -12,6 +13,7 @@
 #include <fstream>
 #include <map>
 #include <set>
+namespace component_link::warnings {
 using namespace llvm;
 
 // The table number is an untrusted request. Only the resident kernel can
@@ -66,9 +68,8 @@ static bool resumeSite(CallInst &c) {
       format->getInitializer()->isNullValue() && flags && flags->getBitWidth()==32 &&
       flags->equalsInt(0x903) && size && size->getBitWidth()==64 && size->equalsInt(12);
 }
-int main(int argc,char **argv) {
-  if(argc!=4)return 1;
-  std::ifstream records(argv[2]);
+inline int lower(const char *input, const char *sitesFile, const char *output) {
+  std::ifstream records(sitesFile);
   std::map<std::string,uint32_t> table;
   std::set<uint32_t> ids;
   std::string row;
@@ -80,8 +81,8 @@ int main(int argc,char **argv) {
   }
   if(!records.eof() || table.empty())return 2;
   LLVMContext ctx; SMDiagnostic err;
-  auto mod=parseIRFile(argv[1],err,ctx);
-  if(!mod){err.print(argv[0],errs());return 2;}
+  auto mod=parseIRFile(input,err,ctx);
+  if(!mod){err.print(input,errs());return 2;}
   SmallVector<std::pair<CallInst*,uint32_t>,16> sites;
   for(auto &f:*mod)for(auto &i:instructions(f))
     if(auto *c=dyn_cast<CallInst>(&i); c && c->isInlineAsm()) {
@@ -120,9 +121,10 @@ int main(int argc,char **argv) {
     outs()<<next->getOpcodeName()<<"\n";
   }
   if(verifyModule(*mod,&errs()))return 6;
-  std::error_code ec;raw_fd_ostream out(argv[3],ec,sys::fs::OF_None);
+  std::error_code ec;raw_fd_ostream out(output,ec,sys::fs::OF_None);
   if(ec)return 7;
   WriteBitcodeToFile(*mod,out);
   out.close();
   return out.has_error() ? 7 : 0;
 }
+} // namespace component_link::warnings

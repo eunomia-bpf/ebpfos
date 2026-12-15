@@ -15,6 +15,16 @@ sites do not override compiler-private ABI or noinstr placement; the existing
 component planner attaches those bodies to their holders. This selection occurs
 after compilation and supplies no replacement/rollback evidence by itself.
 
+Use `native-component --warning-sites INPUT_BC SITES_TSV OUTPUT_BC` after
+packing and before object emission to lower returning, no-message once
+warnings. The [site reader](../../../experiments/v-verifier/resumable-warnings/sites.py)
+extracts candidate ordinals and complete inline locations from the matching
+image. The packager emits a constant `u32` argument to
+`void bpf_ebpfos_warn_once(u32 site)` and retains the original continuation.
+It refuses ambiguous records and unsupported warning forms. Only the
+resident kernel can authorize a site. Without the resident function the
+load fails. Ordinary packaging remains unchanged.
+
 Before BPF emission, `ebpfos-component-elf` expresses a strong 32/64-bit
 cmpxchg success used only by branches as equality between the returned old
 value and the expected operand. It runs after scalar cleanup to avoid BPF's
