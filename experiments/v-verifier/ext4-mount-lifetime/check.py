@@ -69,6 +69,7 @@ def mounts(trace):
         take("installed", pid, sbi=sbi, es=reload["es"], held=second["bh"])
         reuse += reload["es"] == initial["es"] and read["bh"] != second["bh"]
         tasks.append(pid)
+        take("reader_arg", pid, sb=sb, sbi=sbi, arg=sbi)
         _, result = take("result", pid)
         if attempt == "bad_option":
             assert result["option"]

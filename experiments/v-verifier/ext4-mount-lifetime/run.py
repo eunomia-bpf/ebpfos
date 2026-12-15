@@ -42,6 +42,10 @@ def check_sites(vmlinux):
     assert fill[0x88e:0x891] == bytes.fromhex("4c89ff")
     # put_super passes rbx in rdi before restoring registers and tail calling kfree.
     assert put[0x326:0x332] == bytes.fromhex("4889df 5b 415c 415d 415e 415f")
+    # On the noload path, rdi carries the private pointer through both tests
+    # to the call. Leave the redirectable instruction itself untouched.
+    assert fill[0x1046:0x1057] == bytes.fromhex("488bbb58030000 f6477901 0f85ac000000")
+    assert fill[0x1103:0x1117] == bytes.fromhex("f6435001 750e 488b4768 f6406004 0f85e3000000")
     # Capture the second return before checking for an error or storing s_es.
     assert fill[0x989:0x98c] == bytes.fromhex("4989c5")
     assert fill[0x993:0x999] == bytes.fromhex("483d00f0ffff")

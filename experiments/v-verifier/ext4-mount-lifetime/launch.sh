@@ -31,6 +31,7 @@ echo 'p:lifes/reject ext4_fill_super+0x430 bh=%di:x64' >> kprobe_events
 echo 'p:lifes/replace ext4_fill_super+0x927 bh=%di:x64' >> kprobe_events
 echo 'p:lifes/unload ext4_put_super+0x2ea bh=%di:x64 sbi=+856(%r14):x64' >> kprobe_events
 echo 'p:lifes/clear_info ext4_put_super+0x2fa sbi=+856(%r14):x64' >> kprobe_events
+echo 'p:lifes/reader_arg ext4_fill_super+0x1103 sb=%bx:x64 sbi=+856(%bx):x64 arg=%di:x64' >> kprobe_events
 # Observe the return. The call instruction itself must be available for redirection.
 echo 'p:lifes/result ext4_fill_super+0x111c option=%ax:x64' >> kprobe_events
 echo 'p:lifes/abort_mount ext4_fill_super+0x7f1 bh=%di:x64' >> kprobe_events
