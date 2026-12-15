@@ -10,12 +10,12 @@ image := $(tree)/inputs/native.vmlinux
 ifndef out
 $(error set out to the work directory for this build)
 endif
-inputs := $(tree)/inputs/prepared/$(provider)/object-arguments.bc
+inputs := $(tree)/inputs/prepared/$(provider)/load.bc
 bodies := $(body)
 name := tcp-reader
 ifneq ($(reno),)
 name := tcp-reno
-inputs += $(foreach id,$(reno),$(tree)/inputs/prepared/$(id)/object-arguments.bc)
+inputs += $(foreach id,$(reno),$(tree)/inputs/prepared/$(id)/load.bc)
 bodies += tcp_reno_undo_cwnd tcp_reno_cong_avoid tcp_slow_start tcp_cong_avoid_ai
 endif
 
@@ -24,6 +24,11 @@ all: $(out)/$(name).o $(if $(reno),$(out)/tcp-recovery,$(out)/bound.tmp.o)
 
 $(out):
 	mkdir -p $@
+
+# A fresh checkout has no static library until the first runtime build.
+# Recovery can be built before the publication fixture or on its own.
+$(lib)/libbpf/libbpf.a:
+	python3 -m tools.toolchain libbpf
 
 # Emit the ordinary control with the same bindings and backend as the slot.
 emit = $(backend) -mtriple=bpf -mcpu=v4 -filetype=obj -stack-size-section \
