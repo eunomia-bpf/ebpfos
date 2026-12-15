@@ -226,7 +226,7 @@ theorem write_borrow {writable : Nat → Prop} (meets : Meets a count d)
   exact ⟨by omega, by omega, aligned, fun i h => live (permission write) i (by omega),
     fun i h => ⟨id, offset, i, ty, grant, h, rfl⟩⟩
 
-private theorem actual_meets (sites : checkCalls p demand args = true)
+theorem actual_meets (sites : checkCalls p demand args = true)
     {pc : Nat} {n : Node} {first target resume} (found : p.nodes[pc]? = some n)
     (call : n.action = .call first resume) (path : Relays p args first target)
     (contract : demand target = some d)
@@ -417,6 +417,104 @@ theorem named_store {writable : Nat → Prop} (sites : checkCalls p demand args 
   cases same
   exact ⟨writableHere, by omega, by omega⟩
 
+/-- Alias information supplied by the owner of the backing storage.
+Overlapping spans agree on the object base and resident type. Permissions
+and capacities of two views of one object need not agree. -/
+def Compatible (root view : Buffer) : Prop :=
+  view.base.toNat + view.capacity ≤ root.base.toNat ∨
+  root.base.toNat + root.capacity ≤ view.base.toNat ∨
+  (view.base = root.base ∧ view.writeType = root.writeType)
+
+/-- A fixed aligned word with no grant under this resident layout. -/
+structure Protected (layout : Nat → Option Record) (policy : List (String × String))
+    (root : Buffer) (off : Nat) : Prop where
+  inside : off + 4 ≤ root.capacity
+  aligned : (root.base.toNat + off) % 4 = 0
+  denied : ∀ id, root.writeType = some id → ¬ Selected layout policy id off
+
+variable {root : Buffer} {off : Nat}
+
+theorem denied_disjoint (guard : Protected layout policy root off)
+    (alias : Compatible root a) (meets : Meets a count d)
+    (inside : offset + 4 ≤ d.minimum) (aligned : (a.base.toNat + offset) % 4 = 0)
+    (ok : allows layout policy requests owner a d offset = true) :
+    ByteEffects.Disjoint (a.base.toNat + offset) (root.base.toNat + off) := by
+  obtain ⟨_, _, low, high, _⟩ := meets
+  have fits := guard.inside
+  unfold ByteEffects.Disjoint
+  rcases alias with before | after | ⟨base, ty⟩
+  · left; omega
+  · right; omega
+  · obtain ⟨_, id, typed, selected, _⟩ := allows_iff.mp ok
+    have ne : offset ≠ off := by
+      rintro rfl
+      exact guard.denied id (ty.symm.trans typed) selected
+    rw [base] at aligned ⊢
+    have other := guard.aligned
+    omega
+
+/-- Project certified writer instructions onto shared memory. Each
+instruction can have its own span, count, owner, requests and code.
+The layout, operator policy and observed object stay fixed. The caller
+can discharge the span premise with B3.actual_meets. -/
+inductive WriteStep (layout : Nat → Option Record) (policy : List (String × String))
+    (root : Buffer) : Bytes.Memory → Option FieldWriter.Event → Bytes.Memory → Prop where
+  | instruction {a count d offset requests owner program s u event} :
+      Compatible root a → Meets a count d → offset + 4 ≤ d.minimum →
+      (a.base.toNat + offset) % 4 = 0 →
+      allows layout policy requests owner a d offset = true →
+      FieldWriter.Certificate program offset → FieldWriter.Invariant s → s.argument = a.base →
+      FieldWriter.tick program s = some (event, u) →
+      WriteStep layout policy root s.bytes event u.bytes
+
+/-- Preserve the full store trace, including stores of an unchanged
+value. Silent exits do not contribute a write. -/
+theorem protected_trace (guard : Protected layout policy root off)
+    {before after trace}
+    (run : Replacement.Execution (WriteStep layout policy root) before trace after) :
+    Replacement.Execution (ByteEffects.Step (root.base.toNat + off)) before trace after := by
+  induction run with
+  | nil => exact .nil _
+  | cons first _ ih =>
+    cases first with
+    | @instruction a count d offset requests owner program s u event alias meets inside
+        aligned ok cert valid arg actual =>
+      have separate := denied_disjoint guard alias meets inside aligned ok
+      obtain ⟨_, extent, low, high, _⟩ := meets
+      have bound : s.argument.toNat + count ≤ 2^64 := by rw [arg]; omega
+      rcases FieldWriter.instruction_effect cert valid count bound (by omega) actual with
+        ⟨rfl, same⟩ | ⟨rfl, stored⟩
+      · rw [same] at ih
+        exact ih
+      · rw [stored, arg] at ih
+        rw [arg]
+        exact .cons (.store _ _ _ separate) ih
+
+theorem protected_read (guard : Protected layout policy root off)
+    {before after trace}
+    (run : Replacement.Execution (WriteStep layout policy root) before trace after) :
+    Bytes.read after (root.base.toNat + off) = Bytes.read before (root.base.toNat + off) :=
+  ByteEffects.protected_history (protected_trace guard run)
+
+/-- A certified reader invoked after those writes returns the original
+word. The reader still needs its own extent and live read permission. -/
+theorem protected_load (guard : Protected layout policy root off)
+    {before after trace}
+    (run : Replacement.Execution (WriteStep layout policy root) before trace after)
+    {program} (cert : FieldReader.Certificate program off)
+    {readable : Nat → Prop} (borrow : FieldReader.Borrow readable root.base count off)
+    (result : FieldReader.Word) :
+    let value := Bytes.readNat before (root.base.toNat + off)
+    Replacement.Execution (FieldReader.Step program) ⟨0, result, root.base, after, false⟩ [value]
+      ⟨2, BitVec.ofNat 64 value, root.base, after, true⟩ ∧
+    ∀ i, i < 4 → readable ((root.base + BitVec.ofNat 64 off).toNat + i) := by
+  have same := congrArg BitVec.toNat (protected_read guard run)
+  simp only [Bytes.read_toNat] at same
+  have executed := FieldReader.field_execution cert after root.base result count
+    borrow.extent borrow.field
+  rw [same] at executed
+  exact ⟨executed, FieldReader.access_readable borrow⟩
+
 end Resident
 
 /- The same global function is called twice with separately checked
@@ -512,6 +610,44 @@ example : resolve (table [{word with name := ""}, {word with bitfield := true}, 
 example : resolve (table [{word with bitOffset := 33}] 8) policy 7 4 = [] ∧
     resolve (table [{word with integer := some ⟨4, 1, 31⟩}] 8) policy 7 4 = [] ∧
     resolve (table [{word with integer := some ⟨8, 0, 64⟩}] 8) policy 7 4 = [] := by decide
+
+/- The operator grants the second word only. A view rebased four
+bytes earlier would write the first word with that same grant. -/
+private theorem first_protected : Protected (table [word] 8) policy buffer 0 := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro id ty selected
+  have eq : id = 7 := by simpa [buffer] using ty.symm
+  subst id
+  have hit := (resolve_iff (field := (⟨7, 0, 4⟩ : Field))).mpr ⟨rfl, selected⟩
+  have deny : (⟨7, 0, 4⟩ : Field) ∉ resolve (table [word] 8) policy 7 0 := by decide
+  exact deny hit
+
+private def shifted : Buffer := {buffer with base := 4092}
+
+example : Meets shifted 8 writer ∧
+    allows (table [word] 8) policy rows 1 shifted writer 4 = true ∧
+    ¬ Compatible buffer shifted ∧
+    ∃ u, FieldWriter.tick (FieldWriter.code 4) ⟨0, shifted.base, 1, fun _ => 0, false⟩ =
+      some (some (4096, 1), u) ∧ Bytes.read u.bytes 4096 ≠ 0 := by
+  refine ⟨by decide, by decide, ?_, ?_⟩
+  · unfold Compatible
+    decide
+  · exact ⟨⟨1, shifted.base, 1, Bytes.write (fun _ => 0) 4096 1, false⟩, rfl, by decide⟩
+
+private theorem adjacent (mem : Bytes.Memory) (v : FieldWriter.Word) :
+    WriteStep (table [word] 8) policy buffer mem (some (4100, FieldWriter.data v))
+      (Bytes.write mem 4100 (FieldWriter.data v)) := by
+  exact .instruction (a := buffer) (count := 8) (d := writer) (offset := 4)
+    (requests := rows) (owner := 1) (program := FieldWriter.code 4)
+    (s := ⟨0, buffer.base, v, mem, false⟩)
+    (u := ⟨1, buffer.base, v, Bytes.write mem 4100 (FieldWriter.data v), false⟩)
+    (.inr (.inr ⟨rfl, rfl⟩)) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (.inl ⟨rfl, rfl⟩) rfl rfl
+
+example (mem : Bytes.Memory) (v w : FieldWriter.Word) :
+    Bytes.read (Bytes.write (Bytes.write mem 4100 (FieldWriter.data v)) 4100
+      (FieldWriter.data w)) 4096 = Bytes.read mem 4096 :=
+  protected_read first_protected (.cons (adjacent mem v) (.cons (adjacent _ w) (.nil _)))
 
 end Resident
 

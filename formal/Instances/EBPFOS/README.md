@@ -335,6 +335,21 @@ grants adjacent fields. The proof starts with decoded name pairs and
 resident structures with resolved leaf types. Parsing the boot option
 and decoding type metadata remain separate obligations.
 
+For repeated stores, `Resident.Compatible` requires each writer's span
+to be disjoint from the observed object or to agree on its base and
+resident type. This is a pointer provenance premise. In the example,
+moving the base back four bytes lets a request for the second word
+overwrite the first even though the name and length checks succeed.
+
+Under that premise, `denied_disjoint` uses word alignment to separate
+each granted store from an aligned word with no grant. `protected_trace`
+preserves the store events, even for writes of the same value, across
+any finite sequence of certified writer instructions. Requests, owners
+and argument spans may vary while the layout and policy stay fixed.
+`protected_load` then executes a certified reader with its own borrow
+and recovers the original word. Every memory change must come from such
+a writer. Unrestricted environment writes are outside this guarantee.
+
 These results assume complete resolution of direct and indirect targets,
 correct binding of contracts and certified bodies, and accurate argument
 facts for every execution of each node. The verifier must establish the
