@@ -95,6 +95,28 @@ def build(tree, out):
         '--btf', native, '--table', out / 'source-fields.tsv', '--report', report_path)
 
 
+def check_transfers(log):
+    """Compare each TCP transfer with the native control in the same boot."""
+    transfers = re.findall(r'^(reno|reader_test) loss=([01]) retrans=(\d+) cwnd=(\d+)/(\d+)/(\d+) '
+                           r'ssthresh=(\d+)/(\d+)/(\d+)$', log, re.M)
+    assert [(r[0], r[1]) for r in transfers] == [
+        ('reno', '1'), ('reno', '0'), ('reader_test', '0'), *[('reader_test', '1')] * 3]
+    for i, row in enumerate(transfers):
+        _, loss, retries, start, during, end, before, threshold, after = row
+        reference = transfers[0 if loss == '1' else 1]
+        # Clean ACKs can still be in flight at the intermediate sample.
+        # The loss probe waits for TCP_CA_Loss before taking that sample.
+        if loss == '1':
+            assert int(retries) > 0 and start == end and before == after
+            assert int(during) < int(start) and int(threshold) < int(before)
+            assert during == reference[4], (i, 'loss window', row, reference)
+        else:
+            assert int(retries) == 0 and int(end) > int(start)
+        assert (start, end) == (reference[3], reference[5]), (i, 'window', row, reference)
+        assert row[6:] == reference[6:], (i, 'thresholds', row, reference)
+    return transfers
+
+
 def recovery(tree, out, *, replay=False):
     if not replay:
         build(tree, out)
@@ -148,19 +170,7 @@ test "$(/bin/busybox cat /proc/sys/kernel/panic_on_warn)" = 0
             assert reason.removeprefix('warning site not granted for ') in grants.split(','), reason
             assert len(lines) == 3
             continue
-        # Compare the actual windows, including all three loss transfers.
-        transfers = re.findall(r'^(reno|reader_test) loss=([01]) retrans=(\d+) cwnd=(\d+)/(\d+)/(\d+) '
-                               r'ssthresh=(\d+)/(\d+)/(\d+)$', log, re.M)
-        assert [(r[0], r[1]) for r in transfers] == [
-            ('reno', '1'), ('reno', '0'), ('reader_test', '0'), *[('reader_test', '1')] * 3]
-        for _, loss, retries, start, during, end, before, threshold, after in transfers:
-            reference = transfers[0 if loss == '1' else 1]
-            assert (start, end) == (reference[3], reference[5])
-            if loss == '1':
-                assert int(retries) > 0 and start == end and before == after
-                assert int(threshold) < int(before) and threshold == reference[7]
-            else:
-                assert int(retries) == 0 and int(end) > int(start)
+        transfers = check_transfers(log)
         rows = list(csv.DictReader(lines[3:]))
         assert len(rows) == 21 and len({row['id'] for row in rows}) == 3
         for name in ('grow_window', 'read_socket', 'undo_window'):
