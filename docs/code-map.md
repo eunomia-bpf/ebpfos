@@ -597,7 +597,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide scalar result native implementation; entry points `show`, `open_probe`. | [scalar_result_native.c](../runtime/measure/scalar_result_native.c) |
 | A finite loop keeps one unexplored exit for each iteration. | [state_budget_load.c](../runtime/measure/state_budget_load.c) |
 | These task-field writers are load-only tests, never attached or executed. | [type_authority.bpf.c](../runtime/measure/type_authority.bpf.c) |
-| Exercise type authority with the original exact-field certificate unchanged. | [type_authority_load.cpp](../runtime/measure/type_authority_load.cpp) |
+| Load the same field requests under both policies without running a writer. | [type_authority_load.cpp](../runtime/measure/type_authority_load.cpp) |
 | Provide typed result.bpf implementation; entry points `program`, `mutate`, `bpf_obj_drop_impl`. | [typed_result.bpf.c](../runtime/measure/typed_result.bpf.c) |
 | Provide typed result body compiler interfaces; entry points `u_ops_flags`. | [typed_result_body.h](../runtime/measure/typed_result_body.h) |
 | Provide typed result native implementation; entry points `u_ops_flags`, `show`, `open_probe`. | [typed_result_native.c](../runtime/measure/typed_result_native.c) |
@@ -888,7 +888,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Original kernel storage through runtime binding and AOT object linking. | [test_storage_symbols_kvm.py](../runtime/tests/test_storage_symbols_kvm.py) |
 | Trusted source pointer refinements keep the native value calling convention. | [test_tier_abi_kvm.py](../runtime/tests/test_tier_abi_kvm.py) |
 | W1: privileged preparation and execution from explicit guest-config inputs without a verifier safety claim. | [test_trusted_load_kvm.py](../runtime/tests/test_trusted_load_kvm.py) |
-| Verify F's default type permission without executing any task-field writer. | [test_type_authority_kvm.py](../runtime/tests/test_type_authority_kvm.py) |
+| Check field requests and operator grants without running task-field writers. | [test_type_authority_kvm.py](../runtime/tests/test_type_authority_kvm.py) |
 | Core read-only result records keep typed pointer fields and native lifetime. | [test_typed_result_kvm.py](../runtime/tests/test_typed_result_kvm.py) |
 | Actual verifier helper keeps ABI mappings and cached proof facts distinct. | [test_unused_arguments.py](../runtime/tests/test_unused_arguments.py) |
 | Unread pointer formals grant no capability and keep explicit roles checked. | [test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py) |
