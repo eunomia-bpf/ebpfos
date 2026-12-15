@@ -13,12 +13,14 @@ def candidates(image, owners):
     elf = ELF(image)
     table, = (s for s in elf.sections if s.name == '__bug_table')
     spans = []
+    limits = {'__start___bug_table', '__stop___bug_table', '_stext', '_etext',
+              '__start_rodata', '__end_rodata'}
     bounds = {}
     for sym in elf.symbols:
         name = elf.symbol_name(sym)
-        if name in ('__start___bug_table', '__stop___bug_table'):
+        if name in limits:
             if name in bounds or not sym[3]:
-                raise ValueError('ambiguous warning table boundary')
+                raise ValueError('ambiguous warning image boundary')
             bounds[name] = sym[4]
         elif sym[1] & 15 == 2 and name in owners:
             spans.append((sym[4], sym[4] + sym[5], name))
@@ -26,9 +28,15 @@ def candidates(image, owners):
     if record_sizes(image.parent / 'btf-ids', image)['__bug_table'] != record.size:
         raise ValueError('expected relative address, format and flags')
 
+    if bounds.keys() != limits:
+        raise ValueError('missing warning image boundary')
+    text_start, text_end = bounds['_stext'], bounds['_etext']
+    ro_start, ro_end = bounds['__start_rodata'], bounds['__end_rodata']
+    if text_start >= text_end or ro_start >= ro_end:
+        raise ValueError('invalid warning image range')
     start = table.header[3]
-    if (bounds.get('__start___bug_table') != start or
-            bounds.get('__stop___bug_table') != start + len(table.data) or
+    if (bounds['__start___bug_table'] != start or
+            bounds['__stop___bug_table'] != start + len(table.data) or
             len(table.data) % record.size or len(table.data) // record.size > 1 << 32):
         raise ValueError('expected the complete resident warning table')
 
@@ -41,12 +49,17 @@ def candidates(image, owners):
     # Ordinals count every linked record, including unrelated owners and traps.
     for index, (offset, fmt, flags) in enumerate(record.iter_unpack(table.data)):
         base = start + index * record.size
-        pc = base + offset
+        pc, message = base + offset, base + 4 + fmt
+        # Both trap bytes must survive init. The format displacement is
+        # relative to its own field and must point into resident rodata.
+        if flags != 0x903 or not (text_start <= pc and pc + 2 <= text_end and
+                                  ro_start <= message < ro_end):
+            continue
         matches = [name for lo, hi, name in spans if lo <= pc and pc + 2 <= hi]
-        if not matches or flags != 0x903:
+        if not matches:
             continue
         owner, = matches
-        if data(pc, 2) == b'\x0f\x0b' and data(base + 4 + fmt, 1) == b'\0':
+        if data(pc, 2) == b'\x0f\x0b' and data(message, 1) == b'\0':
             yield index, pc, owner
 
 
