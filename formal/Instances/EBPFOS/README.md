@@ -814,6 +814,25 @@ belonged to the removed group. A surviving ancestor can still block it.
 `selected_once` counts contributions in a single snapshot for arbitrary
 program results, including zero and out-of-range selections.
 
+`competing_attachments` considers two links that each pass the ownership
+check against the same initial list. In either order, once the first
+link publishes, the second passes exactly when the two do not conflict.
+
+`Handle` keeps an open link's program visible after removal. Its
+`active` list omits a detached link. With a matching expected program,
+`competing_updates` shows that the first update that changes the program
+leaves the other attempt stale. Reinstalling the same program advances
+the epoch but leaves the comparison valid.
+
+`offline_effect` counts one epoch increment per link removed from the
+group. In `removal_orders`, an update before removal adds one more
+increment and the open handle retains the new program. Removal first
+leaves the old program and the update reports detachment. Both orders
+leave the same published links. The counts assume serialized operations,
+successful allocation, no unrelated publications and no epoch wrap.
+The [group lifecycle cases](../../../runtime/tests/component_cgroup_guest.py)
+exercise these orders separately in a guest.
+
 `checkAlternatives` checks the required entry slots for every target
 in every version of one link. Two versions can name the same table but
 resolve its slots to different functions. Even a version with no call

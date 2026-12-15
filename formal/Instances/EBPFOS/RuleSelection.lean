@@ -161,6 +161,21 @@ theorem exclusive (published : Published links) : Exclusive links := by
     intro path target
     exact Nat.le_trans (List.filter_sublist.countP_le) (ih path target)
 
+/-- Two candidates may each pass against the initial snapshot. Once
+one publishes, either order admits the other exactly for disjoint
+ownership. The first link can be inactive and still reserve a target. -/
+theorem competing_attachments (published : Published links)
+    (left : checkOwner a links = true) (right : checkOwner b links = true) :
+    Published (links ++ [a]) ∧ Published (links ++ [b]) ∧
+    checkOwner b (links ++ [a]) = (!conflict a b) ∧
+    checkOwner a (links ++ [b]) = (!conflict a b) := by
+  have symm : conflict b a = conflict a b := by
+    rw [Bool.eq_iff_iff, conflict_iff, conflict_iff]
+    exact ⟨fun ⟨p, t, x, y⟩ => ⟨p, t, y, x⟩, fun ⟨p, t, x, y⟩ => ⟨p, t, y, x⟩⟩
+  refine ⟨.attach published left, .attach published right, ?_⟩
+  simp only [checkOwner] at left right ⊢
+  simp [left, right, symm]
+
 /-- Exact admission condition after removing a scope. Ancestors and
 unscoped links remain in the list and can still prevent rebinding. -/
 theorem rebind_iff {removed : List Nat} :
@@ -272,6 +287,100 @@ theorem replace_preserves {expected : Option Nat} {next : Nat}
   cases Option.some.inj same
   rfl
 
+/-- An open link can outlive its membership in the published list.
+Keep its position so that other links retain their publication order.
+The epoch counts successful updates and individual unlinks without wrap. -/
+structure Handle where
+  pre : List Link
+  link : Link
+  post : List Link
+  attached : Bool
+  epoch : Nat
+
+namespace Handle
+
+def active (h : Handle) : List Link :=
+  h.pre ++ if h.attached then h.link :: h.post else h.post
+
+inductive Outcome where
+  | installed | stale | detached
+  deriving DecidableEq
+
+/-- One serialized attempt, assuming the resources for a successful
+replacement are available. A failed comparison leaves the handle intact. -/
+def update (h : Handle) (expected : Option Nat) (next : Nat) : Outcome × Handle :=
+  match replace (if h.attached then some h.link else none) expected next with
+  | some link => (.installed, {h with link, epoch := h.epoch + 1})
+  | none => (if h.attached then .stale else .detached, h)
+
+/-- Take the handle's own group offline. Other links on that same
+identity are unlinked as well, each advancing the global epoch once. -/
+def offline (h : Handle) : Handle :=
+  let keep := fun l : Link => l.ancestry != h.link.ancestry
+  let removed := fun l : Link => l.ancestry == h.link.ancestry
+  { h with
+    pre := h.pre.filter keep
+    post := h.post.filter keep
+    attached := false
+    epoch := h.epoch + h.pre.countP removed + h.post.countP removed + h.attached.toNat}
+
+variable {h : Handle}
+
+theorem update_preserves (published : Published h.active) (expected : Option Nat) (next : Nat) :
+    let result := h.update expected next
+    Published result.2.active ∧
+    checkAlternatives q tiers bindings result.2.link = checkAlternatives q tiers bindings h.link ∧
+    (result.1 ≠ .installed → result.2 = h) := by
+  cases live : h.attached with
+  | false => simpa [update, live, replace] using published
+  | true =>
+    cases ok : replace (some h.link) expected next with
+    | none => simpa [update, live, ok] using published
+    | some link =>
+      have prior : Published (h.pre ++ h.link :: h.post) := by simpa [active, live] using published
+      simp only [update, live, if_true, ok]
+      exact ⟨by simpa [active, live] using Published.update prior ok,
+        replace_preserves ok, fun ne => False.elim (ne rfl)⟩
+
+theorem offline_effect (h : Handle) :
+    h.offline.active = h.active.filter (fun l => l.ancestry != h.link.ancestry) ∧
+    h.offline.epoch = h.epoch + h.active.countP (fun l => l.ancestry == h.link.ancestry) := by
+  cases live : h.attached <;>
+    simp [offline, active, live, List.filter_append, List.countP_append, List.countP_cons] <;>
+    omega
+
+theorem offline_preserves (published : Published h.active) (nonempty : h.link.ancestry ≠ []) :
+    Published h.offline.active ∧
+      (checkOwner a h.offline.active = true ↔
+        ∀ other ∈ h.active, conflict a other = true → other.ancestry = h.link.ancestry) := by
+  rw [(offline_effect h).1]
+  exact ⟨Published.offline published nonempty, rebind_iff⟩
+
+/-- In either serialization order the first distinct program wins.
+The second attempt can propose any program, including the original. -/
+theorem competing_updates (live : h.attached = true) {first : Nat}
+    (changed : first ≠ h.link.program) (second : Nat) :
+    let expected := some h.link.program
+    let winner := {h with link := {h.link with program := first}, epoch := h.epoch + 1}
+    h.update expected first = (.installed, winner) ∧
+      winner.update expected second = (.stale, winner) := by
+  simp [update, replace, live, Ne.symm changed]
+
+/-- If the update goes first, the detached handle retains its new
+program and the epoch has one extra increment. Removal first rejects
+the same update. Both orders leave exactly the same published links. -/
+theorem removal_orders (live : h.attached = true) (next : Nat) :
+    let result := h.update (some h.link.program) next
+    result.1 = .installed ∧
+    result.2.offline = { h.offline with
+      link := {h.link with program := next}
+      epoch := h.offline.epoch + 1} ∧
+    h.offline.update (some h.link.program) next = (.detached, h.offline) ∧
+    result.2.offline.active = h.offline.active := by
+  simp [update, replace, offline, active, live, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
+end Handle
+
 /-- A verified local entry together with its call boundary in the
 program that supplied its body. -/
 def VerifiedEntry (q : Program) (next : SafeCalls.Boundary) (r : Root) (id : Nat)
@@ -380,6 +489,21 @@ example :
     checkOwner ⟨[], [[.table 7]], 20⟩ [parent] = false ∧
     checkOwner ⟨[1, 4], [[.table 7]], 20⟩ [parent] = true ∧
     checkOwner ⟨[1, 2], [[.task 7]], 20⟩ [parent] = true := by decide
+
+/- Removing one group retires both links on that identity, including
+a different task binding. The neighboring scope keeps its table.
+Reinstalling the original program leaves a matching expectation valid. -/
+example :
+    let other : Link := ⟨[1, 2], [[.task 8]], 11⟩
+    let neighbor : Link := ⟨[1, 3], [[.table 7]], 12⟩
+    let h : Handle := ⟨[other], parent, [neighbor], true, 40⟩
+    let same := (h.update (some 10) 10).2
+    let changed := (same.update (some 10) 13).2
+    checkOwner parent [other, neighbor] = true ∧
+    changed.link.program = 13 ∧ changed.epoch = 42 ∧
+    changed.offline.epoch = 44 ∧ changed.offline.active.map Link.program = [12] ∧
+    (changed.offline.update (some 10) 14).1 = .detached ∧
+    checkOwner parent changed.offline.active = true := by decide
 
 /- Both versions have an entry, but only the first is verified.
 There are no call edges to expose the second version's tier. -/
