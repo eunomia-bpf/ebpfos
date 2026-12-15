@@ -307,7 +307,7 @@ int main(int argc, char **argv)
             log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
             if label != 'exact' or case == 'partial':
                 assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
-                owner = 'threshold' if case == 'partial' else ('initialize' if label == 'array' else 'tx_start')
+                owner = 'threshold' if case == 'partial' else 'initialize'
                 assert owner in log, log[-1500:]
             else:
                 assert rc == 0, log[-1500:]
