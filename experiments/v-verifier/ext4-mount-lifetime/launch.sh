@@ -4,6 +4,10 @@ exec 2>/output/launch.err
 echo 1 > /proc/sys/net/core/bpf_jit_kallsyms
 export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/
 b=/bin/busybox
+$b cat /sys/kernel/notes > /output/kernel.notes
+/usr/bin/python3.12 -c 'from pathlib import Path
+if Path("/output/kernel.notes").read_bytes() != Path("/expected.notes").read_bytes():
+    raise SystemExit("kernel notes differ from the checked executable")'
 $b mount -t bpf bpf /sys/fs/bpf
 $b mkdir -p /trace /mnt
 $b mount -t tracefs none /trace
@@ -36,8 +40,17 @@ exercise() {
     set -- -e "mem:0x$body:x"
     echo "$body" > "$prefix.sites"
     if [ "$prefix" = /output/active ]; then
-        jit=$($b awk '$3 ~ /^bpf_prog_.*_ext4_has_journal_option$/ {print $1}' /proc/kallsyms)
-        test -n "$jit"
+        jit=$(/usr/bin/python3.12 -c '
+import json
+from pathlib import Path
+from runtime.measure.host_contention import guest_program_snapshot
+active, = json.loads(Path("/output/active.list").read_text())
+member, = active["kernel"]["members"]
+snapshot = guest_program_snapshot(member["program_id"], jit_details=True)
+program, = snapshot["programs"]
+entry, = program["jited_ksyms"]
+Path("/output/program.json").write_text(json.dumps(dict(id=program["id"], entry=entry)))
+print(format(entry, "x"))')
         set -- "$@" -e "mem:0x$jit:x"
         echo "$jit" >> "$prefix.sites"
     fi

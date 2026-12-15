@@ -43,11 +43,15 @@ def check_sites(vmlinux):
         disp = int.from_bytes(call[1:], "little", signed=True)
         assert addresses[name] + pos + 5 + disp == addresses["__brelse"]
 
+    notes, = (section.data for section in kernel.sections if section.name == ".notes")
+    assert notes and b"GNU\0" in notes
+    return notes
+
 
 def run(tree, component, perf, slang, out):
     if not __debug__:
         raise RuntimeError("Mount checks require assertions")
-    check_sites(tree / "inputs/native.vmlinux")
+    notes = check_sites(tree / "inputs/native.vmlinux")
     out.mkdir()
     expected = json.loads((HERE / "config.json").read_text())
     name, = expected["entry_points"]
@@ -60,13 +64,17 @@ def run(tree, component, perf, slang, out):
     code, = (s.data for s in image.sections if s.name == "component/" + name)
     assert code and len(code) % 8 == 0 and 0x85 not in code[::8]
     files = component_files(out)
+    snapshot = "runtime/measure/host_contention.py"
+    files[snapshot] = HERE.parents[2] / snapshot
+    (out / "expected.notes").write_bytes(notes)
+    files["expected.notes"] = out / "expected.notes"
     files.update({"reader/component.json": config, "reader/version.o": obj})
     files.update(runtime_dependencies({"perf": perf}, ()))
     files.update({"perf": perf, "lib/x86_64-linux-gnu/libslang.so.2": slang})
     disk = tree / "inputs/workloads/compilation/workload-data.ext4"
     before = disk.stat()
     args = ["-drive", "if=virtio,format=raw,snapshot=on,file=" + str(disk)]
-    (out / "inputs.json").write_text(json.dumps(dict(args=args, size=before.st_size,
+    (out / "inputs.json").write_text(json.dumps(dict(notes=notes.hex(), args=args, size=before.st_size,
         mtime=before.st_mtime_ns, instructions=len(code) // 8, component=str(component))))
     guest(out / "staging", out, tree / "inputs/native.bzImage", files,
           (HERE / "launch.sh").read_text(), "guest", memory_mib=4096,

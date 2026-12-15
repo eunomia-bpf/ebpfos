@@ -79,6 +79,9 @@ def check(out):
             return stream.read()
 
     assert int(read("launch.rc")) == 0
+    with gzip.open(out / "guest/kernel.notes.gz") as stream:
+        notes = stream.read()
+    assert notes and notes.hex() == json.loads((out / "inputs.json").read_text())["notes"]
     publication = json.loads(read("publish.json"))
     name = "ext4_has_journal_option"
     assert publication["entry_tiers"] == {name: "verified"}
@@ -86,6 +89,9 @@ def check(out):
     active, = json.loads(read("active.list"))
     assert active["id"] == json.loads(read("rollback"))["rolled_back"] == publication["id"]
     assert active["kernel"]["count"] == 1 and not active["kernel"]["detached"]
+    member, = active["kernel"]["members"]
+    program = json.loads(read("program.json"))
+    assert program["id"] == member["program_id"] > 0 and program["entry"] > 0
     assert json.loads(read("before.list")) == json.loads(read("after.list")) == []
     assert read("kernel.log").count("can't mount with commit=, fs mounted w/o journal") == 3
     profile = read("profile").splitlines()
@@ -97,14 +103,21 @@ def check(out):
     for phase in ("before", "active", "after"):
         tasks, reuse = mounts(read(phase + ".trace"))
         sites = read(phase + ".sites").split()
-        assert len(sites) == (2 if phase == "active" else 1)
+        if phase == "before":
+            native, = sites
+        verified = phase == "active"
+        assert sites == ([native, format(program["entry"], "x")] if verified else [native])
+        assert len(set(sites)) == len(sites)
+        symbol = rf"bpf_prog_[0-9a-f]{{16}}_{name}\+0x0" if verified else rf"{name}\+0x3"
         samples = read(phase + ".samples")
         assert samples.count("mem:") == len(tasks)
-        assert samples.count("get_tree_bdev_flags+") == len(tasks)
-        assert len(set(sites)) == len(sites)
-        hits = re.findall(r"busybox\s+(\d+)\s+\[.*?mem:0x(\w+):x:", samples)
-        assert hits == [(str(pid), sites[-1]) for pid in tasks], phase
-        body = "verified" if phase == "active" else "native"
+        hits = re.findall(r"busybox\s+(\d+)\s+\[.*?mem:0x(\w+):x:[ \t]*\n"
+                          r"\s*(\w+) (\S+) .*?\n((?:[ \t]+.*\n)+)", samples)
+        assert len(hits) == len(tasks)
+        for task, (pid, site, ip, frame, stack) in zip(tasks, hits):
+            assert int(pid) == task and site == ip == sites[-1], phase
+            assert re.fullmatch(symbol, frame) and stack.count("get_tree_bdev_flags+") == 1
+        body = "verified" if verified else "native"
         results.append((phase, len(tasks), reuse, body, len(hits)))
     return results
 
