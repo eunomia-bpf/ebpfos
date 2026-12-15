@@ -343,6 +343,7 @@ def test_safe_component_boundary(request, tmp_path):
             files[variant+'/component.json'] = catalog
     launch = 'set -e\n/boundary --native > /output/native-policy 2> /output/native-policy.err\n'
     launch += '/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
+    launch += '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'
     for name, args, variant in [('missing', 'safe 2', 'nested'), ('native', 'livepatch 3', 'unaudited'),
                                 ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
                                 ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper'),
@@ -434,6 +435,7 @@ ids > /output/restored
     for name in ('compat', 'closed', 'helper', 'listed', 'listed_compat', 'native'):
         assert read(name).splitlines() == [
             'load=0',
+            'array refused, scoped pair attached then detached on removal',
             'loaded published=63001,63002 restored=1,1',
             'reopened published=63001,63002 restored=1,1',
             'result=0',
