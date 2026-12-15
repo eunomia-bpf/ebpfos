@@ -54,6 +54,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    offset. A nullable typed result needs a null check before use. Each
    physical return register supplies its own read-only bound. Decoding
    and complete coverage of return sources remain assumptions.
+   For an integral pointer converted to an address word, the return
+   proof checks every use of that word. A full-width equality or
+   inequality against zero can discharge the null guard for a selected
+   result. The argument identity and read extent still need independent
+   evidence.
 4. **Policy-owned B3 write allowlists.**
    Move shared-object field write allowlists from component-emitted decl tags
    to kernel/operator policy definitions (or statically verified private

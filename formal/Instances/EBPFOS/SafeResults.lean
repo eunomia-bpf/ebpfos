@@ -670,6 +670,156 @@ example : validate 1 (.advance (.advance (.input 0) 3) 1) [⟨0, 4, false⟩] =
 
 end Relative
 
+namespace AddressTest
+
+/-- A comparison may have the constant on either side. Other uses of
+the integer word, including stores, cannot serve as null tests. -/
+inductive Use (width : Nat) where
+  | compare (equal : Bool) (constant : BitVec width)
+  | other
+
+variable {width : Nat} {uses : List (Use width)} {integral : Bool} {u : Use width}
+
+def check (integral : Bool) (uses : List (Use width)) : Bool :=
+  integral && decide (width = 64) && !uses.isEmpty && uses.all fun
+    | .compare _ k => k == 0
+    | .other => false
+
+/-- Evaluate the actual comparison on the converted address. -/
+def observe (addr : BitVec 64) : Use width → Option Bool
+  | .compare equal k => some ((BitVec.ofNat width addr.toNat == k) == equal)
+  | .other => none
+
+def onNull : Use width → Bool
+  | .compare equal _ => equal
+  | .other => false
+
+theorem observes (ok : check integral uses = true) (mem : u ∈ uses) (addr : BitVec 64) :
+    observe addr u = some (if addr = 0 then onNull u else !onNull u) := by
+  simp only [check, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨⟨_, rfl⟩, _⟩, every⟩ := ok
+  have test := List.all_eq_true.mp every u mem
+  cases u with
+  | other => contradiction
+  | compare equal k =>
+    have zero : k = 0 := beq_iff_eq.mp test
+    subst k
+    rw [observe, BitVec.ofNat_toNat, BitVec.setWidth_eq]
+    by_cases h : addr = 0
+    · simp [h, onNull]
+    · have ne : (addr == 0) = false := beq_eq_false_iff_ne.mpr h
+      rw [ne, if_neg h]
+      cases equal <;> rfl
+
+/-- For integral pointers and nonempty lists, the check is exact among
+conversions no wider than the source. A narrower word cannot distinguish
+zero from the first address above its range. Widening is outside the rule. -/
+theorem check_iff (narrow : width ≤ 64) (used : uses ≠ []) :
+    check true uses = true ↔
+      ∀ u ∈ uses, ∀ addr, observe addr u =
+        some (if addr = 0 then onNull u else !onNull u) := by
+  constructor
+  · exact fun ok _ mem addr => observes ok mem addr
+  · intro exactTest
+    have full : width = 64 := by
+      apply Classical.byContradiction
+      intro ne
+      obtain ⟨use, mem⟩ := List.exists_mem_of_ne_nil uses used
+      have bound : 2^width < (2:Nat)^64 := Nat.pow_lt_pow_of_lt (by decide) (by omega)
+      let high := BitVec.ofNat 64 (2^width)
+      have val : high.toNat = 2^width := by
+        simp [high, BitVec.toNat_ofNat, Nat.mod_eq_of_lt bound]
+      have pos : high ≠ 0 := by
+        intro eq
+        have nz : 0 < (2:Nat)^width := Nat.pow_pos (by decide)
+        rw [eq] at val
+        change 0 = 2^width at val
+        omega
+      have same : observe high use = observe 0 use := by
+        have trunc : BitVec.ofNat width high.toNat = BitVec.ofNat width (0 : BitVec 64).toNat := by
+          apply BitVec.eq_of_toNat_eq
+          rw [BitVec.toNat_ofNat, val, Nat.mod_self, BitVec.toNat_ofNat]
+          exact (Nat.zero_mod _).symm
+        cases use <;> simp only [observe, trunc]
+      rw [exactTest use mem, exactTest use mem, if_neg pos, if_pos rfl] at same
+      cases h : onNull use <;> simp [h] at same
+    subst width
+    simp only [check, decide_true, Bool.true_and, Bool.and_eq_true]
+    refine ⟨by simpa using used, List.all_eq_true.mpr ?_⟩
+    intro use mem
+    have h := exactTest use mem 0
+    cases use with
+    | other => contradiction
+    | compare equal k =>
+      have zero : (0 : BitVec 64) = k := by
+        cases equal <;> simpa [observe, onNull] using h
+      exact beq_iff_eq.mpr zero.symm
+
+/-- Recover the selected source of a nullable result, including
+forwarded choices. A comparison alone cannot supply a core type. -/
+theorem classify {inputs : Nullable.Inputs} {c : Nullable.Claim} {b : Boundary}
+    {v : Nullable.Value} {bit : Bool}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (tested : observe v.address u = some bit)
+    (valid : Nullable.checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (claim : Nullable.decode (inputs.claims owner) = some c)
+    (safe : Admitted p b) (verified : b.member owner = some .verified)
+    (row : inputs.storage slot = some v) :
+    off = 0 ∧ (∀ id ∈ providers, b.member id = some .verified) ∧
+      if bit = onNull u then v = .scalar 0 else
+        ∃ id base, c = .core id ∧ v = .object id base true ∧ base ≠ 0 := by
+  obtain ⟨zero, chain, actual, stored, supported⟩ :=
+    Nullable.origin valid result claim safe verified
+  have same := Option.some.inj (stored.symm.trans row)
+  subst actual
+  refine ⟨zero, chain, ?_⟩
+  rw [observes ok mem] at tested
+  cases v with
+  | scalar bits =>
+    have eq : bits = 0 := supported
+    simp [Nullable.Value.address, eq] at tested
+    simp [eq, tested]
+  | object id base permanent =>
+    obtain ⟨ty, pos, stable⟩ := supported
+    rw [Nullable.Value.address, if_neg pos, Option.some.injEq] at tested
+    have different : bit ≠ onNull u := by
+      rw [← tested]
+      cases onNull u <;> decide
+    rw [if_neg different]
+    exact ⟨id, base, ty, by rw [stable], pos⟩
+
+/-- A comparison on the returned word can discharge the null guard.
+The argument index and extent still come from the checked expression
+and the caller's borrow, even if other inputs have the same address. -/
+theorem borrow {args : Nat → BitVec 64} {body : Relative.Expr} {src : Option Nat}
+    {addr : BitVec 64} {claims : List Relative.Claim} {c : Relative.Claim}
+    {readable : Nat → Prop} {arity size field : Nat}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (nonzero : observe addr u = some (!onNull u))
+    (valid : Relative.validate arity body claims = some c)
+    (actual : Relative.Produces args body src addr)
+    (base : 0 < (args c.index).toNat)
+    (caller : FieldReader.Borrow readable (args c.index) size (c.delta + field)) :
+    src = some c.index ∧ addr.toNat = (args c.index).toNat + c.delta ∧
+      0 < addr.toNat ∧ FieldReader.Borrow readable addr (size - c.delta) field := by
+  apply Relative.result_borrow valid actual base (.inr ?_) caller
+  intro eq
+  rw [observes ok mem, if_pos eq] at nonzero
+  cases h : onNull u <;> simp [h] at nonzero
+
+example :
+    check true [Use.compare (width := 64) true 0, .compare false 0] = true ∧
+    check true [Use.compare (width := 64) true 0, .compare false 1] = false ∧
+    check true [Use.compare (width := 64) true 0, .other] = false ∧
+    check false [Use.compare (width := 64) true 0] = false ∧
+    check true ([] : List (Use 64)) = false ∧
+    check true [Use.compare (width := 32) true 0] = false ∧
+    observe (BitVec.ofNat 64 (2^32)) (Use.compare (width := 32) true 0) = some true ∧
+    observe (BitVec.ofNat 64 (2^32)) (Use.compare (width := 64) true 0) = some false := by decide
+
+end AddressTest
+
 namespace Stack
 
 /-- Only ordinary stack pointers with known constant offsets are represented.

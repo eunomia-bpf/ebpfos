@@ -316,6 +316,22 @@ demand or carry a shared field grant. Pointer prototype checks, unique
 core type resolution, actual storage lifetime and readable field bounds
 remain independent obligations.
 
+`ReadOnly.AddressTest.check` takes the complete list of uses of one
+converted pointer. The source must use integral 64-bit addresses. Each
+use must compare the full word with zero for equality or inequality.
+`check_iff` proves the converse for nonempty lists and widths at most
+64, considering every possible address. At width `w < 64`, zero and
+the nonzero address `2^w` yield the same word. Wider conversions fall
+outside this characterization.
+
+For a checked nullable result, `AddressTest.classify` identifies the
+selected source as scalar zero or a permanent object of the declared
+type. For an argument-relative result, `AddressTest.borrow` uses the
+nonzero branch to recover the readable suffix of the original borrow.
+The comparison must observe the selected result itself. Accurate use
+enumeration, the target representation and complete return alternatives
+are assumptions. The comparison supplies no storage lifetime or extent.
+
 `ReadOnly.Relative.validate` checks a result declared relative to a pointer
 argument. It requires a single declaration with an in-range argument
 index. Both arms of a branch must return that argument at the declared
