@@ -873,32 +873,154 @@ theorem owners_exact : owner ∈ owners graph root ↔ Selects graph root owner 
 
 variable {inputs : Nullable.Inputs} {b : Boundary} {c : Nullable.Claim}
 
-/-- Check all possible return declarations against the requested
-type. A null-only producer is compatible with either kind of claim. -/
+/-- Combine the producers of one pointer choice. A failed decoding
+persists even when another producer always returns null. -/
+private def combine : Option Nullable.Claim → Option Nullable.Claim → Option Nullable.Claim
+  | none, _ | _, none => none
+  | some .nullOnly, x | x, some .nullOnly => x
+  | some (.core i), some (.core j) => if i = j then some (.core i) else none
+
+private def allows (result : Option Nullable.Claim) (target : Nullable.Claim) : Prop :=
+  ∃ sub, result = some sub ∧ (sub = .nullOnly ∨ sub = target)
+
+private theorem combine_iff (x y : Option Nullable.Claim) :
+    allows (combine x y) c ↔ allows x c ∧ allows y c := by
+  match x, y with
+  | none, _ | some _, none => simp [combine, allows]
+  | some .nullOnly, some _ | some (.core _), some .nullOnly => simp [combine, allows]
+  | some (.core i), some (.core j) =>
+    by_cases h : i = j
+    · simp [combine, h, allows]
+    · simp [combine, h, allows]
+      rintro rfl
+      exact fun eq => h (by cases eq; rfl)
+
+private def gather (b : Boundary) (inputs : Nullable.Inputs) : List Nat → Option Nullable.Claim
+  | [] => some .nullOnly
+  | id :: ids =>
+    if b.member id = some .verified then
+      combine (Nullable.decode (inputs.claims id)) (gather b inputs ids)
+    else none
+
+private theorem gather_iff (ids : List Nat) :
+    allows (gather b inputs ids) c ↔
+      ∀ id ∈ ids, b.member id = some .verified ∧ allows (Nullable.decode (inputs.claims id)) c := by
+  induction ids with
+  | nil => simp [gather, allows]
+  | cons id ids ih =>
+    rw [gather, List.forall_mem_cons]
+    split
+    · rename_i tier
+      simp [combine_iff, ih, tier]
+    · rename_i tier
+      simp [allows, tier]
+
+/-- Infer the strongest common declaration without a requested type.
+An empty set has no producer and cannot establish a null result. -/
+def inferChoice (graph : Fin n → Choice n) (root : Fin n)
+    (b : Boundary) (inputs : Nullable.Inputs) : Option Nullable.Claim :=
+  let ids := owners graph root
+  if ids.isEmpty then none else gather b inputs ids
+
+private theorem infer_allows : allows (inferChoice graph root b inputs) c ↔
+    (∃ id, Selects graph root id) ∧
+    ∀ id, Selects graph root id → b.member id = some .verified ∧
+      allows (Nullable.decode (inputs.claims id)) c := by
+  simp only [inferChoice, ← owners_exact]
+  cases owners graph root with
+  | nil => simp [allows]
+  | cons => simp [gather_iff]
+
 def checkChoice (graph : Fin n → Choice n) (root : Fin n)
     (b : Boundary) (inputs : Nullable.Inputs) (c : Nullable.Claim) : Bool :=
-  let ids := owners graph root
   decide (Nullable.decode [c] = some c) &&
-    (!ids.isEmpty && ids.all fun id =>
-      decide (b.member id = some .verified) &&
-        (Nullable.decode (inputs.claims id)).any fun sub => decide (sub = .nullOnly ∨ sub = c))
+    (inferChoice graph root b inputs).any fun sub => decide (sub = .nullOnly ∨ sub = c)
 
 theorem choice_iff : checkChoice graph root b inputs c = true ↔
     Nullable.decode [c] = some c ∧ (∃ id, Selects graph root id) ∧
     ∀ id, Selects graph root id → b.member id = some .verified ∧
       ∃ sub, Nullable.decode (inputs.claims id) = some sub ∧ (sub = .nullOnly ∨ sub = c) := by
-  have nonempty : (!(owners graph root).isEmpty) = true ↔ ∃ id, Selects graph root id := by
-    simp only [← owners_exact]
-    cases owners graph root <;> simp
-  simp only [checkChoice, Bool.and_eq_true, nonempty, List.all_eq_true, owners_exact,
-    decide_eq_true_eq]
+  simp only [checkChoice, Bool.and_eq_true, decide_eq_true_eq]
   apply and_congr_right
   intro _
-  apply and_congr_right
-  intro _
-  apply forall_congr'
-  intro id
-  cases tag : Nullable.decode (inputs.claims id) <;> simp
+  apply Iff.trans _ (infer_allows (graph := graph) (root := root) (b := b) (inputs := inputs) (c := c))
+  cases inferChoice graph root b inputs <;> simp [allows]
+
+/-- The inferred declaration is itself supplied by a reachable
+producer. It accepts exactly the callers justified by all producers.
+In particular, an all-null choice cannot invent a core type. -/
+theorem infer_exact : inferChoice graph root b inputs = some c ↔
+    checkChoice graph root b inputs c = true ∧
+    ∃ id, Selects graph root id ∧ Nullable.decode (inputs.claims id) = some c := by
+  constructor
+  · intro inferred
+    have accepted : allows (inferChoice graph root b inputs) c := ⟨c, inferred, .inr rfl⟩
+    obtain ⟨nonempty, every⟩ := infer_allows.mp accepted
+    have witness : ∃ id, Selects graph root id ∧ Nullable.decode (inputs.claims id) = some c := by
+      apply Classical.byContradiction
+      intro missing
+      have only : allows (inferChoice graph root b inputs) .nullOnly := by
+        apply infer_allows.mpr
+        refine ⟨nonempty, ?_⟩
+        intro id path
+        obtain ⟨tier, sub, tag, subOK⟩ := every id path
+        refine ⟨tier, sub, tag, .inl ?_⟩
+        exact subOK.resolve_right fun eq => missing ⟨id, path, eq ▸ tag⟩
+      have null : c = .nullOnly := by simpa [allows, inferred] using only
+      obtain ⟨id, path⟩ := nonempty
+      obtain ⟨_, sub, tag, subOK⟩ := every id path
+      have eq : sub = c := subOK.elim (fun h => h.trans null.symm) (fun h => h)
+      exact missing ⟨id, path, eq ▸ tag⟩
+    refine ⟨choice_iff.mpr ⟨?_, nonempty, every⟩, witness⟩
+    obtain ⟨id, _, tag⟩ := witness
+    generalize inputs.claims id = tags at tag
+    match tags with
+    | [.nullOnly] | [.core (_+1)] => simp [Nullable.decode] at tag; subst c; rfl
+    | [] | [.core 0] | _ :: _ :: _ => simp [Nullable.decode] at tag
+  · rintro ⟨checked, id, path, tag⟩
+    obtain ⟨_, nonempty, every⟩ := choice_iff.mp checked
+    have accepts : allows (inferChoice graph root b inputs) c := infer_allows.mpr ⟨nonempty, every⟩
+    obtain ⟨best, inferred, refines⟩ := accepts
+    have self : allows (inferChoice graph root b inputs) best := ⟨best, inferred, .inr rfl⟩
+    obtain ⟨_, sub, same, subOK⟩ := (infer_allows.mp self).2 id path
+    have eq := Option.some.inj (same.symm.trans tag)
+    subst sub
+    rcases refines with rfl | rfl
+    · rw [show c = .nullOnly by simpa using subOK]
+      exact inferred
+    · exact inferred
+
+/-- Duplicating or reordering a join, or changing an unreachable
+declaration, preserves inference. Only the reachable producers and
+their verified status and decoded claims need to agree. -/
+theorem infer_congr {m : Nat} {next : Fin m → Choice m} {start : Fin m}
+    {after : Boundary} {updated : Nullable.Inputs}
+    (same : ∀ id, Selects graph root id ↔ Selects next start id)
+    (tiers : ∀ id, Selects graph root id →
+      (b.member id = some .verified ↔ after.member id = some .verified))
+    (tags : ∀ id, Selects graph root id →
+      Nullable.decode (inputs.claims id) = Nullable.decode (updated.claims id)) :
+    inferChoice graph root b inputs = inferChoice next start after updated := by
+  apply Option.ext
+  intro target
+  change inferChoice graph root b inputs = some target ↔
+    inferChoice next start after updated = some target
+  simp only [infer_exact, choice_iff, ← same]
+  apply and_congr
+  · apply and_congr_right
+    intro _
+    apply and_congr_right
+    intro _
+    apply forall_congr'
+    intro id
+    apply forall_congr'
+    intro path
+    rw [tags id path, tiers id path]
+  · apply exists_congr
+    intro id
+    apply and_congr_right
+    intro path
+    rw [tags id path]
 
 /-- Classify the actual selected return, retaining the provider chain
 of that return. A zero comparison on a sibling is insufficient. -/
@@ -938,6 +1060,9 @@ example :
     let facts := fun alt : Nullable.Claim =>
       (⟨fun _ => none, fun i => if i = 7 then [.core 3] else [alt], fun _ => []⟩ : Nullable.Inputs)
     checkChoice diamond 0 b (facts .nullOnly) (.core 3) = true ∧
+    inferChoice diamond 0 b (facts .nullOnly) = some (.core 3) ∧
+    inferChoice diamond 3 b (facts .nullOnly) = some .nullOnly ∧
+    inferChoice diamond 0 b (facts (.core 4)) = none ∧
     checkChoice diamond 0 b (facts (.core 4)) (.core 3) = false ∧
     checkChoice diamond 2 b (facts (.core 4)) (.core 3) = true ∧
     checkChoice (fun i : Fin 1 => .join i []) 0 b (facts .nullOnly) (.core 3) = false := by decide

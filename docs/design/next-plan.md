@@ -63,6 +63,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    edges, including cycles. At least one producer must be reachable.
    Each possible producer must be verified and declare either null
    alone or the requested type.
+   The common declaration is inferred before checking the requested
+   type. Reordering or duplicating alternatives leaves it unchanged
+   when the reachable producers, verified status and decoded claims
+   agree.
 4. **Policy-owned B3 write allowlists.**
    Move shared-object field write allowlists from component-emitted decl tags
    to kernel/operator policy definitions (or statically verified private

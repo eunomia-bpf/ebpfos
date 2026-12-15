@@ -345,6 +345,18 @@ a producer supplies no evidence. This does not prove termination.
 `AddressTest.classify_choice` applies the comparison to the selected
 return and preserves the verified status of its full provider chain.
 
+`AddressTest.inferChoice` combines verified producer declarations
+without consulting the caller's request. Null-only returns can join a
+typed return. Distinct core types, missing declarations and unverified
+producers cause inference to fail. An all-null choice stays null-only
+even when a caller accepts a nullable pointer.
+
+`infer_exact` proves that a declaration is inferred exactly when every
+producer permits it and at least one supplies it. By `infer_congr`,
+rewriting the joins or changing an unreachable declaration preserves
+inference if the reachable producer set, verification status and decoded
+claims agree. Return bodies and actual storage still need validation.
+
 `ReadOnly.Relative.validate` checks a result declared relative to a pointer
 argument. It requires a single declaration with an in-range argument
 index. Both arms of a branch must return that argument at the declared
