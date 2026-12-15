@@ -278,6 +278,80 @@ def requiresSleep (p : Program) (b : Boundary) : Action → Bool
   | .call target _ => blocking p b target
   | action => primitiveBlocks p action
 
+private theorem site_marks_owner {n : Node} (member : n ∈ p.nodes)
+    (hit : requiresSleep p b n.action = true) : Blocks p b n.owner := by
+  unfold requiresSleep at hit
+  split at hit
+  · exact .caller member (by assumption) (blocking_iff.mp hit)
+  · exact seeds_sound _ (List.mem_map.mpr ⟨n, List.mem_filter.mpr ⟨member, hit⟩, rfl⟩)
+
+/-- Restrict the verifier's scope to unmarked members for the control-flow
+proof. All blocking queries still use the original boundary. -/
+private def unmarked (p : Program) (b : Boundary) : Boundary :=
+  {b with member := fun id => if blocking p b id then none else b.member id}
+
+private theorem unmarked_iff {id : Nat} :
+    (unmarked p b).member id = some .verified ↔
+      b.member id = some .verified ∧ blocking p b id = false := by
+  cases h : blocking p b id <;> simp [unmarked, h]
+
+/-- The restriction keeps every call from a retained member. In
+particular a removed member cannot become a new external target. -/
+private theorem unmarked_admitted (safe : Admitted p b) : Admitted p (unmarked p b) := by
+  intro pc n target resume f found tier action fn
+  obtain ⟨verified, clear⟩ := unmarked_iff.mp tier
+  have allowed := safe found verified action fn
+  have targetClear : blocking p b target = false := by
+    apply Bool.eq_false_iff.mpr
+    intro hit
+    have path : Blocks p b n.owner :=
+      .caller (lookup_member found) action (blocking_iff.mp hit)
+    simp [blocking_iff.mpr path] at clear
+  simpa [Target, unmarked, targetClear] using allowed
+
+/-- The instruction exists in a verified, unmarked body and is neither
+a blocking primitive nor a call to a marked target. -/
+def ClearAt (p : Program) (b : Boundary) (pc : Nat) : Prop :=
+  ∃ n, p.nodes[pc]? = some n ∧ b.member n.owner = some .verified ∧
+    blocking p b n.owner = false ∧ requiresSleep p b n.action = false
+
+private theorem clear_at {pc : Nat} {n : Node} (found : p.nodes[pc]? = some n)
+    (tier : (unmarked p b).member n.owner = some .verified) : ClearAt p b pc := by
+  obtain ⟨verified, clear⟩ := unmarked_iff.mp tier
+  refine ⟨n, found, verified, clear, Bool.eq_false_iff.mpr ?_⟩
+  intro hit
+  have path := site_marks_owner (lookup_member found) hit
+  simp [blocking_iff.mpr path] at clear
+
+private theorem clear_stack {owner stack}
+    (tier : (unmarked p b).member owner = some .verified)
+    (chain : Matched p (unmarked p b) owner stack) :
+    ∀ frame ∈ stack, blocking p b frame.callee = false ∧ ClearAt p b frame.resume := by
+  induction stack generalizing owner with
+  | nil => simp
+  | cons fr rest ih =>
+    obtain ⟨same, caller, atPC, verified, tail⟩ := chain
+    intro frame member
+    rcases List.mem_cons.mp member with rfl | older
+    · exact ⟨same ▸ (unmarked_iff.mp tier).2, clear_at atPC verified⟩
+    · exact ih verified tail frame older
+
+/-- A negative closure result at the verified entry excludes blocking
+instructions throughout every finite execution, including saved returns.
+This uses neither a per-call sleep check nor a native state postcondition. -/
+theorem nonblocking_entry {pc st} {entry : Node} {u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b)
+    (start : p.nodes[pc]? = some entry) (verified : b.member entry.owner = some .verified)
+    (clear : blocking p b entry.owner = false)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨pc, st, []⟩ u) :
+    ClearAt p b u.pc ∧
+      ∀ frame ∈ u.stack, blocking p b frame.callee = false ∧ ClearAt p b frame.resume := by
+  have tier := (unmarked_iff (p := p) (b := b)).mpr ⟨verified, clear⟩
+  obtain ⟨n, found, current, chain⟩ :=
+    from_entry checked (unmarked_admitted safe) start tier run
+  exact ⟨clear_at found current, clear_stack current chain⟩
+
 private theorem site_facts {u : Machine} {n : Node}
     (checked : check p = true) (ok : checkCalls p b = true)
     (typed : Typed p u) (found : p.nodes[u.pc]? = some n)
@@ -285,17 +359,15 @@ private theorem site_facts {u : Machine} {n : Node}
     (hit : requiresSleep p b n.action = true) :
     Blocks p b n.owner ∧ sleepAllowed p.resources u.state = true := by
   have member := lookup_member found
+  refine ⟨site_marks_owner member hit, ?_⟩
   unfold requiresSleep at hit
   split at hit
   · rename_i target resume call
     have path := blocking_iff.mp hit
     obtain ⟨⟨current, atPC, state⟩, _⟩ := typed
     rw [state, Option.some.inj (atPC.symm.trans found)]
-    exact ⟨.caller member call path, call_allowed ok member verified call path⟩
-  · have owner : Blocks p b n.owner :=
-      seeds_sound _ (List.mem_map.mpr ⟨n, List.mem_filter.mpr ⟨member, hit⟩, rfl⟩)
-    refine ⟨owner, ?_⟩
-    unfold primitiveBlocks at hit
+    exact call_allowed ok member verified call path
+  · unfold primitiveBlocks at hit
     split at hit
     · rename_i next sleep
       exact (Bool.and_eq_true_iff.mp (checked_primitive_obligations checked typed found sleep)).1
@@ -378,6 +450,36 @@ example : check (shared true) = true ∧ checkCalls (shared true) boundary = fal
 example : check (shared false) = true ∧ checkCalls (shared false) boundary = true := by decide
 example : blocking (shared true) boundary 1 = false ∧
     blocking (shared true) boundary 2 = true := by decide
+
+/- A recursive pair is unmarked until one of its members can call
+the blocking leaf. The leaf alone cannot mark a disconnected cycle. -/
+private def cycle (linked : Bool) : Program :=
+  let s := task false
+  ⟨[⟨"rcu", .rcu⟩],
+   [0, 2, 6].map (fun pc => ⟨s, s, pc, false, false⟩),
+   [⟨0, s, .call 1 1⟩, ⟨0, s, .ret⟩,
+    ⟨1, s, .branch [3, 4, 5]⟩, ⟨1, s, .call 0 5⟩,
+    ⟨1, s, if linked then .call 2 5 else .branch [5]⟩, ⟨1, s, .ret⟩,
+    ⟨2, s, .primitive .sleep 7⟩, ⟨2, s, .ret⟩]⟩
+
+example : check (cycle false) = true ∧ check (cycle true) = true ∧
+    blocking (cycle false) boundary 0 = false ∧ blocking (cycle false) boundary 1 = false ∧
+    blocking (cycle false) boundary 2 = true ∧ blocking (cycle true) boundary 0 = true ∧
+    blocking (cycle true) boundary 1 = true := by decide
+
+/- A mark need not describe an executable path. The entry immediately
+returns, but its owner also has an unreachable sleep instruction. -/
+private def deadSleep : Program :=
+  let s := task false
+  ⟨[⟨"rcu", .rcu⟩], [⟨s, s, 0, false, false⟩],
+    [⟨0, s, .ret⟩, ⟨0, s, .primitive .sleep 0⟩]⟩
+
+example : check deadSleep = true ∧ blocking deadSleep boundary 0 = true ∧
+    ∀ (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+      (u : Machine), ¬ ContextTyping.Step deadSleep native ⟨0, task false, []⟩ u := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro native u step
+  cases step <;> simp [deadSleep] at * <;> subst_vars <;> contradiction
 
 /- Replace the only resident call with a primitive sleep. Its local
 precondition holds even when the outer call was made under RCU. -/

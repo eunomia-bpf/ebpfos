@@ -251,6 +251,15 @@ this check to the state reached before the call. In the shared-leaf example
 the direct native call can sleep in both programs. Only the program that
 releases its RCU read lock before calling the wrapper passes B1.
 
+For an unmarked verified entry, `B1.nonblocking_entry` excludes blocking
+instructions at the current PC and every saved continuation after any
+finite execution. Each suspended callee is also unmarked. The proof
+restricts the verified scope to unmarked members and shows that every
+outgoing call from that scope keeps its original permission. It uses
+context checking and call admission, without assuming `B1.checkCalls`
+or native state postconditions. The converse does not hold. A function
+can be marked because it contains an unreachable sleep instruction.
+
 Starting with an empty stack at a verified entry, `B1.blocking_stack`
 traces each suspended call back to its original input state. If the
 current body is marked, every suspended callee is marked and its checked
