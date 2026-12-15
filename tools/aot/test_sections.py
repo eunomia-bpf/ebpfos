@@ -1,22 +1,17 @@
 """New init definitions keep their lifetime without freeing escaped helpers."""
-from pathlib import Path
 import subprocess
 
 import pytest
 
+from tools import toolchain
 from tools.aot.elf import ELF
 from tools.aot.place_sections import place
-from tools.aot.x86 import build_decoder
 
 
-@pytest.fixture
-def decoder(tmp_path):
-    root = Path(__file__).resolve().parents[2]
-    work = root/'.build/kernel-x86_64'
-    if not (work/'tools/objtool/arch/x86/lib/inat-tables.c').is_file():
-        pytest.skip('kernel instruction tables are not built')
-    tool = tmp_path/'decoder.so'
-    build_decoder(root/'kernel', work, tool)
+@pytest.fixture(scope='session')
+def decoder(tmp_path_factory):
+    tool = tmp_path_factory.mktemp('decoder') / 'decoder.so'
+    toolchain.install('x86-decoder.so', tool)
     return tool
 
 
