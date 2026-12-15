@@ -9,7 +9,7 @@ from pathlib import Path
 import struct
 import sys
 
-from run import CASES, object_counts, run
+from run import CASES, run
 from tools import toolchain
 from tools.aot.elf import ELF, btf_dump
 from tools.kvm_guest import guest
@@ -30,9 +30,9 @@ def check_image(raw, native):
                 raise ValueError(f'guest {name} differs from the selected native image')
 
 
-def growth_fields(report_path, elf, native):
-    """Match the retained writers to the stores in their sole inlined callback."""
-    with report_path.open() as stream:
+def growth_contract(out, elf, native):
+    """Match the original writers and warning sites to the inlined growth callback."""
+    with (out / 'writes.tsv').open() as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
     tcp, = (t for t in btf_dump(native) if t['kind'] == 'STRUCT' and t['name'] == 'tcp_sock')
     members = {m['name']: m['bits_offset'] for m in tcp['members'] if not m.get('bitfield_size')}
@@ -52,17 +52,38 @@ def growth_fields(report_path, elf, native):
         expected[field[1]] += 1
     if set(fields) != {'snd_cwnd', 'snd_cwnd_cnt'} or len(expected) != 2:
         raise ValueError(fields)
+    # Requests name the source functions. All four calls must end up in grow_window.
+    with (out / 'sites.tsv').open() as stream:
+        catalog = list(csv.reader(stream, delimiter='\t'))
+    sites = {row[0]: (row[-5], row[3]) for row in catalog}
+    with (out / 'requests.tsv').open() as stream:
+        requests = list(csv.reader(stream, delimiter='\t'))
+    assert len(requests) == len(catalog) == len(sites) == 4
+    assert {site: (owner, line) for site, owner, line, _ in requests} == sites
     stores = Counter()
+    calls = {}
     for _, name, section, start, size in elf.functions():
         code = elf.sections[section].data[start:start + size]
-        for op, _, offset, _ in struct.iter_unpack('<BBhi', code):
+        for i, (op, _, offset, _) in enumerate(struct.iter_unpack('<BBhi', code)):
+            if op == 0x85:
+                assert name == 'grow_window' and i > 0
+                move, reg, off, site = struct.unpack_from('<BBhi', code, i * 8 - 8)
+                assert (move, reg, off) == (0xb4, 1, 0)
+                calls[section, start + i * 8] = str(site)
             if op & 7 in (2, 3):
                 if name != 'grow_window' or op not in (0x62, 0x63):
                     raise ValueError((name, op, offset))
                 stores[offset] += 1
     if stores != expected:
         raise ValueError((stores, expected))
-    return sorted(fields.values())
+    assert sorted(calls.values()) == sorted(sites)
+    rel, = (i for i, s in enumerate(elf.sections) if s.name == '.relstruct_ops')
+    for offset, info in elf.relocation_entries(rel):
+        assert info & 0xffffffff == 10  # R_BPF_64_32
+        assert elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once'
+        calls.pop((elf.sections[rel].header[7], offset))
+    assert not calls
+    return sorted(fields.values()), [row[0] for row in requests]
 
 
 def build(tree, out):
@@ -114,17 +135,10 @@ def recovery(tree, out, *, replay=False):
     if not replay:
         build(tree, out)
     native = tree / 'inputs/native.vmlinux'
-    report_path = out / 'writes.tsv'
     obj = out / 'tcp-reno.o'
     elf = ELF(obj, machine=247)
     assert not any(s.data for s in elf.sections if s.name == '.bpf.native')
-    with (out / 'requests.tsv').open() as stream:
-        requests = list(csv.reader(stream, delimiter='\t'))
-    _, _, calls = object_counts(out, 'lowered', elf=elf)
-    assert len({row[0] for row in requests}) == calls == 4
-    # After inlining the pointer comes from the callback context. Keep the
-    # typed stores from before inlining, but bind only the surviving owner.
-    fields = growth_fields(report_path, elf, native)
+    fields, sites = growth_contract(out, elf, native)
     table = out / 'fields.tsv'
     bindings = [['function', 'btf_id', 'offset', 'size']]
     bindings.extend(['grow_window', *map(str, field)] for field in fields)
@@ -133,7 +147,7 @@ def recovery(tree, out, *, replay=False):
             csv.writer(stream, delimiter='\t', lineterminator='\n').writerows(bindings)
     with table.open() as stream:
         assert list(csv.reader(stream, delimiter='\t')) == bindings
-    grants = ','.join('tcp_congestion_ops.cong_avoid:' + row[0] for row in requests)
+    grants = ','.join('tcp_congestion_ops.cong_avoid:' + site for site in sites)
     for label in ('denied', 'fields'):
         args = 'ebpfos_safe_writes=tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt'
         if label == 'fields':

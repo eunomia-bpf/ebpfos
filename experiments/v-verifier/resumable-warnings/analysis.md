@@ -161,11 +161,12 @@ python3 "$p/granted.py" "$tree" "$out" --replay
 The first boot permits writes to `tcp_sock.snd_cwnd` and
 `tcp_sock.snd_cwnd_cnt` and checks that the missing warning grant stops
 the load. The second adds the four requested sites for the growth
-callback. Replay checks the guest build notes and type data, each store
-in the inlined callback, the window during loss and all three threshold
-samples against native Reno. On a clean connection, acknowledgements
-can still be in flight at the middle sample, so only the initial and final
-windows must match.
+callback. Replay checks the guest build notes and type data. It matches
+each request to its source owner and line, then checks all four calls and
+all stores in the inlined growth callback. It compares the loss window
+and threshold samples against native Reno. On a clean connection,
+acknowledgements can still be in flight at the middle sample, so only
+the initial and final windows must match.
 
 The fixture checks actual TCP callbacks, whose socket context differs from a
 direct function argument. Each column from attachment to detachment is
