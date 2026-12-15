@@ -16,16 +16,18 @@ inline bool addressZeroComparison(llvm::Use &use) {
   return other && other->isNullValue();
 }
 
+inline bool fullWidthAddress(llvm::PtrToIntInst *word) {
+  const auto &layout=word->getModule()->getDataLayout();
+  return !layout.isNonIntegralPointerType(word->getSrcTy()) &&
+      word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(word->getSrcTy()));
+}
+
 // A full-width integral address observed only by zero tests preserves
 // the pointer's null predicate. The test itself proves no dereference.
 inline bool addressWordNullTest(llvm::User *user) {
-  using namespace llvm;
-  auto *word=dyn_cast<PtrToIntInst>(user);
-  if(!word || word->use_empty())return false;
-  const auto &layout=word->getModule()->getDataLayout();
-  return !layout.isNonIntegralPointerType(word->getSrcTy()) &&
-      word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(word->getSrcTy())) &&
-      all_of(word->uses(),addressZeroComparison);
+  auto *word=llvm::dyn_cast<llvm::PtrToIntInst>(user);
+  return word && !word->use_empty() && fullWidthAddress(word) &&
+      llvm::all_of(word->uses(),addressZeroComparison);
 }
 
 // Reuse an index's ordinary integer extension in its source range check.
@@ -111,10 +113,15 @@ inline unsigned lowerPointerPredicates(llvm::Module &module) {
       value=extend->getOperand(0);
     }
     auto *compare=dyn_cast<ICmpInst>(value);
-    return compare && compare->isEquality() &&
-        compare->getOperand(0)->getType()->isPointerTy() &&
-        (isa<ConstantPointerNull>(compare->getOperand(0)) ||
-         isa<ConstantPointerNull>(compare->getOperand(1))) ? compare : nullptr;
+    if (!compare || !compare->isEquality())return nullptr;
+    for (Value *operand:compare->operands()) {
+      if (isa<ConstantPointerNull>(operand))return compare;
+      // The address may still be a full-width integer here. Require every
+      // use of that conversion, including this comparison, to test zero.
+      if (auto *word=dyn_cast<PtrToIntInst>(operand);word && addressWordNullTest(word))
+        return compare;
+    }
+    return nullptr;
   };
   unsigned count=0;
   for (Function &function:module) {
@@ -158,6 +165,29 @@ inline unsigned lowerPointerPredicates(llvm::Module &module) {
       first.CreateCondBr(binary->getOperand(0),disjunction ? yes : rhs,disjunction ? rhs : no);
       branch->eraseFromParent();binary->eraseFromParent();++count;
       errs()<<"SCALAR_PREDICATE_CFG "<<function.getName()<<'\n';
+    }
+    // The input may already combine the two addresses. Recover the Boolean
+    // pair only when the OR feeds a single zero test and no bits escape.
+    SmallVector<BinaryOperator *,8> combined;
+    for (Instruction &instruction:instructions(function)) {
+      auto *bits=dyn_cast<PossiblyDisjointInst>(&instruction);
+      if (!bits || bits->isDisjoint() || !bits->hasOneUse() ||
+          !addressZeroComparison(*bits->use_begin()) || (*bits->user_begin())->use_empty())continue;
+      if (all_of(bits->operands(),[](Value *operand) {
+            auto *word=dyn_cast<PtrToIntInst>(operand);
+            return word && word->hasOneUse() && fullWidthAddress(word);
+          }))combined.push_back(bits);
+    }
+    for (BinaryOperator *bits:combined) {
+      auto *test=cast<ICmpInst>(*bits->user_begin());
+      IRBuilder<> builder(test);
+      auto *zero=ConstantInt::get(bits->getType(),0);
+      auto *left=builder.CreateICmp(test->getPredicate(),bits->getOperand(0),zero);
+      auto *right=builder.CreateICmp(test->getPredicate(),bits->getOperand(1),zero);
+      test->replaceAllUsesWith(test->getPredicate()==ICmpInst::ICMP_EQ ?
+          builder.CreateAnd(left,right) : builder.CreateOr(left,right));
+      test->eraseFromParent();
+      bits->eraseFromParent();
     }
     SmallVector<BinaryOperator *,8> selected;
     for (Instruction &instruction:instructions(function)) {
