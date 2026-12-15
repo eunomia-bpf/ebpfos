@@ -141,3 +141,43 @@ The prototype removed the native payloads and preserved the continuations.
 The earlier image lacked the resident function. With it, argument,
 pointer and callee checks still prevent admission. No trusted or livepatch
 retry was used.
+
+## Reno callback growth and recovery
+
+Does the growth callback match native Reno on a clean connection and
+on three loss transfers? Run 3935 used this experiment at `5b2ffa213e`,
+combining `73768a8e43` and `d46de410b0` with kernel `cf2b92bf6c`.
+The running image at `81f3c1f685` has the same source tree. Both guests
+matched its build notes and type data.
+
+The first guest granted writes to `tcp_sock.snd_cwnd` and
+`tcp_sock.snd_cwnd_cnt` alone. The load stopped at a missing callback
+warning grant. In the second guest the same object requested the four
+sites derived from this image. All three callbacks loaded under `safe`.
+The callback object contained no native payload. This measures the
+table entry reached via TCP, separately from the standalone function
+entry refusals above.
+
+| Phase | Window before / during / after | Cumulative growth calls |
+| --- | --- | ---: |
+| Native clean transfer | 10 / 40 / 40 | 0 |
+| Verified clean transfer | 10 / 40 / 40 | 4 |
+| First recovery | 10 / 1 / 10 | 6 |
+| Second recovery | 10 / 1 / 10 | 8 |
+| Third recovery | 10 / 1 / 10 | 10 |
+| After detach | No transfer | 10 |
+
+Each recovery used the native loss threshold and restored the initial
+threshold and window. The threshold and undo callbacks each ran three
+times. The two earlier runs 3870 and 3922 passed the same replay.
+Ordinary traffic emitted no warning. The separate admission test checks
+the warning and continuation on the same image.
+
+Use a fresh output path for the first command. The second reads the
+retained object, request tables, guest logs and counters.
+
+```sh
+p=experiments/v-verifier/resumable-warnings
+python3 "$p/granted.py" "$TREE" "$OUT"
+python3 "$p/granted.py" "$TREE" "$OUT" --replay
+```
