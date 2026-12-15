@@ -286,6 +286,139 @@ theorem store_frame {writable : Nat → Prop} (sites : checkCalls p demand args 
   exact FieldWriter.instruction_scope_frame certificate valid _ _ both
     (fun _ h deny => deny h) actual
 
+namespace Resident
+
+structure IntegerLayout where
+  bytes : Nat
+  bitOffset : Nat
+  bits : Nat
+  deriving DecidableEq
+
+/-- A decoded resident member. A missing integer layout means the
+resolved leaf is not an integer. Offsets are in bits. -/
+structure Member where
+  name : String
+  bitOffset : Nat
+  bitfield : Bool
+  integer : Option IntegerLayout
+
+structure Record where
+  name : String
+  bytes : Nat
+  members : List Member
+
+/-- Search by position first. A later member at the same offset cannot
+replace the selected member if its type or policy check fails. -/
+private def candidate (off : Nat) (m : Member) : Bool :=
+  m.name != "" && !m.bitfield && m.bitOffset == off * 8
+
+/-- Resolve just the field of this word store. The operator supplies
+decoded structure/member pairs. The component cannot add entries. -/
+def resolve (layout : Nat → Option Record) (policy : List (String × String))
+    (id off : Nat) : List Field :=
+  match layout id with
+  | none => []
+  | some r =>
+    match r.members.find? (candidate off) with
+    | none => []
+    | some m =>
+      if r.name ≠ "" ∧ off + 4 ≤ r.bytes ∧ m.integer = some ⟨4, 0, 32⟩ ∧
+          (r.name, m.name) ∈ policy then [⟨id, off, 4⟩] else []
+
+/-- The first named non-bitfield member at this bit position is an
+entire 32-bit integer in the resident object and its name is granted. -/
+def Selected (layout : Nat → Option Record) (policy : List (String × String))
+    (id off : Nat) : Prop :=
+  ∃ r m earlier later, layout id = some r ∧ r.name ≠ "" ∧ off + 4 ≤ r.bytes ∧
+    r.members = earlier ++ m :: later ∧
+    (∀ prev ∈ earlier, prev.name ≠ "" → prev.bitfield = false → prev.bitOffset ≠ off * 8) ∧
+    m.name ≠ "" ∧ m.bitfield = false ∧ m.bitOffset = off * 8 ∧
+    m.integer = some ⟨4, 0, 32⟩ ∧ (r.name, m.name) ∈ policy
+
+variable {layout : Nat → Option Record} {policy : List (String × String)} {id : Nat}
+
+private theorem first_iff {ms : List Member} {m : Member} :
+    ms.find? (candidate offset) = some m ↔
+      (m.name ≠ "" ∧ m.bitfield = false ∧ m.bitOffset = offset * 8) ∧
+      ∃ earlier later, ms = earlier ++ m :: later ∧
+        ∀ prev ∈ earlier, prev.name ≠ "" → prev.bitfield = false → prev.bitOffset ≠ offset * 8 := by
+  rw [List.find?_eq_some_iff_append]
+  have skip (prev : Member) : (!candidate offset prev) = true ↔
+      (prev.name ≠ "" → prev.bitfield = false → prev.bitOffset ≠ offset * 8) := by
+    cases bit : prev.bitfield <;> by_cases name : prev.name = "" <;> simp [candidate, bit, name]
+  simp only [skip]
+  simp [candidate, and_assoc]
+
+theorem resolve_iff {field : Field} :
+    field ∈ resolve layout policy id offset ↔
+      field = ⟨id, offset, 4⟩ ∧ Selected layout policy id offset := by
+  constructor
+  · intro grant
+    unfold resolve at grant
+    split at grant
+    · contradiction
+    · rename_i r record
+      split at grant
+      · contradiction
+      · rename_i m first
+        split at grant
+        · rename_i ok
+          obtain ⟨named, fits, word, allowed⟩ := ok
+          obtain ⟨⟨name, plain, pos⟩, earlier, later, parts, skip⟩ := first_iff.mp first
+          exact ⟨by simpa using grant, r, m, earlier, later, record, named, fits, parts,
+            skip, name, plain, pos, word, allowed⟩
+        · contradiction
+  · rintro ⟨rfl, r, m, earlier, later, record, named, fits, parts, skip,
+      name, plain, pos, word, allowed⟩
+    have first : r.members.find? (candidate offset) = some m :=
+      first_iff.mpr ⟨⟨name, plain, pos⟩, earlier, later, parts, skip⟩
+    simp [resolve, record, first, named, fits, word, allowed]
+
+/-- The type index comes from the checked pointer. The request must
+also belong to the subprogram that performs the store. -/
+def allows (layout : Nat → Option Record) (policy : List (String × String))
+    (requests : List (Nat × Field)) (owner : Nat) (a : Buffer) (d : Demand) (off : Nat) : Bool :=
+  a.writeType.any fun id => writeAllowed (resolve layout policy id off) requests owner a d off
+
+theorem allows_iff :
+    allows layout policy requests owner a d offset = true ↔
+      d.write = true ∧ ∃ id, a.writeType = some id ∧ Selected layout policy id offset ∧
+        (owner, ⟨id, offset, 4⟩) ∈ requests := by
+  cases ty : a.writeType <;> simp [allows, writeAllowed, ty, resolve_iff, and_assoc]
+
+/-- Even with other grants at adjacent offsets, a changed byte must
+belong to this requested member of the actual resident type. -/
+theorem named_store {writable : Nat → Prop} (sites : checkCalls p demand args = true)
+    {pc : Nat} {n : Node} {first target resume} (found : p.nodes[pc]? = some n)
+    (call : n.action = .call first resume) (path : Relays p args first target)
+    (contract : demand target = some d)
+    {lo hi : Nat} (arg : args pc = some (.span ⟨a, lo, hi⟩))
+    (low : lo ≤ count) (high : count ≤ hi)
+    (live : a.writable = true → ∀ i, i < a.capacity → writable (a.base.toNat + i))
+    (inside : offset + 4 ≤ d.minimum) (aligned : (a.base.toNat + offset) % 4 = 0)
+    (ok : allows layout policy requests target a d offset = true)
+    {program s u event} (certificate : FieldWriter.Certificate program offset)
+    (valid : FieldWriter.Invariant s) (argument : s.argument = a.base)
+    (actual : FieldWriter.tick program s = some (event, u)) :
+    ∃ id, a.writeType = some id ∧ Selected layout policy id offset ∧
+      (target, ⟨id, offset, 4⟩) ∈ requests ∧
+      ∀ point, u.bytes point ≠ s.bytes point →
+        writable point ∧ a.base.toNat + offset ≤ point ∧ point < a.base.toNat + offset + 4 := by
+  obtain ⟨_, id, ty, selected, row⟩ := allows_iff.mp ok
+  have grant : writeAllowed (resolve layout policy id offset) requests target a d offset = true := by
+    simpa [allows, ty] using ok
+  have frame := store_frame sites found call path contract arg low high live inside aligned
+    grant certificate valid argument actual
+  refine ⟨id, ty, selected, row, ?_⟩
+  intro point changed
+  have auth := Classical.byContradiction fun deny => changed (frame point deny)
+  obtain ⟨writableHere, other, off, i, _, hit, small, eq⟩ := auth
+  have same := (resolve_iff.mp hit).1
+  cases same
+  exact ⟨writableHere, by omega, by omega⟩
+
+end Resident
+
 /- The same global function is called twice with separately checked
 counts. A nonnull empty span is allowed for a body requiring no bytes. -/
 private def task : ContextTyping.State := ⟨.task, true, false, [], []⟩
@@ -353,5 +486,33 @@ example : writeAllowed [field] rows 1 buffer reader 4 = false := by decide
 example : writeAllowed [field] rows 1 {buffer with writeType := none} writer 4 = false := by decide
 example : writeAllowed [⟨7, 0, 4⟩] rows 1 buffer writer 4 = false := by decide
 example : writeAllowed [field] [(1, ⟨7, 4, 8⟩)] 1 buffer writer 4 = false := by decide
+
+namespace Resident
+
+private def word : Member := ⟨"count", 32, false, some ⟨4, 0, 32⟩⟩
+private def policy := [("item", "count")]
+private def table (members : List Member) (size : Nat) (id : Nat) : Option Record :=
+  if id = 7 then some ⟨"item", size, members⟩ else none
+
+/- A matching request cannot supply a missing operator grant, use a
+different structure's grant or delegate the request to a sibling. -/
+example : allows (table [word] 8) policy rows 1 buffer writer 4 = true ∧
+    allows (table [word] 8) [] rows 1 buffer writer 4 = false ∧
+    allows (table [word] 8) [("other", "count")] rows 1 buffer writer 4 = false ∧
+    allows (table [word] 8) policy rows 0 buffer writer 4 = false ∧
+    allows (table [word] 7) policy rows 1 buffer writer 4 = false := by decide
+
+/- Only unnamed members and bitfields are skipped at this position.
+An earlier pointer or a different named integer ends the search. -/
+example : resolve (table [{word with name := ""}, {word with bitfield := true}, word] 8)
+      policy 7 4 = [field] ∧
+    resolve (table [{word with integer := none}, word] 8) policy 7 4 = [] ∧
+    resolve (table [{word with name := "other"}, word] 8) policy 7 4 = [] := by decide
+
+example : resolve (table [{word with bitOffset := 33}] 8) policy 7 4 = [] ∧
+    resolve (table [{word with integer := some ⟨4, 1, 31⟩}] 8) policy 7 4 = [] ∧
+    resolve (table [{word with integer := some ⟨8, 0, 64⟩}] 8) policy 7 4 = [] := by decide
+
+end Resident
 
 end Replacement.EBPFOS.SafeCalls.B3

@@ -320,10 +320,25 @@ an operator grant and a request for the exact target, type, offset and
 width. `B3.store_frame` preserves every byte outside the writable,
 operator-authorized region regardless of the submitted requests.
 
+`B3.Resident.resolve` derives the grant for one word store from a
+resident type index and the operator's list of structure and member
+names. It takes the first named member at the exact bit offset that is
+not a bitfield. Only then does it check the name pair, object extent
+and integer layout. For example, a pointer at that position prevents
+a later integer at the same offset from supplying the grant.
+
+`resolve_iff` characterizes the selected member and all earlier members
+in layout order. `allows_iff` also requires a writable demand and an exact
+request by the storing subprogram. `named_store` proves that each changed
+byte lies in that member and is writable, even when the operator also
+grants adjacent fields. The proof starts with decoded name pairs and
+resident structures with resolved leaf types. Parsing the boot option
+and decoding type metadata remain separate obligations.
+
 These results assume complete resolution of direct and indirect targets,
 correct binding of contracts and certified bodies, and accurate argument
 facts for every execution of each node. The verifier must establish the
-base offset and scalar identities for each forwarding edge. Layout resolution, pointer
+base offset and scalar identities for each forwarding edge. Pointer
 provenance, alignment and the lifetime of the backing span are premises.
 Calls without a buffer contract receive no buffer guarantee.
 
