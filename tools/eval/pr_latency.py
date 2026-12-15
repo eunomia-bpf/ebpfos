@@ -161,7 +161,7 @@ def reports(runs, baselines, labels):
                      for i, (run, base) in enumerate(pairs, 1))
 
 
-def paired_summary(runs, baselines):
+def paired_summary(runs, baselines, labels=None):
     """Give each pair of boot medians equal weight."""
     for side in (runs, baselines):
         for record in side[1:]:
@@ -173,10 +173,34 @@ def paired_summary(runs, baselines):
     lines = [f'### Paired changes ({len(runs)} pairs)', '',
              '| Benchmark / metric | Median | Minimum | Maximum |',
              '| --- | --- | --- | --- |']
-    for key, title in METRICS.items():
-        changes = [run['medians'][key] / base['medians'][key] - 1
-                   for run, base in zip(runs, baselines, strict=True)]
+
+    def summarize_changes(title, changes):
         lines.append(f'| {title} | {median(changes):+.2%} | {min(changes):+.2%} | {max(changes):+.2%} |')
+
+    pairs = list(zip(baselines, runs, strict=True))
+    for key, title in METRICS.items():
+        summarize_changes(title, [run['medians'][key] / base['medians'][key] - 1
+                                  for base, run in pairs])
+
+    def ratio(record):
+        medians = record['medians']
+        return medians['active'] / medians['ordinary']
+
+    def last_cpu(record):
+        samples = record.get('vcpu0_host_cpus')
+        return samples[-1] if samples else 'unavailable'
+
+    changes = [ratio(run) / ratio(base) - 1 for base, run in pairs]
+    summarize_changes('Active / ordinary getpid ratio', changes)
+    left, right = labels or ('main', 'this PR')
+    lines.extend(['', 'Last host CPU sampled for vCPU 0 during each boot. '
+                  'These samples cannot locate individual rounds.', '',
+                  f'| Pair | {left} CPU | {right} CPU | {left} active / ordinary | '
+                  f'{right} active / ordinary | Ratio change |',
+                  '| --- | --- | --- | --- | --- | --- |'])
+    for i, ((base, run), change) in enumerate(zip(pairs, changes), 1):
+        lines.append(f'| {i} | {last_cpu(base)} | {last_cpu(run)} | '
+                     f'{ratio(base):.5f} | {ratio(run):.5f} | {change:+.2%} |')
     return '\n'.join(lines) + '\n'
 
 
@@ -238,7 +262,7 @@ def main():
         runs = [read_run(path) for path in args.replay]
         report = reports(runs, baselines, args.labels)
         if args.paired_summary:
-            report += '\n' + paired_summary(runs, baselines)
+            report += '\n' + paired_summary(runs, baselines, args.labels)
         print(report, end='')
         return
     image = args.image.resolve(strict=True)

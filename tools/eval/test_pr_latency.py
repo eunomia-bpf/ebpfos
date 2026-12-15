@@ -43,11 +43,14 @@ def test_latency_report():
         bench.summarize(raw.replace('active', 'ordinary'))
 
 
-def write_samples(data, timings):
+def write_samples(data, timings, *, active=None):
     data.mkdir(parents=True)
     samples = ['round,' + ','.join(bench.METRICS)]
-    samples.extend(str(i) + f',{value}' * len(bench.METRICS)
-                   for i, value in enumerate(timings))
+    for i, value in enumerate(timings):
+        row = dict.fromkeys(bench.METRICS, value)
+        if active is not None:
+            row['active'] = active[i]
+        samples.append(','.join(map(str, [i, *row.values()])))
     for key, text in [('cpuinfo', 'model name : cpu'), ('version', 'same release'),
                       ('times.csv', '\n'.join(samples)), ('launch.rc', '0')]:
         (data/(key+'.gz')).write_bytes(gzip.compress(text.encode()))
@@ -215,6 +218,35 @@ def test_paired_summary_copied_export(tmp_path, monkeypatch, capsys, duplicate):
     monkeypatch.setattr(sys, 'argv', args)
     bench.main()
     assert '### Comparison 2' in capsys.readouterr().out
+
+
+def test_paired_getpid_context(tmp_path, monkeypatch, capsys):
+    args = ['pr_latency', '--paired-summary', '--labels', 'before', 'after']
+    # Same slowdown on both paths, then opposite changes in the ratio.
+    pairs = [((70, 63), (120, 108)), ((20, 10), (40, 30)), ((10, 12), (20, 18))]
+    for i, pair in enumerate(pairs):
+        for flag, (ordinary, active) in zip(('--baseline', '--replay'), pair):
+            root = tmp_path/f'{i}{flag}'
+            write_samples(root/'latency', [999, ordinary], active=[999, active])
+            (root/'run.json').write_text(json.dumps(dict(config=dict(rounds=1, warmup=1))))
+            samples = []
+            if i == 0:
+                cpus = [9, 2, 0] if flag == '--baseline' else [2, 9]
+                samples = [dict(vcpu=0, host_cpu=cpu) for cpu in cpus]
+                samples.append(dict(vcpu=1, host_cpu=7))
+            if i < 2:
+                data = json.dumps(samples).encode()
+                (root/'latency-placement.json.gz').write_bytes(gzip.compress(data))
+            args.extend((flag, str(root)))
+
+    monkeypatch.setattr(sys, 'argv', args)
+    bench.main()
+    report = capsys.readouterr().out
+    assert '| Active / ordinary getpid ratio | +0.00% | -25.00% | +50.00% |' in report
+    assert '| Pair | before CPU | after CPU | before active / ordinary | after active / ordinary |' in report
+    assert '| 1 | 0 | 9 | 0.90000 | 0.90000 | +0.00% |' in report
+    assert '| 2 | unavailable | unavailable | 0.50000 | 0.75000 | +50.00% |' in report
+    assert '| 3 | unavailable | unavailable | 1.20000 | 0.90000 | -25.00% |' in report
 
 
 def test_host_cpu_samples(tmp_path):
