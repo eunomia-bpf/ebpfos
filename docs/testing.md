@@ -23,6 +23,13 @@ FileCheck specifications under `tests/compiler/` are pytest items through
 its format adapter; the existing LLVM semantics are retained. To select a
 host case, use `python -m pytest PATH -k NAME`.
 
+The host section tests build the x86 decoder from the kernel source with
+the shared toolchain. Pass `--runtime-tree` to run the object metadata check
+and the compiler cases that require kernel BTF against an existing build.
+They use `build/tools/objtool/objtool` and `build/vmlinux` in that tree.
+Without this option they look under `.build/kernel-x86_64` in the checkout.
+Explicit per-case arguments still take precedence.
+
 Runtime controls select the shared tree with `--runtime-tree`, prepared
 image-link fixtures with `--image-link-inputs`, and existing tier/export
 tools with `--tier-loader` and `--aot-export`. `--source-baseline` selects
@@ -33,10 +40,40 @@ of command arguments, in that precedence order. For example:
 
 ```json
 {
+  "runtime/tests/test_operations_entry_kvm.py": ["--methods-only"],
   "runtime/tests/test_image_source_kvm.py": ["--inputs", "/path/to/prepared", "--target", "seq_putc"],
   "runtime/tests/test_image_canary_kvm.py": ["--inputs", "/path/to/prepared", "--request-inputs", "/path/to/requests", "--request-baseline"]
 }
 ```
+
+With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
+case prepares its own inputs unless supplied explicitly. The
+`test_derived_state_families` case checks inode and socket summaries against
+the guest's BTF and records all nine peer decisions in `families.csv.gz`.
+It runs in guest userspace before publication.
+
+`test_shared_state_contracts` uses the same native build and the existing
+`inputs/workloads/e7/lower.img` ext4 fixture. It creates the shared file
+inside the guest. Before publication it checks lookup and key enumeration
+on each of nine operations maps when empty, populated, deleted and
+repopulated. It then exercises one verified selection rule and twelve
+native methods. It writes the seven check tables under
+`shared-state/run`. The guest kernel must support operations maps.
+
+Both module cases also accept prepared `--inputs`. Supply `--kernel-config`
+with prepared inputs if the matching kernel disables module unloading.
+In that configuration the tests require the unsupported-operation response.
+Otherwise the module must unload successfully.
+
+For `runtime/tests/test_operations_entry_kvm.py`, the `--methods-only`
+case checks lookup, replacement, deletion and reinsertion through the
+operations map API. With the matching `--runtime-tree` and image it builds
+the controller and module from source and writes results under
+`operations-methods/operations`. To reuse prepared inputs, supply `controller`
+and `module/operations_entry_fixture.ko` under `--inputs`. The same
+`--kernel-config` rule applies to those prepared inputs.
+The full transaction case still requires both `bpftool` and `versions.o`
+under `--inputs` and a kernel that supports unloading.
 
 For `runtime/tests/test_examples.py`, set `--inputs`, `--bundle` and
 `--console` in the case configuration. By default, `hello` boots the
@@ -51,6 +88,14 @@ uses the bundled AOT image. To check both default and safe publication,
 pass `--kernel-image` and set `--library` to the matching component library
 in the case configuration. Rebuild the prepared controller when updating
 the test. The second guest writes its results under `safe/`.
+
+The guest check `runtime/tests/test_address_predicates_kvm.py::test_address_predicates`
+needs only the kernel image and guest results directory. It checks two independent
+map lookups under `safe` for all four hit and miss combinations. The objects test
+whether either address is nonzero or both are zero, with separate comparisons,
+a bitwise OR before the zero test, and a mixed pointer and integer case.
+Inspect `address-predicates/run/load.csv.gz` for admission and
+`run-0.csv.gz` through `run-4.csv.gz` in the same directory for return values.
 
 For `runtime/tests/test_cli_kvm.py::test_saved_selection_hello`, supply
 `--bundle` and `--component` in the case configuration. The test rebuilds
@@ -918,8 +963,11 @@ Add `--paired-summary` to the repeated replay above to append the median,
 minimum and maximum percentage change for each metric. Each pair contributes
 one change computed from its two boot medians. For example, changes of +20%
 and −20% give a median change of 0%. Supply at least two pairs. Use each
-boot once, even if multiple directories link to its timing file. Guest
-settings must match across the full set. Within each side, the recorded
+boot once. The summary rejects links to the same timing file and copies
+that record the same original guest export directory. For runs without
+an export receipt, only the timing file identity can be checked. Equal
+measurements from separate boots are valid.
+Guest settings must match across the full set. Within each side, the recorded
 source revisions and kernel version must also agree.
 The individual tables remain available to inspect outliers.
 

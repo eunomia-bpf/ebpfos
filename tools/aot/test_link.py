@@ -7,6 +7,7 @@ import subprocess
 import struct
 import pytest
 
+from tests.toolchain import kernel_build
 from tools.aot.elf import ELF
 from tools.aot.link import identity, link
 from tools.aot.manifest import manifest
@@ -789,8 +790,9 @@ int ordinary(int x) { return x+4; }
                             special='.noinstr.text.special', ordinary='.text.ordinary')
 
 
-def test_objtool_recomputes_imported_sites_after_native_callers_join(tmp_path):
-    tool = Path(__file__).resolve().parents[2]/'.build/kernel-x86_64/tools/objtool/objtool'
+def test_objtool_recomputes_imported_sites_after_native_callers_join(tmp_path, pytestconfig):
+    build = kernel_build(pytestconfig.getoption('--runtime-tree'))
+    tool = build / 'tools/objtool/objtool'
     if not tool.is_file():
         pytest.skip('configured kernel objtool is not built')
     source, native = tmp_path/'native.c', tmp_path/'native.o'
