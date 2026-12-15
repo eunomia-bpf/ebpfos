@@ -36,7 +36,25 @@ def direct_expiry(trace, first, second, samples, worker):
         assert last <= stamp(header) <= stamp(end)
         last = stamp(header)
         assert 'tcp_write_timer+' in block and 'run_timer_softirq+' in block
-    return 'worker' if pid == worker else 'idle' if pid == 0 else 'other'
+    # Native software events remain visible during the temporary global view.
+    lines = trace.splitlines()
+    native = [i for i, line in enumerate(lines) if 'native_body:' in line]
+    if native:
+        left, split, right = map(lines.index, (start, second, end))
+        a, b, c = native
+        assert left < a < b < split < c < right
+        for i in native:
+            assert re.search(rf'-{pid}\s+\[001\]', lines[i])
+            assert 'native_body: (retransmits_timed_out+0x7/' in lines[i]
+            assert stamp(start) <= stamp(lines[i]) <= stamp(end)
+            frames = lines[i + 1:i + 16]
+            assert '<stack trace>' in frames[0]
+            index = frames.index(' => retransmits_timed_out')
+            assert frames[index + 1:index + 5] == [
+                ' => tcp_retransmit_timer', ' => tcp_write_timer',
+                ' => call_timer_fn', ' => run_timer_softirq']
+    task = 'worker' if pid == worker else 'idle' if pid == 0 else 'other'
+    return task, len(native)
 
 
 def replay(directory):
@@ -54,6 +72,9 @@ def replay(directory):
 
     assert read('launch.rc') == '0' and not read('worker.err')
     direct = (directory / 'direct.gz').exists()
+    probed = (directory / 'native_probe.gz').exists()
+    if probed:
+        assert direct and read('native_probe') == 'p:timeout/native_body retransmits_timed_out+7'
     scope = read('direct') if direct else 'cgroup'
     assert scope in ('cgroup', 'global')
     timers, cubic = doc('rate.json'), doc('publish.json')
@@ -123,7 +144,14 @@ def replay(directory):
             continue
         native, = [int(r.split()[0], 16) for r in read(phase + '.syms').splitlines()
                    if r.split()[2] == 'retransmits_timed_out']
-        if phase in ('before', 'after'):
+        control = phase in ('before', 'after')
+        if direct:
+            task, native_count = direct_expiry(trace, first, second, '' if control else samples, worker)
+            if not probed:
+                assert not native_count
+        if control:
+            if probed:
+                assert native_count == 3
             assert f'mem:0x{native + 7:x}:x:' in samples
             continue
         sites = [native + 7, base + 146, local + 29, base + 151]
@@ -153,10 +181,18 @@ def replay(directory):
             context = 'release'
         elif ' => tcp_write_timer' in stack:
             context = 'timer'
+        if probed:
+            if native_count:
+                assert not hits or hits == [0, 0, 0]
+                path = 'native'
+            else:
+                assert 0 not in hits
         row = phase, mode, port, context, path, *(hits.count(i) for i in range(4))
         if direct:
             assert context == 'timer'
-            row += (scope, direct_expiry(trace, first, second, samples, worker))
+            row += (scope, task)
+            if probed:
+                row += (native_count,)
         yield row
 
 
@@ -166,6 +202,8 @@ if __name__ == '__main__':
     header = ['job', 'phase', 'case', 'port', 'context', 'path', 'native', 'call', 'local', 'return']
     if (directory / 'direct.gz').exists():
         header += ['scope', 'interrupted']
+    if (directory / 'native_probe.gz').exists():
+        header.append('native_trace')
     writer.writerow(header)
     for row in replay(directory):
         writer.writerow([int(sys.argv[1]), *row])

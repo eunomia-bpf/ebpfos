@@ -32,6 +32,10 @@ if test -f /direct; then
  read -r scope < /direct
  echo "$scope" > /output/direct
  echo mono > /trace/trace_clock
+ echo 'p:timeout/native_body retransmits_timed_out+7' > /trace/kprobe_events
+ echo stacktrace > /trace/events/timeout/native_body/trigger
+ echo 1 > /trace/events/timeout/native_body/enable
+ $b cat /trace/kprobe_events > /output/native_probe
 fi
 for phase in before live partial after; do
  set -- --scope "$scope"
