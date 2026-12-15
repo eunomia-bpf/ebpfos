@@ -183,6 +183,14 @@ SEC("component/" ENTRY_TARGET) int entry_writer(struct task_struct *p __arg_trus
  *pid = *pid;
  return 0;
 }
+#elif CASE == 40
+/* Even an in-bounds read cannot justify an oversized entry window. */
+struct window { __u64 words[16]; };
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
+SEC("component/ext4_buffer_uptodate") int entry_window(struct window *p __arg_nonnull)
+{
+ return p->words[0] != 0;
+}
 #elif CASE == 7
 /* B3 negative: a shared vmlinux field write without an allowlist row. */
 SEC("kprobe/finish_task_switch") int policy_b3_write(void *ctx)

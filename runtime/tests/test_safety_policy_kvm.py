@@ -177,7 +177,7 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
                 check_loop(name, policy, row, log, component=component)
 
     controls.update({name+'.o': path for name, path in writes.items()})
-    names = [*writes, 'other-owner', 'walked', 'atomic', *WRITER_TARGETS, *LOOPS]
+    names = [*writes, 'other-owner', 'walked', 'atomic', 'oversized', *WRITER_TARGETS, *LOOPS]
     objects = ' '.join(f'/{name}.o' for name in names)
     launch = 'set -e\n'
     for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
@@ -233,16 +233,18 @@ def check_operator_loads(directory, names, *, granted):
         'b3_wrong_field': -13,
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
         'atomic': 0 if granted else -13, 'mutable': 0 if granted else -13,
-        'const': -13, 'different': -13,
+        'const': -13, 'different': -13, 'oversized': -13,
         'other-owner': -13, 'walked': -13,
     }
     check_rows('safe')
     check_rows('livepatch')
     assert 'untrusted_ptr_' in read('safe-walked.verifier')
     assert 'atomic_cmpxchg' in read('safe-atomic.verifier')
-    for name in ('const', 'different'):
+    assert 'safe policy: write through a read-only BTF pointer' in read('safe-const.verifier')
+    for name, reason in [('different', 'does not match resident record base'),
+                         ('oversized', 'exceeds resident record extent')]:
         log = read(f'safe-{name}.verifier')
-        assert 'safe policy: write through a read-only BTF pointer' in log, log[-800:]
+        assert f'safe policy: arg#0 {reason}' in log and 'processed 0 insns' in log, log[-800:]
     denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
         denied.extend(['b3_allowlisted_write', 'atomic', 'mutable'])
@@ -261,7 +263,8 @@ def check_loop(name, policy, row, log, *, component):
 
 def build_write_controls(tmp_path, includes, run):
     files = {}
-    cases = {'other-owner': 20, 'walked': 21, 'atomic': 38, **dict.fromkeys(WRITER_TARGETS, 39)}
+    cases = {'other-owner': 20, 'walked': 21, 'atomic': 38, 'oversized': 40,
+             **dict.fromkeys(WRITER_TARGETS, 39)}
     for name, case in cases.items():
         flags = ['-DENTRY_TARGET=' + json.dumps(WRITER_TARGETS[name])] if case == 39 else []
         obj = tmp_path/f'{name}.o'
