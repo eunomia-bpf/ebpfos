@@ -38,6 +38,13 @@ of command arguments, in that precedence order. For example:
 }
 ```
 
+For `runtime/tests/test_cli_kvm.py::test_installed_cli_cgroup`, supply
+`--inputs` with the directory produced by `prepare` in that file. The default
+uses the bundled AOT image. To check both default and safe publication,
+pass `--kernel-image` and set `--library` to the matching component library
+in the case configuration. Rebuild the prepared controller when updating
+the test. The second guest writes its results under `safe/`.
+
 The guest check `runtime/tests/test_address_predicates_kvm.py::test_address_predicates`
 needs only the kernel image and guest results directory. It checks two independent
 map lookups under `safe` for all four hit and miss combinations. The objects test
@@ -123,6 +130,18 @@ existing kernel image and writes serial output and results under
 rejection, and the upstream may_goto probes. A completed serial result is
 required; a QEMU exit by itself is not a test result. The runner shuts down
 guests that halt without turning off their virtual machine.
+
+The `test_native_jit_export` guest case uses the selected build's
+`inputs/native.bzImage`, export driver, smoke objects and kernel configuration.
+It checks six standard exports, six patchable exports and five symbol exports.
+For each loaded entry program it records the return value before and after
+export on the same descriptor. Socket results must agree with a native build
+of the fixture. The three symbol programs must return zero. The test compares
+the exported objects byte for byte with the standard driver output. It does
+not execute the relocatable objects.
+Pass `--runtime-tree` if the image path does not identify the build directory.
+The separate `test_aot_jit_export` case also needs the prepared relocation
+checks in its `--inputs` directory.
 
 Tests of prepared compiler outputs need their original inputs. Supply one
 JSON mapping from test directory to its argument list using
