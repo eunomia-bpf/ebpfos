@@ -218,9 +218,10 @@ struct record {
     union { struct item *one; struct other *two; };
     union { struct item *three; unsigned long bits; };
 };
-struct item *exchange(struct record *p, struct item *v) {
-    struct item *old = p->left;
-    p->right = v;
+struct box { unsigned long prefix; struct record entries[2]; };
+struct item *exchange(struct box *p, struct item *v) {
+    struct item *old = p->entries[1].left;
+    p->entries[1].right = v;
     return old;
 }
 struct item *mixed(struct record *p, struct item *v) {
@@ -258,7 +259,7 @@ struct item *overlay(struct record *p, struct item *v) {
     # The representation writes already have load-time ranges, even for
     # the mixed unions whose active member cannot be determined.
     assert [(r['function'], r['offset'], r['size']) for r in rows('load')] == [
-        ('exchange', '8', '8'), ('mixed', '16', '8'), ('overlay', '24', '8')]
+        ('exchange', '48', '8'), ('mixed', '16', '8'), ('overlay', '24', '8')]
     assert {r['function'] for r in rows('bounds.unknown.tsv')
             if r['reason'] == 'unresolved_destination_span'} == {'exchange', 'mixed', 'overlay'}
 

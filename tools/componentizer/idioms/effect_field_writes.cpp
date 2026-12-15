@@ -1217,39 +1217,29 @@ struct PointerField {
   unsigned root;
   uint64_t offset;
   std::string name;
+  bool aliases=false;
 };
-// Observations only. A full pointer load or store through an anonymous
-// union has one physical slot if every name denotes the exact same pointer
-// type. This does not identify the active member or prove a live pointee.
-static std::optional<PointerField> pointerAliases(const ebpfos::BTF &image,
-    unsigned root,uint64_t offset,unsigned bytes) {
-  const auto *record=image.type(root);
-  if (!record || !btf_is_struct(record) || bytes!=btf__pointer_size(image.data) ||
-      offset>record->size || bytes>record->size-offset)return {};
-  for (unsigned i=0;i<btf_vlen(record);++i) {
-    const auto &member=btf_members(record)[i];
-    if (member.name_off || btf_member_bitfield_size(record,i) ||
-        btf_member_bit_offset(record,i)!=offset*8)continue;
-    const auto *overlay=image.type(image.strip(member.type));
-    if (!overlay || !btf_is_union(overlay) || overlay->size!=bytes ||
-        btf_vlen(overlay)<2)continue;
-    const auto *arms=btf_members(overlay);
-    const auto *type=image.type(image.strip(arms[0].type));
-    if (!type || !btf_is_ptr(type))continue;
-    std::string names="{";
-    for (unsigned j=0;j<btf_vlen(overlay);++j) {
-      if (!arms[j].name_off || arms[j].type!=arms[0].type ||
-          btf_member_bit_offset(overlay,j) || btf_member_bitfield_size(overlay,j))return {};
-      if (j)names+=",";
-      names+=btf__name_by_offset(image.data,arms[j].name_off);
-    }
-    return PointerField{root,offset,names+"}"};
+// Observations only. Sharing a complete pointer slot does not identify
+// the active member or prove a live pointee.
+static std::string pointerAliases(const ebpfos::BTF &image,unsigned id) {
+  const auto *overlay=image.type(image.strip(id));
+  if (!overlay || !btf_is_union(overlay) || overlay->size!=btf__pointer_size(image.data) ||
+      btf_vlen(overlay)<2)return {};
+  const auto *arms=btf_members(overlay);
+  const auto *type=image.type(image.strip(arms[0].type));
+  if (!type || !btf_is_ptr(type))return {};
+  std::string names="{";
+  for (unsigned j=0;j<btf_vlen(overlay);++j) {
+    if (!arms[j].name_off || arms[j].type!=arms[0].type ||
+        btf_member_bit_offset(overlay,j) || btf_member_bitfield_size(overlay,j))return {};
+    if (j)names+=",";
+    names+=btf__name_by_offset(image.data,arms[j].name_off);
   }
-  return {};
+  return names+"}";
 }
 
 static std::optional<PointerField> storedField(const ebpfos::BTF &image,
-    unsigned id,uint64_t offset,unsigned bytes,std::set<unsigned> &active,bool pointer) {
+    unsigned id,uint64_t offset,unsigned bytes,std::set<unsigned> &active,bool pointer,bool observeAliases=false) {
   id=image.strip(id);
   const auto *type=image.type(id);
   int64_t size=type?btf__resolve_size(image.data,id):-1;
@@ -1263,7 +1253,7 @@ static std::optional<PointerField> storedField(const ebpfos::BTF &image,
     const auto *array=btf_array(type);
     int64_t width=btf__resolve_size(image.data,array->type);
     if (width>0 && offset/width<array->nelems && bytes<=uint64_t(width)-offset%width) {
-      result=storedField(image,array->type,offset%width,bytes,active,pointer);
+      result=storedField(image,array->type,offset%width,bytes,active,pointer,observeAliases);
       // A pointer array at the root has no struct member. Preserve the
       // array's type identity rather than one fact per numbered element.
       if (result && btf_is_ptr(image.type(result->root)))
@@ -1276,7 +1266,14 @@ static std::optional<PointerField> storedField(const ebpfos::BTF &image,
       int64_t width=btf__resolve_size(image.data,member.type);
       if (width<=0 || offset<start || offset-start>=uint64_t(width))continue;
       if (btf_member_bitfield_size(type,i) || bits%8 || bytes>uint64_t(width)-(offset-start))break;
-      result=storedField(image,member.type,offset-start,bytes,active,pointer);
+      if (pointer && observeAliases && !member.name_off && start==offset && width==bytes) {
+        auto names=pointerAliases(image,member.type);
+        if (!names.empty()) {
+          result=PointerField{id,start,names,true};
+          break;
+        }
+      }
+      result=storedField(image,member.type,offset-start,bytes,active,pointer,observeAliases);
       if (result) {
         const auto *child=image.type(result->root);
         if (btf_is_ptr(child) || btf_is_array(child) || (!pointer &&
@@ -1420,16 +1417,13 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             for(auto binding:loadingBindings(load->getPointerOperand(),function,signature,image,true,width.getFixedValue())) {
               if(!binding.root || binding.offset<0)continue;
               std::set<unsigned> path;
-              auto field=storedField(image,binding.root,binding.offset,width.getFixedValue(),path,type->isPointerTy());
-              if(!field && type->isPointerTy()) {
-                field=pointerAliases(image,binding.root,binding.offset,width.getFixedValue());
-                binding.unresolvedStorage=true;
-              }
+              auto field=storedField(image,binding.root,binding.offset,width.getFixedValue(),
+                                     path,type->isPointerTy(),true);
               if(!field || !btf_is_struct(image.type(field->root)) || field->name.empty() ||
                   !emitted.emplace(field->root,field->offset).second)continue;
               fieldReads<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
                   <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t'
-                  <<width.getFixedValue()<<'\t'<<binding.unresolvedStorage<<"\t0\n";
+                  <<width.getFixedValue()<<'\t'<<(binding.unresolvedStorage || field->aliases)<<"\t0\n";
             }
           }
         }
@@ -1634,13 +1628,15 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         if (!fact) {
           // Report the shared coordinate without registering a writer fact.
           // The existing unknown-span and scalar refusals still apply.
-          if (value && value->getType()->isPointerTy())
-            if (auto slot=pointerAliases(image,binding.root,binding.offset,bytes))
-              if (counted.emplace(slot->root,slot->offset).second)
-                pointerWrites<<function.getName()<<'\t'<<site<<'\t'<<slot->root<<'\t'
-                    <<image.name(slot->root)<<'\t'<<slot->name<<'\t'<<slot->offset<<'\t'
-                    <<bytes<<"\tunresolved_union_alias\t"
-                    <<unsigned(conditionalWrite || isa<AtomicCmpXchgInst>(instruction))<<"\t0\n";
+          if (value && value->getType()->isPointerTy()) {
+            std::set<unsigned> path;
+            auto slot=storedField(image,binding.root,binding.offset,bytes,path,true,true);
+            if (slot && slot->aliases && counted.emplace(slot->root,slot->offset).second)
+              pointerWrites<<function.getName()<<'\t'<<site<<'\t'<<slot->root<<'\t'
+                  <<image.name(slot->root)<<'\t'<<slot->name<<'\t'<<slot->offset<<'\t'
+                  <<bytes<<"\tunresolved_union_alias\t"
+                  <<unsigned(conditionalWrite || isa<AtomicCmpXchgInst>(instruction))<<"\t0\n";
+          }
           // A scalar member cannot hold a pointer. Other regions, including
           // partial/overlapping pointer writes, still taint nullability.
           std::set<unsigned> active;

@@ -130,7 +130,8 @@ KVM differential result.
 
 The read and pointer-write reports (`--writer-bounds FILE` with suffixes
 `.reads.tsv` and `.pointers.tsv`) also record whole pointer accesses to
-an anonymous union directly inside a structure. When every named arm
+an anonymous union inside a structure, including records embedded in
+arrays or larger structures. When every named arm
 has the same pointer type ID at offset zero, one slot such as
 `{left,right}` names all alternatives in declaration order. Its offset
 is relative to the containing structure. The read keeps
