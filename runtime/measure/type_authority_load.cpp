@@ -13,23 +13,26 @@ static bpf_object *object;
 static bpf_ebpfos_field_access fields[2];
 static unsigned record_id, first_offset, second_offset;
 static const char *owner;
-static unsigned requests;
+enum field_request { NEITHER = 0, FIRST = 1, SECOND = 2, BOTH = FIRST | SECOND };
+static field_request requests;
 static bool safe;
 static char verifier_log[1 << 20];
 
 static int prepare(bpf_program *, bpf_prog_load_opts *opts, long)
 {
-	ebpfos_named_field_access named[] = {
-		{owner, record_id, first_offset, 4},
-		{owner, record_id, second_offset, 4},
-	};
+	ebpfos_named_field_access named[2];
+	unsigned n = 0;
+	if (requests & FIRST)
+		named[n++] = {owner, record_id, first_offset, 4};
+	if (requests & SECOND)
+		named[n++] = {owner, record_id, second_offset, 4};
 	__u32 count = 0;
 	int error = 0;
 
-	if (requests)
+	if (n)
 		error = ebpfos_bind_field_authority(bpf_object__btf(object),
 			opts->func_info, opts->func_info_cnt, opts->func_info_rec_size,
-			named, requests, fields, 2, &count);
+			named, n, fields, 2, &count);
 	if (error)
 		return error;
 	opts->prog_flags |= BPF_F_EBPFOS_COMPONENT;
@@ -39,12 +42,12 @@ static int prepare(bpf_program *, bpf_prog_load_opts *opts, long)
 }
 
 static void load(const char *name, unsigned test, const char *function,
-		 unsigned request_count)
+		 field_request request)
 {
 	char file[80];
 	std::snprintf(file, sizeof(file), "/case-%u.o", test);
 	owner = function;
-	requests = request_count;
+	requests = request;
 	std::memset(verifier_log, 0, sizeof(verifier_log));
 	object = bpf_object__open_file(file, nullptr);
 	if (libbpf_get_error(object))
@@ -116,25 +119,24 @@ int main(int argc, char **argv)
 		return 2;
 	select_fields(types, "task_struct", "flags", "pid");
 	std::puts("case,loaded,error");
-	// One request covers flags. Two cover flags and pid for the named function.
-	load("original_field", 0, "entry", 1);
-	load("existing_second_field", 1, "entry", 2);
-	load("new_scalar_field", 1, "entry", 1);
-	load("typed_pointer", 2, "entry", 1);
-	load("forged_pointer", 3, "entry", 1);
-	load("partial_pointer", 4, "entry", 1);
-	load("missing_authority", 1, "entry", 0);
-	load("wrong_function", 5, "entry", 2);
-	load("callee_other_field", 5, "writer", 1);
-	load("callee_authority", 5, "writer", 2);
+	load("original_field", 0, "entry", FIRST);
+	load("existing_second_field", 1, "entry", BOTH);
+	load("new_scalar_field", 1, "entry", FIRST);
+	load("typed_pointer", 2, "entry", FIRST);
+	load("forged_pointer", 3, "entry", FIRST);
+	load("partial_pointer", 4, "entry", FIRST);
+	load("missing_authority", 1, "entry", NEITHER);
+	load("wrong_function", 5, "entry", BOTH);
+	load("callee_other_field", 5, "writer", FIRST);
+	load("callee_authority", 5, "writer", BOTH);
 
 	select_fields(types, "tcp_sock", "snd_cwnd", "snd_cwnd_cnt");
-	load("window", 6, "entry", 1);
-	load("counter", 7, "entry", 2);
-	load("both", 8, "entry", 2);
-	load("window_unrequested", 6, "entry", 0);
-	load("counter_unrequested", 7, "entry", 1);
-	load("both_partial", 8, "entry", 1);
+	load("window", 6, "entry", FIRST);
+	load("counter", 7, "entry", SECOND);
+	load("both", 8, "entry", BOTH);
+	load("window_unrequested", 6, "entry", NEITHER);
+	load("counter_unrequested", 7, "entry", FIRST);
+	load("both_partial", 8, "entry", FIRST);
 	btf__free(types);
 	return 0;
 }

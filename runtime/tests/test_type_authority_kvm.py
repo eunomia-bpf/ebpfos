@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def writers(tmp_path_factory, pytestconfig):
     cases = {f'case-{i}': ([f'CASE={i}'],) for i in range(9)}
     return build_contract_objects(tmp_path_factory, pytestconfig, 'type-authority',
-                                  '../measure/type_authority.bpf.c', cases)
+                                  ROOT / 'runtime/measure/type_authority.bpf.c', cases)
 
 
 def test_tcp_field_relocations(writers):
@@ -31,8 +31,9 @@ def test_tcp_field_relocations(writers):
         data = {s.name: s.data for s in obj.sections}
         code = data['struct_ops']
         assert '.struct_ops' in data and '.bpf.native' not in data
-        stores = [i * 8 for i, (op, *_) in enumerate(struct.iter_unpack('<BBhi', code))
-                  if op == 0x63]
+        insns = list(struct.iter_unpack('<BBhi', code))
+        assert all(op != 0x85 for op, *_ in insns)
+        stores = [i * 8 for i, (op, *_) in enumerate(insns) if op == 0x63]
         assert len(stores) == len(fields)
         ext = btf_extensions(data['.BTF.ext'], data['.BTF'])
         members = [(pos, bytes.fromhex(access).decode()) for label, section, records in ext
@@ -50,9 +51,6 @@ def test_type_authority_default(request, tmp_path, writers):
     output = output / 'type-authority'
     output.mkdir(parents=True, exist_ok=True)
     library = libbpf()
-    includes = ['-I' + str(library.parent.parent / 'uapi'),
-                '-I' + str(ROOT / 'kernel/tools/lib'),
-                '-I/usr/include/x86_64-linux-gnu']
     commands = []
 
     def build(arguments):
@@ -62,7 +60,7 @@ def test_type_authority_default(request, tmp_path, writers):
     binder = tmp_path / 'field-authority.o'
     build([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-host-plain.o', '--output', binder])
     loader = tmp_path / 'loader'
-    build(['clang++-18', '-std=c++17', '-O2', '-static', *includes,
+    build(['clang++-18', '-std=c++17', '-O2', '-static',
            toolchain.path('guest-runtime-measure-type_authority_load.o'), binder, library,
            '-lelf', '-lz', '-lzstd', '-o', loader])
     files = {'loader': loader, **writers}
@@ -95,10 +93,10 @@ def check_requests(directory, policy):
         'counter': {'counter'},
         'both': {'window', 'counter', 'both'},
     }
+    tcp_names = ('window', 'counter', 'both', 'window_unrequested', 'counter_unrequested', 'both_partial')
     names = ('original_field', 'existing_second_field', 'new_scalar_field', 'typed_pointer',
              'forged_pointer', 'partial_pointer', 'missing_authority', 'wrong_function',
-             'callee_other_field', 'callee_authority',
-             'window', 'counter', 'both', 'window_unrequested', 'counter_unrequested', 'both_partial')
+             'callee_other_field', 'callee_authority') + tcp_names
     with gzip.open(directory / f'{policy}.csv.gz', 'rt') as stream:
         for name, row in zip(names, csv.DictReader(stream), strict=True):
             assert row['case'] == name, row
@@ -106,7 +104,7 @@ def check_requests(directory, policy):
                 text = log.read()
             detail = (directory.name, policy, row, text[-1000:])
             allowed = policy == 'livepatch' or name in permitted[directory.name]
-            if name in names[-6:]:
+            if name in tcp_names:
                 assert "func 'cong_avoid' arg0 has btf_id " in text, detail
                 assert '=trusted_ptr_tcp_sock(' in text, detail
             if allowed:
