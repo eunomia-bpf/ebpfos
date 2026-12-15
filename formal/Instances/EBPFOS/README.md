@@ -487,7 +487,21 @@ cannot substitute a different scalar for the byte count, shift the base
 or grant write access through a read-only entry. The final demand holds
 on the forwarded view, with spare capacity and extra permissions hidden.
 
-Both results assume the resident list is complete and the slot prototype
+`B3.slotDemand` summarizes all alternatives. Take the largest minimum,
+the smallest maximum and require a writable buffer if any method needs
+one. An empty list or a method with no contract yields no summary.
+Disjoint ranges give a minimum above the maximum, so no concrete length
+can satisfy both. `slot_meets_iff` and `slot_accepts_iff` prove that the
+summary is exact for a concrete count, a caller interval or a relay.
+`checked_slot` derives this common contract from the checked call nodes.
+
+For an ordered interval, `rejected_slot_iff` identifies a call arm
+whose contract is missing or fails at an endpoint. If a method accepts
+at most four bytes, a caller offering four to eight fails at eight even
+if the other methods accept the entire range. The endpoint is a value
+in the caller's stated interval. It need not occur in a particular run.
+
+These results assume the resident list is complete and the slot prototype
 is correct. They exclude unresolved calls and target-specific refinements.
 
 For a certified four-byte access, the body offset must fit the declared
