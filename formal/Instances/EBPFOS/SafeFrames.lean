@@ -681,6 +681,148 @@ theorem published_region {next : Boundary} {old resolve : Nat → Option Nat}
     (region_covers ok path).1 ⟨id, entry, slot, path⟩
   exact ⟨⟨_, moved⟩, resume⟩
 
+/-- A rollback map only needs to invert the indices used by the
+region. Include callees even when they have no local instruction. -/
+def inverseAt (r back : Relocation) (p : Program) (i : Nat) : Bool :=
+  (p.nodes[i]?).any fun n =>
+    decide (back.pc (r.pc i) = i) && decide (back.fn (r.fn n.owner) = n.owner) &&
+      match n.action with
+      | .call target _ => decide (back.fn (r.fn target) = target)
+      | _ => true
+
+variable {back : Relocation}
+
+private theorem inverse_pc (inv : region.all (r.inverseAt back p) = true)
+    {i : Nat} (member : i ∈ region) : back.pc (r.pc i) = i := by
+  have atPC := List.all_eq_true.mp inv i member
+  cases found : p.nodes[i]? with
+  | none => simp [inverseAt, found] at atPC
+  | some n =>
+    simp only [inverseAt, found, Option.any_some, Bool.and_eq_true, decide_eq_true_eq] at atPC
+    exact atPC.1.1
+
+private theorem reverse_at (inv : region.all (r.inverseAt back p) = true)
+    {i : Nat} (member : i ∈ region) (closed : closedAt p region i = true)
+    (ok : r.checkAt p q i = true) :
+    closedAt q (region.map r.pc) (r.pc i) = true ∧ back.checkAt q p (r.pc i) = true := by
+  have here := List.all_eq_true.mp inv i member
+  cases found : p.nodes[i]? with
+  | none => simp [closedAt, found] at closed
+  | some n =>
+    obtain ⟨t, dst, owner, same, target⟩ := instruction ok found
+    simp only [inverseAt, found, Option.any_some, Bool.and_eq_true, decide_eq_true_eq] at here
+    obtain ⟨⟨pc, fn⟩, callee⟩ := here
+    have image : ∀ j ∈ region, r.pc j ∈ region.map r.pc :=
+      fun j hj => List.mem_map.mpr ⟨j, hj, rfl⟩
+    simp only [closedAt, found, Option.any_some] at closed
+    simp only [closedAt, checkAt, dst, pc, found, Option.any_some, owner, fn, same,
+      decide_eq_true_eq, Bool.and_eq_true, true_and]
+    cases act : n.action with
+    | ret => simp [action, checkTarget]
+    | primitive op next =>
+      have step : next ∈ region := by simpa [act] using closed
+      simp [action, checkTarget, image next step, inverse_pc inv step]
+    | branch next =>
+      have subset : ∀ j ∈ next, j ∈ region := by
+        simpa [act, List.all_eq_true] using closed
+      have undo : (next.map r.pc).map back.pc = next := by
+        rw [List.map_map]
+        exact (List.map_congr_left (g := id) fun j hj =>
+          inverse_pc inv (subset j hj)).trans (List.map_id _)
+      have inside : ∀ j ∈ next.map r.pc, j ∈ region.map r.pc := by
+        intro j hj
+        obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hj
+        exact image _ (subset _ hk)
+      simp only [action, checkTarget, undo, List.all_eq_true, decide_eq_true_eq, true_and, and_true]
+      exact inside
+    | call id resume =>
+      have undo : back.fn (r.fn id) = id := by simpa [act] using callee
+      cases lookup : p.functions[id]? with
+      | none => simp [act, checkTarget, lookup] at target
+      | some f =>
+        simp only [act, checkTarget, lookup, Option.any_some, decide_eq_true_eq] at target
+        simp only [act, lookup, Bool.and_eq_true, Option.any_some, decide_eq_true_eq] at closed
+        obtain ⟨saved, dest⟩ := closed
+        cases ext : f.external with
+        | true =>
+          simp [ext] at target
+          simp [action, checkTarget, target, lookup, undo, image _ saved, inverse_pc inv saved, ext]
+        | false =>
+          have entryIn : f.entry ∈ region := by simpa [ext] using dest
+          simp [ext] at target
+          simp [action, checkTarget, target, lookup, undo, image _ saved, inverse_pc inv saved,
+            inverse_pc inv entryIn, ext]
+          exact ⟨⟨_, entryIn, rfl⟩, by rw [← ext]⟩
+
+/-- Closing a region and validating its inverse also covers executions
+that started in the replacement and took a different branch. -/
+theorem reverse_region (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true) :
+    back.checkRegion q p (r.pc entry) (region.map r.pc) = true := by
+  simp only [checkRegion, checkTrace, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at ok ⊢
+  obtain ⟨⟨start, closed⟩, layout, matched⟩ := ok
+  have both : ∀ j ∈ region.map r.pc,
+      closedAt q (region.map r.pc) j = true ∧ back.checkAt q p j = true := by
+    intro j hit
+    obtain ⟨i, member, rfl⟩ := List.mem_map.mp hit
+    exact reverse_at inv member (closed i member) (matched i member)
+  exact ⟨⟨List.mem_map.mpr ⟨entry, start, rfl⟩, fun j h => (both j h).1⟩,
+    layout.symm, fun j h => (both j h).2⟩
+
+/-- Rollback still checks policy and root contracts in the restored
+snapshot. The forward binding and inverse checks provide the reverse
+entry and replay conditions for any pause reached in the replacement. -/
+theorem published_rollback {next : Boundary} {old resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Publication.Root} {root : Publication.Root}
+    {id : Nat}
+    (checked : check p = true) (clean : violations q next = [])
+    (updated : recheck q next p b = [])
+    (roots : checkRoots p b.member old resources required = true)
+    (needed : root ∈ required) (sound : NativeSound native)
+    (bound : r.checkBinding p q old resolve root.slot = true)
+    (slot : binding p old root.slot = some (id, entry))
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (run : ContextTyping.Execution (ContextTyping.Step q native)
+      ⟨r.pc entry, root.before, []⟩ u) :
+    (∃ trace, RootTrace p old root native trace (back.machine u)) ∧
+    (old root.slot).any (fun target => checkResume p b target (back.machine u)) = true := by
+  have start : entry ∈ region := of_decide_eq_true
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).1).1
+  have dest : binding q resolve root.slot = some (r.fn id, r.pc entry) := by
+    simpa [checkBinding, slot] using bound
+  have rootFn : back.fn (r.fn id) = id := by
+    obtain ⟨_, owner, f, hit, lookup, _⟩ := root_start checked roots needed
+    have same : owner = id ∧ f.entry = entry := by simpa [binding, hit, lookup] using slot
+    obtain ⟨rfl, rfl⟩ := same
+    have requiredEntry := List.all_eq_true.mp (Bool.and_eq_true_iff.mp roots).2 root needed
+    have here := List.all_eq_true.mp inv _ start
+    cases found : p.nodes[f.entry]? with
+    | none => simp [inverseAt, found] at here
+    | some n =>
+      simp only [hit, lookup, found, Option.any_some, Bool.and_eq_true,
+        beq_iff_eq] at requiredEntry
+      have ownsEntry : n.owner = owner := requiredEntry.2.2
+      simp only [inverseAt, found, Option.any_some, Bool.and_eq_true,
+        decide_eq_true_eq, ownsEntry] at here
+      exact here.1.2
+  have reverse : back.checkBinding q p resolve old root.slot = true := by
+    simp [checkBinding, dest, slot, rootFn, inverse_pc inv start]
+  exact published_region checked clean updated roots needed sound reverse dest
+    (reverse_region ok inv) run
+
+/-- Two native targets can have identical records. Their distinct
+indices must still be recovered when the call is mapped back. -/
+example :
+    let s : ContextTyping.State := ⟨.task, true, false, [], []⟩
+    let p : Program := ⟨[], [⟨s, s, 0, false, false⟩, ⟨s, s, 0, true, false⟩,
+      ⟨s, s, 0, true, false⟩], [⟨0, s, .call 1 1⟩, ⟨0, s, .ret⟩]⟩
+    let same : Relocation := ⟨id, id⟩
+    let swap : Relocation := ⟨id, fun i => if i = 1 then 2 else i⟩
+    same.checkRegion p p 0 [0, 1] = true ∧
+    [0, 1].all (same.inverseAt swap p) = false ∧
+    swap.checkRegion p p 0 [0, 1] = false := by decide
+
 /-- A valid slot and matching saved call do not establish reachability.
 Moving the entry to the return leaves the original call in a dead block. -/
 private def entryChange (entry : Nat) : Program :=

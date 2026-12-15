@@ -587,6 +587,20 @@ branch can fail the check even if replay of the actual prefix succeeds.
 It establishes no termination bound and still requires the old pause
 to be reachable from the resolved slot.
 
+For rollback, `Relocation.inverseAt` checks that the return map
+recovers each instruction index, its owner and any call target in
+the old region. It includes native targets because they may have no
+body in the region. Indices outside these sets can change freely.
+`reverse_region` proves that the translated region is closed in the
+replacement and passes the replay checks in the opposite direction.
+
+A task can keep running in the replacement and pause on a different
+branch or inside a nested call. Given a path from the replacement
+entry, `published_rollback` derives a path in the restored program
+and validates the translated continuation for the same required
+slot. The restored snapshot must still pass its policy, entry and
+context checks. No prior trace from the old program is needed.
+
 The path witnesses possible execution without repeating native effects
 on the running system. Register values, stack bytes and pointers still
 need a separate transfer argument.
