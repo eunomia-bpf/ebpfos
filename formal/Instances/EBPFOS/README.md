@@ -395,6 +395,20 @@ count at that site. The empty chain covers a direct use. A particular
 caller passing eight bytes cannot justify an eight-byte limit downstream
 if the intermediate function accepts larger counts.
 
+For a resolved operations-table slot, `B3.checkDispatch` compares the
+branch arms with the nonempty target list supplied by the resident
+resolver. `B3.dispatch_iff` proves coverage in both directions. Each arm
+must be an indirect call with the same argument facts and continuation.
+For example, if the caller may supply four to eight bytes, checking a
+second arm only for four bytes could hide a maximum of four in that
+method. The shared interval rules this out.
+
+`B3.reached_method` applies at the branch before a target is chosen.
+For every listed method, it finds an admitted call and proves the
+buffer contract through any finite forwarding chain. The proof assumes
+the resident list is complete and the slot prototype is correct. It
+does not cover unresolved calls or target-specific refinements.
+
 For a certified four-byte access, the body offset must fit the declared
 minimum length. `B3.load_frame` proves readability and unchanged memory.
 A store also requires a writable contract, a trusted owned resident type,

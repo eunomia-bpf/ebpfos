@@ -14,6 +14,7 @@ structure Buffer where
   capacity : Nat
   writable : Bool
   writeType : Option Nat
+  deriving DecidableEq
 
 structure Demand where
   minimum : Nat
@@ -36,6 +37,7 @@ structure Span where
   buffer : Buffer
   lo : Nat
   hi : Nat
+  deriving DecidableEq
 
 def Span.accepts (s : Span) (d : Demand) : Bool :=
   decide (s.lo ≤ s.hi ∧ d.minimum ≤ s.lo ∧ Meets s.buffer s.hi d)
@@ -73,6 +75,7 @@ identity attached to that buffer. Zero denotes a missing identity. -/
 inductive Argument where
   | span (s : Span)
   | relay (sizeId countId : Nat) (offset : Int)
+  deriving DecidableEq
 
 def Argument.accepts (arg : Argument) (source : Option Demand) (d : Demand) : Bool :=
   match arg with
@@ -173,6 +176,64 @@ theorem reached_site {b : Boundary} {m u : Machine}
   obtain ⟨f, fn, allowed, _⟩ := calls_resolve checked safe here run found call
   obtain ⟨final, facts⟩ := site_meets sites found call actual path
   exact ⟨f, final, fn, allowed, facts⟩
+
+/-- A branch represents one indirect call through a resolved method
+slot. Each arm must use the same argument and continuation. -/
+def Arm (p : Program) (b : Boundary) (args : Nat → Option Argument)
+    (arg : Argument) (resume pc target : Nat) : Prop :=
+  b.indirect pc = true ∧ args pc = some arg ∧
+    ∃ n, p.nodes[pc]? = some n ∧ n.action = .call target resume
+
+private def matchesArm (p : Program) (b : Boundary) (args : Nat → Option Argument)
+    (arg : Argument) (resume pc target : Nat) : Bool :=
+  b.indirect pc && decide (args pc = some arg) && (p.nodes[pc]?).any fun n =>
+    match n.action with
+    | .call id next => id == target && next == resume
+    | _ => false
+
+/-- Targets come from the resident slot resolution, independently of
+the component's branch. Order and repeated targets do not matter. -/
+def checkDispatch (p : Program) (b : Boundary) (args : Nat → Option Argument)
+    (arg : Argument) (resume : Nat) (arms targets : List Nat) : Bool :=
+  let hit := matchesArm p b args arg resume
+  !targets.isEmpty && (arms.all fun pc => targets.any (hit pc)) &&
+    targets.all fun id => arms.any fun pc => hit pc id
+
+variable {arms targets : List Nat} {resume : Nat} {b : Boundary}
+
+theorem dispatch_iff {arg : Argument} :
+    checkDispatch p b args arg resume arms targets = true ↔
+      targets ≠ [] ∧
+      (∀ pc ∈ arms, ∃ id ∈ targets, Arm p b args arg resume pc id) ∧
+      ∀ id ∈ targets, ∃ pc ∈ arms, Arm p b args arg resume pc id := by
+  have hit (pc id : Nat) :
+      matchesArm p b args arg resume pc id = true ↔ Arm p b args arg resume pc id := by
+    cases h : p.nodes[pc]? with
+    | none => simp [matchesArm, Arm, h]
+    | some n => cases act : n.action <;> simp [matchesArm, Arm, h, act, and_assoc]
+  simp [checkDispatch, List.all_eq_true, List.any_eq_true, hit, and_assoc]
+
+/-- Reaching the dispatch suffices to check any resident alternative,
+even one not taken in a particular run. Its exact target is admitted
+and the original count interval meets every forwarded demand. -/
+theorem reached_method {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (sites : checkCalls p demand args = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} (found : p.nodes[u.pc]? = some n) (branch : n.action = .branch arms)
+    {s : Span} (slot : checkDispatch p b args (.span s) resume arms targets = true)
+    {target last} (member : target ∈ targets) (path : Relays p args target last) :
+    ∃ pc ∈ arms, Arm p b args (.span s) resume pc target ∧
+      ∃ f final, p.functions[target]? = some f ∧ Target p b pc target f ∧
+        demand last = some final ∧ s.lo ≤ s.hi ∧
+        ∀ len, s.lo ≤ len → len ≤ s.hi → Meets s.buffer len final := by
+  obtain ⟨pc, edge, arm⟩ := (dispatch_iff.mp slot).2.2 target member
+  obtain ⟨node, atPC, call⟩ := arm.2.2
+  have step : ContextTyping.Execution (ContextTyping.Step p native) u
+      ⟨pc, u.state, u.stack⟩ := .cons (.branch found branch edge) (.nil _)
+  exact ⟨pc, edge, arm, reached_site checked safe (execution_located checked safe here run)
+    sites step atPC call arm.2.1 path⟩
 
 structure Field where
   typeId : Nat
@@ -342,6 +403,39 @@ example : chainOK (.relay 5 5 8) reader = false := by decide
 example : chainOK (.relay 5 5 0) {reader with write := true} = false := by decide
 example : chainOK (.relay 5 5 0) {reader with minimum := 4} = false := by decide
 example : chainOK (.relay 5 5 0) {reader with maximum := 8} = false := by decide
+
+/- The same argument can reach either method. Checking the two nodes
+in isolation would allow a smaller count interval on the second arm. -/
+private def methods : Program :=
+  ⟨[], [0, 4, 5].map (fun pc => ⟨task, task, pc, false, false⟩),
+    [⟨0, task, .branch [1, 2]⟩, ⟨0, task, .call 1 3⟩, ⟨0, task, .call 2 3⟩,
+     ⟨0, task, .ret⟩, ⟨1, task, .ret⟩, ⟨2, task, .ret⟩]⟩
+
+private def boundary : Boundary :=
+  ⟨fun _ => some .verified, fun _ => none, fun pc => pc == 1 || pc == 2⟩
+
+private def counts (hi : Nat) : Argument := .span ⟨buffer, 4, hi⟩
+private def methodArgs (hi : Nat) : Nat → Option Argument
+  | 1 => some (counts 8)
+  | 2 => some (counts hi)
+  | _ => none
+
+private def limits (hi : Nat) (id : Nat) : Option Demand :=
+  some {reader with maximum := if id = 2 then hi else 8}
+
+example : check methods = true ∧
+    checkCalls methods (limits 8) (methodArgs 8) = true ∧
+    checkDispatch methods boundary (methodArgs 8) (counts 8) 3 [1, 2] [2, 1] = true ∧
+    checkCalls methods (limits 4) (methodArgs 8) = false ∧
+    checkCalls methods (limits 4) (methodArgs 4) = true ∧
+    checkDispatch methods boundary (methodArgs 4) (counts 8) 3 [1, 2] [1, 2] = false := by decide
+
+example :
+    let test := checkDispatch methods boundary (methodArgs 8) (counts 8)
+    test 3 [1, 1] [1, 2] = false ∧ test 3 [1, 2] [1] = false ∧
+    test 3 [] [] = false ∧ test 4 [1, 2] [1, 2] = false ∧
+    checkDispatch methods {boundary with indirect := fun pc => pc == 1}
+      (methodArgs 8) (counts 8) 3 [1, 2] [1, 2] = false := by decide
 
 private def field : Field := ⟨7, 4, 4⟩
 private def rows := [(1, field)]
