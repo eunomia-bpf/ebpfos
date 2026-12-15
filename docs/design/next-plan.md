@@ -159,6 +159,13 @@ path calls into a `trusted` callee (see issue #2).
    the same failing sites in the same order as a full scan. Each required
    entry slot must keep a verified binding even if all its callers change
    tier. The guarantee covers new executions in a fixed snapshot.
+   To check a scope that requires every callee to have a verified
+   local body, `LocalOnly.boundary` restricts membership to the selected
+   functions and withholds all native grants. Check required roots
+   under the same restriction. With complete target resolution,
+   `LocalOnly.reached` gives the exact verified entry for every reached
+   call. From a checked pause, `LocalOnly.resume` proves the outer
+   return contract without assuming sound native effects.
    For a proposed continuation in the new snapshot, `published_resume`
    checks the current resource state and every saved local call against
    its callee and return position. It preserves the verified call

@@ -711,6 +711,93 @@ theorem published_resume {q : Program} {next : Boundary} {resolve : Nat → Opti
 
 end Publication
 
+namespace LocalOnly
+
+open Publication
+
+/-- Keep the original tiers of the selected bodies. No resident
+permission can substitute for a verified body in this scope. Required
+slots must be checked against this same restricted membership. -/
+def boundary (b : Boundary) (ids : List Nat) : Boundary :=
+  ⟨fun i => if i ∈ ids then b.member i else none, fun _ => none, b.indirect⟩
+
+variable {ids : List Nat}
+  {other : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+
+private theorem target_iff {pc target : Nat} {f : ContextTyping.Function} :
+    Target p (boundary b ids) pc target f ↔
+      f.external = false ∧ target ∈ ids ∧ b.member target = some .verified ∧
+        ∃ entry, p.nodes[f.entry]? = some entry ∧ entry.owner = target := by
+  cases ext : f.external <;> by_cases selected : target ∈ ids <;>
+    simp [Target, boundary, ext, selected]
+
+/-- Even a call that has not taken a step must have an exact local
+entry. In particular a missing native effect cannot hide a blocked call. -/
+theorem reached (checked : check p = true) (clean : violations p (boundary b ids) = [])
+    (here : Located p (boundary b ids) m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} {target resume : Nat} (found : p.nodes[u.pc]? = some n)
+    (call : n.action = .call target resume) :
+    ∃ f, p.functions[target]? = some f ∧ f.external = false ∧ target ∈ ids ∧
+      b.member target = some .verified ∧
+      ∃ entry, p.nodes[f.entry]? = some entry ∧ entry.owner = target := by
+  obtain ⟨f, lookup, permitted, _⟩ :=
+    calls_resolve checked ((clean_iff checked).mp clean) here run found call
+  exact ⟨f, lookup, target_iff.mp permitted⟩
+
+private theorem move (safe : Admitted p (boundary b ids))
+    (here : Located p (boundary b ids) m.pc m.stack)
+    (step : ContextTyping.Step p native m u) : ContextTyping.Step p other m u := by
+  cases step with
+  | primitive found op => exact .primitive found op
+  | branch found act chosen => exact .branch found act chosen
+  | call found act lookup localFn => exact .call found act lookup localFn
+  | ret found act owner => exact .ret found act owner
+  | nativeCall found act lookup ext _ =>
+    have localFn := (target_iff.mp (safe found (here.at_node found).1 act lookup)).1
+    simp [ext] at localFn
+
+/-- Replay the very same steps with an arbitrary native effect relation.
+The intermediate states, including the return stack, are unchanged. -/
+theorem replay (checked : check p = true) (clean : violations p (boundary b ids) = [])
+    (here : Located p (boundary b ids) m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    ContextTyping.Execution (ContextTyping.Step p other) m u := by
+  have safe : Admitted p (boundary b ids) := (clean_iff checked).mp clean
+  induction run with
+  | nil => exact .nil _
+  | cons step _ ih =>
+    exact .cons (move safe here step) (ih (step_located checked safe here step))
+
+/-- Use the checked binding of a required slot at entry or a later
+pause. Every subsequent pause passes the same check. At the outer
+return the declared postcondition holds without a native effect premise. -/
+theorem resume {resolve : Nat → Option Nat} {resources : List Resource}
+    {required : List Root} {r : Root}
+    (checked : check p = true) (clean : violations p (boundary b ids) = [])
+    (roots : checkRoots p (boundary b ids).member resolve resources required = true)
+    (needed : r ∈ required)
+    (start : (resolve r.slot).any (fun id => checkResume p (boundary b ids) id m) = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    (resolve r.slot).any (fun id => checkResume p (boundary b ids) id u) = true ∧
+    Typed p u ∧ ∀ n, p.nodes[u.pc]? = some n → u.stack = [] → n.action = .ret →
+      resolve r.slot = some n.owner ∧ u.state = r.after := by
+  obtain ⟨_, id, f, binding, lookup, _, _, _, post, _⟩ :=
+    root_start (next := boundary b ids) checked roots needed
+  rw [binding, Option.any_some] at start ⊢
+  have safe : Admitted p (boundary b ids) := (clean_iff checked).mp clean
+  have here := ((resume_iff checked).mp start).2.1
+  have localRun := replay (other := fun _ _ _ => False) checked clean here run
+  have sound : NativeSound (fun _ _ _ => False) := fun _ _ _ _ _ h => h.elim
+  have final := resume_preserved checked safe start sound localRun
+  refine ⟨final, ((resume_iff checked).mp final).1, ?_⟩
+  intro n found empty ret
+  have done := (root_suffix (r := r) checked safe lookup post start localRun).2 n found
+  obtain ⟨owner, state⟩ := done.2 empty ret
+  exact ⟨by rw [owner], state sound⟩
+
+end LocalOnly
+
 /- A context-correct call can still cross into a trusted body. Changing only
 the callee tier leaves the source program and its context checks unchanged. -/
 private def task : ContextTyping.State := ⟨.task, true, false, [], []⟩
@@ -821,6 +908,21 @@ example : check externalPair = true ∧
     Publication.violations externalPair (registered true) = [] ∧
     Publication.recheck externalPair (registered true) externalPair (registered false) = [1] ∧
     Publication.violations externalPair (registered false) = [1] := by decide
+
+-- An approved native target still leaves two outstanding local calls.
+-- Switching to a verified body closes both only if the scope includes it.
+example :
+    let scope := LocalOnly.boundary (members .verified) [0, 1]
+    let partialScope := LocalOnly.boundary (members .verified) [0]
+    let missingRoot := LocalOnly.boundary (members .verified) [1]
+    Publication.violations externalPair (registered true) = [] ∧
+    Publication.violations externalPair (LocalOnly.boundary (registered true) [0, 1]) = [0, 1] ∧
+    Publication.violations repeated scope = [] ∧
+    Publication.violations repeated partialScope = [0, 1] ∧
+    Publication.violations repeated (LocalOnly.boundary (members .trusted) [0, 1]) = [0, 1] ∧
+    Publication.violations repeated missingRoot = [] ∧
+    Publication.checkRoots repeated missingRoot.member (slots (some 0)) [] required = false ∧
+    Publication.checkRoots repeated scope.member (slots (some 0)) [] required = true := by decide
 
 /- A missing row, revocation of program permission or a new blocking
 requirement affects both sites. An unrelated row affects neither. -/

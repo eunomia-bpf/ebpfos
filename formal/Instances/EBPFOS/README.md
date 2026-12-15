@@ -729,6 +729,28 @@ blocking call. `NativeEffects.control_without_typing` illustrates why the
 effect premise matters. A native call changes the interrupt flag, so the
 return reaches the right node with the wrong state.
 
+A scope can require a local verified body even for an otherwise
+permitted kernel call. `LocalOnly.boundary` keeps the original tiers
+of selected functions and withholds every resident grant. Use this
+boundary for both the call scan and the required slots. Omitting the
+root can leave no calls to check, but then its slot fails. Omitting
+a callee fails at each call from a selected verified owner. An extra
+verified body can introduce obligations even if it is unreachable.
+
+For a checked program and a clean scan, `LocalOnly.reached` resolves
+each reached call to a selected verified body with the correct entry
+owner. This includes a call that has yet to take a step. Given a
+verified location and matching frames, `LocalOnly.replay` transports
+any finite execution to the same endpoint under any native effect
+relation. In particular the relation can forbid all native steps.
+`LocalOnly.resume` uses that case to preserve typing and the saved
+call chain from a checked pause through the outer return. Use
+`Publication.root_start` to obtain the initial pause at a required slot.
+
+These results assume a complete list of resolved call targets, including
+each indirect alternative. They do not establish termination, compare
+the behavior of two different bodies or measure subsystem coverage.
+
 [`SafeSleep.lean`](SafeSleep.lean) adds the B1 check on the same graph.
 `B1.blocking_iff` proves that a target is marked exactly when a finite call
 path leads to a blocking resident contract, an explicit sleep or a mutex
