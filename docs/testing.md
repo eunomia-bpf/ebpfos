@@ -23,6 +23,13 @@ FileCheck specifications under `tests/compiler/` are pytest items through
 its format adapter; the existing LLVM semantics are retained. To select a
 host case, use `python -m pytest PATH -k NAME`.
 
+The host section tests build the x86 decoder from the kernel source with
+the shared toolchain. Pass `--runtime-tree` to run the object metadata check
+and the compiler cases that require kernel BTF against an existing build.
+They use `build/tools/objtool/objtool` and `build/vmlinux` in that tree.
+Without this option they look under `.build/kernel-x86_64` in the checkout.
+Explicit per-case arguments still take precedence.
+
 Runtime controls select the shared tree with `--runtime-tree`, prepared
 image-link fixtures with `--image-link-inputs`, and existing tier/export
 tools with `--tier-loader` and `--aot-export`. `--source-baseline` selects

@@ -9,14 +9,18 @@ HERE = Path(__file__).resolve().parent
 
 
 @cache
-def compiler_suite(configuration=None):
+def compiler_suite(configuration=None, runtime_tree=None):
     # Configuration and RUN/FileCheck semantics remain the existing LLVM
     # format. Configure lazily: collection itself builds no compiler tools.
     from lit.LitConfig import LitConfig
     from lit.discovery import getTestSuite
+    params = {}
+    if configuration:
+        params['compiler-config'] = str(configuration)
+    if runtime_tree:
+        params['runtime-tree'] = str(Path(runtime_tree).resolve())
     runner = LitConfig('pytest compiler regressions', [], 'note', False, False, [],
-                       False, False, False, 'smart',
-                       {'compiler-config': str(configuration)} if configuration else {})
+                       False, False, False, 'smart', params)
     # Let the installed lit load its config and construct its own TestSuite.
     suite, relative = getTestSuite(str(HERE), runner, {})
     if suite is None or relative:
@@ -27,7 +31,8 @@ def compiler_suite(configuration=None):
 class CompilerCase(pytest.Item):
     def runtest(self):
         from lit.Test import Test, UNSUPPORTED
-        runner, suite = compiler_suite(self.config.getoption('--guest-config'))
+        runner, suite = compiler_suite(self.config.getoption('--guest-config'),
+                                       self.config.getoption('--runtime-tree'))
         case = Test(suite, self.path.relative_to(HERE).parts, suite.config)
         result = suite.config.test_format.execute(case, runner)
         if result.code == UNSUPPORTED:
