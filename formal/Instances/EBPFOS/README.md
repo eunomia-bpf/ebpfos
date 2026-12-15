@@ -316,6 +316,62 @@ demand or carry a shared field grant. Pointer prototype checks, unique
 core type resolution, actual storage lifetime and readable field bounds
 remain independent obligations.
 
+`ReadOnly.AddressTest.check` takes the complete list of uses of one
+converted pointer. The source must use integral 64-bit addresses. Each
+use must compare the full word with zero for equality or inequality.
+`check_iff` proves the converse for nonempty lists and widths at most
+64, considering every possible address. At width `w < 64`, zero and
+the nonzero address `2^w` yield the same word. Wider conversions fall
+outside this characterization.
+
+For two integral addresses, `AddressTest.paired_iff` characterizes
+a single comparison after an ordinary bitwise OR. Both addresses have
+already been evaluated. `split_pair` turns equality with zero into
+two equalities joined by AND, and inequality into two inequalities
+joined by OR. This assumes both conversions feed only the OR and the
+combined word feeds only that comparison. It does not check the use
+graph or justify skipping either evaluation.
+
+`possible_iff` describes the information in the combined result.
+When the OR is nonzero, every value of the left address is possible
+if the right address is unconstrained. When the OR is zero, both
+addresses are zero. With independent evidence that the other address
+is zero on the nonzero branch, `recover_test` supplies the individual
+observation needed by `classify_choice` or `borrow`.
+
+For a checked nullable result, `AddressTest.classify` identifies the
+selected source as scalar zero or a permanent object of the declared
+type. For an argument-relative result, `AddressTest.borrow` uses the
+nonzero branch to recover the readable suffix of the original borrow.
+The comparison must observe the selected result itself. Accurate use
+enumeration, the target representation and complete return alternatives
+are assumptions. The comparison supplies no storage lifetime or extent.
+
+`AddressTest.owners_exact` follows the incoming edges of a pointer
+choice. The discovered owners are exactly those reachable by a finite
+selection, including paths that revisit the same join. Repeated inputs
+and shared subgraphs need no acyclicity assumption. The graph must
+represent every alternative and pass the selected pointer unchanged.
+
+`AddressTest.choice_iff` requires a valid common declaration and at least
+one reachable producer. All possible producers must be verified, with
+a matching declaration or a null-only result. A cycle with no path to
+a producer supplies no evidence. This does not prove termination.
+`AddressTest.classify_choice` applies the comparison to the selected
+return and preserves the verified status of its full provider chain.
+
+`AddressTest.inferChoice` combines verified producer declarations
+without consulting the caller's request. Null-only returns can join a
+typed return. Distinct core types, missing declarations and unverified
+producers cause inference to fail. An all-null choice stays null-only
+even when a caller accepts a nullable pointer.
+
+`infer_exact` proves that a declaration is inferred exactly when every
+producer permits it and at least one supplies it. By `infer_congr`,
+rewriting the joins or changing an unreachable declaration preserves
+inference if the reachable producer set, verification status and decoded
+claims agree. Return bodies and actual storage still need validation.
+
 `ReadOnly.Relative.validate` checks a result declared relative to a pointer
 argument. It requires a single declaration with an in-range argument
 index. Both arms of a branch must return that argument at the declared
@@ -919,6 +975,51 @@ must be an indirect call with the same argument facts and continuation.
 For example, if the caller may supply four to eight bytes, checking a
 second arm only for four bytes could hide a maximum of four in that
 method. The shared interval rules this out.
+
+[`B3.Operations`](Operations.lean) follows one single-entry operations
+map after successful creation. It describes the method fields of
+[lookup and enumeration](https://github.com/eunomia-bpf/ebpfos-linux/blob/eafb0c23d0e9b1e3aafbe8b331458c26d1f99773/kernel/ebpfos/operations.c)
+in a fixed snapshot. A row exposes program IDs, while dispatch uses
+resolved targets. Missing overrides fall back to the native method.
+A row containing only zeros is present. Deletion removes the row.
+A failed edit leaves the preceding state unchanged.
+
+`Attempt.commit_eq` relates a scan of the method fields to one edit.
+The scan reads each native slot, including slots with a zero descriptor
+and all slots on deletion. A nonzero descriptor must resolve in its own
+slot. Success also requires temporary storage and a prepared code set.
+`Attempt.failure` removes any failed attempt from a serialized history
+without changing the final snapshot. In particular, a failed deletion
+preserves the previous row. By `attempt_targets_iff`, a target staged before
+another field failed cannot enter the caller contract through that
+attempt. Allocation, native reads, resolution and code preparation
+outcomes are inputs. The proof does not address resource reclamation.
+
+`lookup_eq` and `next_eq` identify the only visible key. Enumeration
+starts at zero for a present row, stops after zero and restarts on an
+unknown key. `erase_history` shows that updates before deletion do
+not affect later lookup. They can still matter to earlier callers.
+`alternatives_iff` identifies the slot targets across all prefixes,
+and `callers_iff` relates their joint contract to every individual
+dispatch. This assumes serialized operations, a fixed native table
+and accurate resolution. It does not establish concurrent snapshot
+consistency, creation permissions or selection between maps.
+
+A caller can start observing a populated slot after earlier replacements.
+`dispatchTrace` records the binding at that point and after each edit.
+A failed request repeats the current target. Deletion and an unbound
+slot restore the original method. A retired target appears only if it
+becomes visible again. `trace_at` relates each position to replay from
+the starting snapshot.
+
+For a fixed checked program and boundary, `trace_arms_iff` requires a
+matching indirect arm for every observation and an observation for
+every arm. `trace_rejected_iff` locates an incompatible ordered buffer
+span at a specific edit count, even if the method later disappears.
+At a reached branch, `reached_dispatch` excludes a trusted target and
+proves the terminal buffer demand along a forwarding chain. The trace
+records possible observations. It makes no claim about which one a
+concurrent caller would see.
 
 `B3.reached_method` applies at the branch before a target is chosen.
 For every listed method, it finds an admitted call and proves the
