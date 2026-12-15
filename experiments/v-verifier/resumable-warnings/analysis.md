@@ -204,8 +204,8 @@ after adding the next group of available source bodies?
 
 Run 5871 used revision `ed8a6183cb`, image `574c81e469d6`, four virtual
 CPUs and 1024 MiB. One boot attempted 12 PID-scoped publications under
-`safe`. The [configuration](scheduler.json) lists each group and the
-additional bodies already bundled with its inputs. Each row adds to the
+`safe`. The [configuration](scheduler.json) lists the groups of source inputs
+and the expected call refusals with the resident function. Each row adds to the
 previous row for that entry. Counts are direct call relocations, excluding
 the warning function. Multiple calls to one target count separately.
 The [paired rows](scheduler.csv) also list the distinct external targets.
@@ -254,3 +254,39 @@ when the emitted order changes. For example, the idle clock body requested
 location. The object check cannot distinguish a permutation among sites
 with identical locations in the same body. The earlier conversion checks
 the full inline chain.
+
+### What does the resident verifier reject after linking?
+
+The scheduler experiment now reads each additional unit's defined
+functions using the existing census reader. It combines those names
+with the requested inputs before packaging. This includes local bodies
+carried by more than one unit exactly once. It also checks the resulting
+manifest against the entry and the targets actually defined in the
+emitted object. It never adds a member on the basis of a refusal.
+
+Run 5892 on `467c7d91c8` completed all twelve loads on `cf2b92bf6c1c`.
+The report stopped at the first expanded clock case because the earlier
+expectations covered only the two controls. Replaying its logs with the
+expanded expectations and rerunning on `392c17a3ac` in 5897 agreed on
+every field except the job number. All six manifests, twelve objects and
+six request lists were byte-identical across the two runs. Each used one
+boot with four virtual CPUs and 1024 MiB. The [saved rows](scheduler.csv)
+include every reported unverified call with repeated targets preserved.
+
+| Entry | Control | First group | Second group |
+| --- | ---: | ---: | ---: |
+| Clock, rejected calls | 2 | 3 | 1 |
+| Fair, rejected calls | 4 | 7 | 7 |
+
+The external call columns count named relocations. The verifier checks
+the resolved instructions. These counts answer different questions.
+For example, the second clock group has two relocations to
+`preempt_schedule_notrace_thunk`. Its only reported rejection was
+`bpf_ebpfos_x86_rdtsc`, the timestamp operation inside the linked clock
+implementation. The second fair group exposed five trace calls,
+`hrtimer_start_range_ns` and `smp_call_function_single_async`.
+
+All six originals failed with `-EINVAL`. The six conversions carried zero
+native warning bytes and failed with `-EACCES`. None published or ran.
+Each list was empty. No alternate policy was attempted. Linking moved
+the call boundary for both roots. Neither root reached body verification.
