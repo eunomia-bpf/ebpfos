@@ -192,6 +192,29 @@ each byte of the final 64-bit effective address. `fetched_read` uses the
 decoded displacement and load width. `word_borrow` connects aligned
 four-byte reads to the existing field reader.
 
+[`EntryStores.lean`](EntryStores.lean) checks a certified word store
+through the same argument. The [TCP entry rule](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/net/ipv4/bpf_tcp_ca.c#L43-L60)
+can promote a callback's socket argument to `tcp_sock`. A direct entry
+whose prototype supplies only `sock` cannot use a `tcp_sock.snd_cwnd`
+grant to obtain the missing extent. Conversely, a larger extent alone
+supplies no field authority.
+
+`EntryStores.check_iff` requires the buffer's write type to match the
+resolved object, including when two types have the same size. Both
+the operator's field selection and the actual owner's request use
+the offset from the object base. The instruction uses the displacement
+from the argument. `requires_promotion` derives the enclosing type
+when the store crosses the prototype end. For a certified STXW and
+exit, `instruction` gives the exact store event, the resulting word and
+preservation of every byte outside it, even for an interior argument.
+
+This assumes accurate resident layouts and entry bindings, a live
+buffer with independently established write type and permissions, a
+scalar value and the actual subprogram identity. The instruction
+certificate restricts the displacement to a nonnegative signed
+16-bit value. The proof covers the word writer, without establishing
+kernel admission of a complete callback.
+
 For straight-line callbacks, `checkPath` checks the context slot selected
 by the first load, any sequence of signed immediate additions to the
 same register, and the source register of the field load. It rejects

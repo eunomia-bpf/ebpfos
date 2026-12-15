@@ -211,6 +211,10 @@ local-stack layout and full global CALL/RET correspondence remain separate.
 subsystem callback types and signed pointer ranges to the byte bounds
 of loads from the original argument object.
 
+[`EntryStores.lean`](../formal/Instances/EBPFOS/EntryStores.lean) checks
+the same entry bounds for word stores and ties each store to a named
+field grant and the writing subprogram's request.
+
 `formal/Instances/EBPFOS/FrameGlobal.lean` joins the actual captured header to
 the existing `X86Program.Global` and its finite/infinite all-CPU field/TSO/
 migration histories. It derives full relatedness and readiness from initial
