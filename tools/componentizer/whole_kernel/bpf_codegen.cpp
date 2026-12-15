@@ -5,6 +5,7 @@
 #include "../debug_linkage.h"
 #include "llvm/IR/IntrinsicsBPF.h"
 #include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/IRBuilder.h"
 #include <map>
 #include <set>
 #include "native_sequence_inputs.h"
@@ -207,6 +208,31 @@ inline void forEachSourceUse(llvm::Function &function, Visit &&visit) {
   }
 }
 
+// Opt in only for readers whose empty result is zero. Check the same
+// pointer that the entry block dereferences, before its first scalar read.
+static bool guardReader(llvm::Function *fn) {
+  using namespace llvm;
+  if(!fn || fn->isDeclaration() || !fn->onlyReadsMemory() ||
+     !fn->getReturnType()->isIntegerTy())return false;
+  auto &entry=fn->getEntryBlock();
+  for(Instruction &inst:entry) {
+    auto *read=dyn_cast<LoadInst>(&inst);
+    if(!read || !read->isSimple() || !read->getType()->isIntegerTy())continue;
+    auto *field=dyn_cast<LoadInst>(read->getPointerOperand()->stripInBoundsConstantOffsets());
+    if(!field || !field->isSimple() || field->getType()->getPointerAddressSpace() ||
+       !isa<Argument>(field->getPointerOperand()->stripInBoundsConstantOffsets()))continue;
+    auto *present=entry.splitBasicBlock(read,"present");
+    auto *empty=BasicBlock::Create(fn->getContext(),"empty",fn);
+    IRBuilder<>(empty).CreateRet(ConstantInt::get(fn->getReturnType(),0));
+    entry.getTerminator()->eraseFromParent();
+    IRBuilder<> b(&entry);
+    b.SetCurrentDebugLocation(read->getDebugLoc());
+    b.CreateCondBr(b.CreateIsNull(field),empty,present);
+    return true;
+  }
+  return false;
+}
+
 // The unmodified image's facts: each function's field paths that the source
 // dereferences without a prior test. A later guarded use does not establish
 // a check before an earlier dereference of the same pointer.
@@ -392,13 +418,17 @@ int main(int argc,char **argv) {
   return 0;
  }
  StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings,poolNamespace,typeBtf;
- StringRef sourceFactsIn,sourceFactsOut;
+ StringRef sourceFactsIn,sourceFactsOut,zeroReader;
  SmallVector<const char *,8> backendOptions{argv[0]};
  bool stackSizes=false,sourceInvariants=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
   if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
   if(argument=="-stack-size-section"){stackSizes=true;continue;}
+  if(argument.consume_front("--null-read-zero=")){
+   if(argument.empty() || !zeroReader.empty())return InvocationFailure;
+   zeroReader=argument;continue;
+  }
   if(argument=="--source-invariants"){sourceInvariants=true;continue;}
   if(argument.consume_front("--source-invariants-from=")){sourceFactsIn=argument;continue;}
   if(argument.consume_front("--source-invariant-facts=")){sourceFactsOut=argument;continue;}
@@ -416,7 +446,7 @@ int main(int argc,char **argv) {
  }
  if(input.empty() || (outputPath.empty() && sourceFactsOut.empty()) || (cpu!="v3" && cpu!="v4") ||
     (sourceInvariants && !sourceFactsIn.empty())) {
-  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--source-invariants | --source-invariants-from=FACTS.json] [--source-invariant-facts=FACTS.json] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] [--llvm-option=OPTION] INPUT.bc [-o OUTPUT.o]\n";return InvocationFailure;
+  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--null-read-zero=ENTRY] [--source-invariants | --source-invariants-from=FACTS.json] [--source-invariant-facts=FACTS.json] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] [--llvm-option=OPTION] INPUT.bc [-o OUTPUT.o]\n";return InvocationFailure;
  }
  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
  LLVMInitializeBPFAsmPrinter();LLVMInitializeBPFAsmParser();
@@ -487,6 +517,10 @@ int main(int argc,char **argv) {
     !ebpfos::writeSourceInvariantFacts(ebpfos::sourceInvariantFacts(*module),sourceFactsOut))
   return OutputFailure;
  if(outputPath.empty())return 0;
+ if(!zeroReader.empty() && !ebpfos::guardReader(module->getFunction(zeroReader))) {
+  errs()<<"no unconditional pointer-field read in integer reader "<<zeroReader<<'\n';
+  return InputFailure;
+ }
  if(sourceInvariants)ebpfos::describeSourceInvariantDereferences(*module);
  else if(!sourceFactsIn.empty()) {
   auto facts=ebpfos::readSourceInvariantFacts(sourceFactsIn);

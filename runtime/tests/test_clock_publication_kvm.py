@@ -29,8 +29,8 @@ def test_ext4_publication(request, tmp_path):
                  'free_inodes_count', 'itable_unused_count', 'get_group_number',
                  'get_group_no_and_offset', 'orphan_file_empty'):
         cases['ext4_' + name] = {'safe': extent}
-    for name in ('ext4_get_stripe_size', 'ext4_inode_blocks'):
-        cases[name] = {'safe': nullable}
+    cases['ext4_inode_blocks'] = {'safe': nullable}
+    cases['ext4_get_stripe_size'] = {}
     check_readers(request, tmp_path, 'ext4', cases, ('safe',))
 
 
@@ -66,9 +66,11 @@ def check_readers(request, tmp_path, group, cases, policies):
             subprocess.run([tree / 'compiler/koperation-ids', native], stdin=src, stdout=dst,
                            check=True)
         obj = work / 'version.o'
+        # Zero disables striping when the on-disk superblock is absent.
+        guard = ['--null-read-zero=' + name] if name == 'ext4_get_stripe_size' else []
         subprocess.run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
                         '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
-                        '--source-invariants', body, '-o', obj], check=True)
+                        *guard, '--source-invariants', body, '-o', obj], check=True)
         sections = ELF(obj, machine=247).sections
         assert not any(s.data for s in sections if s.name == '.bpf.native')
         code, = (s.data for s in sections if s.name == 'component/' + name)
