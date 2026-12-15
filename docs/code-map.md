@@ -380,7 +380,9 @@ compiler output and real context-switch code remain separate obligations.
 read-only byte results across local calls. It traces returned slices to
 their storage, bounds their lifetime and size at each hop, and connects
 an aligned read to the existing word reader. For forwarded stack results
-it checks the original frame and signed offset at each return.
+it checks the original frame, signed offset and complete argument spills.
+It also checks nullable typed bases and the two physical record words
+independently.
 
 ## Compiler
 

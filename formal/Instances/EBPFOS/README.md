@@ -255,6 +255,15 @@ an admitted call and proves the address is nonzero without wrapping.
 declared range and proves that its instruction preserves memory. The
 result carries no write grant.
 
+`ReadOnly.RecordResult.checkRecord` checks the physical words of a
+native record separately. Each register has its own declared size and
+return sources. `RecordResult.word_origin` proves that every provider
+in a forwarding chain returns that register and the promised bytes fit
+a kernel scalar region. A valid R0 cannot compensate for a missing or
+short R3. A hidden result buffer supplies neither register. This proof
+covers forwarding in the same register. It assumes the physical layout
+and source mapping, and leaves writes to hidden buffers to the caller.
+
 `ReadOnly.Nullable.checkResults` uses the same return sites and source
 chains for null-only and nullable typed results. Every alternative must
 produce a known zero or the base of a permanent object of the declared
@@ -303,10 +312,19 @@ can pass the exit check while leaving too little room for a word load.
 A read still requires alignment, room for the whole view and independent
 evidence that its bytes are readable. Frame sizes and identities, the
 tracking limit, decoded arguments and the actual returned pointer are
-inputs. Register and spill recovery are outside the proof. Two slots with
-identical stack pointers are indistinguishable in this address check.
+inputs. Two slots with identical stack pointers are indistinguishable
+in this address check.
 
-The [exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/905edd0436cbfd1e275dc4e7128d386655f98271/kernel/bpf/verifier.c#L23374)
+For a stack-passed argument, `Stack.recover` uses byte tags and the saved
+pointer at an offset in the outgoing argument area. `Stack.spill_source`
+shows that a recovered pointer used in a successful chain must have all
+eight spill tags and an aligned slot fitting both argument areas. The
+signed result displacement applies to the saved pointer. Locating the
+argument areas, classifying the pointer and tracking spills through
+control flow remain extraction premises.
+
+The [borrowed stack check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L14207),
+the [independent exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L23557)
 and the [result cases](../../../runtime/tests/test_readonly_result_kvm.py)
 are separate implementation evidence. The proof assumes correct pointer
 prototype and tag decoding, complete return origins, resolved calls and

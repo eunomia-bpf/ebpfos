@@ -297,6 +297,96 @@ theorem load_frame {readable : Nat → Prop} {a : Storage} {field : Nat}
   rw [argument]
   exact ⟨step.2.1, FieldReader.access_readable read⟩
 
+namespace RecordResult
+
+/-- Physical result slots for a native record. A hidden result buffer
+does not also supply a register result. -/
+inductive Register where
+  | r0 | r3
+  deriving DecidableEq
+
+inductive Shape where
+  | hidden | single | pair
+  deriving DecidableEq
+
+def present : Shape → Register → Bool
+  | .hidden, _ | .single, .r3 => false
+  | _, _ => true
+
+structure RecordFacts where
+  shape : Nat → Shape
+  storage : Nat → Option Storage
+  sizes : Nat → Register → List Nat
+  sources : Nat → Register → List Source
+
+/-- Keep the physical word fixed through forwarding. Each register has
+its own exit alternatives. Only kernel lifetime suffices for a record. -/
+def column (r : RecordFacts) (reg : Register) : Facts :=
+  ⟨r.storage, fun id => (r.sizes id reg).map fun n => ⟨n, true⟩, fun pc => r.sources pc reg⟩
+
+def checkWord (p : Program) (r : RecordFacts) (reg : Register) : Bool :=
+  checkResults p (column r reg) && p.nodes.all fun n =>
+    match n.action with
+    | .ret => (r.sizes n.owner reg).isEmpty || present (r.shape n.owner) reg
+    | _ => true
+
+def checkRecord (p : Program) (r : RecordFacts) : Bool :=
+  checkWord p r .r0 && checkWord p r .r3
+
+variable {r : RecordFacts} {reg : Register}
+
+private theorem available (ok : checkWord p r reg = true)
+    (result : Returns p (column r reg) owner slot off providers)
+    (claim : summary ((column r reg).claims owner) = some view) :
+    ∀ id ∈ owner :: providers, present (r.shape id) reg = true := by
+  obtain ⟨valid, shapes⟩ := Bool.and_eq_true_iff.mp ok
+  have here {pc : Nat} {n : Node} (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
+      {s} (h : summary ((column r reg).claims n.owner) = some s) :
+      present (r.shape n.owner) reg = true := by
+    have test := List.all_eq_true.mp shapes n (lookup_member atPC)
+    cases sizes : r.sizes n.owner reg with
+    | nil => simp [column, sizes, summary] at h
+    | cons => simpa [ret, sizes] using test
+  induction result generalizing view with
+  | root atPC ret _ => exact List.forall_mem_cons.mpr ⟨here atPC ret claim, by simp⟩
+  | via atPC ret source atCall act _ ih =>
+    obtain ⟨_, _, ⟨_, sub, _⟩, _⟩ := forward_provider valid atPC ret source atCall act claim
+    exact List.forall_mem_cons.mpr ⟨here atPC ret claim, ih sub⟩
+
+/-- Every provider must actually return this register. The promised
+range fits permanent storage even when the other register has a larger
+range or a different origin. -/
+theorem word_origin (ok : checkRecord p r = true)
+    (result : Returns p (column r reg) owner slot off providers)
+    {size : Nat} (claim : r.sizes owner reg = [size]) :
+    (∀ id ∈ owner :: providers, present (r.shape id) reg = true) ∧
+    0 < size ∧ size < 2^29 ∧
+    ∃ a, r.storage slot = some a ∧ a.origin = .kernelScalar ∧
+      off + size ≤ a.size ∧ a.base.toNat + off + size ≤ 2^64 := by
+  have word : checkWord p r reg = true := by
+    cases reg
+    · exact (Bool.and_eq_true_iff.mp ok).1
+    · exact (Bool.and_eq_true_iff.mp ok).2
+  have valid := (Bool.and_eq_true_iff.mp word).1
+  have tag : summary ((column r reg).claims owner) = some ⟨size, true⟩ := by
+    have existsTag {pc : Nat} {n : Node} (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
+        (decl : r.sizes n.owner reg = [size]) :
+        summary ((column r reg).claims n.owner) = some ⟨size, true⟩ := by
+      have hit := List.all_eq_true.mp valid (n, pc) (List.mem_zipIdx_iff_getElem?.mpr atPC)
+      by_cases h : 0 < size ∧ size < 2^29
+      · simp [column, decl, summary, h]
+      · simp [column, decl, summary, ret, h] at hit
+    cases result with
+    | root atPC ret _ | via atPC ret _ _ _ _ => exact existsTag atPC ret claim
+  obtain ⟨a, backing, storage, span, fit⟩ := origin valid result tag
+  obtain ⟨_, bound, bytes, stable⟩ := span_facts span
+  have within : off + size ≤ a.size := bytes ▸ fit.1
+  have limits := (summary_size tag).2
+  exact ⟨available word result tag, limits.1, limits.2, a, storage,
+    stable (fit.2 rfl), within, by omega⟩
+
+end RecordResult
+
 namespace Nullable
 
 /-- A core type index is resolved against the resident table. Only
@@ -625,6 +715,41 @@ theorem path_iff :
       exact ⟨⟨⟨size, found, low, high⟩, matchFirst⟩,
         ⟨size, by rwa [List.getElem?_append_left bound], low, high⟩, more⟩
 
+/-- The caller supplies byte tags and the saved pointer for each
+outgoing slot. Offsets start at the argument area, not the frame top. -/
+structure Area where
+  outgoing : Nat
+  incoming : Nat
+  spilled : Nat → Bool
+  saved : Nat → Option Pointer
+
+def recover (area : Area) (pos : Nat) : Option Pointer :=
+  if pos % 8 = 0 ∧ pos + 8 ≤ min area.outgoing area.incoming ∧
+      (List.range 8).all (fun i => area.spilled (pos + i)) = true
+  then area.saved pos else none
+
+/-- A stack-passed input used anywhere along the return chain has
+a complete pointer spill covering both argument areas. The signed
+adjustment applies to the saved pointer, not the argument slot. -/
+theorem spill_source (ok : checkPath limit sizes actual (first :: rest) = true)
+    {call : Call} (member : call ∈ first :: rest) {area : Area} {pos : Nat}
+    (slot : call.slots[call.index]? = some (recover area pos)) :
+    pos % 8 = 0 ∧ pos + 8 ≤ area.outgoing ∧ pos + 8 ≤ area.incoming ∧
+    (∀ i, i < 8 → area.spilled (pos + i) = true) ∧
+    ∃ off, area.saved pos = some ⟨actual.frame, off⟩ ∧
+      off + call.delta = actual.offset := by
+  obtain ⟨off, found, _, _, delta⟩ := (path_iff.mp ok).2 call member
+  have ptr := Option.some.inj (slot.symm.trans found)
+  unfold recover at ptr
+  split at ptr
+  · rename_i h
+    obtain ⟨aligned, fits, tags⟩ := h
+    have outgoing := Nat.le_trans fits (Nat.min_le_left _ _)
+    have incoming := Nat.le_trans fits (Nat.min_le_right _ _)
+    exact ⟨aligned, outgoing, incoming,
+      fun i small => List.all_eq_true.mp tags i (List.mem_range.mpr small), off, ptr, delta⟩
+  · contradiction
+
 /-- An exit places the first byte inside the frame. A subsequent load needs its entire
 view inside the original allocation and independent evidence that the
 bytes are readable. The allocation base is its lowest byte address. -/
@@ -666,6 +791,20 @@ example : checkPath 512 [16] ⟨0, -8⟩ [outer, inner] = true ∧
     checkPath 512 [16] ⟨0, -8⟩ [outer, {inner with slots := [some ⟨1, -12⟩]}] =
       false := by decide
 
+private def outgoing : Area :=
+  ⟨16, 16, fun _ => true, fun pos => if pos = 8 then some ⟨0, -4⟩ else none⟩
+
+private def seventh (area : Area) : Call :=
+  {outer with slots := List.replicate 6 none ++ [recover area 8]}
+
+example : checkPath 512 [16] ⟨0, -8⟩ [seventh outgoing, inner] = true ∧
+    checkPath 512 [16] ⟨0, -8⟩
+      [seventh {outgoing with spilled := fun i => i != 15}, inner] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩
+      [seventh {outgoing with incoming := 15}, inner] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩
+      [seventh {outgoing with outgoing := 15}, inner] = false := by decide
+
 /- A wrapper's local survives the inner return only. A matching offset
 in another live frame cannot discharge the outer obligation. -/
 private def localResult : Call := ⟨[some ⟨1, -8⟩], 0, 0, 16⟩
@@ -700,6 +839,21 @@ private def fixture (kind : Origin) (outer : List Span) (extra : List Source := 
    fun pc => if pc = 1 then [.via 0 4] else .root 0 4 :: extra⟩
 
 private def array : Origin := .array true true true
+private def record (shape : RecordResult.Shape) (second : List Source) : RecordResult.RecordFacts :=
+  ⟨fun id => if id = 0 then .pair else shape,
+   fun i => if i = 0 then some ⟨4096, 12, .kernelScalar⟩ else some ⟨8192, 12, array⟩,
+   fun id reg => if reg = .r0 then [8] else if id = 0 then [4] else [8],
+   fun pc reg => if reg = .r0 then [.root 0 0] else if pc = 1 then [.via 0 4] else second⟩
+
+/- The same valid R0 cannot supply a missing, short or program-backed R3.
+The nested provider must return two words to forward the second. -/
+example : RecordResult.checkRecord program (record .pair [.root 0 4]) = true ∧
+    RecordResult.checkRecord program (record .pair []) = false ∧
+    RecordResult.checkRecord program (record .pair [.root 0 5]) = false ∧
+    RecordResult.checkRecord program (record .pair [.root 0 4, .root 1 4]) = false ∧
+    RecordResult.checkRecord program (record .single [.root 0 4]) = false ∧
+    RecordResult.checkRecord program (record .hidden [.root 0 4]) = false := by decide
+
 private def word : List Span := [⟨4, false⟩]
 
 example : check program = true ∧ checkResults program (fixture array word) = true := by decide
