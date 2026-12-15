@@ -8,6 +8,37 @@ import re
 import sys
 
 
+def direct_expiry(trace, first, second, samples, worker):
+    """Match the second retransmission and every sample to one timer callback."""
+    def stamp(line):
+        return float(re.search(r'(\d+\.\d+):', line)[1])
+
+    before, after = trace.split(second)
+    start = next(line for line in reversed(before.splitlines())
+                 if '[001]' in line and 'timer_expire_entry:' in line)
+    timer = re.search(r'timer=(\w+) function=tcp_write_timer ', start)[1]
+    end = next(line for line in after.splitlines() if f'timer_expire_exit: timer={timer}' in line)
+    assert f'timer_expire_exit: timer={timer}' not in before.split(start)[1]
+    pid = int(re.search(r'-(\d+)\s+\[001\]', second)[1])
+    assert all(re.search(rf'-{pid}\s+\[001\]', line) for line in (start, end))
+    previous, gap = before.split(start)[0].split(first)
+    first_start = next(line for line in reversed(previous.splitlines())
+                       if '[001]' in line and 'timer_expire_entry:' in line)
+    assert f'timer={timer} function=tcp_write_timer ' in first_start
+    assert f'timer_expire_exit: timer={timer}' not in previous.split(first_start)[1]
+    assert gap.index(f'timer_start: timer={timer} ') < gap.index(f'timer_expire_exit: timer={timer}')
+    assert gap.index(f'timer_expire_exit: timer={timer}') < gap.index('stage second ')
+    assert stamp(start) <= stamp(second) <= stamp(end)
+    last = stamp(start)
+    for block in samples.split('\n\n') if samples else []:
+        header = block.splitlines()[0]
+        assert re.search(rf'\s{pid} \[001\]', header)
+        assert last <= stamp(header) <= stamp(end)
+        last = stamp(header)
+        assert 'tcp_write_timer+' in block and 'run_timer_softirq+' in block
+    return 'worker' if pid == worker else 'idle' if pid == 0 else 'other'
+
+
 def replay(directory):
     def read(name):
         return gzip.open(directory / (name + '.gz'), 'rt').read().strip()
@@ -22,11 +53,15 @@ def replay(directory):
         return sorted(items, key=lambda p: p['id'])
 
     assert read('launch.rc') == '0' and not read('worker.err')
+    direct = (directory / 'direct.gz').exists()
+    scope = read('direct') if direct else 'cgroup'
+    assert scope in ('cgroup', 'global')
     timers, cubic = doc('rate.json'), doc('publish.json')
     for pub, config in [(timers, 'rate'), (cubic, 'readers')]:
         spec = json.loads(Path(__file__).with_name(config + '.json').read_text())
         assert pub['component'] == spec['id'] and pub['policy'] == 'safe'
-        assert pub['scope'] == 'cgroup' and pub['cgroup'] == '/sys/fs/cgroup/inside'
+        assert pub['scope'] == scope
+        assert pub['cgroup'] == ('/sys/fs/cgroup/inside' if scope == 'cgroup' else None)
         assert pub['tier'] == 'verified'
         assert pub['entry_tiers'] == dict.fromkeys(spec['entry_points'], 'verified')
     assert timers['id'] != cubic['id']
@@ -52,6 +87,10 @@ def replay(directory):
     worker = int(read('target'))
     cases = read('worker.log').split('case=')[1:]
     phases = ['before'] + ['live'] * 17 + ['partial'] * 5 + ['after']
+    if direct:
+        modes = ['ciiisb', 'cooosb', 'cooisb', 'ciiosb', 'ciiiss']
+        assert [case.splitlines()[0] for case in cases] == ['aiiisb'] + modes * 2 + ['aiiisb']
+        phases = ['before'] + ['live'] * 5 + ['partial'] * 5 + ['after']
     seen = set()
     for phase, case in zip(phases, cases, strict=True):
         mode, *events = case.splitlines()
@@ -100,8 +139,9 @@ def replay(directory):
             hits.append(sites.index(ip))
         path = 'unobserved'
         if hits == [1, 2, 3]:
-            assert all(re.search(rf'^work\s+{worker} \[001\]', b)
-                       for b in samples.split('\n\n'))
+            if not direct:
+                assert all(re.search(rf'^work\s+{worker} \[001\]', b)
+                           for b in samples.split('\n\n'))
             path = 'compiled'
         elif hits and set(hits) == {0}:
             path = 'native'
@@ -113,11 +153,19 @@ def replay(directory):
             context = 'release'
         elif ' => tcp_write_timer' in stack:
             context = 'timer'
-        yield phase, mode, port, context, path, *(hits.count(i) for i in range(4))
+        row = phase, mode, port, context, path, *(hits.count(i) for i in range(4))
+        if direct:
+            assert context == 'timer'
+            row += (scope, direct_expiry(trace, first, second, samples, worker))
+        yield row
 
 
 if __name__ == '__main__':
     writer = csv.writer(sys.stdout, lineterminator='\n')
-    writer.writerow(['job', 'phase', 'case', 'port', 'context', 'path', 'native', 'call', 'local', 'return'])
-    for row in replay(Path(sys.argv[2]) / 'guest'):
+    directory = Path(sys.argv[2]) / 'guest'
+    header = ['job', 'phase', 'case', 'port', 'context', 'path', 'native', 'call', 'local', 'return']
+    if (directory / 'direct.gz').exists():
+        header += ['scope', 'interrupted']
+    writer.writerow(header)
+    for row in replay(directory):
         writer.writerow([int(sys.argv[1]), *row])

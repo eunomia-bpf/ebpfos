@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Exercise the timeout computation and its callers on one loopback connection."""
+import argparse
 import gzip
 import json
 from pathlib import Path
 import subprocess
-import sys
 
 from runtime.tests.fixtures.safety_policy import component_files
 from tools.aot.elf import ELF
@@ -14,7 +14,7 @@ from tools.kvm_guest import guest
 HERE = Path(__file__).resolve().parent
 
 
-def run(tree, timers, cubic, perf, slang, out):
+def run(tree, timers, cubic, perf, slang, out, direct):
     out.mkdir()
     files = component_files(out)
     for name in ('work', 'info'):
@@ -47,6 +47,9 @@ def run(tree, timers, cubic, perf, slang, out):
     files.update(runtime_dependencies({'perf': perf}, ()))
     files.update({'perf': perf, 'lib/x86_64-linux-gnu/libslang.so.2': slang,
                   'exercise': HERE / 'exercise.sh'})
+    if direct:
+        (out / 'direct').write_text(direct + '\n')
+        files['direct'] = out / 'direct'
     (out / 'inputs.json').write_text(json.dumps({k: str(v) for k, v in files.items()}, indent=2))
     guest(out / 'staging', out, tree / 'inputs/native.bzImage', files,
           (HERE / 'launch.sh').read_text(), 'guest', memory_mib=1024,
@@ -55,4 +58,9 @@ def run(tree, timers, cubic, perf, slang, out):
 
 
 if __name__ == '__main__':
-    run(*(Path(arg).resolve() for arg in sys.argv[1:]))
+    parser = argparse.ArgumentParser()
+    for arg in ('tree', 'timers', 'cubic', 'perf', 'slang', 'out'):
+        parser.add_argument(arg, type=lambda path: Path(path).resolve())
+    parser.add_argument('--direct', choices=('global', 'cgroup'),
+                        help='observe direct timer expiry with the selected publication scope')
+    run(**vars(parser.parse_args()))

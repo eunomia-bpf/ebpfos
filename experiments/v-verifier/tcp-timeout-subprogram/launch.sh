@@ -27,12 +27,20 @@ ebpfos() { /usr/bin/python3.12 -c "from runtime.cli import main; raise SystemExi
 target=$!
 echo "$target" >/output/target
 while ! test -p /done; do kill -0 "$target"; $b sleep 0.02; done
+scope=cgroup
+if test -f /direct; then
+ read -r scope < /direct
+ echo "$scope" > /output/direct
+ echo mono > /trace/trace_clock
+fi
 for phase in before live partial after; do
+ set -- --scope "$scope"
+ if [ "$scope" = cgroup ]; then set -- "$@" --cgroup /sys/fs/cgroup/inside; fi
  case "$phase" in
-  live) $b sleep 1; ebpfos publish /rate --policy safe --library /libcomponent.so --scope cgroup --cgroup /sys/fs/cgroup/inside >/output/rate.json 2>/output/rate.err
+  live) $b sleep 1; ebpfos publish /rate --policy safe --library /libcomponent.so "$@" >/output/rate.json 2>/output/rate.err
   /info retransmits_tim >/output/timer.bin 2>/output/timer.info
   /info tcp_rate_skb_se >/output/writer.bin 2>/output/writer.info
-  ebpfos publish /readers --policy safe --library /libcomponent.so --scope cgroup --cgroup /sys/fs/cgroup/inside >/output/publish.json 2>/output/publish.err ;;
+  ebpfos publish /readers --policy safe --library /libcomponent.so "$@" >/output/publish.json 2>/output/publish.err ;;
   partial) ebpfos rollback >/output/rollback.json
   /info retransmits_tim > /output/partial.bin 2> /output/partial.info
   $b cmp /output/timer.bin /output/partial.bin ;;
@@ -44,9 +52,18 @@ for phase in before live partial after; do
  fi
  ebpfos list > "/output/$phase.list"
  $b grep -E '(cubictcp_init|cubictcp_state|tcp_init_congestion_control|tcp_set_ca_state|tcp_enter_loss|retransmits_tim|tcp_rate_skb_sent)' /proc/kallsyms > "/output/$phase.syms"
- cases="aiiipp"
- if [ "$phase" = live ]; then cases="aiiipp1 biiipp1 aooopp aooipp aiiopp aiiipp2 biiipp2 aiiiss aiiipp3 biiipp3 ciiipp1 cooopp cooipp ciiopp ciiiss ciiipp2 ciiipp3"; fi
- if [ "$phase" = partial ]; then cases="ciiipp1 cooopp cooipp ciiopp ciiipp2"; fi
+ if test -f /direct; then
+  case "$phase" in
+   live|partial) cases="ciiisb cooosb cooisb ciiosb ciiiss" ;;
+   *) cases="aiiisb" ;;
+  esac
+ else
+  case "$phase" in
+   live) cases="aiiipp1 biiipp1 aooopp aooipp aiiopp aiiipp2 biiipp2 aiiiss aiiipp3 biiipp3 ciiipp1 cooopp cooipp ciiopp ciiiss ciiipp2 ciiipp3" ;;
+   partial) cases="ciiipp1 cooopp cooipp ciiopp ciiipp2" ;;
+   *) cases="aiiipp" ;;
+  esac
+ fi
  for task in $cases; do
   rn=$($b awk '$3=="retransmits_timed_out" {print $1}' "/output/$phase.syms")
   cn=$($b awk '$3=="tcp_rate_skb_sent" {print $1}' "/output/$phase.syms")
@@ -79,6 +96,7 @@ for phase in before live partial after; do
    set -- -e "mem:0x$rn:x" -e "mem:0x$cn:x" -e "mem:0x$rj:x"  -e "mem:0x$cj:x"
   fi
   echo "$rn $cn $rj $cj" > "/output/$phase-$task.sites"
+  if test -f /direct; then set -- -k mono "$@"; fi
   set -- "$@" -- $b timeout 16 $b sh /exercise "$task"
   f=/output/$phase-$task
   echo > /trace/trace

@@ -72,8 +72,6 @@ static void move_to(const char *name, const char *step)
 	printf("%s=%s pid=%d\n", step, name, getpid());
 }
 
-
-
 static void transfer(const char *mode)
 {
 	struct sockaddr_in addr = { .sin_family = AF_INET, .sin_addr.s_addr = htonl(INADDR_LOOPBACK) };
@@ -118,8 +116,15 @@ static void transfer(const char *mode)
 		    moved.tcpi_unacked != 1)
 			errx(1, "wrong timer phase");
 		printf("pending=%u retrans_at_move=%u\n", moved.tcpi_unacked, moved.tcpi_total_retrans);
-		if (mode[phase+4] == 'p')
+		if (mode[phase+4] == 'p') {
 			peek(sender, !phase);
+		} else if (mode[phase+4] == 'b') {
+			/* Stay runnable without holding the socket during expiry. */
+			long long end = now() + 355000000;
+
+			while (now() < end)
+				;
+		}
 		while (sample(sender).tcpi_total_retrans == phase)
 			usleep(1000);
 	}
