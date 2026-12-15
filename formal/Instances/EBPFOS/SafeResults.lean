@@ -1120,6 +1120,151 @@ theorem classify_choice {v : Nullable.Value} {bit : Bool}
     · contradiction
     · exact ⟨id, base, ty, actual, pos⟩
 
+namespace OrderingGuard
+
+/-- Compare two runtime pointers directly. The identifiers denote
+evaluated values, so another load has a separate identifier. -/
+inductive Predicate where
+  | ult | ule | ugt | uge | slt | sle | sgt | sge
+
+structure Edge where
+  op : Predicate
+  left : Nat
+  right : Nat
+  taken : Bool
+
+def compare (x y : BitVec 64) : Predicate → Bool
+  | .ult => decide (x.toNat < y.toNat)
+  | .ule => decide (x.toNat ≤ y.toNat)
+  | .ugt => decide (x.toNat > y.toNat)
+  | .uge => decide (x.toNat ≥ y.toNat)
+  | .slt => decide (x.toInt < y.toInt)
+  | .sle => decide (x.toInt ≤ y.toInt)
+  | .sgt => decide (x.toInt > y.toInt)
+  | .sge => decide (x.toInt ≥ y.toInt)
+
+def Follows (e : Edge) (values : Nat → BitVec 64) : Prop :=
+  compare (values e.left) (values e.right) e.op = e.taken
+
+/-- A false non-strict comparison puts the operands in strict order. -/
+def larger (e : Edge) (id : Nat) : Bool :=
+  match e.op, e.taken with
+  | .ult, true | .uge, false => id == e.right
+  | .ugt, true | .ule, false => id == e.left
+  | _, _ => false
+
+theorem nonzero {e : Edge} {id : Nat} {values : Nat → BitVec 64}
+    (ok : larger e id = true) (path : Follows e values) : values id ≠ 0 := by
+  obtain ⟨op, left, right, taken⟩ := e
+  cases op <;> cases taken <;> simp [larger] at ok <;>
+    subst id <;> intro zero <;> simp [Follows, compare, zero] at path
+
+/-- For distinct operand identifiers this is all the nonzero information
+in the edge alone. The operands can still have equal addresses. Signed
+comparisons admit zero even as the strictly larger address. -/
+theorem larger_iff (e : Edge) (id : Nat) (distinct : e.left ≠ e.right) :
+    larger e id = true ↔ ∀ values, Follows e values → values id ≠ 0 := by
+  refine ⟨fun ok _ path => nonzero ok path, ?_⟩
+  intro always
+  obtain ⟨op, left, right, taken⟩ := e
+  change left ≠ right at distinct
+  have probe (x y : BitVec 64) (edge : compare x y op = taken) :
+      (if id = left then x else if id = right then y else 0) ≠ 0 :=
+    always (fun i => if i = left then x else if i = right then y else 0)
+      (by simpa [Follows, Ne.symm distinct] using edge)
+  by_cases l : id = left
+  · subst id
+    simp only [if_pos rfl] at probe
+    cases op <;> cases taken <;>
+      first | exact beq_iff_eq.mpr rfl
+            | exact False.elim (probe 0 0 (by decide) rfl)
+            | exact False.elim (probe 0 1 (by decide) rfl)
+            | exact False.elim (probe 0 (-1) (by decide) rfl)
+  · simp only [if_neg l] at probe
+    by_cases r : id = right
+    · subst id
+      simp only [if_pos rfl] at probe
+      cases op <;> cases taken <;>
+        first | exact beq_iff_eq.mpr rfl
+              | exact False.elim (probe 0 0 (by decide) rfl)
+              | exact False.elim (probe 1 0 (by decide) rfl)
+              | exact False.elim (probe (-1) 0 (by decide) rfl)
+    · simp only [if_neg r] at probe
+      cases op <;> cases taken <;>
+        first | exact False.elim (probe 0 0 (by decide) rfl)
+              | exact False.elim (probe 0 1 (by decide) rfl)
+              | exact False.elim (probe 1 0 (by decide) rfl)
+
+/-- Eligibility requires a nonconstant integral pointer in the default
+address space. It must be established separately for both operands. -/
+def checkEdge (eligible : Nat → Bool) (e : Edge) (id : Nat) : Bool :=
+  eligible e.left && eligible e.right && larger e id
+
+variable {eligible : Nat → Bool} {e : Edge} {id : Nat} {values : Nat → BitVec 64}
+
+/-- The strict edge supplies the same observation as testing the
+selected value against zero. It gives no information about its extent. -/
+theorem test (ok : checkEdge eligible e id = true) (path : Follows e values) :
+    observe (values id) (Use.compare (width := 64) false 0) = some true := by
+  have ne := nonzero (Bool.and_eq_true_iff.mp ok).2 path
+  rw [observes (integral := true) (uses := [.compare false 0]) (by decide)
+    (List.mem_singleton_self _), if_neg ne]
+  rfl
+
+/-- Each alternative pairs the comparison edge with the value selected
+on that edge. The caller supplies all feasible alternatives. -/
+def checkArms (eligible : Nat → Bool) (arms : List (Edge × Nat)) : Bool :=
+  !arms.isEmpty && arms.all fun arm => checkEdge eligible arm.1 arm.2
+
+/-- Independent paths may select different operands. One alternative
+that still permits zero prevents a common nonzero conclusion. -/
+theorem arms_iff (arms : List (Edge × Nat))
+    (distinct : ∀ arm ∈ arms, arm.1.left ≠ arm.1.right) :
+    checkArms eligible arms = true ↔ arms ≠ [] ∧
+      ∀ arm ∈ arms, eligible arm.1.left = true ∧ eligible arm.1.right = true ∧
+        ∀ env, Follows arm.1 env → env arm.2 ≠ 0 := by
+  simp only [checkArms, Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true, checkEdge]
+  apply and_congr (by simp)
+  apply forall_congr'
+  intro arm
+  apply forall_congr'
+  intro mem
+  rw [larger_iff _ _ (distinct arm mem), and_assoc]
+
+/-- Bind the observation to the very value selected on this path.
+All return sources still need a common checked declaration. -/
+theorem selected_result {arms : List (Edge × Nat)} {v : Nullable.Value}
+    (ok : checkArms eligible arms = true) (arm : (e, id) ∈ arms)
+    (path : Follows e values) (same : values id = v.address)
+    (common : checkChoice graph root b inputs c = true)
+    (selected : Selects graph root owner)
+    (valid : Nullable.checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (safe : Admitted p b) (row : inputs.storage slot = some v) :
+    off = 0 ∧ (∀ i ∈ owner :: providers, b.member i = some .verified) ∧
+      ∃ ty base, c = .core ty ∧ v = .object ty base true ∧ base ≠ 0 := by
+  have guard : checkEdge eligible e id = true :=
+    List.all_eq_true.mp (Bool.and_eq_true_iff.mp ok).2 _ arm
+  have observed := test guard path
+  rw [same] at observed
+  exact classify_choice (integral := true) (uses := [.compare false 0]) (by decide)
+    (List.mem_singleton_self _) observed common selected valid result safe row
+
+-- A strict comparison and the inverse of a non-strict comparison
+-- select different larger operands. A reload or a literal is excluded.
+example :
+    let a : Edge := ⟨.ult, 0, 1, true⟩
+    let b : Edge := ⟨.ule, 0, 1, false⟩
+    let both := fun _ : Nat => true
+    checkArms both [(a, 1), (b, 0)] = true ∧
+    checkArms both [(a, 1), (b, 1)] = false ∧
+    checkArms both [(a, 2)] = false ∧
+    checkArms (fun i => i != 0) [(a, 1)] = false ∧
+    checkArms both [] = false ∧
+    compare (-1) 0 .slt = true ∧ larger ⟨.slt, 0, 1, true⟩ 1 = false := by decide
+
+end OrderingGuard
+
 -- A loop can choose the null arm or either occurrence of the same
 -- typed return. A different reachable type invalidates the join.
 private def diamond (i : Fin 4) : Choice 4 :=

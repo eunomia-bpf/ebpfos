@@ -113,6 +113,13 @@ with the kernel verifier serving as the sole safety trust anchor:
    If the bitwise OR of two full-width addresses is zero,
    both are null. A nonzero OR alone cannot identify which result is
    nonnull. An independent null test on one recovers the other guard.
+   For two runtime pointers in the default integral address space,
+   `OrderingGuard.larger_iff` identifies the exact nonzero fact from
+   a comparison with distinct operand identifiers. Only the larger operand
+   on a strict unsigned edge qualifies. This includes the false edge
+   of a non-strict test. At a join, `selected_result` uses the guard
+   on the chosen path alongside the checked return declarations.
+   Object lifetime and readable extent still need separate evidence.
    For a choice among nullable returns, the proof follows all incoming
    edges, including cycles. At least one producer must be reachable.
    Each possible producer must be verified and declare either null

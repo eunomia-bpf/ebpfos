@@ -502,6 +502,28 @@ addresses are zero. With independent evidence that the other address
 is zero on the nonzero branch, `recover_test` supplies the individual
 observation needed by `classify_choice` or `borrow`.
 
+For a direct comparison of two pointers, `AddressTest.OrderingGuard`
+uses identifiers for the evaluated operands. For example, on the
+true edge of `element < end` in unsigned order, `end` cannot be zero.
+The false edge of `end <= element` gives the same fact. The smaller
+address can be zero. A fresh load has a different identifier. Signed
+order permits zero as the larger operand when the other is negative.
+
+For distinct identifiers, `larger_iff` proves the converse as well,
+allowing the two addresses to coincide. It considers every assignment
+of 64-bit words consistent with the branch alone. Other path facts
+can further restrict those assignments. Soundness also holds for
+repeated identifiers, whose strict edge is unreachable.
+
+The caller must supply the complete list of feasible alternatives
+and mark only nonconstant runtime pointers in the default integral
+address space as eligible. `arms_iff` checks eligibility and the
+nonzero implication independently for each alternative. The list
+must be nonempty. `selected_result` connects the chosen value to its
+checked return source and provider chain. The upper address may point
+one past an object. A read still requires a separate borrow and bounds
+check. This argument assumes accurate operand and branch extraction.
+
 For a checked nullable result, `AddressTest.classify` identifies the
 selected source as scalar zero or a permanent object of the declared
 type. For an argument-relative result, `AddressTest.borrow` uses the
