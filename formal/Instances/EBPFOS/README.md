@@ -948,8 +948,22 @@ resource layout, slot bindings and entry contracts.
 `LocalOnly.available_iff_accepts` proves this gives the same answer as
 searching all selections. By `LocalOnly.batch_iff`, if the resource
 layout matches, a group passes exactly when each slot passes alone.
-Even the empty group requires a matching layout. Recompute the
-selection whenever the program or tiers change.
+Even the empty group requires a matching layout.
+
+After an update, `LocalOnly.refresh` takes the current program and tiers
+and an optional list of previously excluded indices. Start with an empty
+list. The result contains the selection and an exclusion order for the
+next update. Process the old order from the end. Keep an in-range index
+once, only if its body is invalid now or calls a body already excluded
+in this pass. Removing the last edge to a trusted callee can therefore
+free a whole cycle. The remaining walk starts with the justified
+exclusions and still visits newly affected callers.
+
+`LocalOnly.refresh_eq` proves that the selection equals a full reverse
+walk in function order for every input list, even after renumbering.
+`LocalOnly.reuse_all` proves that the entire returned exclusion order
+survives validation against unchanged inputs. This does not eliminate
+the scan for new violations. Always recheck the root contracts.
 
 For a checked program and a clean scan, `LocalOnly.reached` resolves
 each reached call to a selected verified body with the correct entry

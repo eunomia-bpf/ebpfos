@@ -195,6 +195,10 @@ path calls into a `trusted` callee (see issue #2).
    every group of slots that can pass. With a matching resource table,
    `LocalOnly.batch_iff` shows that slots admitted separately can be
    admitted together, even when they share callees.
+   After a code or tier change, `LocalOnly.refresh_eq` proves that
+   rechecking old exclusions and completing the reverse walk gives
+   the same selection as a new walk for any supplied list. With
+   unchanged inputs, `reuse_all` preserves the full exclusion order.
    For balanced functions, `B2.local_return_history` also proves that
    on return to the outer slot, every ordinary token acquired or
    retained since entry has a matching release. Inherited tokens have

@@ -910,6 +910,147 @@ def available (p : Program) (b : Boundary) : List Nat :=
   let bad := blocked p b
   ((List.finRange p.functions.length).filter fun i => i ∉ bad).map Fin.val
 
+/-- A previous reverse walk lists callers before their reasons for
+exclusion. Recheck the reasons first, skipping duplicates and indices
+outside the new table. A cycle cannot cite itself as its only reason. -/
+private def retain {n : Nat} (roots : List (Fin n)) (link : Fin n → Fin n → Bool) :
+    List Nat → List (Fin n)
+  | [] => []
+  | i :: rest =>
+    let seen := retain roots link rest
+    if h : i < n then
+      let node := (⟨i, h⟩ : Fin n)
+      if node ∉ seen ∧ RootDiscovery.enabled roots link seen node = true then node :: seen
+      else seen
+    else seen
+
+private theorem retain_sound {n : Nat} (roots : List (Fin n)) (link : Fin n → Fin n → Bool)
+    (hint : List Nat) :
+    ∀ i ∈ retain roots link hint, RootDiscovery.Reached roots link i := by
+  induction hint with
+  | nil => simp [retain]
+  | cons k rest ih =>
+    rw [retain]
+    dsimp only
+    split
+    · split
+      · next ok =>
+        intro i member
+        rcases List.mem_cons.mp member with rfl | old
+        · rcases (RootDiscovery.enabled_iff ..).mp ok.2 with root | ⟨j, mem, call⟩
+          · exact .root root
+          · exact .next (ih j mem) call
+        · exact ih i old
+      · exact ih
+    · exact ih
+
+/-- Exclusions justified by the supplied order using only current facts. -/
+def validated (p : Program) (b : Boundary) (hint : List Nat) :=
+  retain (invalid p b) (fun i j => edge p j i) hint
+
+/-- Return the canonical selection and the exclusion order for a later
+update. Only validated exclusions leave the initial inventory. The remaining
+walk uses current edges and tiers, including newly invalid bodies. -/
+def refresh (p : Program) (b : Boundary) (hint : List Nat) : List Nat × List Nat :=
+  let roots := invalid p b
+  let link := fun i j => edge p j i
+  let seen := retain roots link hint
+  let all := List.finRange p.functions.length
+  let unseen := all.filter fun i => i ∉ seen
+  let bad := RootDiscovery.walk roots link unseen.length unseen seen
+  ((all.filter fun i => i ∉ bad).map Fin.val, bad.map Fin.val)
+
+/-- No assumptions on the origin, order or completeness of the hint.
+Stale indices cannot change the result relative to a fresh walk. -/
+theorem refresh_eq (p : Program) (b : Boundary) (hint : List Nat) :
+    (refresh p b hint).1 = available p b := by
+  let roots := invalid p b
+  let link := fun i j => edge p j i
+  let seen := retain roots link hint
+  let all := List.finRange p.functions.length
+  let unseen := all.filter fun i => i ∉ seen
+  have covers : ∀ i, i ∈ unseen ∨ i ∈ seen := by
+    intro i
+    by_cases h : i ∈ seen
+    · exact .inr h
+    · exact .inl (List.mem_filter.mpr ⟨List.mem_ofFn.mpr ⟨i, rfl⟩, by simp [h]⟩)
+  have same (i) : i ∈ RootDiscovery.walk roots link unseen.length unseen seen ↔
+      i ∈ blocked p b :=
+    (RootDiscovery.walk_exact roots link _ unseen seen (Nat.le_refl _) covers
+      (retain_sound roots link hint) i).trans (RootDiscovery.discovery_exact roots link i).symm
+  apply congrArg (List.map Fin.val)
+  apply List.filter_congr
+  intro i _
+  change decide (i ∉ RootDiscovery.walk roots link unseen.length unseen seen) =
+    decide (i ∉ blocked p b)
+  simp only [same]
+
+private theorem retain_walk {n : Nat} (roots : List (Fin n)) (link : Fin n → Fin n → Bool)
+    (fuel : Nat) (unseen seen : List (Fin n)) (unique : unseen.Nodup)
+    (apart : ∀ i ∈ unseen, i ∉ seen)
+    (valid : retain roots link (seen.map Fin.val) = seen) :
+    let order := RootDiscovery.walk roots link fuel unseen seen
+    retain roots link (order.map Fin.val) = order := by
+  induction fuel generalizing unseen seen with
+  | zero => exact valid
+  | succ fuel ih =>
+    cases found : unseen.find? (RootDiscovery.enabled roots link seen) with
+    | none => simpa only [RootDiscovery.walk, found] using valid
+    | some i =>
+      have mem := List.mem_of_find?_eq_some found
+      have ready := List.find?_some found
+      have fresh := apart i mem
+      have next : retain roots link ((i :: seen).map Fin.val) = i :: seen := by
+        simp [retain, valid, i.isLt, fresh, ready]
+      have disjoint : ∀ j ∈ unseen.erase i, j ∉ i :: seen := by
+        intro j hit
+        have ne : j ≠ i := fun eq => unique.not_mem_erase (eq ▸ hit)
+        simp [ne, apart j (List.mem_of_mem_erase hit)]
+      simpa only [RootDiscovery.walk, found] using
+        ih (unseen.erase i) (i :: seen) (unique.erase _) disjoint next
+
+private theorem inventory_unique (n : Nat) : (List.finRange n).Nodup := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.finRange_succ, List.nodup_cons]
+    constructor
+    · intro hit
+      obtain ⟨i, _, eq⟩ := List.mem_map.mp hit
+      exact Nat.succ_ne_zero i.val (congrArg Fin.val eq)
+    · simpa [List.Nodup, List.pairwise_map, Ne] using ih
+
+private theorem retain_stable {n : Nat} (roots : List (Fin n)) (link : Fin n → Fin n → Bool)
+    (hint : List Nat) :
+    let seen := retain roots link hint
+    retain roots link (seen.map Fin.val) = seen := by
+  induction hint with
+  | nil => rfl
+  | cons k rest ih =>
+    simp only [retain, List.map_cons] at ih ⊢
+    split
+    · split
+      · next h ok =>
+        rw [List.map_cons, retain]
+        simp [ih, h, ok.1, ok.2]
+      · exact ih
+    · exact ih
+
+/-- The returned order can be reused in full against the same inputs.
+No excluded body needs to enter the remaining inventory next time. -/
+theorem reuse_all (p : Program) (b : Boundary) (hint : List Nat) :
+    let order := (refresh p b hint).2
+    (validated p b order).map Fin.val = order := by
+  let roots := invalid p b
+  let link := fun i j => edge p j i
+  let seen := validated p b hint
+  let unseen := (List.finRange p.functions.length).filter fun i => i ∉ seen
+  have unique : unseen.Nodup := (inventory_unique _).filter _
+  have apart : ∀ i ∈ unseen, i ∉ seen :=
+    fun _ h => of_decide_eq_true (List.mem_filter.mp h).2
+  exact congrArg (List.map Fin.val) (retain_walk roots link unseen.length unseen seen
+    unique apart (retain_stable roots link hint))
+
 private theorem available_iff {id : Nat} :
     id ∈ available p b ↔ ∃ i : Fin p.functions.length, i ∉ blocked p b ∧ i.val = id := by
   simp only [available, List.mem_map, List.mem_filter, decide_eq_true_eq]
@@ -1225,6 +1366,18 @@ example :
     ids = [3] ∧ query (fun _ => some 3) [] required = true ∧
     query (slots (some 3)) [] required = false ∧
     query (fun _ => some 3) [⟨"lock", .spin⟩] [] = false := by decide
+
+-- Dropping the edge to the trusted body frees the cycle. The old
+-- callers no longer justify one another. Reintroducing that edge
+-- rediscovers both callers even with a truncated or corrupted hint.
+example :
+    let cut := {cycleWithExit with nodes := cycleWithExit.nodes.set 1 ⟨0, task, .ret⟩}
+    let prior := LocalOnly.refresh cycleWithExit splitTiers []
+    let now := LocalOnly.refresh cut splitTiers prior.2
+    check cut = true ∧ prior = ([3], [1, 0, 2]) ∧ now = ([0, 1, 3], [2]) ∧
+    LocalOnly.refresh cycleWithExit splitTiers now.2 = prior ∧
+    LocalOnly.refresh cut splitTiers [0, 1, 0, 99, 2, 2] = now ∧
+    LocalOnly.refresh cycleWithExit (members .verified) prior.2 = ([0, 1, 2, 3], []) := by decide
 
 -- A repeated callee leaves one obligation. The external call from
 -- the third body rules out every tier assignment.
