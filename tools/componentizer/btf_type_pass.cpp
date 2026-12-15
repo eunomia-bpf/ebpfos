@@ -1304,6 +1304,22 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
     return gep.getPointerOperand()==base && gep.accumulateConstantOffset(types.layout,bytes) &&
         bytes.isSignedIntN(64) && !__builtin_add_overflow(offset,bytes.getSExtValue(),&result);
   };
+  // Before pointer comparisons are canonicalized, the same null test can
+  // use the full address word. Accept only read descriptions and leave
+  // both the comparison and the verifier's null refinement unchanged.
+  auto addressTest=[&](User *user) {
+    auto *word=dyn_cast<PtrToIntInst>(user);
+    if(followLoadedPointers || !word || word->use_empty() ||
+        types.layout.isNonIntegralPointerType(word->getSrcTy()) ||
+        !word->getType()->isIntegerTy(types.layout.getPointerTypeSizeInBits(word->getSrcTy())))
+      return false;
+    return all_of(word->uses(),[](Use &use) {
+      auto *cmp=dyn_cast<ICmpInst>(use.getUser());
+      if(!cmp || !cmp->isEquality())return false;
+      auto *other=dyn_cast<ConstantInt>(cmp->getOperand(1-use.getOperandNo()));
+      return other && other->isZero();
+    });
+  };
   auto forwarded=[](CallBase &call,Value *value) {
     return call.getCalledOperand()!=value && (call.getCalledFunction() ||
         (!call.isInlineAsm() && any_of(call.args(),[&](const Use &use){return use.get()==value;})));
@@ -1415,7 +1431,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
             continue;
           }
           for(User *use:choice->users()) {
-            if(isa<DbgInfoIntrinsic>(use) || isa<ICmpInst>(use))continue;
+            if(isa<DbgInfoIntrinsic>(use) || isa<ICmpInst>(use) || addressTest(use))continue;
             if(isa<PHINode>(use) || isa<SelectInst>(use)) {
               choices.emplace_back(use,offset);continue;
             }
@@ -1450,6 +1466,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
       } else if (isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction)) {
         if (!enter(instruction,state.object,state.source,state.offset,state.layout))return false;
       } else if (auto *bits=dyn_cast<PtrToIntInst>(instruction)) {
+        if(addressTest(bits))continue;
         // Linux's scalar assembly ABI can carry a pointer unchanged into a
         // typed CPU slot. That consumer requires a BTF pointer at the compiled
         // entry, even when the source never dereferences this argument. This

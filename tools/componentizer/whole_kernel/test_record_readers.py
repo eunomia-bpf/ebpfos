@@ -25,9 +25,24 @@ GLOBAL unsigned user_role(const struct object __attribute__((btf_type_tag("user"
 
 '''
 
-def test_record_field_after_choice(tmp_path):
+def _check_read_descriptions(ir, image, bound, expected):
     import os
 
+    plugin = toolchain.path('test-btf_type_pass-plugin')
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin),
+                    '-passes=ebpfos-btf-native-object-descriptions,verify', ir, '-S', '-o', bound],
+                   env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
+    emitted = bound.read_text()
+    for name, count in expected:
+        definition = next(line for line in emitted.splitlines()
+                          if line.startswith('define ') and '@'+name+'(' in line)
+        assert definition.count('"ebpfos.inferred.read.object"') == count, definition
+    assert 'arg:untrusted' in emitted and 'arg:trusted' not in emitted
+    subprocess.run(['llvm-diff-18', ir, bound], check=True)
+    return emitted
+
+
+def test_record_field_after_choice(tmp_path):
     source = tmp_path / 'choice.c'
     source.write_text(r'''
 struct record { unsigned tag, value; unsigned *ptr; };
@@ -70,22 +85,50 @@ unsigned advance(struct record *p) {
     common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', source]
     subprocess.run([*common, '-emit-llvm', '-o', ir], check=True)
     subprocess.run([*common, '-o', image], check=True)
-    plugin = toolchain.path('test-btf_type_pass-plugin')
-    subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin),
-                    '-passes=ebpfos-btf-native-object-descriptions,verify', ir, '-S', '-o', bound],
-                   env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
-    emitted = bound.read_text()
-    assert 'phi ptr' in emitted and 'select i1' in emitted
     # Check each origin independently. Neither direction of a pointer/integer
     # reinterpretation nor a changing field offset describes a record read.
-    for name, count in [('pick', 2), ('guarded', 1), ('pick_pointer', 2),
-                        ('fallback_pointer', 1), ('scalar_bits', 0), ('indexed', 0),
-                        ('pointer_bits', 0), ('advance', 0)]:
-        definition = next(line for line in emitted.splitlines()
-                          if line.startswith('define ') and '@'+name+'(' in line)
-        assert definition.count('"ebpfos.inferred.read.object"') == count, definition
-    assert 'arg:untrusted' in emitted and 'arg:trusted' not in emitted
-    subprocess.run(['llvm-diff-18', ir, bound], check=True)
+    expected = [('pick', 2), ('guarded', 1), ('pick_pointer', 2),
+                ('fallback_pointer', 1), ('scalar_bits', 0), ('indexed', 0),
+                ('pointer_bits', 0), ('advance', 0)]
+    emitted = _check_read_descriptions(ir, image, bound, expected)
+    assert 'phi ptr' in emitted and 'select i1' in emitted
+
+
+def test_record_address_guards(tmp_path):
+    source = tmp_path / 'guards.c'
+    source.write_text(r'''
+struct record { unsigned value; unsigned *ptr; };
+unsigned direct(struct record *p) {
+    return (unsigned long)p ? p->value : 0;
+}
+unsigned checked(struct record *a, struct record *b, int which) {
+    struct record *p = which ? a : b;
+    unsigned long word = (unsigned long)p;
+    if (word == 0 || !p->ptr) return 0;
+    return word != 0 ? *p->ptr : 0;
+}
+unsigned mixed(struct record *a, struct record *b, int which) {
+    struct record *p = which ? a : b;
+    unsigned long word = (unsigned long)p;
+    return word && word != 1 ? p->value : 0;
+}
+unsigned store(struct record *p) {
+    if ((unsigned long)p) p->value = 1;
+    return 0;
+}
+unsigned narrow(struct record *p) {
+    return (unsigned)(unsigned long)p ? p->value : 0;
+}
+''')
+    # Keep the address words that ordinary optimization folds to pointer tests.
+    raw, ir, image, bound = (tmp_path / n for n in ('raw.bc', 'guards.bc', 'guards.o', 'bound.ll'))
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-Xclang', '-disable-llvm-passes',
+                    '-emit-llvm', '-c', source, '-o', raw], check=True)
+    subprocess.run(['opt-18', '-passes=mem2reg,verify', raw, '-o', ir], check=True)
+    subprocess.run(['llc-18', '-filetype=obj', ir, '-o', image], check=True)
+    expected = [('direct', 1), ('checked', 2), ('mixed', 0), ('narrow', 0), ('store', 0)]
+    emitted = _check_read_descriptions(ir, image, bound, expected)
+    assert 'phi ptr' in emitted and 'ptrtoint ptr' in emitted
 
 
 def test_record_readers(tmp_path):
