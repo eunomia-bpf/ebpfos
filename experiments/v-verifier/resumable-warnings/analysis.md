@@ -4,7 +4,7 @@ Can the compiler remove the native instruction records from a returning
 warning, preserve its continuation and identify the same site in two
 components? Does the resulting component load under the safe policy?
 
-## Result
+## Baseline without a resident warning function
 
 All four original loads returned `-EINVAL`. All four replacements reached
 `cannot find address for kernel function bpf_ebpfos_warn_once` and processed
@@ -98,5 +98,59 @@ and preserve reporting, taint, panic policy and normal continuation.
 Other call and store checks remain in force.
 
 The prototype removed the native payloads and preserved the continuations.
-The missing resident function still prevents safe admission. No trusted
+On that image the missing resident function prevented safe admission. No trusted
 or livepatch retry was used.
+
+## Resident grants and entry publication
+
+With kernel `81f3c1f685`, run 3880 at `f33907d571` checked 42 publication
+attempts in five fresh guests. Ten published under `safe` and rolled back
+by ID. The other 32 failed before publication. No trusted or native retry
+ran. Each attempt ended with an empty publication list. The target was a
+sleeping process. These results cover admission and rollback only.
+
+| Entry | Site indices on this build | Default | Exact grants |
+| --- | --- | --- | --- |
+| tcp_slow_start | 7740 | refused | verified |
+| tcp_cong_avoid_ai | 7738, 7739, 7737 | refused | verified |
+| _update_idle_rq_clock_pelt | 966, 967, 968 | refused | verified |
+
+Three of the five boots omitted one grant at a time per entry. Each of the
+seven refusals named the omitted owner and index. A grant to another
+owner of the same site did not authorize the call. The single-site TCP
+entry still published in the two boots where its grant was complete.
+The warning-free control published in all five guests. All seven original
+objects with native payloads failed in both full comparisons.
+
+The idle update places its cold blocks after the main path. Its three
+calls occur in object order 968, 966, 967. The check joins each call's
+inline locations to the resident record and obtains its enclosing function
+from the object symbol table. The other four original experiment groups
+retain their ordered checks.
+
+Granting warnings did not satisfy independent checks. The standalone
+Reno entry stopped at the argument contract for `tcp_slow_start`, CUBIC
+at a nullable pointer access, and the two scheduler roots at six
+unverified calls. These standalone entries differ from the inlined TCP
+operations table.
+
+Run 3884 at `0a402be221` compared `update_rq_clock` alone and with the
+body of `_update_idle_rq_clock_pelt` linked into the same component. Both
+bodies retained their instruction bytes and relocation targets. The idle
+callee changed from an import to a definition. The idle entry published
+on its own. Linking it removed that call from the root's diagnostics.
+The root still failed on `sched_clock_cpu` before instruction verification.
+The seven attempts included two verified publications and five refusals.
+
+Run from the project root with the prepared tree in `T` and fresh output
+paths. Each boot checks the running type data and kernel notes against
+the selected image. Indices must be derived again after a rebuild.
+
+```sh
+p=experiments/v-verifier/resumable-warnings
+export PYTHONPATH="$PWD/$p:$PYTHONPATH"
+python3 "$p/run.py" --entries "$T" "$out/entries"
+python3 "$p/run.py" --replay-entries "$T" "$out/entries"
+python3 "$p/run.py" --clock-pair "$T" "$out/clock"
+python3 "$p/run.py" --replay-clock-pair "$T" "$out/clock"
+```
