@@ -49,8 +49,9 @@ run=experiments/v-verifier/resumable-warnings/run.py
 The report reads the saved objects and guest logs without another boot.
 It sums the bytes in `.bpf.native` and counts eight-byte slots in every
 executable section, including `.text`. It checks each warning relocation
-against a call instruction and compares its constant argument with the
-request at the same position in the fixture.
+against a call instruction. The constant, enclosing function and source
+file, line and column must match the requested sites with their original
+multiplicities. Section order and basic block order can change during emission.
 The publication column comes from the guest exit status after checking
 the diagnostic or the verified entry and rollback ID. To reconstruct
 the first eight rows, use `--report 5559` with the saved output directory
@@ -141,3 +142,62 @@ The prototype removed the native payloads and preserved the continuations.
 The earlier image lacked the resident function. With it, argument,
 pointer and callee checks still prevent admission. No trusted or livepatch
 retry was used.
+
+## Which scheduler calls can stay inside the component?
+
+Can the original bodies replace the two external clock targets and the
+four external fair scheduling targets reported above? What calls remain
+after adding the next group of available source bodies?
+
+Run 5871 used revision `ed8a6183cb`, image `574c81e469d6`, four virtual
+CPUs and 1024 MiB. One boot attempted 12 PID-scoped publications under
+`safe`. The [configuration](scheduler.json) lists each group and the
+additional bodies already bundled with its inputs. Each row adds to the
+previous row for that entry. Counts are direct call relocations, excluding
+the warning function. Multiple calls to one target count separately.
+The [paired rows](scheduler.csv) also list the distinct external targets.
+
+| Case | Local calls | External calls | Warning calls after conversion | Slots after conversion |
+| --- | ---: | ---: | ---: | ---: |
+| clock | 0 | 2 | 1 | 63 |
+| clock1 | 4 | 3 | 4 | 309 |
+| clock2 | 7 | 2 | 4 | 327 |
+| fair | 1 | 6 | 4 | 307 |
+| fair1 | 6 | 9 | 5 | 1853 |
+| fair2 | 13 | 10 | 5 | 2257 |
+
+The first group brought all six targets into the objects. Each earlier
+caller kept its original targets and call counts. After the second group
+both external clock calls went to `preempt_schedule_notrace_thunk`, defined
+in `arch/x86/entry/thunk.S`. Fair scheduling still had five trace targets,
+two lock operations, a timer start, a time read and an asynchronous call
+to another CPU. The counts describe object boundaries. They cannot tell
+which external calls the kernel would admit.
+
+Run 5861 omitted three bundled bodies from the manifests. All eight
+expanded loads stopped at unlisted calls and the report failed. Run 5863
+listed those bodies and checked the local targets before boot. All twelve
+object files matched 5861 byte for byte. Run 5871 repeated 5863 with a
+guest symbol check. Objects and measurements matched apart from the job
+number. All six original loads returned `-EINVAL`. The six converted
+objects contained zero native instruction bytes. The guest lacked
+`bpf_ebpfos_warn_once`, so the verifier processed zero instructions.
+Nothing published or ran. All listings were empty.
+
+To repeat on that image from the repository root, use a fresh output
+directory and substitute the new job number for 5871.
+
+```sh
+d=$(mktemp -d /tmp/scheduler.XXXXXXXX)
+export PYTHONPATH="$PWD" TMPDIR="$d" PYTHONDONTWRITEBYTECODE=1
+run=experiments/v-verifier/resumable-warnings/scheduler.py
+.venv/bin/python "$run" /workspaces/store/trees/edit-loop-native "$d/paired"
+.venv/bin/python "$run" --report 5871 "$d/paired" > "$d/results.csv"
+```
+
+The check matches the ordinal to its function and source location even
+when the emitted order changes. For example, the idle clock body requested
+966, 967 and 968 and emitted 968, 966 and 967. The three share a source
+location. The object check cannot distinguish a permutation among sites
+with identical locations in the same body. The earlier conversion checks
+the full inline chain.
