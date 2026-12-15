@@ -496,6 +496,167 @@ private theorem witness {α : Type} {item : Option α} {test : α → Bool}
     (hit : item.any test = true) : ∃ x, item = some x ∧ test x = true := by
   cases item <;> simp_all
 
+/-- A suspended local call must still exist with this callee and
+continuation. Native calls never push frames in the context machine. -/
+private def Saved (q : Program) (frame : Frame) : Prop :=
+  ∃ (pc : Nat) (n : Node) (f : ContextTyping.Function),
+    q.nodes[pc]? = some n ∧ n.action = .call frame.callee frame.resume ∧
+    q.functions[frame.callee]? = some f ∧ f.external = false
+
+private def checkSaved (q : Program) (frame : Frame) : Bool :=
+  (q.functions[frame.callee]?).any (fun f => !f.external) &&
+  q.nodes.any fun n => match n.action with
+    | .call id pc => id == frame.callee && pc == frame.resume
+    | _ => false
+
+private theorem saved_iff {frame : Frame} :
+    checkSaved p frame = true ↔ Saved p frame := by
+  have action (n : Node) :
+      (match n.action with
+       | .call id pc => id == frame.callee && pc == frame.resume
+       | _ => false) = true ↔ n.action = .call frame.callee frame.resume := by
+    cases n.action <;> simp
+  rw [checkSaved, Bool.and_eq_true, List.any_eq_true]
+  constructor
+  · rintro ⟨fn, n, member, hit⟩
+    obtain ⟨f, lookup, localFn⟩ := witness fn
+    obtain ⟨pc, found⟩ := List.mem_iff_getElem?.mp member
+    exact ⟨pc, n, f, found, (action n).mp hit, lookup, by simpa using localFn⟩
+  · rintro ⟨pc, n, f, found, call, lookup, localFn⟩
+    exact ⟨by simp [lookup, localFn], n, lookup_member found, (action n).mpr call⟩
+
+private theorem Saved.typed {frame : Frame} (saved : Saved p frame) (checked : check p = true) :
+    FrameTyped p frame := by
+  obtain ⟨pc, n, f, found, call, lookup, _⟩ := saved
+  obtain ⟨node, atPC, state⟩ :=
+    continues_sound (call_facts (checked_node checked found) call lookup).2
+  exact ⟨f, node, lookup, atPC, state⟩
+
+private def checkChain (q : Program) (next : Boundary) (root : Nat) :
+    Nat → List Frame → Bool
+  | pc, stack => (q.nodes[pc]?).any fun n =>
+    decide (next.member n.owner = some .verified) &&
+    match stack with
+    | [] => n.owner == root
+    | frame :: tail => n.owner == frame.callee && checkSaved q frame &&
+        checkChain q next root frame.resume tail
+
+private theorem chain_iff (id pc : Nat) (stack : List Frame) :
+    checkChain p b id pc stack = true ↔ Located p b pc stack ∧
+      Rooted p id pc stack ∧ ∀ frame ∈ stack, Saved p frame := by
+  induction stack generalizing pc with
+  | nil =>
+    cases h : p.nodes[pc]? <;> simp [checkChain, Located, Matched, Rooted, bottom, h]
+  | cons frame tail ih =>
+    rw [checkChain]
+    cases atPC : p.nodes[pc]? with
+    | none => simp [Located, atPC]
+    | some n =>
+      simp only [Option.any_some, Bool.and_eq_true, decide_eq_true_eq,
+        beq_iff_eq, saved_iff, ih, List.forall_mem_cons]
+      constructor
+      · rintro ⟨verified, ⟨same, saved⟩, here, root, rest⟩
+        exact ⟨⟨n, atPC, verified, same, here⟩, root, saved, rest⟩
+      · rintro ⟨here, root, saved, rest⟩
+        obtain ⟨verified, same, next⟩ := here.at_node atPC
+        exact ⟨verified, ⟨same, saved⟩, next, root, rest⟩
+
+/-- Check a proposed machine state against one resolved replacement
+root. Continuation contexts follow from the replacement's call sites. -/
+def checkResume (q : Program) (next : Boundary) (id : Nat) (s : Machine) : Bool :=
+  (q.nodes[s.pc]?).any (fun n => decide (s.state = n.before)) &&
+    checkChain q next id s.pc s.stack
+
+private theorem resume_iff {id : Nat} (checked : check p = true) :
+    checkResume p b id m = true ↔ Typed p m ∧ Located p b m.pc m.stack ∧
+      Rooted p id m.pc m.stack ∧ ∀ frame ∈ m.stack, Saved p frame := by
+  rw [checkResume, Bool.and_eq_true, chain_iff]
+  constructor
+  · rintro ⟨test, here, root, saved⟩
+    obtain ⟨n, found, state⟩ := witness test
+    exact ⟨⟨⟨n, found, of_decide_eq_true state⟩, fun f hf => (saved f hf).typed checked⟩,
+      here, root, saved⟩
+  · rintro ⟨⟨⟨n, found, state⟩, _⟩, rest⟩
+    exact ⟨by simp [found, state], rest⟩
+
+private theorem saved_execution (initial : ∀ frame ∈ m.stack, Saved p frame)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    ∀ frame ∈ u.stack, Saved p frame := by
+  induction run with
+  | nil => exact initial
+  | @cons start _ _ step _ ih =>
+    apply ih
+    cases step with
+    | primitive | branch | nativeCall => exact initial
+    | call found call lookup localFn =>
+      exact List.forall_mem_cons.mpr ⟨⟨start.pc, _, _, found, call, lookup, localFn⟩, initial⟩
+    | ret => exact (List.forall_mem_cons.mp initial).2
+
+/-- Any later pause in this snapshot passes the same check. Sound
+native effects are needed to keep the actual resource state typed. -/
+theorem resume_preserved {id : Nat} (checked : check p = true) (safe : Admitted p b)
+    (initial : checkResume p b id m = true) (sound : NativeSound native)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    checkResume p b id u = true := by
+  obtain ⟨typed, here, root, saved⟩ := (resume_iff checked).mp initial
+  exact (resume_iff checked).mpr ⟨checked_execution checked sound typed run,
+    execution_located checked safe here run, execution_rooted checked root run,
+    saved_execution saved run⟩
+
+private theorem root_suffix {id : Nat} {f : ContextTyping.Function} {r : Root}
+    (checked : check p = true) (safe : Admitted p b)
+    (lookup : p.functions[id]? = some f) (post : f.after = r.after)
+    (initial : checkResume p b id m = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    Located p b u.pc u.stack ∧ ∀ n, p.nodes[u.pc]? = some n →
+      (∀ target resume, n.action = .call target resume → b.member target ≠ some .trusted) ∧
+      (u.stack = [] → n.action = .ret → n.owner = id ∧ (NativeSound native → u.state = r.after)) := by
+  obtain ⟨typed, here, start, _⟩ := (resume_iff checked).mp initial
+  refine ⟨execution_located checked safe here run, ?_⟩
+  intro n atPC
+  constructor
+  · intro target resume call
+    obtain ⟨_, _, _, allowed⟩ := calls_resolve checked safe here run atPC call
+    exact allowed
+  · intro empty ret
+    have root := execution_rooted checked start run
+    rw [empty] at root
+    have final := root n atPC
+    refine ⟨final, fun effects => ?_⟩
+    exact (checked_returns_preserve_obligations checked effects typed run atPC ret
+      (final.symm ▸ lookup)).trans post
+
+/-- A required binding supplies an accepted initial state, including
+when the first pause occurs before the entry instruction executes. -/
+theorem root_start {q : Program} {next : Boundary} {resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Root} {r : Root}
+    (checked : check q = true)
+    (roots : checkRoots q next.member resolve resources required = true) (needed : r ∈ required) :
+    q.resources = resources ∧
+    ∃ id f, resolve r.slot = some id ∧ q.functions[id]? = some f ∧
+      next.member id = some .verified ∧ f.external = false ∧
+      f.before = r.before ∧ f.after = r.after ∧ Typed q ⟨f.entry, r.before, []⟩ ∧
+      checkResume q next id ⟨f.entry, r.before, []⟩ = true := by
+  obtain ⟨layout, bindings⟩ := Bool.and_eq_true_iff.mp roots
+  refine ⟨of_decide_eq_true layout, ?_⟩
+  have ok := List.all_eq_true.mp bindings r needed
+  obtain ⟨id, binding, ok⟩ := witness ok
+  obtain ⟨tier, fn⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨f, lookup, valid⟩ := witness fn
+  obtain ⟨test, node⟩ := Bool.and_eq_true_iff.mp valid
+  obtain ⟨entry, found, owner⟩ := witness node
+  simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at test
+  obtain ⟨⟨internal, pre⟩, post⟩ := test
+  have same : entry.owner = id := by simpa using owner
+  have verified : next.member id = some .verified := of_decide_eq_true tier
+  have before : entry.before = f.before := by
+    have spec := (Bool.and_eq_true_iff.mp (checked_function checked lookup)).2
+    simpa [internal, found] using spec
+  have typed : Typed q ⟨f.entry, r.before, []⟩ :=
+    ⟨⟨entry, found, (before.trans pre).symm⟩, by simp⟩
+  refine ⟨id, f, binding, lookup, verified, internal, pre, post, typed, ?_⟩
+  simp [checkResume, checkChain, found, before, pre, same, verified]
+
 /-- Each required slot supplies its own verified start, without assuming
 the replacement retained the previous tier or entry index. At an empty
 stack return the active owner is the resolved root again. Only the
@@ -516,45 +677,37 @@ theorem published_root {q : Program} {next : Boundary} {resolve : Nat → Option
         ∀ n, q.nodes[u.pc]? = some n →
           (∀ target resume, n.action = .call target resume → next.member target ≠ some .trusted) ∧
           (u.stack = [] → n.action = .ret → n.owner = id ∧ (NativeSound native → u.state = r.after)) := by
-  obtain ⟨layout, bindings⟩ := Bool.and_eq_true_iff.mp roots
-  refine ⟨of_decide_eq_true layout, ?_⟩
-  have ok := List.all_eq_true.mp bindings r needed
-  obtain ⟨id, binding, ok⟩ := witness ok
-  obtain ⟨tier, fn⟩ := Bool.and_eq_true_iff.mp ok
-  obtain ⟨f, lookup, valid⟩ := witness fn
-  obtain ⟨test, node⟩ := Bool.and_eq_true_iff.mp valid
-  obtain ⟨entry, found, owner⟩ := witness node
-  simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at test
-  obtain ⟨⟨internal, pre⟩, post⟩ := test
-  have same : entry.owner = id := by simpa using owner
-  have verified : next.member id = some .verified := of_decide_eq_true tier
-  have before : entry.before = f.before := by
-    have spec := (Bool.and_eq_true_iff.mp (checked_function checked lookup)).2
-    simpa [internal, found] using spec
-  have typed : Typed q ⟨f.entry, r.before, []⟩ :=
-    ⟨⟨entry, found, (before.trans pre).symm⟩, by simp⟩
-  refine ⟨id, f, binding, lookup, verified, internal, pre, post, typed, ?_⟩
+  obtain ⟨layout, id, f, binding, lookup, verified, internal, pre, post, typed, initial⟩ :=
+    root_start checked roots needed
+  refine ⟨layout, id, f, binding, lookup, verified, internal, pre, post, typed, ?_⟩
   intro native u run
-  have start : next.member entry.owner = some .verified := same.symm ▸ verified
-  have safe : Admitted q next :=
-    recheck_admits checked clean updated
-  refine ⟨from_entry checked safe found start run, ?_⟩
-  intro n atPC
-  constructor
-  · intro target resume call
-    obtain ⟨_, _, _, allowed⟩ := calls_resolve (m := ⟨f.entry, r.before, []⟩)
-      checked safe ⟨entry, found, start, trivial⟩ run atPC call
-    exact allowed
-  · intro empty ret
-    have initial : Rooted q id f.entry [] := by
-      intro node h
-      exact Option.some.inj (found.symm.trans h) ▸ same
-    have root := execution_rooted (m := ⟨f.entry, r.before, []⟩) checked initial run
-    rw [empty] at root
-    have final := root n atPC
-    refine ⟨final, fun effects => ?_⟩
-    exact (checked_returns_preserve_obligations checked effects typed run atPC ret
-      (final.symm ▸ lookup)).trans post
+  exact root_suffix (r := r) checked (recheck_admits checked clean updated) lookup post initial run
+
+/-- The resolver binds the oldest continuation to this required slot.
+The proposed PC, resource state and saved frames are already expressed
+in the new snapshot. Constructing a faithful translation is separate. -/
+theorem published_resume {q : Program} {next : Boundary} {resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Root} {r : Root}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q next = [])
+    (roots : checkRoots q next.member resolve resources required = true) (needed : r ∈ required)
+    (resume : (resolve r.slot).any (fun id => checkResume q next id m) = true)
+    (run : ContextTyping.Execution (ContextTyping.Step q native) m u) :
+    Typed q m ∧ Located q next u.pc u.stack ∧ ∀ n, q.nodes[u.pc]? = some n →
+      (∀ target cont, n.action = .call target cont → next.member target ≠ some .trusted) ∧
+      (u.stack = [] → n.action = .ret →
+        resolve r.slot = some n.owner ∧ (NativeSound native → u.state = r.after)) := by
+  obtain ⟨_, id, f, binding, lookup, _, _, _, post, _⟩ :=
+    root_start checked roots needed
+  rw [binding, Option.any_some] at resume
+  obtain ⟨located, done⟩ := root_suffix (r := r) checked (recheck_admits checked clean updated)
+    lookup post resume run
+  refine ⟨((resume_iff checked).mp resume).1, located, ?_⟩
+  intro n found
+  obtain ⟨calls, exit⟩ := done n found
+  refine ⟨calls, fun empty ret => ?_⟩
+  obtain ⟨owner, state⟩ := exit empty ret
+  exact ⟨by rw [owner, binding], state⟩
 
 end Publication
 
@@ -638,6 +791,20 @@ example : Publication.checkRoots pair splitTiers.member (slots (some 1)) [] requ
     Publication.checkRoots wrongOwner splitTiers.member (slots (some 1)) [] required = false ∧
     Publication.checkRoots pair splitTiers.member (slots (some 1)) []
       [⟨9, task, {task with irqOff := true}⟩] = false := by decide
+
+/- Retargeting a verified call can invalidate a suspended frame even
+when its continuation, the slot contracts and every tier still match. -/
+example :
+    let old := redirected 1
+    let next := redirected 2
+    let verified := members .verified
+    let paused : Machine := ⟨2, task, [⟨1, 1⟩]⟩
+    check next = true ∧ Publication.violations old verified = [] ∧
+    Publication.recheck old verified next verified = [] ∧
+    Publication.checkRoots next verified.member (slots (some 1)) [] required = true ∧
+    Publication.checkResume old verified 0 paused = true ∧
+    Publication.checkResume next verified 0 paused = false ∧
+    Publication.checkResume next verified 0 ⟨3, task, [⟨2, 1⟩]⟩ = true := by decide
 
 /- Only the second call is indirect. Changing the ABI permission
 requires a fresh check even though the two targets are identical. -/
