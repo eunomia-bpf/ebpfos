@@ -62,6 +62,46 @@ static void native_policy(void)
  printf("livepatch=native safe=%d\n",error);
 }
 
+/* These entries have the same prototype. Check the kernel's actual target
+ * and policy, including after closing the original object and reopening pins.
+ */
+static void check_entries(struct rt_component_version *v, const char **names,
+                          enum bpf_safety_policy policy, struct btf *base,
+                          uint32_t ids[2], int reopened)
+{
+ for (int i = 0; i < 2; ++i) {
+  struct member *member = find_member(v,names[i]);
+  struct bpf_prog_info info = {};
+  struct btf *provider = NULL;
+  uint32_t size = sizeof(info);
+  int target = btf__find_by_name_kind(base,names[i],BTF_KIND_FUNC);
+
+  assert(member && member->entry && target > 0);
+  assert(!bpf_prog_get_info_by_fd(member->fd,&info,&size));
+  assert(size >= offsetof(struct bpf_prog_info,safety_policy) + sizeof(info.safety_policy));
+  assert(info.type == BPF_PROG_TYPE_TRACING && info.tier == BPF_PROG_TIER_VERIFIED);
+  assert(info.safety_policy == policy);
+  assert(!rt_btf_source_load(info.attach_btf_obj_id,base,&provider) && !provider);
+  assert(info.attach_btf_id == (uint32_t)target);
+  assert(info.id && (!reopened || info.id == ids[i]));
+  ids[i] = info.id;
+ }
+ assert(ids[0] != ids[1]);
+}
+
+static int publish_pair(struct rt_component_version *v, const char *stage)
+{
+ long pgid = syscall(SYS_getpgid,0), sid = syscall(SYS_getsid,0);
+ int fd = rt_component_version_bind_process(v,getpid());
+ if (fd < 0) return fd;
+ long first = syscall(SYS_getpgid,0), second = syscall(SYS_getsid,0);
+ int error = rt_component_link_detach(fd);
+ close(fd);
+ printf("%s published=%ld,%ld restored=%d,%d\n",stage,first,second,
+        syscall(SYS_getpgid,0)==pgid,syscall(SYS_getsid,0)==sid);
+ return error;
+}
+
 int main(int argc, char **argv)
 {
  if (argc == 2 && !strcmp(argv[1],"--native")) { native_policy();return 0; }
@@ -82,15 +122,24 @@ int main(int argc, char **argv)
  const char *report = v ? rt_component_version_boundary_report(v) : NULL;
  printf("load=%d\n%s",error,report ?: "");
  if (!error) {
-  long before = syscall(SYS_getpgid,0);
-  int fd = rt_component_version_bind_process(v,getpid());
-  if (fd < 0) error = fd;
-  else {
-   long value = syscall(SYS_getpgid,0);
-   error = rt_component_link_detach(fd);
-   close(fd);
-   printf("published=%ld restored=%d\n",value,syscall(SYS_getpgid,0)==before);
+  const char *pin = "/sys/fs/bpf/entry-pair";
+  enum bpf_safety_policy policy = safe ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
+  struct btf *base = btf__load_vmlinux_btf();
+  uint32_t ids[2] = {};
+  assert(base && !libbpf_get_error(base));
+  check_entries(v,names,policy,base,ids,0);
+  error = publish_pair(v,"loaded");
+  if (!error) error = rt_component_version_pin(v,pin);
+  if (!error) {
+   rt_component_version_close(v);
+   error = rt_component_version_reopen(pin,names,atoi(argv[2]),names,2,&v);
+   if (!error) {
+    check_entries(v,names,policy,base,ids,1);
+    error = rt_component_version_unpin(v,pin);
+    if (!error) error = publish_pair(v,"reopened");
+   }
   }
+  btf__free(base);
  }
  printf("result=%d\n",error);
  rt_component_version_close(v);
