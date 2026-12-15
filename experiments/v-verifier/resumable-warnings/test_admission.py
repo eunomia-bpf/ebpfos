@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
 """Verify built-in warning selection and shared once state in a fresh guest."""
 import csv
 import gzip
@@ -97,6 +98,14 @@ def test_warning_admission(request, tmp_path):
 /driver --safe --plain /valid.o > /output/plain.csv 2> /output/plain.log
 /driver /valid.o > /output/livepatch.csv 2> /output/livepatch.log
 /repeat > /output/repeat.csv 2> /output/repeat.log
+i=0
+until /bin/busybox dmesg | /bin/busybox grep -q 'WARNING:.*tcp_slow_start'; do
+    i=$((i+1))
+    test "$i" -lt 200
+    /bin/busybox usleep 10000
+done
+/bin/busybox dmesg > /output/first.log
+/repeat >> /output/repeat.csv 2>> /output/repeat.log
 /bin/busybox sleep 1
 """
         kernel_args = 'ebpfos_safe_warn_once=' + grant if grant else ''
@@ -127,7 +136,9 @@ def test_warning_admission(request, tmp_path):
         for profile in ('plain', 'livepatch'):
             row, = csv.DictReader(read(profile + '.csv').splitlines())
             assert row['loaded'] == '0' and row['error'] == '-13', row
+        assert read('first.log').count('WARNING:') == 1
         rows = list(csv.reader(read('repeat.csv').splitlines()))
         assert len(rows) == 6 and len({r[0] for r in rows}) == 2, rows
         assert all(r[3] == '73' for r in rows)
+        assert not any(x in read('kernel.log') for x in ('Oops:', 'Kernel panic', 'BUG:'))
         assert len(warnings) == 1 and 'tcp_slow_start' in warnings[0], warnings
