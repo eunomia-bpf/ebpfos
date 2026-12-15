@@ -14,7 +14,8 @@ from tools.kvm_guest import guest
 HERE = Path(__file__).resolve().parent
 
 
-def run(tree, obj, perf, slang, out):
+def run(tree, obj, perf, slang, out, scope):
+    assert scope in ("pid", "global", "cgroup")
     out.mkdir()
     config = HERE / 'config.json'
     names = json.loads(config.read_text())['entry_points']
@@ -29,7 +30,10 @@ def run(tree, obj, perf, slang, out):
 
     subprocess.run(['cc', '-O2', '-static', '-Wall', '-Werror', HERE / 'work.c',
                     '-o', out / 'work'], check=True)
+    subprocess.run(['cc', '-O2', '-static', '-Wall', '-Werror', HERE / 'info.c',
+                    '-o', out / 'info'], check=True)
     files = component_files(out)
+    files['info'] = out / 'info'
     files.update(runtime_dependencies({'perf': perf}, ()))
     files.update({'perf': perf, 'lib/x86_64-linux-gnu/libslang.so.2': slang,
                   'readers/version.o': obj, 'readers/component.json': config,
@@ -40,7 +44,7 @@ def run(tree, obj, perf, slang, out):
     (out / 'inputs.json').write_text(json.dumps(dict(args=args, size=before.st_size,
         mtime=before.st_mtime_ns, files={k: str(v) for k, v in files.items()}), indent=2))
     guest(out / 'staging', out, tree / 'inputs/native.bzImage', files,
-          (HERE / 'launch.sh').read_text(), 'guest', memory_mib=4096,
+          'scope=' + scope + '\n' + (HERE / 'launch.sh').read_text(), 'guest', memory_mib=4096,
           extra_qemu_args=args, retire_staging=True)
     after = disk.stat()
     assert (before.st_size, before.st_mtime_ns) == (after.st_size, after.st_mtime_ns)
@@ -48,4 +52,4 @@ def run(tree, obj, perf, slang, out):
 
 
 if __name__ == '__main__':
-    run(*(Path(arg).resolve() for arg in sys.argv[1:]))
+    run(*(Path(arg).resolve() for arg in sys.argv[1:-1]), sys.argv[-1])

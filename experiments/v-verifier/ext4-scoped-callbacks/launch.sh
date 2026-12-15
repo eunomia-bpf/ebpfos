@@ -26,7 +26,14 @@ measure() {
             native=$($b printf '%x' "$((0x$addr + offset))")
             set -- "$@" -e "mem:0x$native:x"
             jit=$($b awk -v n="$name" '$3 ~ ("^bpf_prog_.*_" n "$") {print $1}' "$prefix.syms")
+            case "$phase" in
+                before|after) jit= ;;
+                *) test -n "$jit" ;;
+            esac
             if [ -n "$jit" ]; then
+                if [ "$name" = ext4_es_is_delayed ]; then
+                    jit=$($b printf '%x' "$((0x$jit + 12))")
+                fi
                 set -- "$@" -e "mem:0x$jit:x"
             fi
             echo "$name $native $jit" >> "$window.sites"
@@ -38,7 +45,7 @@ measure() {
 
 echo $$ > /output/pid
 measure before
-for scope in global pid cgroup; do
+for scope in "$scope"; do
     case "$scope" in
         global) set -- ;;
         pid) set -- --pid $$ ;;
@@ -49,6 +56,7 @@ for scope in global pid cgroup; do
     ebpfos publish /readers --policy safe --library /libcomponent.so --scope "$scope" "$@" > "$prefix.json" 2> "$prefix.err" || rc=$?
     echo "$rc" > "$prefix.rc"
     if [ "$rc" = 0 ]; then
+        /info > /output/delayed.bin 2> /output/programs
         measure "$scope"
         if [ "$scope" = cgroup ]; then measure outside; fi
         ebpfos rollback > "$prefix.rollback"
