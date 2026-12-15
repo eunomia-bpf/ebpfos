@@ -166,6 +166,11 @@ path calls into a `trusted` callee (see issue #2).
    `LocalOnly.reached` gives the exact verified entry for every reached
    call. From a checked pause, `LocalOnly.resume` proves the outer
    return contract without assuming sound native effects.
+   `LocalOnly.discover` follows all resolved calls from the required
+   slots, including cycles. For a context-checked program, this set
+   passes exactly when some selection passes. Every passing selection
+   contains it. This minimum counts all call sites in a selected body,
+   even on paths that do not execute.
    For a proposed continuation in the new snapshot, `published_resume`
    checks the current resource state and every saved local call against
    its callee and return position. It preserves the verified call

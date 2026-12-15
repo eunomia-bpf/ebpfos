@@ -1,5 +1,6 @@
 import Core.Composition
 import Core.ContextTyping
+import Core.RootDiscovery
 
 /-! Call targets at load time for one component and one fixed kernel.
 The context machine represents each resolved target by a separate call.
@@ -731,6 +732,115 @@ private theorem target_iff {pc target : Nat} {f : ContextTyping.Function} :
   cases ext : f.external <;> by_cases selected : target ∈ ids <;>
     simp [Target, boundary, ext, selected]
 
+/-- Start at the resolved required slots. The root check still rejects
+missing bindings and indices outside the function table. -/
+private def seeds (p : Program) (resolve : Nat → Option Nat) (required : List Root) :=
+  (List.finRange p.functions.length).filter fun id =>
+    required.any fun r => resolve r.slot == some id.val
+
+private def edge (p : Program) (i j : Fin p.functions.length) : Bool :=
+  p.nodes.any fun n => n.owner == i.val &&
+    match n.action with
+    | .call target _ => target == j.val
+    | _ => false
+
+/-- Include every resolved call in a selected body, even when its
+instruction is unreachable. Cycles do not need a recursion bound. -/
+def discover (p : Program) (resolve : Nat → Option Nat) (required : List Root) : List Nat :=
+  (RootDiscovery.discover (seeds p resolve required) (edge p)).map Fin.val
+
+def accepts (p : Program) (b : Boundary) (resolve : Nat → Option Nat)
+    (resources : List Resource) (required : List Root) (ids : List Nat) : Bool :=
+  let localScope := boundary b ids
+  checkRoots p localScope.member resolve resources required &&
+    decide (violations p localScope = [])
+
+variable {resolve : Nat → Option Nat} {resources : List Resource} {required : List Root}
+
+private theorem selected {i : Nat} :
+    (boundary b ids).member i = some .verified ↔ i ∈ ids ∧ b.member i = some .verified := by
+  by_cases h : i ∈ ids <;> simp [boundary, h]
+
+private theorem seed_iff {i : Fin p.functions.length} :
+    i ∈ seeds p resolve required ↔ ∃ r ∈ required, resolve r.slot = some i.val := by
+  have mem : i ∈ List.finRange p.functions.length := List.mem_ofFn.mpr ⟨i, rfl⟩
+  simp [seeds, mem]
+
+private theorem edge_iff {i j : Fin p.functions.length} :
+    edge p i j = true ↔ ∃ n ∈ p.nodes, n.owner = i.val ∧
+      ∃ resume, n.action = .call j.val resume := by
+  simp only [edge, List.any_eq_true, Bool.and_eq_true, beq_iff_eq]
+  apply exists_congr
+  intro n
+  cases n.action <;> simp
+
+/-- Every accepted selection contains the discovered functions and
+classifies them as verified. The induction follows the resolved graph,
+so a missing intermediate body cannot suppress its own outgoing calls. -/
+theorem least (checked : check p = true)
+    (ok : accepts p b resolve resources required ids = true)
+    {i : Nat} (hit : i ∈ discover p resolve required) :
+    i ∈ ids ∧ b.member i = some .verified := by
+  obtain ⟨roots, clean⟩ := Bool.and_eq_true_iff.mp ok
+  have safe : Admitted p (boundary b ids) := (clean_iff checked).mp (of_decide_eq_true clean)
+  obtain ⟨node, mem, rfl⟩ := List.mem_map.mp hit
+  have path := (RootDiscovery.discovery_exact _ _ _).mp mem
+  clear mem hit
+  induction path with
+  | root initial =>
+    obtain ⟨r, needed, binding⟩ := seed_iff.mp initial
+    obtain ⟨_, id, _, found, _, tier, _⟩ :=
+      root_start (next := boundary b ids) checked roots needed
+    rw [Option.some.inj (binding.symm.trans found)]
+    exact selected.mp tier
+  | next _ link ih =>
+    obtain ⟨n, member, owner, resume, call⟩ := edge_iff.mp link
+    obtain ⟨pc, found⟩ := List.mem_iff_getElem?.mp member
+    have tier := (selected (b := b) (ids := ids)).mpr ih
+    rw [← owner] at tier
+    obtain ⟨_, _, okCall⟩ := node_action (checked_node checked found)
+    rw [call] at okCall
+    obtain ⟨f, fn, _⟩ := witness okCall
+    have target := target_iff.mp (safe found tier call fn)
+    exact ⟨target.2.1, target.2.2.1⟩
+
+/-- For a context-checked program, discovery succeeds exactly when
+some selection passes both checks. Unrelated verified functions may
+have external calls without preventing a local scope for these roots. -/
+theorem discover_iff (checked : check p = true) :
+    accepts p b resolve resources required (discover p resolve required) = true ↔
+      ∃ ids, accepts p b resolve resources required ids = true := by
+  refine ⟨fun ok => ⟨_, ok⟩, ?_⟩
+  rintro ⟨ids, ok⟩
+  obtain ⟨roots, clean⟩ := Bool.and_eq_true_iff.mp ok
+  have safe : Admitted p (boundary b ids) := (clean_iff checked).mp (of_decide_eq_true clean)
+  apply Bool.and_eq_true_iff.mpr
+  constructor
+  · obtain ⟨layout, all⟩ := Bool.and_eq_true_iff.mp roots
+    refine Bool.and_eq_true_iff.mpr ⟨layout, List.all_eq_true.mpr ?_⟩
+    intro r needed
+    obtain ⟨_, id, f, binding, lookup, tier, _⟩ :=
+      root_start (next := boundary b ids) checked roots needed
+    obtain ⟨lt, _⟩ := List.getElem?_eq_some_iff.mp lookup
+    have seed : (⟨id, lt⟩ : Fin p.functions.length) ∈ seeds p resolve required :=
+      seed_iff.mpr ⟨r, needed, binding⟩
+    have hit : id ∈ discover p resolve required :=
+      List.mem_map.mpr ⟨_, RootDiscovery.discovered_root _ _ seed, rfl⟩
+    have same := (selected (b := b)).mpr ⟨hit, (selected.mp tier).2⟩
+    simpa only [binding, Option.any_some, tier, same] using List.all_eq_true.mp all r needed
+  · apply decide_eq_true
+    apply (clean_iff checked).mpr
+    intro pc n target resume f found tier call lookup
+    have hit := (selected.mp tier).1
+    have prior := safe found (selected.mpr (least checked ok hit)) call lookup
+    obtain ⟨body, _, verified, owned⟩ := target_iff.mp prior
+    obtain ⟨i, mem, owner⟩ := List.mem_map.mp hit
+    obtain ⟨lt, _⟩ := List.getElem?_eq_some_iff.mp lookup
+    have link : edge p i ⟨target, lt⟩ = true :=
+      edge_iff.mpr ⟨n, lookup_member found, owner.symm, resume, call⟩
+    exact target_iff.mpr ⟨body, List.mem_map.mpr
+      ⟨_, RootDiscovery.discovered_successor _ _ mem link, rfl⟩, verified, owned⟩
+
 /-- Even a call that has not taken a step must have an exact local
 entry. In particular a missing native effect cannot hide a blocked call. -/
 theorem reached (checked : check p = true) (clean : violations p (boundary b ids) = [])
@@ -908,6 +1018,23 @@ example : check externalPair = true ∧
     Publication.violations externalPair (registered true) = [] ∧
     Publication.recheck externalPair (registered true) externalPair (registered false) = [1] ∧
     Publication.violations externalPair (registered false) = [1] := by decide
+
+-- The third body calls outside the component. A root at the first
+-- body needs the second, but only rebinding a slot to the third makes
+-- its external call relevant. Out-of-range slots still fail.
+private def isolated : Program :=
+  ⟨[], pair.functions ++ [⟨task, task, 3, false, false⟩, ⟨task, task, 0, true, false⟩],
+    pair.nodes ++ [⟨2, task, .call 3 3⟩]⟩
+
+example :
+    let test := fun second =>
+      let resolve := slots second
+      LocalOnly.accepts isolated (members .verified) resolve [] required
+        (LocalOnly.discover isolated resolve required)
+    check isolated = true ∧ test (some 0) = true ∧ test (some 2) = false ∧
+    test (some 4) = false ∧ test none = false ∧
+    LocalOnly.accepts isolated (members .verified) (slots (some 0)) [] required [0, 1, 2] =
+      false := by decide
 
 -- An approved native target still leaves two outstanding local calls.
 -- Switching to a verified body closes both only if the scope includes it.

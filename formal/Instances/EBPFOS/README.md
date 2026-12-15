@@ -737,6 +737,21 @@ root can leave no calls to check, but then its slot fails. Omitting
 a callee fails at each call from a selected verified owner. An extra
 verified body can introduce obligations even if it is unreachable.
 
+`LocalOnly.discover` starts with the function indices bound to the
+required slots. The finite graph walk follows each resolved call in
+those bodies, including repeated targets and cycles. A missing or
+out-of-range binding cannot become a root in the walk. The separate
+root check in `LocalOnly.accepts` still rejects it.
+
+For a context-checked program, `LocalOnly.least` proves that every
+passing selection includes all discovered functions with verified
+tiers. `LocalOnly.discover_iff` proves that the discovered set itself
+passes whenever any selection can. For example, an unrelated body may
+call an external function. Rebinding a required slot to that body
+brings the call into scope. The minimum is over the resolved call
+graph with fixed bindings and tiers, including every call site of
+each selected verified body.
+
 For a checked program and a clean scan, `LocalOnly.reached` resolves
 each reached call to a selected verified body with the correct entry
 owner. This includes a call that has yet to take a step. Given a
