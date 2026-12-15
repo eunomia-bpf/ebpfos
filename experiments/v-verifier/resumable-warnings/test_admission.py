@@ -2,6 +2,7 @@
 """Verify built-in warning selection and shared once state in a fresh guest."""
 import csv
 import gzip
+import importlib.util
 import json
 from pathlib import Path
 import struct
@@ -19,7 +20,11 @@ SLOT = 'bpf_dummy_ops.test_1'
 
 
 def records(native):
-    from sites import candidates
+    # pytest imports this file without adding its directory to sys.path.
+    spec = importlib.util.spec_from_file_location('warning_sites', HERE / 'sites.py')
+    sites_module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sites_module)
+    candidates = sites_module.candidates
 
     image = ELF(native)
     valid, = (idx for idx, _, _ in candidates(native, {'tcp_slow_start'}))
