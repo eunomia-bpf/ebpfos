@@ -1,0 +1,9 @@
+{
+  "id": "ext4_has_journal_option",
+  "members": [
+    "ext4_has_journal_option"
+  ],
+  "entry_points": [
+    "ext4_has_journal_option"
+  ]
+}

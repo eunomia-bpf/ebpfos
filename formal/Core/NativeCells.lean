@@ -83,20 +83,20 @@ theorem byte_read_high (word : Word) :
   simp [Bytes.readNat, Bytes.byte, BitVec.toNat_ofNat, BitVec.toNat_setWidth, BitVec.toNat_ushiftRight]
   omega
 
-theorem read_pack (memory : Memory) (cell : Cell) : X86Control.readWord (pack memory) (address cell) = memory cell := by
-  have point : ∀ index, index < 8 →
-      pack memory (address cell + BitVec.ofNat 64 index).toNat = Bytes.byte (memory cell) index := by
-    intro index small
-    rw [address_offset cell index small]
-    exact pack_byte memory cell index small
-  have first : Bytes.read (fun index => pack memory (address cell + BitVec.ofNat 64 index).toNat) 0 =
-      (memory cell).setWidth 32 := by
+/-- Reading eight little-endian bytes recovers their word, independently
+of how the surrounding memory was populated. -/
+theorem read_word_of_bytes {bytes : Bytes.Memory} {pointer word : Word}
+    (point : ∀ index, index < 8 →
+      bytes (pointer + BitVec.ofNat 64 index).toNat = Bytes.byte word index) :
+    X86Control.readWord bytes pointer = word := by
+  have first : Bytes.read (fun index => bytes (pointer + BitVec.ofNat 64 index).toNat) 0 =
+      word.setWidth 32 := by
     rw [← byte_read_low]
     apply Bytes.read_frame
     intro index small
     simpa only [Nat.zero_add] using point index (by omega)
-  have second : Bytes.read (fun index => pack memory (address cell + BitVec.ofNat 64 index).toNat) 4 =
-      ((memory cell >>> 32).setWidth 32) := by
+  have second : Bytes.read (fun index => bytes (pointer + BitVec.ofNat 64 index).toNat) 4 =
+      ((word >>> 32).setWidth 32) := by
     rw [← byte_read_high]
     apply Bytes.read_frame
     intro index small
@@ -104,7 +104,13 @@ theorem read_pack (memory : Memory) (cell : Cell) : X86Control.readWord (pack me
   unfold X86Control.readWord
   dsimp only
   rw [first, second]
-  exact low_high (memory cell)
+  exact low_high word
+
+theorem read_pack (memory : Memory) (cell : Cell) : X86Control.readWord (pack memory) (address cell) = memory cell := by
+  apply read_word_of_bytes
+  intro index small
+  rw [address_offset cell index small]
+  exact pack_byte memory cell index small
 
 theorem byte_as_shift (word : BitVec width) (index : Nat) :
     Bytes.byte word index = (word >>> (8 * index)).setWidth 8 := by

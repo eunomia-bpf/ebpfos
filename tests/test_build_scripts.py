@@ -51,10 +51,11 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
     dependencies.mkdir()
     (dependencies / 'compiler_case_dependency.py').touch()
     monkeypatch.setenv('PYTHONPATH', os.path.relpath(dependencies))
-    for configured in (str(settings), None):
+    tree = tmp_path / 'selected runtime'
+    for configured, runtime in ((str(settings), None), (None, None), (str(settings), tree), (None, tree)):
         with patch('tools.toolchain.path', return_value=tmp_path/'existing-tool'):
             # Keep the placeholder tool paths out of the shared suite cache.
-            _, suite = compiler_suite.__wrapped__(configured)
+            _, suite = compiler_suite.__wrapped__(configured, runtime)
         config = suite.config
         subprocess.run([sys.executable, '-c', 'import compiler_case_dependency'],
                        cwd=config.test_exec_root, env=config.environment, check=True)
@@ -63,6 +64,8 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
         if configured:
             expected += ['--config', str(settings)]
             assert 'case-'+row['path'].removesuffix('.py').replace('/', '__') in config.available_features
+        if runtime:
+            expected += ['--runtime-tree', str(runtime.resolve())]
         assert shlex.split(command) == [*expected, row['path']]
     # Exercise both existing shell boundaries with a recording make. It
     # starts no build and preserves quotes/dollars in an explicit journal.

@@ -1,5 +1,7 @@
+import Core.NativeCells
 import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.FieldReader
+import Core.RootDiscovery
 
 /-! Read-only byte results for local functions. The analysis supplies the
 possible origins at each return, including the precise producing call for
@@ -670,6 +672,487 @@ example : validate 1 (.advance (.advance (.input 0) 3) 1) [⟨0, 4, false⟩] =
 
 end Relative
 
+namespace AddressTest
+
+/-- A comparison may have the constant on either side. Other uses of
+the integer word, including stores, cannot serve as null tests. -/
+inductive Use (width : Nat) where
+  | compare (equal : Bool) (constant : BitVec width)
+  | other
+
+variable {width : Nat} {uses : List (Use width)} {integral : Bool} {u : Use width}
+
+def check (integral : Bool) (uses : List (Use width)) : Bool :=
+  integral && decide (width = 64) && !uses.isEmpty && uses.all fun
+    | .compare _ k => k == 0
+    | .other => false
+
+/-- Evaluate the actual comparison on the converted address. -/
+def observe (addr : BitVec 64) : Use width → Option Bool
+  | .compare equal k => some ((BitVec.ofNat width addr.toNat == k) == equal)
+  | .other => none
+
+def onNull : Use width → Bool
+  | .compare equal _ => equal
+  | .other => false
+
+theorem observes (ok : check integral uses = true) (mem : u ∈ uses) (addr : BitVec 64) :
+    observe addr u = some (if addr = 0 then onNull u else !onNull u) := by
+  simp only [check, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨⟨_, rfl⟩, _⟩, every⟩ := ok
+  have test := List.all_eq_true.mp every u mem
+  cases u with
+  | other => contradiction
+  | compare equal k =>
+    have zero : k = 0 := beq_iff_eq.mp test
+    subst k
+    rw [observe, BitVec.ofNat_toNat, BitVec.setWidth_eq]
+    by_cases h : addr = 0
+    · simp [h, onNull]
+    · have ne : (addr == 0) = false := beq_eq_false_iff_ne.mpr h
+      rw [ne, if_neg h]
+      cases equal <;> rfl
+
+/-- For integral pointers and nonempty lists, the check is exact among
+conversions no wider than the source. A narrower word cannot distinguish
+zero from the first address above its range. Widening is outside the rule. -/
+theorem check_iff (narrow : width ≤ 64) (used : uses ≠ []) :
+    check true uses = true ↔
+      ∀ u ∈ uses, ∀ addr, observe addr u =
+        some (if addr = 0 then onNull u else !onNull u) := by
+  constructor
+  · exact fun ok _ mem addr => observes ok mem addr
+  · intro exactTest
+    have full : width = 64 := by
+      apply Classical.byContradiction
+      intro ne
+      obtain ⟨use, mem⟩ := List.exists_mem_of_ne_nil uses used
+      have bound : 2^width < (2:Nat)^64 := Nat.pow_lt_pow_of_lt (by decide) (by omega)
+      let high := BitVec.ofNat 64 (2^width)
+      have val : high.toNat = 2^width := by
+        simp [high, BitVec.toNat_ofNat, Nat.mod_eq_of_lt bound]
+      have pos : high ≠ 0 := by
+        intro eq
+        have nz : 0 < (2:Nat)^width := Nat.pow_pos (by decide)
+        rw [eq] at val
+        change 0 = 2^width at val
+        omega
+      have same : observe high use = observe 0 use := by
+        have trunc : BitVec.ofNat width high.toNat = BitVec.ofNat width (0 : BitVec 64).toNat := by
+          apply BitVec.eq_of_toNat_eq
+          rw [BitVec.toNat_ofNat, val, Nat.mod_self, BitVec.toNat_ofNat]
+          exact (Nat.zero_mod _).symm
+        cases use <;> simp only [observe, trunc]
+      rw [exactTest use mem, exactTest use mem, if_neg pos, if_pos rfl] at same
+      cases h : onNull use <;> simp [h] at same
+    subst width
+    simp only [check, decide_true, Bool.true_and, Bool.and_eq_true]
+    refine ⟨by simpa using used, List.all_eq_true.mpr ?_⟩
+    intro use mem
+    have h := exactTest use mem 0
+    cases use with
+    | other => contradiction
+    | compare equal k =>
+      have zero : (0 : BitVec 64) = k := by
+        cases equal <;> simpa [observe, onNull] using h
+      exact beq_iff_eq.mpr zero.symm
+
+/-- Both integral addresses are converted before an ordinary bitwise
+OR. Only the comparison observes the combined word. -/
+def paired (x y : BitVec 64) : Use width → Option Bool
+  | .compare equal k =>
+    some (((BitVec.ofNat width x.toNat ||| BitVec.ofNat width y.toNat) == k) == equal)
+  | .other => none
+
+private theorem paired_eq (x y : BitVec 64) (use : Use width) :
+    paired x y use = observe (x ||| y) use := by
+  cases use <;> simp only [paired, observe, BitVec.toNat_or, BitVec.ofNat_or]
+
+private theorem or_null (x y : BitVec 64) : x ||| y = 0 ↔ x = 0 ∧ y = 0 :=
+  BitVec.or_eq_zero_iff
+
+private theorem or_nil (x : BitVec 64) : x ||| 0 = x := BitVec.or_zero
+
+private theorem paired_observes (ok : check integral [u] = true) (x y : BitVec 64) :
+    paired x y u = some (if x = 0 ∧ y = 0 then onNull u else !onNull u) := by
+  simp only [paired_eq, observes ok (List.mem_singleton_self u), or_null]
+
+/-- Checking the final comparison is exact for the pair too. Fixing
+the other input at zero recovers the single-address necessity result. -/
+theorem paired_iff (narrow : width ≤ 64) :
+    check true [u] = true ↔
+      ∀ x y, paired x y u = some (if x = 0 ∧ y = 0 then onNull u else !onNull u) := by
+  constructor
+  · exact paired_observes
+  · intro exactPair
+    apply (check_iff narrow (by simp)).mpr
+    intro v mem x
+    obtain rfl := List.mem_singleton.mp mem
+    simpa only [paired_eq, or_nil, and_true, eq_self] using exactPair x 0
+
+/-- After both operands have been evaluated, equality splits into
+two tests joined by AND and inequality into two tests joined by OR. -/
+theorem split_pair (ok : check integral [u] = true) (x y : BitVec 64) :
+    paired x y u = (do
+      let a ← observe x u
+      let b ← observe y u
+      return if onNull u then a && b else a || b) := by
+  have test := observes ok (List.mem_singleton_self u)
+  rw [paired_observes ok, test, test]
+  by_cases hx : x = 0 <;> by_cases hy : y = 0 <;> cases h : onNull u <;>
+    simp [hx, hy, h]
+
+/-- Exact information about either input when its sibling is unknown.
+On the nonzero branch every left address remains possible, including
+zero. The right witness need not come from any particular program. -/
+theorem possible_iff (ok : check integral [u] = true) (x : BitVec 64) (bit : Bool) :
+    (∃ y, paired x y u = some bit) ↔ (bit = onNull u → x = 0) := by
+  constructor
+  · rintro ⟨y, pair⟩ rfl
+    rw [paired_observes ok] at pair
+    split at pair
+    · exact ‹x = 0 ∧ y = 0›.1
+    · cases h : onNull u <;> simp [h] at pair
+  · intro valid
+    by_cases zero : bit = onNull u
+    · exact ⟨0, by rw [paired_observes ok, if_pos (And.intro (valid zero) (rfl : (0 : BitVec 64) = 0)), zero]⟩
+    · refine ⟨1, ?_⟩
+      rw [paired_observes ok, if_neg (fun h => (by decide : (1 : BitVec 64) ≠ 0) h.2)]
+      cases bit <;> cases h : onNull u <;> simp [h] at zero ⊢
+
+/-- Recover the premise for classification or borrowing. A nonzero
+pair requires an independent null fact about the other address. -/
+theorem recover_test {x y : BitVec 64} {bit : Bool} (ok : check integral [u] = true)
+    (pair : paired x y u = some bit) (guard : bit ≠ onNull u → y = 0) :
+    observe x u = some bit := by
+  by_cases zero : bit = onNull u
+  · have hx := (possible_iff ok x bit).mp ⟨y, pair⟩ zero
+    rw [observes ok (List.mem_singleton_self u), if_pos hx, zero]
+  · simpa only [paired_eq, guard zero, or_nil] using pair
+
+/-- Recover the selected source of a nullable result, including
+forwarded choices. A comparison alone cannot supply a core type. -/
+theorem classify {inputs : Nullable.Inputs} {c : Nullable.Claim} {b : Boundary}
+    {v : Nullable.Value} {bit : Bool}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (tested : observe v.address u = some bit)
+    (valid : Nullable.checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (claim : Nullable.decode (inputs.claims owner) = some c)
+    (safe : Admitted p b) (verified : b.member owner = some .verified)
+    (row : inputs.storage slot = some v) :
+    off = 0 ∧ (∀ id ∈ providers, b.member id = some .verified) ∧
+      if bit = onNull u then v = .scalar 0 else
+        ∃ id base, c = .core id ∧ v = .object id base true ∧ base ≠ 0 := by
+  obtain ⟨zero, chain, actual, stored, supported⟩ :=
+    Nullable.origin valid result claim safe verified
+  have same := Option.some.inj (stored.symm.trans row)
+  subst actual
+  refine ⟨zero, chain, ?_⟩
+  rw [observes ok mem] at tested
+  cases v with
+  | scalar bits =>
+    have eq : bits = 0 := supported
+    simp [Nullable.Value.address, eq] at tested
+    simp [eq, tested]
+  | object id base permanent =>
+    obtain ⟨ty, pos, stable⟩ := supported
+    rw [Nullable.Value.address, if_neg pos, Option.some.injEq] at tested
+    have different : bit ≠ onNull u := by
+      rw [← tested]
+      cases onNull u <;> decide
+    rw [if_neg different]
+    exact ⟨id, base, ty, by rw [stable], pos⟩
+
+/-- A comparison on the returned word can discharge the null guard.
+The argument index and extent still come from the checked expression
+and the caller's borrow, even if other inputs have the same address. -/
+theorem borrow {args : Nat → BitVec 64} {body : Relative.Expr} {src : Option Nat}
+    {addr : BitVec 64} {claims : List Relative.Claim} {c : Relative.Claim}
+    {readable : Nat → Prop} {arity size field : Nat}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (nonzero : observe addr u = some (!onNull u))
+    (valid : Relative.validate arity body claims = some c)
+    (actual : Relative.Produces args body src addr)
+    (base : 0 < (args c.index).toNat)
+    (caller : FieldReader.Borrow readable (args c.index) size (c.delta + field)) :
+    src = some c.index ∧ addr.toNat = (args c.index).toNat + c.delta ∧
+      0 < addr.toNat ∧ FieldReader.Borrow readable addr (size - c.delta) field := by
+  apply Relative.result_borrow valid actual base (.inr ?_) caller
+  intro eq
+  rw [observes ok mem, if_pos eq] at nonzero
+  cases h : onNull u <;> simp [h] at nonzero
+
+/-- A pointer choice preserves the selected value unchanged. Follow
+edges from the tested pointer back to the return that supplied it. -/
+inductive Choice (n : Nat) where
+  | source (owner : Nat)
+  | join (first : Fin n) (rest : List (Fin n))
+
+variable {n : Nat} {graph : Fin n → Choice n} {root : Fin n}
+
+/-- A finite selection can visit a join repeatedly. It must end at
+an actual producer, regardless of whether other paths terminate. -/
+inductive Selects (graph : Fin n → Choice n) : Fin n → Nat → Prop where
+  | source {i id} : graph i = .source id → Selects graph i id
+  | join {i j id first rest} : graph i = .join first rest → j ∈ first :: rest →
+      Selects graph j id → Selects graph i id
+
+private def incoming (graph : Fin n → Choice n) (i j : Fin n) : Bool :=
+  match graph i with
+  | .source _ => false
+  | .join first rest => (first :: rest).contains j
+
+def owners (graph : Fin n → Choice n) (root : Fin n) : List Nat :=
+  (RootDiscovery.discover [root] (incoming graph)).filterMap fun i =>
+    match graph i with
+    | .source id => some id
+    | .join .. => none
+
+/-- Enumerating the finite graph preserves exactly the possible
+producer identities, including choices with cycles and shared inputs. -/
+theorem owners_exact : owner ∈ owners graph root ↔ Selects graph root owner := by
+  constructor
+  · intro mem
+    obtain ⟨i, found, value⟩ := List.mem_filterMap.mp mem
+    have selected : Selects graph i owner := by
+      cases h : graph i with
+      | source id =>
+        simp [h] at value
+        exact .source (value ▸ h)
+      | join => simp [h] at value
+    have reach := (RootDiscovery.discovery_exact ..).mp found
+    clear value found
+    induction reach with
+    | root mem =>
+      simp at mem
+      exact mem ▸ selected
+    | @next before after _ edge ih =>
+      cases h : graph before with
+      | source => simp [incoming, h] at edge
+      | join first rest => exact ih (.join h (by simpa [incoming, h] using edge) selected)
+  · intro path
+    apply List.mem_filterMap.mpr
+    suffices ∀ i, Selects graph i owner → RootDiscovery.Reached [root] (incoming graph) i →
+        ∃ j, RootDiscovery.Reached [root] (incoming graph) j ∧ graph j = .source owner by
+      obtain ⟨j, reached, src⟩ := this root path (.root (by simp))
+      exact ⟨j, (RootDiscovery.discovery_exact ..).mpr reached, by simp [src]⟩
+    clear path
+    intro i sel
+    induction sel with
+    | source h => exact fun reach => ⟨_, reach, h⟩
+    | join h mem _ ih =>
+      intro reach
+      exact ih (.next reach (by simpa [incoming, h] using mem))
+
+variable {inputs : Nullable.Inputs} {b : Boundary} {c : Nullable.Claim}
+
+/-- Combine the producers of one pointer choice. A failed decoding
+persists even when another producer always returns null. -/
+private def combine : Option Nullable.Claim → Option Nullable.Claim → Option Nullable.Claim
+  | none, _ | _, none => none
+  | some .nullOnly, x | x, some .nullOnly => x
+  | some (.core i), some (.core j) => if i = j then some (.core i) else none
+
+private def allows (result : Option Nullable.Claim) (target : Nullable.Claim) : Prop :=
+  ∃ sub, result = some sub ∧ (sub = .nullOnly ∨ sub = target)
+
+private theorem combine_iff (x y : Option Nullable.Claim) :
+    allows (combine x y) c ↔ allows x c ∧ allows y c := by
+  match x, y with
+  | none, _ | some _, none => simp [combine, allows]
+  | some .nullOnly, some _ | some (.core _), some .nullOnly => simp [combine, allows]
+  | some (.core i), some (.core j) =>
+    by_cases h : i = j
+    · simp [combine, h, allows]
+    · simp [combine, h, allows]
+      rintro rfl
+      exact fun eq => h (by cases eq; rfl)
+
+private def gather (b : Boundary) (inputs : Nullable.Inputs) : List Nat → Option Nullable.Claim
+  | [] => some .nullOnly
+  | id :: ids =>
+    if b.member id = some .verified then
+      combine (Nullable.decode (inputs.claims id)) (gather b inputs ids)
+    else none
+
+private theorem gather_iff (ids : List Nat) :
+    allows (gather b inputs ids) c ↔
+      ∀ id ∈ ids, b.member id = some .verified ∧ allows (Nullable.decode (inputs.claims id)) c := by
+  induction ids with
+  | nil => simp [gather, allows]
+  | cons id ids ih =>
+    rw [gather, List.forall_mem_cons]
+    split
+    · rename_i tier
+      simp [combine_iff, ih, tier]
+    · rename_i tier
+      simp [allows, tier]
+
+/-- Infer the strongest common declaration without a requested type.
+An empty set has no producer and cannot establish a null result. -/
+def inferChoice (graph : Fin n → Choice n) (root : Fin n)
+    (b : Boundary) (inputs : Nullable.Inputs) : Option Nullable.Claim :=
+  let ids := owners graph root
+  if ids.isEmpty then none else gather b inputs ids
+
+private theorem infer_allows : allows (inferChoice graph root b inputs) c ↔
+    (∃ id, Selects graph root id) ∧
+    ∀ id, Selects graph root id → b.member id = some .verified ∧
+      allows (Nullable.decode (inputs.claims id)) c := by
+  simp only [inferChoice, ← owners_exact]
+  cases owners graph root with
+  | nil => simp [allows]
+  | cons => simp [gather_iff]
+
+def checkChoice (graph : Fin n → Choice n) (root : Fin n)
+    (b : Boundary) (inputs : Nullable.Inputs) (c : Nullable.Claim) : Bool :=
+  decide (Nullable.decode [c] = some c) &&
+    (inferChoice graph root b inputs).any fun sub => decide (sub = .nullOnly ∨ sub = c)
+
+theorem choice_iff : checkChoice graph root b inputs c = true ↔
+    Nullable.decode [c] = some c ∧ (∃ id, Selects graph root id) ∧
+    ∀ id, Selects graph root id → b.member id = some .verified ∧
+      ∃ sub, Nullable.decode (inputs.claims id) = some sub ∧ (sub = .nullOnly ∨ sub = c) := by
+  simp only [checkChoice, Bool.and_eq_true, decide_eq_true_eq]
+  apply and_congr_right
+  intro _
+  apply Iff.trans _ (infer_allows (graph := graph) (root := root) (b := b) (inputs := inputs) (c := c))
+  cases inferChoice graph root b inputs <;> simp [allows]
+
+/-- The inferred declaration is itself supplied by a reachable
+producer. It accepts exactly the callers justified by all producers.
+In particular, an all-null choice cannot invent a core type. -/
+theorem infer_exact : inferChoice graph root b inputs = some c ↔
+    checkChoice graph root b inputs c = true ∧
+    ∃ id, Selects graph root id ∧ Nullable.decode (inputs.claims id) = some c := by
+  constructor
+  · intro inferred
+    have accepted : allows (inferChoice graph root b inputs) c := ⟨c, inferred, .inr rfl⟩
+    obtain ⟨nonempty, every⟩ := infer_allows.mp accepted
+    have witness : ∃ id, Selects graph root id ∧ Nullable.decode (inputs.claims id) = some c := by
+      apply Classical.byContradiction
+      intro missing
+      have only : allows (inferChoice graph root b inputs) .nullOnly := by
+        apply infer_allows.mpr
+        refine ⟨nonempty, ?_⟩
+        intro id path
+        obtain ⟨tier, sub, tag, subOK⟩ := every id path
+        refine ⟨tier, sub, tag, .inl ?_⟩
+        exact subOK.resolve_right fun eq => missing ⟨id, path, eq ▸ tag⟩
+      have null : c = .nullOnly := by simpa [allows, inferred] using only
+      obtain ⟨id, path⟩ := nonempty
+      obtain ⟨_, sub, tag, subOK⟩ := every id path
+      have eq : sub = c := subOK.elim (fun h => h.trans null.symm) (fun h => h)
+      exact missing ⟨id, path, eq ▸ tag⟩
+    refine ⟨choice_iff.mpr ⟨?_, nonempty, every⟩, witness⟩
+    obtain ⟨id, _, tag⟩ := witness
+    generalize inputs.claims id = tags at tag
+    match tags with
+    | [.nullOnly] | [.core (_+1)] => simp [Nullable.decode] at tag; subst c; rfl
+    | [] | [.core 0] | _ :: _ :: _ => simp [Nullable.decode] at tag
+  · rintro ⟨checked, id, path, tag⟩
+    obtain ⟨_, nonempty, every⟩ := choice_iff.mp checked
+    have accepts : allows (inferChoice graph root b inputs) c := infer_allows.mpr ⟨nonempty, every⟩
+    obtain ⟨best, inferred, refines⟩ := accepts
+    have self : allows (inferChoice graph root b inputs) best := ⟨best, inferred, .inr rfl⟩
+    obtain ⟨_, sub, same, subOK⟩ := (infer_allows.mp self).2 id path
+    have eq := Option.some.inj (same.symm.trans tag)
+    subst sub
+    rcases refines with rfl | rfl
+    · rw [show c = .nullOnly by simpa using subOK]
+      exact inferred
+    · exact inferred
+
+/-- Duplicating or reordering a join, or changing an unreachable
+declaration, preserves inference. Only the reachable producers and
+their verified status and decoded claims need to agree. -/
+theorem infer_congr {m : Nat} {next : Fin m → Choice m} {start : Fin m}
+    {after : Boundary} {updated : Nullable.Inputs}
+    (same : ∀ id, Selects graph root id ↔ Selects next start id)
+    (tiers : ∀ id, Selects graph root id →
+      (b.member id = some .verified ↔ after.member id = some .verified))
+    (tags : ∀ id, Selects graph root id →
+      Nullable.decode (inputs.claims id) = Nullable.decode (updated.claims id)) :
+    inferChoice graph root b inputs = inferChoice next start after updated := by
+  apply Option.ext
+  intro target
+  change inferChoice graph root b inputs = some target ↔
+    inferChoice next start after updated = some target
+  simp only [infer_exact, choice_iff, ← same]
+  apply and_congr
+  · apply and_congr_right
+    intro _
+    apply and_congr_right
+    intro _
+    apply forall_congr'
+    intro id
+    apply forall_congr'
+    intro path
+    rw [tags id path, tiers id path]
+  · apply exists_congr
+    intro id
+    apply and_congr_right
+    intro path
+    rw [tags id path]
+
+/-- Classify the actual selected return, retaining the provider chain
+of that return. A zero comparison on a sibling is insufficient. -/
+theorem classify_choice {v : Nullable.Value} {bit : Bool}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (tested : observe v.address u = some bit)
+    (common : checkChoice graph root b inputs c = true)
+    (selected : Selects graph root owner)
+    (valid : Nullable.checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (safe : Admitted p b) (row : inputs.storage slot = some v) :
+    off = 0 ∧ (∀ id ∈ owner :: providers, b.member id = some .verified) ∧
+      if bit = onNull u then v = .scalar 0 else
+        ∃ id base, c = .core id ∧ v = .object id base true ∧ base ≠ 0 := by
+  obtain ⟨tier, sub, tag, refines⟩ := (choice_iff.mp common).2.2 owner selected
+  obtain ⟨zero, chain, value⟩ := classify ok mem tested valid result tag safe tier row
+  refine ⟨zero, List.forall_mem_cons.mpr ⟨tier, chain⟩, ?_⟩
+  by_cases isNull : bit = onNull u
+  · simpa only [if_pos isNull] using value
+  · rw [if_neg isNull] at value ⊢
+    obtain ⟨id, base, ty, actual, pos⟩ := value
+    rcases refines with rfl | rfl
+    · contradiction
+    · exact ⟨id, base, ty, actual, pos⟩
+
+-- A loop can choose the null arm or either occurrence of the same
+-- typed return. A different reachable type invalidates the join.
+private def diamond (i : Fin 4) : Choice 4 :=
+  match i.val with
+  | 0 => .join 1 [2]
+  | 1 => .join 0 [2, 3]
+  | 2 => .source 7
+  | _ => .source 8
+
+example :
+    let b : Boundary := ⟨fun _ => some .verified, fun _ => none, fun _ => false⟩
+    let facts := fun alt : Nullable.Claim =>
+      (⟨fun _ => none, fun i => if i = 7 then [.core 3] else [alt], fun _ => []⟩ : Nullable.Inputs)
+    checkChoice diamond 0 b (facts .nullOnly) (.core 3) = true ∧
+    inferChoice diamond 0 b (facts .nullOnly) = some (.core 3) ∧
+    inferChoice diamond 3 b (facts .nullOnly) = some .nullOnly ∧
+    inferChoice diamond 0 b (facts (.core 4)) = none ∧
+    checkChoice diamond 0 b (facts (.core 4)) (.core 3) = false ∧
+    checkChoice diamond 2 b (facts (.core 4)) (.core 3) = true ∧
+    checkChoice (fun i : Fin 1 => .join i []) 0 b (facts .nullOnly) (.core 3) = false := by decide
+
+example :
+    check true [Use.compare (width := 64) true 0, .compare false 0] = true ∧
+    check true [Use.compare (width := 64) true 0, .compare false 1] = false ∧
+    check true [Use.compare (width := 64) true 0, .other] = false ∧
+    check false [Use.compare (width := 64) true 0] = false ∧
+    check true ([] : List (Use 64)) = false ∧
+    check true [Use.compare (width := 32) true 0] = false ∧
+    observe (BitVec.ofNat 64 (2^32)) (Use.compare (width := 32) true 0) = some true ∧
+    observe (BitVec.ofNat 64 (2^32)) (Use.compare (width := 64) true 0) = some false := by decide
+
+end AddressTest
+
 namespace Stack
 
 /-- Only ordinary stack pointers with known constant offsets are represented.
@@ -810,6 +1293,253 @@ theorem spill_source (ok : checkPath limit sizes actual (first :: rest) = true)
       fun i small => List.all_eq_true.mp tags i (List.mem_range.mpr small), off, ptr, delta⟩
   · contradiction
 
+/-- A decoded store into the outgoing argument area. A pointer is
+known only for a classified pointer store. A zero width has no effect. -/
+structure Store where
+  start : Nat
+  bytes : Nat
+  value : Option Pointer
+  deriving DecidableEq
+
+def Store.touches (w : Store) (pos : Nat) : Bool :=
+  decide (0 < w.bytes ∧ w.start < pos + 8 ∧ pos < w.start + w.bytes)
+
+/-- Each written byte loses its spill tag unless it belongs to a
+complete aligned pointer store. Old saved values can remain at other
+offsets, but recovering one still requires all eight tags. -/
+def Area.write (a : Area) (w : Store) : Area :=
+  let full := decide (w.start % 8 = 0 ∧ w.bytes = 8) && w.value.isSome
+  { a with
+    spilled := fun i =>
+      if w.start ≤ i ∧ i < w.start + w.bytes then full else a.spilled i
+    saved := fun i =>
+      if i = w.start ∧ 0 < w.bytes then w.value else a.saved i }
+
+def Area.record (outgoing incoming : Nat) (writes : List Store) : Area :=
+  writes.foldl Area.write ⟨outgoing, incoming, fun _ => false, fun _ => none⟩
+
+private theorem recover_iff {a : Area} {pos : Nat} {p : Pointer} :
+    recover a pos = some p ↔
+      pos % 8 = 0 ∧ pos + 8 ≤ a.outgoing ∧ pos + 8 ≤ a.incoming ∧
+      (∀ i, i < 8 → a.spilled (pos + i) = true) ∧ a.saved pos = some p := by
+  simp [recover, List.all_eq_true, Nat.le_min, and_assoc]
+
+/-- On overlap, even one changed byte suffices to invalidate the old
+pointer. Two aligned eight-byte slots cannot partially overlap. -/
+theorem recover_write {a : Area} {pos : Nat} {p : Pointer} {w : Store}
+    (aligned : pos % 8 = 0) (out : pos + 8 ≤ a.outgoing) (inc : pos + 8 ≤ a.incoming) :
+    recover (a.write w) pos = some p ↔
+      if w.touches pos then w = ⟨pos, 8, some p⟩ else recover a pos = some p := by
+  rw [recover_iff, recover_iff]
+  simp only [Area.write, aligned, out, inc, true_and]
+  by_cases hit : w.touches pos = true
+  · rw [if_pos hit]
+    simp only [Store.touches, decide_eq_true_eq] at hit
+    constructor
+    · rintro ⟨tags, saved⟩
+      let i := w.start - pos
+      have tag := tags i (by unfold i; omega)
+      rw [if_pos (by unfold i; omega)] at tag
+      obtain ⟨⟨base, width⟩, _⟩ := (show (w.start % 8 = 0 ∧ w.bytes = 8) ∧
+        w.value.isSome = true by simpa only [Bool.and_eq_true, decide_eq_true_eq] using tag)
+      have same : pos = w.start := by omega
+      rw [if_pos ⟨same, hit.1⟩] at saved
+      cases w
+      simp_all
+    · rintro rfl
+      refine ⟨fun i small => ?_, ?_⟩
+      · simp [aligned, small]
+      · simp
+  · rw [if_neg hit]
+    simp only [Store.touches, decide_eq_true_eq] at hit
+    rw [if_neg (show ¬ (pos = w.start ∧ 0 < w.bytes) by omega)]
+    apply and_congr_left
+    intro _
+    apply forall_congr'
+    intro i
+    apply forall_congr'
+    intro small
+    rw [if_neg (by omega)]
+
+private theorem write_sizes (ws : List Store) (a : Area) :
+    (ws.foldl Area.write a).outgoing = a.outgoing ∧
+    (ws.foldl Area.write a).incoming = a.incoming := by
+  induction ws generalizing a with
+  | nil => exact ⟨rfl, rfl⟩
+  | cons w ws ih => exact ih (a.write w)
+
+/-- A later overlapping write decides the result independently of
+earlier tags. Without one, even a saved pointer from before the trace
+survives unchanged. -/
+private theorem recover_suffix {a : Area} {pos : Nat} {p : Pointer} (writes : List Store) :
+    recover (writes.foldl Area.write a) pos = some p ↔
+      match writes.reverse.find? (fun w => w.touches pos) with
+      | none => recover a pos = some p
+      | some w => pos % 8 = 0 ∧ pos + 8 ≤ a.outgoing ∧ pos + 8 ≤ a.incoming ∧
+          w = ⟨pos, 8, some p⟩ := by
+  rw [← List.reverse_reverse writes, List.reverse_reverse writes.reverse]
+  generalize writes.reverse = stores
+  induction stores with
+  | nil => rfl
+  | cons w ws ih =>
+    rw [List.reverse_cons, List.foldl_append, List.foldl_cons, List.foldl_nil, List.find?_cons]
+    obtain ⟨out, inc⟩ := write_sizes ws.reverse a
+    by_cases ok : pos % 8 = 0 ∧ pos + 8 ≤ a.outgoing ∧ pos + 8 ≤ a.incoming
+    · obtain ⟨aligned, fitsOut, fitsIn⟩ := ok
+      rw [recover_write aligned (by rwa [out]) (by rwa [inc])]
+      cases w.touches pos
+      · exact ih
+      · simp only [if_true, aligned, fitsOut, fitsIn, true_and]
+    · have invalid (extra : Prop) :
+          ¬ (pos % 8 = 0 ∧ pos + 8 ≤ a.outgoing ∧ pos + 8 ≤ a.incoming ∧ extra) :=
+        fun h => ok ⟨h.1, h.2.1, h.2.2.1⟩
+      cases w.touches pos <;> cases ws.find? (fun x => x.touches pos) <;>
+        simp only [recover_iff, Area.write, out, inc, invalid, iff_self]
+
+/-- Forward byte tracking from an empty area agrees with an independent
+backwards search for the last store touching the slot. -/
+theorem last_spill_iff {outgoing incoming pos : Nat} {writes : List Store} {p : Pointer} :
+    recover (Area.record outgoing incoming writes) pos = some p ↔
+      pos % 8 = 0 ∧ pos + 8 ≤ outgoing ∧ pos + 8 ≤ incoming ∧
+      writes.reverse.find? (fun w => w.touches pos) = some ⟨pos, 8, some p⟩ := by
+  rw [Area.record, recover_suffix]
+  cases writes.reverse.find? (fun w => w.touches pos) <;> simp [recover_iff]
+
+/-- At a control-flow join keep only the common extent, common byte
+tags and pointers whose frame and offset agree on both paths. -/
+def Area.merge (a b : Area) : Area :=
+  ⟨min a.outgoing b.outgoing, min a.incoming b.incoming,
+   fun i => a.spilled i && b.spilled i,
+   fun pos => if a.saved pos = b.saved pos then a.saved pos else none⟩
+
+theorem recover_merge_iff {a b : Area} {pos : Nat} {p : Pointer} :
+    recover (a.merge b) pos = some p ↔ recover a pos = some p ∧ recover b pos = some p := by
+  simp only [recover_iff, Area.merge, Nat.le_min, Bool.and_eq_true]
+  constructor
+  · rintro ⟨aligned, ⟨left, right⟩, ⟨inA, inB⟩, tags, saved⟩
+    split at saved
+    · rename_i same
+      exact ⟨⟨aligned, left, inA, fun i lt => (tags i lt).1, saved⟩,
+        aligned, right, inB, fun i lt => (tags i lt).2, same.symm.trans saved⟩
+    · contradiction
+  · rintro ⟨⟨aligned, left, inA, tagsA, savedA⟩, _, right, inB, tagsB, savedB⟩
+    exact ⟨aligned, ⟨left, right⟩, ⟨inA, inB⟩, fun i lt => ⟨tagsA i lt, tagsB i lt⟩,
+      by simp [savedA, savedB]⟩
+
+/-- A common suffix can be checked once, including when the two
+predecessors are themselves joins with different argument bounds. -/
+theorem merge_suffix_iff {pos : Nat} {p : Pointer} (a b : Area) (suffix : List Store) :
+    recover (suffix.foldl Area.write (a.merge b)) pos = some p ↔
+      recover (suffix.foldl Area.write a) pos = some p ∧
+      recover (suffix.foldl Area.write b) pos = some p := by
+  simp only [recover_suffix suffix]
+  cases suffix.reverse.find? (fun w => w.touches pos) with
+  | none => exact recover_merge_iff
+  | some w =>
+    simp only [Area.merge, Nat.le_min]
+    constructor
+    · rintro ⟨aligned, ⟨outA, outB⟩, ⟨inA, inB⟩, saved⟩
+      exact ⟨⟨aligned, outA, inA, saved⟩, aligned, outB, inB, saved⟩
+    · rintro ⟨⟨aligned, outA, inA, saved⟩, _, outB, inB, _⟩
+      exact ⟨aligned, ⟨outA, outB⟩, ⟨inA, inB⟩, saved⟩
+
+/-- Finite control flow up to a call. A join processes the common
+stores after either predecessor. A leaf may have no stores, so a path
+that omits the spill remains represented. -/
+inductive Flow where
+  | block (writes : List Store)
+  | join (left right : Flow) (suffix : List Store)
+
+def Flow.run (outgoing incoming : Nat) : Flow → Area
+  | .block ws => Area.record outgoing incoming ws
+  | .join a b ws =>
+    ws.foldl Area.write ((a.run outgoing incoming).merge (b.run outgoing incoming))
+
+/-- Independent path expansion for the specification only. -/
+def Flow.paths : Flow → List (List Store)
+  | .block ws => [ws]
+  | .join a b ws => (a.paths ++ b.paths).map (· ++ ws)
+
+/-- Joining at every branch loses no recoverable pointer common to
+all paths. Carrying the remaining stores through the induction allows
+a later complete spill to repair disagreement at any earlier join. -/
+theorem Flow.replay_iff {pos outgoing incoming : Nat} {p : Pointer}
+    (flow : Flow) (after : List Store) :
+    recover (after.foldl Area.write (flow.run outgoing incoming)) pos = some p ↔
+      ∀ ws ∈ flow.paths, recover (Area.record outgoing incoming (ws ++ after)) pos = some p := by
+  induction flow generalizing after with
+  | block ws => simp [run, paths, Area.record, List.foldl_append]
+  | join a b ws left right =>
+    rw [run, ← List.foldl_append, merge_suffix_iff, left, right]
+    simp [paths, List.append_assoc, or_imp, forall_and]
+
+/-- For any finite nesting of joins, each path's last overlapping
+store must save exactly the same pointer at the selected slot. -/
+theorem Flow.recover_iff {pos outgoing incoming : Nat} {p : Pointer} (flow : Flow) :
+    recover (flow.run outgoing incoming) pos = some p ↔
+      ∀ ws ∈ flow.paths, pos % 8 = 0 ∧ pos + 8 ≤ outgoing ∧ pos + 8 ≤ incoming ∧
+        ws.reverse.find? (fun w => w.touches pos) = some ⟨pos, 8, some p⟩ := by
+  simpa only [List.foldl_nil, List.append_nil, last_spill_iff] using
+    flow.replay_iff (pos := pos) (outgoing := outgoing) (incoming := incoming) (p := p) []
+
+/-- Every failed recovery has a concrete explanation. Either one
+path has no usable spill or two paths recover different pointers. -/
+theorem Flow.failure_iff {pos outgoing incoming : Nat} (flow : Flow) :
+    recover (flow.run outgoing incoming) pos = none ↔
+      (∃ ws ∈ flow.paths, recover (Area.record outgoing incoming ws) pos = none) ∨
+      (∃ a ∈ flow.paths, ∃ b ∈ flow.paths,
+        recover (Area.record outgoing incoming a) pos ≠
+        recover (Area.record outgoing incoming b) pos) := by
+  have all (p : Pointer) :
+      recover (flow.run outgoing incoming) pos = some p ↔
+        ∀ ws ∈ flow.paths, recover (Area.record outgoing incoming ws) pos = some p := by
+    simpa using flow.replay_iff (pos := pos) (outgoing := outgoing) (incoming := incoming)
+      (p := p) []
+  constructor
+  · intro failed
+    have path : ∃ ws, ws ∈ flow.paths := by
+      clear failed all
+      induction flow with
+      | block ws => exact ⟨ws, by simp [paths]⟩
+      | join a b suffix left _ =>
+        obtain ⟨ws, member⟩ := left
+        exact ⟨ws ++ suffix, by rw [paths]; exact List.mem_map.mpr ⟨ws, List.mem_append.mpr (.inl member), rfl⟩⟩
+    obtain ⟨a, ha⟩ := path
+    cases found : recover (Area.record outgoing incoming a) pos with
+    | none => exact Or.inl ⟨a, ha, found⟩
+    | some p =>
+      right
+      apply Classical.byContradiction
+      intro same
+      have result := (all p).mpr fun b hb => by
+        apply Classical.byContradiction
+        intro different
+        exact same ⟨a, ha, b, hb, by rw [found]; exact Ne.symm different⟩
+      rw [failed] at result
+      contradiction
+  · intro reason
+    cases found : recover (flow.run outgoing incoming) pos with
+    | none => rfl
+    | some p =>
+      have every := (all p).mp found
+      rcases reason with ⟨ws, hw, bad⟩ | ⟨a, ha, b, hb, different⟩
+      · rw [every ws hw] at bad
+        contradiction
+      · exact (different ((every a ha).trans (every b hb).symm)).elim
+
+/-- The selected argument of any wrapper in a checked return chain
+comes from an intact spill on every path to that call. -/
+theorem merged_spill_source (ok : checkPath limit sizes actual (first :: rest) = true)
+    {call : Call} (member : call ∈ first :: rest) {pos outgoing incoming : Nat}
+    {flow : Flow}
+    (slot : call.slots[call.index]? = some (recover (flow.run outgoing incoming) pos)) :
+    ∃ off, off + call.delta = actual.offset ∧
+      ∀ ws ∈ flow.paths, ws.reverse.find? (fun w => w.touches pos) =
+        some ⟨pos, 8, some ⟨actual.frame, off⟩⟩ := by
+  obtain ⟨off, found, _, _, delta⟩ := (path_iff.mp ok).2 call member
+  have recovered := Option.some.inj (slot.symm.trans found)
+  exact ⟨off, delta, fun ws path => (flow.recover_iff.mp recovered ws path).2.2.2⟩
+
 /-- After a successful return, a read at a nonnegative displacement
 fits precisely when its end stays at or below the original frame top. -/
 theorem result_extent {base : BitVec 64} {size : Nat}
@@ -854,6 +1584,136 @@ theorem result_borrow {base : BitVec 64} {size view field : Nat} {readable : Nat
     simpa using (within 0 view).mpr (by simpa using fits)
   exact ⟨bound, addr, by rw [addr]; omega, inside, by rwa [addr], by rwa [addr]⟩
 
+/-- Store payloads are independent of the spill classification. The
+bytes of a scalar or partial write can have arbitrary values. -/
+structure Write where
+  store : Store
+  data : Bytes.Memory
+
+def Write.apply (base : Nat) (mem : Bytes.Memory) (w : Write) : Bytes.Memory :=
+  fun addr =>
+    let start := base + w.store.start
+    if start ≤ addr ∧ addr < start + w.store.bytes then w.data (addr - start)
+    else mem addr
+
+/-- A decoded full pointer store writes the actual address bits for
+its frame. Equal bytes alone do not confer pointer provenance. -/
+def Write.Faithful (top : Nat → BitVec 64) (w : Write) : Prop :=
+  ∀ p, w.store.value = some p → w.store.bytes = 8 →
+    ∀ i, i < 8 → w.data i = Bytes.byte (top p.frame + BitVec.ofInt 64 p.offset) i
+
+private theorem last_bytes {top : Nat → BitVec 64} {writes : List Write}
+    {pos : Nat} {p : Pointer} (base : Nat) (mem : Bytes.Memory)
+    (faithful : ∀ w ∈ writes, w.Faithful top)
+    (last : (writes.map Write.store).reverse.find? (fun w => w.touches pos) =
+      some ⟨pos, 8, some p⟩) :
+    ∀ i, i < 8 → writes.foldl (Write.apply base) mem (base + pos + i) =
+      Bytes.byte (top p.frame + BitVec.ofInt 64 p.offset) i := by
+  rw [← List.map_reverse] at last
+  rw [← List.reverse_reverse writes]
+  rw [← List.reverse_reverse writes] at faithful
+  generalize writes.reverse = ws at *
+  induction ws with
+  | nil => contradiction
+  | cons w ws ih =>
+    rw [List.reverse_cons, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    rw [List.map_cons, List.find?_cons] at last
+    intro i small
+    rw [List.reverse_cons] at faithful
+    by_cases hit : w.store.touches pos = true
+    · rw [hit] at last
+      have saved := Option.some.inj last
+      have bytes := faithful w (by simp) p (by rw [saved]) (by rw [saved]) i small
+      simp [Write.apply, saved, small, show base + pos + i - (base + pos) = i by omega, bytes]
+    · rw [Bool.eq_false_iff.mpr hit] at last
+      have prior := ih (fun v hv => faithful v (List.mem_append.mpr (.inl hv))) last i small
+      simp only [Store.touches, decide_eq_true_eq] at hit
+      simp only [Write.apply]
+      rw [if_neg (by omega)]
+      exact prior
+
+/-- Read the selected eight bytes from the resulting memory using the
+native little-endian reader. The whole slot must fit without wrap. -/
+theorem Flow.read_spill {flow : Flow} {pos outgoing incoming : Nat} {p : Pointer}
+    {top : Nat → BitVec 64} {writes : List Write} {base : BitVec 64} (mem : Bytes.Memory)
+    (ok : recover (flow.run outgoing incoming) pos = some p)
+    (path : writes.map Write.store ∈ flow.paths)
+    (faithful : ∀ w ∈ writes, w.Faithful top) (room : base.toNat + outgoing ≤ 2^64) :
+    X86Control.readWord (writes.foldl (Write.apply base.toNat) mem)
+      (base + BitVec.ofNat 64 pos) = top p.frame + BitVec.ofInt 64 p.offset := by
+  obtain ⟨_, fits, _, last⟩ := flow.recover_iff.mp ok _ path
+  apply NativeCells.read_word_of_bytes
+  intro i small
+  have addr : (base + BitVec.ofNat 64 pos + BitVec.ofNat 64 i).toNat =
+      base.toNat + pos + i := by
+    rw [BitVec.toNat_add, BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show pos < 2^64 by omega),
+      Nat.mod_eq_of_lt (show base.toNat + pos < 2^64 by omega),
+      Nat.mod_eq_of_lt (show i < 2^64 by omega), Nat.mod_eq_of_lt (by omega)]
+  rw [addr]
+  exact last_bytes _ mem faithful last i small
+
+/-- The actual word loaded from the argument slot, adjusted by the
+wrapper's signed displacement, yields the bounded caller borrow. -/
+theorem loaded_borrow {flow : Flow} {pos outgoing incoming : Nat}
+    {top : Nat → BitVec 64} {writes : List Write} {argBase base : BitVec 64}
+    {size view field : Nat} {readable : Nat → Prop} (mem : Bytes.Memory)
+    (ok : checkPath limit sizes actual (first :: rest) = true)
+    {call : Call} (member : call ∈ first :: rest)
+    (slot : call.slots[call.index]? = some (recover (flow.run outgoing incoming) pos))
+    (path : writes.map Write.store ∈ flow.paths)
+    (faithful : ∀ w ∈ writes, w.Faithful top) (room : argBase.toNat + outgoing ≤ 2^64)
+    (frame : sizes[actual.frame]? = some size) (extent : base.toNat + size ≤ 2^64)
+    (layout : top actual.frame = base + BitVec.ofNat 64 size)
+    (fits : actual.offset + view ≤ 0) (inside : field + 4 ≤ view)
+    (aligned : (base.toNat + (size + actual.offset).toNat + field) % 4 = 0)
+    (live : ∀ i, i < view → readable (base.toNat + (size + actual.offset).toNat + i)) :
+    let word := X86Control.readWord (writes.foldl (Write.apply argBase.toNat) mem)
+      (argBase + BitVec.ofNat 64 pos)
+    let addr := word + BitVec.ofInt 64 call.delta
+    addr.toNat = base.toNat + (size + actual.offset).toNat ∧
+      FieldReader.Borrow readable addr view field := by
+  obtain ⟨off, found, _, _, delta⟩ := (path_iff.mp ok).2 call member
+  have load := Flow.read_spill mem (Option.some.inj (slot.symm.trans found)) path faithful room
+  dsimp only at load ⊢
+  rw [load, BitVec.add_assoc _ (BitVec.ofInt 64 off), ← BitVec.ofInt_add, delta, layout]
+  exact (result_borrow ok frame extent fits inside aligned live).2
+
+/-- The address and borrow from `loaded_borrow` describe the read after
+the argument stores. If every store misses the selected field, the
+certified reader sees the original value. Other frame bytes may change. -/
+theorem load_after_spills {writes : List Write} {argBase target view field : Nat}
+    {addr : BitVec 64} {readable : Nat → Prop} {program : FieldReader.Program}
+    (mem : Bytes.Memory) (result : FieldReader.Word)
+    (resolved : addr.toNat = target ∧ FieldReader.Borrow readable addr view field)
+    (cert : FieldReader.Certificate program field)
+    (apart : ∀ w ∈ writes, argBase + w.store.start + w.store.bytes ≤ target + field ∨
+      target + field + 4 ≤ argBase + w.store.start) :
+    let bytes := writes.foldl (Write.apply argBase) mem
+    let value := Bytes.readNat mem (target + field)
+    Replacement.Execution (FieldReader.Step program) ⟨0, result, addr, bytes, false⟩ [value]
+      ⟨2, BitVec.ofNat 64 value, addr, bytes, true⟩ ∧
+    ∀ i, i < 4 → readable (target + field + i) := by
+  obtain ⟨eq, borrow⟩ := resolved
+  have same : Bytes.read (writes.foldl (Write.apply argBase) mem) (target + field) =
+      Bytes.read mem (target + field) := by
+    apply Bytes.read_frame
+    intro i small
+    induction writes generalizing mem with
+    | nil => rfl
+    | cons w tail ih =>
+      obtain ⟨miss, rest⟩ := List.forall_mem_cons.mp apart
+      rw [List.foldl_cons, ih _ rest]
+      unfold Write.apply
+      rw [if_neg (by omega)]
+  have run := FieldReader.field_execution cert (writes.foldl (Write.apply argBase) mem)
+    addr result view borrow.extent borrow.field
+  rw [eq, ← Bytes.read_toNat, same, Bytes.read_toNat] at run
+  refine ⟨run, ?_⟩
+  intro i small
+  have live := FieldReader.access_readable borrow i small
+  rwa [Bytes.address_no_wrap addr field view borrow.extent borrow.field, eq] at live
+
 /- The seventh slot supplies an interior pointer. Both wrappers return
 the same byte, one by moving backwards and the other forwards. -/
 private def outer : Call :=
@@ -879,6 +1739,28 @@ example : checkPath 512 [16] ⟨0, -8⟩ [seventh outgoing, inner] = true ∧
       [seventh {outgoing with incoming := 15}, inner] = false ∧
     checkPath 512 [16] ⟨0, -8⟩
       [seventh {outgoing with outgoing := 15}, inner] = false := by decide
+
+-- Crossing the slot boundary changes just one byte of the argument.
+-- A complete store after the join can supply a fresh pointer again.
+private def saveArg : Store := ⟨8, 8, some ⟨0, -4⟩⟩
+-- Even a one-byte scalar overwrite that leaves the word unchanged
+-- removes the spill evidence for that slot.
+example :
+    let ptr : BitVec 64 := 0x1122334455667788
+    let save : Write := ⟨saveArg, Bytes.byte ptr⟩
+    let same : Write := ⟨⟨15, 1, none⟩, fun _ => 0x11⟩
+    let writes := [save, same]
+    X86Control.readWord (writes.foldl (Write.apply 0) (fun _ => 0)) 8 = ptr ∧
+      recover (Area.record 16 16 (writes.map Write.store)) 8 = none := by decide
+
+private def damaged := Area.record 16 16 [saveArg, ⟨7, 2, none⟩]
+private def intact := Area.record 16 16 [saveArg, ⟨0, 8, none⟩]
+private def joined := intact.merge damaged
+
+example : checkPath 512 [16] ⟨0, -8⟩ [seventh intact, inner] = true ∧
+    checkPath 512 [16] ⟨0, -8⟩ [seventh joined, inner] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩ [seventh (joined.write saveArg), inner] = true ∧
+    recover (intact.merge (Area.record 16 16 [⟨8, 8, some ⟨1, -4⟩⟩])) 8 = none := by decide
 
 /- A wrapper's local survives the inner return only. A matching offset
 in another live frame cannot discharge the outer obligation. -/
