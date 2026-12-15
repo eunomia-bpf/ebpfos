@@ -177,6 +177,11 @@ forwarded stack read. Its immediate and flushed return proofs preserve actual
 native registers. Existing EBPFOS call instances bind fetched source CALLs,
 typed saved frames, native target and pushed return word before the prologue;
 private-stack representation and the complete global call bridge remain open.
+
+[`SafePoll.lean`](../formal/Instances/EBPFOS/SafePoll.lean) checks the
+instruction images of counted and plain flag polls and separates counter
+bounds from resident producer progress assumptions.
+
 `Core/X86TSO.lean` proves own-head flush/read preservation on the original FIFO.
 `Core/NativeCells.lean` carries other-CPU pending-writer isolation through all
 original TSO events while permitting arbitrary old owner writes, then derives
@@ -200,6 +205,11 @@ the owner's new R10, saved frame and actual component code agree. Existing
 capture-history proofs also bind native header entry after arbitrary modeled
 rule/queue/migration history to its immutable origin's provider. Native prefix,
 local-stack layout and full global CALL/RET correspondence remain separate.
+
+[`SafeEntry.lean`](../formal/Instances/EBPFOS/SafeEntry.lean) relates
+subsystem callback types and signed pointer ranges to the byte bounds
+of loads from the original argument object.
+
 `formal/Instances/EBPFOS/FrameGlobal.lean` joins the actual captured header to
 the existing `X86Program.Global` and its finite/infinite all-CPU field/TSO/
 migration histories. It derives full relatedness and readiness from initial

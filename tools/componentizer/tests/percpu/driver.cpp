@@ -15,7 +15,7 @@ int main(int argc, char **argv)
  bool nested = !std::strcmp(argv[3], "nested");
  bool choice = nested || !std::strcmp(argv[3], "choice");
  bool checked = choice || !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed") ||
-                !std::strcmp(argv[3], "pointer");
+                !std::strcmp(argv[3], "pointer") || !std::strcmp(argv[3], "local");
  bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined") || checked;
  unsigned errors = 0;
  std::puts("route,load_rc,comparisons,failures,null_returns");

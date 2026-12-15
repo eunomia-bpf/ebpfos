@@ -33,21 +33,21 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
     guards.push_back(cmp);
   }
 
-  // A pointer guard is already a use of one of the casts. Choose an
-  // existing evaluation that dominates all others, independent of block
-  // order. Never speculate a selection onto a bypass path.
+  // Start at the earliest existing test or cast dominating this cast.
+  // Independent branches keep their own selections. Never move one
+  // onto a path that bypasses its test.
   DominatorTree dom(*address->getFunction());
   Instruction *point=address;
   for(auto *user:sum->users())
     if(dom.dominates(cast<Instruction>(user),point))point=cast<Instruction>(user);
-  for(auto *user:sum->users())
-    if(point!=user && !dom.dominates(point,cast<Instruction>(user)))return;
   if(point!=address)address->moveBefore(point);
   for(auto *peer:peers) {
+    if(!dom.dominates(address,peer))continue;
     peer->replaceAllUsesWith(address);
     peer->eraseFromParent();
   }
   for(auto *guard:guards) {
+    if(!dom.dominates(address,guard))continue;
     IRBuilder<> test(guard);
     guard->replaceAllUsesWith(test.CreateICmp(guard->getPredicate(),address,
         Constant::getNullValue(address->getType())));

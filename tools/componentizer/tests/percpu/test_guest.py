@@ -37,6 +37,7 @@ def test_guest(guest_arguments):
              'integer': ['-DJOINED_INDEX', '-DINTEGER_GUARD'],
              'nested': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNESTED_CHOICE'],
              'choice': ['-DJOINED_INDEX', '-DJOINED_POINTER'],
+             'local': ['-DJOINED_INDEX', '-DINTEGER_GUARD', '-DLOCAL_GUARDS'],
              'pointer': ['-DJOINED_INDEX', '-DPOINTER_GUARD'],
              'delayed': ['-DJOINED_INDEX', '-DINTEGER_GUARD', '-DDELAYED_GUARD'],
              'extended': ['-DJOINED_INDEX', '-DSHIFTED_INDEX', '-DEXTEND_JOIN'],

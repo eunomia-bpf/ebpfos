@@ -62,7 +62,11 @@ SEC("syscall") int joined(void *ctx)
 	if (!probe || *probe < 0)
 		return -1;
 #elif defined(INTEGER_GUARD)
-#ifndef DELAYED_GUARD
+#ifdef LOCAL_GUARDS
+	/* Only the chosen branch tests and casts the address. */
+	if (request[1])
+		return address ? *(volatile int *)address : -1;
+#elif !defined(DELAYED_GUARD)
 	/* Both branches test the address word after the pointer cast. */
 	volatile int *first = (void *)address;
 	if (request[1])
@@ -71,7 +75,7 @@ SEC("syscall") int joined(void *ctx)
 	if (!address)
 		return -1;
 #endif
-#ifdef DELAYED_GUARD
+#if defined(DELAYED_GUARD) || defined(LOCAL_GUARDS)
 	/* Both volatile reads use the same checked address. */
 	if (*(volatile int *)address < 0)
 		return -1;
