@@ -355,4 +355,8 @@ def check_readonly_execution(tmp_path, output, image, files, results):
         for row, (name, value) in zip(rows, results.items(), strict=True):
             assert row == {'object': f'/{name}.o', 'loaded': '1', 'error': '0', 'runs': '1'}, row
             values = list(csv.DictReader(io.StringIO(read(f'{label}-{name}.csv'))))
-            assert values == [{'input': '0', 'result': str(value)}], (label, name, values)
+            if isinstance(value, range):
+                assert len(values) == 1 and values[0]['input'] == '0', (label, name, values)
+                assert int(values[0]['result']) in value, (label, name, values)
+            else:
+                assert values == [{'input': '0', 'result': str(value)}], (label, name, values)
