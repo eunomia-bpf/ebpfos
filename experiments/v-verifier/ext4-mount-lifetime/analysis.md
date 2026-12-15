@@ -71,6 +71,10 @@ repository environment with its root on the module path. Supply the
 matching native image tree, the prepared single-entry component directory
 (unit `0_26224` on this image), the guest recording executable and its
 terminal library, and a fresh output path. Keep assertions enabled.
+Supply the terminal library from the same guest distribution as the
+recorder. The runner searches its directory for additional shared
+libraries and stages them under the guest library directory. Libraries
+already staged for the publication command keep their original paths.
 The runner checks the instruction layout and compares the guest kernel
 notes, including the build ID, with the checked executable before enabling
 probes. It checks the size and modification time of the snapshot backing

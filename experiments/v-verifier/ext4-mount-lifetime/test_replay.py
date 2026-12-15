@@ -3,7 +3,11 @@
 from pathlib import Path
 import runpy
 import struct
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 check_samples = runpy.run_path(str(Path(__file__).with_name("check.py")))["check_samples"]
 NAME = "ext4_has_journal_option"
@@ -27,6 +31,37 @@ def sample(pid):
     return (f"busybox {pid} [001] 1.0: mem:0x1000:x:\n"
             f"  1000 {SYMBOL}+0x0 ({SYMBOL})\n"
             "  2000 get_tree_bdev_flags+0x1 ([kernel.kallsyms])\n")
+
+
+class RecorderDependencies(unittest.TestCase):
+    def test_library_next_to_terminal_library(self):
+        here = Path(__file__).resolve().parent
+        with patch.object(sys, "path", [str(here), str(here.parents[2]), *sys.path]):
+            stage = runpy.run_path(str(here / "run.py"))["stage_recorder"]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lib = root / "lib"
+            lib.mkdir()
+            # The recorder cannot find this dependency in its own directory.
+            helper = lib / "libmount_sample.so"
+            subprocess.run(["cc", "-shared", "-fPIC", "-x", "c", "-", "-o", helper],
+                           input=b"int sample(void) { return 0; }", check=True)
+            perf = root / "recorder"
+            subprocess.run(["cc", "-x", "c", "-", "-L", lib, "-lmount_sample", "-o", perf],
+                           input=b"int sample(void); int main(void) { return sample(); }", check=True)
+            terminal = lib / "libslang.so.2.3.3"
+            terminal.write_bytes(helper.read_bytes())
+            guest = "lib/x86_64-linux-gnu/"
+            files = {}
+            stage(files, perf, terminal)
+            self.assertEqual(files["perf"], perf)
+            self.assertEqual(files[guest + "libslang.so.2"], terminal)
+            self.assertEqual(files[guest + helper.name], helper)
+            self.assertFalse(any(str(root) in "/" + key for key in files))
+            existing = root / "already-staged"
+            files[guest + helper.name] = existing
+            stage(files, perf, terminal)
+            self.assertEqual(files[guest + helper.name], existing)
 
 
 class MountReplay(unittest.TestCase):
