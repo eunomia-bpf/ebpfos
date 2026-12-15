@@ -24,6 +24,11 @@ def run(*args, **kwargs):
 
 
 def build(tree, out, packager, cases=CASES):
+    providers = prepare(tree, out, cases)
+    package(tree, out, packager, cases, providers)
+
+
+def prepare(tree, out, cases):
     native = tree / 'inputs/native.vmlinux'
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
@@ -39,6 +44,11 @@ def build(tree, out, packager, cases=CASES):
             '-passes=ebpfos-btf-native-object-descriptions,verify', rebound, '-o', out / (name + '.bc'),
             env=dict(os.environ, EBPFOS_TYPE_BTF=str(native)))
 
+    return providers
+
+
+def package(tree, out, packager, cases, providers):
+    native = tree / 'inputs/native.vmlinux'
     for label, case in cases.items():
         root, *callees = case['inputs']
         work = out / label

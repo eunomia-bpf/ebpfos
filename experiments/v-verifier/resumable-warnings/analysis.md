@@ -266,3 +266,20 @@ All six originals failed with `-EINVAL`. The six conversions carried zero
 native warning bytes and failed with `-EACCES`. None published or ran.
 Each list was empty. No alternate policy was attempted. Linking moved
 the call boundary for both roots. Neither root reached body verification.
+
+### Replaying the scheduler measurements
+
+Both archives are under `results/verified-scopes/`. Extract each into a
+separate directory. The last column gives the directory to pass to
+`scheduler.py --report JOB DIR` relative to that extraction.
+
+| Job | Archive | Directory |
+| --- | --- | --- |
+| 5861 | `6e58c8a117-scheduler-local-574c81e469d6/raw.tar.gz` | `measured` (incomplete manifests, inspect `paired/` directly) |
+| 5863 | `6e58c8a117-scheduler-local-574c81e469d6/raw.tar.gz` | `complete` |
+| 5871 | `6e58c8a117-scheduler-local-574c81e469d6/raw.tar.gz` | `final-run` |
+| 5892 | `e4bc6e491d-resident-cf2b92bf6c1c/raw.tar.gz` | `scheduler` |
+| 5897 | `e4bc6e491d-resident-cf2b92bf6c1c/raw.tar.gz` | `repeat-run` |
+
+Packaging and replay both read the defined functions from the rebound
+bitcode saved alongside each run. Replay needs no prepared source tree.

@@ -10,28 +10,32 @@ import run
 from tools.eval.composition.version import defined_functions
 
 
-def configurations(directory, *, replay=False):
-    # A prepared unit may carry private source bodies. Collect them from
-    # the selected inputs before packaging, never from guest diagnostics.
-    if not replay:
-        providers = json.loads((directory / 'source-providers.json').read_text())['units']
-
-    def bodies(name):
-        path = directory / (name + '.bc') if replay else directory / providers[name][0] / 'load.bc'
-        functions = defined_functions(path)
-        assert name in functions
-        return functions
-
+def configurations():
     cases = {}
     for root, groups in json.loads((run.HERE / 'scheduler.json').read_text()).items():
-        case = cases[root] = run.CASES[root]
+        parent = root
+        cases[root] = run.CASES[root]
         for depth, group in enumerate(groups, 1):
-            inputs = group['inputs']
-            members = case['members'] + inputs + [f for n in inputs for f in bodies(n)]
-            case = dict(inputs=case['inputs'] + inputs, members=list(dict.fromkeys(members)),
-                        blocked=group['blocked'], parent=root if depth == 1 else root + str(depth - 1))
-            cases[root + str(depth)] = case
+            label = root + str(depth)
+            cases[label] = dict(inputs=cases[parent]['inputs'] + group['inputs'],
+                                blocked=group['blocked'], parent=parent)
+            parent = label
     return cases
+
+
+def bind_members(out, cases):
+    # Include private bodies from the exact inputs passed to the linker.
+    for case in cases.values():
+        if 'parent' not in case:
+            continue
+        parent = cases[case['parent']]
+        added = case['inputs'][len(parent['inputs']):]
+        members = parent['members'] + added
+        for name in added:
+            functions = defined_functions(out / (name + '.bc'))
+            assert name in functions
+            members.extend(functions)
+        case['members'] = list(dict.fromkeys(members))
 
 
 def edges(work, variant):
@@ -73,10 +77,11 @@ def boundaries(out, cases):
 
 
 if __name__ == '__main__':
+    cases = configurations()
     if sys.argv[1] == '--report':
         _, _, job, output = sys.argv
         out = Path(output)
-        cases = configurations(out, replay=True)
+        bind_members(out, cases)
         counts = boundaries(out, cases)
         rows = list(run.measurements(out, cases))
         writer = csv.writer(sys.stdout, lineterminator='\n')
@@ -87,9 +92,10 @@ if __name__ == '__main__':
             writer.writerow((*row, *counts[row[0]], int(job)))
     else:
         tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
-        cases = configurations(tree / 'inputs/prepared')
         out.mkdir()
-        run.build(tree, out, run.toolchain.path('native-component'), cases)
+        providers = run.prepare(tree, out, cases)
+        bind_members(out, cases)
+        run.package(tree, out, run.toolchain.path('native-component'), cases, providers)
         print(boundaries(out, cases))
         run.compare(tree, out, cases)
         for row in run.measurements(out, cases):
