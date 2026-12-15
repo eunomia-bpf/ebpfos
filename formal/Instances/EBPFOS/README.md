@@ -587,6 +587,17 @@ as replay for every starting count and limit, including rejection.
 For a typed path, `path_iff` identifies the least sufficient limit
 as the initial count plus `spare`. This describes the given path only.
 
+`Capacity.relocated` preserves the order of changes across all slots
+of an object and kind under a checked translation. Individual token
+histories alone cannot distinguish releasing one reference before
+retaining another from performing the same operations in reverse.
+With a checked inverse on a closed region, `Capacity.rollback_iff`
+joins the original prefix summary with the replacement's continuation
+summary. The resulting capacity covers exactly the restored path,
+including the pause and the last state. Both snapshots use the same
+resource table and resident mapping. The result does not establish
+that the replacement's own state annotations are valid.
+
 `B2.Counted.replay_checked` gives a sufficient static check. It counts
 simultaneous holdings at every node, so slots used at disjoint times
 can share capacity. An unreachable node can make the check conservative.

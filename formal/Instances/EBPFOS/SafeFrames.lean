@@ -468,6 +468,15 @@ private theorem instruction {i : Nat} {n : Node} (ok : r.checkAt p q i = true)
     refine ⟨t, rfl, ?_⟩
     simpa [checkAt, found, h, and_assoc] using ok
 
+private theorem actions_at {i : Nat} (ok : r.checkAt p q i = true) :
+    ∃ a, (p.nodes[i]?).map Node.action = some a ∧
+      (q.nodes[r.pc i]?).map Node.action = some (r.action a) := by
+  cases found : p.nodes[i]? with
+  | none => simp [checkAt, found] at ok
+  | some n =>
+    obtain ⟨_, atPC, _, same, _⟩ := instruction ok found
+    exact ⟨n.action, rfl, by rw [atPC, ← same]; rfl⟩
+
 private theorem move_step (ok : r.checkAt p q m.pc = true)
     (step : ContextTyping.Step p native m u) :
     ContextTyping.Step q native (r.machine m) (r.machine u) := by
@@ -517,18 +526,12 @@ theorem replay (ok : r.checkTrace p q pcs = true)
     obtain ⟨moved, events⟩ := ih tail later
     refine ⟨⟨rfl, _, move_step here step, moved⟩, fun token => ?_⟩
     have change : tokenChange q token (r.pc m.pc) = tokenChange p token m.pc := by
-      cases found : p.nodes[m.pc]? with
-      | none => simp [checkAt, found] at here
-      | some n =>
-        obtain ⟨_, atPC, _, same, _⟩ := instruction here found
-        have src : (p.nodes[m.pc]?).map Node.action = some n.action := by rw [found]; rfl
-        have dst : (q.nodes[r.pc m.pc]?).map Node.action = some (r.action n.action) := by
-          rw [atPC, ← same]; rfl
-        unfold tokenChange
-        rw [src, dst]
-        cases n.action with
-        | primitive op _ => cases op <;> rfl
-        | _ => rfl
+      obtain ⟨a, src, dst⟩ := Relocation.actions_at here
+      unfold tokenChange
+      rw [src, dst]
+      cases a with
+      | primitive op _ => cases op <;> rfl
+      | _ => rfl
     simp only [List.map_cons, List.filterMap_cons, change, events]
 
 open Publication
@@ -849,6 +852,25 @@ private theorem append_path {v : Machine} {more : List Nat}
     obtain ⟨rfl, next, step, rest⟩ := first
     exact ⟨rfl, next, step, ih rest⟩
 
+private theorem rollback_trace {s : ContextTyping.State} {v : Machine} {more : List Nat}
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (before : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u)
+    (after : Follows (ContextTyping.Step q native) (r.machine u) more v) :
+    Follows (ContextTyping.Step p native) u (more.map back.pc) (back.machine v) ∧
+    r.machine (back.machine v) = v ∧
+    back.checkTrace q p more = true := by
+  have moved := (replay (region_covers ok before).1 before).1
+  have whole : Follows (ContextTyping.Step q native) ⟨r.pc entry, s, []⟩
+      (pcs.map r.pc ++ more) v := append_path moved after
+  have rev := reverse_region ok inv
+  have all := (region_covers rev whole).1
+  simp only [checkTrace, List.all_append, Bool.and_eq_true] at all
+  have tail : back.checkTrace q p more = true := Bool.and_eq_true_iff.mpr ⟨all.1, all.2.2⟩
+  obtain ⟨run, _⟩ := replay tail after
+  rw [undo_pause ok inv before] at run
+  exact ⟨run, undo_pause rev (inverse_image ok inv) whole, tail⟩
+
 /-- Work performed after publication corresponds to a continuation
 from the exact old pause. The new endpoint is recovered by translating
 that continuation's endpoint, even after more calls or returns. -/
@@ -861,16 +883,8 @@ theorem rollback_after {s : ContextTyping.State} {v : Machine} {more : List Nat}
     r.machine (back.machine v) = v ∧
     ∀ token, (more.map back.pc).filterMap (tokenChange p token) =
       more.filterMap (tokenChange q token) := by
-  have moved := (replay (region_covers ok before).1 before).1
-  have whole : Follows (ContextTyping.Step q native) ⟨r.pc entry, s, []⟩
-      (pcs.map r.pc ++ more) v := append_path moved after
-  have rev := reverse_region ok inv
-  have all := (region_covers rev whole).1
-  simp only [checkTrace, List.all_append, Bool.and_eq_true] at all
-  have tail : back.checkTrace q p more = true := Bool.and_eq_true_iff.mpr ⟨all.1, all.2.2⟩
-  obtain ⟨run, events⟩ := replay tail after
-  rw [undo_pause ok inv before] at run
-  exact ⟨run, undo_pause rev (inverse_image ok inv) whole, events⟩
+  obtain ⟨run, same, tail⟩ := rollback_trace ok inv before after
+  exact ⟨run, same, (replay tail after).2⟩
 
 /-- Rollback still checks policy and root contracts in the restored
 snapshot. The forward binding and inverse checks provide the reverse
@@ -1614,6 +1628,60 @@ theorem path_iff (checked : check p = true) (balance : balanced p = true)
     · contradiction
     · exact iff_of_false (by assumption) (by assumption)
   · contradiction
+
+/-- Checking the executed sites preserves the interleaving of changes
+to different slots of one object. Separate per-token lists would lose
+the distinction between retaining before and after a release. -/
+theorem relocated {r : Relocation} {q : Program} {pcs : List Nat}
+    (ok : r.checkTrace p q pcs = true) (resolve : String → Nat) (key : Nat)
+    (kind : ResourceKind) :
+    (pcs.map r.pc).filterMap (change q (slots q resolve key kind)) =
+      pcs.filterMap (change p (slots p resolve key kind)) := by
+  simp only [Relocation.checkTrace, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨layout, sites⟩ := ok
+  have same : slots q resolve key kind = slots p resolve key kind := by
+    unfold slots
+    rw [layout]
+  rw [same]
+  induction pcs with
+  | nil => rfl
+  | cons i rest ih =>
+    obtain ⟨here, later⟩ := Bool.and_eq_true_iff.mp sites
+    have event : change q (slots p resolve key kind) (r.pc i) =
+        change p (slots p resolve key kind) i := by
+      obtain ⟨a, src, dst⟩ := Relocation.actions_at here
+      unfold change
+      rw [src, dst]
+      cases a with
+      | primitive op _ => cases op <;> rfl
+      | _ => rfl
+    simp only [List.map_cons, List.filterMap_cons, event, ih later]
+
+/-- Combine a saved prefix and work done in the replacement. The
+joined capacity test is exact for the entire restored path, including
+both sides of the pause and the final state. Only the restored program
+needs typing here. The bound concerns its states. -/
+theorem rollback_iff {q : Program} {r back : Relocation} {entry : Nat}
+    {region pcs more : List Nat} {s : ContextTyping.State} {v : Machine}
+    (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p ⟨entry, s, []⟩)
+    (ordinary : kind ≠ .irqSave)
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (before : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u)
+    (after : Follows (ContextTyping.Step q native) (r.machine u) more v)
+    (resolve : String → Nat) (key limit : Nat) :
+    let ids := slots p resolve key kind
+    let first := summarize (pcs.filterMap (change p ids))
+    let last := summarize (more.filterMap (change q (slots q resolve key kind)))
+    (pcs ++ more.map back.pc ++ [(back.machine v).pc]).all (fits p ids limit) = true ↔
+      heldCount s ids + (first.join last).spare ≤ limit := by
+  obtain ⟨tail, _, valid⟩ := Relocation.rollback_trace ok inv before after
+  have exactPath := path_iff checked balance effects typed ordinary
+    (Relocation.append_path before tail) resolve key limit
+  dsimp only at exactPath ⊢
+  rw [List.filterMap_append, summarize_append, relocated valid] at exactPath
+  exact exactPath
 
 -- These segments have zero net change, but only the second can
 -- start at zero. The first can run at a full counter.

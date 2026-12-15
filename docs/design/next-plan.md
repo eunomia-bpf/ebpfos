@@ -141,6 +141,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    For a given typed path, the exact capacity is the entry count plus
    the peak increase. Segment summaries compose in execution order and
    give the same answer for every split of that path.
+   A checked relocation preserves the order of changes across slots
+   for each object and kind. With a checked inverse on a closed region,
+   joining the saved prefix and the work done in the replacement gives
+   the exact capacity needed along the restored path.
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.
