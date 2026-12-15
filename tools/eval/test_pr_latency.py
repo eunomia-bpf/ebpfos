@@ -146,6 +146,19 @@ def test_repeated_comparisons(tmp_path, monkeypatch, capsys):
         with pytest.raises(SystemExit):
             replay(*invalid, '--paired-summary')
         assert not capsys.readouterr().out
+    # Equal timings from separate boots are fine. Two links to one sample are not.
+    other = recorded('other', 5)
+    alternate = (*pairs[:6], '--replay', other)
+    assert '### Paired changes (2 pairs)' in replay(*alternate, '--paired-summary')
+    sample = other/'latency/times.csv.gz'
+    for link in (sample.symlink_to, sample.hardlink_to):
+        sample.unlink()
+        link(base/'latency/times.csv.gz')
+        with pytest.raises(SystemExit):
+            replay(*alternate, '--paired-summary')
+        captured = capsys.readouterr()
+        assert 'distinct timing files' in captured.err and not captured.out
+        assert '### Comparison 2' in replay(*alternate)
     # Independently valid comparisons may use different CPUs across pairs.
     for root in (base2, current2):
         (root/'latency/cpuinfo.gz').write_bytes(gzip.compress(b'model name : other'))
