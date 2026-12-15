@@ -277,11 +277,12 @@ def entry_result(raw, case, variant, missing, read):
     if case in ('fair', 'clock', 'with_idle'):
         edges = sorted(line.split('verified -> unverified: ')[1] for line in details
                        if 'verified -> unverified: ' in line)
-        expected = (['sched_clock_cpu', '_update_idle_rq_clock_pelt'] if case == 'clock' else
-                    ['__dequeue_entity', '__update_load_avg_se', 'hrtick_start_fair',
-                     '__update_load_avg_cfs_rq'])
-        if case == 'with_idle':
-            expected = ['sched_clock_cpu']
+        expected = {
+            'clock': ['sched_clock_cpu', '_update_idle_rq_clock_pelt'],
+            'with_idle': ['sched_clock_cpu'],
+            'fair': ['__dequeue_entity', '__update_load_avg_se', 'hrtick_start_fair',
+                     '__update_load_avg_cfs_rq'],
+        }[case]
         assert edges == sorted(expected), details
         return 'unverified callees ' + ' '.join(edges)
     reason = {'reno': 'unsatisfied argument contract for tcp_slow_start arg#0',
@@ -290,12 +291,35 @@ def entry_result(raw, case, variant, missing, read):
     return reason
 
 
+def clock_bodies(work, idle):
+    """Compare by function, since the internal body moves to .text."""
+    obj = ELF(work / 'lowered.o', machine=247)
+    assert not any(s.data for s in obj.sections if s.name == '.bpf.native')
+    bodies = {}
+    for _, name, sec, start, size in obj.functions():
+        assert name not in bodies and size and size % 8 == 0
+        relocs = []
+        for index, rel in enumerate(obj.sections):
+            if rel.header[1] != 9 or rel.header[7] != sec:
+                continue
+            for pos, info in obj.relocation_entries(index):
+                if not start <= pos < start + size:
+                    continue
+                symbol = obj.symbols[info >> 32]
+                target = obj.symbol_name(symbol)
+                if target == idle:
+                    assert bool(symbol[3]) == (work.name == 'with_idle')
+                relocs.append((pos - start, info & 0xffffffff, target))
+        bodies[name] = obj.sections[sec].data[start:start + size], sorted(relocs)
+    return bodies
+
+
 def clock_pair(tree, out, *, replay):
     """Hold the entry and policy fixed while supplying one real callee."""
     idle = '_update_idle_rq_clock_pelt'
     entry = CASES['clock']['inputs'][0]
     CASES.clear()
-    for label, names in [('clock', [entry]), ('with_idle', [entry, idle])]:
+    for label, names in [('clock', [entry]), (idle, [idle]), ('with_idle', [entry, idle])]:
         CASES[label] = dict(inputs=names, members=names)
     if not replay:
         out.mkdir()
@@ -306,11 +330,19 @@ def clock_pair(tree, out, *, replay):
         with (work / 'requests.tsv').open() as stream:
             sites[case] = [(int(n), owner) for n, owner, _, _ in csv.reader(stream, delimiter='\t')]
         assert object_counts(work, 'original')[0] > 0
-        assert object_counts(work, 'lowered')[0] == 0
+        if case != 'with_idle':
+            assert object_counts(work, 'lowered')[0] == 0
     assert len(sites['clock']) == 1 and sites['clock'][0][1] == entry
-    assert [s for s in sites['with_idle'] if s[1] == entry] == sites['clock']
-    assert len({n for n, owner in sites['with_idle'] if owner == idle}) == 3
-    args = 'ebpfos_safe_warn_once=' + ','.join(f'{entry}:{n}' for n, _ in sites['with_idle'])
+    assert len(sites[idle]) == 3 and all(owner == idle for _, owner in sites[idle])
+    assert sites['with_idle'] == sites['clock'] + sites[idle]
+    caller = clock_bodies(out / 'clock', idle)
+    callee = clock_bodies(out / idle, idle)
+    assert set(caller) == {entry} and set(callee) == {idle}
+    assert sum(target == idle for _, _, target in caller[entry][1]) == 1
+    assert clock_bodies(out / 'with_idle', idle) == {**caller, **callee}
+    keys = [f'{entry}:{n}' for n, _ in sites['with_idle']]
+    keys.extend(f'{idle}:{n}' for n, _ in sites[idle])
+    args = 'ebpfos_safe_warn_once=' + ','.join(keys)
     check_entries(tree, out, replay=replay, boots=[('linked', args, {})])
 
 
