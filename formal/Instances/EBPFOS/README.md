@@ -914,7 +914,7 @@ instruction's successor. Given a complete list of writes to private
 scalar cells, the heap remains well typed for the same live objects
 and every protected cell retains its value.
 
-The [candidate records](../../../experiments/v-verifier/resumable-warnings/analysis.md)
+The [candidate records](../../../experiments/v-verifier/resumable-warnings/results.csv)
 provide no authority. The argument decoder, exact target and signature,
 successor, resident context policy and immutable image facts must be
 accurate for this snapshot. The inline rule also requires the original

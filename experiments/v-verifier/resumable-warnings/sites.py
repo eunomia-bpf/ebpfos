@@ -1,1 +1,0 @@
-../../../tools/componentizer/component_link/warning_sites.py
