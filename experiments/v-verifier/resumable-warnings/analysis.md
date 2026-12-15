@@ -232,3 +232,43 @@ the retained files against the same prepared tree.
 python3 "$p/run.py" --scheduler "$T" "$out/scheduler"
 python3 "$p/run.py" --replay-scheduler "$T" "$out/scheduler"
 ```
+
+### Does the scheduler execute the published segment calculation?
+
+The same task alternated sleep and arithmetic for 48 iterations per
+interval. Only its PID selected the verified function. The guest used
+the standalone object from run 3896 without a warning or field grant.
+Each boot matched the selected kernel notes and type data. Each task
+produced the same arithmetic result three times.
+
+| Run | Native before | Verified during | Entity returns during | Run queue returns during | Native after rollback |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3909 | 472 | 41 | 21 | 20 | 478 |
+| 3910 | 282 | 44 | 22 | 22 | 468 |
+| 3911 | 466 | 54 | 27 | 27 | 264 |
+
+The rule reports its selector's program ID. The guest independently
+matched the full function symbol to a unique registered program with
+a different ID. It watched that entry and the native body together
+during publication. All observed entries in that interval were verified.
+Every observed entry in each interval was followed by a sample at the
+return address in `__update_load_avg_se` or `__update_load_avg_cfs_rq`
+on the same thread. Both direct call targets were checked against the
+selected executable. This handles incomplete kernel stacks at the
+compiled entry. Each rollback matched the publication ID and left
+the list empty.
+
+These are sample counts. Sampling changes scheduling and may miss
+events. The counts establish execution of this leaf, without measuring
+throughput or the result of a particular scheduler invocation. Both
+scheduler roots remain native. The separate calculation check above
+covers the returned values.
+
+Use the retained scheduler directory and a fresh directory per boot.
+The guest requires the matching x86-64 build and userland workload.
+Run 3911 used parent revision `922a0fbc52` and kernel `81f3c1f685`.
+
+```sh
+python3 "$p/arrival.py" "$T" "$out/scheduler" "$out/arrival"
+python3 "$p/arrival.py" "$T" "$out/scheduler" "$out/arrival" --replay
+```
