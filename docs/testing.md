@@ -38,6 +38,13 @@ of command arguments, in that precedence order. For example:
 }
 ```
 
+For `runtime/tests/test_cli_kvm.py::test_installed_cli_cgroup`, supply
+`--inputs` with the directory produced by `prepare` in that file. The default
+uses the bundled AOT image. To check both default and safe publication,
+pass `--kernel-image` and set `--library` to the matching component library
+in the case configuration. Rebuild the prepared controller when updating
+the test. The second guest writes its results under `safe/`.
+
 For `runtime/tests/test_cli_kvm.py::test_saved_selection_hello`, supply
 `--bundle` and `--component` in the case configuration. The test rebuilds
 from the saved component row using the bundle's BTF. To run it against a
