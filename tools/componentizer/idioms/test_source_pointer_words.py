@@ -206,6 +206,44 @@ struct stored *made_joined(unsigned n, unsigned choose) {
                                    for row in unknown_layouts), unknown_layouts
     print('CONSTRUCTOR_LAYOUT_CONTROLS 7 errors=0 source_unchanged=1 read_promotions=0')
 
+def joined_destination_controls(tool, out):
+    """Only a shared field coordinate belongs in the single-site report."""
+    unit = out/'destinations.ll'
+    unit.write_text("""target datalayout = "e-p:64:64-i64:64-n32:64"
+define void @word_store(ptr %n, ptr %v, ptr %w, i32 %c) {
+entry:
+  %flag = icmp ne i32 %c, 0
+  %a = getelementptr i8, ptr %n, i64 8
+  %b = getelementptr i32, ptr %n, i64 2
+  %other = getelementptr i8, ptr %v, i64 8
+  %same = select i1 %flag, ptr %a, ptr %b
+  %old = atomicrmw add ptr %same, i32 1 monotonic
+  %different = select i1 %flag, ptr %a, ptr %other
+  store i32 2, ptr %different
+  %partial = select i1 %flag, ptr %a, ptr null
+  store i32 3, ptr %partial
+  %offset = select i1 %flag, ptr %a, ptr %n
+  store i32 4, ptr %offset
+  br i1 %flag, label %left, label %merge
+left:
+  br label %merge
+merge:
+  %joined = phi ptr [ %a, %left ], [ %b, %entry ]
+  store i32 5, ptr %joined
+  ret void
+}
+""")
+    report = out/'destinations.tsv'
+    run([tool.resolve(), '--input', unit, '--btf', out/'reference.o',
+         '--table', out/'destinations.fields', '--report', report],
+        out/'destinations.log', record=out/'commands.json', label='destinations')
+    with report.open() as stream:
+        sites = list(csv.DictReader(stream, delimiter='\t'))
+    assert [r['status'] for r in sites] == ['field', 'unresolved', 'unresolved', 'unresolved', 'field'], sites
+    for row in (sites[0], sites[-1]):
+        assert (row['argument'], row['offset'], row['field_or_reason']) == ('0', '8', 'count'), row
+
+
 def main():
     global a, args, before, check, expected, f, facts, ir, name, nonnull, old, operation, origin, out, p, pointer, text, w
     p=argparse.ArgumentParser(description=__doc__)
@@ -244,5 +282,6 @@ def main():
             effective_nullable=f['effective_nullable'],passed=1))
     with(out/'checks.csv').open('w',newline='')as f:
         w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+    joined_destination_controls(a.tool, out)
     constructor_controls(a.tool, out/'constructors')
     print(f'SOURCE_POINTER_WORD_CONTROLS {len(rows)} errors=0 source_unchanged=1 read_promotions=0')

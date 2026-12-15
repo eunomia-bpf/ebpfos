@@ -22,6 +22,30 @@ with the kernel verifier serving as the sole safety trust anchor:
    For callback downcasts, the [entry proof](../../formal/Instances/EBPFOS/SafeEntry.lean)
    requires a resident binding for the table, slot, argument and member
    offset. The component cannot enlarge the object by changing the load.
+   For one callback registered at several slots, `shared_path_iff` proves
+   that intersecting the relative byte ranges and matching each argument
+   slot is equivalent to checking every registration. The resident
+   subsystem must supply the complete, nonempty set of entries.
+   With a fixed context load that admits a direct read, `checkReuse_iff`
+   characterizes which registration changes preserve all accepted paths
+   up to a given number of signed immediate additions. `firstLoss`
+   computes the shortest failing addition count or establishes reuse
+   for every finite count.
+   With a fixed resident layout and the correct old window, resolving
+   only new registrations gives the same first loss. For a nonempty
+   replacement, a single new registration witnesses any such loss.
+   Newly enabled reads still require the updated window.
+   To refresh the range, two current entries can certify its endpoints
+   after intersecting the old window with new registrations. With a
+   full scan on failure, `refresh_eq` gives the exact updated window
+   for any pair of hints under the same resident layout.
+   When type sizes change but the bindings stay fixed, `refreshSizes_eq`
+   proves the same result by revisiting new registrations and those
+   whose prototype or enclosing type may have changed size. The resident
+   change set must include every size change, including missing sizes.
+   Under the same assumptions, `recheckSizes_iff` decides whether every
+   previously accepted read up to a given addition count remains valid.
+   This reuse check needs the old range but no new endpoint hints.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel
@@ -140,6 +164,29 @@ with the kernel verifier serving as the sole safety trust anchor:
    local entry, `inherited_history` excludes both acquisition and release
    of that token throughout every finite prefix, including nested calls.
    This assumes consistent token identities across aliases.
+   For mutexes and spin locks, the frame proof checks that distinct
+   tokens name distinct locks and compares every acquisition and release
+   with independently resolved instruction facts. This transfers the
+   pairing and inheritance guarantees to lock identities. Extracting
+   those identities and site facts remains open.
+   Given a fixed mapping from names to objects, the frame proof also
+   counts references and readers separately for each object. No prefix
+   from a verified local entry releases more than it acquires, including
+   inside nested calls. The counts agree at the outermost return.
+   Checking each node's simultaneous holdings against a limit suffices
+   for bounded replay. Along a given path, replay succeeds exactly when
+   every visited state fits, including the state after the last step.
+   For a given typed path, the exact capacity is the entry count plus
+   the peak increase. Segment summaries compose in execution order and
+   give the same answer for every split of that path.
+   A checked relocation preserves the order of changes across slots
+   for each object and kind. With a checked inverse on a closed region,
+   joining the saved prefix and the work done in the replacement gives
+   the exact capacity needed along the restored path.
+   A closed region containing the current instruction and every saved
+   return address can bound all continuations from one entry or pause.
+   Unreachable nodes may inflate the bound. If one execution reaches
+   it, `region_minimum` proves that every smaller capacity fails.
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.

@@ -1,0 +1,25 @@
+case,variant,native_bytes,instruction_slots,warning_calls,published,first_diagnostic,local_calls,external_calls,external_targets,job
+clock,original,1072,62,0,0,load failed: -EINVAL,0,2,_update_idle_rq_clock_pelt sched_clock_cpu,5871
+clock,lowered,0,63,1,0,cannot find address for kernel function bpf_ebpfos_warn_once,0,2,_update_idle_rq_clock_pelt sched_clock_cpu,5871
+clock1,original,4288,304,0,0,load failed: -EINVAL,4,3,preempt_schedule_notrace_thunk sched_clock,5871
+clock1,lowered,0,309,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,4,3,preempt_schedule_notrace_thunk sched_clock,5871
+clock2,original,4288,322,0,0,load failed: -EINVAL,7,2,preempt_schedule_notrace_thunk,5871
+clock2,lowered,0,327,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,7,2,preempt_schedule_notrace_thunk,5871
+fair,original,4288,299,0,0,load failed: -EINVAL,1,6,__dequeue_entity __update_load_avg_cfs_rq __update_load_avg_se _raw_spin_lock _raw_spin_unlock hrtick_start_fair,5871
+fair,lowered,0,307,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,1,6,__dequeue_entity __update_load_avg_cfs_rq __update_load_avg_se _raw_spin_lock _raw_spin_unlock hrtick_start_fair,5871
+fair1,original,5360,1845,0,0,load failed: -EINVAL,6,9,__SCT__tp_func_pelt_cfs_tp __accumulate_pelt_segments __do_trace_pelt_se_tp __rb_erase_color __resched_curr _raw_spin_lock _raw_spin_unlock hrtick_start,5871
+fair1,lowered,0,1853,5,0,cannot find address for kernel function bpf_ebpfos_warn_once,6,9,__SCT__tp_func_pelt_cfs_tp __accumulate_pelt_segments __do_trace_pelt_se_tp __rb_erase_color __resched_curr _raw_spin_lock _raw_spin_unlock hrtick_start,5871
+fair2,original,5360,2249,0,0,load failed: -EINVAL,13,10,__SCT__tp_func_ipi_send_cpu __SCT__tp_func_pelt_cfs_tp __SCT__tp_func_pelt_se_tp __do_trace_sched_set_need_resched_tp __do_trace_sched_wake_idle_without_ipi _raw_spin_lock _raw_spin_unlock hrtimer_start_range_ns ktime_get smp_call_function_single_async,5871
+fair2,lowered,0,2257,5,0,cannot find address for kernel function bpf_ebpfos_warn_once,13,10,__SCT__tp_func_ipi_send_cpu __SCT__tp_func_pelt_cfs_tp __SCT__tp_func_pelt_se_tp __do_trace_sched_set_need_resched_tp __do_trace_sched_wake_idle_without_ipi _raw_spin_lock _raw_spin_unlock hrtimer_start_range_ns ktime_get smp_call_function_single_async,5871
+clock,original,1072,62,0,0,load failed: -EINVAL,0,2,_update_idle_rq_clock_pelt sched_clock_cpu,5897
+clock,lowered,0,63,1,0,unverified callees _update_idle_rq_clock_pelt sched_clock_cpu,0,2,_update_idle_rq_clock_pelt sched_clock_cpu,5897
+clock1,original,4288,304,0,0,load failed: -EINVAL,4,3,preempt_schedule_notrace_thunk sched_clock,5897
+clock1,lowered,0,309,4,0,unverified callees bpf_ebpfos_x86_rdtsc sched_clock sched_clock,4,3,preempt_schedule_notrace_thunk sched_clock,5897
+clock2,original,4288,322,0,0,load failed: -EINVAL,7,2,preempt_schedule_notrace_thunk,5897
+clock2,lowered,0,327,4,0,unverified callees bpf_ebpfos_x86_rdtsc,7,2,preempt_schedule_notrace_thunk,5897
+fair,original,4288,299,0,0,load failed: -EINVAL,1,6,__dequeue_entity __update_load_avg_cfs_rq __update_load_avg_se _raw_spin_lock _raw_spin_unlock hrtick_start_fair,5897
+fair,lowered,0,307,4,0,unverified callees __dequeue_entity __update_load_avg_cfs_rq __update_load_avg_se hrtick_start_fair,1,6,__dequeue_entity __update_load_avg_cfs_rq __update_load_avg_se _raw_spin_lock _raw_spin_unlock hrtick_start_fair,5897
+fair1,original,5360,1845,0,0,load failed: -EINVAL,6,9,__SCT__tp_func_pelt_cfs_tp __accumulate_pelt_segments __do_trace_pelt_se_tp __rb_erase_color __resched_curr _raw_spin_lock _raw_spin_unlock hrtick_start,5897
+fair1,lowered,0,1853,5,0,unverified callees __SCT__tp_func_pelt_cfs_tp __accumulate_pelt_segments __accumulate_pelt_segments __do_trace_pelt_se_tp __rb_erase_color __resched_curr hrtick_start,6,9,__SCT__tp_func_pelt_cfs_tp __accumulate_pelt_segments __do_trace_pelt_se_tp __rb_erase_color __resched_curr _raw_spin_lock _raw_spin_unlock hrtick_start,5897
+fair2,original,5360,2249,0,0,load failed: -EINVAL,13,10,__SCT__tp_func_ipi_send_cpu __SCT__tp_func_pelt_cfs_tp __SCT__tp_func_pelt_se_tp __do_trace_sched_set_need_resched_tp __do_trace_sched_wake_idle_without_ipi _raw_spin_lock _raw_spin_unlock hrtimer_start_range_ns ktime_get smp_call_function_single_async,5897
+fair2,lowered,0,2257,5,0,unverified callees __SCT__tp_func_ipi_send_cpu __SCT__tp_func_pelt_cfs_tp __SCT__tp_func_pelt_se_tp __do_trace_sched_set_need_resched_tp __do_trace_sched_wake_idle_without_ipi hrtimer_start_range_ns smp_call_function_single_async,13,10,__SCT__tp_func_ipi_send_cpu __SCT__tp_func_pelt_cfs_tp __SCT__tp_func_pelt_se_tp __do_trace_sched_set_need_resched_tp __do_trace_sched_wake_idle_without_ipi _raw_spin_lock _raw_spin_unlock hrtimer_start_range_ns ktime_get smp_call_function_single_async,5897
