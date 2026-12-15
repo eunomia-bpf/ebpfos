@@ -55,6 +55,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    arbitrary shared fields under `safe`.
    The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
    field grants and buffer requirements across forwarding calls.
+   For certified word stores, it resolves the operator's field names
+   against the resident layout and identifies the final callee's request
+   for every store overlapping the observed object. With consistent
+   aliases, an aligned word without a grant receives no stores, even
+   if a writer would restore the original value.
 5. **B2 lock, RCU, and refcount pairing plus loop/downcast boundaries.**
    Extend `safe`-mode pairing beyond basic locks to cover RCU read-side
    sections, inherited-lock non-release, and reference counts. Constrain
