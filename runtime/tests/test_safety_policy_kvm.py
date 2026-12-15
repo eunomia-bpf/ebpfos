@@ -517,21 +517,21 @@ def test_safety_policy_profiles(request, tmp_path):
 
 @pytest.mark.guest
 def test_component_field_requests(request, tmp_path):
-    """A request follows its writing subprogram into both final entry programs."""
+    """Each entry keeps its own subprogram and field after final relocation."""
     out = request.config.getoption('--guest-results') / 'component-field-requests'
     out.mkdir(parents=True, exist_ok=True)
     files = component_files(tmp_path)
     obj = tmp_path / 'version.o'
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-DFIELD',
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-DFIELD_PAIR',
                     '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
                     '-I'+str(toolchain_path()), '-I/usr/include/x86_64-linux-gnu', '-c',
                     ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
     entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
     manifest = tmp_path / 'component.json'
-    manifest.write_text(json.dumps(dict(id='writers', members=entries+['nested'], entry_points=entries)))
+    manifest.write_text(json.dumps(dict(id='writers', members=entries+['nested', 'second_writer'], entry_points=entries)))
     files.update({'writers/component.json': manifest, 'writers/version.o': obj})
     # Resolve the test field in the running image, just as the compiler's
-    # write table uses the selected image's BTF. Both entries call nested.
+    # write table uses the selected image's BTF. The two entries write different fields.
     launch = r"""set -eu
 export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 b=/bin/busybox
@@ -553,15 +553,19 @@ base = api('btf__type_by_id', p, p, u)(btf, tid)
 name = api('btf__name_by_offset', t, p, u)
 count = struct.unpack('III', c.string_at(base, 12))[1] & 65535
 members = struct.iter_unpack('III', c.string_at(base+12, count*12))
-bits, = (off for key, _, off in members if name(btf, key) == b'pid')
-assert bits < 1 << 24 and bits % 8 == 0
-for writer in ('nested', '__x64_sys_getpgid'):
-    with open('/output/'+writer+'.tsv', 'w') as f:
+offsets = {name(btf, key): off for key, _, off in members}
+pid, tgid = offsets[b'pid'], offsets[b'tgid']
+assert all(bits < 1 << 24 and bits % 8 == 0 for bits in (pid, tgid))
+for case, first, second in [('caller', '__x64_sys_getpgid', 'second_writer'),
+                            ('partial', 'nested', None), ('both', 'nested', 'second_writer')]:
+    with open('/output/'+case+'.tsv', 'w') as f:
         print('function\tbtf_id\toffset\tsize', file=f)
-        print(writer, tid, bits//8, 4, sep='\t', file=f)
+        print(first, tid, pid//8, 4, sep='\t', file=f)
+        if second:
+            print(second, tid, tgid//8, 4, sep='\t', file=f)
 END
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
-for writer in __x64_sys_getpgid nested; do
+for writer in caller partial both; do
     prefix=/output/$writer
     rc=0
     ebpfos publish /writers --library /libcomponent.so --safe --scope pid --pid $$ \
@@ -572,16 +576,19 @@ for writer in __x64_sys_getpgid nested; do
     ebpfos list > "$prefix.list"
 done
 """
-    for phase, grant in [('default', ''), ('allowed', 'ebpfos_safe_writes=task_struct.pid')]:
+    for phase, grant in [('default', ''), ('first', 'ebpfos_safe_writes=task_struct.pid'),
+                         ('allowed', 'ebpfos_safe_writes=task_struct.pid,task_struct.tgid')]:
         guest(tmp_path / phase, out, request.config.getoption('--kernel-image').resolve(),
               files, launch, phase, kernel_args=grant, retire_staging=True)
         def read(path):
             with gzip.open(out / phase / (path + '.gz'), 'rt') as f:
                 return f.read()
         assert int(read('launch.rc')) == 0
-        for writer in (entries[0], 'nested'):
+        grants = [v for v in read('cmdline').split() if v.startswith('ebpfos_safe_writes=')]
+        assert grants == ([grant] if grant else [])
+        for writer in ('caller', 'partial', 'both'):
             assert json.loads(read(writer+'.list')) == []
-            if grant and writer == 'nested':
+            if phase == 'allowed' and writer == 'both':
                 assert int(read(writer+'.rc')) == 0, read(writer+'.err')
                 result = json.loads(read(writer+'.out'))
                 assert result['policy'] == 'safe'

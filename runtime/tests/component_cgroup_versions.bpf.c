@@ -39,8 +39,8 @@ static __attribute__((__noinline__,optnone)) long nested(long value)
  console_unlock();
  return value;
 }
-#elif defined(FIELD)
-struct task_struct { int pid; } __attribute__((preserve_access_index));
+#elif defined(FIELD) || defined(FIELD_PAIR)
+struct task_struct { int pid; int tgid; } __attribute__((preserve_access_index));
 static __attribute__((__noinline__)) long nested(long value)
 {
  volatile struct task_struct *task = bpf_get_current_task_btf();
@@ -66,7 +66,15 @@ static __attribute__((__noinline__,optnone)) long nested(long value) { return va
 #define nested(value) (value)
 #endif
 __attribute__((__noinline__,optnone)) long __x64_sys_getpgid(unsigned long frame) { return nested(FIRST); }
-#ifndef CROSS_ENTRY
+#ifdef FIELD_PAIR
+static __attribute__((__noinline__)) long second_writer(long value)
+{
+ volatile struct task_struct *task = bpf_get_current_task_btf();
+ task->tgid = task->tgid;
+ return value;
+}
+__attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return second_writer(SECOND); }
+#elif !defined(CROSS_ENTRY)
 __attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return nested(SECOND); }
 #endif
 SEC("component/__x64_sys_getpgid") int load_pgid(unsigned long *context) { return __x64_sys_getpgid(0); }
