@@ -715,3 +715,11 @@ A scoped slice cannot close image-wide writers. Every output records
 fact follows from the metadata. The [schema and pending writer checks](../../../docs/idioms/hints.md)
 and [matched scheduler group](../../../archive/experiments/u-imports/generated-field-hints-20261017/analysis.md)
 record supported bounds/qualifiers and remaining phase obligations.
+
+In the writer effects report, `guarded_return_layout_candidate` identifies
+an unresolved store whose base passes a source branch check. Each alternative
+other than null must be a direct call whose source return record agrees with
+the aggregate access at the same displacement. The row still carries
+`phase_obligation=1` and `read_promotion=0`. A nonzero address and a matching
+layout establish neither a live allocation nor permission to read its fields.
+Other unresolved aggregate accesses retain `source_aggregate_layout_candidate`.
