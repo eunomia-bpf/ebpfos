@@ -2,6 +2,7 @@
 import csv
 import gzip
 import io
+import re
 import struct
 
 import pytest
@@ -26,8 +27,10 @@ CASES = {
     'inode': (['INODE'], ['igrab', 'iput'], None),
     'file': (['FILE_REF'], ['get_file', 'fput'], None),
     'two': (['TWO'], [GET, GET, PUT, PUT], None),
+    'two-reverse': (['TWO', 'REVERSE'], [GET, GET, PUT, PUT], None),
     'nested-pair': (['NESTED'], [GET, PUT], None),
     'partial': (['TWO', 'PARTIAL'], [GET, GET, PUT], LEAK),
+    'partial-reverse': (['TWO', 'REVERSE', 'PARTIAL'], [GET, GET, PUT], LEAK),
     'leak': (['LEAK'], [GET], LEAK),
     'conditional': (['CONDITIONAL'], [GET, PUT], LEAK),
     'nested': (['NESTED', 'LEAK'], [GET], LEAK),
@@ -68,6 +71,14 @@ def test_native_ref_objects(native_refs):
             calls = [(i, op) for i, op in enumerate(code[::8]) if op in (0x85, 0x8d)]
             assert [op for _, op in calls] == [0x8d if indirect.get(fn) else 0x85
                                                for fn in expected], (name, calls)
+            if 'TWO' in flags:
+                # Only the second result needs a null check after both acquisitions.
+                # In reverse order that check must skip the first release.
+                start, end = calls[1][0] + 1, calls[2][0]
+                branches = struct.iter_unpack('<BBhi', code[start*8:end*8])
+                guarded = any(op == 0x15 and imm == 0 and start + i + 1 + off > end
+                              for i, (op, _, off, imm) in enumerate(branches))
+                assert guarded == ('REVERSE' in flags), name
             if expected == [GET, PUT] or name in ('inode', 'file'):
                 code = code[(calls[0][0]+1)*8:calls[1][0]*8]
                 assert any(op in (0x15, 0x55) and imm == 0
@@ -94,7 +105,7 @@ def test_native_refs(request, tmp_path, native_refs):
     assert read('launch.rc').strip() == '0'
     for policy in ('safe', 'livepatch'):
         rows = csv.DictReader(io.StringIO(read(f'{policy}.csv')))
-        for (name, (_, calls, reason)), row in zip(CASES.items(), rows, strict=True):
+        for (name, (flags, calls, reason)), row in zip(CASES.items(), rows, strict=True):
             log = read(f'{policy}-{name}.verifier')
             reject = policy == 'safe' and reason is not None
             assert row['object'] == f'/{name}.o' and row['runs'] == '0'
@@ -114,3 +125,8 @@ def test_native_refs(request, tmp_path, native_refs):
                 assert reason in trace.rsplit(release, 1)[1], (row, log[-1200:])
             else:
                 assert row['error'] == '-22' and reason in log, (row, log[-1200:])
+                if 'PARTIAL' in flags:
+                    # Both references come from the same object and call target.
+                    first, second = re.findall(r'^(\d+): \(85\) call dget_parent#', log, re.MULTILINE)
+                    leaked = first if 'REVERSE' in flags else second
+                    assert f'{LEAK} {leaked}' in log.splitlines(), (name, log[-1200:])
