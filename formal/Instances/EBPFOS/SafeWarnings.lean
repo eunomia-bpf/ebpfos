@@ -566,6 +566,158 @@ theorem published_take {t : Linked.Table} {grant : Nat → Nat → Bool}
   obtain ⟨eq, _, ok, rest⟩ := source_grant (List.all_eq_true.mp valid s listed) src
   exact ⟨⟨ok, s, listed, eq, src⟩, rest⟩
 
+/-- The cursor is the first unexamined ordinal. At the table size
+the worker is idle. A fresh bit incurs a scheduling obligation until
+the caller submits the work, possibly after the current pass ends. -/
+structure Worker where
+  events : List Event
+  due : Nat
+  queued : Bool
+  cursor : Nat
+
+namespace Worker
+
+def request (w : Worker) (entry i : Nat) (done : Bool) : Worker :=
+  { w with events := w.events ++ [.request entry i done],
+           due := if done || pending w.events i then w.due else w.due + 1 }
+
+def schedule (w : Worker) : Worker :=
+  { w with due := w.due - 1, queued := true }
+
+/-- Expand the set-bit iterator into ordinal visits. Only a successful
+test-and-clear produces a take. Starting a pass consumes the queued
+work item and allows another pass to be scheduled while this one runs. -/
+def advance (count : Nat) (w : Worker) : Worker :=
+  if w.cursor < count then
+    { w with cursor := w.cursor + 1,
+             events := if pending w.events w.cursor then w.events ++ [.take w.cursor] else w.events }
+  else if w.queued then {w with cursor := 0, queued := false}
+  else w
+
+inductive Reachable (count : Nat) : Worker → Prop where
+  | initial : Reachable count ⟨[], 0, false, count⟩
+  | submit {w entry i done} : Reachable count w → i < count →
+      Reachable count (w.request entry i done)
+  | wake {w} : Reachable count w → 0 < w.due → Reachable count w.schedule
+  | visit {w} : Reachable count w → Reachable count (advance count w)
+
+variable {count i : Nat} {w : Worker}
+
+private theorem advance_bits :
+    pending (advance count w).events i = true ↔
+      pending w.events i = true ∧ (w.cursor < count → i ≠ w.cursor) := by
+  by_cases active : w.cursor < count
+  · cases old : pending w.events w.cursor
+    · simp only [advance, if_pos active, old, Bool.false_eq_true, if_false,
+        true_implies, iff_self_and]
+      intro h _ eq
+      subst i
+      simp [old] at h
+    · simp only [advance, if_pos active, old, if_true]
+      by_cases eq : i = w.cursor <;> simp [active, eq, pending, List.foldl_append, step, put]
+  · cases q : w.queued <;> simp [advance, active, q]
+
+/-- Coalescing cannot strand a bit behind the cursor. If the current
+pass cannot reach it, another pass is queued or a caller owes a wake. -/
+theorem covered (run : Reachable count w) (hit : pending w.events i = true) :
+    i < count ∧ (w.cursor ≤ i ∨ w.queued = true ∨ 0 < w.due) := by
+  induction run with
+  | initial => simp [pending] at hit
+  | @submit w entry j done _ fits ih =>
+    have clear : pending (w.request entry j done).events i = true ↔
+        pending w.events i = true ∨ (i = j ∧ done = false) := by
+      cases done <;> by_cases eq : i = j <;>
+        simp [request, pending, List.foldl_append, step, put, eq]
+    simp only [request]
+    rcases clear.mp hit with old | ⟨rfl, rfl⟩
+    · obtain ⟨size, rest⟩ := ih old
+      exact ⟨size, rest.imp_right fun h => h.imp_right fun due => by split <;> omega⟩
+    · cases prev : pending w.events i with
+      | false => exact ⟨fits, .inr (.inr (by simp))⟩
+      | true => simpa using ih prev
+  | wake _ _ ih => exact ⟨(ih hit).1, .inr (.inl rfl)⟩
+  | @visit w _ ih =>
+    have old := (advance_bits (count := count) (w := w) (i := i)).mp hit
+    obtain ⟨size, rest⟩ := ih old.1
+    by_cases active : w.cursor < count
+    · simp only [advance, if_pos active]
+      rcases rest with cursor | queued | due
+      · have := old.2 active
+        exact ⟨size, .inl (by omega)⟩
+      · exact ⟨size, .inr (.inl queued)⟩
+      · exact ⟨size, .inr (.inr due)⟩
+    · cases q : w.queued
+      · simpa [advance, active, q] using And.intro size rest
+      · simp [advance, active, q, size]
+
+/-- One unit per ordinal and one to start a queued pass. -/
+def remaining (count : Nat) (w : Worker) : Nat :=
+  count - w.cursor + if w.queued then count + 1 else 0
+
+theorem budget (count : Nat) (w : Worker) :
+    remaining count w ≤ 2 * count + 1 ∧
+    remaining count (advance count w) = remaining count w - 1 := by
+  cases q : w.queued <;> by_cases active : w.cursor < count <;>
+    simp [remaining, advance, active, q] <;> omega
+
+/-- The successful takes during a stretch of worker progress without
+new requests or scheduling submissions. Idle steps are harmless. -/
+def takes (count : Nat) (w : Worker) : Nat → List Nat
+  | 0 => []
+  | fuel + 1 =>
+    let rest := takes count (advance count w) fuel
+    if w.cursor < count ∧ pending w.events w.cursor then w.cursor :: rest else rest
+
+/-- With every wake submitted, the rest of the current pass and at
+most one more pass suffice. Each pending site is taken exactly once,
+including when its requests came from different versions. -/
+theorem drain (run : Reachable count w) (submitted : w.due = 0)
+    {fuel : Nat} (enough : remaining count w ≤ fuel) :
+    (takes count w fuel).Nodup ∧
+    ∀ i, i ∈ takes count w fuel ↔ pending w.events i = true := by
+  induction fuel generalizing w with
+  | zero =>
+    refine ⟨List.nodup_nil, fun i => ⟨by simp [takes], ?_⟩⟩
+    intro hit
+    obtain ⟨small, rest⟩ := covered run hit
+    cases q : w.queued <;> simp [remaining, q, submitted] at enough rest <;> omega
+  | succ fuel ih =>
+    have quiet : (advance count w).due = 0 := by
+      unfold advance
+      split
+      · exact submitted
+      · split <;> exact submitted
+    obtain ⟨unique, exactBits⟩ := ih (.visit run) quiet (by rw [(budget count w).2]; omega)
+    simp only [takes]
+    split
+    · rename_i found
+      refine ⟨List.nodup_cons.mpr ⟨?_, unique⟩, fun i => ?_⟩
+      · simp [exactBits, advance_bits, found.1]
+      · rw [List.mem_cons, exactBits, advance_bits]
+        by_cases eq : i = w.cursor <;> simp [eq, found.2]
+    · rename_i skip
+      refine ⟨unique, fun i => ?_⟩
+      rw [exactBits, advance_bits]
+      exact ⟨And.left, fun hit => ⟨hit, fun active eq => skip ⟨active, eq ▸ hit⟩⟩⟩
+
+/-- A complete drain of the linked table takes only candidates from
+authorized calls. A take may still be suppressed by the shared DONE bit. -/
+theorem published_drain {t : Linked.Table} {grant : Nat → Nat → Bool}
+    {versions : List Submission} (valid : versions.all (validate t grant) = true)
+    (coverage : ∀ entry j done, Event.request entry j done ∈ w.events →
+      ∃ s ∈ versions, Source s entry j)
+    (run : Reachable t.rows.length w) (submitted : w.due = 0)
+    (seen : i ∈ takes t.rows.length w (2 * t.rows.length + 1)) :
+    (∃ before entry after, w.events = before ++ .request entry i false :: after ∧
+      Event.take i ∉ after ∧ grant entry i = true ∧
+      ∃ s ∈ versions, s.requested = some entry ∧ Source s entry i) ∧
+    i < 2^32 ∧ ∃ o, t.rows[i]? = some (some ⟨o, 0x903, 12, true, false⟩) := by
+  have hit := ((drain run submitted (budget _ _).1).2 i).mp seen
+  obtain ⟨source, small, record, _⟩ := published_take valid coverage hit
+  exact ⟨source, small, record⟩
+
+end Worker
+
 end Deferred
 
 /-- The resident report may update private scalar cells. The list must

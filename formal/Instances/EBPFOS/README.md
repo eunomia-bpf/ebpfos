@@ -549,7 +549,7 @@ remains a premise.
 `shared_once` uses a single bit per image ordinal across entries. Panic on a
 first report stops the reporting context. A deferred request can already
 have returned to its caller. For the 16-bit flags in
-[`__report_bug` and `clear_once_table`](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/lib/bug.c#L197-L305),
+[`__report_bug` and `clear_once_table`](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/lib/bug.c#L204-L390),
 `Once.stable` proves that marking or clearing changes only bit 2.
 `Once.mark_delivery` relates the updated flags to the shared once state.
 After any serialized history, `Once.approved_delivery` gives the exact
@@ -559,11 +559,11 @@ until a full clear. Without either event the initial bit decides.
 The word is `0x903` when fresh and `0x907` when suppressed. Both yield
 taint code 9. This covers serialized updates to one fixed image.
 
-For the [deferred reporting proposal](https://github.com/eunomia-bpf/ebpfos-linux/pull/23),
+For [deferred reporting](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/lib/bug.c#L279-L354),
 `Deferred.pending_iff` identifies exactly when the bitmap contains a site.
 An enqueue that observed a clear DONE bit must follow the last take of
 that site, if any. Multiple requests may share one pending bit.
-`Deferred.validate` checks the proposal's entry and ordinal grants on
+`Deferred.validate` checks the [entry and ordinal grants](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/kernel/bpf/verifier.c#L19283-L19337) on
 the same resolved calls as `scan`. An entry may have several grants.
 Each warning needs its own constant, a matching image record and the
 same resolved entry at request and publication. This check does not
@@ -578,6 +578,24 @@ be resolved accurately and kept distinct. The ordinary program permission
 check remains separate. The record supplies the eligibility premise for
 `Once.approved_delivery`. The worker uses the flags at report time,
 including intervening native reports and resets.
+
+`Deferred.Worker.covered` accounts for the interval between setting a
+fresh bit and submitting the work. The cursor marks the first ordinal
+the current pass has yet to examine. A pending bit behind it requires
+either a queued pass or an outstanding submission. A request arriving
+just after a take can therefore require another pass. A repeated request
+while the bit is still set creates no additional scheduling obligation.
+
+Once all submissions have completed and no new requests arrive,
+`Worker.drain` proves that the remaining visits and at most one queued
+pass take each pending ordinal exactly once. For a table with `n` slots,
+`Worker.budget` bounds this by `2 * n + 1` abstract steps, counting a
+pass start and expanding the set-bit iterator into ordinal visits.
+`Worker.published_drain` traces each take to an authorized source.
+This assumes serialized bitmap operations, a single advancing worker
+and the ability to queue another pass while one runs. The bound counts
+neither elapsed time nor kernel instructions. It requires the worker
+to keep advancing and says nothing about reports after a panic.
 
 For a normal return, `Deferred.returning_request` ties the published
 entry to a required root slot and derives the constant at the reached

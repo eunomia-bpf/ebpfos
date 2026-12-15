@@ -167,6 +167,11 @@ path calls into a `trusted` callee (see issue #2).
    For entry grants, `Deferred.published_take` traces the request to a
    checked version with matching requested and published entries.
    This assumes complete call attribution and fixed image and boot grants.
+   A bit behind the worker's cursor needs another queued pass or
+   a scheduling request still to be submitted. Once submissions finish
+   and requests stop, the remaining scan and at most one further pass
+   take each pending ordinal exactly once, assuming worker progress.
+   A take can still result in a suppressed report.
    For a normal return, `Deferred.returning_request` derives the
    constant from the reached call under the resolved root. Both the
    entry grant and ordinary program permission are required. The
