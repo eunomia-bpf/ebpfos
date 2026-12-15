@@ -6,7 +6,7 @@ Can the TCP subsystem establish the socket type needed by the original Reno and 
 
 The original runs used prepared callbacks from the shared 04-isolation Native build on kernel `b3793db081bbe`, four virtual CPUs and 2048 MiB. Running the readers from the mixed object requires the loader change in `133f90ec47c7`. The experiment links each retained body into its own TCP slot. The subsystem supplies the socket and, where applicable, a state or ACK sample. The fixture adds no write permissions and requests no trusted retry.
 
-To repeat the callback loads and loopback recovery from the project root, set `TREE` to the existing build tree and `OUT` to a fresh results directory. The prepared inputs must include the source provider index and object argument bitcode for the seven individual callbacks and the three growth functions below. Operation IDs are resolved against the matching `inputs/native.vmlinux`. The expected store offsets and widths describe this build.
+To repeat the callback loads and loopback recovery from the project root, set `TREE` to the existing build tree and `OUT` to a fresh results directory. The prepared inputs must include the source provider index and retained `load.bc` files for the seven individual callbacks and the three growth functions below. Operation IDs are resolved against the matching `inputs/native.vmlinux`. The expected store offsets and widths describe this build.
 
 ```sh
 .venv/bin/python -m pytest -q --guest --runtime-tree="$TREE" \
