@@ -145,6 +145,48 @@ def Progress (b : Budget) (flag : Samples) : Prop :=
     FairProgress.BoundedTurns rank turn b.gap ∧
     ∀ i, rank i = 0 → flag i = 0
 
+private theorem strict_turn {rank : Nat → Nat} {start gap : Nat}
+    (drop : rank (start + gap) < rank start) :
+    ∃ i, start ≤ i ∧ i < start + gap ∧ rank (i + 1) < rank i := by
+  induction gap with
+  | zero => simp at drop
+  | succ gap ih =>
+    by_cases earlier : rank (start + gap) < rank start
+    · obtain ⟨i, lo, hi, turn⟩ := ih earlier
+      exact ⟨i, lo, by omega, turn⟩
+    · exact ⟨start + gap, by omega, by omega, Nat.lt_of_lt_of_le drop (Nat.le_of_not_lt earlier)⟩
+
+/-- At the level of observed samples, the producer contract requires
+exactly a suffix of zeros from the deadline onward. Earlier zeros can
+be transient. The converse constructs a possible service schedule,
+without identifying it with the actual producer. -/
+theorem progress_iff (b : Budget) (flag : Samples) :
+    Progress b flag ↔ ∀ i, b.work * b.gap ≤ i → flag i = 0 := by
+  constructor
+  · rintro ⟨rank, turn, initial, mono, productive, bounded, visible⟩ i late
+    obtain ⟨t, le, done⟩ := FairProgress.bounded_zero rank turn b.gap mono productive bounded
+    have after := Nat.le_trans le (Nat.le_trans (Nat.mul_le_mul_right b.gap initial) late)
+    exact visible i (Nat.eq_zero_of_le_zero (done ▸ FairProgress.rank_le rank mono after))
+  · intro clear
+    by_cases empty : b.gap = 0
+    · refine ⟨fun _ => 0, fun _ => False, Nat.zero_le _, fun _ => Nat.le_refl _,
+        fun _ h => False.elim h, fun _ h => False.elim (h rfl), ?_⟩
+      exact fun i _ => clear i (by simp [empty])
+    have positive := Nat.pos_of_ne_zero empty
+    let rank := fun i => b.work - i / b.gap
+    refine ⟨rank, fun i => rank (i + 1) < rank i, Nat.sub_le _ _, ?_, fun _ h => h, ?_, ?_⟩
+    · intro i
+      apply Nat.sub_le_sub_left
+      exact (Nat.le_div_iff_mul_le positive).mpr
+        (Nat.le_trans (Nat.div_mul_le_self i b.gap) (Nat.le_succ i))
+    · intro start pending
+      apply strict_turn
+      unfold rank at pending ⊢
+      rw [Nat.add_div_right _ positive]
+      omega
+    · intro i done
+      exact clear i ((Nat.le_div_iff_mul_le positive).mp (Nat.le_of_sub_eq_zero done))
+
 abbrev Contracts := Site → Option Budget
 
 /-- Only fetched instructions and the resident table determine the
@@ -185,11 +227,8 @@ theorem checked_stops {memory site poll base bound} (flag : Samples)
       exact counted_stops n flag
     | plain =>
       obtain ⟨b, row, eq⟩ := plain_requires_grant accepted
-      obtain ⟨rank, turn, initial, mono, productive, bounded, visible⟩ := sound rfl b row
-      obtain ⟨t, le, done⟩ := FairProgress.bounded_zero rank turn b.gap mono productive bounded
-      have clear : ¬ back flag t .plain := fun h => h (visible t done)
-      obtain ⟨i, early, exit⟩ := first_stop clear
-      exact ⟨i, eq ▸ Nat.le_trans early (Nat.le_trans le (Nat.mul_le_mul_right b.gap initial)), exit⟩
+      have clear : flag bound = 0 := (progress_iff b flag).mp (sound rfl b row) bound (Nat.le_of_eq eq)
+      exact first_stop (poll := .plain) (fun h => h clear)
   · contradiction
 
 /-- Neither the loop shape nor the initial count can be substituted:
@@ -427,13 +466,96 @@ theorem checked_run {memory site poll base bound} (flag : Samples) (a b c : Word
     simp only [trip, beforeRead]
     split <;> omega
 
+/-- Up to and including the last permitted read, the counted block
+observes the same first zero as a plain poll on the same samples. -/
+theorem clear_run {flag i} (first : Stops .plain flag i) (n : BitVec 31)
+    (within : i ≤ n.toNat) (a b c : Word) :
+    flag i = 0 ∧ Stops (.counted n) flag i ∧
+    ∃ t, run (block (.counted n)) flag (3 + 9 * i) ⟨0, 0, a, b, c⟩ = some t ∧
+      t.pc = 10 ∧ t.reads = i + 1 := by
+  have clear : flag i = 0 := by simpa [back] using first.2
+  have stop : Stops (.counted n) flag i := by
+    refine ⟨fun j lt => ?_, fun again => again.1 clear⟩
+    exact (counted_back n flag j (by omega)).mpr ⟨first.1 j lt, by omega⟩
+  have done := run_to_exit stop a b c
+  rw [trip, if_pos clear, beforeRead] at done
+  rw [show 3 + 9 * i = 1 + 9 * i + 2 by omega]
+  exact ⟨clear, stop, done⟩
+
+/-- For a fetched block with enough reads, the first zero is observed
+by the producer deadline, including when the two bounds coincide. -/
+theorem deadline_run {memory pc budget flag} {n : BitVec 31}
+    (image : Image memory pc (block (.counted n))) (progress : Progress budget flag)
+    (enough : budget.work * budget.gap ≤ n.toNat) (a b c : Word) :
+    ∃ i, i ≤ budget.work * budget.gap ∧ flag i = 0 ∧ Stops .plain flag i ∧
+      ∃ t, run (fetch memory pc (block (.counted n)).length) flag (3 + 9 * i)
+        ⟨0, 0, a, b, c⟩ = some t ∧ t.pc = 10 ∧ t.reads = i + 1 := by
+  have clear := (progress_iff budget flag).mp progress _ (Nat.le_refl _)
+  obtain ⟨i, early, first⟩ := first_stop (flag := flag) (poll := .plain)
+    (limit := budget.work * budget.gap) (fun again => again clear)
+  obtain ⟨sample, _, done⟩ := clear_run first n (Nat.le_trans early enough) a b c
+  rw [fetch_block _ _ _ image]
+  exact ⟨i, early, sample, first, done⟩
+
+/-- The full instruction count characterizes exhaustion. A clear final
+read uses the same number of observations but seven fewer instructions.
+Samples after the last permitted read are unconstrained. -/
+theorem timeout_iff (n : BitVec 31) (flag : Samples) (a b c : Word) :
+    (∃ t, run (block (.counted n)) flag (1 + 9 * (n.toNat + 1)) ⟨0, 0, a, b, c⟩ = some t ∧
+      t.pc = 10 ∧ t.reads = n.toNat + 1) ↔ ∀ i, i ≤ n.toNat → flag i ≠ 0 := by
+  constructor
+  · rintro ⟨t, full, _⟩ i within clear
+    obtain ⟨j, earlier, first⟩ := first_stop (flag := flag) (poll := .plain)
+      (limit := i) (fun again => again clear)
+    obtain ⟨_, _, s, done, exitPC, _⟩ := clear_run first n (Nat.le_trans earlier within) a b c
+    have past := past_exit done exitPC (longer := 1 + 9 * (n.toNat + 1)) (by omega)
+    rw [full] at past
+    contradiction
+  · intro busy
+    have stop : Stops (.counted n) flag n.toNat :=
+      ⟨fun j lt => (counted_back n flag j (by omega)).mpr ⟨busy j (by omega), lt⟩,
+        by simp [counted_back n flag n.toNat (Nat.le_refl _)]⟩
+    have done := run_to_exit stop a b c
+    rw [trip, if_neg (busy _ (Nat.le_refl _)), beforeRead] at done
+    rw [show 1 + 9 * (n.toNat + 1) = 1 + 9 * n.toNat + 9 by omega]
+    exact done
+
+/-- The producer can meet its budget and still leave every permitted
+read busy exactly when the initial counter falls short of the deadline.
+The witness delays the first visible zero until the deadline itself. -/
+theorem timeout_possible_iff (budget : Budget) (n : BitVec 31) (a b c : Word) :
+    (∃ flag, Progress budget flag ∧
+      ∃ t, run (block (.counted n)) flag (1 + 9 * (n.toNat + 1)) ⟨0, 0, a, b, c⟩ = some t ∧
+        t.pc = 10 ∧ t.reads = n.toNat + 1) ↔ n.toNat < budget.work * budget.gap := by
+  simp only [timeout_iff, progress_iff]
+  constructor
+  · rintro ⟨flag, visible, busy⟩
+    exact Nat.lt_of_not_ge fun late => busy n.toNat (Nat.le_refl _) (visible n.toNat late)
+  · intro early
+    refine ⟨fun i => if i < budget.work * budget.gap then 1 else 0, ?_, ?_⟩
+    · intro i late
+      exact if_neg (Nat.not_lt_of_ge late)
+    · intro i within
+      simp [Nat.lt_of_le_of_lt within early]
+
 /-- A permanently busy cell attains the counted instruction bound. -/
 theorem busy_run (n : BitVec 31) (flag : Samples) (busy : ∀ i, flag i ≠ 0) (a b c : Word) :
     ∃ t, run (block (.counted n)) flag (1 + 9 * (n.toNat + 1)) ⟨0, 0, a, b, c⟩ = some t ∧
       t.pc = 10 ∧ t.reads = n.toNat + 1 := by
-  have exactRun := run_to_exit (busy_exact n flag busy).1 a b c
-  rw [trip, if_neg (busy _), beforeRead] at exactRun
-  rw [show 1 + 9 * (n.toNat + 1) = 1 + 9 * n.toNat + 9 by omega]
-  exact exactRun
+  exact (timeout_iff n flag a b c).mpr fun i _ => busy i
+
+/- With eight permitted reads, service every four observations for
+two units of work may first become visible on the ninth read. -/
+example : ∃ flag, Progress ⟨2, 4⟩ flag ∧
+    ∃ t, run (block (.counted 7)) flag 73 ⟨0, 0, 0, 0, 0⟩ = some t ∧
+      t.pc = 10 ∧ t.reads = 8 :=
+  (timeout_possible_iff ⟨2, 4⟩ 7 0 0 0).mpr (by decide)
+
+example (flag : Samples) (progress : Progress ⟨1, 7⟩ flag) :
+    ¬ ∃ t, run (block (.counted 7)) flag 73 ⟨0, 0, 0, 0, 0⟩ = some t ∧
+      t.pc = 10 ∧ t.reads = 8 := by
+  intro full
+  have late := (timeout_possible_iff ⟨1, 7⟩ 7 0 0 0).mp ⟨flag, progress, full⟩
+  exact (by decide : ¬ (7 : BitVec 31).toNat < 1 * 7) late
 
 end Replacement.EBPFOS.SafePoll

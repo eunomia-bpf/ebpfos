@@ -96,6 +96,22 @@ exactly 73 instructions on a permanently busy flag. An immediately clear
 flag needs only three. Both paths stop just before the following value
 load. `past_exit` excludes any longer run of the same block.
 
+Stopping at the read limit does not establish that the flag cleared.
+For an initial count of seven, a zero on the eighth read takes 66
+instructions. Eight busy reads take 73. Both paths make eight reads.
+`timeout_iff` characterizes the longer path using just the samples up
+to the last permitted read.
+
+`progress_iff` characterizes the sample streams compatible with the
+producer budget. Starting at zero-based index `work * gap`, all samples
+must be zero. Earlier zeros may be transient. The converse constructs
+one possible schedule, so it gives no evidence about a real producer's
+progress. If the initial count reaches that index, `deadline_run` shows
+that the fetched block and a plain poll on the same stream stop at the
+same first zero. For every smaller count, `timeout_possible_iff` gives
+a compatible stream that exhausts the counter. Neither result guarantees
+the value of a later read.
+
 The proof assumes a stable code image, correct entry and cell binding,
 and a readable flag at the address in R0. It covers only these instruction
 forms. Instruction counts imply no scheduling latency bound or guarantee
