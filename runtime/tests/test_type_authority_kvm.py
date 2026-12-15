@@ -190,8 +190,12 @@ def test_cubic_array_writes(request, tmp_path):
     assert sum(op == 0x95 for op, *_ in insns) == 6
 
     # Reuse the single-field self-store on a TCP field outside the writable set.
-    build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCASE=6', '-Dsnd_cwnd=snd_nxt',
-          '-c', ROOT/'runtime/measure/type_authority.bpf.c', '-o', 'case-6.o')
+    build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCASE=6',
+          '-I'+str(ROOT), '-x', 'c', '-c', '-', '-o', 'case-6.o', source=r"""
+#include <linux/bpf.h>
+#define snd_cwnd snd_nxt
+#include "runtime/measure/type_authority.bpf.c"
+""")
     build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
           '-o', 'fields.o')
     build('clang++-18', '-std=c++17', '-O2', '-static', *includes, '-I'+str(ROOT),
