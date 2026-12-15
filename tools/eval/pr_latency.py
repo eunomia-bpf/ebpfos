@@ -204,12 +204,22 @@ def main():
         if not args.replay or len(args.replay) < 2 or len(args.baseline or []) != len(args.replay):
             parser.error('--paired-summary requires at least two matching --baseline and --replay pairs')
         seen = set()
+        exports = set()
         for path in args.baseline + args.replay:
             sample = (path/'latency/times.csv.gz').stat()
             key = sample.st_dev, sample.st_ino
             if key in seen:
                 parser.error(f'--paired-summary requires distinct timing files, reused in {path}')
             seen.add(key)
+            # A copied run has new inodes but keeps the original guest export.
+            receipt = path/'latency-export.json.gz'
+            if not receipt.is_file():
+                continue
+            raw = json.loads(gzip.decompress(receipt.read_bytes())).get('raw')
+            if raw in exports:
+                parser.error(f'--paired-summary requires distinct guest exports, reused in {path}')
+            if raw:
+                exports.add(raw)
     if args.replay and args.baseline:
         counts = len(args.replay), len(args.baseline)
         if min(counts) > 1 and counts[0] != counts[1]:
