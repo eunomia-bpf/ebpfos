@@ -1,4 +1,7 @@
-"""Real cgroup component-library and command controls, plus pipe workers."""
+"""Exercise cgroup rule selection, replacement and removal with live workers."""
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from threading import Barrier
 import csv
 import ctypes as C
 import errno
@@ -20,6 +23,111 @@ libc.syscall.restype = C.c_long
 
 def sample():
     return [libc.syscall(121, 0), libc.syscall(124, 0)]
+
+
+@contextmanager
+def selection(link, group, value):
+    """Build a replacement predicate for the link's single prepared version."""
+    program = link.lib.rt_cgroup_rule_program
+    program.argtypes = [C.c_int, C.c_uint32, C.c_char_p, C.c_uint32]
+    program.restype = C.c_int
+    directory = os.open(group, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fd = program(directory, value, None, 0)
+        if fd < 0:
+            error = C.get_errno()
+            raise OSError(error, os.strerror(error))
+    finally:
+        os.close(directory)
+    try:
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def concurrent_rules(policy, component, group, worker, move, observe, check):
+    """Check the winning generation and dispatch after each pair of writers."""
+    def race(left, right):
+        ready = Barrier(2, timeout=10)
+
+        def attempt(action):
+            ready.wait()
+            try:
+                return action()
+            except OSError as error:
+                return error.errno
+
+        # Alternate submission order without requiring a particular winner.
+        actions = (right, left) if iteration % 2 else (left, right)
+        jobs = [pool.submit(attempt, action) for action in actions]
+        if iteration % 2:
+            jobs.reverse()
+        return [job.result() for job in jobs]
+
+    def program_id(link, fd):
+        identity, kind = C.c_uint32(), C.c_uint32()
+        rc = link.lib.rt_component_program_info(fd, C.byref(identity), C.byref(kind))
+        if rc or not identity.value:
+            raise AssertionError((fd, rc, identity.value))
+        return identity.value
+
+    with ComponentVersion(component, '/inputs/first.o', policy=policy) as first, \
+         ComponentVersion(component, '/inputs/second.o', policy=policy) as second, \
+         ThreadPoolExecutor(max_workers=2) as pool:
+        first.load()
+        second.load()
+        programs = first.programs() + second.programs()
+        check('verified_entries', len(programs) == 4 and all(p['tier'] == 'verified' for p in programs))
+        results = ([63001, 63002], [64001, 64002])
+        for iteration in range(16):
+            group.mkdir()
+            owners = race(lambda: first.bind(scope='cgroup', cgroup=group),
+                          lambda: second.bind(scope='cgroup', cgroup=group))
+            check('exclusive_owner', owners.count(errno.EBUSY) == 1)
+            winner = 1 - owners.index(errno.EBUSY)
+            values = results[winner]
+            with owners[winner] as link, selection(link, group, 0) as old, \
+                 selection(link, group, 0) as empty, selection(link, group, 1) as active:
+                move(worker, group)
+                observe('owner', worker, values)
+                link.update(old)
+                before = link.info()
+                observe('disabled', worker)
+                updates = race(lambda: link.update(empty, expected=old),
+                               lambda: link.update(active, expected=old))
+                check('one_replacement', updates.count(errno.EPERM) == 1 and link in updates)
+                chosen = (empty, active)[1 - updates.index(errno.EPERM)]
+                current = link.info()
+                check('winning_generation', current['epoch'] == before['epoch'] + 1
+                      and current['program_id'] == program_id(link, chosen))
+                observe('replacement', worker, values if chosen == active else None)
+                move(worker, group.parent)
+
+                # Either order is legal. Only an update published before removal
+                # may advance the epoch or change the retained program.
+                updated, removed = race(lambda: link.update(old, expected=chosen), group.rmdir)
+                check('removal_order', removed is None and (updated is link or updated == errno.ENOLINK))
+                final = link.info()
+                check('retired_generation', final['detached']
+                      and final['epoch'] == current['epoch'] + 1 + (updated is link)
+                      and final['program_id'] == program_id(link, old if updated is link else chosen))
+                print(json.dumps(dict(iteration=iteration, owner=winner, active=chosen == active,
+                                      updated_before_removal=updated is link)), flush=True)
+                group.mkdir()
+                move(worker, group)
+                observe('recreated', worker)
+                # Keep the retired link open while the other version takes the
+                # same path. Closing it must leave the new binding intact.
+                other = 1 - winner
+                with (first, second)[other].bind(scope='cgroup', cgroup=group) as fresh:
+                    rebound = fresh.info()
+                    observe('rebound', worker, results[other])
+                    link.close()
+                    check('rebound_unchanged', fresh.info() == rebound)
+                    observe('retired_closed', worker, results[other])
+                observe('rebound_closed', worker)
+                move(worker, group.parent)
+                group.rmdir()
 
 
 def worker():
@@ -76,14 +184,14 @@ def main(mode):
                                  operation=operation, pgid=value[0], sid=value[1]))
         check(phase, value == (native if expected is None else expected))
 
-    def refused(name, function, expected):
+    @contextmanager
+    def refused(name, expected):
         try:
-            function()
+            yield
         except OSError as error:
-            check(name+'_errno_'+str(error.errno), error.errno == expected)
+            check(name, error.errno == expected)
             return
         raise AssertionError(name+' unexpectedly succeeded')
-
 
     root = Path('/sys/fs/cgroup')
     parent, child = root/'component', root/'component/child'
@@ -96,11 +204,18 @@ def main(mode):
             observe('native_fork', a, operation='fork')
             observe('native_exec', a, operation='exec')
             return
-        parent.mkdir();child.mkdir()
-        move(a, parent);move(b, child)
         component = Components.open(CATALOG).get(NAME)
         check('discovered_members', component['members'] == ['__x64_sys_getpgid', '__x64_sys_getsid'])
         check('complete_entries', component['entry_points'] == component['members'])
+        # The synthetic discovery table groups the two syscalls. Bind the
+        # actual syscall roots so the worker probes traverse the selected set.
+        component = dict(members=component['members'], entry_points=component['entry_points'],
+                         entry_bindings=[dict(function=name, target=name) for name in component['entry_points']])
+        if mode in ('safe', 'livepatch'):
+            concurrent_rules(mode, component, parent, a, move, observe, check)
+            return
+        parent.mkdir();child.mkdir()
+        move(a, parent);move(b, child)
         with ComponentVersion(component, '/inputs/first.o') as first, \
              ComponentVersion(component, '/inputs/second.o') as second:
             first.load(logs='/output/first-verifier')
@@ -111,33 +226,58 @@ def main(mode):
             with first.bind(scope='cgroup', cgroup=parent) as link:
                 link.pin('/sys/fs/bpf/component_link')
                 info = link.info()
-                check('cgroup_link_info', info['count'] == 2 and info['cgroup_id'] > 0 and info['revision'] == 1)
-                refused('owner_conflict', lambda: second.bind(scope='cgroup', cgroup=parent), errno.EBUSY)
+                check('cgroup_link_info', info['type'] == 'kernel_rule' and info['versions'] == 1
+                      and info['program_id'] > 0 and not info['detached'])
+                with refused('owner_conflict', errno.EBUSY):
+                    second.bind(scope='cgroup', cgroup=parent).close()
+                with refused('child_conflict', errno.EBUSY):
+                    second.bind(scope='cgroup', cgroup=child).close()
+                check('owner_unchanged', link.info() == info)
                 observe('selected_parent', a, [63001, 63002])
                 observe('inherited_child', b, [63001, 63002])
                 observe('unselected_peer')
                 observe('selected_fork', a, [63001, 63002], 'fork')
                 observe('selected_exec', a, [63001, 63002], 'exec')
                 check('first_jit_calls', one.counts() == [4, 4])
-                link.update(second, expected=first)
-                check('revision_two', link.info()['revision'] == 2)
-                refused('stale_update', lambda: link.update(first, expected=first), errno.EPERM)
-                observe('updated_parent', a, [64001, 64002])
-                observe('updated_child', b, [64001, 64002])
-                with first.bind(scope='cgroup', cgroup=child) as override:
-                    observe('child_override', b, [63001, 63002])
-                    observe('parent_unchanged', a, [64001, 64002])
-                observe('child_override_closed', b, [64001, 64002])
+                with selection(link, parent, 0) as empty, selection(link, parent, 1) as active:
+                    link.update(empty)
+                    disabled = link.info()
+                    check('selection_disabled', disabled['epoch'] > info['epoch']
+                          and disabled['program_id'] != info['program_id'])
+                    observe('disabled_parent', a)
+                    observe('disabled_child', b)
+                    with refused('stale_update', errno.EPERM):
+                        link.update(active, expected=active)
+                    check('stale_unchanged', link.info() == disabled)
+                    link.update(active, expected=empty)
+                    restored = link.info()
+                    check('selection_restored', restored['epoch'] > disabled['epoch']
+                          and restored['program_id'] != disabled['program_id'])
+                observe('updated_parent', a, [63001, 63002])
+                observe('updated_child', b, [63001, 63002])
+                sibling = root/'sibling'
+                sibling.mkdir()
+                move(b, sibling)
+                with second.bind(scope='cgroup', cgroup=sibling):
+                    observe('selected_sibling', b, [64001, 64002])
+                    observe('parent_unchanged', a, [63001, 63002])
+                observe('sibling_closed', b)
+                move(b, child)
+                sibling.rmdir()
+                observe('back_in_child', b, [63001, 63002])
                 move(a, root);observe('move_out', a)
-                move(a, parent);observe('move_back', a, [64001, 64002])
+                move(a, parent);observe('move_back', a, [63001, 63002])
+                pinned = link.info()
             with ComponentLink.open('/sys/fs/bpf/component_link') as link:
-                check('pin_reopen', link.info()['cgroup_id'] == info['cgroup_id'])
-                observe('creator_closed_pin_active', a, [64001, 64002])
+                check('pin_reopen', link.info() == pinned)
+                observe('creator_closed_pin_active', a, [63001, 63002])
                 link.unlink(pin='/sys/fs/bpf/component_link')
             observe('detached_parent', a);observe('detached_child', b)
             calls += [dict(phase='api_first', counts=one.counts()), dict(phase='api_second', counts=two.counts())]
-            check('api_jit_calls', one.counts() == [5, 5] and two.counts() == [6, 6])
-            # Close diagnostic links before measuring command generations.
+            check('api_jit_calls', one.counts() == [10, 10] and two.counts() == [1, 1])
+            with second.bind(scope='cgroup', cgroup=child):
+                with refused('ancestor_conflict', errno.EBUSY):
+                    first.bind(scope='cgroup', cgroup=parent).close()
             one.close();two.close()
             first.pin('/sys/fs/bpf/api_first')
             second.pin('/sys/fs/bpf/api_second')
@@ -152,12 +292,22 @@ def main(mode):
         check('pins_removed', not list(Path('/sys/fs/bpf').iterdir()))
         move(a, root);move(b, root)
         child.rmdir()
-        # An empty removed cgroup detaches its surviving pinned link.
+        # A new cgroup at the same path has a different identity.
         with ComponentVersion(component, '/inputs/first.o') as first:
             first.load()
             with first.bind(scope='cgroup', cgroup=parent) as link:
+                with selection(link, parent, 0) as empty:
+                    parent.rmdir()
+                    removed = link.info()
+                    check('removed_cgroup_detached', removed['detached'])
+                    with refused('detached_update', errno.ENOLINK):
+                        link.update(empty)
+                    check('detached_unchanged', link.info() == removed)
+                parent.mkdir()
+                move(a, parent)
+                observe('recreated_native', a)
+                move(a, root)
                 parent.rmdir()
-                check('removed_cgroup_detached', link.info()['detached'])
     finally:
         for process in workers:
             if process.poll() is None:
