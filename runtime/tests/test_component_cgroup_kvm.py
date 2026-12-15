@@ -11,7 +11,7 @@ from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
-def test_component_cgroup_commands(request, tmp_path, *, component_cgroup_modes='oracle,objects'):
+def test_component_cgroup_commands(request, tmp_path, *, component_cgroup_modes='oracle,objects,safe,livepatch'):
     supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
         pytest.skip('add prepared component objects to --guest-config for this test')
@@ -24,7 +24,7 @@ def test_component_cgroup_commands(request, tmp_path, *, component_cgroup_modes=
     # Prepared runtime archives can contain an older copy of the controller.
     files['component_cgroup_guest.py'] = Path(__file__).with_name('component_cgroup_guest.py')
     for mode in component_cgroup_modes.split(','):
-        assert mode in ['oracle', 'objects']
+        assert mode in ['oracle', 'objects', 'safe', 'livepatch']
         raw = output/mode
         raw.mkdir(exist_ok=True)
         memory = subprocess.check_output(['free', '-g'], text=True)
