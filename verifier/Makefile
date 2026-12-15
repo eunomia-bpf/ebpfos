@@ -13,6 +13,11 @@ $(BUILD)/offline: offline.cpp $(wildcard tools/componentizer/effects/*.h) $(wild
 -include $(BUILD)/offline.d
 
 # Explicit standalone reader; never included by the product toolchain.
+$(BUILD)/derived-obligations: tools/componentizer/effects/derived_obligations.cpp tools/componentizer/effects/build-derived-obligations.sh
+	mkdir -p $(BUILD)
+	sh -c '. "$$0"; compiler_command "$$@"' "$(CURDIR)/tools/componentizer/effects/build-derived-obligations.sh" "$@"
+-include $(BUILD)/derived-obligations.d
+
 .PHONY: state-reader
 state-reader: $(BUILD)/state-contract
 $(BUILD)/state-contract: tools/componentizer/effects/state_contract.cpp tools/componentizer/effects/build-state-contract.sh $(wildcard tools/componentizer/effects/*.h)
