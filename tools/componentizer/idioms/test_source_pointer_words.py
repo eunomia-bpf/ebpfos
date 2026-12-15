@@ -70,6 +70,69 @@ rows=[]
 
 
 
+def guarded_return_controls(tool, out):
+    """A checked source layout must not close the destination or grant a read."""
+    out.mkdir(parents=True, exist_ok=True)
+    source = out/'guard.c'
+    source.write_text("""struct slot { unsigned id; void *data; };
+struct other { unsigned id; void *data; };
+extern void *allocate(void);
+extern int again(void);
+__attribute__((noinline)) struct slot *make_slot(void) { return allocate(); }
+__attribute__((noinline)) struct other *make_other(void) { return allocate(); }
+void guarded(void *value) {
+ struct slot *p = make_slot();
+ if (p) p->data = value;
+}
+void joined(void *value) {
+ struct slot *p = 0;
+ do {
+  if (again()) p = make_slot();
+  else p = 0;
+ } while (again());
+ if (p) p->data = value;
+}
+void unchecked(void *value) {
+ struct slot *p = make_slot();
+ p->data = value;
+}
+void unrelated(void *value) {
+ struct slot *p = make_slot();
+ if (value) p->data = value;
+}
+void mixed(int choose, void *value) {
+ struct slot *p = choose ? make_slot() : (struct slot *)make_other();
+ if (p) p->data = value;
+}
+""")
+    unit, image = out/'guard.bc', out/'guard.o'
+    common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-delete-null-pointer-checks']
+    for args, target in [(['-emit-llvm'], unit), ([], image)]:
+        run([*common, *args, '-c', source, '-o', target], out/(target.name+'.log'),
+            record=out/'commands.json', label=target.name)
+    run([tool.resolve(), '--input', unit, '--btf', image,
+         '--table', out/'fields.tsv', '--report', out/'report.tsv',
+         '--pointer-table', out/'pointers.tsv', '--nullability', out/'nulls.tsv',
+         '--writer-effects', out/'effects.tsv', '--writer-bounds', out/'bounds.tsv'],
+        out/'analysis.log', record=out/'commands.json', label='guarded-returns')
+
+    def table(name):
+        with (out/name).open() as data:
+            return list(csv.DictReader(data, delimiter='\\t'))
+
+    for name in ('guarded', 'joined', 'unchecked', 'unrelated', 'mixed'):
+        kind = ('guarded_return_layout_candidate' if name in ('guarded', 'joined')
+                else 'source_aggregate_layout_candidate')
+        row, = [r for r in table('effects.tsv') if r['function'] == name and
+                r['effect'].endswith('layout_candidate')]
+        assert row['effect'] == kind and row['offset'] == '8' and row['bytes'] == '8', row
+        assert row['phase_obligation'] == '1' and row['read_promotion'] == '0', row
+        assert any(r['function'] == name and r['instruction'] == row['instruction'] and
+                   r['reason'] == 'unbound_destination_or_extent'
+                   for r in table('bounds.tsv.unknown.tsv')), row
+        assert not any(r['function'] == name for r in table('pointers.tsv')), row
+
+
 def constructor_controls(tool, out):
     """Returned layout evidence stays separate from object/writer closure."""
     out.mkdir(parents=True, exist_ok=True)
@@ -245,4 +308,5 @@ def main():
     with(out/'checks.csv').open('w',newline='')as f:
         w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
     constructor_controls(a.tool, out/'constructors')
+    guarded_return_controls(a.tool, out/'guarded')
     print(f'SOURCE_POINTER_WORD_CONTROLS {len(rows)} errors=0 source_unchanged=1 read_promotions=0')
