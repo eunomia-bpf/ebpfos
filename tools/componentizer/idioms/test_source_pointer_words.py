@@ -254,7 +254,11 @@ struct item *overlay(struct record *p, struct item *v) {
         assert (row['function'], row['type'], row['field']) == ('exchange', 'record', '{left,right}'), row
         assert (row['offset'], row['bytes'], row['read_promotion']) == ('8', '8', '0'), row
     assert read['unresolved_storage'] == '1' and write['value_obligation'] == 'unresolved_union_alias'
-    assert not rows('authority') and not rows('facts') and not rows('load')
+    assert not rows('authority') and not rows('facts')
+    # The representation writes already have load-time ranges, even for
+    # the mixed unions whose active member cannot be determined.
+    assert [(r['function'], r['offset'], r['size']) for r in rows('load')] == [
+        ('exchange', '8', '8'), ('mixed', '16', '8'), ('overlay', '24', '8')]
     assert {r['function'] for r in rows('bounds.unknown.tsv')
             if r['reason'] == 'unresolved_destination_span'} == {'exchange', 'mixed', 'overlay'}
 
