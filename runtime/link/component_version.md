@@ -51,6 +51,19 @@ the existing component-program flag and BTF target information. This adds nothin
 policy as `ComponentVersion(..., policy='safe')`. The default remains
 `livepatch`. Use a matching component library and kernel for safe publication.
 
+For shared field writes, pass the compiler's write table from the matching
+kernel build with `--safe --field-requests fields.tsv`, or call
+`version.load(field_requests=path)` on a safe version. The tab-separated
+columns are `function`, `btf_id`, `offset` and `size`. Offsets and sizes
+are in bytes. Use the source name of the function that performs the store.
+The loader binds these requests to each entry's final function order
+after relocation. An entry excludes rows for absent functions. Naming a
+caller does not request writes for its callees.
+
+The running kernel still requires an eligible pointer and a matching boot
+grant for every shared field write. A request cannot enlarge the object
+or authorize a field on its own. Existing object field tags still apply.
+
 Before loading any entry, the library reports trusted entries separately and
 inspects relocated calls and callback references in each remaining BPF entry,
 including those in nested subprograms. A local target must start at a recorded

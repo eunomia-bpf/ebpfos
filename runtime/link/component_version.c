@@ -375,10 +375,14 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
   error=bpf_object__prepare(v->object);if(error)return error;
  }
  program=bpf_object__btf(v->object);
- struct btf *base=btf__load_vmlinux_btf(),*native;
- error=libbpf_get_error(base);if(error)return error;
- native=module?btf__load_module_btf(module,base):base;
- error=libbpf_get_error(native);if(error){btf__free(base);return error;}
+ struct btf *base = NULL, *native = NULL;
+ error = 0;
+ if (tagged) {
+  base = btf__load_vmlinux_btf();
+  error = libbpf_get_error(base);if (error) return error;
+  native = module ? btf__load_module_btf(module,base) : base;
+  error = libbpf_get_error(native);if (error) {btf__free(base);return error;}
+ }
  for(size_t m=0;m<v->count&&!error;++m) {
   struct member *member=&v->members[m];if(!member->entry||member->kind==3)continue;
   const struct bpf_func_info *info=bpf_program__func_info(member->program);
@@ -399,7 +403,7 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
     member->write_count = opts.ebpfos_field_access_cnt;
    }
   }
-  for(uint32_t id=1;id<btf__type_cnt(program)&&!error;++id) {
+  for(uint32_t id=1;tagged&&id<btf__type_cnt(program)&&!error;++id) {
    const struct btf_type *tag=btf__type_by_id(program,id);
    if(!btf_is_decl_tag(tag)||btf_decl_tag(tag)->component_idx!=-1)continue;
    const char *text=btf__name_by_offset(program,tag->name_off);

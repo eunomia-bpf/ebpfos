@@ -38,6 +38,23 @@ def test_open_is_read_only_and_root_names_do_not_define_members(artifacts):
         assert not version.handle.value
 
 
+def test_field_requests_require_safe_and_a_readable_table(artifacts, tmp_path):
+    work, library = artifacts
+    table = tmp_path/'fields.tsv'
+    with ComponentVersion(COMPONENT, work/'same.o', library=library) as version:
+        with pytest.raises(OSError) as failure:
+            version.load(field_requests=table)
+        assert failure.value.errno == errno.EINVAL
+    with ComponentVersion(COMPONENT, work/'same.o', library=library, policy='safe') as version:
+        with pytest.raises(FileNotFoundError):
+            version.load(field_requests=table)
+        table.write_text('writer 12 8\n')
+        with pytest.raises(OSError) as failure:
+            version.load(field_requests=table)
+        assert failure.value.errno == errno.EINVAL
+        assert all(p['fd'] == -1 for p in version.programs())
+
+
 def test_epoch_requires_global_scope(artifacts):
     work, library = artifacts
     with ComponentVersion(COMPONENT, work/'same.o', library=library) as version:
