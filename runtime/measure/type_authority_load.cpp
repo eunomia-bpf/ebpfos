@@ -11,7 +11,7 @@
 
 static bpf_object *object;
 static bpf_ebpfos_field_access fields[2];
-static unsigned task_type, flags_offset, pid_offset;
+static unsigned record_id, first_offset, second_offset;
 static const char *owner;
 static unsigned requests;
 static bool safe;
@@ -20,8 +20,8 @@ static char verifier_log[1 << 20];
 static int prepare(bpf_program *, bpf_prog_load_opts *opts, long)
 {
 	ebpfos_named_field_access named[] = {
-		{owner, task_type, flags_offset, 4},
-		{owner, task_type, pid_offset, 4},
+		{owner, record_id, first_offset, 4},
+		{owner, record_id, second_offset, 4},
 	};
 	__u32 count = 0;
 	int error = 0;
@@ -50,6 +50,8 @@ static void load(const char *name, unsigned test, const char *function,
 	if (libbpf_get_error(object))
 		std::exit(2);
 	auto *program = bpf_object__next_program(object, nullptr);
+	if (!program || bpf_program__set_prepare_load_fn(program, prepare, 0))
+		std::exit(2);
 	bpf_program__set_log_buf(program, verifier_log, sizeof(verifier_log));
 	bpf_program__set_log_level(program, 2);
 	if (safe && bpf_program__set_safety_policy(program, BPF_POLICY_SAFE))
@@ -61,7 +63,8 @@ static void load(const char *name, unsigned test, const char *function,
 		auto policy = safe ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
 		if (bpf_prog_get_info_by_fd(bpf_program__fd(program), &info, &size) ||
 		    size < offsetof(bpf_prog_info, safety_policy) + sizeof(info.safety_policy) ||
-		    info.safety_policy != policy || info.tier != BPF_PROG_TIER_VERIFIED)
+		    info.safety_policy != policy || info.tier != BPF_PROG_TIER_VERIFIED ||
+		    !info.verified_insns || info.run_cnt)
 			std::exit(3);
 	}
 	std::printf("%s,%d,%d\n", name, !error, error);
@@ -76,6 +79,33 @@ static void load(const char *name, unsigned test, const char *function,
 	bpf_object__close(object);
 }
 
+static unsigned offset(const btf *types, const btf_type *record, const char *name)
+{
+	for (unsigned i = 0; i < btf_vlen(record); ++i) {
+		const auto &member = btf_members(record)[i];
+		if (std::strcmp(name, btf__name_by_offset(types, member.name_off)))
+			continue;
+		unsigned bits = btf_member_bit_offset(record, i);
+		if (bits % 8 || btf_member_bitfield_size(record, i) ||
+		    btf__resolve_size(types, member.type) != 4)
+			std::exit(2);
+		return bits / 8;
+	}
+	std::exit(2);
+}
+
+static void select_fields(const btf *types, const char *name, const char *first,
+			  const char *second)
+{
+	int id = btf__find_by_name_kind(types, name, BTF_KIND_STRUCT);
+	if (id <= 0)
+		std::exit(2);
+	record_id = id;
+	const btf_type *record = btf__type_by_id(types, id);
+	first_offset = offset(types, record, first);
+	second_offset = offset(types, record, second);
+}
+
 int main(int argc, char **argv)
 {
 	if (argc != 2 || (std::strcmp(argv[1], "safe") && std::strcmp(argv[1], "livepatch")))
@@ -84,31 +114,7 @@ int main(int argc, char **argv)
 	btf *types = btf__load_vmlinux_btf();
 	if (libbpf_get_error(types))
 		return 2;
-	int id = btf__find_by_name_kind(types, "task_struct", BTF_KIND_STRUCT);
-	if (id <= 0)
-		return 2;
-	task_type = id;
-	const btf_type *record = btf__type_by_id(types, id);
-	bool found = false, found_pid = false;
-	for (unsigned i = 0; i < btf_vlen(record); ++i)
-		if (!std::strcmp(btf__name_by_offset(types, btf_members(record)[i].name_off), "flags")) {
-			flags_offset = btf_member_bit_offset(record, i) / 8;
-			found = true;
-		}
-		else if (!std::strcmp(btf__name_by_offset(types, btf_members(record)[i].name_off), "pid")) {
-			pid_offset = btf_member_bit_offset(record, i) / 8;
-			found_pid = true;
-		}
-	btf__free(types);
-	if (!found || !found_pid)
-		return 2;
-	libbpf_prog_handler_opts handler{};
-	handler.sz = sizeof(handler);
-	handler.prog_prepare_load_fn = prepare;
-	int registered = libbpf_register_prog_handler("raw_tp+",
-		BPF_PROG_TYPE_RAW_TRACEPOINT, (bpf_attach_type)0, &handler);
-	if (registered < 0)
-		return 2;
+	select_fields(types, "task_struct", "flags", "pid");
 	std::puts("case,loaded,error");
 	// One request covers flags. Two cover flags and pid for the named function.
 	load("original_field", 0, "entry", 1);
@@ -121,6 +127,14 @@ int main(int argc, char **argv)
 	load("wrong_function", 5, "entry", 2);
 	load("callee_other_field", 5, "writer", 1);
 	load("callee_authority", 5, "writer", 2);
-	libbpf_unregister_prog_handler(registered);
+
+	select_fields(types, "tcp_sock", "snd_cwnd", "snd_cwnd_cnt");
+	load("window", 6, "entry", 1);
+	load("counter", 7, "entry", 2);
+	load("both", 8, "entry", 2);
+	load("window_unrequested", 6, "entry", 0);
+	load("counter_unrequested", 7, "entry", 1);
+	load("both_partial", 8, "entry", 1);
+	btf__free(types);
 	return 0;
 }
