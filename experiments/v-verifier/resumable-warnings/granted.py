@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 import gzip
 import json
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -72,7 +73,7 @@ def growth_fields(report_path, elf, native):
     return sorted(fields.values())
 
 
-def recovery(tree, out):
+def build(tree, out):
     """Exercise the real TCP table with returning calls in its growth slot."""
     prepared = tree / 'inputs/prepared'
     units = json.loads((prepared / 'source-providers.json').read_text())['units']
@@ -88,6 +89,17 @@ def recovery(tree, out):
         'field_objects=' + ' '.join(str(toolchain.path(name)) for name in
                                     ('field-authority.o', 'field-authority-load.o')),
         'packager=' + str(toolchain.path('native-component')), f'warning_sites={out}/sites.tsv')
+    native = tree / 'inputs/native.vmlinux'
+    report_path = out / 'writes.tsv'
+    run(toolchain.path('effect-field-writes'), '--input', out / 'tcp-reno-lowered.bc',
+        '--btf', native, '--table', out / 'source-fields.tsv', '--report', report_path)
+
+
+def recovery(tree, out, *, replay=False):
+    if not replay:
+        build(tree, out)
+    native = tree / 'inputs/native.vmlinux'
+    report_path = out / 'writes.tsv'
     obj = out / 'tcp-reno.o'
     elf = ELF(obj, machine=247)
     assert not any(s.data for s in elf.sections if s.name == '.bpf.native')
@@ -97,17 +109,15 @@ def recovery(tree, out):
     assert len({row[0] for row in requests}) == calls == 4
     # After inlining the pointer comes from the callback context. Keep the
     # typed stores from before inlining, but bind only the surviving owner.
-    native = tree / 'inputs/native.vmlinux'
-    report_path = out / 'writes.tsv'
-    run(toolchain.path('effect-field-writes'), '--input', out / 'tcp-reno-lowered.bc',
-        '--btf', native, '--table', out / 'source-fields.tsv', '--report', report_path)
     fields = growth_fields(report_path, elf, native)
     table = out / 'fields.tsv'
-    with table.open('w') as stream:
-        writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
-        writer.writerow(['function', 'btf_id', 'offset', 'size'])
-        for field in fields:
-            writer.writerow(['grow_window', *field])
+    bindings = [['function', 'btf_id', 'offset', 'size']]
+    bindings.extend(['grow_window', *map(str, field)] for field in fields)
+    if not replay:
+        with table.open('w') as stream:
+            csv.writer(stream, delimiter='\t', lineterminator='\n').writerows(bindings)
+    with table.open() as stream:
+        assert list(csv.reader(stream, delimiter='\t')) == bindings
     grants = ','.join('tcp_congestion_ops.cong_avoid:' + row[0] for row in requests)
     for label in ('denied', 'fields'):
         args = 'ebpfos_safe_writes=tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt'
@@ -118,33 +128,54 @@ test "$(/bin/busybox cat /proc/sys/kernel/panic_on_warn)" = 0
 /bin/busybox ip link set lo up
 /run {label} > /output/fields.csv 2> /output/fields.log
 """
-        guest(out / 'work', out, tree / 'inputs/native.bzImage',
-              {'reno.o': obj, 'run': out / 'tcp-recovery', 'fields.tsv': table},
-              launch, label, kernel_args=args, retire_staging=True)
+        if not replay:
+            guest(out / 'work', out, tree / 'inputs/native.bzImage',
+                  {'reno.o': obj, 'run': out / 'tcp-recovery', 'fields.tsv': table},
+                  launch, label, kernel_args=args, retire_staging=True)
         raw = out / label
         check_image(raw, native)
         def read(name):
             return gzip.open(raw / (name + '.gz'), 'rt').read()
         log = read('fields.log')
         assert read('launch.rc').strip() == '0', log[-1500:]
-        assert args in read('cmdline')
+        assert [arg for arg in read('cmdline').split() if arg.startswith('ebpfos_safe_')] == args.split()
         assert 'WARNING:' not in read('kernel.log') and 'Oops:' not in read('kernel.log')
         lines = read('fields.csv').splitlines()
         assert list(csv.reader(lines[:3])) == [['read_socket', '0'], ['undo_window', '0'],
                     ['grow_window', '2', *(f'0:{t}:{o}:{n}' for t, o, n in fields)]]
         if label == 'denied':
-            assert 'warning site not granted for tcp_congestion_ops.cong_avoid:' in log, log[-1500:]
+            reason, = (line for line in log.splitlines() if line.startswith('warning site not granted for '))
+            assert reason.removeprefix('warning site not granted for ') in grants.split(','), reason
             assert len(lines) == 3
             continue
+        # Compare the actual windows, including all three loss transfers.
+        transfers = re.findall(r'^(reno|reader_test) loss=([01]) retrans=(\d+) cwnd=(\d+)/(\d+)/(\d+) '
+                               r'ssthresh=(\d+)/(\d+)/(\d+)$', log, re.M)
+        assert [(r[0], r[1]) for r in transfers] == [
+            ('reno', '1'), ('reno', '0'), ('reader_test', '0'), *[('reader_test', '1')] * 3]
+        for _, loss, retries, start, during, end, before, threshold, after in transfers:
+            reference = transfers[0 if loss == '1' else 1]
+            assert (start, end) == (reference[3], reference[5])
+            if loss == '1':
+                assert int(retries) > 0 and start == end and before == after
+                assert int(threshold) < int(before) and threshold == reference[7]
+            else:
+                assert int(retries) == 0 and int(end) > int(start)
         rows = list(csv.DictReader(lines[3:]))
+        assert len(rows) == 21 and len({row['id'] for row in rows}) == 3
         for name in ('grow_window', 'read_socket', 'undo_window'):
             calls = [row for row in rows if row['name'] == name]
             assert len({row['id'] for row in calls}) == 1
             assert [row['phase'] for row in calls] == ['attached', 'native', 'clean', 'recovery', 'recovery', 'recovery', 'detached']
-            assert int(calls[-1]['runs']) > 0 and calls[-1]['runs'] == calls[-2]['runs']
-            if name == 'grow_window':
-                assert int(calls[2]['runs']) > 0
-        print(label, grants, log[-500:], lines[-3:])
+            counts = [int(row['runs']) for row in calls]
+            assert counts[:2] == [0, 0] and counts[-1] == counts[-2]
+            assert (counts[2] > 0) == (name == 'grow_window')
+            assert all(a < b for a, b in zip(counts[2:5], counts[3:6]))
+            print(name, counts)
+        print('Clean window', transfers[2][3:6], 'recovery', transfers[3][3:6])
+
 
 if __name__ == '__main__':
-    recovery(*(Path(arg).resolve() for arg in sys.argv[1:]))
+    if len(sys.argv) < 3 or sys.argv[3:] not in ([], ['--replay']):
+        sys.exit('usage: granted.py TREE OUT [--replay]')
+    recovery(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), replay=bool(sys.argv[3:]))
