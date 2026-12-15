@@ -66,20 +66,20 @@ def resident_sites(image, roots):
             symbols[name].append((sym[4], sym[5]))
             addresses[sym[4]].append(name)
 
-    edges = defaultdict(list)
+    edges = defaultdict(set)
     for root in sorted(roots):
         (base, size), = symbols[root]
         start = base - text.header[3]
         if start < 0 or start + size > len(text.data) or addresses[base] != [root]:
             raise ValueError(f'ambiguous or non-text entry {root}')
-        edges[root].append((root, 'self'))
+        edges[root].add((root, 'self'))
         code = text.data[start:start + size]
         for branch in relative_branches(image.parent / 'native-insn.so', code, [(0, size)], ()):
             kind = {0xe8: 'call', 0xe9: 'jump', 0xeb: 'jump'}.get(code[branch['start']])
             if not kind or not branch['control_flow'] or 0 <= branch['target'] < size:
                 continue
             for owner in addresses.get(base + branch['target'], ()):
-                edges[owner].append((root, kind))
+                edges[owner].add((root, kind))
 
     ids = defaultdict(list)
     for row in btf_dump(image):
@@ -90,27 +90,62 @@ def resident_sites(image, roots):
         if addresses[base] != [owner] or not base <= pc < base + size:
             raise ValueError(f'ambiguous warning owner {owner}')
         owner_id, = ids[owner]
-        for root, kind in edges[owner]:
+        for root, kind in sorted(edges[owner]):
             root_id, = ids[root]
             yield root, root_id, kind, owner, owner_id, ordinal
 
 
-def compare(rows, requests):
-    native = Counter((root, owner, ordinal) for root, _, _, owner, _, ordinal in rows)
-    submitted = Counter((root, owner, int(ordinal)) for root, owner, ordinal in requests)
-    if not native or native != submitted:
-        raise ValueError(f'missing {native - submitted}, unexpected {submitted - native}')
+def warning_owners(obj):
+    """Identify the containing function of each relocated call in object order."""
+    for i, rel in enumerate(obj.sections):
+        if rel.header[1] != 9:  # SHT_REL
+            continue
+        sec = rel.header[7]
+        code = obj.sections[sec]
+        if not code.header[2] & 4:
+            continue
+        for off, info in obj.relocation_entries(i):
+            if obj.symbol_name(obj.symbols[info >> 32]) != 'bpf_ebpfos_warn_once':
+                continue
+            if info & 0xffffffff != 10 or off % 8 or code.data[off] != 0x85:
+                raise ValueError('expected a relocated call')
+            owner, = (obj.symbol_name(sym) for sym in obj.symbols
+                      if sym[1] & 15 == 2 and sym[3] == sec and sym[4] <= off
+                      and off + 8 <= sym[4] + sym[5])
+            yield owner
+
+
+def compare(rows, obj, requests):
+    defined = {obj.symbol_name(sym) for sym in obj.symbols if sym[1] & 15 == 2 and sym[5]}
+    imports = {obj.symbol_name(sym) for sym in obj.symbols if not sym[3]}
+    expected = Counter()
+    for root, _, _, owner, _, ordinal in rows:
+        if root not in defined or (owner in defined) == (owner in imports):
+            raise ValueError(f'unresolved entry or owner {root} {owner}')
+        if owner in defined:
+            expected[owner, ordinal] += 1
+    actual = Counter()
+    for function, (ordinal, owner, _, _) in zip(warning_owners(obj), requests, strict=True):
+        if function != owner:
+            raise ValueError(f'call in {function}, request in {owner}')
+        actual[owner, int(ordinal)] += 1
+    if not actual or actual != expected:
+        raise ValueError(f'missing {expected - actual}, unexpected {actual - expected}')
+    return [(*row, 'definition' if row[3] in defined else 'import') for row in rows]
 
 
 def report(image, out):
     cases = json.loads(Path(__file__).with_name('config.json').read_text())
     roots = {label: case['inputs'][0] for label, case in cases.items()}
-    rows = list(resident_sites(image, set(roots.values())))
-    compare(rows, ((root, owner, ordinal) for label, root in roots.items()
-                   for ordinal, owner, _, _ in csv.reader(
-                       (out / label / 'requests.tsv').read_text().splitlines(), delimiter='\t')))
+    native = list(resident_sites(image, set(roots.values())))
+    rows = []
+    for label, root in roots.items():
+        obj = ELF(out / label / 'lowered.o', machine=247)
+        with (out / label / 'requests.tsv').open() as stream:
+            rows.extend(compare([r for r in native if r[0] == root], obj,
+                                csv.reader(stream, delimiter='\t')))
     writer = csv.writer(sys.stdout, lineterminator='\n')
-    writer.writerow(['entry', 'entry_btf_id', 'edge', 'owner', 'owner_btf_id', 'ordinal'])
+    writer.writerow(['entry', 'entry_btf_id', 'edge', 'owner', 'owner_btf_id', 'ordinal', 'binding'])
     writer.writerows(rows)
 
 
