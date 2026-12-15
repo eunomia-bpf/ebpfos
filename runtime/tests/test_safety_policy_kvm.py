@@ -173,7 +173,7 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
                 check_loop(name, policy, row, log, component=component)
 
     controls.update({name+'.o': path for name, path in writes.items()})
-    names = [*writes, 'other-owner', 'walked', *LOOPS]
+    names = [*writes, 'other-owner', 'walked', 'atomic', *LOOPS]
     objects = ' '.join(f'/{name}.o' for name in names)
     launch = 'set -e\n'
     for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
@@ -228,14 +228,16 @@ def check_operator_loads(directory, names, *, granted):
     safe_errors = {
         'b3_wrong_field': -13,
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
+        'atomic': 0 if granted else -13,
         'other-owner': -13, 'walked': -13,
     }
     check_rows('safe')
     check_rows('livepatch')
     assert 'untrusted_ptr_' in read('safe-walked.verifier')
+    assert 'atomic_cmpxchg' in read('safe-atomic.verifier')
     denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
-        denied.append('b3_allowlisted_write')
+        denied.extend(['b3_allowlisted_write', 'atomic'])
     for name in denied:
         log = read(f'safe-{name}.verifier')
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
@@ -251,9 +253,9 @@ def check_loop(name, policy, row, log, *, component):
 
 def build_write_controls(tmp_path, includes, run):
     files = {}
-    for name, case in [('other-owner', 20), ('walked', 21)]:
+    for name, case in [('other-owner', 20), ('walked', 21), ('atomic', 38)]:
         obj = tmp_path/f'{name}.o'
-        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DCASE={case}', '-c',
+        run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *includes, f'-DCASE={case}', '-c',
              ROOT/'runtime/tests/safety_policy_entry.c', '-o', obj])
         files[obj.name] = obj
     for name, (kind, tag) in LOOPS.items():
