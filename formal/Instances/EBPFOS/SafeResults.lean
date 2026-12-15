@@ -715,6 +715,30 @@ theorem path_iff :
       exact ⟨⟨⟨size, found, low, high⟩, matchFirst⟩,
         ⟨size, by rwa [List.getElem?_append_left bound], low, high⟩, more⟩
 
+/-- With the returned pointer and argument slots fixed, a declaration
+at any depth has exactly one possible signed displacement. -/
+theorem displacement_iff {pre post : List Call} {call : Call} (delta : Int)
+    (ok : checkPath limit sizes actual (pre ++ call :: post) = true) :
+    checkPath limit sizes actual (pre ++ {call with delta := delta} :: post) = true ↔
+      delta = call.delta := by
+  induction pre generalizing sizes with
+  | nil =>
+    simp only [List.nil_append] at ok ⊢
+    constructor
+    · intro changed
+      obtain ⟨x, origSlot, _, _, orig⟩ := (path_iff.mp ok).2 call (by simp)
+      obtain ⟨y, nextSlot, _, _, newEq⟩ :=
+        (path_iff.mp changed).2 {call with delta := delta} (by simp)
+      change call.slots[call.index]? = some (some ⟨actual.frame, y⟩) at nextSlot
+      have same : x = y := by simpa using origSlot.symm.trans nextSlot
+      change y + delta = actual.offset at newEq
+      omega
+    · rintro rfl
+      exact ok
+  | cons head tail ih =>
+    simp only [List.cons_append, checkPath, Bool.and_eq_true] at ok ⊢
+    rw [ih ok.2, and_iff_right ok.1]
+
 /-- The caller supplies byte tags and the saved pointer for each
 outgoing slot. Offsets start at the argument area, not the frame top. -/
 structure Area where
@@ -750,6 +774,32 @@ theorem spill_source (ok : checkPath limit sizes actual (first :: rest) = true)
       fun i small => List.all_eq_true.mp tags i (List.mem_range.mpr small), off, ptr, delta⟩
   · contradiction
 
+/-- After a successful return, a read at a nonnegative displacement
+fits precisely when its end stays at or below the original frame top. -/
+theorem result_extent {base : BitVec 64} {size : Nat}
+    (ok : checkPath limit sizes actual (first :: rest) = true)
+    (frame : sizes[actual.frame]? = some size) (extent : base.toNat + size ≤ 2^64) :
+    let pos := (size + actual.offset).toNat
+    let addr := base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset
+    addr.toNat = base.toNat + pos ∧
+      ∀ skip width : Nat, pos + skip + width ≤ size ↔ actual.offset + skip + width ≤ 0 := by
+  obtain ⟨other, found, low, high⟩ := (path_iff.mp ok).1
+  have same := Option.some.inj (frame.symm.trans found)
+  subst other
+  have bound : (size + actual.offset).toNat + 1 ≤ size := by omega
+  have shift : BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset =
+      BitVec.ofNat 64 (size + actual.offset).toNat := by
+    have eq : (size : Int) + actual.offset = ↑(size + actual.offset).toNat := by omega
+    calc
+      _ = BitVec.ofInt 64 (size + actual.offset) := by simp [BitVec.ofInt_add]
+      _ = _ := by simpa only [BitVec.ofInt_natCast] using congrArg (BitVec.ofInt 64) eq
+  have addr : (base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset).toNat =
+      base.toNat + (size + actual.offset).toNat := by
+    rw [BitVec.add_assoc, shift]
+    rw [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt (show
+      (size + actual.offset).toNat < 2^64 by omega), Nat.mod_eq_of_lt (by omega)]
+  exact ⟨addr, fun _ _ => by omega⟩
+
 /-- An exit places the first byte inside the frame. A subsequent load needs its entire
 view inside the original allocation and independent evidence that the
 bytes are readable. The allocation base is its lowest byte address. -/
@@ -763,20 +813,9 @@ theorem result_borrow {base : BitVec 64} {size view field : Nat} {readable : Nat
     let addr := base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset
     pos + view ≤ size ∧ addr.toNat = base.toNat + pos ∧
       FieldReader.Borrow readable addr view field := by
-  obtain ⟨other, found, low, high⟩ := (path_iff.mp ok).1
-  have same := Option.some.inj (frame.symm.trans found)
-  subst other
-  have bound : (size + actual.offset).toNat + view ≤ size := by omega
-  have shift : BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset =
-      BitVec.ofNat 64 (size + actual.offset).toNat := by
-    have eq : (size : Int) + actual.offset = ↑(size + actual.offset).toNat := by omega
-    calc
-      _ = BitVec.ofInt 64 (size + actual.offset) := by simp [BitVec.ofInt_add]
-      _ = _ := by simpa only [BitVec.ofInt_natCast] using congrArg (BitVec.ofInt 64) eq
-  have addr : (base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset).toNat =
-      base.toNat + (size + actual.offset).toNat := by
-    rw [BitVec.add_assoc, shift]
-    exact Bytes.address_no_wrap _ _ size extent (by omega)
+  obtain ⟨addr, within⟩ := result_extent ok frame extent
+  have bound : (size + actual.offset).toNat + view ≤ size := by
+    simpa using (within 0 view).mpr (by simpa using fits)
   exact ⟨bound, addr, by rw [addr]; omega, inside, by rwa [addr], by rwa [addr]⟩
 
 /- The seventh slot supplies an interior pointer. Both wrappers return

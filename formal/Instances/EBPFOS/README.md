@@ -304,16 +304,20 @@ the actual arguments. Every selected slot must supply a known pointer
 to the same frame, and its signed displacement must reach the same byte.
 That byte must belong to a frame already live before the outer call.
 A wrapper may borrow its own local in a nested call but cannot forward
-that local to its caller.
+that local to its caller. `Stack.displacement_iff` shows that changing
+only the declared displacement at any depth breaks a successful check
+unless the new displacement equals the original one.
 
-`Stack.result_borrow` relates the signed offset from the frame top to the
-64-bit address counted from the allocation base. Returning the last byte
-can pass the exit check while leaving too little room for a word load.
-A read still requires alignment, room for the whole view and independent
-evidence that its bytes are readable. Frame sizes and identities, the
-tracking limit, decoded arguments and the actual returned pointer are
-inputs. Two slots with identical stack pointers are indistinguishable
-in this address check.
+`Stack.result_extent` relates the signed offset from the frame top to the
+64-bit address counted from the allocation base. A read at a nonnegative
+displacement fits exactly when the offset plus displacement plus width
+is at most zero. A result at offset −1 allows one byte there, but even
+a byte read 128 bytes later falls outside the frame. For a word read,
+`Stack.result_borrow` also requires alignment, room for the whole view
+and independent evidence that its bytes are readable. Frame sizes and
+identities, the tracking limit, decoded arguments and the actual returned
+pointer are inputs. Two slots with identical stack pointers are
+indistinguishable in this address check.
 
 For a stack-passed argument, `Stack.recover` uses byte tags and the saved
 pointer at an offset in the outgoing argument area. `Stack.spill_source`
