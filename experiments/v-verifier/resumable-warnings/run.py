@@ -15,6 +15,7 @@ from tools.aot.elf import ELF, btf_extensions
 from tools.kvm_guest import guest
 
 HERE = Path(__file__).resolve().parent
+RDTSC = 'bpf_ebpfos_x86_rdtsc'
 CASES = json.loads((HERE / 'config.json').read_text())
 BIN = Path('.build/toolchain/llvm-bpf/bin').resolve()
 
@@ -201,6 +202,9 @@ def compare(tree, out, cases=CASES):
               """/bin/busybox awk '$3=="bpf_ebpfos_warn_once" {seen=1} END {print seen+0}' """
               '/proc/kallsyms > /output/resident',
               """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }"""]
+    if any(RDTSC in case.get('blocked', ()) for case in cases.values()):
+        launch.append("""/bin/busybox awk '$3=="ebpfos_kprog_rdtsc_component_service_set" """
+                      """{seen=1} END {print seen+0}' /proc/kallsyms > /output/rdtsc""")
     for case in cases:
         for variant in ['original', 'lowered']:
             label = case + '-' + variant
@@ -217,7 +221,7 @@ def compare(tree, out, cases=CASES):
           memory_mib=1024, retire_staging=True)
 
 
-def resident_diagnostic(case, lines, blocked=None):
+def resident_diagnostic(case, lines, blocked, requests):
     if case in ('reno', 'cubic'):
         reason = {'reno': 'unsatisfied argument contract for tcp_slow_start arg#0',
                   'cubic': "invalid mem access 'trusted_ptr_or_null_'"}[case]
@@ -230,7 +234,13 @@ def resident_diagnostic(case, lines, blocked=None):
     edges = sorted(line.split('verified -> unverified: ')[1] for line in lines
                    if 'verified -> unverified: ' in line)
     targets = expected[case] if blocked is None else sorted(blocked)
-    assert edges and edges == targets, (case, edges, targets)
+    if not targets:
+        # The last clock edge resolved. Use the site recorded for this build.
+        site, owner, _, _ = requests.read_text().splitlines()[0].split('\t')
+        reason = f'warning site not granted for {owner}:{site}'
+        assert not edges and lines[0] == reason, (case, lines, reason)
+        return reason
+    assert edges == targets, (case, edges, targets)
     return 'unverified callees ' + ' '.join(edges)
 
 
@@ -244,6 +254,9 @@ def measurements(out, cases=CASES):
     resident = None
     if (raw / 'resident.gz').exists():
         resident = {'0': False, '1': True}[read('resident')]
+    rdtsc = None
+    if (raw / 'rdtsc.gz').exists():
+        rdtsc = {'0': False, '1': True}[read('rdtsc')]
     missing = 'cannot find address for kernel function bpf_ebpfos_warn_once'
     for case, variant in product(cases, ('original', 'lowered')):
         label = case + '-' + variant
@@ -271,7 +284,16 @@ def measurements(out, cases=CASES):
                 assert resident == (missing not in lines), label
                 status = '-EACCES' if resident else '-EINVAL'
                 assert 'load failed: ' + status in error, (label, error)
-                expected = (resident_diagnostic(case, lines, cases[case].get('blocked'))
+                blocked = cases[case].get('blocked')
+                if resident and blocked and RDTSC in blocked:
+                    if rdtsc is None:
+                        # Older captures have no marker. Infer once and require both
+                        # expanded clock cases from this boot to agree.
+                        rdtsc = not any(line.endswith('verified -> unverified: ' + RDTSC)
+                                        for line in lines)
+                    if rdtsc:
+                        blocked = [name for name in blocked if name != RDTSC]
+                expected = (resident_diagnostic(case, lines, blocked, out / case / 'requests.tsv')
                             if resident else missing)
             yield case, variant, *counts, 0, expected
 

@@ -304,3 +304,17 @@ separate directory. The last column gives the directory to pass to
 
 Packaging and replay both read the defined functions from the rebound
 bitcode saved alongside each run. Replay needs no prepared source tree.
+
+### Clock diagnostics after timestamp registration
+
+On the kernel with the timestamp service registered for components,
+the first expanded group still reports both calls to `sched_clock`.
+The second group resolves the last call and reaches the warning request
+in `update_rq_clock`. With the default policy the first refusal must
+match the owner and site in the saved request list. Neither group
+publishes. The earlier rows above describe the kernel before registration.
+
+New scheduler captures save the presence of the component service set
+in `paired/rdtsc.gz`. When replaying older captures without that record,
+the first expanded clock diagnostic determines whether the timestamp
+call was rejected. The next group must agree with the same choice.
