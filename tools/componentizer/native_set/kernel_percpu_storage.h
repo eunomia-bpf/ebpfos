@@ -5,6 +5,8 @@
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
 #include "../idioms/percpu_pointer_type.h"
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SetVector.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/ValueHandle.h"
@@ -54,6 +56,87 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
   }
 }
 
+inline llvm::ICmpInst *cpuNullTest(llvm::Use &use) {
+  using namespace llvm;
+  Use *operand=&use;
+  // A zero comparison can precede pointer canonicalization. Redirect the
+  // cast only when it preserves the whole address and has no other observer.
+  if(auto *word=dyn_cast<PtrToIntInst>(use.getUser())) {
+    auto &layout=word->getModule()->getDataLayout();
+    if(!word->hasOneUse() || layout.isNonIntegralPointerType(use->getType()) ||
+        !word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(use->getType())))
+      return nullptr;
+    operand=&*word->use_begin();
+  }
+  auto *cmp=dyn_cast<ICmpInst>(operand->getUser());
+  if(!cmp || !cmp->isEquality())return nullptr;
+  auto *other=dyn_cast<Constant>(cmp->getOperand(1-operand->getOperandNo()));
+  return other && other->isNullValue() ? cmp:nullptr;
+}
+
+// Adding a field displacement to an explicit null arm would change its
+// value. Only form the field for uses reached through the non-null edge.
+inline bool guardedCpuFieldUses(llvm::Instruction *join) {
+  using namespace llvm;
+  DominatorTree dom(*join->getFunction());
+  for(Use &use:join->uses()) {
+    auto *cmp=cpuNullTest(use);if(!cmp)continue;
+    for(User *user:cmp->users()) {
+      auto *branch=dyn_cast<BranchInst>(user);
+      if(!branch || !branch->isConditional() || branch->getCondition()!=cmp)continue;
+      BasicBlockEdge edge(branch->getParent(),branch->getSuccessor(cmp->getPredicate()==ICmpInst::ICMP_EQ));
+      if(all_of(join->uses(),[&](Use &u){return cpuNullTest(u) || dom.dominates(edge,u);}))
+        return true;
+    }
+  }
+  return false;
+}
+
+// Factor a common displacement from bound selections, keeping each
+// helper on its original path and testing the chosen base.
+inline llvm::Value *joinCpuSelections(llvm::Instruction *join,
+                              llvm::DenseMap<llvm::Value *,llvm::Value *> &fields) {
+  using namespace llvm;
+  unsigned first=isa<SelectInst>(join) ? 1:0;
+  Value *offset=nullptr;
+  bool nullableArm=false;
+  for(unsigned i=first;i<join->getNumOperands();++i) {
+    Value *input=join->getOperand(i);
+    if(isa<ConstantPointerNull>(input)) {nullableArm=true;continue;}
+    auto *index=fields.lookup(input);
+    if(!index || (offset && offset!=index))return nullptr;
+    if(!isa<GetElementPtrInst>(input))nullableArm=true;
+    offset=index;
+  }
+  auto *point=isa<PHINode>(join) ? join->getParent()->getFirstNonPHI():join->getNextNode();
+  if(!offset || point->isEHPad())return nullptr;
+  // Defer a nullable choice used only by another choice. Leave the
+  // original values intact until the final guard and all offsets agree.
+  if(nullableArm && join->hasOneUse() && isa<PHINode,SelectInst>(*join->user_begin())) {
+    fields[join]=offset;
+    return join;
+  }
+  if(nullableArm && !guardedCpuFieldUses(join))return nullptr;
+  auto *base=join->clone();
+  SmallVector<Instruction *,4> pending{base};
+  while(!pending.empty()) {
+    auto *choice=pending.pop_back_val();
+    for(Use &input:choice->operands()) {
+      if(auto *field=dyn_cast<GetElementPtrInst>(input.get()))
+        input.set(field->getPointerOperand());
+      else if(input->getType()->isPointerTy() && isa<PHINode,SelectInst>(input.get()))
+        pending.push_back(cast<Instruction>(input.get()));
+    }
+  }
+  base->insertBefore(join);
+  IRBuilder<> builder(point);
+  auto *field=builder.CreateGEP(builder.getInt8Ty(),base,offset,"kernel.cpu.field");
+  join->replaceUsesWithIf(base,cpuNullTest);
+  join->replaceAllUsesWith(field);
+  join->eraseFromParent();
+  return field;
+}
+
 // Select the same original CPU instance as Linux's offset-array expression.
 // The source array must already be bound to immutable native storage. Neither
 // its numeric contents nor a cast can manufacture the selected capability.
@@ -65,8 +148,25 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
   auto *offsets=module.getGlobalVariable("__per_cpu_offset",true);
   if(!offsets || offsets->getSection()!=".ksyms" || offsets->hasInitializer())return 0;
   SmallVector<WeakTrackingVH,16> addresses;
-  for(Function &function:module)for(Instruction &instruction:instructions(function))
+  SmallSetVector<Instruction *,8> guarded;
+  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
     if(auto *address=dyn_cast<IntToPtrInst>(&instruction))addresses.push_back(address);
+    else if(isa<PHINode,SelectInst>(instruction) && instruction.getType()->isPointerTy() &&
+            any_of(instruction.uses(),cpuNullTest))guarded.insert(&instruction);
+  }
+  // Trace only choices feeding a source null test. An unguarded merge
+  // should keep its original field addresses and debug locations.
+  for(unsigned i=0;i<guarded.size();++i)
+    for(Value *input:guarded[i]->operands())
+      if(input->getType()->isPointerTy() && isa<PHINode,SelectInst>(input))
+        guarded.insert(cast<Instruction>(input));
+  DenseMap<Value *,Value *> fields;
+  SmallSetVector<Instruction *,8> joins;
+  auto rememberField=[&](Value *field) {
+    if(auto *gep=dyn_cast<GetElementPtrInst>(field))fields[field]=gep->getOperand(1);
+    for(User *user:field->users())
+      if(auto *use=dyn_cast<Instruction>(user);use && guarded.contains(use))joins.insert(use);
+  };
   unsigned changed=0;
   for(auto &candidate:addresses) {
     auto *address=dyn_cast_or_null<IntToPtrInst>(candidate);if(!address)continue;
@@ -110,19 +210,20 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     // The helper selects the enclosing area, not the source symbol. Preserve
     // existing null tests on that selection: adding the symbol displacement
     // to a null result would turn it into a non-null address.
-    if(field)for(Use &use:make_early_inc_range(address->uses())) {
-      auto *cmp=dyn_cast<ICmpInst>(use.getUser());
-      if(cmp && cmp->isEquality() &&
-          isa<ConstantPointerNull>(cmp->getOperand(1-use.getOperandNo())))
-        use.set(selected);
-    }
+    if(field)for(Use &use:make_early_inc_range(address->uses()))
+      if(cpuNullTest(use))use.set(selected);
     // Stock bpf_per_cpu_ptr remains nullable; the verifier checks every use.
     Value *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
         field ? builder.CreateAdd(x86_effects::cpuAreaDisplacement(*field->global),
             builder.getInt64(displacement-x86_effects::cpuAreaNumber(*field->global,2))) :
             builder.getInt64(displacement),"kernel.cpu.field");
     eraseAddress(replacement);++changed;
+    if(field)rememberField(replacement);
   }
+  // Revisit a downstream choice when its last incoming field is ready.
+  // Cycles cannot supply their own missing input.
+  while(!joins.empty())
+    if(auto *field=joinCpuSelections(joins.pop_back_val(),fields))rememberField(field);
   return changed;
 }
 } // namespace ebpfos::native_set
