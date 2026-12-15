@@ -21,7 +21,7 @@ def check_sites(vmlinux):
     addresses = {}
     for _, name, index, addr, size in kernel.functions():
         if name in {"ext4_fill_super", "ext4_put_super", "__brelse", "ext4_has_journal_option",
-                    "__ext4_sb_bread_gfp"}:
+                    "__ext4_sb_bread_gfp", "kfree"}:
             section = kernel.sections[index]
             pos = addr - section.header[3]
             assert name not in bodies
@@ -36,6 +36,12 @@ def check_sites(vmlinux):
     # Store the accepted buffer in s_sbh, immediately before the installed probe.
     assert fill[0x524:0x528] == bytes.fromhex("4d896e60")
     assert put[0x2ef:0x2fa] == bytes.fromhex("49c786 58030000 00000000")
+    # The parent in rbx receives r15, then clears it on failed mounts.
+    assert fill[0x7b:0x82] == bytes.fromhex("4c89bb 58030000")
+    assert fill[0x832:0x83d] == bytes.fromhex("48c783 58030000 00000000")
+    assert fill[0x88e:0x891] == bytes.fromhex("4c89ff")
+    # put_super passes rbx in rdi before restoring registers and tail calling kfree.
+    assert put[0x326:0x332] == bytes.fromhex("4889df 5b 415c 415d 415e 415f")
     # Capture the second return before checking for an error or storing s_es.
     assert fill[0x989:0x98c] == bytes.fromhex("4989c5")
     assert fill[0x993:0x999] == bytes.fromhex("483d00f0ffff")
@@ -44,9 +50,11 @@ def check_sites(vmlinux):
                               ("ext4_fill_super", 0x430, "__brelse"),
                               ("ext4_fill_super", 0x927, "__brelse"),
                               ("ext4_fill_super", 0x7f1, "__brelse"),
-                              ("ext4_put_super", 0x2ea, "__brelse")):
+                              ("ext4_put_super", 0x2ea, "__brelse"),
+                              ("ext4_fill_super", 0x891, "kfree"),
+                              ("ext4_put_super", 0x332, "kfree")):
         call = bodies[name][pos:pos + 5]
-        assert call[0] == 0xe8
+        assert call[0] == (0xe9 if name == "ext4_put_super" and target == "kfree" else 0xe8)
         disp = int.from_bytes(call[1:], "little", signed=True)
         assert addresses[name] + pos + 5 + disp == addresses[target]
 

@@ -33,30 +33,36 @@ def mounts(trace):
         assert expected.items() <= values.items(), kind
         return task, values
 
+    def failed(pid, sb, sbi, rc):
+        take("fail_clear", pid, sb=sb, sbi=sbi)
+        take("fail_free", pid, sb=sb, sbi=0, object=sbi)
+        take("finish", pid, rc=rc)
+
     reuse = 0
     tasks = []
     for attempt in ("bad_magic", "short", "bad_option", "ok"):
         pid, first = take("resize", size=2048 if attempt == "short" else 4096)
         sb = first["sb"]
         take("start", pid, sb=sb)
+        _, attached = take("attached", pid, sb=sb)
+        sbi = attached["sbi"]
+        assert sbi == attached["object"] != 0
         take("resize", pid, sb=sb, size=1024)
         _, read = take("got", pid)
-        _, initial = take("initial", pid, bh=read["bh"], held=0)
+        _, initial = take("initial", pid, sbi=sbi, bh=read["bh"], held=0)
         assert initial["es"] == initial["data"] != 0
         if attempt == "bad_magic":
             take("reject", pid, bh=read["bh"])
-            take("finish", pid, rc=-22)
+            failed(pid, sb, sbi, -22)
             continue
         take("replace", pid, bh=read["bh"])
         take("resize", pid, sb=sb, size=4096)
         _, second = take("got", pid)
-        sbi = initial["sbi"]
-        assert sbi
         take("retry", pid, sbi=sbi, held=0, es=initial["es"], bh=second["bh"])
         if attempt == "short":
             # A block beyond the end of this device gives ERR_PTR(-ENOMEM).
             assert second["bh"] == (1 << 64) - 12
-            take("finish", pid, rc=-12)
+            failed(pid, sb, sbi, -12)
             continue
         _, reload = take("reload", pid, bh=second["bh"], sbi=sbi, held=0)
         assert reload["es"] == reload["data"] + 1024
@@ -67,13 +73,14 @@ def mounts(trace):
         if attempt == "bad_option":
             assert result["option"]
             take("abort_mount", pid, bh=second["bh"])
-            take("finish", pid, rc=-22)
+            failed(pid, sb, sbi, -22)
         else:
             assert not result["option"]
             take("finish", pid, rc=0)
             task, _ = take("put", sb=sb)
             take("unload", task, bh=second["bh"], sbi=sbi)
             take("clear_info", task, sbi=0)
+            take("put_free", task, sb=sb, sbi=0, object=sbi)
             take("done", task)
     assert next(rows, None) is None
     return tasks, reuse

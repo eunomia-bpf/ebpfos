@@ -34,6 +34,11 @@ echo 'p:lifes/clear_info ext4_put_super+0x2fa sbi=+856(%r14):x64' >> kprobe_even
 # Observe the return. The call instruction itself must be available for redirection.
 echo 'p:lifes/result ext4_fill_super+0x111c option=%ax:x64' >> kprobe_events
 echo 'p:lifes/abort_mount ext4_fill_super+0x7f1 bh=%di:x64' >> kprobe_events
+# Match each release argument to the allocation. Read only the parent field.
+echo 'p:lifes/attached ext4_fill_super+0x82 sb=%bx:x64 sbi=+856(%bx):x64 object=%r15:x64' >> kprobe_events
+echo 'p:lifes/fail_clear ext4_fill_super+0x832 sb=%bx:x64 sbi=+856(%bx):x64' >> kprobe_events
+echo 'p:lifes/fail_free ext4_fill_super+0x891 sb=%bx:x64 sbi=+856(%bx):x64 object=%di:x64' >> kprobe_events
+echo 'p:lifes/put_free ext4_put_super+0x329 sb=%r14:x64 sbi=+856(%r14):x64 object=%di:x64' >> kprobe_events
 echo 1 > events/lifes/enable
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
 
