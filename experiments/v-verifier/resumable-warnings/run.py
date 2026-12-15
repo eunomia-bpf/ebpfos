@@ -169,19 +169,19 @@ def compare(tree, out):
             raise ValueError('guest BTF differs from the selected native image')
 
 
-def measurements(out):
+def measurements(out, *, include_control=True):
     def read(name):
         return gzip.open(out / 'paired' / (name + '.gz'), 'rt').read().strip()
 
     assert read('launch.rc') == '0'
-    # Earlier captures have the eight paired objects only.
-    for case, variant in pairs((out / CONTROL).is_dir()):
+    for case, variant in pairs(include_control):
         label = case + '-' + variant
         counts = object_counts(out / case, variant)
         assert json.loads(read(label + '.list')) == []
         if read(label + '.rc') == '0':
             result = json.loads(read(label + '.out'))
             assert result['policy'] == 'safe' and result['tier'] == 'verified'
+            assert result['scope'] == 'pid' and result['pid'] > 0
             entry = CONTROL if case == CONTROL else CASES[case]['inputs'][0]
             assert result['entry_tiers'] == {entry: 'verified'}
             assert json.loads(read(label + '.rollback'))['rolled_back'] == result['id']
@@ -205,7 +205,11 @@ if __name__ == '__main__':
         writer = csv.writer(sys.stdout, lineterminator='\n')
         writer.writerow(['case', 'variant', 'native_bytes', 'instruction_slots', 'warning_calls',
                          'published', 'first_diagnostic', 'job'])
-        for row in measurements(Path(output)):
+        # Older captures have only the eight paired objects. If either
+        # control artifact exists, require both the object and guest evidence.
+        out = Path(output)
+        control = (out / CONTROL).exists() or any((out / 'paired').glob(CONTROL + '-*'))
+        for row in measurements(out, include_control=control):
             writer.writerow((*row, int(job)))
     else:
         tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
