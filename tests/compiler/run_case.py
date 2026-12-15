@@ -13,7 +13,7 @@ import tempfile
 from tests.toolchain import ROOT, build
 
 
-def artifact(specification):
+def artifact(specification, work):
     source = specification['source']
     if source.startswith('path:'):
         return Path(source[5:])
@@ -25,7 +25,7 @@ def artifact(specification):
     if source in ('discovery/discover.cpp', 'component_link/link.cpp', 'btf/field_ownership.cpp',
                   'btf/btf_versions.cpp'):
         options['companions'] = ('btf/btf_model.cpp',)
-    return build(source, **options)
+    return build(source, directory=work, **options)
 
 
 @contextlib.contextmanager
@@ -64,9 +64,9 @@ def configured(path, *, configuration=None):
                     value = work / 'tools'
                     value.mkdir(exist_ok=True)
                     for name, tool in spec['bundle'].items():
-                        (value / name).symlink_to(artifact(tool))
+                        (value / name).symlink_to(artifact(tool, work))
                 else:
-                    value = artifact(spec)
+                    value = artifact(spec, work)
                 if option['options']:
                     arguments.append(option['options'][0])
                 arguments.append(str(value))

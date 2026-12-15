@@ -213,3 +213,25 @@ def _parallel_arguments(monkeypatch, root, selected, original_path):
         toolchain.install('record-only', root/'unused-output', jobs=5)
     assert configure.call_args.kwargs['jobs'] == build.call_args.kwargs['jobs'] == 5
     install.assert_called_once_with(root/'record-only', root/'unused-output')
+
+
+def test_compiler_case_keeps_selected_helper_across_relink(monkeypatch, tmp_path):
+    from contextlib import nullcontext
+    from tests import toolchain as helpers
+    from tests.compiler import run_case
+
+    binary = tmp_path / 'test-whole_kernel-batch_units'
+    binary.write_bytes(b'original')
+    monkeypatch.setattr(helpers, 'libbpf', lambda: None)
+    monkeypatch.setattr(toolchain, '_built_target', lambda name, **kw: nullcontext(tmp_path / name))
+
+    def run(path, arguments):
+        option, selected = arguments
+        assert option == '--tool'
+        replacement = tmp_path / 'relinked'
+        replacement.write_bytes(b'next build')
+        replacement.replace(binary)
+        assert Path(selected).read_bytes() == b'original'
+
+    monkeypatch.setattr(run_case, 'run', run)
+    run_case.configured('tools/componentizer/whole_kernel/test_lazy_units.py')
