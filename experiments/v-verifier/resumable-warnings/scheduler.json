@@ -1,0 +1,10 @@
+{
+  "clock": [
+    ["_update_idle_rq_clock_pelt", "sched_clock_cpu"],
+    ["sched_clock"]
+  ],
+  "fair": [
+    ["__dequeue_entity", "__update_load_avg_se", "hrtick_start_fair", "__update_load_avg_cfs_rq"],
+    ["__accumulate_pelt_segments", "__do_trace_pelt_se_tp", "__rb_erase_color", "__resched_curr", "hrtick_start"]
+  ]
+}
