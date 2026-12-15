@@ -97,6 +97,7 @@ def test_warning_admission(request, tmp_path):
 /driver --safe --plain /valid.o > /output/plain.csv 2> /output/plain.log
 /driver /valid.o > /output/livepatch.csv 2> /output/livepatch.log
 /repeat > /output/repeat.csv 2> /output/repeat.log
+/bin/busybox sleep 1
 """
         kernel_args = 'ebpfos_safe_warn_once=' + grant if grant else ''
         guest(tmp_path / 'guest', out, image.resolve(), files, launch, label,

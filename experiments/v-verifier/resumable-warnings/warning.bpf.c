@@ -3,7 +3,7 @@
 #include <bpf/bpf_helpers.h>
 #include <bpf/bpf_tracing.h>
 
-struct bpf_dummy_ops_state;
+struct bpf_dummy_ops_state { int val; };
 struct bpf_dummy_ops {
 	int (*test_1)(struct bpf_dummy_ops_state *);
 };
@@ -14,7 +14,9 @@ SEC("struct_ops")
 int BPF_PROG(probe_warning, struct bpf_dummy_ops_state *state)
 {
 #ifdef DYNAMIC
-	bpf_ebpfos_warn_once(bpf_get_prandom_u32());
+	if (!state)
+		return 0;
+	bpf_ebpfos_warn_once(state->val);
 #else
 	bpf_ebpfos_warn_once(SITE);
 #endif
