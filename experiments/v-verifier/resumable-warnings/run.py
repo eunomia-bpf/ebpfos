@@ -190,10 +190,19 @@ def object_counts(work, variant):
     return native, slots, len(sites)
 
 
+def entry_pairs(boot):
+    if boot != 'paired':
+        yield CONTROL, 'original'
+    if boot.startswith('omit-'):
+        for name in LEAVES:
+            yield name, 'lowered'
+    else:
+        yield from product(CASES, ('original', 'lowered'))
+
+
 def compare(tree, out, files=None, *, boot='paired', grants=''):
-    entries = files is not None
-    if not entries:
-        files = component_files(out)
+    entries = boot != 'paired'
+    files = files.copy() if files is not None else component_files(out)
     launch = ['set -e', 'export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1',
               '/bin/busybox mount -t bpf bpf /sys/fs/bpf',
               """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }"""]
@@ -201,40 +210,90 @@ def compare(tree, out, files=None, *, boot='paired', grants=''):
         launch += ['test "$(/bin/busybox cat /proc/sys/kernel/panic_on_warn)" = 0',
                    '/bin/busybox cat /sys/kernel/notes > /output/kernel.notes',
                    '/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf',
-                   '/bin/busybox sleep 180 &', 'target=$!']
-    for case in ([CONTROL, *CASES] if entries else CASES):
-        for variant in ['original', 'lowered']:
-            if case == CONTROL and variant != 'original':
-                continue
-            label = case + '-' + variant
-            files[label + '/component.json'] = out / case / 'component.json'
-            files[label + '/version.o'] = out / case / (variant + '.o')
-            prefix = '/output/' + label
-            launch += ['rc=0', f'ebpfos publish /{label} --policy safe --library /libcomponent.so '
-                       f'--scope pid --pid {"$target" if entries else "$$"} > {prefix}.out 2> {prefix}.err || rc=$?',
-                       f'echo "$rc" > {prefix}.rc',
-                       f'if [ "$rc" = 0 ]; then ebpfos rollback > {prefix}.rollback; fi',
-                       f'if [ -d /{label}/verifier ]; then /bin/busybox mv /{label}/verifier {prefix}.logs; fi',
-                       f'ebpfos list > {prefix}.list']
+                   '/bin/busybox sleep 180 &', 'target=$!', 'echo "$target" > /output/target']
+    for case, variant in entry_pairs(boot):
+        label = case + '-' + variant
+        files[label + '/component.json'] = out / case / 'component.json'
+        files[label + '/version.o'] = out / case / (variant + '.o')
+        prefix = '/output/' + label
+        launch += ['rc=0', f'ebpfos publish /{label} --policy safe --library /libcomponent.so '
+                   f'--scope pid --pid {"$target" if entries else "$$"} > {prefix}.out 2> {prefix}.err || rc=$?',
+                   f'echo "$rc" > {prefix}.rc',
+                   f'if [ "$rc" = 0 ]; then ebpfos rollback > {prefix}.rollback; fi',
+                   f'if [ -d /{label}/verifier ]; then /bin/busybox mv /{label}/verifier {prefix}.logs; fi',
+                   f'ebpfos list > {prefix}.list']
     if entries:
         launch += ['kill -0 "$target"', 'kill "$target"']
     guest(out / 'work', out, tree / 'inputs/native.bzImage', files, '\n'.join(launch), boot, kernel_args=grants,
           memory_mib=1024, retire_staging=True)
 
 
-def check_entries(tree, out):
-    sections = ELF(tree / 'inputs/native.vmlinux').sections
-    grants = []
+def entry_boots(out):
+    requests = {}
     for case, spec in CASES.items():
         work = out / case
         object_counts(work, 'original')
         object_counts(work, 'lowered')
         with (work / 'requests.tsv').open() as f:
-            for site, owner, line, op in csv.reader(f, delimiter='\t'):
-                grants.append(f"{spec['inputs'][0]}:{int(site)}")
-    files = component_files(out)
-    for boot, args in [('default', ''), ('granted', 'ebpfos_safe_warn_once=' + ','.join(grants))]:
-        compare(tree, out, files.copy(), boot=boot, grants=args)
+            requests[case] = [f"{spec['inputs'][0]}:{int(r[0])}" for r in csv.reader(f, delimiter='\t')]
+    grants = [key for keys in requests.values() for key in keys]
+    assert len(grants) == len(set(grants))
+    yield 'default', '', requests
+    option = 'ebpfos_safe_warn_once='
+    yield 'granted', option + ','.join(grants), {}
+    # Omit one site per independent entry. Other owners keep their grants
+    # for the same sites, including the two TCP callers.
+    for i in range(max(len(requests[name]) for name in LEAVES)):
+        missing = {name: requests[name][i:i + 1] for name in LEAVES}
+        omitted = {key for keys in missing.values() for key in keys}
+        yield f'omit-{i}', option + ','.join(k for k in grants if k not in omitted), missing
+
+
+def entry_result(raw, case, variant, missing, read):
+    label = case + '-' + variant
+    assert json.loads(read(label + '.list')) == []
+    status = read(label + '.rc')
+    owner = CONTROL if case == CONTROL else CASES[case]['inputs'][0]
+    if case == CONTROL or (case in LEAVES and variant == 'lowered' and not missing.get(case)):
+        assert status == '0', (label, read(label + '.err'))
+        result = json.loads(read(label + '.out'))
+        assert result['scope'] == 'pid' and result['pid'] == int(read('target'))
+        assert result['policy'] == 'safe' and result['tier'] == 'verified'
+        assert result['entry_tiers'] == {owner: 'verified'}
+        assert json.loads(read(label + '.rollback'))['rolled_back'] == result['id']
+        return 'verified'
+    assert status == '1' and not (raw / (label + '.rollback.gz')).exists(), label
+    error = read(label + '.err')
+    if variant == 'original':
+        assert 'load failed: -EINVAL' in error, error
+        return 'native payload'
+    assert 'load failed: -EACCES' in error, error
+    log, = (raw / (label + '.logs')).glob('*/*.gz')
+    details = gzip.open(log, 'rt').read().splitlines()
+    if case in LEAVES:
+        reason, = (line for line in details if line.startswith('warning site not granted for '))
+        assert reason.removeprefix('warning site not granted for ') in missing[case], reason
+        return reason
+    if case in ('fair', 'clock'):
+        edges = sorted(line.split('verified -> unverified: ')[1] for line in details
+                       if 'verified -> unverified: ' in line)
+        expected = (['sched_clock_cpu', '_update_idle_rq_clock_pelt'] if case == 'clock' else
+                    ['__dequeue_entity', '__update_load_avg_se', 'hrtick_start_fair',
+                     '__update_load_avg_cfs_rq'])
+        assert edges == sorted(expected), details
+        return 'unverified callees ' + ' '.join(edges)
+    reason = {'reno': 'unsatisfied argument contract for tcp_slow_start arg#0',
+              'cubic': "invalid mem access 'trusted_ptr_or_null_'"}[case]
+    assert any(reason in line for line in details), details
+    return reason
+
+
+def check_entries(tree, out, *, replay=False):
+    sections = ELF(tree / 'inputs/native.vmlinux').sections
+    files = None if replay else component_files(out)
+    for boot, args, missing in entry_boots(out):
+        if not replay:
+            compare(tree, out, files, boot=boot, grants=args)
         raw = out / boot
 
         def read(name):
@@ -246,19 +305,9 @@ def check_entries(tree, out):
             assert expected and gzip.open(raw / (name + '.gz'), 'rb').read() == expected
         assert [a for a in read('cmdline').split() if a.startswith('ebpfos_safe_warn_once=')] == args.split()
         assert not any(m in read('kernel.log') for m in ('WARNING:', 'BUG:', 'Oops:', 'Kernel panic'))
-        for path in sorted(raw.glob('*.rc.gz')):
-            label = path.name[:-6]
-            if label == 'launch':
-                continue
-            assert json.loads(read(label + '.list')) == []
-            status = read(label + '.rc')
-            print(boot, label, status)
-            if status == '0':
-                result = json.loads(read(label + '.out'))
-                assert result['policy'] == 'safe' and result['tier'] == 'verified'
-                assert json.loads(read(label + '.rollback'))['rolled_back'] == result['id']
-            else:
-                assert status == '1' and label != CONTROL + '-original'
+        for case, variant in entry_pairs(boot):
+            verdict = entry_result(raw, case, variant, missing, read)
+            print(boot, case, variant, verdict, sep='\t')
 
 
 def measurements(out):
@@ -288,15 +337,17 @@ def measurements(out):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--entries':
+    if sys.argv[1] in ('--entries', '--replay-entries'):
         for name in LEAVES:
             CASES[name] = dict(inputs=[name], members=[name])
         tree, out = (Path(arg).resolve() for arg in sys.argv[2:])
-        out.mkdir()
-        packager = toolchain.path('native-component')
-        build(tree, out, packager, entries=True)
-        check_refusals(out, packager)
-        check_entries(tree, out)
+        replay = sys.argv[1] == '--replay-entries'
+        if not replay:
+            out.mkdir()
+            packager = toolchain.path('native-component')
+            build(tree, out, packager, entries=True)
+            check_refusals(out, packager)
+        check_entries(tree, out, replay=replay)
     elif sys.argv[1] == '--report':
         _, _, job, output = sys.argv
         writer = csv.writer(sys.stdout, lineterminator='\n')
