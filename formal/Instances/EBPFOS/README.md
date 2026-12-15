@@ -239,6 +239,19 @@ one before the eight-byte load at 32767 reaches the excluded byte.
 These guarantees concern the context load, additions and field load
 checked by `checkSharedPath` under complete resident registration lists.
 
+For a fixed resident layout, `recheckLoss` takes the known old window
+and resolves only registrations absent from the old list. It compares
+the table, member and argument together. Removing an entry leaves
+every previously admitted read valid at the retained entries. An
+empty replacement still fails immediately. Reordering and duplicates
+do not affect the result.
+
+`recheckLoss_eq` proves that this gives the same first failing count as
+a full check. For a nonempty replacement, `loss_registration` shows
+that one new entry alone witnesses the same minimum. This checks reuse
+of old reads only. Dropping a limiting entry can widen the window, so
+the old window cannot serve as the summary of the next snapshot.
+
 These results assume correct resident layouts, context words and entry
 binding. The subsystem must supply a live readable object and pass the
 address of the specified member. Other instruction sequences still

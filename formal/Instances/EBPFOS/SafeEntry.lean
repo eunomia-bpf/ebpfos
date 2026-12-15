@@ -550,15 +550,19 @@ private theorem realize_path {arg seed : Instruction} {limit code : Nat} {x : In
   · exact (ops _ member).1
   · exact enc
 
-/-- For an already usable context load, return the minimum number of
-additions needed to lose an accepted read, or none for unrestricted
-reuse. An unresolved registration or a slot change fails immediately. -/
-def firstLoss (kernel : Resident) (prior next : List Entry) (arg : Instruction) : Option Nat :=
-  match sharedWindow kernel prior, sharedWindow kernel next with
+private def lossFrom (kernel : Resident) (prior : Option Window) (next : List Entry)
+    (arg : Instruction) : Option Nat :=
+  match prior, sharedWindow kernel next with
   | some old, some w =>
     if next.all (fun e => decide (arg.offset = 8 * (e.argument : Int))) then old.firstLoss w
     else some 0
   | _, _ => some 0
+
+/-- For an already usable context load, return the minimum number of
+additions needed to lose an accepted read, or none for unrestricted
+reuse. An unresolved registration or a slot change fails immediately. -/
+def firstLoss (kernel : Resident) (prior next : List Entry) (arg : Instruction) : Option Nat :=
+  lossFrom kernel (sharedWindow kernel prior) next arg
 
 def checkReuse (kernel : Resident) (prior next : List Entry) (arg : Instruction)
     (limit : Nat) : Bool :=
@@ -579,7 +583,7 @@ theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat
     cases after : sharedWindow kernel next with
     | none =>
       constructor
-      · simp [checkReuse, firstLoss, before, after, preserves]
+      · simp [checkReuse, firstLoss, lossFrom, before, after, preserves]
       · intro preserve
         have invalid := preserve [] seed (by simp) ready
         simp [checkSharedPath, after] at invalid
@@ -587,7 +591,7 @@ theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat
       have test : checkReuse kernel entries next arg limit = true ↔
           (next.all fun e => decide (arg.offset = 8 * (e.argument : Int))) = true ∧
           preserves limit (old.firstLoss w) = true := by
-        simp only [checkReuse, firstLoss, before, after]
+        simp only [checkReuse, firstLoss, lossFrom, before, after]
         split
         · rename_i slots
           rw [slots]
@@ -661,6 +665,104 @@ theorem firstLoss_minimal {next : List Entry} {arg seed : Instruction} {n : Nat}
       | false => exact (missing ⟨adds, read, eq, ok, result⟩).elim
     · exact earlier adds read lt ok)
   simp [checkReuse, loss, preserves] at valid
+
+/-- Reuse the prior window only for the fixed resident layout that
+produced it. Removed registrations impose no obligations, but a callback
+with no remaining registration must still fail closed. -/
+def recheckLoss (kernel : Resident) (prior next : List Entry) (old : Window)
+    (arg : Instruction) : Option Nat :=
+  if next.isEmpty then some 0 else
+    let added := next.filter fun e => decide (e ∉ prior)
+    if added.isEmpty then none else lossFrom kernel (some old) added arg
+
+private theorem same_loss {x y : Option Nat}
+    (agree : ∀ limit, preserves limit x = true ↔ preserves limit y = true) : x = y := by
+  cases x with
+  | none =>
+    cases y with
+    | none => rfl
+    | some b => simpa [preserves] using agree b
+  | some a =>
+    cases y with
+    | none => simpa [preserves] using agree a
+    | some b =>
+      have ha := agree a
+      have hb := agree b
+      simp [preserves] at ha hb
+      exact congrArg some (by omega)
+
+/-- Filtering retained registrations preserves the exact first failing
+addition count, even when the update removes the old limiting entry. -/
+theorem recheckLoss_eq {next : List Entry} {arg seed : Instruction} {old : Window}
+    (ready : checkSharedPath kernel entries arg [] seed = true)
+    (known : sharedWindow kernel entries = some old) :
+    recheckLoss kernel entries next old arg = firstLoss kernel entries next arg := by
+  by_cases empty : next = []
+  · simp [recheckLoss, empty, firstLoss, lossFrom, sharedWindow, known]
+  let added := next.filter fun e => decide (e ∉ entries)
+  have fresh (e : Entry) : e ∈ added ↔ e ∈ next ∧ e ∉ entries := by simp [added]
+  have nonempty : next.isEmpty = false := by simpa using empty
+  unfold recheckLoss
+  rw [nonempty, if_neg (by decide)]
+  change (if added.isEmpty then none else lossFrom kernel (some old) added arg) = _
+  by_cases unchanged : added = []
+  · rw [if_pos (by simp [unchanged])]
+    apply Eq.symm
+    apply (firstLoss_none_iff ready).mpr
+    intro adds read accepted
+    refine shared_path_iff.mpr ⟨empty, fun e he => (shared_path_iff.mp accepted).2 e ?_⟩
+    apply Classical.byContradiction
+    intro missing
+    have := (fresh e).mpr ⟨he, missing⟩
+    simp [unchanged] at this
+  rw [if_neg (by simpa using unchanged), ← known]
+  change firstLoss kernel entries added arg = _
+  apply same_loss
+  intro limit
+  change checkReuse kernel entries added arg limit = true ↔
+    checkReuse kernel entries next arg limit = true
+  rw [checkReuse_iff ready, checkReuse_iff ready]
+  constructor
+  · intro preserve adds read short accepted
+    refine shared_path_iff.mpr ⟨empty, ?_⟩
+    intro e he
+    by_cases seen : e ∈ entries
+    · exact (shared_path_iff.mp accepted).2 e seen
+    exact (shared_path_iff.mp (preserve adds read short accepted)).2 e ((fresh e).mpr ⟨he, seen⟩)
+  · intro preserve adds read short accepted
+    refine shared_path_iff.mpr ⟨unchanged, ?_⟩
+    intro e he
+    exact (shared_path_iff.mp (preserve adds read short accepted)).2 e ((fresh e).mp he).1
+
+/-- In a nonempty replacement a single new registration witnesses the
+same shortest loss. No combination of individually safe entries can
+exclude an earlier read. -/
+theorem loss_registration {next : List Entry} {arg seed : Instruction} {n : Nat}
+    (ready : checkSharedPath kernel entries arg [] seed = true)
+    (nonempty : next ≠ []) (loss : firstLoss kernel entries next arg = some n) :
+    ∃ e ∈ next, e ∉ entries ∧ firstLoss kernel entries [e] arg = some n := by
+  obtain ⟨⟨adds, read, len, accepted, rejected⟩, earlier⟩ := firstLoss_minimal ready loss
+  have witness : ∃ e ∈ next, checkPath kernel e arg adds read ≠ true := by
+    apply Classical.byContradiction
+    intro absent
+    have ok : checkSharedPath kernel next arg adds read = true :=
+      shared_path_iff.mpr ⟨nonempty, fun e he =>
+        Classical.byContradiction fun fail => absent ⟨e, he, fail⟩⟩
+    simp [ok] at rejected
+  obtain ⟨e, he, fail⟩ := witness
+  refine ⟨e, he, fun seen => fail ((shared_path_iff.mp accepted).2 e seen), ?_⟩
+  apply same_loss
+  intro limit
+  change checkReuse kernel entries [e] arg limit = true ↔ _
+  rw [checkReuse_iff ready, preserves, decide_eq_true_eq]
+  constructor
+  · intro keep
+    apply Classical.byContradiction
+    intro late
+    exact fail ((shared_path_iff.mp (keep adds read (by omega) accepted)).2 e (by simp))
+  · intro short path op fits valid
+    have all := (shared_path_iff.mp (earlier path op (by omega) valid)).2
+    exact shared_path_iff.mpr ⟨by simp, by simpa using all e he⟩
 
 /-- Register provenance from actual instruction fetches. The context
 contract supplies the words indexed by argument number. -/
@@ -856,6 +958,12 @@ example : checkReuse large [callback] [other] sample 0 = true ∧
     checkReuse large [callback] [{other with member := 4}] sample 0 = false ∧
     checkReuse large [callback] [{other with argument := 0}] sample 0 = false ∧
     checkReuse large [callback] [] sample 0 = false := by decide
+
+-- Dropping the limiting entry can widen the window for future reads.
+-- Reuse here concerns only reads admitted by the previous registrations.
+example : recheckLoss large [callback] [other, callback, other] ⟨0, 32776⟩ sample = some 1 ∧
+    recheckLoss large [callback, other] [callback] ⟨0, 32775⟩ sample = none ∧
+    recheckLoss large [callback] [] ⟨0, 32776⟩ sample = some 0 := by decide
 
 end
 

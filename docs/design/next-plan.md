@@ -31,6 +31,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    up to a given number of signed immediate additions. `firstLoss`
    computes the shortest failing addition count or establishes reuse
    for every finite count.
+   With a fixed resident layout and the correct old window, resolving
+   only new registrations gives the same first loss. For a nonempty
+   replacement, a single new registration witnesses any such loss.
+   Newly enabled reads still require the updated window.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel
