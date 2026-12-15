@@ -173,6 +173,19 @@ times. The two earlier runs 3870 and 3922 passed the same replay.
 Ordinary traffic emitted no warning. The separate admission test checks
 the warning and continuation on the same image.
 
+Run 3953 at `f7fcb96398` used kernel `cf2b92bf6c` and the build
+prerequisites from `64f6fda9b6` with the static library already present.
+It repeated both boots with the commands below. The object, field table
+and site requests matched runs 3870, 3922 and 3935 byte for byte.
+All four recordings passed the same replay. The native and verified
+loss windows were 10 / 1 / 10. The threshold fell from 2147483647 to
+5 and returned to 2147483647 in each loss transfer in run 3953.
+
+Replay now compares the window while the sender is in loss, as well as
+the initial and final windows and all three threshold samples. The clean
+transfer can still have acknowledgements in flight at the middle sample,
+so only its initial and final windows must match.
+
 Use a fresh output path for the first command. The second reads the
 retained object, request tables, guest logs and counters.
 
