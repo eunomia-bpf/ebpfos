@@ -39,6 +39,8 @@ def boundary_driver(work):
                     '-I'+str(KERNEL/'tools/include/uapi'), '-I'+str(KERNEL/'tools/lib'),
                     '-I'+str(KERNEL/'include/uapi'), ROOT/'runtime/tests/safe_boundary_check.c',
                     *(ROOT/'runtime/link'/name for name in ('entry_bpf.c', 'kernel_rule.c', 'cgroup_rule.c')),
+                    ROOT/'tools/componentizer/idioms/field_authority.c',
+                    ROOT/'tools/componentizer/idioms/field_authority_load.c',
                     toolchain_path()/'libbpf.a', '-lelf', '-lz', '-lzstd', '-o', driver], check=True)
     return driver
 
