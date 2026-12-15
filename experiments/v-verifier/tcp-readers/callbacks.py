@@ -144,7 +144,6 @@ def test_tcp_callbacks(request, tmp_path):
     files = {'reno.o': reno, 'run': reno.with_name('tcp-recovery')}
     launch = """set -e
 /bin/busybox ip link set lo up
-/run reject 2> /output/reject.log
 /run recovery > /output/safe.csv 2> /output/safe.log
 /run livepatch > /output/livepatch.csv 2> /output/livepatch.log
 """
@@ -154,17 +153,26 @@ def test_tcp_callbacks(request, tmp_path):
     if gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() != b'0':
         pytest.fail('\n'.join(gzip.decompress(log.read_bytes()).decode()[-1000:]
                               for log in raw.glob('*.log.gz')))
-    rejection = gzip.decompress((raw / 'reject.log.gz').read_bytes())
+    rejection = gzip.decompress((raw / 'safe.log.gz').read_bytes())
     assert b"prog 'grow_window': failed to load" in rejection, rejection
     for policy in ('safe', 'livepatch'):
         with gzip.open(raw / f'{policy}.csv.gz', 'rt') as stream:
             stats = list(csv.DictReader(stream))
-        for name in ('read_socket', 'undo_window'):
-            counts = [(row['phase'], int(row['runs'])) for row in stats if row['name'] == name]
-            assert counts == [('attached', 0), ('native', 0), ('clean', 0),
-                              ('recovery', 1), ('recovery', 2), ('recovery', 3),
-                              ('detached', 3)], (policy, name, counts)
         method = 'hold_window' if policy == 'safe' else 'grow_window'
         assert {row['name'] for row in stats} == {'read_socket', 'undo_window', method}
+        for name in ('read_socket', 'undo_window', method):
+            rows = [row for row in stats if row['name'] == name]
+            assert len({row['id'] for row in rows}) == 1, rows
+            if policy == 'safe':
+                before, after = rows[3:5]
+                assert before['phase'] == 'loss' and {**before, 'phase': 'refused'} == after, rows
+            if name == method:
+                continue
+            expected = [('attached', 0), ('native', 0), ('clean', 0)]
+            if policy == 'safe':
+                runs = 1 if name == 'read_socket' else 0
+                expected += [('loss', runs), ('refused', runs)]
+            expected += [('recovery', 1), ('recovery', 2), ('recovery', 3), ('detached', 3)]
+            assert [(row['phase'], int(row['runs'])) for row in rows] == expected, rows
         growth = {row['phase']: int(row['runs']) for row in stats if row['name'] == method}
         assert growth['native'] == 0 < growth['clean'], policy

@@ -41,7 +41,32 @@ static void snapshot(struct bpf_object *obj, const char *phase, __u32 policy)
 	}
 }
 
-static unsigned int transfer(const char *algorithm, int loss)
+static struct bpf_object *prepare_table(int control, __u32 policy, struct bpf_map **table)
+{
+	struct bpf_object *obj = bpf_object__open_file("/reno.o", NULL);
+	struct bpf_program *prog;
+	struct bpf_map *unused;
+
+	if (!obj)
+		err(1, "open");
+	*table = bpf_object__find_map_by_name(obj, control ? "control_ops" : "reader_ops");
+	unused = bpf_object__find_map_by_name(obj, control ? "reader_ops" : "control_ops");
+	prog = bpf_object__find_program_by_name(obj, control ? "grow_window" : "hold_window");
+	if (!*table || !unused || !prog)
+		errx(1, "missing Reno table or callback");
+	check(bpf_map__set_autocreate(unused, false));
+	check(bpf_program__set_autoload(prog, false));
+	bpf_object__for_each_program(prog, obj) {
+		check(bpf_program__set_flags(prog, bpf_program__flags(prog) | BPF_F_EBPFOS_COMPONENT));
+		check(bpf_program__set_safety_policy(prog, policy));
+	}
+	/* A setup error cannot count as the expected admission refusal. */
+	check(bpf_object__prepare(obj));
+	return obj;
+}
+
+static unsigned int transfer(const char *algorithm, int loss,
+			     struct bpf_object *active)
 {
 	struct sockaddr_in addr = { .sin_family = AF_INET, .sin_addr.s_addr = htonl(INADDR_LOOPBACK) };
 	socklen_t len = sizeof(addr);
@@ -83,6 +108,19 @@ static unsigned int transfer(const char *algorithm, int loss)
 			usleep(1000);
 	}
 	struct tcp_info during = sample(sender);
+	if (active) {
+		/* Keep both filters installed between the threshold and undo calls. */
+		struct bpf_map *table;
+		struct bpf_object *full = prepare_table(0, BPF_POLICY_SAFE, &table);
+
+		snapshot(active, "loss", BPF_POLICY_SAFE);
+		int rc = bpf_object__load(full);
+		fprintf(stderr, "safe Reno load=%d during loss\n", rc);
+		bpf_object__close(full);
+		if (rc != -EINVAL || sample(sender).tcpi_ca_state != TCP_CA_Loss)
+			errx(1, "expected growth refusal during loss, load=%d", rc);
+		snapshot(active, "refused", BPF_POLICY_SAFE);
+	}
 	if (loss) {
 		check(setsockopt(sender, SOL_SOCKET, SO_DETACH_FILTER, &loss, sizeof(loss)));
 		check(setsockopt(peer, SOL_SOCKET, SO_DETACH_FILTER, &loss, sizeof(loss)));
@@ -112,40 +150,17 @@ int main(int argc, char **argv)
 	if (argc != 2)
 		return 2;
 	int control = !strcmp(argv[1], "recovery");
-	int negative = !strcmp(argv[1], "reject");
-	if (!control && !negative && strcmp(argv[1], "livepatch"))
+	if (!control && strcmp(argv[1], "livepatch"))
 		return 2;
-	__u32 policy = control || negative ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
-	struct bpf_object *obj = bpf_object__open_file("/reno.o", NULL);
-	struct bpf_program *prog;
+	__u32 policy = control ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
+	struct bpf_map *table;
 	struct bpf_link *link;
-	struct bpf_map *table, *unused;
 	int stats;
 
 	alarm(20);
 	setbuf(stdout, NULL);
-	if (!obj)
-		err(1, "open");
-	table = bpf_object__find_map_by_name(obj, control ? "control_ops" : "reader_ops");
-	unused = bpf_object__find_map_by_name(obj, control ? "reader_ops" : "control_ops");
-	prog = bpf_object__find_program_by_name(obj, control ? "grow_window" : "hold_window");
-	if (!table || !unused || !prog)
-		errx(1, "missing Reno table or callback");
-	check(bpf_map__set_autocreate(unused, false));
-	check(bpf_program__set_autoload(prog, false));
-	bpf_object__for_each_program(prog, obj) {
-		check(bpf_program__set_flags(prog, bpf_program__flags(prog) | BPF_F_EBPFOS_COMPONENT));
-		check(bpf_program__set_safety_policy(prog, policy));
-	}
-	/* A setup error cannot count as the expected admission refusal. */
-	check(bpf_object__prepare(obj));
-	int rc = bpf_object__load(obj);
-	if (negative) {
-		fprintf(stderr, "safe Reno load=%d\n", rc);
-		bpf_object__close(obj);
-		return rc == -EINVAL ? 0 : 1;
-	}
-	check(rc);
+	struct bpf_object *obj = prepare_table(control, policy, &table);
+	check(bpf_object__load(obj));
 	link = bpf_map__attach_struct_ops(table);
 	if (!link)
 		err(1, "attach");
@@ -153,16 +168,16 @@ int main(int argc, char **argv)
 	check(stats);
 	puts("phase,name,id,verified_insns,jit_bytes,runs,ns");
 	snapshot(obj, "attached", policy);
-	unsigned int reference = transfer("reno", 1);
-	if (!transfer("reno", 0))
+	unsigned int reference = transfer("reno", 1, NULL);
+	if (!transfer("reno", 0, NULL))
 		errx(1, "native clean transfer did not grow the window");
 	snapshot(obj, "native", policy);
-	unsigned int growth = transfer("reader_test", 0);
+	unsigned int growth = transfer("reader_test", 0, NULL);
 	if ((control && growth) || (!control && !growth))
 		errx(1, "unexpected window growth");
 	snapshot(obj, "clean", policy);
 	for (int i = 0; i < 3; i++) {
-		if (transfer("reader_test", 1) != reference)
+		if (transfer("reader_test", 1, control && i == 0 ? obj : NULL) != reference)
 			errx(1, "threshold differs from native Reno");
 		snapshot(obj, "recovery", policy);
 	}
