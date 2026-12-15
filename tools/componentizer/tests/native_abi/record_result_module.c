@@ -1,26 +1,45 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <linux/bpf.h>
 #include <linux/module.h>
+#include <linux/kprobes.h>
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
 #include "record_result.h"
-noinline __used struct byte_first compiled_ro_first(word x) { return (struct byte_first){}; }
-noinline __used struct byte_second compiled_ro_second(word x) { return (struct byte_second){}; }
-noinline __used struct byte_only compiled_ro_only(word x) { return (struct byte_only){}; }
-noinline __used struct byte_both compiled_ro_both(word x) { return (struct byte_both){}; }
-noinline __used struct byte_wide compiled_ro_wide(word x) { return (struct byte_wide){}; }
-noinline __used struct byte_array compiled_ro_array(word x) { return (struct byte_array){}; }
-EXPORT_SYMBOL_GPL(compiled_ro_wide);
-EXPORT_SYMBOL_GPL(compiled_ro_array);
-EXPORT_SYMBOL_GPL(compiled_ro_first);
-EXPORT_SYMBOL_GPL(compiled_ro_second);
-EXPORT_SYMBOL_GPL(compiled_ro_only);
-EXPORT_SYMBOL_GPL(compiled_ro_both);
-static unsigned long volatile targets[]={ (unsigned long)compiled_ro_first,(unsigned long)compiled_ro_second,(unsigned long)compiled_ro_only,(unsigned long)compiled_ro_both,(unsigned long)compiled_ro_wide,(unsigned long)compiled_ro_array };
+
+/* The ioctl reaches these targets through function pointers. Reserve an
+ * entry on each target even in kernels built without function tracing.
+ */
+#define RECORD_ENTRY __visible notrace __attribute__((__noinline__,optnone,patchable_function_entry(5,0)))
+#define DEFINE_RECORD_TARGET(name) \
+ struct byte_##name compiled_ro_##name(word x); \
+ RECORD_ENTRY struct byte_##name compiled_ro_##name(word x) { return (struct byte_##name){}; } \
+ EXPORT_SYMBOL_GPL(compiled_ro_##name); \
+ NOKPROBE_SYMBOL(compiled_ro_##name)
+
+DEFINE_RECORD_TARGET(first);
+DEFINE_RECORD_TARGET(second);
+DEFINE_RECORD_TARGET(only);
+DEFINE_RECORD_TARGET(both);
+DEFINE_RECORD_TARGET(wide);
+DEFINE_RECORD_TARGET(array);
+
+static const void *const targets[] = {
+ compiled_ro_first, compiled_ro_second, compiled_ro_only,
+ compiled_ro_both, compiled_ro_wide, compiled_ro_array,
+};
+static const u8 offsets[ARRAY_SIZE(targets)] = {
+#ifdef CONFIG_X86_KERNEL_IBT
+ [0 ... ARRAY_SIZE(targets)-1] = 4,
+#endif
+};
+const void *const *const ebpfos_native_entry_functions=targets;
+const u8 *const ebpfos_native_entry_offsets=offsets;
+const u32 ebpfos_native_entry_function_count=ARRAY_SIZE(targets);
+
 static long record_ioctl(struct file *file,unsigned int command,unsigned long address)
 {
  struct record_result_request request;
- if(command!=RECORD_RESULT_REQUEST||copy_from_user(&request,(void __user *)address,sizeof(request))||request.kind>=6)return -EINVAL;
+ if(command!=RECORD_RESULT_REQUEST||copy_from_user(&request,(void __user *)address,sizeof(request))||request.kind>=ARRAY_SIZE(targets))return -EINVAL;
  void *entry=(void *)READ_ONCE(targets[request.kind]);word x=request.input;
  request.result=0;
  switch(request.kind) {

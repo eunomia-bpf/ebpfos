@@ -15,7 +15,18 @@ KEEP struct byte_both compiled_ro_both(word x)
 KEEP struct byte_wide compiled_ro_wide(word x)
 { asm volatile("":::"memory");return (struct byte_wide){hex_asc,x*13,(x+1)*17}; }
 KEEP struct byte_array compiled_ro_array(word x)
-{ asm volatile("":::"memory");return (struct byte_array){{hex_asc+1,hex_asc+2,hex_asc+3},x}; }
+{
+ struct byte_array result;
+ asm volatile("":::"memory");
+ /* Keep the three symbol offsets visible as individual pointer stores
+  * instead of copying an anonymous table of native addresses.
+  */
+ result.bytes[0]=hex_asc+1;
+ result.bytes[1]=hex_asc+2;
+ result.bytes[2]=hex_asc+3;
+ result.tag=x;
+ return result;
+}
 SEC("syscall") int ro_wide(struct fixture_context *s)
 { struct byte_wide r=compiled_ro_wide(s->input);s->result=(word)r.bytes[0]*5+r.tag*3+r.extra*7;return 0; }
 SEC("syscall") int ro_array(struct fixture_context *s)
