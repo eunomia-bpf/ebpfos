@@ -220,3 +220,36 @@ Each exercised seven individual slots per policy. The two Reno readers
 loaded under `safe`, and the five CUBIC stores were refused. Six slots
 loaded under `livepatch`. Its clean transfer ran the original growth
 callback four times and increased the window from 10 to 40.
+
+## Which field requests reach the growth callback?
+
+Runs 3840 and 3841 used the recovery command above on the same native
+image as run 3827. The first boot repeated the loss and recovery test
+with the default policy. A second boot used the same object with
+`ebpfos_safe_writes=tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt`. This
+second test stopped at load and never attached a table.
+
+Before inlining, `writes.tsv` identified seven word stores through the
+first argument of two functions. Analyzing the inlined body alone left
+all seven destinations unresolved because the socket pointer now comes
+from the callback context. The experiment matches the original field
+names and offsets to the image BTF and compares the store widths and
+offset counts with the emitted instructions. It requires every store
+to occur in the same surviving callback.
+
+| Member of tcp_sock | tcp_slow_start stores | tcp_cong_avoid_ai stores | Final request (byte offset, size) |
+| --- | ---: | ---: | --- |
+| snd_cwnd | 1 | 3 | 1372, 4 |
+| snd_cwnd_cnt | 0 | 3 | 1876, 4 |
+
+The guest BTF matched the image section byte for byte. The final load
+records in `fields/fields.csv.gz` showed two requests for `grow_window`
+at function index zero with type ID 119560. Both readers had zero
+requests. The object matched run 3827 byte for byte. Both boots still
+stopped at the missing `bpf_ebpfos_warn_once` with zero instructions
+processed. This measures request preparation. Proving the pointer base
+and accepting the stores remain kernel checks.
+
+Run 3842 repeated the original two-policy test. The clean transfer
+held the window at 10 under the safe control and grew it from 10 to
+40 under livepatch. Only the latter executed the growth callback.
