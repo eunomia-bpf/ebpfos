@@ -452,6 +452,12 @@ inline bool sourceNonnullByBranch(llvm::Value *value, llvm::Instruction &site,
   using namespace llvm;
   for (auto *node = dominance.getNode(site.getParent()); node; node = node->getIDom()) {
     BasicBlock *block = node->getBlock();
+    if (auto *dispatch = dyn_cast<SwitchInst>(block->getTerminator())) {
+      auto *target = dispatch->getDefaultDest();
+      if (nonzeroIncomingEdge(value,*block,*target) &&
+          dominance.dominates(BasicBlockEdge(block,target),site.getParent())) return true;
+      continue;
+    }
     auto *branch = dyn_cast<BranchInst>(block->getTerminator());
     if (!branch || !branch->isConditional() || branch->getSuccessor(0) == branch->getSuccessor(1)) continue;
     for (unsigned edge = 0; edge < 2; ++edge) {
@@ -480,6 +486,19 @@ inline bool sourceNonnullByBranch(llvm::Value *value, llvm::Instruction &site,
 inline bool nonzeroIncomingEdge(llvm::Value *value, llvm::BasicBlock &from,
                                 llvm::BasicBlock &to) {
   using namespace llvm;
+  // A sentinel switch can route zero away from its default edge. Require
+  // the exact source pointer and its full integral address representation.
+  if (auto *dispatch = dyn_cast<SwitchInst>(from.getTerminator())) {
+    auto *bits = dyn_cast<PtrToIntInst>(dispatch->getCondition());
+    if (!bits || bits->getPointerOperand() != value || dispatch->getDefaultDest() != &to ||
+        value->getType()->getPointerAddressSpace() != 0) return false;
+    const auto &layout = dispatch->getModule()->getDataLayout();
+    if (layout.isNonIntegralPointerType(value->getType()) ||
+        bits->getType() != layout.getIntPtrType(value->getType())) return false;
+    for (auto arm : dispatch->cases())
+      if (arm.getCaseValue()->isZero()) return arm.getCaseSuccessor() != &to;
+    return false;
+  }
   auto *branch = dyn_cast<BranchInst>(from.getTerminator());
   if (!branch || !branch->isConditional() || branch->getSuccessor(0) == branch->getSuccessor(1)) return false;
   SmallPtrSet<Value *,16> active;

@@ -918,6 +918,56 @@ live: call void @sink(ptr %p)
  br label %done
 done: ret void
 })", {"sink:0"});
+  test("pointer switch dominates use", R"(
+define internal void @sink(ptr %p) {ret void}
+define internal void @other(ptr %p) {ret void}
+define void @root(ptr %p, ptr %q) {
+ %bits=ptrtoint ptr %p to i64
+ switch i64 %bits,label %live [i64 0,label %done i64 -1,label %done]
+live:
+ call void @sink(ptr %p)
+ call void @other(ptr %q)
+ br label %done
+done: ret void
+})", {"sink:0"});
+  test("switch and comparison guard different phi inputs", R"(
+declare ptr @produce()
+define internal void @sink(ptr %p) {ret void}
+define void @root(ptr %q) {
+entry:
+ %p=call ptr @produce()
+ %bits=ptrtoint ptr %p to i64
+ switch i64 %bits,label %join [i64 0,label %fallback i64 -1,label %done]
+fallback:
+ %ok=icmp ne ptr %q,null
+ br i1 %ok,label %join,label %done
+join:
+ %v=phi ptr [%p,%entry],[%q,%fallback]
+ call void @sink(ptr %v)
+ br label %done
+done: ret void
+})", {"sink:0"});
+  test("default also reached on zero", R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root(ptr %p) {
+ %bits=ptrtoint ptr %p to i64
+ switch i64 %bits,label %use [i64 0,label %use i64 -1,label %done]
+use: call void @sink(ptr %p)
+ br label %done
+done: ret void
+})", {});
+  test("missing zero and narrow address tests", R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root(ptr %p) {
+ %bits=ptrtoint ptr %p to i64
+ switch i64 %bits,label %next [i64 -1,label %done]
+next:
+ %low=ptrtoint ptr %p to i32
+ switch i32 %low,label %use [i32 0,label %done]
+use: call void @sink(ptr %p)
+ br label %done
+done: ret void
+})", {});
   // Native source BTF declaration tags are distinct from LLVM's promise.
   LLVMContext diContext; SMDiagnostic diDiagnostic;
   auto diModule = parseAssemblyString(R"(
