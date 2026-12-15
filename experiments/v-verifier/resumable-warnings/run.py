@@ -138,7 +138,7 @@ def object_counts(work, variant):
     requests = (work / 'requests.tsv').read_text().splitlines()
     assert slots and requests and bool(native) == (variant == 'original')
     expected = [int(row.split('\t')[0]) for row in requests] if variant == 'lowered' else []
-    assert sorted(sites) == sorted(expected)
+    assert sites == expected
     return native, slots, len(sites)
 
 
