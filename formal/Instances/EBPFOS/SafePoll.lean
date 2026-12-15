@@ -740,6 +740,135 @@ theorem clear_iff (i : Nat) : s.flag i = 0 ↔ s.outstanding i = 0 := by
     rw [(s.complete done).2.2, apply_append, applyWrites, applyWrites, put_same]
     rfl
 
+private def queue (writer : Nat) (a : TSOPublication.State Nat Word) :=
+  a.machine.buffers writer ++ a.remaining
+
+/-- Expose one store in publication order. When the buffer is empty,
+the writer must issue the next store before it can flush it. -/
+private theorem expose {writer : Nat} {a : TSOPublication.State Nat Word} {w rest}
+    (next : queue writer a = w :: rest) :
+    ∃ u trace, Execution (TSOPublication.Step writer) a trace u ∧
+      u.machine.memory w.1 = w.2 ∧ queue writer u = rest := by
+  unfold queue at next
+  cases head : a.machine.buffers writer with
+  | nil =>
+    rw [head, List.nil_append] at next
+    have issued := TSOPublication.Step.issue (leader := writer) a w rest next
+    have buffered : (enqueue a.machine writer w).buffers writer = [w] := by
+      simp [enqueue, head, put_same]
+    have flushed := TSOPublication.Step.flush (leader := writer) ⟨enqueue a.machine writer w, rest⟩ w [] buffered
+    exact ⟨_, _, .cons issued (.cons flushed (.nil _)), put_same _ _ _, by simp [queue, put_same]⟩
+  | cons first tail =>
+    rw [head, List.cons_append] at next
+    obtain ⟨rfl, rfl⟩ := List.cons.inj next
+    exact ⟨_, _, .cons (.flush a _ _ head) (.nil _), put_same _ _ _, by simp [queue, put_same]⟩
+
+private theorem expose_member {writer : Nat} {a : TSOPublication.State Nat Word}
+    {address : Nat} {value : Word} (hit : (address, value) ∈ queue writer a) :
+    ∃ u trace, Execution (TSOPublication.Step writer) a trace u ∧
+      u.machine.memory address = value := by
+  generalize eq : queue writer a = writes at hit
+  induction writes generalizing a with
+  | nil => contradiction
+  | cons w rest ih =>
+    obtain ⟨mid, tr, run, visible, later⟩ := expose eq
+    rcases List.mem_cons.mp hit with rfl | tail
+    · exact ⟨mid, tr, run, visible⟩
+    · obtain ⟨u, _, finish, seen⟩ := ih later tail
+      exact ⟨u, _, run.append finish, seen⟩
+
+private theorem origin {writer : Nat} {a u : TSOPublication.State Nat Word} {trace}
+    (run : Execution (TSOPublication.Step writer) a trace u) (address : Nat) :
+    u.machine.memory address = a.machine.memory address ∨
+      (address, u.machine.memory address) ∈ queue writer a := by
+  induction run with
+  | nil => exact .inl rfl
+  | cons first _ ih =>
+    cases first with
+    | issue _ _ todo =>
+      simpa only [queue, enqueue, put_same, List.append_assoc, List.singleton_append, todo] using ih
+    | flush w rest head =>
+      rw [queue, head, List.cons_append, List.mem_cons]
+      rcases ih with now | future
+      · by_cases same : address = w.1
+        · exact .inr (.inl (Prod.ext same (by simpa [same, put] using now)))
+        · exact .inl (by simpa [put, same] using now)
+      · exact .inr (.inr (by simpa [queue, put_same] using future))
+    | observe => exact ih
+
+/-- A load may occur immediately, or after any finite continuation of
+this publication. Repeated stores can expose intermediate values. -/
+def Possible (i address : Nat) (value : Word) : Prop :=
+  ∃ u trace, Execution (TSOPublication.Step s.writer) (s.sample i) trace u ∧
+    read u.machine s.reader address = value
+
+theorem possible_iff (i address : Nat) (value : Word) :
+    s.Possible i address value ↔ (s.sample i).machine.memory address = value ∨
+      (address, value) ∈ (s.sample i).machine.buffers s.writer ++ (s.sample i).remaining := by
+  have localRead {u trace}
+      (run : Execution (TSOPublication.Step s.writer) (s.sample i) trace u) :
+      read u.machine s.reader address = u.machine.memory address :=
+    empty_read _ _ _ ((TSOPublication.history (s.valid i) run).2 _ s.separate)
+  constructor
+  · rintro ⟨u, tr, run, seen⟩
+    rw [localRead run] at seen
+    subst value
+    exact (origin run address).imp_left Eq.symm
+  · rintro (now | future)
+    · exact ⟨_, _, .nil _, (localRead (.nil _)).trans now⟩
+    · obtain ⟨u, tr, run, seen⟩ := expose_member (a := s.sample i) (writer := s.writer) future
+      exact ⟨u, tr, run, (localRead run).trans seen⟩
+
+/-- Compare each pending write to this location with the current value.
+Looking only at the last store would miss a temporary change. -/
+def settled (i address : Nat) : Bool :=
+  (queue s.writer (s.sample i)).all fun w =>
+    decide (w.1 = address → w.2 = (s.sample i).machine.memory address)
+
+private theorem unchanged (writes : List (Write Nat Word)) (memory : Nat → Word)
+    (address : Nat) (same : ∀ w ∈ writes, w.1 = address → w.2 = memory address) :
+    applyWrites writes memory address = memory address := by
+  induction writes generalizing memory with
+  | nil => rfl
+  | cons w rest ih =>
+    have kept : put memory w.1 w.2 address = memory address := by
+      by_cases hit : w.1 = address
+      · simp [put, hit, same w (by simp) hit]
+      · simp [put, Ne.symm hit]
+    rw [applyWrites, ih _ (fun v mem eq => (same v (List.mem_cons_of_mem _ mem) eq).trans
+      kept.symm), kept]
+
+/-- This is a condition on the publication state at a sample, including
+unissued writes. The polling thread cannot infer it from a busy flag. -/
+theorem settled_iff (i address : Nat) (away : address ≠ s.marker) :
+    s.settled i address = true ↔
+      ∀ value, s.Possible i address value → value = applyWrites s.payload s.initial address := by
+  simp only [settled, List.all_eq_true, decide_eq_true_eq]
+  constructor
+  · intro same value possible
+    obtain ⟨⟨emitted, split, stored⟩, _⟩ := s.valid i
+    rw [List.append_assoc] at split
+    have final : applyWrites (s.payload ++ [(s.marker, 0)]) s.initial address =
+        (s.sample i).machine.memory address := by
+      rw [split, apply_append, ← stored]
+      exact unchanged _ _ _ same
+    rw [apply_append, applyWrites, applyWrites] at final
+    simp only [put, if_neg away] at final
+    rw [final]
+    rcases (s.possible_iff i address value).mp possible with now | future
+    · exact now.symm
+    · exact same (address, value) future rfl
+  · rintro all ⟨loc, value⟩ mem eq
+    change loc = address at eq
+    subst loc
+    exact (all value ((s.possible_iff ..).mpr (.inr mem))).trans
+      (all _ ((s.possible_iff ..).mpr (.inl rfl))).symm
+
+private theorem clear_settled {i : Nat} (clear : s.flag i = 0) (address : Nat) :
+    s.settled i address = true := by
+  obtain ⟨empty, drained, _⟩ := s.complete ((s.clear_iff i).mp clear)
+  simp [settled, queue, empty, drained]
+
 /-- After a clear sample the only remaining actions in this publication
 are observations. Even a later load sees the last write to its location. -/
 theorem read_after {i : Nat} (clear : s.flag i = 0)
@@ -747,22 +876,8 @@ theorem read_after {i : Nat} (clear : s.flag i = 0)
     (later : Execution (TSOPublication.Step s.writer) (s.sample i) trace u)
     (address : Nat) (away : address ≠ s.marker) :
     read u.machine s.reader address = applyWrites s.payload s.initial address := by
-  obtain ⟨empty, drained, stored⟩ := s.complete ((s.clear_iff i).mp clear)
-  have stable : ∀ {a b : TSOPublication.State Nat Word} {events},
-      Execution (TSOPublication.Step s.writer) a events b →
-      a.remaining = [] → a.machine.buffers s.writer = [] → b = a := by
-    intro a b events run
-    induction run with
-    | nil => exact fun _ _ => rfl
-    | cons first _ ih =>
-      intro noIssue noFlush
-      cases first with
-      | issue _ _ todo => simp [noIssue] at todo
-      | flush _ _ head => simp [noFlush] at head
-      | observe => exact ih noIssue noFlush
-  rw [stable later empty drained, empty_read _ _ _ ((s.valid i).2 _ s.separate), stored,
-    apply_append, applyWrites, applyWrites]
-  simp [put, away]
+  exact (s.settled_iff i address away).mp (s.clear_settled clear address) _
+    ⟨u, trace, later, rfl⟩
 
 /-- R2 reports completion at the last load, even without a service
 guarantee. The writer may make further progress after a timeout. -/
@@ -779,6 +894,26 @@ theorem exit_iff {n : BitVec 31} {steps : Nat} {a b c : Word} {t : State}
     have nz : (-1 : Word) ≠ 0 := by decide
     rw [reads, Nat.add_sub_cancel, wrapped]
     exact iff_of_false nz (all _ (Nat.le_refl _))
+
+/-- The last permitted sample suffices to decide stability at the
+actual exit. A clear exit can occur earlier, but its completed
+publication stays complete. A timeout uses the entire read budget. -/
+theorem exit_read_iff {n : BitVec 31} {steps : Nat} {a b c : Word} {t : State}
+    (done : run (block (.counted n)) s.flag steps ⟨0, 0, a, b, c⟩ = some t)
+    (exitPC : t.pc = 10) (address : Nat) (away : address ≠ s.marker) :
+    (∀ value, s.Possible (t.reads - 1) address value →
+      value = applyWrites s.payload s.initial address) ↔
+    s.settled n.toNat address = true := by
+  rw [← s.settled_iff _ _ away]
+  rcases exit_registers done exitPC with clear | timeout
+  · obtain ⟨i, within, first, reads, _⟩ := clear
+    rw [reads, Nat.add_sub_cancel]
+    have seen : s.flag i = 0 := by simpa [back] using first.2
+    have last : s.flag n.toNat = 0 := (s.clear_iff _).mpr (Nat.eq_zero_of_le_zero
+      (Nat.le_trans (FairProgress.rank_le s.outstanding (fun j => (s.mono j).2) within)
+        (Nat.le_of_eq ((s.clear_iff i).mp seen))))
+    exact iff_of_true (s.clear_settled seen address) (s.clear_settled last address)
+  · rw [timeout.2.1, Nat.add_sub_cancel]
 
 /-- While stores remain to issue, each issue window reduces that count.
 After the last issue, each drain window makes a pending write visible.
@@ -870,6 +1005,28 @@ example (n : BitVec 31) :
   refine ⟨rfl, rfl, fun _ => rfl, (timeout_iff ..).mpr ?_⟩
   intro i _
   change (1 : BitVec 32) ≠ 0
+  decide
+
+-- The first write changes the value and the second restores it.
+-- An unrelated location stays stable throughout the same timeout.
+private def restoring : Stream where
+  writer := 0
+  reader := 1
+  marker := 0
+  initial := fun _ => 1
+  payload := [(8, 42), (8, 1)]
+  separate := by decide
+  busy := by decide
+  unique := by simp
+  sample := fun _ =>
+    ⟨⟨fun _ => 1, fun cpu => if cpu = 0 then [(8, 42)] else []⟩, [(8, 1), (0, 0)]⟩
+  start := ⟨⟨[], rfl, rfl⟩, fun _ other => if_neg other⟩
+  between := fun _ => ⟨[], .nil _⟩
+
+example : restoring.flag 0 ≠ 0 ∧ restoring.settled 0 16 = true ∧
+    restoring.settled 0 8 = false ∧ restoring.Possible 0 8 42 ∧
+    applyWrites restoring.payload restoring.initial 8 = 1 := by
+  rw [Stream.possible_iff]
   decide
 
 end Publication

@@ -150,6 +150,23 @@ initial count of `u * a + w * b`. This allows all flushes to occur
 after the last issue. It assumes both service bounds and does not
 derive them from FIFO ordering or the volatile loads.
 
+The counted loop in the [polling controls](../../../tools/componentizer/tests/protocol_loops/program.c)
+loads the value even on timeout. `Stream.possible_iff` characterizes
+the possible results of a load after a sample. The reader can see
+the current value or the value of any buffered or unissued store to
+that location. For each such store the proof constructs a continuation
+that flushes through that store and stops before the next flush.
+
+`Stream.settled_iff` checks one address. If memory holds 1 and the
+writer still has to store 42 and then 1 there, a reader can see 42
+even though the current and final values agree. Another address can
+already be stable while the flag remains busy. `Stream.exit_read_iff`
+uses the last permitted sample for both exit paths. A timeout consumes
+that sample. With an earlier clear, the publication stays complete.
+This test requires the publication state and quantifies over every
+finite continuation, including an immediate load. It adds no check
+to the reader and assumes no bound on service after the sample.
+
 The proof assumes a stable code image, correct entry and cell binding,
 and a readable flag at the address in R0. It covers only these instruction
 forms. Instruction counts imply no scheduling latency bound or guarantee

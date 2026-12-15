@@ -157,6 +157,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    bounds on issuing and draining stores. After a clear exit, a later
    read in the same publication sees the final payload. A timeout
    alone gives no such guarantee.
+   For a specific payload address, `Stream.exit_read_iff` characterizes
+   when all reads after the poll agree with the final value. At the
+   last permitted sample, every buffered or unissued write to that
+   address must agree with the current value. This requires the
+   writer’s pending stores and cannot be inferred from a busy flag.
 6. **Real-bug negative corpus and KVM regression matrix.**
    Maintain reproducible KVM positive and negative test suites covering
    real Linux defect patterns (sleep-in-atomic, lock leak, double acquire,
