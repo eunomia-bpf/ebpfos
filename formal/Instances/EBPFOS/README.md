@@ -96,6 +96,35 @@ exactly 73 instructions on a permanently busy flag. An immediately clear
 flag needs only three. Both paths stop just before the following value
 load. `past_exit` excludes any longer run of the same block.
 
+Stopping at the read limit does not establish that the flag cleared.
+For an initial count of seven, a zero on the eighth read takes 66
+instructions. Eight busy reads take 73. Both paths make eight reads.
+`timeout_iff` characterizes the longer path using just the samples up
+to the last permitted read.
+
+`exit_registers` distinguishes these outcomes at the end of the
+counted block. A zero sample leaves R2 at zero and R1 at the unused
+count. Exhaustion decrements zero, leaving all bits set in R1 and R2
+and zero in R3. Thus `exhausted_iff` lets a reader distinguish the two
+outcomes from R2 alone, before the next instruction changes it.
+
+`progress_iff` characterizes the sample streams compatible with the
+producer budget. Starting at zero-based index `work * gap`, all samples
+must be zero. Earlier zeros may be transient. The converse constructs
+one possible schedule, so it gives no evidence about a real producer's
+progress. If the initial count reaches that index, `deadline_run` shows
+that the fetched block and a plain poll on the same stream stop at the
+same first zero. For every smaller count, `timeout_possible_iff` gives
+a compatible stream that exhausts the counter. Neither result guarantees
+the value of a later read.
+
+For a producer deadline `d = work * gap`, `clear_budget_iff` gives two
+necessary and sufficient conditions for a guaranteed clear exit from
+the fetched block within a given instruction budget. The initial count
+must be at least `d` and the budget must cover `3 + 9 * d` instructions.
+A stream that stays busy until index `d` attains that cost. Extra
+instructions cannot compensate for too few reads.
+
 The proof assumes a stable code image, correct entry and cell binding,
 and a readable flag at the address in R0. It covers only these instruction
 forms. Instruction counts imply no scheduling latency bound or guarantee
@@ -945,6 +974,133 @@ layout changes additionally require the checked transfer and ownership facts.
 A scope label is never an attachment of a provider to a cgroup or object.
 `Instances/EBPFOS/RuleSelection.lean` supplies the new restricted-body instance;
 its source/ISA proof does not claim complete L6 production integration.
+
+### Scoped rule ownership
+
+[`Rules.Ownership`](RuleSelection.lean) checks the inputs to selection.
+Each link reserves native task addresses and original operations tables
+across all its prepared versions. Two versions of one link can name the
+same table. Two independent links can reserve it only for disjoint
+subtrees. A currently inactive version still matters because a new
+selection program can choose it later.
+
+`conflict_iff` relates the pairwise check to a common ancestry path and
+target. The path consists of group identities from the root through the
+current group. An empty scope covers every path. For nested groups the
+deeper path witnesses overlap even if no task currently occupies it.
+`attach_iff` proves the check necessary and sufficient to preserve at
+most one owner per path and target in an exclusive list.
+
+`exclusive` preserves this property through serialized attachment,
+program replacement, detach and group removal. `stale_after_replace`
+requires the first replacement to change program identity. Reinstalling
+the same program leaves that identity current. `rebind_iff` shows that
+removing a group frees a candidate exactly when every conflicting link
+belonged to the removed group. A surviving ancestor can still block it.
+`selected_once` counts contributions in a single snapshot for arbitrary
+program results, including zero and out-of-range selections.
+
+`competing_attachments` considers two links that each pass the ownership
+check against the same initial list. In either order, once the first
+link publishes, the second passes exactly when the two do not conflict.
+
+`Handle` keeps an open link's program visible after removal. Its
+`active` list omits a detached link. With a matching expected program,
+`competing_updates` shows that the first update that changes the program
+leaves the other attempt stale. Reinstalling the same program advances
+the epoch but leaves the comparison valid.
+
+Explicit rollback removes one link and leaves the group live.
+`unlink_orders` covers unconditional and conditional updates. If rollback
+wins, an update reports detachment even with a stale expected program.
+A successful update before rollback leaves the replacement program on
+the open handle. Repeated unlink has no additional effect.
+
+`rebind_after_unlink` characterizes the next ownership check. The new
+link can use targets released by rollback and targets that were free.
+A different link in the same group keeps all its reservations.
+For any target previously reserved at the task's path,
+`selection_after_unlink` rules out any contribution from surviving
+links. After rebinding, only the new link can select that target.
+This describes new selections. Existing work retains its own provider.
+
+`offline_effect` counts one epoch increment per link removed from the
+group. In `removal_orders`, an update before removal adds one more
+increment and the open handle retains the new program. Removal first
+leaves the old program and the update reports detachment. Both orders
+leave the same published links. The counts assume serialized operations,
+successful allocation, no unrelated publications and no epoch wrap.
+The [group lifecycle cases](../../../runtime/tests/component_cgroup_guest.py)
+exercise these orders separately in a guest.
+
+`Handle.History` follows one open descriptor through any finite sequence
+of these operations, without new attachments or unrelated publications.
+`History.accounting` computes the epoch increase as the number of
+installed programs plus the decrease in the active link count. Failed
+updates and repeated cleanup add nothing. After detachment the retained
+program stays fixed, even when taking the group offline removes peers.
+
+`History.same_epoch` shows that if the epoch stays fixed, the entire
+handle stays fixed. Comparing just the program cannot establish this.
+For example, installing a different program and restoring the original
+advances the epoch twice. A later update expecting the original program
+can still succeed. The comparison tests program identity alone.
+`History.preserves` carries ownership and the prepared entry checks
+through every such sequence.
+
+`History.disjoint` fixes a task in a disjoint subtree and holds its
+context and selector evaluation fixed. The ordered list of links
+contributing to its target stays identical, even when taking the other
+group offline removes several links. `History.outside_scope` needs only
+that the task lies outside the affected subtree.
+
+When a pinned link is [opened again](../../../runtime/link/component_version.py),
+the [rule query](../../../runtime/link/component_version.c) checks the link
+type before interpreting the shared fields. `Reopen.rule_iff` requires
+the rule tag on both the initial probe and the later read. The second
+read supplies the reported fields. `Reopen.history_report` relates them
+to the epoch and attachment state after a serialized history, assuming
+coherent snapshots. A failed initial probe falls back to the entry path
+without validating the descriptor. For an entry, `Reopen.entry_members`
+preserves all member pairs in order given a complete, consistent read.
+
+`checkAlternatives` checks the required entry slots for every target
+in every version of one link. Two versions can name the same table but
+resolve its slots to different functions. Even a version with no call
+edges must provide a verified local entry for each required slot.
+An empty list of requirements for a listed target fails the check.
+
+`alternatives_iff` shows that scanning the prepared alternatives covers
+exactly the checks needed for arbitrary selection programs and ancestry
+paths. For the reverse direction, a constant selector can choose any
+version in its own scope. `replace_preserves` keeps that result when
+only the selector changes. With a clean prior call snapshot and a
+successful [publication recheck](SafeCalls.lean), `selected_root`
+gives one contributing link, a nonempty set of required slots and a
+verified start for each slot. Every finite execution from that start
+excludes trusted call targets while the snapshot stays fixed.
+
+This result assumes the versions of the link are represented in one
+context-checked program with a common resource layout. Resident policy
+must supply all required slots and the actual resolution for each
+version. A zero or out-of-range selection provides no entry guarantee.
+
+`retained_root` follows that selection through a live operation.
+At the outer boundary, decoding the provider for each required slot
+must yield the function resolved for the chosen version. For any
+queued or active descendant of that operation, the provider remains
+resident and cannot retire. Its entry retains the original verified
+call boundary even if a later rule selects a different version for
+new operations. This uses the original program and resident contracts.
+It assumes that decoding a retained provider and slot continues to
+identify that body. It does not transfer the proof to a new body or
+cover work after its last reference is released.
+
+The [ownership check and updates](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/kernel/ebpfos/kernel_rule.c#L471)
+supply the implementation reference. The proof assumes accurate target
+and ancestry resolution, stable group identities and serialized publication.
+Liveness checks, resource limits, locking, program verification and
+correspondence to a complete cached choice remain separate obligations.
 
 ## Queue drain before representation movement
 
