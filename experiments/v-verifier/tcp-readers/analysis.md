@@ -79,6 +79,22 @@ Job 5130 on `c56e321c9e33` refused even the control at `read_socket`. Job 5132 u
 
 Job 5144 repeated the experiment on `574c81e469d6`. The [callback counts](mixed.csv) show three calls to each reader per policy. On the clean transfer the safe control ran five exits and held the window at 10. Livepatch ran the original method four times and grew the window from 10 to 40. The full safe load again stopped at growth. Each of the four warning sites precedes a store to `snd_cwnd` at offset 1372. The load stopped before the verifier checked those stores.
 
+## Rejecting growth during recovery
+
+A refusal before opening the socket leaves a question unanswered. Can the same safe table finish recovery if the full load fails between the two reader calls?
+
+Job 5211 at `fc18c5d51b` on `574c81e469d6` kept acknowledgments blocked during the first timeout. The sender remained in loss when the full safe load returned EINVAL at `grow_window`. The three active program IDs and their run counts were unchanged across the refusal.
+
+| First timeout | Threshold calls (ID 6) | Undo calls (ID 8) | Single exits (ID 9) |
+| --- | ---: | ---: | ---: |
+| Before the load | 1 | 0 | 5 |
+| After refusal | 1 | 0 | 5 |
+| After the reply | 1 | 1 | 7 |
+
+The same socket recovered its window from 1 to 10 and its threshold from 5 to 2147483647. Both readers ran once on each of the next two timeouts.
+
+Job 5219 repeated the check in five windows, one before global publication, three while active and one after rollback. Each refusal fell between the first threshold and undo calls. The 13 verified entries and their internal callee kept the same compiled addresses through all three active windows. Rollback matched the publication ID and left an empty list. One active window counted 48 compiled send, 40 delivery and 36 loss detection calls alongside 64 original `tcp_segs_in` calls outside the component. Counts include the guest’s reference traffic.
+
 ## Limits
 
 The TCP entry contract does not extend to arbitrary callers. Callback counts do not show whether any warning branch ran. Times include accounting overhead and provide no speed comparison with native Reno.
