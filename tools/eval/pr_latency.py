@@ -95,6 +95,10 @@ def read_run(out):
                 if line.startswith('model name')), None)
     if not cpu:
         raise ValueError(f'missing guest CPU in {out}')
+    placement = out/'latency-placement.json.gz'
+    if placement.is_file():
+        samples = json.loads(gzip.decompress(placement.read_bytes()))
+        run['vcpu0_host_cpus'] = [s['host_cpu'] for s in samples if s['vcpu'] == 0]
     config['cpu'] = cpu
     run.update(kernel=read('version').strip(),
                medians=summarize(read('times.csv'), rounds=config['rounds'], warmup=config['warmup']))
@@ -135,6 +139,11 @@ def comparison(run, baseline, labels=None):
             source = record.get('revision', 'unrecorded')
             report += (f'- {column} uses kernel `{kernel}` and component library `{library}`'
                        f' with benchmark source `{source}`\n')
+    for column, record in columns:
+        if 'vcpu0_host_cpus' in record:
+            cpus = record['vcpu0_host_cpus']
+            observed = ', '.join(map(str, sorted(set(cpus)))) or 'unavailable'
+            report += f'\n{column} host CPUs observed for vCPU 0 over the boot ({len(cpus)} samples) — {observed}.\n'
     return report
 
 
@@ -259,7 +268,8 @@ echo 0 > /sys/fs/cgroup/pair/cgroup.procs
 LD_LIBRARY_PATH=/ /bench {ROUNDS+WARMUP} {CALLS} > /output/times.csv 2> /output/bench.log
 """
         guest(work, out, image, files, launch, 'latency', cpus=config['cpus'],
-              memory_mib=config['memory_mib'], timeout_seconds=240, retire_staging=True)
+              memory_mib=config['memory_mib'], timeout_seconds=240, retire_staging=True,
+              record_placement=True)
 
     run = read_run(out)
     (out/'summary.json').write_text(json.dumps(run, indent=2)+'\n')
