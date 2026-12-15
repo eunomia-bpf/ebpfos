@@ -331,9 +331,23 @@ For a stack-passed argument, `Stack.recover` uses byte tags and the saved
 pointer at an offset in the outgoing argument area. `Stack.spill_source`
 shows that a recovered pointer used in a successful chain must have all
 eight spill tags and an aligned slot fitting both argument areas. The
-signed result displacement applies to the saved pointer. Locating the
-argument areas, classifying the pointer and tracking spills through
-control flow remain extraction premises.
+signed result displacement applies to the saved pointer.
+
+`Stack.last_spill_iff` relates forward byte tracking from an empty area
+to the last store touching the slot. That store must save a known
+pointer at the aligned slot start and cover exactly eight bytes.
+A two-byte store starting just before the slot invalidates the old
+pointer even though it changes only one byte inside the slot.
+
+At a branch join, `Stack.recover_merge_iff` requires both paths to
+supply the same frame and offset. A full store after the join can
+restore agreement. `Stack.merge_suffix_iff` proves that processing
+the common suffix once gives the same recoverable pointers as replaying
+it separately on each predecessor. `Stack.merged_spill_source` traces
+the selected argument of a successful return chain to a complete spill
+on each path. The proof assumes correct argument areas, pointer
+classification and complete decoded store sequences on both paths.
+It does not infer the control-flow graph or check store permission.
 
 The [borrowed stack check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L14207),
 the [independent exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L23557)
