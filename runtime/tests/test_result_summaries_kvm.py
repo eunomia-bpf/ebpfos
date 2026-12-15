@@ -29,27 +29,50 @@ def test_nullable_summaries(request, tmp_path):
     (tmp_path/'native_types.h').write_text(types.stdout)
     generator = toolchain.path('test-whole_kernel-bpf_codegen')
     files = {'driver': driver}
+    sources = {f'{kind}-{i}': (kind, i, 'PROGRAM_ENTRY')
+               for kind, count in [('null', 8), ('typed', 7)] for i in range(count)}
+    # Use the same consumer controls as the native entry tests. Only the
+    # two positive programs below are ever staged for execution.
+    sources['null-deref'] = ('null', 9, 'PROGRAM_ENTRY')
+    for action in ('write', 'null', 'call', 'store'):
+        sources[f'typed-{action}'] = ('typed', 0, action.upper() + '_CONTROL')
     cases = {}
-    for kind, count in [('null', 8), ('typed', 7)]:
-        for case in range(count):
-            name = f'{kind}-{case}'
-            bc, obj = tmp_path/f'{name}.bc', tmp_path/f'{name}.o'
-            run(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes',
-                 '-g', '-funsigned-char', '-Wno-return-stack-address', '-DPROGRAM_ENTRY',
-                 f'-DCASE={case}', *includes, '-I'+str(tmp_path), '-emit-llvm', '-c',
-                 ROOT/f'runtime/measure/{kind}_result.bpf.c', '-o', bc])
+    for name, (kind, case, flag) in sources.items():
+        cases[name] = case
+        bc, obj = tmp_path/f'{name}.bc', tmp_path/f'{name}.o'
+        source = ROOT/f'runtime/measure/{kind}_result.bpf.c'
+        args = ['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char',
+                '-Wno-return-stack-address', '-D'+flag, f'-DCASE={case}', *includes,
+                '-I'+str(tmp_path)]
+        if flag == 'STORE_CONTROL':
+            # The allocation intrinsic needs CO-RE type ID lowering.
+            run([*args, '-c', source, '-o', obj])
+        else:
+            run([*args, '-Xclang', '-disable-llvm-passes', '-emit-llvm', '-c', source, '-o', bc])
             run([generator, '-mcpu=v3', bc, '-o', obj])
-            # A forwarder's declaration cannot stand in for the leaf's.
-            leaf = 'u_ops_result' if kind == 'typed' else 'u_null_leaf'
-            tags = sorted(tag for fn, tag in result_declarations(obj) if fn == leaf)
-            expected = ['ret:ro_kernel_btf'] if kind == 'typed' else ['ret:null']
-            if name == 'null-5':
-                expected = ['ret:nulljunk']
-            elif name == 'null-6':
-                expected.append('ret:ro_mem:1')
-            assert tags == expected, (name, tags)
-            files[obj.name] = obj
-            cases[name] = case
+        # A forwarder's declaration cannot stand in for the leaf's.
+        leaf = 'u_ops_result' if kind == 'typed' else 'u_null_leaf'
+        tags = sorted(tag for fn, tag in result_declarations(obj) if fn == leaf)
+        expected = ['ret:ro_kernel_btf'] if kind == 'typed' else ['ret:null']
+        if name == 'null-5':
+            expected = ['ret:nulljunk']
+        elif name == 'null-6':
+            expected.append('ret:ro_mem:1')
+        assert tags == expected, (name, tags)
+        files[obj.name] = obj
+    positive = {'null-0': 7, 'typed-0': 7}
+    # A None verdict means admission only. The original component policy
+    # permits writes and writable calls that the ordinary policy refuses.
+    scalar = "invalid mem access 'scalar'"
+    nullable = "invalid mem access 'rdonly_ptr_or_null_'"
+    consumers = {
+        # safe, plain livepatch, component livepatch
+        'null-deref': (scalar, scalar, scalar),
+        'typed-null': (nullable, nullable, nullable),
+        'typed-write': ('write through a read-only BTF pointer', 'only read is supported', None),
+        'typed-call': ('type=rdonly_ptr_ expected=ptr_', 'only read is supported', None),
+        'typed-store': ('cannot store a read-only BTF pointer in a field', None, None),
+    }
     refusal = {
         'null-5': 'invalid nullable result contract',
         'null-6': 'conflicting read-only result contract',
@@ -61,6 +84,14 @@ def test_nullable_summaries(request, tmp_path):
                                 component=mode == 'component')
         for policy, records in profiles.items():
             for name, (row, log) in records.items():
+                if name in consumers:
+                    safe, plain, component = consumers[name]
+                    reason = safe if policy == 'safe' else (plain if mode == 'plain' else component)
+                    expected = ('1', '0') if reason is None else ('0', '-13')
+                    assert (row['loaded'], row['error']) == expected, (mode, policy, name, row)
+                    if reason is not None:
+                        assert reason in log, (mode, policy, name, log[-1200:])
+                    continue
                 detail = (mode, policy, name, row, log[-1200:])
                 if not cases[name] or policy == 'livepatch':
                     assert (row['loaded'], row['error']) == ('1', '0'), detail
@@ -72,7 +103,7 @@ def test_nullable_summaries(request, tmp_path):
                 else:
                     default = typed if name.startswith('typed-') else 'expected a NULL result'
                     assert refusal.get(name, default) in log, detail
-    check_readonly_execution(tmp_path, output, image, files, {'null-0': 7, 'typed-0': 7})
+    check_readonly_execution(tmp_path, output, image, files, positive)
 
 
 @pytest.mark.guest

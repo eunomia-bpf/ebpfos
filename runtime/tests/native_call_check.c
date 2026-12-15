@@ -7,8 +7,10 @@
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <sched.h>
+#include <unistd.h>
 
 /* Resolve component.write/<object>/<field> decl tags on the loaded program
  * against the vmlinux BTF and register the allowlist rows, the same way the
@@ -64,13 +66,58 @@ static int prepare_write_rows(struct bpf_object *obj, struct bpf_program *progra
  return used ? bpf_program__set_ebpfos_field_accesses(program, rows, used) : 0;
 }
 
+static int check_profile(struct bpf_program *prog, int fd, int safe, int trusted)
+{
+ __u32 policy = safe ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
+ __u32 tier = trusted ? BPF_PROG_TIER_TRUSTED : BPF_PROG_TIER_VERIFIED;
+ struct bpf_prog_info info = {};
+ __u32 size = sizeof(info);
+ int err = bpf_prog_get_info_by_fd(fd, &info, &size);
+
+ if (err || size < offsetof(struct bpf_prog_info, safety_policy) + sizeof(info.safety_policy) ||
+     !info.id || info.safety_policy != policy || info.tier != tier) {
+  fprintf(stderr, "%s: info error=%d size=%u id=%u policy=%u tier=%u, expected policy=%u tier=%u\n",
+          bpf_program__name(prog), err, size, info.id, info.safety_policy, info.tier, policy, tier);
+  return -1;
+ }
+ return 0;
+}
+
+/* The same prepared program must load without the unused object record.
+ * Only the second clone explicitly requests the fixture's payload. */
+static int clone_with_record(struct bpf_program *prog, int safe, int *result)
+{
+ unsigned char record[4096];
+ FILE *file = fopen("/2.records", "rb");
+ if (!file) return -1;
+ size_t len = fread(record, 1, sizeof(record), file);
+ int complete = len && feof(file) && !ferror(file);
+ fclose(file);
+ if (!complete) return -1;
+
+ int fd = bpf_program__clone(prog, NULL);
+ if (fd < 0 || check_profile(prog, fd, safe, 0)) return -1;
+ close(fd);
+ struct bpf_prog_load_opts opts = {
+  .sz = sizeof(opts), .native_seqs = record, .native_seqs_size = len,
+ };
+ fd = bpf_program__clone(prog, &opts);
+ *result = fd < 0 ? fd : 0;
+ if (fd < 0) return 0;
+ int err = check_profile(prog, fd, safe, 0);
+ close(fd);
+ return err;
+}
+
 int main(int argc, char **argv)
 {
  int execute = 0, component = 1, safe = 0, sleepable = 0, trusted = 0, first = 1;
+ int explicit_record = 0;
  unsigned iterations = 256;
  int cpu = -1;
  while (first < argc && argv[first][0] == '-') {
   if (!strcmp(argv[first], "--execute")) execute = 1;
+  else if (!strcmp(argv[first], "--explicit-record")) explicit_record = 1;
   else if (!strcmp(argv[first], "--plain")) component = 0;
   else if (!strcmp(argv[first], "--safe")) safe = 1;
   else if (!strcmp(argv[first], "--sleepable")) sleepable = 1;
@@ -82,7 +129,7 @@ int main(int argc, char **argv)
   else return 2;
   first++;
  }
- if (first == argc) return 2;
+ if (first == argc || (explicit_record && (execute || trusted || argc - first != 1))) return 2;
  if (cpu >= 0) {
   cpu_set_t affinity;
   CPU_ZERO(&affinity);CPU_SET(cpu, &affinity);
@@ -136,6 +183,18 @@ int main(int argc, char **argv)
   }
   if (!rc)
    rc = bpf_object__load(obj);
+  /* A readback failure must never count as a verifier rejection. */
+  if (!rc) {
+   int checked = 0;
+   bpf_object__for_each_program(program, obj) {
+    if (!bpf_program__autoload(program)) continue;
+    if (check_profile(program, bpf_program__fd(program), safe, trusted)) return 9;
+    checked++;
+   }
+   if (!checked) return 9;
+  }
+  if (explicit_record && (rc || clone_with_record(bpf_object__next_program(obj, NULL), safe, &rc)))
+   return 10;
   if (!rc && execute) {
    struct bpf_map *map;
    /* The preparation loops leave their iterator at the end. */
