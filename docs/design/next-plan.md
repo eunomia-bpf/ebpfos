@@ -67,6 +67,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    cache, `checkHint_eq` proves that validating the blocking paths and
    checking for omissions, with a full scan on failure, preserves the
    decision for every supplied list.
+   For replacements that keep resident indices stable,
+   `Compatibility.counterexample_eq_none` decides whether every resident
+   table that passes the old B1 call check also passes the new one. A
+   failure needs at most one resident blocker. A path to a local sleep
+   or mutex acquisition needs none.
    The [guest cases](../../runtime/tests/test_b1_closure.py) exercise the
    kernel separately, including sibling calls inside an RCU read section.
 3. **Bidirectional modular contract verification (`nonnull`, `readonly`, `buf+len`).**

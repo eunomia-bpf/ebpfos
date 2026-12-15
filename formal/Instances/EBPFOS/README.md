@@ -1120,6 +1120,27 @@ call changes whether that call may sleep even if no mark changes.
 The comparison still scans both graphs. No timing improvement is
 assumed.
 
+`B1.Compatibility.counterexample` asks whether replacing one graph
+with another preserves the B1 call check for every shared resident
+table. Both graphs must agree on the meaning of resident indices.
+Membership, call contexts and local resources can change.
+
+* `some none` means that the new graph fails even with no resident
+  blockers while the old graph passes. A path to a local sleep or
+  mutex acquisition suffices.
+* `some (some i)` means marking only resident target `i` distinguishes
+  the graphs. For example, moving an RCU release after a call exposes
+  the caller to a blocking leaf even if the leaf's own context is safe.
+* `none` means every table accepted by the old call check also passes
+  the new one, including when the old check always fails.
+
+The proof follows a single finite path from a rejected call. Removing
+all resident marks except its terminal blocker keeps that path and
+cannot break a previously passing check. Thus the empty table and one
+trial per call edge in the new graph suffice, even for recursive graphs.
+The synthetic tables test blocking alone. They grant no authority to
+call a target and do not replace checks of native effects or typing.
+
 `B1.checkCalls` checks the context at each verified call to a marked target.
 With the scope and typing premises above, `B1.reached_blocking_call` lifts
 this check to the state reached before the call. In the shared-leaf example

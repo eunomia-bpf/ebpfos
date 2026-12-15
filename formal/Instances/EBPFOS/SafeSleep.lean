@@ -529,6 +529,128 @@ theorem call_allowed (ok : checkCalls p b = true) {n : Node} {target resume}
   have site := List.all_eq_true.mp ok n member
   simpa [verified, call, blocking_iff.mpr path] using site
 
+namespace Compatibility
+
+/-- Vary only the resident contracts. Both graphs use the same resolved
+indices for resident functions. The other admission checks are separate. -/
+abbrev Table := Nat → Option Contract
+
+def run (p : Program) (b : Boundary) (rows : Table) : Bool :=
+  checkCalls p {b with resident := rows}
+
+private def blocker : Contract := ⟨false, false, false, false, true⟩
+
+/-- A trial marks either no resident or just one. No permission or ABI
+fact is inferred from this synthetic contract. -/
+def trial (id : Option Nat) : Table := fun i =>
+  if id = some i then some blocker else none
+
+private def trials (p : Program) : List (Option Nat) :=
+  none :: (Incremental.edges p).map (fun e => some e.2)
+
+private theorem tested {n : Node} {t j} (mem : n ∈ p.nodes) (act : n.action = .call t j) :
+    some t ∈ trials p :=
+  List.mem_cons_of_mem _ (List.mem_map.mpr
+    ⟨(n.owner, t), Incremental.edge_iff.mpr ⟨n, mem, rfl, j, act⟩, rfl⟩)
+
+private def Included (small rows : Table) : Prop :=
+  ∀ i c, small i = some c → c.blocking = true → ∃ d, rows i = some d ∧ d.blocking = true
+
+private theorem empty (rows : Table) : Included (trial none) rows := by
+  intro i c hit
+  simp [trial] at hit
+
+variable {rows small : Table}
+
+private theorem lift_path (inc : Included small rows) {i}
+    (path : Blocks p {b with resident := small} i) :
+    Blocks p {b with resident := rows} i := by
+  induction path with
+  | @resident i c outside hit blocks =>
+    obtain ⟨d, found, yes⟩ := inc i c hit blocks
+    exact .resident outside found yes
+  | sleep mem op => exact .sleep mem op
+  | mutex mem op kind => exact .mutex mem op kind
+  | caller mem act _ ih => exact .caller mem act ih
+
+/-- Follow one finite blocking path. An intrinsic operation needs no
+resident assumptions. Otherwise its terminal call supplies the sole mark. -/
+private theorem shrink {i} (path : Blocks p {b with resident := rows} i)
+    (hit : some i ∈ trials p) :
+    ∃ id ∈ trials p, Included (trial id) rows ∧ Blocks p {b with resident := trial id} i := by
+  induction path with
+  | @resident i c outside found blocks =>
+    refine ⟨some i, hit, ?_, .resident (c := blocker) outside (by simp [trial]) rfl⟩
+    intro j d entry _
+    by_cases eq : i = j
+    · subst j
+      exact ⟨c, found, blocks⟩
+    · simp [trial, eq] at entry
+  | sleep mem op => exact ⟨none, by simp [trials], empty _, .sleep mem op⟩
+  | mutex mem op kind => exact ⟨none, by simp [trials], empty _, .mutex mem op kind⟩
+  | caller mem act _ ih =>
+    obtain ⟨id, testedId, inc, leaf⟩ := ih (tested mem act)
+    exact ⟨id, testedId, inc, .caller mem act leaf⟩
+
+private theorem run_iff : run p b rows = true ↔
+    ∀ n ∈ p.nodes, b.member n.owner = some .verified →
+      ∀ t j, n.action = .call t j → Blocks p {b with resident := rows} t →
+        sleepAllowed p.resources n.before = true := by
+  constructor
+  · exact fun ok _ mem tier _ _ act path => call_allowed ok mem tier act path
+  intro safe
+  unfold run checkCalls checkSites
+  apply List.all_eq_true.mpr
+  intro n mem
+  split
+  · next t j tier act =>
+      cases block : blocking p {b with resident := rows} t with
+      | false => rfl
+      | true => exact safe n mem tier t j act (blocking_iff.mp block)
+  · rfl
+
+private theorem restrict (inc : Included small rows) (ok : run p b rows = true) :
+    run p b small = true :=
+  run_iff.mpr fun n mem tier t j act path =>
+    run_iff.mp ok n mem tier t j act (lift_path inc path)
+
+/-- Return a distinguishing table, if any. Only the new graph supplies
+targets because we shrink a path rejected by the new check. -/
+def counterexample (p : Program) (b : Boundary) (q : Program) (next : Boundary) :
+    Option (Option Nat) :=
+  (trials q).find? fun id => run p b (trial id) && !run q next (trial id)
+
+variable {q : Program} {next : Boundary}
+
+theorem witness {id} (found : counterexample p b q next = some id) :
+    run p b (trial id) = true ∧ run q next (trial id) = false := by
+  simpa using List.find?_some (show (trials q).find?
+    (fun i => run p b (trial i) && !run q next (trial i)) = some id from found)
+
+/-- Passing the finite trials is necessary and sufficient for preserving
+B1 call admission across all common resident tables, even with cycles. -/
+theorem counterexample_eq_none : counterexample p b q next = none ↔
+    ∀ table, run p b table = true → run q next table = true := by
+  constructor
+  · intro pass table ok
+    unfold counterexample at pass
+    apply run_iff.mpr
+    intro n mem tier t j act path
+    obtain ⟨id, testedId, inc, why⟩ := shrink path (tested mem act)
+    have trialOK : run q next (trial id) = true := by
+      have h := List.find?_eq_none.mp pass id testedId
+      simpa [restrict inc ok] using h
+    exact run_iff.mp trialOK n mem tier t j act why
+  · intro preserves
+    cases found : counterexample p b q next with
+    | none => rfl
+    | some id =>
+      obtain ⟨old, bad⟩ := witness found
+      have good := preserves _ old
+      simp [bad] at good
+
+end Compatibility
+
 /-- At any execution depth the current state permits sleep before entering
 a transitive blocker, even if all local maySleep bits are false. -/
 theorem reached_blocking_call {m u : Machine}
@@ -884,6 +1006,18 @@ private def explicitSleep (late : Bool) : Program :=
 example : check (explicitSleep true) = true ∧
     checkCalls (explicitSleep true) boundary = false ∧
     checkCalls (explicitSleep false) boundary = true := by decide
+
+/- Delaying the release exposes target 4. Inserting an explicit sleep
+instead fails even with an empty table. Moving the release earlier is
+safe for all resident assignments. -/
+example : Compatibility.counterexample (shared false) boundary (shared true) boundary =
+    some (some 4) := by decide
+
+example : Compatibility.counterexample (shared true) boundary (explicitSleep true) boundary =
+    some none := by decide
+
+example : Compatibility.counterexample (shared true) boundary (shared false) boundary =
+    none := by decide
 
 /- The wrapper enables interrupts before acquiring the lock. Both bodies
 pass the context check. Only the mutex blocks at the caller's boundary. -/
