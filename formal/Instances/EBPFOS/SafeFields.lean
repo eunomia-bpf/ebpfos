@@ -585,24 +585,37 @@ structure Protected (layout : Nat → Option Record) (policy : List (String × S
 
 variable {root : Buffer} {off : Nat}
 
+/-- Any certified word store is either separate from the observed
+word or addresses exactly that word with a grant on the observed type. -/
+private theorem classify_store (fits : off + 4 ≤ root.capacity)
+    (align : (root.base.toNat + off) % 4 = 0)
+    (alias : Compatible root a) (meets : Meets a count d)
+    (inside : offset + 4 ≤ d.minimum) (aligned : (a.base.toNat + offset) % 4 = 0)
+    (ok : allows layout policy requests owner a d offset = true) :
+    ByteEffects.Disjoint (a.base.toNat + offset) (root.base.toNat + off) ∨
+      (a.base.toNat + offset = root.base.toNat + off ∧
+        ∃ id, root.writeType = some id ∧ Selected layout policy id off) := by
+  obtain ⟨_, _, low, high, _⟩ := meets
+  unfold ByteEffects.Disjoint
+  rcases alias with before | after | ⟨base, ty⟩
+  · left; omega
+  · left; omega
+  · rw [base] at aligned ⊢
+    by_cases same : offset = off
+    · subst offset
+      obtain ⟨_, id, typed, selected, _⟩ := allows_iff.mp ok
+      exact .inr ⟨rfl, id, ty.symm.trans typed, selected⟩
+    · left; omega
+
 theorem denied_disjoint (guard : Protected layout policy root off)
     (alias : Compatible root a) (meets : Meets a count d)
     (inside : offset + 4 ≤ d.minimum) (aligned : (a.base.toNat + offset) % 4 = 0)
     (ok : allows layout policy requests owner a d offset = true) :
     ByteEffects.Disjoint (a.base.toNat + offset) (root.base.toNat + off) := by
-  obtain ⟨_, _, low, high, _⟩ := meets
-  have fits := guard.inside
-  unfold ByteEffects.Disjoint
-  rcases alias with before | after | ⟨base, ty⟩
-  · left; omega
-  · right; omega
-  · obtain ⟨_, id, typed, selected, _⟩ := allows_iff.mp ok
-    have ne : offset ≠ off := by
-      rintro rfl
-      exact guard.denied id (ty.symm.trans typed) selected
-    rw [base] at aligned ⊢
-    have other := guard.aligned
-    omega
+  rcases classify_store guard.inside guard.aligned alias meets inside aligned ok with
+    separate | ⟨_, id, typed, selected⟩
+  · exact separate
+  · exact False.elim (guard.denied id typed selected)
 
 /-- Project certified writer instructions onto shared memory. Each
 instruction can have its own span, count, owner, requests and code.
@@ -670,6 +683,47 @@ theorem byte_history {before after trace}
         · exact .inr ⟨(a.base.toNat + offset, FieldWriter.data s.value) :: pre,
             post, id, off, v, i, by rw [split]; rfl, rest⟩
 
+/-- Retain every store to this address in execution order, including
+repeated values. Other words and silent exits contribute nothing. -/
+def writesAt (addr : Nat) (trace : List FieldWriter.Event) : List Bytes.Word :=
+  trace.filterMap fun e => if e.1 = addr then some e.2 else none
+
+/-- Alignment excludes partial overlaps. A whole word therefore has
+one last writer, and projecting away other fields preserves its value. -/
+theorem word_history (fits : off + 4 ≤ root.capacity)
+    (align : (root.base.toNat + off) % 4 = 0) {before after trace}
+    (run : Replacement.Execution (WriteStep layout policy root) before trace after) :
+    let addr := root.base.toNat + off
+    let values := writesAt addr trace
+    Bytes.read after addr = values.getLast?.getD (Bytes.read before addr) ∧
+      (values ≠ [] → ∃ id, root.writeType = some id ∧ Selected layout policy id off) := by
+  dsimp only
+  induction run with
+  | nil => exact ⟨rfl, fun h => False.elim (h rfl)⟩
+  | @cons before mid after event tail first _ ih =>
+    cases first with
+    | @instruction a count d offset requests owner program s u event alias meets inside
+        aligned ok cert valid arg actual =>
+      have shape := classify_store fits align alias meets inside aligned ok
+      obtain ⟨_, extent, low, high, _⟩ := meets
+      have bound : s.argument.toNat + count ≤ 2^64 := by rw [arg]; omega
+      rcases FieldWriter.instruction_effect cert valid count bound (by omega) actual with
+        ⟨rfl, same⟩ | ⟨rfl, stored⟩
+      · rw [same] at ih
+        exact ih
+      · rw [stored, arg] at ih
+        rw [arg]
+        rcases shape with separate | ⟨same, grant⟩
+        · have miss : a.base.toNat + offset ≠ root.base.toNat + off := by
+            unfold ByteEffects.Disjoint at separate
+            omega
+          rw [ByteEffects.disjoint_read _ _ _ _ separate] at ih
+          simpa [writesAt, miss] using ih
+        · rw [same, Bytes.write_read] at ih
+          rw [same]
+          refine ⟨ih.1.trans ?_, fun _ => grant⟩
+          simp [writesAt, List.getLast?_cons]
+
 /-- Preserve the full store trace, including stores of an unchanged
 value. Silent exits do not contribute a write. -/
 theorem protected_trace (guard : Protected layout policy root off)
@@ -699,6 +753,40 @@ theorem protected_read (guard : Protected layout policy root off)
     Bytes.read after (root.base.toNat + off) = Bytes.read before (root.base.toNat + off) :=
   ByteEffects.protected_history (protected_trace guard run)
 
+/-- An ungranted word sees no stores at all, even if the original
+value could have been restored before the reader ran. -/
+theorem protected_quiet (guard : Protected layout policy root off)
+    {before after trace}
+    (run : Replacement.Execution (WriteStep layout policy root) before trace after) :
+    writesAt (root.base.toNat + off) trace = [] := by
+  have grant := (word_history guard.inside guard.aligned run).2
+  cases values : writesAt (root.base.toNat + off) trace with
+  | nil => rfl
+  | cons =>
+    obtain ⟨id, typed, selected⟩ := grant (by rw [values]; simp)
+    exact False.elim (guard.denied id typed selected)
+
+/-- A certified reader observes the last stored word, or the original
+word when all the stores were elsewhere. The borrow is independent of
+the policy that authorized these writes. -/
+theorem word_load (fits : off + 4 ≤ root.capacity)
+    {before after trace}
+    (run : Replacement.Execution (WriteStep layout policy root) before trace after)
+    {program} (cert : FieldReader.Certificate program off)
+    {readable : Nat → Prop} (borrow : FieldReader.Borrow readable root.base count off)
+    (result : FieldReader.Word) :
+    let addr := root.base.toNat + off
+    let value := ((writesAt addr trace).getLast?.getD (Bytes.read before addr)).toNat
+    Replacement.Execution (FieldReader.Step program) ⟨0, result, root.base, after, false⟩ [value]
+      ⟨2, BitVec.ofNat 64 value, root.base, after, true⟩ ∧
+    ∀ i, i < 4 → readable ((root.base + BitVec.ofNat 64 off).toNat + i) := by
+  have final := congrArg BitVec.toNat (word_history fits borrow.aligned run).1
+  rw [Bytes.read_toNat] at final
+  have executed := FieldReader.field_execution cert after root.base result count
+    borrow.extent borrow.field
+  rw [final] at executed
+  exact ⟨executed, FieldReader.access_readable borrow⟩
+
 /-- A certified reader invoked after those writes returns the original
 word. The reader still needs its own extent and live read permission. -/
 theorem protected_load (guard : Protected layout policy root off)
@@ -711,12 +799,9 @@ theorem protected_load (guard : Protected layout policy root off)
     Replacement.Execution (FieldReader.Step program) ⟨0, result, root.base, after, false⟩ [value]
       ⟨2, BitVec.ofNat 64 value, root.base, after, true⟩ ∧
     ∀ i, i < 4 → readable ((root.base + BitVec.ofNat 64 off).toNat + i) := by
-  have same := congrArg BitVec.toNat (protected_read guard run)
-  simp only [Bytes.read_toNat] at same
-  have executed := FieldReader.field_execution cert after root.base result count
-    borrow.extent borrow.field
-  rw [same] at executed
-  exact ⟨executed, FieldReader.access_readable borrow⟩
+  have executed := word_load guard.inside run cert borrow result
+  simpa only [protected_quiet guard run, List.getLast?_nil, Option.getD_none,
+    Bytes.read_toNat] using executed
 
 end Resident
 

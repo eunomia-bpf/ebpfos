@@ -521,6 +521,16 @@ and argument spans may vary while the layout and policy stay fixed.
 and recovers the original word. Every memory change must come from such
 a writer. Unrestricted environment writes are outside this guarantee.
 
+For an aligned word inside the object, `Resident.writesAt` keeps the
+values stored at its address in execution order. Alignment rules out
+partial overlaps. If two writes to the word surround a write to its
+neighbor, `word_history` retains both values for the first word even
+when they are equal. `word_load` shows that a certified reader with a
+live borrow returns the last of those values, or the initial word if
+the list is empty. For a word without a grant, `protected_quiet` proves
+the list is empty even when the final bytes alone could not distinguish
+a write followed by restoration.
+
 For an individual byte, `Resident.byte_history` identifies the last
 covering store in the trace, its granted field and the byte of the
 stored value that remains in memory. If no store covers that address,
