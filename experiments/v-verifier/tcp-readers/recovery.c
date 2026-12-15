@@ -30,6 +30,8 @@ static void snapshot(struct bpf_object *obj, const char *phase, __u32 policy)
 		struct bpf_prog_info info = {};
 		__u32 len = sizeof(info);
 
+		if (!bpf_program__autoload(prog))
+			continue;
 		check(bpf_prog_get_info_by_fd(bpf_program__fd(prog), &info, &len));
 		if (info.safety_policy != policy || info.tier != BPF_PROG_TIER_VERIFIED ||
 		    !info.verified_insns || !info.jited_prog_len)
@@ -114,15 +116,23 @@ int main(int argc, char **argv)
 	if (!control && !negative && strcmp(argv[1], "livepatch"))
 		return 2;
 	__u32 policy = control || negative ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
-	struct bpf_object *obj = bpf_object__open_file(control ? "/recovery.o" : "/reno.o", NULL);
+	struct bpf_object *obj = bpf_object__open_file("/reno.o", NULL);
 	struct bpf_program *prog;
 	struct bpf_link *link;
+	struct bpf_map *table, *unused;
 	int stats;
 
 	alarm(20);
 	setbuf(stdout, NULL);
 	if (!obj)
 		err(1, "open");
+	table = bpf_object__find_map_by_name(obj, control ? "control_ops" : "reader_ops");
+	unused = bpf_object__find_map_by_name(obj, control ? "reader_ops" : "control_ops");
+	prog = bpf_object__find_program_by_name(obj, control ? "grow_window" : "hold_window");
+	if (!table || !unused || !prog)
+		errx(1, "missing Reno table or callback");
+	check(bpf_map__set_autocreate(unused, false));
+	check(bpf_program__set_autoload(prog, false));
 	bpf_object__for_each_program(prog, obj) {
 		check(bpf_program__set_flags(prog, bpf_program__flags(prog) | BPF_F_EBPFOS_COMPONENT));
 		check(bpf_program__set_safety_policy(prog, policy));
@@ -136,7 +146,7 @@ int main(int argc, char **argv)
 		return rc == -EINVAL ? 0 : 1;
 	}
 	check(rc);
-	link = bpf_map__attach_struct_ops(bpf_object__find_map_by_name(obj, "reader_ops"));
+	link = bpf_map__attach_struct_ops(table);
 	if (!link)
 		err(1, "attach");
 	stats = bpf_enable_stats(BPF_STATS_RUN_TIME);
