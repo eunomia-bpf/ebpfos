@@ -82,7 +82,34 @@ def check_readers(request, tmp_path, group, cases, policies):
 export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/notes > /output/kernel.notes
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
-""" + ordinary_entries(tmp_path, files, entries, policies)
+"""
+    exercise = {}
+    if group == 'ext4':
+        disk = tmp_path/'nojournal.img'
+        subprocess.run(['mkfs.ext4', '-q', '-O', '^has_journal', '-F', disk, '16M'], check=True)
+        files[disk.name] = disk
+        exercise = dict(ext4_buffer_uptodate='mount_test buffer', ext4_has_journal_option='mount_test journal')
+        # Sample the native bodies past the entry patch. Each unchanged reader
+        # is a positive control for the other on the same cold mount.
+        launch += """
+/bin/busybox mount -t tracefs tracefs /trace
+echo 'p:buffer_native ext4_buffer_uptodate+7' > /trace/kprobe_events
+echo 'p:journal_native ext4_has_journal_option+10' >> /trace/kprobe_events
+echo 1 > /trace/events/kprobes/enable
+/bin/busybox mkdir /lower
+mount_test() {
+    /bin/busybox losetup /dev/loop0 /nojournal.img
+    echo > /trace/trace
+    /bin/busybox mount -t ext4 -o ro /dev/loop0 /lower
+    /bin/busybox cat /trace/trace > /output/$1.trace
+    /bin/busybox umount /lower
+    /bin/busybox losetup -d /dev/loop0
+}
+mount_test before
+"""
+    launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
+    if exercise:
+        launch += 'mount_test after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
           memory_mib=1024, retire_staging=True)
     raw = output / group
@@ -93,3 +120,8 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
     check_publications(raw, cases, policies)
+    if exercise:
+        readers = {'buffer', 'journal'}
+        for phase in ('before', 'buffer', 'journal', 'after'):
+            trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
+            assert {r for r in readers if f'{r}_native:' in trace} == readers - {phase}, trace
