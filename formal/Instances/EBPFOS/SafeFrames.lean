@@ -417,6 +417,543 @@ def tokenChange (p : Program) (token pc : Nat) : Option Bool :=
   | some (.primitive (.release t) _) => if t = token then some false else none
   | _ => none
 
+/-- A translation of instruction indices and function indices between
+snapshots. Resource indices and the native effect relation stay fixed. -/
+structure Relocation where
+  pc : Nat → Nat
+  fn : Nat → Nat
+
+namespace Relocation
+
+variable {q : Program} {r : Relocation} {pcs : List Nat}
+
+def machine (r : Relocation) (s : Machine) : Machine :=
+  ⟨r.pc s.pc, s.state, s.stack.map fun f => ⟨r.fn f.callee, r.pc f.resume⟩⟩
+
+def action (r : Relocation) : Action → Action
+  | .primitive op next => .primitive op (r.pc next)
+  | .branch next => .branch (next.map r.pc)
+  | .call id resume => .call (r.fn id) (r.pc resume)
+  | .ret => .ret
+
+deriving instance DecidableEq for ContextTyping.Action, ContextTyping.Function
+
+/-- A native step may depend on the entire function record. Remap
+only local entry points, leaving native records unchanged. -/
+def checkTarget (r : Relocation) (p q : Program) : Action → Bool
+  | .call id _ => (p.functions[id]?).any fun f =>
+    decide (q.functions[r.fn id]? = some (if f.external then f else {f with entry := r.pc f.entry}))
+  | _ => true
+
+def checkAt (r : Relocation) (p q : Program) (i : Nat) : Bool :=
+  (p.nodes[i]?).any fun n => (q.nodes[r.pc i]?).any fun t =>
+    decide (t.owner = r.fn n.owner) && decide (t.action = r.action n.action) &&
+      r.checkTarget p q n.action
+
+/-- Compare the sources of executed steps. The paused instruction
+need not match unless the execution visited it earlier. -/
+def checkTrace (r : Relocation) (p q : Program) (pcs : List Nat) : Bool :=
+  decide (p.resources = q.resources) && pcs.all (r.checkAt p q)
+
+private theorem instruction {i : Nat} {n : Node} (ok : r.checkAt p q i = true)
+    (found : p.nodes[i]? = some n) :
+    ∃ t, q.nodes[r.pc i]? = some t ∧ t.owner = r.fn n.owner ∧
+      t.action = r.action n.action ∧ r.checkTarget p q n.action = true := by
+  cases h : q.nodes[r.pc i]? with
+  | none => simp [checkAt, found, h] at ok
+  | some t =>
+    refine ⟨t, rfl, ?_⟩
+    simpa [checkAt, found, h, and_assoc] using ok
+
+private theorem move_step (ok : r.checkAt p q m.pc = true)
+    (step : ContextTyping.Step p native m u) :
+    ContextTyping.Step q native (r.machine m) (r.machine u) := by
+  cases step with
+  | primitive found act =>
+    obtain ⟨_, atPC, _, same, _⟩ := instruction ok found
+    rw [act] at same
+    exact .primitive atPC same
+  | branch found act chosen =>
+    obtain ⟨_, atPC, _, same, _⟩ := instruction ok found
+    rw [act] at same
+    exact .branch atPC same (List.mem_map.mpr ⟨_, chosen, rfl⟩)
+  | call found act lookup localFn =>
+    obtain ⟨_, atPC, _, same, target⟩ := instruction ok found
+    rw [act] at same
+    simp only [act, checkTarget, lookup, Option.any_some, localFn, Bool.false_eq_true,
+      if_false, decide_eq_true_eq] at target
+    exact .call atPC same target rfl
+  | nativeCall found act lookup ext effect =>
+    obtain ⟨_, atPC, _, same, target⟩ := instruction ok found
+    rw [act] at same
+    simp only [act, checkTarget, lookup, Option.any_some, ext, if_true, decide_eq_true_eq] at target
+    exact .nativeCall atPC same target ext effect
+  | ret found act owner =>
+    obtain ⟨_, atPC, sameOwner, same, _⟩ := instruction ok found
+    rw [act] at same
+    rw [owner] at sameOwner
+    exact .ret atPC same sameOwner
+
+/-- A witness from the old execution gives a path in the new snapshot
+with the same token history and the translated stack, even across returns. -/
+theorem replay (ok : r.checkTrace p q pcs = true)
+    (path : Follows (ContextTyping.Step p native) m pcs u) :
+    Follows (ContextTyping.Step q native) (r.machine m) (pcs.map r.pc) (r.machine u) ∧
+    ∀ token, (pcs.map r.pc).filterMap (tokenChange q token) = pcs.filterMap (tokenChange p token) := by
+  obtain ⟨_, all⟩ := Bool.and_eq_true_iff.mp ok
+  clear ok
+  induction pcs generalizing m with
+  | nil =>
+    have eq : m = u := path
+    subst m
+    exact ⟨rfl, fun _ => rfl⟩
+  | cons i rest ih =>
+    obtain ⟨rfl, t, step, tail⟩ := path
+    rw [List.all_cons] at all
+    obtain ⟨here, later⟩ := Bool.and_eq_true_iff.mp all
+    obtain ⟨moved, events⟩ := ih tail later
+    refine ⟨⟨rfl, _, move_step here step, moved⟩, fun token => ?_⟩
+    have change : tokenChange q token (r.pc m.pc) = tokenChange p token m.pc := by
+      cases found : p.nodes[m.pc]? with
+      | none => simp [checkAt, found] at here
+      | some n =>
+        obtain ⟨_, atPC, _, same, _⟩ := instruction here found
+        have src : (p.nodes[m.pc]?).map Node.action = some n.action := by rw [found]; rfl
+        have dst : (q.nodes[r.pc m.pc]?).map Node.action = some (r.action n.action) := by
+          rw [atPC, ← same]; rfl
+        unfold tokenChange
+        rw [src, dst]
+        cases n.action with
+        | primitive op _ => cases op <;> rfl
+        | _ => rfl
+    simp only [List.map_cons, List.filterMap_cons, change, events]
+
+open Publication
+
+/-- Starting from an accepted translated state, replay constructs an
+accepted pause and preserves the depth of each resource kind. -/
+theorem replay_resume {id : Nat} (checked : check q = true) (safe : Admitted q b)
+    (initial : checkResume q b id (r.machine m) = true) (sound : NativeSound native)
+    (ok : r.checkTrace p q pcs = true) (path : Follows (ContextTyping.Step p native) m pcs u) :
+    checkResume q b id (r.machine u) = true ∧
+    ∀ k, depth q (r.machine u).state k = depth p u.state k := by
+  have layout := of_decide_eq_true (Bool.and_eq_true_iff.mp ok).1
+  refine ⟨resume_preserved checked safe initial sound
+    (follows_iff.mpr ⟨_, (replay ok path).1⟩), fun k => ?_⟩
+  simp only [depth, machine, layout]
+
+/-- Resolve both indices in one snapshot. A slot can move to a
+different function, or its function can change entry in place. -/
+def binding (p : Program) (resolve : Nat → Option Nat) (slot : Nat) : Option (Nat × Nat) := do
+  let id ← resolve slot
+  let f ← p.functions[id]?
+  return (id, f.entry)
+
+/-- Compare the same required slot even when the trace is empty.
+Checking only visited instructions would miss a redirected entry. -/
+def checkBinding (r : Relocation) (p q : Program) (old next : Nat → Option Nat)
+    (slot : Nat) : Bool :=
+  (binding p old slot).any fun (id, entry) =>
+    decide (binding q next slot = some (r.fn id, r.pc entry))
+
+/-- The path starts at the resolved entry with the slot's input
+resources and an empty stack. -/
+def RootTrace (p : Program) (resolve : Nat → Option Nat) (root : Publication.Root)
+    (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+    (pcs : List Nat) (u : Machine) : Prop :=
+  ∃ id entry, binding p resolve root.slot = some (id, entry) ∧
+    Follows (ContextTyping.Step p native) ⟨entry, root.before, []⟩ pcs u
+
+/-- Replay from a required slot supplies both a path from its new
+entry and the premise of published_resume. The path can serve as the
+input to a later publication without assuming a new execution. -/
+theorem published_replay {next : Boundary} {old resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Publication.Root} {root : Publication.Root}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q next = [])
+    (roots : checkRoots q next.member resolve resources required = true)
+    (needed : root ∈ required) (sound : NativeSound native)
+    (bound : r.checkBinding p q old resolve root.slot = true)
+    (ok : r.checkTrace p q pcs = true) (path : RootTrace p old root native pcs u) :
+    RootTrace q resolve root native (pcs.map r.pc) (r.machine u) ∧
+    (resolve root.slot).any (fun id => checkResume q next id (r.machine u)) = true := by
+  obtain ⟨id, entry, src, run⟩ := path
+  obtain ⟨_, target, f, slot, lookup, _, _, _, _, _, initial⟩ :=
+    root_start checked roots needed
+  have dst : binding q resolve root.slot = some (target, f.entry) := by
+    simp [binding, slot, lookup]
+  simp only [checkBinding, src, Option.any_some, dst, decide_eq_true_eq,
+    Option.some.injEq, Prod.mk.injEq] at bound
+  obtain ⟨rfl, atEntry⟩ := bound
+  rw [atEntry] at initial
+  have moved := (replay ok run).1
+  refine ⟨⟨r.fn id, r.pc entry, by rw [dst, atEntry], moved⟩, ?_⟩
+  rw [slot, Option.any_some]
+  exact resume_preserved checked (recheck_admits checked clean updated) initial sound
+    (follows_iff.mpr ⟨_, moved⟩)
+
+/-- A finite set of old instruction indices can cover all pauses from
+one entry. A call reserves its continuation even before the callee runs.
+Only a local target needs a body in this set. -/
+def closedAt (p : Program) (region : List Nat) (i : Nat) : Bool :=
+  (p.nodes[i]?).any fun n =>
+    match n.action with
+    | .primitive _ next => decide (next ∈ region)
+    | .branch next => next.all fun pc => decide (pc ∈ region)
+    | .call id resume =>
+      decide (resume ∈ region) && (p.functions[id]?).any fun f =>
+        f.external || decide (f.entry ∈ region)
+    | .ret => true
+
+def checkRegion (r : Relocation) (p q : Program) (entry : Nat) (region : List Nat) : Bool :=
+  decide (entry ∈ region) && region.all (closedAt p region) && r.checkTrace p q region
+
+/-- A return obtains its destination from the saved frame, so closing
+the region requires tracking the whole stack as well as the current pc. -/
+def Covered (region : List Nat) (s : Machine) : Prop :=
+  s.pc ∈ region ∧ ∀ frame ∈ s.stack, frame.resume ∈ region
+
+variable {region : List Nat} {entry : Nat}
+
+private theorem covered_step (closed : region.all (closedAt p region) = true)
+    (here : Covered region m) (step : ContextTyping.Step p native m u) :
+    Covered region u := by
+  have atPC := List.all_eq_true.mp closed m.pc here.1
+  cases step with
+  | primitive found act =>
+    exact ⟨by simpa [closedAt, found, act] using atPC, here.2⟩
+  | branch found act chosen =>
+    simp [closedAt, found, act, List.all_eq_true] at atPC
+    exact ⟨atPC _ chosen, here.2⟩
+  | call found act lookup localFn =>
+    simp [closedAt, found, act, lookup, localFn] at atPC
+    refine ⟨atPC.2, ?_⟩
+    intro frame member
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact atPC.1
+    · exact here.2 frame tail
+  | nativeCall found act lookup ext _ =>
+    exact ⟨by simpa [closedAt, found, act, lookup, ext] using atPC, here.2⟩
+  | ret _ _ _ =>
+    exact ⟨here.2 _ (List.mem_cons_self ..),
+      fun frame member => here.2 frame (List.mem_cons_of_mem _ member)⟩
+
+/-- The finite check covers every finite execution from the entry,
+including repeated visits, nested calls and early pauses. -/
+theorem region_covers {s : ContextTyping.State}
+    (ok : r.checkRegion p q entry region = true)
+    (path : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u) :
+    r.checkTrace p q pcs = true ∧ Covered region u := by
+  simp only [checkRegion, checkTrace, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨start, closed⟩, layout, matchesAll⟩ := ok
+  have walk {m : Machine} {trace : List Nat} (here : Covered region m)
+      (run : Follows (ContextTyping.Step p native) m trace u) :
+      trace.all (r.checkAt p q) = true ∧ Covered region u := by
+    induction trace generalizing m with
+    | nil =>
+      have eq : m = u := run
+      exact ⟨rfl, eq ▸ here⟩
+    | cons i tail ih =>
+      obtain ⟨rfl, t, step, rest⟩ := run
+      obtain ⟨later, final⟩ := ih (covered_step closed here step) rest
+      exact ⟨Bool.and_eq_true_iff.mpr ⟨List.all_eq_true.mp matchesAll _ here.1, later⟩, final⟩
+  obtain ⟨all, final⟩ := walk ⟨start, by simp⟩ path
+  exact ⟨Bool.and_eq_true_iff.mpr ⟨decide_eq_true layout, all⟩, final⟩
+
+/-- Publication can use a closed region instead of an execution log.
+The old pause must actually be reachable from the resolved slot. The
+sequence witnessing reachability is needed only in the proof. -/
+theorem published_region {next : Boundary} {old resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Publication.Root} {root : Publication.Root}
+    {id : Nat}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q next = [])
+    (roots : checkRoots q next.member resolve resources required = true)
+    (needed : root ∈ required) (sound : NativeSound native)
+    (bound : r.checkBinding p q old resolve root.slot = true)
+    (slot : binding p old root.slot = some (id, entry))
+    (ok : r.checkRegion p q entry region = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨entry, root.before, []⟩ u) :
+    (∃ trace, RootTrace q resolve root native trace (r.machine u)) ∧
+    (resolve root.slot).any (fun target => checkResume q next target (r.machine u)) = true := by
+  obtain ⟨pcs, path⟩ := follows_iff.mp run
+  obtain ⟨moved, resume⟩ := published_replay checked clean updated roots needed sound bound
+    (region_covers ok path).1 ⟨id, entry, slot, path⟩
+  exact ⟨⟨_, moved⟩, resume⟩
+
+/-- A rollback map only needs to invert the indices used by the
+region. Include callees even when they have no local instruction. -/
+def inverseAt (r back : Relocation) (p : Program) (i : Nat) : Bool :=
+  (p.nodes[i]?).any fun n =>
+    decide (back.pc (r.pc i) = i) && decide (back.fn (r.fn n.owner) = n.owner) &&
+      match n.action with
+      | .call target _ => decide (back.fn (r.fn target) = target)
+      | _ => true
+
+variable {back : Relocation}
+
+private theorem inverse_pc (inv : region.all (r.inverseAt back p) = true)
+    {i : Nat} (member : i ∈ region) : back.pc (r.pc i) = i := by
+  have atPC := List.all_eq_true.mp inv i member
+  cases found : p.nodes[i]? with
+  | none => simp [inverseAt, found] at atPC
+  | some n =>
+    simp only [inverseAt, found, Option.any_some, Bool.and_eq_true, decide_eq_true_eq] at atPC
+    exact atPC.1.1
+
+private theorem reverse_at (inv : region.all (r.inverseAt back p) = true)
+    {i : Nat} (member : i ∈ region) (closed : closedAt p region i = true)
+    (ok : r.checkAt p q i = true) :
+    closedAt q (region.map r.pc) (r.pc i) = true ∧ back.checkAt q p (r.pc i) = true := by
+  have here := List.all_eq_true.mp inv i member
+  cases found : p.nodes[i]? with
+  | none => simp [closedAt, found] at closed
+  | some n =>
+    obtain ⟨t, dst, owner, same, target⟩ := instruction ok found
+    simp only [inverseAt, found, Option.any_some, Bool.and_eq_true, decide_eq_true_eq] at here
+    obtain ⟨⟨pc, fn⟩, callee⟩ := here
+    have image : ∀ j ∈ region, r.pc j ∈ region.map r.pc :=
+      fun j hj => List.mem_map.mpr ⟨j, hj, rfl⟩
+    simp only [closedAt, found, Option.any_some] at closed
+    simp only [closedAt, checkAt, dst, pc, found, Option.any_some, owner, fn, same,
+      decide_eq_true_eq, Bool.and_eq_true, true_and]
+    cases act : n.action with
+    | ret => simp [action, checkTarget]
+    | primitive op next =>
+      have step : next ∈ region := by simpa [act] using closed
+      simp [action, checkTarget, image next step, inverse_pc inv step]
+    | branch next =>
+      have subset : ∀ j ∈ next, j ∈ region := by
+        simpa [act, List.all_eq_true] using closed
+      have undo : (next.map r.pc).map back.pc = next := by
+        rw [List.map_map]
+        exact (List.map_congr_left (g := id) fun j hj =>
+          inverse_pc inv (subset j hj)).trans (List.map_id _)
+      have inside : ∀ j ∈ next.map r.pc, j ∈ region.map r.pc := by
+        intro j hj
+        obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hj
+        exact image _ (subset _ hk)
+      simp only [action, checkTarget, undo, List.all_eq_true, decide_eq_true_eq, true_and, and_true]
+      exact inside
+    | call id resume =>
+      have undo : back.fn (r.fn id) = id := by simpa [act] using callee
+      cases lookup : p.functions[id]? with
+      | none => simp [act, checkTarget, lookup] at target
+      | some f =>
+        simp only [act, checkTarget, lookup, Option.any_some, decide_eq_true_eq] at target
+        simp only [act, lookup, Bool.and_eq_true, Option.any_some, decide_eq_true_eq] at closed
+        obtain ⟨saved, dest⟩ := closed
+        cases ext : f.external with
+        | true =>
+          simp [ext] at target
+          simp [action, checkTarget, target, lookup, undo, image _ saved, inverse_pc inv saved, ext]
+        | false =>
+          have entryIn : f.entry ∈ region := by simpa [ext] using dest
+          simp [ext] at target
+          simp [action, checkTarget, target, lookup, undo, image _ saved, inverse_pc inv saved,
+            inverse_pc inv entryIn, ext]
+          exact ⟨⟨_, entryIn, rfl⟩, by rw [← ext]⟩
+
+/-- Closing a region and validating its inverse also covers executions
+that started in the replacement and took a different branch. -/
+theorem reverse_region (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true) :
+    back.checkRegion q p (r.pc entry) (region.map r.pc) = true := by
+  simp only [checkRegion, checkTrace, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at ok ⊢
+  obtain ⟨⟨start, closed⟩, layout, matched⟩ := ok
+  have both : ∀ j ∈ region.map r.pc,
+      closedAt q (region.map r.pc) j = true ∧ back.checkAt q p j = true := by
+    intro j hit
+    obtain ⟨i, member, rfl⟩ := List.mem_map.mp hit
+    exact reverse_at inv member (closed i member) (matched i member)
+  exact ⟨⟨List.mem_map.mpr ⟨entry, start, rfl⟩, fun j h => (both j h).1⟩,
+    layout.symm, fun j h => (both j h).2⟩
+
+private theorem undo_stack (inv : region.all (r.inverseAt back p) = true)
+    (closed : region.all (closedAt p region) = true)
+    (here : Covered region m)
+    (saved : ∀ f ∈ m.stack, back.fn (r.fn f.callee) = f.callee)
+    (path : Follows (ContextTyping.Step p native) m pcs u) :
+    ∀ f ∈ u.stack, back.fn (r.fn f.callee) = f.callee := by
+  induction pcs generalizing m with
+  | nil =>
+    have eq : m = u := path
+    exact eq ▸ saved
+  | cons pc tail ih =>
+    obtain ⟨rfl, t, step, rest⟩ := path
+    apply ih (covered_step closed here step) _ rest
+    have atPC := List.all_eq_true.mp inv _ here.1
+    cases step with
+    | primitive | branch | nativeCall => exact saved
+    | ret => exact fun f mem => saved f (List.mem_cons_of_mem _ mem)
+    | call found act _ _ =>
+      intro f mem
+      rcases List.mem_cons.mp mem with rfl | old
+      · simp only [inverseAt, found, Option.any_some, act, Bool.and_eq_true,
+          decide_eq_true_eq] at atPC
+        exact atPC.2
+      · exact saved f old
+
+/-- A round trip restores the precise pause, including each saved
+callee and return address. The maps need only agree on the region. -/
+theorem undo_pause {s : ContextTyping.State}
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (path : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u) :
+    back.machine (r.machine u) = u := by
+  have initial := (Bool.and_eq_true_iff.mp ok).1
+  obtain ⟨start, closed⟩ := Bool.and_eq_true_iff.mp initial
+  have saved := undo_stack inv closed ⟨of_decide_eq_true start, by simp⟩ (by simp) path
+  obtain ⟨here, stack⟩ := (region_covers ok path).2
+  simp only [machine, inverse_pc inv here, List.map_map]
+  suffices (u.stack.map fun f => (⟨back.fn (r.fn f.callee), back.pc (r.pc f.resume)⟩ : Frame)) =
+      u.stack by
+    simp only [Function.comp_def, this]
+  exact (List.map_congr_left (g := id) fun f mem => by
+    simp only [saved f mem, inverse_pc inv (stack f mem), id_eq]).trans (List.map_id _)
+
+private theorem inverse_image (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true) :
+    (region.map r.pc).all (back.inverseAt r q) = true := by
+  apply List.all_eq_true.mpr
+  intro j hit
+  obtain ⟨i, member, rfl⟩ := List.mem_map.mp hit
+  have here := List.all_eq_true.mp inv i member
+  have matched := List.all_eq_true.mp
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).2).2 i member
+  cases found : p.nodes[i]? with
+  | none => simp [inverseAt, found] at here
+  | some n =>
+    obtain ⟨_, dst, owner, same, _⟩ := instruction matched found
+    simp only [inverseAt, found, Option.any_some, Bool.and_eq_true, decide_eq_true_eq] at here
+    obtain ⟨⟨pc, fn⟩, callee⟩ := here
+    simp only [inverseAt, dst, Option.any_some, owner, same, pc, fn, decide_true, Bool.true_and]
+    cases act : n.action with
+    | call id resume =>
+      have target : back.fn (r.fn id) = id := by simpa [act] using callee
+      simp [action, target]
+    | _ => rfl
+
+private theorem append_path {v : Machine} {more : List Nat}
+    (first : Follows (ContextTyping.Step p native) m pcs u)
+    (last : Follows (ContextTyping.Step p native) u more v) :
+    Follows (ContextTyping.Step p native) m (pcs ++ more) v := by
+  induction pcs generalizing m with
+  | nil =>
+    have same : m = u := first
+    exact same.symm ▸ last
+  | cons i tail ih =>
+    obtain ⟨rfl, next, step, rest⟩ := first
+    exact ⟨rfl, next, step, ih rest⟩
+
+/-- Work performed after publication corresponds to a continuation
+from the exact old pause. The new endpoint is recovered by translating
+that continuation's endpoint, even after more calls or returns. -/
+theorem rollback_after {s : ContextTyping.State} {v : Machine} {more : List Nat}
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (before : Follows (ContextTyping.Step p native) ⟨entry, s, []⟩ pcs u)
+    (after : Follows (ContextTyping.Step q native) (r.machine u) more v) :
+    Follows (ContextTyping.Step p native) u (more.map back.pc) (back.machine v) ∧
+    r.machine (back.machine v) = v ∧
+    ∀ token, (more.map back.pc).filterMap (tokenChange p token) =
+      more.filterMap (tokenChange q token) := by
+  have moved := (replay (region_covers ok before).1 before).1
+  have whole : Follows (ContextTyping.Step q native) ⟨r.pc entry, s, []⟩
+      (pcs.map r.pc ++ more) v := append_path moved after
+  have rev := reverse_region ok inv
+  have all := (region_covers rev whole).1
+  simp only [checkTrace, List.all_append, Bool.and_eq_true] at all
+  have tail : back.checkTrace q p more = true := Bool.and_eq_true_iff.mpr ⟨all.1, all.2.2⟩
+  obtain ⟨run, events⟩ := replay tail after
+  rw [undo_pause ok inv before] at run
+  exact ⟨run, undo_pause rev (inverse_image ok inv) whole, events⟩
+
+/-- Rollback still checks policy and root contracts in the restored
+snapshot. The forward binding and inverse checks provide the reverse
+entry and replay conditions for any pause reached in the replacement. -/
+theorem published_rollback {next : Boundary} {old resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Publication.Root} {root : Publication.Root}
+    {id : Nat}
+    (checked : check p = true) (clean : violations q next = [])
+    (updated : recheck q next p b = [])
+    (roots : checkRoots p b.member old resources required = true)
+    (needed : root ∈ required) (sound : NativeSound native)
+    (bound : r.checkBinding p q old resolve root.slot = true)
+    (slot : binding p old root.slot = some (id, entry))
+    (ok : r.checkRegion p q entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (run : ContextTyping.Execution (ContextTyping.Step q native)
+      ⟨r.pc entry, root.before, []⟩ u) :
+    (∃ trace, RootTrace p old root native trace (back.machine u)) ∧
+    (old root.slot).any (fun target => checkResume p b target (back.machine u)) = true := by
+  have start : entry ∈ region := of_decide_eq_true
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).1).1
+  have dest : binding q resolve root.slot = some (r.fn id, r.pc entry) := by
+    simpa [checkBinding, slot] using bound
+  have rootFn : back.fn (r.fn id) = id := by
+    obtain ⟨_, owner, f, hit, lookup, _⟩ := root_start checked roots needed
+    have same : owner = id ∧ f.entry = entry := by simpa [binding, hit, lookup] using slot
+    obtain ⟨rfl, rfl⟩ := same
+    have requiredEntry := List.all_eq_true.mp (Bool.and_eq_true_iff.mp roots).2 root needed
+    have here := List.all_eq_true.mp inv _ start
+    cases found : p.nodes[f.entry]? with
+    | none => simp [inverseAt, found] at here
+    | some n =>
+      simp only [hit, lookup, found, Option.any_some, Bool.and_eq_true,
+        beq_iff_eq] at requiredEntry
+      have ownsEntry : n.owner = owner := requiredEntry.2.2
+      simp only [inverseAt, found, Option.any_some, Bool.and_eq_true,
+        decide_eq_true_eq, ownsEntry] at here
+      exact here.1.2
+  have reverse : back.checkBinding q p resolve old root.slot = true := by
+    simp [checkBinding, dest, slot, rootFn, inverse_pc inv start]
+  exact published_region checked clean updated roots needed sound reverse dest
+    (reverse_region ok inv) run
+
+/-- Two native targets can have identical records. Their distinct
+indices must still be recovered when the call is mapped back. -/
+example :
+    let s : ContextTyping.State := ⟨.task, true, false, [], []⟩
+    let p : Program := ⟨[], [⟨s, s, 0, false, false⟩, ⟨s, s, 0, true, false⟩,
+      ⟨s, s, 0, true, false⟩], [⟨0, s, .call 1 1⟩, ⟨0, s, .ret⟩]⟩
+    let same : Relocation := ⟨id, id⟩
+    let swap : Relocation := ⟨id, fun i => if i = 1 then 2 else i⟩
+    same.checkRegion p p 0 [0, 1] = true ∧
+    [0, 1].all (same.inverseAt swap p) = false ∧
+    swap.checkRegion p p 0 [0, 1] = false := by decide
+
+/-- A valid slot and matching saved call do not establish reachability.
+Moving the entry to the return leaves the original call in a dead block. -/
+private def entryChange (entry : Nat) : Program :=
+  let s : ContextTyping.State := ⟨.task, true, false, [], []⟩
+  ⟨[], [⟨s, s, entry, false, false⟩, ⟨s, s, 2, false, false⟩],
+    [⟨0, s, .call 1 1⟩, ⟨0, s, .ret⟩, ⟨1, s, .ret⟩]⟩
+
+example :
+    let s : ContextTyping.State := ⟨.task, true, false, [], []⟩
+    let policy : Boundary := ⟨fun _ => some .verified, fun _ => none, fun _ => false⟩
+    let slot := fun _ : Nat => some 0
+    let same : Relocation := ⟨id, id⟩
+    let before := entryChange 0
+    let after := entryChange 1
+    check before = true ∧ check after = true ∧
+    checkRoots after policy.member slot [] [⟨0, s, s⟩] = true ∧
+    checkResume after policy 0 ⟨2, s, [⟨1, 1⟩]⟩ = true ∧
+    same.checkTrace before after [0] = true ∧
+    same.checkBinding before after slot slot 0 = false := by decide
+
+/-- The two executed instructions can match even if the proposed
+region omits the pending return address. -/
+example :
+    let same : Relocation := ⟨id, id⟩
+    let p := entryChange 0
+    same.checkTrace p p [0, 2] = true ∧
+    same.checkRegion p p 0 [0, 2] = false ∧
+    same.checkRegion p p 0 [0, 1, 2] = true := by decide
+
+end Relocation
+
 private theorem token_step (checked : check p = true) (balance : balanced p = true)
     (effects : NativeSound native) (typed : Typed p m)
     {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)

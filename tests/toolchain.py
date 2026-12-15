@@ -6,6 +6,12 @@ from tools import toolchain
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def kernel_build(runtime_tree=None):
+    if runtime_tree is not None:
+        return Path(runtime_tree).resolve() / 'build'
+    return ROOT / '.build/kernel-x86_64'
+
+
 def pahole():
     """Keep the host tests' existing encoder fallback without process state."""
     candidate = Path('/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole')

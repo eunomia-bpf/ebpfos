@@ -1,6 +1,7 @@
 """Check preparation and reporting without booting a guest."""
 import gzip
 import json
+import shutil
 import sys
 
 import pytest
@@ -184,6 +185,36 @@ def test_repeated_comparisons(tmp_path, monkeypatch, capsys):
         with pytest.raises(ValueError, match='configuration'):
             replay(*args)
         assert not capsys.readouterr().out
+
+
+@pytest.mark.parametrize('duplicate', ['old2', 'new2', 'new'])
+def test_paired_summary_copied_export(tmp_path, monkeypatch, capsys, duplicate):
+    # Independent boots can have identical samples, even after moving the runs.
+    roots = [tmp_path/name for name in ('old', 'new', 'old2', 'new2')]
+    args = ['pr_latency']
+    for i, root in enumerate(roots):
+        write_samples(root/'latency', [5])
+        (root/'run.json').write_text(json.dumps(dict(config=dict(rounds=1, warmup=0))))
+        receipt = json.dumps(dict(raw=f'/original/boot-{i}')).encode()
+        (root/'latency-export.json.gz').write_bytes(gzip.compress(receipt))
+        args.extend(('--baseline' if i % 2 == 0 else '--replay', str(root)))
+    monkeypatch.setattr(sys, 'argv', [*args, '--paired-summary'])
+    bench.main()
+    assert '### Paired changes (2 pairs)' in capsys.readouterr().out
+
+    # Copying a run keeps the original export path but changes the file inodes.
+    target = tmp_path/duplicate
+    source = roots[1] if duplicate == 'new2' else roots[0]
+    shutil.copytree(source, target, dirs_exist_ok=True)
+    assert not (target/'latency/times.csv.gz').samefile(source/'latency/times.csv.gz')
+    with pytest.raises(SystemExit) as error:
+        bench.main()
+    captured = capsys.readouterr()
+    assert error.value.code == 2 and not captured.out
+    assert 'distinct guest exports' in captured.err
+    monkeypatch.setattr(sys, 'argv', args)
+    bench.main()
+    assert '### Comparison 2' in capsys.readouterr().out
 
 
 def test_record_build_revisions(tmp_path, monkeypatch, capsys):
