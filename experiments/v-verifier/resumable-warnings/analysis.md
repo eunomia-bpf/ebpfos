@@ -127,57 +127,25 @@ result determines which diagnostics the remaining pairs must match.
 Replaying 3811 preserved all four missing-function results. Replaying
 3897 and 3902 reproduced the same eight outcomes as 3915.
 
-### Reno through the TCP callback table
+Run 5887 repeated the eight direct entry attempts on revision
+`d46de410b0` and kernel `cf2b92bf6c1c`. It reproduced all the diagnostics
+and slot counts of 3915. The original objects contained 4,288, 4,288,
+4,288 and 1,072 native bytes respectively. Run 5900 used the experiment
+files from `aaba198f98` on the same prepared tree and image. The eight
+objects and four request files matched 5887 byte for byte.
 
-The direct function entry and the TCP callback receive different
-pointer contracts. The callback experiment linked the original threshold,
-undo and congestion avoidance bodies, including slow start and additive
-increase, into the three TCP slots. After inlining, the growth slot owned
-the writes to `tcp_sock.snd_cwnd` and `tcp_sock.snd_cwnd_cnt`. The two
-readers requested no writes. The guest checked each program's policy,
-tier, verified instruction count and compiled size at every snapshot.
+### Separate TCP callback comparison
 
-Run 5887 used `d46de410b0` with the [callback experiment](https://github.com/eunomia-bpf/ebpfos/commit/72a78a76416bae65b49bbcd6fa4b72838153e8de)
-and kernel `cf2b92bf6c1c`. Both guests matched the selected image's
-type data and build notes. Both received
-`ebpfos_safe_writes=tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt`.
-The first refused growth because no warning sites were granted.
-The second also received `ebpfos_safe_warn_once` for the four
-`tcp_congestion_ops.cong_avoid` sites 7740, 7738, 7739 and 7737 from this image.
-All three callbacks were verified under `safe`. The object had zero
-`.bpf.native` bytes. Its only call relocations were the four warning
-calls in the growth slot. There was no trusted callee or livepatch retry.
-
-On a clean loopback transfer both native Reno and the verified table
-grew the congestion window from 10 to 40 segments without retransmission.
-Each of three loss trials saw two retransmissions, a window of 10, 1 and
-10 segments before, during and after loss, and a threshold of 5 during
-loss. The original threshold returned after recovery. The [cumulative
-counts](reno.csv) stayed at zero during the native control. Growth ran
-four times on the clean transfer and twice per recovery. Each reader ran
-once per recovery. After detachment all counts stayed fixed and a new
-socket could no longer select the algorithm. No warning fired. These
-runs exercise normal continuation and recovery, not warning delivery.
-
-The same revision and image repeated the eight direct entry attempts
-from run 3915. Run 5887 reproduced those diagnostics. The original
-objects contained 4,288, 4,288, 4,288 and 1,072 native bytes respectively.
-The [direct results](results.csv) are separate from TCP callback execution.
-
-To reproduce on a matching prepared tree, use this branch's site reader
-and packager with the companion's test files. Run from the repository
-root with the compiler binaries already built.
-
-```bash
-d=$(mktemp -d /tmp/reno.XXXXXXXX)
-export TMPDIR="$d" PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1
-w=experiments/v-verifier/resumable-warnings
-p=experiments/v-verifier/tcp-readers
-git archive 72a78a76416bae65b49bbcd6fa4b72838153e8de \
-  "$w"/{granted.py,config.json,run.py} "$p"/{Makefile,recovery.c,reader.bpf.c,config.json} | tar -xf - -C "$d"
-ln -s "$PWD/tools/componentizer/component_link/warning_sites.py" "$d/$w/sites.py"
-.venv/bin/python "$d/$w/granted.py" /workspaces/store/trees/edit-loop-native "$d/reno"
-```
+The [callback counters](reno.csv) are supplementary observations from
+two additional boots in run 5887. [The integration report](https://github.com/eunomia-bpf/ebpfos/pull/145)
+records the separate fixture revision, commands, image checks and grants.
+It checks actual TCP callbacks, whose socket context differs from a
+direct function argument. Each column from attachment to detachment is
+a cumulative invocation count. The clean transfer grew the window from
+10 to 40 segments, matching native Reno. The two readers ran once each
+per loss trial. Growth ran four times on the clean connection and twice
+per loss trial. The counts stayed fixed after detachment. These observations
+do not count toward direct entry admission or establish warning delivery.
 
 ## Limits and conclusion
 
