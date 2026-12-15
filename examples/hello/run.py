@@ -149,8 +149,6 @@ try:
         assert len(listing) == 1 and listing[0]['id'] == publication['id']
         assert listing[0]['scope'] == 'cgroup' and listing[0]['cgroup'] == str(group)
         selected = sample('published')
-        expected = args.edit if args.edit is not None else 63001
-        assert selected['inside'] == expected, f"expected {expected}, got {selected['inside']}"
         assert selected['outside'] == original['outside']
         if server:
             assert all(listing[0][key] == value for key, value in publication.items())
@@ -164,6 +162,9 @@ try:
     restored = sample('rollback')
     assert restored['inside'] == original['inside'] and restored['outside'] == original['outside']
     assert listings(publication) == []
+    # Check restoration even when the edit returned the wrong value.
+    expected = args.edit if args.edit is not None else 63001
+    assert selected['inside'] == expected, f"expected {expected}, got {selected['inside']}"
     summary = dict(cpus=4, observations=observations, publications=publications, rollbacks=rollbacks)
     if args.edit is not None:
         summary.update(policy=publication['policy'], tier=publication['tier'],
