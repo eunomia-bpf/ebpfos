@@ -11,53 +11,11 @@ from pathlib import Path
 import pytest
 from elftools.elf.elffile import ELFFile
 
-from runtime.tests.fixtures.safety_policy import component_files, run_contracts
+from runtime.tests.fixtures.safety_policy import check_publications, ordinary_entries, run_contracts
 from tools.kvm_guest import guest
 
 CASES = json.loads(Path(__file__).with_name('config.json').read_text())
 SECOND = {'set_state': '__u8', 'pkts_acked': 'const struct ack_sample *'}
-
-
-def ordinary_entries(tmp_path, files):
-    """Publish the same bodies as ordinary entries before the TCP slot loads."""
-    files.update(component_files(tmp_path))
-    setup = """/bin/busybox mount -t bpf bpf /sys/fs/bpf
-ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
-"""
-    for name in CASES:
-        catalog = tmp_path / f'{name}.json'
-        catalog.write_text(json.dumps(dict(id=name, members=[name], entry_points=[name])))
-        files[f'{name}/component.json'] = catalog
-        files[f'{name}/version.o'] = files[f'{name}.o'].with_name('bound.tmp.o')
-        for policy in ('safe', 'livepatch'):
-            out = f'/output/{name}-{policy}'
-            setup += f"""rc=0
-ebpfos publish /{name} --policy {policy} --library /libcomponent.so --scope pid --pid $$ > {out}.out 2> {out}.err || rc=$?
-echo "$rc" > {out}.rc
-if [ "$rc" = 0 ]; then ebpfos rollback > {out}.rollback; fi
-/bin/busybox mv /{name}/verifier {out}-logs
-"""
-    return setup + 'ebpfos list > /output/remaining.json\n'
-
-
-def check_publications(raw):
-    def read(name):
-        return gzip.decompress((raw / (name + '.gz')).read_bytes())
-
-    assert json.loads(read('remaining.json')) == []
-    for name, case in CASES.items():
-        for policy in ('safe', 'livepatch'):
-            prefix = f'{name}-{policy}'
-            rc = int(read(prefix + '.rc'))
-            if policy in case:
-                assert rc == 1, (prefix, rc)
-                log, = (raw / (prefix + '-logs')).glob('*/0.gz')
-                assert case[policy] in gzip.decompress(log.read_bytes()).decode(), prefix
-            else:
-                assert rc == 0, (prefix, read(prefix + '.err'))
-                pub = json.loads(read(prefix + '.out'))
-                assert pub['policy'] == policy and pub['entry_tiers'] == {name: 'verified'}
-                assert json.loads(read(prefix + '.rollback'))['rolled_back'] == pub['id']
 
 
 @pytest.mark.guest
@@ -126,11 +84,12 @@ def test_tcp_callbacks(request, tmp_path):
             reason = f'write to non-allowlisted shared field off={off} size={size}'
         cases[name] = ([], reason)
     livepatch = {name: case['livepatch'] for name, case in CASES.items() if 'livepatch' in case}
-    setup = ordinary_entries(tmp_path, objects)
+    entries = {name: obj.with_name('bound.tmp.o') for name, (obj, _) in singles.items()}
+    setup = ordinary_entries(tmp_path, objects, entries)
     profiles = run_contracts(request, tmp_path, 'tcp-readers', objects, cases,
                              sleepable=False, livepatch_refusals=livepatch, setup=setup)
     output = request.config.getoption('--guest-results') / 'tcp-readers'
-    check_publications(output / 'loads')
+    check_publications(output / 'loads', CASES)
     for policy, records in profiles.items():
         for name, (_, log) in records.items():
             slot = CASES[name]['slot']
