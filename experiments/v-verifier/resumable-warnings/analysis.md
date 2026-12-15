@@ -177,3 +177,46 @@ requested ordinal in order. Reading the constant stops at the start
 of the function. This is a check of the emitted fixture layout.
 The positive control establishes publication and rollback only.
 No warning delivery or TCP callback execution was measured.
+
+## TCP recovery with four returning calls
+
+The full Reno table stopped at `grow_window` with an unresolved
+`bpf_ebpfos_warn_once` and zero instructions processed. The active
+table used the two original readers and the single exit in
+`hold_window`. This measures recovery only. The growth callback
+did not run under `safe`.
+
+Runs 3826 (`b5d4170e1a`) and 3827 (`51259b9b11`) used the same
+native image as run 3822. Each used one boot with four virtual CPUs
+and 2048 MiB. The conversion runs before inlining the growth functions
+into the TCP slot. The resulting object contained no native payload.
+Its 65 growth slots included four calls, in the same order as the
+ordinary Reno requests. The complete [counters](recovery.csv) cover
+the clean transfer, three timeouts and detach in each run.
+
+| First timeout in both runs | Threshold calls | Undo calls | Single exits |
+| --- | ---: | ---: | ---: |
+| During loss | 1 | 0 | 5 |
+| After the growth refusal | 1 | 0 | 5 |
+| After recovery | 1 | 1 | 7 |
+
+All three active program IDs and counters stayed unchanged across the
+refusal. The socket recovered its congestion window from 1 to 10
+and its threshold from 5 to 2147483647 in each timeout. The clean
+transfer held the window at 10. Each reader ran three times per boot.
+
+To exercise the returning calls with a fresh output directory, run
+
+```sh
+PYTHONPATH=. python3 experiments/v-verifier/resumable-warnings/run.py --recovery "$tree" "$out"
+```
+
+The [original TCP experiment](../tcp-readers/analysis.md) uses the
+same table and traffic with native warning records. Its command
+stopped at a missing intermediate `object-arguments.bc` in this tree.
+The preparation step saves the result as `load.bc`. Runs 3824
+(`70bc97ed5e`) and 3828 (`51259b9b11`) used those retained inputs.
+Each exercised seven individual slots per policy. The two Reno readers
+loaded under `safe`, and the five CUBIC stores were refused. Six slots
+loaded under `livepatch`. Its clean transfer ran the original growth
+callback four times and increased the window from 10 to 40.
