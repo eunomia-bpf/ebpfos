@@ -10,13 +10,11 @@ import shutil
 import sys
 import tempfile
 
-from tests.toolchain import ROOT, build
+from tests.toolchain import ROOT, build, kernel_build
 
 
 def artifact(specification, work):
     source = specification['source']
-    if source.startswith('path:'):
-        return Path(source[5:])
     options = dict(plugin=specification.get('plugin', False))
     for name in ('companions','defines'):
         if name in specification:options[name]=tuple(specification[name])
@@ -40,7 +38,7 @@ def case_directory():
         shutil.rmtree(work)
 
 
-def configured(path, *, configuration=None):
+def configured(path, *, configuration=None, runtime_tree=None):
     cases = json.loads((ROOT / 'tests/compiler/cases.json').read_text())
     case = next(row for row in cases if row['path'] == path)
     overrides = json.loads(Path(configuration).read_text()) if configuration else {}
@@ -60,6 +58,8 @@ def configured(path, *, configuration=None):
                 spec = case['args'][option['dest']]
                 if 'temporary' in spec:
                     value = work / spec['temporary']
+                elif 'kernel_build' in spec:
+                    value = kernel_build(runtime_tree) / spec['kernel_build']
                 elif 'bundle' in spec:
                     value = work / 'tools'
                     value.mkdir(exist_ok=True)
@@ -107,9 +107,10 @@ def run(path, arguments=()):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, help='JSON mapping helper paths to complete argument lists')
+    parser.add_argument('--runtime-tree', type=Path)
     parser.add_argument('case', help='registered compiler helper path')
     args = parser.parse_args(argv)
-    configured(args.case, configuration=args.config)
+    configured(args.case, configuration=args.config, runtime_tree=args.runtime_tree)
 
 
 if __name__ == '__main__':

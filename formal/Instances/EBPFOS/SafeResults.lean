@@ -1,3 +1,4 @@
+import Core.NativeCells
 import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.FieldReader
 import Core.RootDiscovery
@@ -1292,6 +1293,253 @@ theorem spill_source (ok : checkPath limit sizes actual (first :: rest) = true)
       fun i small => List.all_eq_true.mp tags i (List.mem_range.mpr small), off, ptr, delta⟩
   · contradiction
 
+/-- A decoded store into the outgoing argument area. A pointer is
+known only for a classified pointer store. A zero width has no effect. -/
+structure Store where
+  start : Nat
+  bytes : Nat
+  value : Option Pointer
+  deriving DecidableEq
+
+def Store.touches (w : Store) (pos : Nat) : Bool :=
+  decide (0 < w.bytes ∧ w.start < pos + 8 ∧ pos < w.start + w.bytes)
+
+/-- Each written byte loses its spill tag unless it belongs to a
+complete aligned pointer store. Old saved values can remain at other
+offsets, but recovering one still requires all eight tags. -/
+def Area.write (a : Area) (w : Store) : Area :=
+  let full := decide (w.start % 8 = 0 ∧ w.bytes = 8) && w.value.isSome
+  { a with
+    spilled := fun i =>
+      if w.start ≤ i ∧ i < w.start + w.bytes then full else a.spilled i
+    saved := fun i =>
+      if i = w.start ∧ 0 < w.bytes then w.value else a.saved i }
+
+def Area.record (outgoing incoming : Nat) (writes : List Store) : Area :=
+  writes.foldl Area.write ⟨outgoing, incoming, fun _ => false, fun _ => none⟩
+
+private theorem recover_iff {a : Area} {pos : Nat} {p : Pointer} :
+    recover a pos = some p ↔
+      pos % 8 = 0 ∧ pos + 8 ≤ a.outgoing ∧ pos + 8 ≤ a.incoming ∧
+      (∀ i, i < 8 → a.spilled (pos + i) = true) ∧ a.saved pos = some p := by
+  simp [recover, List.all_eq_true, Nat.le_min, and_assoc]
+
+/-- On overlap, even one changed byte suffices to invalidate the old
+pointer. Two aligned eight-byte slots cannot partially overlap. -/
+theorem recover_write {a : Area} {pos : Nat} {p : Pointer} {w : Store}
+    (aligned : pos % 8 = 0) (out : pos + 8 ≤ a.outgoing) (inc : pos + 8 ≤ a.incoming) :
+    recover (a.write w) pos = some p ↔
+      if w.touches pos then w = ⟨pos, 8, some p⟩ else recover a pos = some p := by
+  rw [recover_iff, recover_iff]
+  simp only [Area.write, aligned, out, inc, true_and]
+  by_cases hit : w.touches pos = true
+  · rw [if_pos hit]
+    simp only [Store.touches, decide_eq_true_eq] at hit
+    constructor
+    · rintro ⟨tags, saved⟩
+      let i := w.start - pos
+      have tag := tags i (by unfold i; omega)
+      rw [if_pos (by unfold i; omega)] at tag
+      obtain ⟨⟨base, width⟩, _⟩ := (show (w.start % 8 = 0 ∧ w.bytes = 8) ∧
+        w.value.isSome = true by simpa only [Bool.and_eq_true, decide_eq_true_eq] using tag)
+      have same : pos = w.start := by omega
+      rw [if_pos ⟨same, hit.1⟩] at saved
+      cases w
+      simp_all
+    · rintro rfl
+      refine ⟨fun i small => ?_, ?_⟩
+      · simp [aligned, small]
+      · simp
+  · rw [if_neg hit]
+    simp only [Store.touches, decide_eq_true_eq] at hit
+    rw [if_neg (show ¬ (pos = w.start ∧ 0 < w.bytes) by omega)]
+    apply and_congr_left
+    intro _
+    apply forall_congr'
+    intro i
+    apply forall_congr'
+    intro small
+    rw [if_neg (by omega)]
+
+private theorem write_sizes (ws : List Store) (a : Area) :
+    (ws.foldl Area.write a).outgoing = a.outgoing ∧
+    (ws.foldl Area.write a).incoming = a.incoming := by
+  induction ws generalizing a with
+  | nil => exact ⟨rfl, rfl⟩
+  | cons w ws ih => exact ih (a.write w)
+
+/-- A later overlapping write decides the result independently of
+earlier tags. Without one, even a saved pointer from before the trace
+survives unchanged. -/
+private theorem recover_suffix {a : Area} {pos : Nat} {p : Pointer} (writes : List Store) :
+    recover (writes.foldl Area.write a) pos = some p ↔
+      match writes.reverse.find? (fun w => w.touches pos) with
+      | none => recover a pos = some p
+      | some w => pos % 8 = 0 ∧ pos + 8 ≤ a.outgoing ∧ pos + 8 ≤ a.incoming ∧
+          w = ⟨pos, 8, some p⟩ := by
+  rw [← List.reverse_reverse writes, List.reverse_reverse writes.reverse]
+  generalize writes.reverse = stores
+  induction stores with
+  | nil => rfl
+  | cons w ws ih =>
+    rw [List.reverse_cons, List.foldl_append, List.foldl_cons, List.foldl_nil, List.find?_cons]
+    obtain ⟨out, inc⟩ := write_sizes ws.reverse a
+    by_cases ok : pos % 8 = 0 ∧ pos + 8 ≤ a.outgoing ∧ pos + 8 ≤ a.incoming
+    · obtain ⟨aligned, fitsOut, fitsIn⟩ := ok
+      rw [recover_write aligned (by rwa [out]) (by rwa [inc])]
+      cases w.touches pos
+      · exact ih
+      · simp only [if_true, aligned, fitsOut, fitsIn, true_and]
+    · have invalid (extra : Prop) :
+          ¬ (pos % 8 = 0 ∧ pos + 8 ≤ a.outgoing ∧ pos + 8 ≤ a.incoming ∧ extra) :=
+        fun h => ok ⟨h.1, h.2.1, h.2.2.1⟩
+      cases w.touches pos <;> cases ws.find? (fun x => x.touches pos) <;>
+        simp only [recover_iff, Area.write, out, inc, invalid, iff_self]
+
+/-- Forward byte tracking from an empty area agrees with an independent
+backwards search for the last store touching the slot. -/
+theorem last_spill_iff {outgoing incoming pos : Nat} {writes : List Store} {p : Pointer} :
+    recover (Area.record outgoing incoming writes) pos = some p ↔
+      pos % 8 = 0 ∧ pos + 8 ≤ outgoing ∧ pos + 8 ≤ incoming ∧
+      writes.reverse.find? (fun w => w.touches pos) = some ⟨pos, 8, some p⟩ := by
+  rw [Area.record, recover_suffix]
+  cases writes.reverse.find? (fun w => w.touches pos) <;> simp [recover_iff]
+
+/-- At a control-flow join keep only the common extent, common byte
+tags and pointers whose frame and offset agree on both paths. -/
+def Area.merge (a b : Area) : Area :=
+  ⟨min a.outgoing b.outgoing, min a.incoming b.incoming,
+   fun i => a.spilled i && b.spilled i,
+   fun pos => if a.saved pos = b.saved pos then a.saved pos else none⟩
+
+theorem recover_merge_iff {a b : Area} {pos : Nat} {p : Pointer} :
+    recover (a.merge b) pos = some p ↔ recover a pos = some p ∧ recover b pos = some p := by
+  simp only [recover_iff, Area.merge, Nat.le_min, Bool.and_eq_true]
+  constructor
+  · rintro ⟨aligned, ⟨left, right⟩, ⟨inA, inB⟩, tags, saved⟩
+    split at saved
+    · rename_i same
+      exact ⟨⟨aligned, left, inA, fun i lt => (tags i lt).1, saved⟩,
+        aligned, right, inB, fun i lt => (tags i lt).2, same.symm.trans saved⟩
+    · contradiction
+  · rintro ⟨⟨aligned, left, inA, tagsA, savedA⟩, _, right, inB, tagsB, savedB⟩
+    exact ⟨aligned, ⟨left, right⟩, ⟨inA, inB⟩, fun i lt => ⟨tagsA i lt, tagsB i lt⟩,
+      by simp [savedA, savedB]⟩
+
+/-- A common suffix can be checked once, including when the two
+predecessors are themselves joins with different argument bounds. -/
+theorem merge_suffix_iff {pos : Nat} {p : Pointer} (a b : Area) (suffix : List Store) :
+    recover (suffix.foldl Area.write (a.merge b)) pos = some p ↔
+      recover (suffix.foldl Area.write a) pos = some p ∧
+      recover (suffix.foldl Area.write b) pos = some p := by
+  simp only [recover_suffix suffix]
+  cases suffix.reverse.find? (fun w => w.touches pos) with
+  | none => exact recover_merge_iff
+  | some w =>
+    simp only [Area.merge, Nat.le_min]
+    constructor
+    · rintro ⟨aligned, ⟨outA, outB⟩, ⟨inA, inB⟩, saved⟩
+      exact ⟨⟨aligned, outA, inA, saved⟩, aligned, outB, inB, saved⟩
+    · rintro ⟨⟨aligned, outA, inA, saved⟩, _, outB, inB, _⟩
+      exact ⟨aligned, ⟨outA, outB⟩, ⟨inA, inB⟩, saved⟩
+
+/-- Finite control flow up to a call. A join processes the common
+stores after either predecessor. A leaf may have no stores, so a path
+that omits the spill remains represented. -/
+inductive Flow where
+  | block (writes : List Store)
+  | join (left right : Flow) (suffix : List Store)
+
+def Flow.run (outgoing incoming : Nat) : Flow → Area
+  | .block ws => Area.record outgoing incoming ws
+  | .join a b ws =>
+    ws.foldl Area.write ((a.run outgoing incoming).merge (b.run outgoing incoming))
+
+/-- Independent path expansion for the specification only. -/
+def Flow.paths : Flow → List (List Store)
+  | .block ws => [ws]
+  | .join a b ws => (a.paths ++ b.paths).map (· ++ ws)
+
+/-- Joining at every branch loses no recoverable pointer common to
+all paths. Carrying the remaining stores through the induction allows
+a later complete spill to repair disagreement at any earlier join. -/
+theorem Flow.replay_iff {pos outgoing incoming : Nat} {p : Pointer}
+    (flow : Flow) (after : List Store) :
+    recover (after.foldl Area.write (flow.run outgoing incoming)) pos = some p ↔
+      ∀ ws ∈ flow.paths, recover (Area.record outgoing incoming (ws ++ after)) pos = some p := by
+  induction flow generalizing after with
+  | block ws => simp [run, paths, Area.record, List.foldl_append]
+  | join a b ws left right =>
+    rw [run, ← List.foldl_append, merge_suffix_iff, left, right]
+    simp [paths, List.append_assoc, or_imp, forall_and]
+
+/-- For any finite nesting of joins, each path's last overlapping
+store must save exactly the same pointer at the selected slot. -/
+theorem Flow.recover_iff {pos outgoing incoming : Nat} {p : Pointer} (flow : Flow) :
+    recover (flow.run outgoing incoming) pos = some p ↔
+      ∀ ws ∈ flow.paths, pos % 8 = 0 ∧ pos + 8 ≤ outgoing ∧ pos + 8 ≤ incoming ∧
+        ws.reverse.find? (fun w => w.touches pos) = some ⟨pos, 8, some p⟩ := by
+  simpa only [List.foldl_nil, List.append_nil, last_spill_iff] using
+    flow.replay_iff (pos := pos) (outgoing := outgoing) (incoming := incoming) (p := p) []
+
+/-- Every failed recovery has a concrete explanation. Either one
+path has no usable spill or two paths recover different pointers. -/
+theorem Flow.failure_iff {pos outgoing incoming : Nat} (flow : Flow) :
+    recover (flow.run outgoing incoming) pos = none ↔
+      (∃ ws ∈ flow.paths, recover (Area.record outgoing incoming ws) pos = none) ∨
+      (∃ a ∈ flow.paths, ∃ b ∈ flow.paths,
+        recover (Area.record outgoing incoming a) pos ≠
+        recover (Area.record outgoing incoming b) pos) := by
+  have all (p : Pointer) :
+      recover (flow.run outgoing incoming) pos = some p ↔
+        ∀ ws ∈ flow.paths, recover (Area.record outgoing incoming ws) pos = some p := by
+    simpa using flow.replay_iff (pos := pos) (outgoing := outgoing) (incoming := incoming)
+      (p := p) []
+  constructor
+  · intro failed
+    have path : ∃ ws, ws ∈ flow.paths := by
+      clear failed all
+      induction flow with
+      | block ws => exact ⟨ws, by simp [paths]⟩
+      | join a b suffix left _ =>
+        obtain ⟨ws, member⟩ := left
+        exact ⟨ws ++ suffix, by rw [paths]; exact List.mem_map.mpr ⟨ws, List.mem_append.mpr (.inl member), rfl⟩⟩
+    obtain ⟨a, ha⟩ := path
+    cases found : recover (Area.record outgoing incoming a) pos with
+    | none => exact Or.inl ⟨a, ha, found⟩
+    | some p =>
+      right
+      apply Classical.byContradiction
+      intro same
+      have result := (all p).mpr fun b hb => by
+        apply Classical.byContradiction
+        intro different
+        exact same ⟨a, ha, b, hb, by rw [found]; exact Ne.symm different⟩
+      rw [failed] at result
+      contradiction
+  · intro reason
+    cases found : recover (flow.run outgoing incoming) pos with
+    | none => rfl
+    | some p =>
+      have every := (all p).mp found
+      rcases reason with ⟨ws, hw, bad⟩ | ⟨a, ha, b, hb, different⟩
+      · rw [every ws hw] at bad
+        contradiction
+      · exact (different ((every a ha).trans (every b hb).symm)).elim
+
+/-- The selected argument of any wrapper in a checked return chain
+comes from an intact spill on every path to that call. -/
+theorem merged_spill_source (ok : checkPath limit sizes actual (first :: rest) = true)
+    {call : Call} (member : call ∈ first :: rest) {pos outgoing incoming : Nat}
+    {flow : Flow}
+    (slot : call.slots[call.index]? = some (recover (flow.run outgoing incoming) pos)) :
+    ∃ off, off + call.delta = actual.offset ∧
+      ∀ ws ∈ flow.paths, ws.reverse.find? (fun w => w.touches pos) =
+        some ⟨pos, 8, some ⟨actual.frame, off⟩⟩ := by
+  obtain ⟨off, found, _, _, delta⟩ := (path_iff.mp ok).2 call member
+  have recovered := Option.some.inj (slot.symm.trans found)
+  exact ⟨off, delta, fun ws path => (flow.recover_iff.mp recovered ws path).2.2.2⟩
+
 /-- After a successful return, a read at a nonnegative displacement
 fits precisely when its end stays at or below the original frame top. -/
 theorem result_extent {base : BitVec 64} {size : Nat}
@@ -1336,6 +1584,136 @@ theorem result_borrow {base : BitVec 64} {size view field : Nat} {readable : Nat
     simpa using (within 0 view).mpr (by simpa using fits)
   exact ⟨bound, addr, by rw [addr]; omega, inside, by rwa [addr], by rwa [addr]⟩
 
+/-- Store payloads are independent of the spill classification. The
+bytes of a scalar or partial write can have arbitrary values. -/
+structure Write where
+  store : Store
+  data : Bytes.Memory
+
+def Write.apply (base : Nat) (mem : Bytes.Memory) (w : Write) : Bytes.Memory :=
+  fun addr =>
+    let start := base + w.store.start
+    if start ≤ addr ∧ addr < start + w.store.bytes then w.data (addr - start)
+    else mem addr
+
+/-- A decoded full pointer store writes the actual address bits for
+its frame. Equal bytes alone do not confer pointer provenance. -/
+def Write.Faithful (top : Nat → BitVec 64) (w : Write) : Prop :=
+  ∀ p, w.store.value = some p → w.store.bytes = 8 →
+    ∀ i, i < 8 → w.data i = Bytes.byte (top p.frame + BitVec.ofInt 64 p.offset) i
+
+private theorem last_bytes {top : Nat → BitVec 64} {writes : List Write}
+    {pos : Nat} {p : Pointer} (base : Nat) (mem : Bytes.Memory)
+    (faithful : ∀ w ∈ writes, w.Faithful top)
+    (last : (writes.map Write.store).reverse.find? (fun w => w.touches pos) =
+      some ⟨pos, 8, some p⟩) :
+    ∀ i, i < 8 → writes.foldl (Write.apply base) mem (base + pos + i) =
+      Bytes.byte (top p.frame + BitVec.ofInt 64 p.offset) i := by
+  rw [← List.map_reverse] at last
+  rw [← List.reverse_reverse writes]
+  rw [← List.reverse_reverse writes] at faithful
+  generalize writes.reverse = ws at *
+  induction ws with
+  | nil => contradiction
+  | cons w ws ih =>
+    rw [List.reverse_cons, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    rw [List.map_cons, List.find?_cons] at last
+    intro i small
+    rw [List.reverse_cons] at faithful
+    by_cases hit : w.store.touches pos = true
+    · rw [hit] at last
+      have saved := Option.some.inj last
+      have bytes := faithful w (by simp) p (by rw [saved]) (by rw [saved]) i small
+      simp [Write.apply, saved, small, show base + pos + i - (base + pos) = i by omega, bytes]
+    · rw [Bool.eq_false_iff.mpr hit] at last
+      have prior := ih (fun v hv => faithful v (List.mem_append.mpr (.inl hv))) last i small
+      simp only [Store.touches, decide_eq_true_eq] at hit
+      simp only [Write.apply]
+      rw [if_neg (by omega)]
+      exact prior
+
+/-- Read the selected eight bytes from the resulting memory using the
+native little-endian reader. The whole slot must fit without wrap. -/
+theorem Flow.read_spill {flow : Flow} {pos outgoing incoming : Nat} {p : Pointer}
+    {top : Nat → BitVec 64} {writes : List Write} {base : BitVec 64} (mem : Bytes.Memory)
+    (ok : recover (flow.run outgoing incoming) pos = some p)
+    (path : writes.map Write.store ∈ flow.paths)
+    (faithful : ∀ w ∈ writes, w.Faithful top) (room : base.toNat + outgoing ≤ 2^64) :
+    X86Control.readWord (writes.foldl (Write.apply base.toNat) mem)
+      (base + BitVec.ofNat 64 pos) = top p.frame + BitVec.ofInt 64 p.offset := by
+  obtain ⟨_, fits, _, last⟩ := flow.recover_iff.mp ok _ path
+  apply NativeCells.read_word_of_bytes
+  intro i small
+  have addr : (base + BitVec.ofNat 64 pos + BitVec.ofNat 64 i).toNat =
+      base.toNat + pos + i := by
+    rw [BitVec.toNat_add, BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show pos < 2^64 by omega),
+      Nat.mod_eq_of_lt (show base.toNat + pos < 2^64 by omega),
+      Nat.mod_eq_of_lt (show i < 2^64 by omega), Nat.mod_eq_of_lt (by omega)]
+  rw [addr]
+  exact last_bytes _ mem faithful last i small
+
+/-- The actual word loaded from the argument slot, adjusted by the
+wrapper's signed displacement, yields the bounded caller borrow. -/
+theorem loaded_borrow {flow : Flow} {pos outgoing incoming : Nat}
+    {top : Nat → BitVec 64} {writes : List Write} {argBase base : BitVec 64}
+    {size view field : Nat} {readable : Nat → Prop} (mem : Bytes.Memory)
+    (ok : checkPath limit sizes actual (first :: rest) = true)
+    {call : Call} (member : call ∈ first :: rest)
+    (slot : call.slots[call.index]? = some (recover (flow.run outgoing incoming) pos))
+    (path : writes.map Write.store ∈ flow.paths)
+    (faithful : ∀ w ∈ writes, w.Faithful top) (room : argBase.toNat + outgoing ≤ 2^64)
+    (frame : sizes[actual.frame]? = some size) (extent : base.toNat + size ≤ 2^64)
+    (layout : top actual.frame = base + BitVec.ofNat 64 size)
+    (fits : actual.offset + view ≤ 0) (inside : field + 4 ≤ view)
+    (aligned : (base.toNat + (size + actual.offset).toNat + field) % 4 = 0)
+    (live : ∀ i, i < view → readable (base.toNat + (size + actual.offset).toNat + i)) :
+    let word := X86Control.readWord (writes.foldl (Write.apply argBase.toNat) mem)
+      (argBase + BitVec.ofNat 64 pos)
+    let addr := word + BitVec.ofInt 64 call.delta
+    addr.toNat = base.toNat + (size + actual.offset).toNat ∧
+      FieldReader.Borrow readable addr view field := by
+  obtain ⟨off, found, _, _, delta⟩ := (path_iff.mp ok).2 call member
+  have load := Flow.read_spill mem (Option.some.inj (slot.symm.trans found)) path faithful room
+  dsimp only at load ⊢
+  rw [load, BitVec.add_assoc _ (BitVec.ofInt 64 off), ← BitVec.ofInt_add, delta, layout]
+  exact (result_borrow ok frame extent fits inside aligned live).2
+
+/-- The address and borrow from `loaded_borrow` describe the read after
+the argument stores. If every store misses the selected field, the
+certified reader sees the original value. Other frame bytes may change. -/
+theorem load_after_spills {writes : List Write} {argBase target view field : Nat}
+    {addr : BitVec 64} {readable : Nat → Prop} {program : FieldReader.Program}
+    (mem : Bytes.Memory) (result : FieldReader.Word)
+    (resolved : addr.toNat = target ∧ FieldReader.Borrow readable addr view field)
+    (cert : FieldReader.Certificate program field)
+    (apart : ∀ w ∈ writes, argBase + w.store.start + w.store.bytes ≤ target + field ∨
+      target + field + 4 ≤ argBase + w.store.start) :
+    let bytes := writes.foldl (Write.apply argBase) mem
+    let value := Bytes.readNat mem (target + field)
+    Replacement.Execution (FieldReader.Step program) ⟨0, result, addr, bytes, false⟩ [value]
+      ⟨2, BitVec.ofNat 64 value, addr, bytes, true⟩ ∧
+    ∀ i, i < 4 → readable (target + field + i) := by
+  obtain ⟨eq, borrow⟩ := resolved
+  have same : Bytes.read (writes.foldl (Write.apply argBase) mem) (target + field) =
+      Bytes.read mem (target + field) := by
+    apply Bytes.read_frame
+    intro i small
+    induction writes generalizing mem with
+    | nil => rfl
+    | cons w tail ih =>
+      obtain ⟨miss, rest⟩ := List.forall_mem_cons.mp apart
+      rw [List.foldl_cons, ih _ rest]
+      unfold Write.apply
+      rw [if_neg (by omega)]
+  have run := FieldReader.field_execution cert (writes.foldl (Write.apply argBase) mem)
+    addr result view borrow.extent borrow.field
+  rw [eq, ← Bytes.read_toNat, same, Bytes.read_toNat] at run
+  refine ⟨run, ?_⟩
+  intro i small
+  have live := FieldReader.access_readable borrow i small
+  rwa [Bytes.address_no_wrap addr field view borrow.extent borrow.field, eq] at live
+
 /- The seventh slot supplies an interior pointer. Both wrappers return
 the same byte, one by moving backwards and the other forwards. -/
 private def outer : Call :=
@@ -1361,6 +1739,28 @@ example : checkPath 512 [16] ⟨0, -8⟩ [seventh outgoing, inner] = true ∧
       [seventh {outgoing with incoming := 15}, inner] = false ∧
     checkPath 512 [16] ⟨0, -8⟩
       [seventh {outgoing with outgoing := 15}, inner] = false := by decide
+
+-- Crossing the slot boundary changes just one byte of the argument.
+-- A complete store after the join can supply a fresh pointer again.
+private def saveArg : Store := ⟨8, 8, some ⟨0, -4⟩⟩
+-- Even a one-byte scalar overwrite that leaves the word unchanged
+-- removes the spill evidence for that slot.
+example :
+    let ptr : BitVec 64 := 0x1122334455667788
+    let save : Write := ⟨saveArg, Bytes.byte ptr⟩
+    let same : Write := ⟨⟨15, 1, none⟩, fun _ => 0x11⟩
+    let writes := [save, same]
+    X86Control.readWord (writes.foldl (Write.apply 0) (fun _ => 0)) 8 = ptr ∧
+      recover (Area.record 16 16 (writes.map Write.store)) 8 = none := by decide
+
+private def damaged := Area.record 16 16 [saveArg, ⟨7, 2, none⟩]
+private def intact := Area.record 16 16 [saveArg, ⟨0, 8, none⟩]
+private def joined := intact.merge damaged
+
+example : checkPath 512 [16] ⟨0, -8⟩ [seventh intact, inner] = true ∧
+    checkPath 512 [16] ⟨0, -8⟩ [seventh joined, inner] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩ [seventh (joined.write saveArg), inner] = true ∧
+    recover (intact.merge (Area.record 16 16 [⟨8, 8, some ⟨1, -4⟩⟩])) 8 = none := by decide
 
 /- A wrapper's local survives the inner return only. A matching offset
 in another live frame cannot discharge the outer obligation. -/
