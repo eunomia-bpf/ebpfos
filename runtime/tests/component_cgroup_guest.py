@@ -1,5 +1,7 @@
 """Exercise cgroup rule selection, replacement and removal with live workers."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from threading import Barrier
 import csv
 import ctypes as C
 import errno
@@ -41,6 +43,80 @@ def selection(link, group, value):
         yield fd
     finally:
         os.close(fd)
+
+
+def concurrent_rules(policy, component, group, worker, move, observe, check):
+    """Check the winning generation and dispatch after each pair of writers."""
+    def race(left, right):
+        ready = Barrier(2, timeout=10)
+
+        def attempt(action):
+            ready.wait()
+            try:
+                return action()
+            except OSError as error:
+                return error.errno
+
+        # Alternate submission order without requiring a particular winner.
+        actions = (right, left) if iteration % 2 else (left, right)
+        jobs = [pool.submit(attempt, action) for action in actions]
+        if iteration % 2:
+            jobs.reverse()
+        return [job.result() for job in jobs]
+
+    def program_id(link, fd):
+        identity, kind = C.c_uint32(), C.c_uint32()
+        rc = link.lib.rt_component_program_info(fd, C.byref(identity), C.byref(kind))
+        if rc or not identity.value:
+            raise AssertionError((fd, rc, identity.value))
+        return identity.value
+
+    with ComponentVersion(component, '/inputs/first.o', policy=policy) as first, \
+         ComponentVersion(component, '/inputs/second.o', policy=policy) as second, \
+         ThreadPoolExecutor(max_workers=2) as pool:
+        first.load()
+        second.load()
+        programs = first.programs() + second.programs()
+        check('verified_entries', len(programs) == 4 and all(p['tier'] == 'verified' for p in programs))
+        for iteration in range(16):
+            group.mkdir()
+            owners = race(lambda: first.bind(scope='cgroup', cgroup=group),
+                          lambda: second.bind(scope='cgroup', cgroup=group))
+            check('exclusive_owner', owners.count(errno.EBUSY) == 1)
+            winner = 1 - owners.index(errno.EBUSY)
+            values = ([63001, 63002], [64001, 64002])[winner]
+            with owners[winner] as link, selection(link, group, 0) as old, \
+                 selection(link, group, 0) as empty, selection(link, group, 1) as active:
+                move(worker, group)
+                observe('owner', worker, values)
+                link.update(old)
+                before = link.info()
+                observe('disabled', worker)
+                updates = race(lambda: link.update(empty, expected=old),
+                               lambda: link.update(active, expected=old))
+                check('one_replacement', updates.count(errno.EPERM) == 1 and link in updates)
+                chosen = (empty, active)[1 - updates.index(errno.EPERM)]
+                current = link.info()
+                check('winning_generation', current['epoch'] == before['epoch'] + 1
+                      and current['program_id'] == program_id(link, chosen))
+                observe('replacement', worker, values if chosen == active else None)
+                move(worker, group.parent)
+
+                # Either order is legal. Only an update published before removal
+                # may advance the epoch or change the retained program.
+                updated, removed = race(lambda: link.update(old, expected=chosen), group.rmdir)
+                check('removal_order', removed is None and (updated is link or updated == errno.ENOLINK))
+                final = link.info()
+                check('retired_generation', final['detached']
+                      and final['epoch'] == current['epoch'] + 1 + (updated is link)
+                      and final['program_id'] == program_id(link, old if updated is link else chosen))
+                print(json.dumps(dict(iteration=iteration, owner=winner, active=chosen == active,
+                                      updated_before_removal=updated is link)), flush=True)
+                group.mkdir()
+                move(worker, group)
+                observe('recreated', worker)
+                move(worker, group.parent)
+                group.rmdir()
 
 
 def worker():
@@ -117,8 +193,6 @@ def main(mode):
             observe('native_fork', a, operation='fork')
             observe('native_exec', a, operation='exec')
             return
-        parent.mkdir();child.mkdir()
-        move(a, parent);move(b, child)
         component = Components.open(CATALOG).get(NAME)
         check('discovered_members', component['members'] == ['__x64_sys_getpgid', '__x64_sys_getsid'])
         check('complete_entries', component['entry_points'] == component['members'])
@@ -126,6 +200,11 @@ def main(mode):
         # actual syscall roots so the worker probes traverse the selected set.
         component = dict(members=component['members'], entry_points=component['entry_points'],
                          entry_bindings=[dict(function=name, target=name) for name in component['entry_points']])
+        if mode in ('safe', 'livepatch'):
+            concurrent_rules(mode, component, parent, a, move, observe, check)
+            return
+        parent.mkdir();child.mkdir()
+        move(a, parent);move(b, child)
         with ComponentVersion(component, '/inputs/first.o') as first, \
              ComponentVersion(component, '/inputs/second.o') as second:
             first.load(logs='/output/first-verifier')
