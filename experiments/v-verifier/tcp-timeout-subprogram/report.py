@@ -88,7 +88,8 @@ def callbacks(read, mode, worker, timer, trace, loss, second, recovery, samples)
         if name == 'init':
             assert send <= when <= first and 'tcp_init_congestion_control+' in block
         else:
-            if name == 'rate' and 'tcp_retransmit_timer+' not in block:
+            if name == 'rate' and not stamp(loss) <= when <= stamp(second):
+                assert 'tcp_retransmit_timer+' not in block
                 continue
             assert 'tcp_retransmit_timer+' in block and 'tcp_release_cb+' in block
             if name == 'entry':
@@ -197,9 +198,15 @@ def replay(directory, callback_report=False):
                         if f' sport={port} ' in line and 'cong_state=0' in line)
         assert not read(label + '.decode') and not read(label + '.err')
         samples = read(label + '.samples')
+        stack = trace.split(second)[1].splitlines()[1:14]
+        context = 'unknown'
+        if ' => tcp_release_cb' in stack:
+            context = 'release'
+        elif ' => tcp_write_timer' in stack:
+            context = 'timer'
         if phase == 'live' and not mode.startswith('c'):
             if callback_report:
-                yield (mode, port, *callbacks(read, mode, worker, timer, trace, loss,
+                yield (mode, port, context, *callbacks(read, mode, worker, timer, trace, loss,
                                              second, recovery, samples))
             continue
         native, = [int(r.split()[0], 16) for r in read(phase + '.syms').splitlines()
@@ -235,12 +242,6 @@ def replay(directory, callback_report=False):
             path = 'native'
         elif hits:
             path = 'incomplete'
-        stack = trace.split(second)[1].splitlines()[1:14]
-        context = 'unknown'
-        if ' => tcp_release_cb' in stack:
-            context = 'release'
-        elif ' => tcp_write_timer' in stack:
-            context = 'timer'
         if probed:
             if native_count:
                 assert not hits or hits == [0, 0, 0]
@@ -271,7 +272,7 @@ if __name__ == '__main__':
     if (directory / 'native_probe.gz').exists():
         header.append('native_trace')
     if args.callbacks:
-        header = ['job', 'case', 'port', 'init', 'loss_state', 'rate', 'local', 'timeout_entry_hits']
+        header = ['job', 'case', 'port', 'context', 'init', 'loss_state', 'rate', 'local', 'timeout_entry_hits']
     rows = list(replay(directory, args.callbacks))
     writer.writerow(header)
     for row in rows:

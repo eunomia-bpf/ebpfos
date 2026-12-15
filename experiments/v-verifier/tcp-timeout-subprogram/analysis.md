@@ -97,6 +97,57 @@ no samples at any of the four addresses when the timer interrupted an
 inside worker. Those eight paths remain unknown. The interrupted task alone
 does not establish the selected implementation.
 
+### Why the hardware samples can be empty
+
+With page table views enabled on this image, interrupt entry and softirq
+handling select the global view (`kernel/softirq.c` and
+`kernel/ebpfos/ptview.c`). Switching from a selected task view uses
+`use_temporary_mm` in `arch/x86/mm/tlb.c`. That switch disables hardware
+breakpoints for its duration, including kernel breakpoints.
+
+Four [new boots](traced.csv) added a software probe at native offset 7.
+The report checks the native stack through the timer softirq, the CPU,
+the interrupted task and the same expiry as the second retransmission.
+Two native events preceded that retransmission and one followed it in
+each native window. The `native_trace` column counts these events separately
+from the hardware hits in `native`. A hit on both records the same execution.
+
+| Publication | Interrupted task | Windows | Compiled triples | Windows with native hardware hits | Windows with native software hits |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Inside cgroup | Worker inside | 8 | 0 | 0 | 8 |
+| Inside cgroup | Worker outside or idle | 12 | 0 | 12 | 12 |
+| Global | Worker or idle | 20 | 20 | 0 | 0 |
+
+Jobs 5733 and 5737 used cgroup publication. Jobs 5736 and 5738 used global
+publication. All 48 connections recovered. Each of the eight native
+controls hit the software probe three times. The new results explain the
+missing hardware samples while preserving the original observations.
+
+## Which callbacks ran together?
+
+Jobs 5739 and 5742 repeated the default workload with a common monotonic
+clock. All 48 connections recovered. The [callback report](paths.csv)
+covers the ten live windows per boot previously excluded from the
+call-and-return counts. A zero means no matching sample. A blank means
+that address was outside the probe set.
+
+The `a` cases probe CUBIC initialization during setup. The `b` cases use
+that slot for the timeout entry. Both record the CUBIC loss callback,
+the rate update during retransmission and the local timeout computation.
+The report requires the worker on CPU 1, checks each runtime address and
+orders the hits against loss, retransmission and recovery. The local frame
+must return to caller offset 151. Rate updates during setup and normal
+data transfer are excluded.
+
+Of the six `aiiipp` trials, all four with deferred release showed compiled
+initialization, loss handling, rate update and local computation in order.
+The two direct expiries showed only compiled initialization. All six
+`biiipp` trials showed the three recovery sites and three timeout entry
+hits each. Both moves inside showed the recovery sites without compiled
+initialization. Both moves outside showed only compiled initialization.
+These observations link callbacks within a connection. They do not
+establish a single nested call chain across all four entries.
+
 ## Reproduction
 
 Run from the repository root with prepared inputs and the matching native
@@ -131,6 +182,12 @@ revision. Its 24 connections recovered and its twelve windows showed eight
 compiled sequences and four native executions. It is separate from both
 tables above.
 
+For the software trace, run both direct modes on a guest with dynamic
+probe events enabled. The current report retains the original format
+when replaying older runs without that probe. To obtain the callback
+table, run the default workload and append `--callbacks` to the report
+command. This requires a capture with the monotonic trace clock.
+
 ## Conclusion
 
 The verified timeout entry called its local computation and resumed in the
@@ -141,5 +198,7 @@ kept its identifier, addresses and all 523 bytes across CUBIC rollback in
 each boot. Both rollbacks matched their publication IDs and left the final
 list empty. The global publication also ran the same edge directly
 in the timer softirq in 20 windows, including four with an idle CPU at
-expiry. Direct execution of that edge under cgroup publication remains
-unproven. These counts cover the timeout branch only.
+expiry. With the additional native probe, all 20 cgroup windows showed
+native execution on direct expiry, even when interrupting an inside worker.
+The distinction depends on execution context. It applies to this timeout
+branch on the tested image.
