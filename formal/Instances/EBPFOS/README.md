@@ -736,6 +736,22 @@ Erasing the callee identities recovers the same memory execution and
 the same sequence of stores. This assumes accurate call paths, argument
 facts and body bindings for the snapshot.
 
+For a fixed table of resident objects, the publisher can check the
+alias premise once. `Resident.checkObjects` checks each nonempty extent
+against the type layout and the address space. Comparing consecutive
+objects in address order suffices to separate every pair.
+`checkViews` binds each concrete typed writable argument at a call to
+an object with the same base and type, sufficient capacity and write
+permission. A shorter view is fine. Read-only and untyped arguments
+cannot authorize a store, and forwarding preserves the original base.
+
+Starting from `IssuedFor` with no alias restriction, `observe` recovers
+an `Issued` execution for any object in the table. `objects_quiet`
+therefore gives both an empty store history and an unchanged value
+for every protected word across all listed objects. The table must
+describe real, live objects throughout the trace. These checks do
+not establish the provenance of the supplied addresses.
+
 For an aligned word inside the object, `Resident.writesAt` keeps the
 values stored at its address in execution order. Alignment rules out
 partial overlaps. If two writes to the word surround a write to its

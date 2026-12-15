@@ -66,6 +66,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    for every store overlapping the observed object. With consistent
    aliases, an aligned word without a grant receives no stores, even
    if a writer would restore the original value.
+   For a fixed table of live objects, the [resident checks](../../formal/Instances/EBPFOS/SafeFields.lean)
+   derive alias consistency for all listed objects by checking adjacent
+   extents and binding typed writable arguments to their original bases.
+   Extracting accurate object and argument facts remains open.
 5. **B2 lock, RCU, and refcount pairing plus loop/downcast boundaries.**
    Extend `safe`-mode pairing beyond basic locks to cover RCU read-side
    sections, inherited-lock non-release, and reference counts. Constrain
