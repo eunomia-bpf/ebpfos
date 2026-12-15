@@ -228,7 +228,7 @@ def test_source_irq_requirements(request, tmp_path, source_sleep_contracts):
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'irq-requirements')
 
 
-def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, label):
+def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, result_name):
     from verifier.runtime.link.context_contract import certificate
     declarations, checks = [], []
     for number, (name, data) in enumerate(variants.items()):
@@ -297,7 +297,7 @@ def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 
                     '-o',binary],check=True)
     memory = subprocess.check_output(['free','-g'],text=True)
     assert int(memory.splitlines()[1].split()[-1]) >= 6, memory
-    output = request.config.getoption('--guest-results')/label
+    output = request.config.getoption('--guest-results')/result_name
     guest(tmp_path/'guest',output,request.config.getoption('--kernel-image'),{'check':binary},
           '/check > /output/check.log 2>&1\necho $? > /output/check.rc\n','run',
           memory_mib=2048,timeout_seconds=180,retire_staging=True)
