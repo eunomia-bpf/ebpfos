@@ -501,6 +501,23 @@ at most four bytes, a caller offering four to eight fails at eight even
 if the other methods accept the entire range. The endpoint is a value
 in the caller's stated interval. It need not occur in a particular run.
 
+For a method table replacement, `replacement_iff` characterizes when
+every caller of the old slot can keep its buffer contract. The new
+list must be nonempty. Each target must accept the full old count
+interval without demanding extra write permission. This covers both
+concrete spans and relays with unchanged source contracts. A relay of
+the old contract witnesses necessity even if all observed calls use
+shorter buffers. When a buffer can supply the old maximum with exactly
+the old permissions, `replacement_endpoints` reduces the comparison to
+testing the two endpoints on that buffer.
+
+`recheckSlot_eq` proves that the incremental check agrees with rebuilding
+the common demand from the new list. It requires the actual old summary.
+An unchanged declaration outside the old slot still needs a check when
+added to the slot. For example, adding a writer invalidates a read-only
+contract even if every previous method is unchanged. Each snapshot
+still needs its own target resolution, call admission and body proofs.
+
 These results assume the resident list is complete and the slot prototype
 is correct. They exclude unresolved calls and target-specific refinements.
 
