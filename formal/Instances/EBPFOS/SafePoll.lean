@@ -1103,6 +1103,205 @@ theorem published_run {memory pc issueGap drainGap} {n : BitVec 31}
   apply (s.exit_iff done exitPC).mpr
   simpa [reads] using (s.clear_iff i).mp clear
 
+-- Issue everything before the first flush, then drain in FIFO order.
+private abbrev Snapshot := TSOPublication.State Nat Word
+
+private def advance (writer : Nat) (x : Snapshot) : Snapshot :=
+  match x.remaining with
+  | w :: ws => ⟨enqueue x.machine writer w, ws⟩
+  | [] =>
+    match x.machine.buffers writer with
+    | [] => x
+    | w :: ws => ⟨⟨put x.machine.memory w.1 w.2, put x.machine.buffers writer ws⟩, x.remaining⟩
+
+private def serial : Nat → Snapshot
+  | 0 => s.sample 0
+  | i + 1 => advance s.writer (serial i)
+
+private theorem serial_run {i j : Nat} (le : i ≤ j) :
+    ∃ trace, Execution (TSOPublication.Step s.writer) (s.serial i) trace (s.serial j) := by
+  induction le with
+  | refl => exact ⟨[], .nil _⟩
+  | @step j _ ih =>
+    obtain ⟨_, run⟩ := ih
+    rw [serial, advance]
+    split
+    · next w ws h => exact ⟨_, run.append (.cons (.issue _ w ws h) (.nil _))⟩
+    · split
+      · exact ⟨_, run⟩
+      · next w ws h => exact ⟨_, run.append (.cons (.flush _ w ws h) (.nil _))⟩
+
+private theorem serial_counts (i : Nat) :
+    (s.serial i).remaining.length = s.unissued 0 - i ∧
+    (s.serial i).remaining.length + ((s.serial i).machine.buffers s.writer).length =
+      s.outstanding 0 - (i - s.unissued 0) := by
+  have bound : s.unissued 0 ≤ s.outstanding 0 := Nat.le_add_right _ _
+  induction i with
+  | zero => simp [serial, outstanding, unissued]
+  | succ i ih =>
+    rw [serial, advance]
+    cases todo : (s.serial i).remaining with
+    | cons w ws =>
+      simp only [todo, List.length_cons, enqueue, put_same, List.length_append,
+        List.length_nil] at *
+      omega
+    | nil =>
+      cases head : (s.serial i).machine.buffers s.writer <;>
+        simp only [todo, head, put_same, List.length_nil, List.length_cons] at * <;> omega
+
+-- Retain one productive step per full service window.
+private def turns (u a b i : Nat) :=
+  if i < u * a then i / a else u + (i - u * a) / b
+
+private theorem turns_iff {a b : Nat} (ha : 0 < a) (hb : 0 < b) (u i k : Nat) :
+    k ≤ turns u a b i ↔ min k u * a + (k - u) * b ≤ i := by
+  unfold turns
+  split
+  · next early =>
+    rw [Nat.le_div_iff_mul_le ha]
+    by_cases small : k ≤ u
+    · simp [Nat.min_eq_left small, Nat.sub_eq_zero_of_le small]
+    · rw [Nat.min_eq_right (by omega : u ≤ k)]
+      have := Nat.mul_le_mul_right a (by omega : u ≤ k)
+      omega
+  · next late =>
+    rw [← Nat.sub_le_iff_le_add', Nat.le_div_iff_mul_le hb]
+    by_cases small : k ≤ u
+    · have := Nat.mul_le_mul_right a small
+      simp [Nat.min_eq_left small, Nat.sub_eq_zero_of_le small, show k * a ≤ i by omega]
+    · rw [Nat.min_eq_right (by omega : u ≤ k)]
+      omega
+
+/-- A schedule from the same initial state that waits the full positive
+gap before each issue, then the full drain gap before each flush. -/
+def delayed {a b : Nat} (ha : 0 < a) (hb : 0 < b) : Stream where
+  writer := s.writer
+  reader := s.reader
+  marker := s.marker
+  initial := s.initial
+  payload := s.payload
+  separate := s.separate
+  busy := s.busy
+  unique := s.unique
+  sample := fun i => s.serial (turns (s.unissued 0) a b i)
+  start := by
+    have zero : turns (s.unissued 0) a b 0 = 0 := by
+      unfold turns
+      split
+      · simp
+      · next h =>
+        have : s.unissued 0 = 0 := by
+          apply Classical.byContradiction
+          intro nz
+          exact h (Nat.mul_pos (by omega) ha)
+        simp [this]
+    rw [zero, serial]
+    exact s.start
+  between := fun i => s.serial_run (by
+    rw [turns_iff ha hb]
+    exact Nat.le.step ((turns_iff ha hb _ i _).mp (Nat.le_refl _)))
+
+
+private theorem window (rank : Nat → Nat) (i gap : Nat)
+    (drop : rank (i + gap) < rank i) :
+    ∃ j, i ≤ j ∧ j < i + gap ∧ rank (j + 1) < rank j := by
+  induction gap with
+  | zero => simp at drop
+  | succ gap ih =>
+    by_cases early : rank (i + gap) < rank i
+    · obtain ⟨j, lo, hi, step⟩ := ih early
+      exact ⟨j, lo, by omega, step⟩
+    · exact ⟨i + gap, by omega, by omega, Nat.lt_of_lt_of_le drop (Nat.le_of_not_lt early)⟩
+
+variable {a b : Nat} (ha : 0 < a) (hb : 0 < b)
+
+private theorem delayed_counts (i : Nat) :
+    (s.delayed ha hb).unissued i = s.unissued 0 - turns (s.unissued 0) a b i ∧
+    (s.delayed ha hb).outstanding i =
+      s.outstanding 0 - (turns (s.unissued 0) a b i - s.unissued 0) :=
+  s.serial_counts _
+
+theorem delayed_service : (s.delayed ha hb).Service a b := by
+  constructor
+  · intro i pending
+    apply window
+    rw [(s.delayed_counts ha hb i).1] at pending ⊢
+    rw [(s.delayed_counts ha hb (i + a)).1]
+    let k := turns (s.unissued 0) a b i
+    have small : k + 1 ≤ s.unissued 0 := by unfold k; omega
+    have bound := (turns_iff ha hb (s.unissued 0) i k).mp (Nat.le_refl _)
+    have step : k + 1 ≤ turns (s.unissued 0) a b (i + a) := by
+      rw [turns_iff ha hb, Nat.min_eq_left small,
+        Nat.sub_eq_zero_of_le small, Nat.succ_mul, Nat.zero_mul, Nat.add_zero]
+      rw [Nat.min_eq_left (by omega : k ≤ s.unissued 0)] at bound
+      omega
+    unfold k at step
+    omega
+  · intro i empty pending
+    apply window
+    rw [(s.delayed_counts ha hb i).1] at empty
+    rw [(s.delayed_counts ha hb i).2] at pending ⊢
+    rw [(s.delayed_counts ha hb (i + b)).2]
+    let k := turns (s.unissued 0) a b i
+    have large : s.unissued 0 ≤ k := by unfold k; omega
+    have bound := (turns_iff ha hb (s.unissued 0) i k).mp (Nat.le_refl _)
+    have step : k + 1 ≤ turns (s.unissued 0) a b (i + b) := by
+      rw [turns_iff ha hb, Nat.min_eq_right (by omega : s.unissued 0 ≤ k + 1),
+        Nat.succ_sub large, Nat.succ_mul]
+      rw [Nat.min_eq_right large] at bound
+      omega
+    unfold k at step
+    omega
+
+/-- Both the clear deadline and every payload deadline are attained by
+the same schedule, including with an initial backlog of queued stores. -/
+theorem delayed_clear (i : Nat) :
+    (s.delayed ha hb).flag i = 0 ↔ s.deadline a b ≤ i := by
+  rw [clear_iff, (s.delayed_counts ha hb i).2]
+  have bound : s.unissued 0 ≤ s.outstanding 0 := Nat.le_add_right _ _
+  have h := turns_iff ha hb (s.unissued 0) i (s.unissued 0 + s.outstanding 0)
+  rw [Nat.min_eq_right (by omega), Nat.add_sub_cancel_left] at h
+  unfold deadline
+  by_cases empty : s.outstanding 0 = 0
+  · simp [empty, show s.unissued 0 = 0 by omega]
+  · omega
+
+theorem delayed_read (i address : Nat) (away : address ≠ s.marker) :
+    (s.delayed ha hb).settled i address = true ↔ s.readDeadline address a b ≤ i := by
+  rw [settled_cutoff, flushed, (s.delayed_counts ha hb i).2]
+  change s.cutoff address ≤ s.payload.length + 1 - _ ↔ _
+  have bound := s.outstanding_le 0
+  have last := s.cutoff_le address away
+  let k := s.cutoff address - s.flushed 0
+  have h := turns_iff ha hb (s.unissued 0) i (s.unissued 0 + k)
+  rw [Nat.min_eq_right (by omega), Nat.add_sub_cancel_left] at h
+  unfold k flushed at h
+  unfold readDeadline flushed
+  split <;> omega
+
+/-- Any smaller representable count permits a timeout and a subsequent
+load that disagrees with the final value, even under bounded service. -/
+theorem short_read (n : BitVec 31) (address : Nat) (away : address ≠ s.marker)
+    (short : n.toNat < s.readDeadline address a b) (x y z : Word) :
+    ∃ t, run (block (.counted n)) (s.delayed ha hb).flag (1 + 9 * (n.toNat + 1))
+      ⟨0, 0, x, y, z⟩ = some t ∧ t.pc = 10 ∧ t.reads = n.toNat + 1 ∧
+      ∃ value, (s.delayed ha hb).Possible (t.reads - 1) address value ∧
+        value ≠ applyWrites s.payload s.initial address := by
+  have unstable := mt (s.delayed_read ha hb n.toNat address away).mp (Nat.not_le.mpr short)
+  have busy : ∀ i, i ≤ n.toNat → (s.delayed ha hb).flag i ≠ 0 := by
+    intro i within clear
+    have last := (s.delayed_clear ha hb n.toNat).mpr
+      (Nat.le_trans ((s.delayed_clear ha hb i).mp clear) within)
+    exact unstable ((s.delayed ha hb).clear_settled last address)
+  obtain ⟨t, done, exitPC, reads⟩ := (timeout_iff n _ x y z).mpr busy
+  refine ⟨t, done, exitPC, reads, ?_⟩
+  apply Classical.byContradiction
+  intro all
+  apply unstable
+  apply ((s.delayed ha hb).exit_read_iff done exitPC address away).mp
+  intro value possible
+  exact Classical.byContradiction fun ne => all ⟨value, possible, ne⟩
+
 end Stream
 
 -- Both writes have issued. The writer can already read zero from

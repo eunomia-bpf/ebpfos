@@ -183,6 +183,18 @@ a count of six, A needs seven and the marker needs eight in the
 schedule that issues all four stores before any flush. The count for
 a payload address does not certify the rest of the publication.
 
+For positive gaps, these counts are the smallest that work across
+all schedules satisfying the service bounds. Starting from the same
+snapshot, `Stream.delayed` waits `a` intervals per remaining issue,
+then `b` per flush. It leaves any initially buffered stores queued
+until all issues finish. `delayed_service` checks every window,
+including windows that straddle the last issue. On this schedule,
+`delayed_clear` and `delayed_read` give the first clear sample and
+the first stable sample for each address. For any smaller 31-bit
+count for an address, `short_read` produces a timed-out execution
+and a possible subsequent read that differs from the final value.
+The reader may still see the final value on other executions.
+
 The proof assumes a stable code image, correct entry and cell binding,
 and a readable flag at the address in R0. It covers only these instruction
 forms. Instruction counts imply no scheduling latency bound or guarantee

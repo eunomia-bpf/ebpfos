@@ -166,6 +166,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    one address. Under the same service bounds, `read_by_deadline`
    budgets only the flushes through its last value change. This can
    guarantee that field on timeout while other fields remain pending.
+   For positive service gaps, `Stream.delayed_service` constructs a
+   schedule from the same initial state that reaches both deadlines
+   exactly. With any smaller count for the field, `Stream.short_read`
+   exhibits a timeout and a possible read of a different value.
 6. **Real-bug negative corpus and KVM regression matrix.**
    Maintain reproducible KVM positive and negative test suites covering
    real Linux defect patterns (sleep-in-atomic, lock leak, double acquire,
