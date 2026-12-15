@@ -120,9 +120,9 @@ def test_record_readers(tmp_path):
     subprocess.run([*common,'-c',cast_source,'-o',cast_image],check=True)
     plugin=toolchain.path('test-btf_type_pass-plugin')
     import os
-    def infer(image):
+    def infer(image, stage='ebpfos-btf-native-object-arguments'):
         subprocess.run(['opt-18','-load-pass-plugin='+str(plugin),
-                        '-passes=ebpfos-btf-native-object-arguments,verify',cast_ir,'-o',bound],
+                        '-passes='+stage+',verify',cast_ir,'-o',bound],
                        env={**os.environ,'EBPFOS_TYPE_BTF':str(image)},check=True)
         return subprocess.check_output(['llvm-dis-18',bound,'-o','-'],text=True)
     emitted=infer(cast_image)
@@ -139,3 +139,26 @@ def test_record_readers(tmp_path):
     emitted=infer(cast_image)
     declaration=next(line for line in emitted.splitlines() if line.startswith('define ') and '@field_cast(' in line)
     assert '"ebpfos.inferred.read.object"' not in declaration,declaration
+
+    # A one-register value argument keeps its logical record in BTF.
+    # Check both pointer positions and a same-size, different record.
+    pair = '''struct object { unsigned value; unsigned *ptr; };
+struct key { unsigned index; };
+extern unsigned lookup(struct object *, unsigned);
+unsigned first(struct object *p, struct key k) {return lookup(p, k.index);}
+unsigned last(struct key k, struct object *p) {return lookup(p, k.index);}
+struct key result(struct object *p) {return (struct key){lookup(p, 0)};}
+'''
+    cast_source.write_text(pair)
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', cast_source, '-o', cast_ir], check=True)
+    for member in ('index', 'other'):
+        cast_source.write_text(pair.replace('index', member))
+        subprocess.run(['clang-18', '-O1', '-g', '-c', cast_source, '-o', cast_image], check=True)
+        subprocess.run(['pahole', '-J', cast_image], check=True)
+        emitted = infer(cast_image, 'ebpfos-btf-native-object-descriptions')
+        for name in ('first', 'last', 'result'):
+            definition = next(line for line in emitted.splitlines()
+                              if line.startswith('define ') and '@'+name+'(' in line)
+            assert ('"ebpfos.inferred.read.object"' in definition) == (member == 'index'), definition
+            subprocess.run(['llvm-diff-18', cast_ir, bound, name], check=True)
+        assert 'arg:trusted' not in emitted
