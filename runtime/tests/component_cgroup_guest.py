@@ -78,13 +78,14 @@ def concurrent_rules(policy, component, group, worker, move, observe, check):
         second.load()
         programs = first.programs() + second.programs()
         check('verified_entries', len(programs) == 4 and all(p['tier'] == 'verified' for p in programs))
+        results = ([63001, 63002], [64001, 64002])
         for iteration in range(16):
             group.mkdir()
             owners = race(lambda: first.bind(scope='cgroup', cgroup=group),
                           lambda: second.bind(scope='cgroup', cgroup=group))
             check('exclusive_owner', owners.count(errno.EBUSY) == 1)
             winner = 1 - owners.index(errno.EBUSY)
-            values = ([63001, 63002], [64001, 64002])[winner]
+            values = results[winner]
             with owners[winner] as link, selection(link, group, 0) as old, \
                  selection(link, group, 0) as empty, selection(link, group, 1) as active:
                 move(worker, group)
@@ -115,6 +116,16 @@ def concurrent_rules(policy, component, group, worker, move, observe, check):
                 group.mkdir()
                 move(worker, group)
                 observe('recreated', worker)
+                # Keep the retired link open while the other version takes the
+                # same path. Closing it must leave the new binding intact.
+                other = 1 - winner
+                with (first, second)[other].bind(scope='cgroup', cgroup=group) as fresh:
+                    rebound = fresh.info()
+                    observe('rebound', worker, results[other])
+                    link.close()
+                    check('rebound_unchanged', fresh.info() == rebound)
+                    observe('retired_closed', worker, results[other])
+                observe('rebound_closed', worker)
                 move(worker, group.parent)
                 group.rmdir()
 
