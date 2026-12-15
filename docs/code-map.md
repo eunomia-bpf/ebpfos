@@ -171,6 +171,9 @@ captured executions. Initial LLVM/ELF/native image binding remains explicit.
 [`SafeFields.lean`](../formal/Instances/EBPFOS/SafeFields.lean) connects
 per-call buffer checks and operator grants to the byte effects of the
 certified field reader and writer.
+[`Operations.lean`](../formal/Instances/EBPFOS/Operations.lean) links
+single-entry map updates and enumeration to the method contracts
+that must hold between writes.
 
 `Core/X86Control.lean` supplies direct e8rel32 bytes; the existing physical
 `Core/X86Store.lean` relation includes CALL's original FIFO store and RET's
@@ -1096,6 +1099,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Discover final native owners and transitive private copies without merging holders; retain group roots and compute one closure at a time before streaming it. Indirect target sets remain open native boundaries. | [minimal_components.h](../tools/componentizer/component_link/minimal_components.h) |
 | Retain an entire source module, including its owned callback/data tables. This is source selection only, before the normal compiler and verifier. | [module_scope.cpp](../tools/componentizer/component_link/module_scope.cpp) |
 | BTF producers can coalesce fixed C array dimensions differently. Detect that representation difference only after the complete parameter layout has matched. This supplies no new element type, byte extent or capability. | [native_array_shapes.h](../tools/componentizer/component_link/native_array_shapes.h) |
+| Find candidate warning records and retain their full-table ordinals. | [warning_sites.py](../tools/componentizer/component_link/warning_sites.py) |
 | Lower returning, no-message once warnings to constant site requests before object emission. | [returning_warnings.h](../tools/componentizer/component_link/returning_warnings.h) |
 | Package compiler-selected resident bodies as one ordinary libbpf object. | [native_component.cpp](../tools/componentizer/component_link/native_component.cpp) |
 | A void/primitive input tagged solely untrusted has zero memory extent in ordinary global verification. Reuse scalar address words at a native entry with no compiled callers; retain all instructions and reverify every use. Typed objects and stronger argument contracts keep their original interface. | [native_entry_addresses.h](../tools/componentizer/component_link/native_entry_addresses.h) |

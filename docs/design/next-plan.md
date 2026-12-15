@@ -55,6 +55,17 @@ with the kernel verifier serving as the sole safety trust anchor:
    the new list is nonempty and every method accepts the old length
    interval without requiring additional write permission. This assumes
    unchanged caller contracts and accurate target resolution.
+   The [operations map proof](../../formal/Instances/EBPFOS/Operations.lean)
+   distinguishes deletion from a present row with no method overrides.
+   It derives the whole edit from the individual field checks. A failed
+   attempt preserves the prior row and contributes no dispatch targets.
+   For serialized edits, checking the original target and all installed
+   targets of a slot covers exactly the calls possible between edits.
+   When observation starts later, the current binding and subsequent
+   edits determine the required indirect arms. At a reached branch in
+   a fixed checked program, each such target satisfies the call policy
+   and each forwarded buffer meets the final method's demand.
+   The proof assumes a fixed native table and resolved method bindings.
    The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
    bounds a forwarded read by the extent promised at each call. A stack
    result must still point into a live outer frame at the declared signed
@@ -70,6 +81,22 @@ with the kernel verifier serving as the sole safety trust anchor:
    A nullable typed result needs a null check before use. Each
    physical return register supplies its own read-only bound. Decoding
    and complete coverage of return sources remain assumptions.
+   For an integral pointer converted to an address word, the return
+   proof checks every use of that word. A full-width equality or
+   inequality against zero can discharge the null guard for a selected
+   result. The argument identity and read extent still need independent
+   evidence.
+   If the bitwise OR of two full-width addresses is zero,
+   both are null. A nonzero OR alone cannot identify which result is
+   nonnull. An independent null test on one recovers the other guard.
+   For a choice among nullable returns, the proof follows all incoming
+   edges, including cycles. At least one producer must be reachable.
+   Each possible producer must be verified and declare either null
+   alone or the requested type.
+   The common declaration is inferred before checking the requested
+   type. Reordering or duplicating alternatives leaves it unchanged
+   when the reachable producers, verified status and decoded claims
+   agree.
 4. **Policy-owned B3 write allowlists.**
    Move shared-object field write allowlists from component-emitted decl tags
    to kernel/operator policy definitions (or statically verified private

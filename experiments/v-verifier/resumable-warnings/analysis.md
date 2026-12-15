@@ -71,6 +71,24 @@ Selecting the clock alone or reversing the input rows preserved index
 2 without output. All eight objects matched the previous run and the
 guest reported the same eight load failures.
 
+Run 5838 used the same image. Of 8,181 records, 2,499 matched the
+instruction, flags and empty format. Requiring both bytes in permanent
+text excluded 76 records. All 2,423 remaining records kept their original
+indices and pointed into read-only data. The four objects and their four
+replacements matched run 5832 byte for byte. Run 5839 also checked a
+two-byte trap crossing the text boundary and both format bounds.
+
+A separate boot (5840) tested two ext4 entries. Each replacement removed
+1,072 native bytes and retained its branch. `ext4_break_layouts` requested
+site 4719 and grew from 7 to 8 slots. `ext4_update_dx_flag` requested
+4877 and grew from 17 to 20. Both original loads returned `-EINVAL`.
+Both replacements stopped at the missing warning function.
+The private archive
+`results/verified-scopes/053cacab04-warning-ranges-574c81e469d6/raw.tar.gz`
+contains the comparison, both boots and the additional fixture selection.
+After extraction, replay the latter from the repository root with
+`python3 DIR/ext.py TREE DIR/ext report` and the root on the module path.
+
 The experiment reads the image's relative bug table and matches the full
 inline chain, including file, line, column and discriminator. It accepts
 only the no-message x86 warning form with flags `0x903`, a 12-byte record,
@@ -87,6 +105,28 @@ stopped before boot on the launch argument type. Run 5557 collected the
 load errors but looked for the diagnostic on standard error. Run 5559
 retained the separate kernel logs.
 
+## Comparison with the resident warning function
+
+Run 3915 used revision `53b0b2e1e9` and kernel `81f3c1f685` with
+the same four pairs in one guest. The guest recorded the presence of
+`bpf_ebpfos_warn_once` before loading either variant. The four original
+objects returned `-EINVAL`. All four replacements reached later checks
+and returned `-EACCES`. No object published or ran. All lists were empty.
+
+| Entry | First remaining check |
+| --- | --- |
+| Reno | First argument of `tcp_slow_start` |
+| CUBIC | Access through a possibly null pointer |
+| Fair | Four unverified calls |
+| Clock | Two unverified calls |
+
+The [rows for run 3915](results.csv) include the full callee lists.
+Replay with `--report 3915 DIR`, where `DIR` is the retained output
+directory. For older runs without the symbol record, the first lowered
+result determines which diagnostics the remaining pairs must match.
+Replaying 3811 preserved all four missing-function results. Replaying
+3897 and 3902 reproduced the same eight outcomes as 3915.
+
 ## Limits and conclusion
 
 The thirteen calls resolve to nine candidate records. Both TCP objects
@@ -98,5 +138,6 @@ and preserve reporting, taint, panic policy and normal continuation.
 Other call and store checks remain in force.
 
 The prototype removed the native payloads and preserved the continuations.
-The missing resident function still prevents safe admission. No trusted
-or livepatch retry was used.
+The earlier image lacked the resident function. With it, argument,
+pointer and callee checks still prevent admission. No trusted or livepatch
+retry was used.

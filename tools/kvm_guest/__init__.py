@@ -57,6 +57,20 @@ def case_option(request, option, *, default=None, type=None, flag=False):
     return vars(options)[option.removeprefix('--').replace('-', '_')]
 
 
+def vm_overrides(request, *, default_image=None):
+    """Resolve optional guest inputs before changing into the example directory."""
+    args = []
+    image = request.config.getoption('--kernel-image')
+    if image:
+        args.extend(['--kernel-image', str(image.resolve())])
+    elif default_image:
+        args.extend(['--image', default_image])
+    library = case_option(request, '--library', type=Path)
+    if library:
+        args.extend(['--library', str(library.resolve())])
+    return args
+
+
 def owned_exec(parent, argv, *, direct=False, idle=None, export_transport='ram'):
     original = os.getppid()
     if original == 1 or (parent and original != parent):
