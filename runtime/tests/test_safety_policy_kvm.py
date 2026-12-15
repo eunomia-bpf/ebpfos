@@ -356,6 +356,22 @@ def test_safe_component_boundary(request, tmp_path):
         launch += f'/boundary {args} /output/{name}-logs /{variant}.o{trusted} > /output/{name} 2> /output/{name}.err\n'
     launch += """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
 ids() { /usr/bin/python3.12 -c 'import os; print(os.getpgid(0), os.getsid(0))'; }
+empty() {
+    ebpfos list > /output/$1-list
+    set -- /sys/fs/bpf/ebpfos/*
+    test ! -e "$1"
+}
+observe() {
+    ebpfos list > /output/$1-list
+    if [ "$#" -eq 2 ]; then
+        /boundary --published "$2" /sys/fs/bpf/ebpfos/* > /output/$1-programs
+    else
+        ids > /output/$1-ids
+    fi
+    ebpfos rollback > /output/$1-rollback
+    empty "$1-restored"
+    ids > /output/$1-restored
+}
 ids > /output/before
 """
     for case in cli_cases:
@@ -366,16 +382,16 @@ echo "$rc" > /output/{case}.rc
 /bin/busybox mv /{case}/verifier /output/{case}-logs
 """
         if case == 'nested':
-            launch += """ebpfos list > /output/refused-list
+            launch += """empty refused
 ids > /output/refused-ids
 ebpfos publish /nested --library /libcomponent.so --livepatch --scope pid --pid $$ > /output/retry 2> /output/retry.err
-ids > /output/retry-ids
-ebpfos rollback > /output/retry-rollback
-ids > /output/retry-restored
+observe retry
 """
-    launch += """ids > /output/published
-ebpfos rollback > /output/rollback 2> /output/rollback.err
-ids > /output/restored
+    launch += """observe registered
+ebpfos publish /nested --library /libcomponent.so --livepatch --scope global > /output/global-retry
+observe global-retry livepatch
+ebpfos publish /registered --library /libcomponent.so --safe --scope global > /output/global-registered
+observe global-registered safe
 """
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image').resolve(),
           files, launch, 'calls', timeout_seconds=240,
@@ -398,11 +414,34 @@ ids > /output/restored
     assert read('nested.err').count('verified ->') == len(edges)
     assert all(edge in read('nested.err') for edge in edges), read('nested.err')
     assert json.loads(read('refused-list')) == []
-    assert read('refused-ids') == read('before') == read('retry-restored')
-    retry = json.loads(read('retry'))
-    assert retry['policy'] == 'livepatch'
-    assert retry['id'] == json.loads(read('retry-rollback'))['rolled_back']
-    assert read('retry-ids').split() == ['63001', '63002']
+    assert read('refused-ids') == read('before')
+
+    def check_publication(name, policy, scope):
+        receipt = json.loads(read(name))
+        listed, = json.loads(read(name+'-list'))
+        kernel = listed.pop('kernel')
+        assert listed == receipt
+        assert receipt['policy'] == policy and receipt['tier'] == 'verified'
+        assert receipt['entry_tiers'] == dict.fromkeys(entries, 'verified')
+        assert receipt['scope'] == scope
+        assert receipt['id'] == json.loads(read(name+'-rollback'))['rolled_back']
+        assert json.loads(read(name+'-restored-list')) == []
+        assert read(name+'-restored') == read('before')
+        assert not kernel['detached']
+        if scope == 'pid':
+            assert read(name+'-ids').split() == ['63001', '63002']
+            assert read(name+'-ids') != read('before')
+            # A process link reports the selector, not the two selected programs.
+            assert kernel['type'] == 'kernel_rule' and kernel['versions'] == 1
+            assert kernel['program_id'] > 0
+            return
+        programs = [line.split() for line in read(name+'-programs').splitlines()]
+        assert sorted(row[0] for row in programs) == sorted(entries)
+        assert kernel['count'] == 2
+        assert sorted((m['target_btf_id'], m['program_id']) for m in kernel['members']) == sorted(
+            (int(target), int(program)) for _, target, program in programs)
+
+    check_publication('retry', 'livepatch', 'pid')
     for case, message in [('external', 'sleepable global function __x64_sys_getpgid() called in non-sleepable prog'),
                           ('unlock', 'without a matching acquire'),
                           ('field', 'write to non-allowlisted'),
@@ -413,12 +452,9 @@ ids > /output/restored
         log = gzip.decompress(entry.read_bytes()).decode()
         assert log.count(message) == (2 if case == 'unaudited' else 1), (log, read(case+'.err'))
     assert read('registered.rc').strip() == '0', read('registered.err')
-    published = json.loads(read('registered'))
-    assert published['policy'] == 'safe'
-    assert published['entry_tiers'] == dict.fromkeys(entries, 'verified')
-    assert published['id'] == json.loads(read('rollback'))['rolled_back']
-    assert read('published').split() == ['63001', '63002']
-    assert read('before') == read('restored') != read('published')
+    check_publication('registered', 'safe', 'pid')
+    check_publication('global-retry', 'livepatch', 'global')
+    check_publication('global-registered', 'safe', 'global')
     for name in ('mixed', 'callback_missing', 'both'):
         report = read(name)
         assert 'load=-13' in report and 'published=' not in report, (report, read(name+'.err'))

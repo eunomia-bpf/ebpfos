@@ -791,7 +791,7 @@ int rt_component_rule_info(int link, uint64_t *epoch, uint32_t *versions,
 {
  struct bpf_link_info info = {};uint32_t size = sizeof(info);
  if (bpf_link_get_info_by_fd(link,&info,&size)) return -errno;
- 
+ if (info.type != BPF_LINK_TYPE_KERNEL_RULE) return -EINVAL;
  *epoch=info.kernel_rule.epoch;*versions=info.kernel_rule.versions;
  *detached=info.kernel_rule.detached;*program=info.prog_id;return 0;
 }
