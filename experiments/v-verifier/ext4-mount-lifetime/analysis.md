@@ -5,6 +5,36 @@ dropped its first buffer reference. On successful reads the same address
 reappeared with a different buffer. A non-null address alone cannot
 establish that the mount still holds a reference covering a read.
 
+## Which object reaches the reader?
+
+The source passes a superblock to `ext4_has_journal_option`. On the
+x86-64 image at `2c8f409ec852`, the caller loads `s_fs_info` into the
+first argument register. The reader starts with a load at offset 120
+from that private object. We sampled the register on the read-only
+`noload` path before the call, leaving the call site free for redirection.
+
+Jobs 6064 and 6065 at `c90d653777` matched the argument to both the
+parent field and the object installed by that mount. Each boot ran
+four mounts before publication, while active and after rollback.
+
+| Job | Reader arguments matched | Failed mounts cleared before release | Unmounts cleared before release | Phases reusing the parent address across the two calls |
+| --- | ---: | ---: | ---: | ---: |
+| 6064 | 6/6 | 9/9 | 3/3 | 3/3 |
+| 6065 | 6/6 | 9/9 | 3/3 | 0/3 |
+
+In all three cases of parent address reuse the private object address
+changed. Grouping observations by parent address alone would join two
+different mounts. The checker follows each attempt from installation
+to the release argument, including failure before the reader runs.
+At each release site the parent field was zero and the argument matched
+the original private object. The probes never read through a released
+pointer. These observations cannot establish the extent of an arbitrary
+private allocation or a lifetime guarantee for concurrent readers.
+
+Each active phase recorded two verified hits and zero native hits.
+The native body ran twice in each surrounding phase. The caller stayed
+native throughout.
+
 ## Failed second read
 
 Jobs 5844 (`fdb6f7144b`) and 5847 (`72b47a89ea`) added a fourth mount
@@ -88,11 +118,20 @@ The original private archive
 contains both runs. Use `check.py` from `792da55d22` with
 `5827=first 5829=second` for the first six rows of [results.csv](results.csv).
 
+For jobs 6064 and 6065 extract
+`results/verified-scopes/c90d653777-mount-private/raw.tar.gz` outside
+the checkout. Run `bash DIR/replay.sh DIR` from the repository root,
+substituting the extraction path for `DIR`. It checks the final six
+rows and rejects 40 individual pointer changes per phase, 240 in all.
+Run `python3 DIR/ids.py DIR/second DIR/repeat` to compare address reuse.
+The same archive includes job 6061 with the earlier release checks alone.
+
 The additional archive
 `results/verified-scopes/72b47a89ea-ext4-reload-574c81e469d6/raw.tar.gz`
-contains the two later boots. Extract it outside the checkout and run
+contains jobs 5844 and 5847. At revision `0d70d2d13b`, extract it
+outside the checkout and run
 `bash DIR/replay.sh DIR` from the repository root with `DIR` replaced by
-the extraction path. It uses the saved checker for 5844 and the current
+the extraction path. It uses the saved checker for 5844 and that revision's
 checker for 5847. It compares the combined rows with the table and checks
 20 and 24 altered records respectively. The reload count includes only
 successful second reads. Keep raw traces private because they contain
