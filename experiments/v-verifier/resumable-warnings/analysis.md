@@ -147,6 +147,27 @@ under `$d` and its `sites.py` linked to the site reader as in the
 .venv/bin/python "$d/experiments/v-verifier/resumable-warnings/granted.py" "$tree" "$d/reno"
 ```
 
+The same comparison is now available in this checkout. From the
+repository root, set `tree` to the prepared tree and `out` to a fresh
+output path. The second command replays the two exports without booting.
+
+```sh
+export PYTHONPATH="$PWD"
+p=experiments/v-verifier/resumable-warnings
+python3 "$p/granted.py" "$tree" "$out"
+python3 "$p/granted.py" "$tree" "$out" --replay
+```
+
+The first boot permits writes to `tcp_sock.snd_cwnd` and
+`tcp_sock.snd_cwnd_cnt` and checks that the missing warning grant stops
+the load. The second adds the four requested sites for the growth
+callback. Replay checks the guest build notes and type data. It matches
+each request to its source owner and line, then checks all four calls and
+all stores in the inlined growth callback. It compares the loss window
+and threshold samples against native Reno. On a clean connection,
+acknowledgements can still be in flight at the middle sample, so only
+the initial and final windows must match.
+
 The fixture checks actual TCP callbacks, whose socket context differs from a
 direct function argument. Each column from attachment to detachment is
 a cumulative invocation count. The clean transfer grew the window from
