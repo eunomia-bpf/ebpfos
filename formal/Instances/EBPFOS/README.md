@@ -917,6 +917,17 @@ The original program supplies balance and external stack preservation
 for this argument. The replacement still needs its own admission
 checks before publication.
 
+At a reachable pause, `B2.IRQ.checkpoint` compares the entire inherited
+suffix with the entry stack and returns the remaining local saves.
+Changing an inherited bit fails this check even if all tokens match.
+`B2.IRQ.rollback_checkpoint` recovers the local stacks at the pause
+and at the endpoint without an instruction log from entry to pause.
+For a fixed continuation, only the recovered starting stack replays to
+that endpoint in either snapshot. A restore checks both the token and
+the saved bit, so removing a save cannot hide a different initial
+stack. A different starting stack may replay to a different endpoint.
+Matching a suffix alone does not establish reachability.
+
 The path witnesses possible execution without repeating native effects
 on the running system. Register values, stack bytes and pointers still
 need a separate transfer argument.

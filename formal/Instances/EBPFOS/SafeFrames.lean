@@ -1357,6 +1357,105 @@ theorem rollback_history {pcs more region : List Nat} {v : Machine}
   · intro n lookup empty ret
     exact exit n lookup (by simp [Relocation.machine, empty]) ret
 
+/-- Recover the local saves at a pause from the two stacks alone.
+Check the entire inherited suffix, including the saved bits. -/
+def checkpoint (base now : Saves) : Option Saves :=
+  let depth := now.length - base.length
+  if now.drop depth = base then some (now.take depth) else none
+
+theorem checkpoint_iff {base now pending : Saves} :
+    checkpoint base now = some pending ↔ now = pending ++ base := by
+  constructor
+  · unfold checkpoint
+    dsimp only
+    split
+    · next suffix =>
+      intro result
+      have split := List.take_append_drop (now.length - base.length) now
+      rw [suffix, Option.some.inj result] at split
+      exact split.symm
+    · simp
+  · rintro rfl
+    simp [checkpoint]
+
+private theorem advance_injective {pc : Nat} {left right result : Saves}
+    (a : advance p pc left = some result) (b : advance p pc right = some result) :
+    left = right := by
+  cases node : p.nodes[pc]? with
+  | none => simp [advance, node] at a
+  | some n =>
+    cases act : n.action with
+    | primitive op next =>
+      cases op with
+      | restoreIRQ t =>
+        cases left with
+        | nil => simp [advance, node, act] at a
+        | cons x xs =>
+          cases right with
+          | nil => simp [advance, node, act] at b
+          | cons y ys =>
+            obtain ⟨tx, bx⟩ := x
+            obtain ⟨ty, by'⟩ := y
+            cases dest : p.nodes[next]? <;>
+              simp [advance, node, act, dest] at a b
+            simp_all
+      | saveIRQ t =>
+        have same := a.trans b.symm
+        simpa [advance, node, act] using same
+      | _ => simpa [advance, node, act] using a.trans b.symm
+    | _ => simpa [advance, node, act] using a.trans b.symm
+
+/-- For a fixed continuation a successful final stack determines its
+starting stack. This does not require the trace to be reachable. -/
+theorem replay_injective {pcs : List Nat} {left right result : Saves}
+    (a : replay p pcs left = some result) (b : replay p pcs right = some result) :
+    left = right := by
+  induction pcs generalizing left right with
+  | nil => exact Option.some.inj (a.trans b.symm)
+  | cons pc rest ih =>
+    cases x : advance p pc left with
+    | none => simp [replay, x] at a
+    | some l =>
+      cases y : advance p pc right with
+      | none => simp [replay, y] at b
+      | some r =>
+        simp only [replay, x, y, Option.bind_some] at a b
+        have eq := ih a b
+        exact advance_injective x (eq.symm ▸ y)
+
+/-- For a reachable pause no prefix log is needed to recover local
+saves. Exactly one starting stack replays to the recovered endpoint,
+both in the replacement and after mapping its steps back. -/
+theorem rollback_checkpoint {more region : List Nat} {v : Machine}
+    (checked : check p = true) (target : check q = true) (balance : balanced p = true)
+    (opaqueOK : externalOK p b = true) (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified)
+    (new : Typed q ⟨r.pc f.entry, f.before, []⟩)
+    (ok : r.checkRegion p q f.entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (before : ContextTyping.Execution (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ u)
+    (after : Follows (ContextTyping.Step q native) (r.machine u) more v) :
+    ∃ carried pending,
+      checkpoint f.before.saved u.state.saved = some carried ∧
+      checkpoint f.before.saved v.state.saved = some pending ∧
+      ∀ proposed,
+        (replay q more proposed = some pending ↔ proposed = carried) ∧
+        (replay p (more.map back.pc) proposed = some pending ↔ proposed = carried) := by
+  obtain ⟨pcs, path⟩ := follows_iff.mp before
+  obtain ⟨carried, pending, first, _, start, replacement, original, finish, _⟩ :=
+    rollback_history checked target balance opaqueOK safe effects fn found owner body tier
+      new ok inv path after
+  rw [replay_append, first] at original
+  have restored : replay p (more.map back.pc) carried = some pending := original
+  refine ⟨carried, pending, checkpoint_iff.mpr start, checkpoint_iff.mpr finish, fun _ =>
+    ⟨⟨fun h => replay_injective h replacement, ?_⟩, ⟨fun h => replay_injective h restored, ?_⟩⟩⟩
+  · rintro rfl
+    exact replacement
+  · rintro rfl
+    exact restored
+
 -- The outer save inherited at entry records interrupts enabled. A
 -- nested save must restore the disabled state even after an enable.
 private def inheritedSave : ContextTyping.State :=

@@ -203,6 +203,10 @@ path calls into a `trusted` callee (see issue #2).
    stack into the replacement. Restoring a token there consumes the
    same saved bit as replaying the continuation in the original
    program. Both snapshots must accept the translated entry state.
+   At a reachable pause, `IRQ.rollback_checkpoint` recovers the
+   local saves by removing the inherited suffix, including its saved
+   bits. For a fixed continuation, only this local stack replays to
+   the recovered endpoint in either snapshot.
    The restored snapshot must pass
    its own admission checks. Moving live register values, pointers
    and stack bytes between native frames remains open.
