@@ -59,6 +59,14 @@ def test_record_result_calls(guest_arguments):
     assert gzip.decompress((data / 'module.rc.gz').read_bytes()).strip() == b'0'
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
-    assert len(rows) == 24 and all(row['passed'] == '1' for row in rows)
+    kinds = ('first', 'second', 'only', 'both', 'wide', 'array')
+    linked = {f'{policy}-entry_{kind}' for policy in ('safe', 'livepatch') for kind in kinds}
+    executed = linked | {f'ro_{kind}' for kind in kinds}
+    assert len(rows) == len({row['program'] for row in rows}) == 18 + len(linked)
+    assert {row['program'] for row in rows if row['comparisons'] != '0'} == executed
+    for row in rows:
+        assert (row['passed'], row['errors']) == ('1', '0'), row
+        if row['program'] in executed:
+            assert (row['load_rc'], row['link_rc'], row['comparisons']) == ('0', '0', '512'), row
     for path in data.glob('*.verifier.gz'):
         assert b'verifier bug' not in gzip.decompress(path.read_bytes())
