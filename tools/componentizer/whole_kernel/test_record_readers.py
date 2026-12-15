@@ -39,6 +39,20 @@ unsigned guarded(struct record *a) {
     struct record *p = a ? a : fallback();
     return p ? p->value : 0;
 }
+unsigned pick_pointer(struct record *a, struct record *b, int which) {
+    struct record *p = which ? a : b;
+    unsigned *q = p ? p->ptr : 0;
+    return q ? *q : 0;
+}
+unsigned fallback_pointer(struct record *a) {
+    struct record *p = a ? a : fallback();
+    return p && p->ptr ? *p->ptr : 0;
+}
+unsigned *scalar_bits(struct record *a, struct record *b, int which) {
+    unsigned *bits;
+    __builtin_memcpy(&bits, (which ? a : b), sizeof(bits));
+    return bits;
+}
 unsigned indexed(struct record *a, struct record *b, int i) {
     return (i ? a : b)[i].value;
 }
@@ -62,9 +76,10 @@ unsigned advance(struct record *p) {
                    env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
     emitted = bound.read_text()
     assert 'phi ptr' in emitted and 'select i1' in emitted
-    # Each origin must supply its own field. Dynamic offsets, a pointer slot
-    # read as an integer and a loop advancing the base have no fixed scalar.
-    for name, count in [('pick', 2), ('guarded', 1), ('indexed', 0),
+    # Check each origin independently. Neither direction of a pointer/integer
+    # reinterpretation nor a changing field offset describes a record read.
+    for name, count in [('pick', 2), ('guarded', 1), ('pick_pointer', 2),
+                        ('fallback_pointer', 1), ('scalar_bits', 0), ('indexed', 0),
                         ('pointer_bits', 0), ('advance', 0)]:
         definition = next(line for line in emitted.splitlines()
                           if line.startswith('define ') and '@'+name+'(' in line)

@@ -1392,7 +1392,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         writer=true;
       } else if (isa<PHINode>(instruction) || isa<SelectInst>(instruction)) {
         // A choice of field addresses need not have one nominal base.
-        // Check scalar reads against this origin's layout and forwarded
+        // Check field reads against this origin's layout and forwarded
         // arguments at the call. Other origins and bounds stay independent.
         SmallVector<std::pair<Value *,int64_t>,8> choices{{instruction,state.offset}};
         DenseMap<Value *,int64_t> visited;
@@ -1416,12 +1416,19 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
             }
             if(auto *call=dyn_cast<CallBase>(use);call && forwarded(*call,choice))continue;
             auto *load=dyn_cast<LoadInst>(use);
-            if(!state.layout || !load || load->getPointerOperand()!=choice || !load->getType()->isIntegerTy())return false;
+            if(!state.layout || !load || load->getPointerOperand()!=choice)return false;
             auto width=types.layout.getTypeStoreSize(load->getType());
             auto field=width.isScalable() ? std::nullopt :
                 types.field(state.object,offset,width.getFixedValue());
             auto *native=field ? types.image.type(types.image.strip(*field,false)):nullptr;
-            if(!native || !(btf_is_int(native) || btf_is_enum(native) || btf_is_enum64(native)))return false;
+            if(!native)return false;
+            // Only the read-only retry can stop at a pointer member. Each
+            // origin describes its own slot. The verifier checks the loaded
+            // pointer independently, including its nullability.
+            if(!followLoadedPointers && load->getType()->isPointerTy() && btf_is_ptr(native) &&
+                objectFieldSource(state.source,offset,width.getFixedValue()))continue;
+            if(!load->getType()->isIntegerTy() ||
+                !(btf_is_int(native) || btf_is_enum(native) || btf_is_enum64(native)))return false;
           }
         }
       } else if (isa<ICmpInst>(instruction) || isa<ReturnInst>(instruction)) {
