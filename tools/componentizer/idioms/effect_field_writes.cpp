@@ -823,6 +823,43 @@ static Binding sourceStorageBinding(Value *destination,const ebpfos::BTF &image,
   if(result.root)result.reason="";
   active.erase(destination);return result;
 }
+// Corroborate a layout candidate with the source of its guarded base.
+// A nonzero address is not an allocation or lifetime proof. Keep this
+// evidence out of loadingBindings and all writer authority tables.
+static bool guardedReturnLayout(Value *destination, unsigned record, int64_t offset,
+                                Instruction &store, DominatorTree &dominance) {
+  if (!StorageTypes || !isa<StoreInst>(store))return false;
+  int64_t displacement=0;
+  Value *base=GetPointerBaseWithConstantOffset(destination,displacement,StorageTypes->layout);
+  if (displacement!=offset || !base->getType()->isPointerTy() ||
+      base->getType()->getPointerAddressSpace())return false;
+  // Single-input exit PHIs preserve the exact value checked inside a loop.
+  SmallPtrSet<Value *,8> seen;
+  while (auto *phi=dyn_cast<PHINode>(base)) {
+    if (phi->getNumIncomingValues()!=1)break;
+    if (!seen.insert(phi).second)return false;
+    base=phi->getIncomingValue(0);
+  }
+  SmallVector<Value *,4> alternatives;
+  if (auto *phi=dyn_cast<PHINode>(base))
+    alternatives.append(phi->incoming_values().begin(),phi->incoming_values().end());
+  else if (auto *select=dyn_cast<SelectInst>(base))
+    alternatives={select->getTrueValue(),select->getFalseValue()};
+  else alternatives.push_back(base);
+  bool producer=false;
+  for (auto *value:alternatives) {
+    if (isa<ConstantPointerNull>(value))continue;
+    auto *call=dyn_cast<CallInst>(value);
+    auto *callee=call ? call->getCalledFunction():nullptr;
+    if (!callee || callee->isDeclaration() || call->hasOperandBundles() ||
+        call->getCallingConv()!=callee->getCallingConv() ||
+        call->getFunctionType()!=callee->getFunctionType() ||
+        ebpfos::sourceReturnStorage(*callee,*StorageTypes,true)!=record)return false;
+    producer=true;
+  }
+  return producer && ebpfos::image_nonnull_detail::sourceNonnullByBranch(base,store,dominance);
+}
+
 static std::vector<Binding> loadingBindingsImpl(Value *destination, Function &function,
     const btf_type *signature, const ebpfos::BTF &image, bool bounded,
     SmallPtrSetImpl<Value *> &joins) {
@@ -1569,7 +1606,9 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       // and the unknown writer; never mix it into a declaring field's values.
       if(bindings.empty() && SourceAccesses)
         for(auto address:SourceAccesses->writes(destination,bytes)) {
-          effects<<function.getName()<<'\t'<<site<<"\tsource_aggregate_layout_candidate\t"
+          bool guarded=guardedReturnLayout(destination,address.object,address.offset,instruction,dominance);
+          effects<<function.getName()<<'\t'<<site<<'\t'
+              <<(guarded ? "guarded_return_layout_candidate" : "source_aggregate_layout_candidate")<<'\t'
               <<address.object<<'\t'<<address.offset<<'\t'<<bytes<<"\t0\t1\t0\n";
           // The stored integer's branch bound is useful independently of
           // the still-unresolved destination. Keep this in the diagnostic
