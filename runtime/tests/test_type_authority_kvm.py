@@ -240,11 +240,13 @@ int main(int argc, char **argv)
     checked(setsockopt(sender, IPPROTO_TCP, TCP_CONGESTION, "field_test", 10));
     checked(connect(sender, (sockaddr *)&addr, len));
     int peer = checked(accept(listener, nullptr, nullptr));
-    // Drop the first segment only on this peer. Let the retransmission through.
+    // A tail loss probe can recover a single drop without entering loss.
+    // Keep this peer blocked through the first threshold callback.
     sock_filter drop = BPF_STMT(BPF_RET | BPF_K, 0);
     sock_fprog filter = {1, &drop};
     checked(setsockopt(peer, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
     assert(send(sender, "x", 1, 0) == 1);
+    while (!profile(loss).run_cnt) usleep(1000);
     checked(setsockopt(peer, SOL_SOCKET, SO_DETACH_FILTER, &filter, sizeof(filter)));
     char data;
     assert(recv(peer, &data, 1, 0) == 1 && data == 'x');
