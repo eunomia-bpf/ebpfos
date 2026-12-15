@@ -635,6 +635,39 @@ A scope label is never an attachment of a provider to a cgroup or object.
 `Instances/EBPFOS/RuleSelection.lean` supplies the new restricted-body instance;
 its source/ISA proof does not claim complete L6 production integration.
 
+### Scoped rule ownership
+
+[`Rules.Ownership`](RuleSelection.lean) checks the inputs to selection.
+Each link reserves native task addresses and original operations tables
+across all its prepared versions. Two versions of one link can name the
+same table. Two independent links can reserve it only for disjoint
+subtrees. A currently inactive version still matters because a new
+selection program can choose it later.
+
+`conflict_iff` relates the pairwise check to a common ancestry path and
+target. The path consists of group identities from the root through the
+current group. An empty scope covers every path. For nested groups the
+deeper path witnesses overlap even if no task currently occupies it.
+`attach_iff` proves the check necessary and sufficient to preserve at
+most one owner per path and target in an exclusive list.
+
+`exclusive` preserves this property through serialized attachment,
+program replacement, detach and group removal. `stale_after_replace`
+requires the first replacement to change program identity. Reinstalling
+the same program leaves that identity current. `rebind_iff` shows that
+removing a group frees a candidate exactly when every conflicting link
+belonged to the removed group. A surviving ancestor can still block it.
+`selected_once` counts contributions in a single snapshot for arbitrary
+program results, including zero and out-of-range selections.
+
+The [ownership check and updates](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/kernel/ebpfos/kernel_rule.c#L471)
+supply the implementation reference. The proof assumes accurate target
+and ancestry resolution, stable group identities and serialized publication.
+It covers the ownership condition only. Liveness checks, resource limits,
+locking, program verification and correspondence to a complete cached
+choice remain separate obligations.
+
+
 ## Queue drain before representation movement
 
 | Checked rule | Implementing code | Original boundary contract |
