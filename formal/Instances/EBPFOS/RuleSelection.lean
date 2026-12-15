@@ -272,6 +272,17 @@ theorem replace_preserves {expected : Option Nat} {next : Nat}
   cases Option.some.inj same
   rfl
 
+/-- A verified local entry together with its call boundary in the
+program that supplied its body. -/
+def VerifiedEntry (q : Program) (next : SafeCalls.Boundary) (r : Root) (id : Nat)
+    (f : ContextTyping.Function) : Prop :=
+  q.functions[id]? = some f ∧ next.member id = some .verified ∧ f.external = false ∧
+  Typed q ⟨f.entry, r.before, []⟩ ∧
+  ∀ native u, ContextTyping.Execution (ContextTyping.Step q native)
+    ⟨f.entry, r.before, []⟩ u →
+    ∀ n, q.nodes[u.pc]? = some n →
+      ∀ callee resume, n.action = .call callee resume → next.member callee ≠ some .trusted
+
 /-- The selected target has one contributing link. The actual version's
 required entry starts verified, and no call at any depth targets trusted
 code during a new execution in this snapshot. -/
@@ -284,12 +295,7 @@ theorem selected_root {p : Program} {old next : SafeCalls.Boundary}
     links.countP (selects path run ctx target) = 1 ∧
     bindings.required target ≠ [] ∧ ∀ r ∈ bindings.required target,
       ∃ id f, bindings.resolve (run a.program ctx - 1) target r.slot = some id ∧
-        q.functions[id]? = some f ∧ next.member id = some .verified ∧ f.external = false ∧
-        Typed q ⟨f.entry, r.before, []⟩ ∧
-        ∀ native u, ContextTyping.Execution (ContextTyping.Step q native)
-          ⟨f.entry, r.before, []⟩ u →
-          ∀ n, q.nodes[u.pc]? = some n →
-            ∀ callee resume, n.action = .call callee resume → next.member callee ≠ some .trusted := by
+        VerifiedEntry q next r id f := by
   have unique := selected_once published path run ctx target
   have active := List.countP_pos_iff.mpr ⟨a, member, chosen⟩
   have valid := (alternatives_iff ctx).mp bound path run target chosen
@@ -300,6 +306,69 @@ theorem selected_root {p : Program} {old next : SafeCalls.Boundary}
     published_root checked clean updated roots needed
   exact ⟨id, f, resolved, found, tier, localFn, typed,
     fun native u exec n atPC => ((safe native u exec).2 n atPC).1⟩
+
+variable {Store Observation : Type} {body : Behavior Store Observation}
+    {s started u : RuleSelection.State Context Store}
+    {thread root point epoch : Nat} {scope : Scope} {kind : Boundary}
+    {cache : Cache Context}
+
+/-- The begin event installs an immutable record of the current
+outer choice. A later rule update need not preserve that choice. -/
+private theorem begin_choice (wf : RuleSelection.WellFormed s)
+    (found : s.caches point = some cache)
+    (start : RuleSelection.Step body .live s
+      (some (.begin thread root point scope epoch kind)) started) :
+    ∃ origin, started.origins root = some origin ∧ origin.choice = s.rule cache.context := by
+  cases start
+  rename_i selected current _ _ lookup
+  have same := Option.some.inj (found.symm.trans lookup)
+  subst cache
+  exact ⟨⟨selected, point, kind⟩, by simp [put], outer_selection wf lookup current⟩
+
+/-- The provider-to-function correspondence is needed only at the
+original outer boundary. Old work may remain queued or resume after
+the current rule has changed. Its own provider stays resident and
+cannot be retired while the work holds the choice. -/
+theorem retained_root {p : Program} {old next : SafeCalls.Boundary}
+    {decode : Provider → Entry → Option Nat} {trace} {task : RuleSelection.Task} {place : Nat}
+    (published : Published links) (member : a ∈ links)
+    (chosen : selects path run cache.context target a = true)
+    (checked : check q = true) (clean : violations p old = [])
+    (updated : recheck p old q next = [])
+    (bound : checkAlternatives q next.member bindings a = true)
+    (mapped : ∀ r ∈ bindings.required target,
+      ((s.rule cache.context).entries r.slot).bind (fun provider => decode provider r.slot) =
+        bindings.resolve (run a.program cache.context - 1) target r.slot)
+    (wf : RuleSelection.WellFormed s) (found : s.caches point = some cache)
+    (start : RuleSelection.Step body .live s
+      (some (.begin thread root point scope epoch kind)) started)
+    (history : Replacement.Execution (RuleSelection.Step body .live) started trace u)
+    (held : u.queued place = some task ∨ u.active place = some task)
+    (lineage : task.origin = root) :
+    bindings.required target ≠ [] ∧ ∀ r ∈ bindings.required target,
+      ∃ provider id f, RuleSelection.resolve .live u task r.slot = some provider ∧
+        u.resident provider ∧ ¬ RuleSelection.Unreferenced u provider ∧
+        decode provider r.slot = some id ∧ VerifiedEntry q next r id f := by
+  obtain ⟨_, nonempty, roots⟩ := selected_root published member chosen checked clean updated bound
+  obtain ⟨origin, recorded, initial⟩ := begin_choice wf found start
+  have formed := RuleSelection.preservation wf start
+  have retained : task.choice = origin.choice ∧ Resident u.resident origin.choice := by
+    rcases held with pending | active
+    · exact queued_history_configuration formed history recorded pending lineage
+    · exact active_history_configuration formed history recorded active lineage
+  refine ⟨nonempty, ?_⟩
+  intro r required
+  obtain ⟨id, f, resolved, safe⟩ := roots r required
+  have key := (mapped r required).trans resolved
+  rw [← initial] at key
+  cases binding : origin.choice.entries r.slot with
+  | none => simp [binding] at key
+  | some provider =>
+    have live : task.choice.entries r.slot = some provider := by rw [retained.1, binding]
+    refine ⟨provider, id, f, live, retained.2 _ _ binding, ?_, by simpa [binding] using key, safe⟩
+    rcases held with pending | active
+    · exact queued_blocks_retirement pending live
+    · exact active_blocks_retirement active live
 
 /- Both alternatives reserve the same table but count as one owner.
 A task binding with the same number is a separate kind of target. -/

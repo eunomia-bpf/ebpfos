@@ -681,6 +681,17 @@ context-checked program with a common resource layout. Resident policy
 must supply all required slots and the actual resolution for each
 version. A zero or out-of-range selection provides no entry guarantee.
 
+`retained_root` follows that selection through a live operation.
+At the outer boundary, decoding the provider for each required slot
+must yield the function resolved for the chosen version. For any
+queued or active descendant of that operation, the provider remains
+resident and cannot retire. Its entry retains the original verified
+call boundary even if a later rule selects a different version for
+new operations. This uses the original program and resident contracts.
+It assumes that decoding a retained provider and slot continues to
+identify that body. It does not transfer the proof to a new body or
+cover work after its last reference is released.
+
 The [ownership check and updates](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/kernel/ebpfos/kernel_rule.c#L471)
 supply the implementation reference. The proof assumes accurate target
 and ancestry resolution, stable group identities and serialized publication.
