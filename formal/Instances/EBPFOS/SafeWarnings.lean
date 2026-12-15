@@ -65,6 +65,146 @@ theorem constant_unique {w : Policy} {key : Binding} {a b : Option Nat}
   have eq : i = j := by simpa using congrArg (List.map Prod.snd) (x.symm.trans y)
   rw [eq]
 
+namespace Linked
+
+/-- Complete linked table, with one slot even for a record that did not
+resolve to a warning. The upper bound is exclusive. -/
+structure Table where
+  base : Nat
+  limit : Nat
+  rows : List (Option Record)
+  starts : List (Option Nat)
+  stops : List (Option Nat)
+
+/-- Each boundary symbol must have one definition. Keep undefined
+occurrences as absent values so they cannot hide a duplicate. -/
+def Fits (t : Table) : Prop :=
+  t.limit = t.base + 12 * t.rows.length ∧ t.limit < 2^64 ∧ t.rows.length ≤ 2^32 ∧
+  t.starts = [some t.base] ∧ t.stops = [some t.limit]
+
+instance (t : Table) : Decidable (Fits t) := by
+  unfold Fits
+  infer_instance
+
+private def wanted (origin : Nat) : Record := ⟨origin, 0x903, 12, true, false⟩
+
+/-- Number every slot before selecting the eligible records. -/
+def indices (t : Table) (origin : Nat) : List Nat :=
+  (t.rows.zipIdx.filter fun row => decide (row.1 = some (wanted origin))).map Prod.snd
+
+variable {t : Table} {origin i : Nat}
+
+private theorem hit :
+    i ∈ indices t origin ↔ t.rows[i]? = some (some (wanted origin)) := by
+  simp only [indices, List.mem_map, List.mem_filter, List.mem_zipIdx_iff_getElem?,
+    decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨row, j⟩, ⟨found, eq⟩, same⟩
+    change row = _ at eq
+    change j = i at same
+    subst row j
+    exact found
+  · intro found
+    exact ⟨⟨some (wanted origin), i⟩, ⟨found, rfl⟩, rfl⟩
+
+private theorem unique :
+    indices t origin = [i] ↔ t.rows[i]? = some (some (wanted origin)) ∧
+      ∀ j, t.rows[j]? = some (some (wanted origin)) → j = i := by
+  constructor
+  · intro one
+    refine ⟨hit.mp (by simp [one]), fun j found => ?_⟩
+    simpa [one] using hit.mpr found
+  · rintro ⟨found, only⟩
+    have nodup : (indices t origin).Nodup := by
+      unfold indices
+      apply List.Nodup.sublist (List.Sublist.map Prod.snd List.filter_sublist)
+      rw [List.zipIdx_map_snd]
+      exact List.nodup_range'
+    have mem := hit.mpr found
+    have all : ∀ j ∈ indices t origin, j = i := fun j h => only j (hit.mp h)
+    cases eq : indices t origin with
+    | nil => simp [eq] at mem
+    | cons j tail =>
+      rw [eq] at all nodup
+      obtain ⟨rfl, rest⟩ := List.forall_mem_cons.mp all
+      cases tail with
+      | nil => rfl
+      | cons k ks =>
+        have same := rest k (by simp)
+        simp [same] at nodup
+
+/-- Resolve a resident grant for one original inline instance against
+the running image. A malformed extent or ambiguous grant supplies no site. -/
+def policy (t : Table) (target : Nat) (grants : Binding → List Nat) : Policy where
+  target := target
+  image := fun i => t.rows[i]?.join
+  sites := fun key =>
+    if Fits t then
+      match grants key with
+      | [origin] => (indices t origin).map fun i => (origin, i)
+      | _ => []
+    else []
+
+variable {target : Nat} {grants : Binding → List Nat} {key : Binding}
+
+/-- The operand cannot disambiguate two records of the same original
+site. The whole table must fit the ordinal space. -/
+theorem approved_iff :
+    Approved (policy t target grants) key (some i) ↔
+      Fits t ∧ i < 2^32 ∧ ∃ o, grants key = [o] ∧
+        t.rows[i]? = some (some ⟨o, 0x903, 12, true, false⟩) ∧
+        ∀ j, t.rows[j]? = some (some ⟨o, 0x903, 12, true, false⟩) → j = i := by
+  constructor
+  · rintro ⟨o, j, sites, eq, small, _⟩
+    have same := Option.some.inj eq
+    subst j
+    simp only [policy] at sites
+    split at sites
+    · rename_i extent
+      split at sites
+      · rename_i orig binding
+        obtain ⟨k, one, pair⟩ := List.map_eq_singleton_iff.mp sites
+        have idx := (Prod.mk.inj pair).2
+        subst k
+        exact ⟨extent, small, orig, binding, unique.mp one⟩
+      · contradiction
+    · contradiction
+  · rintro ⟨extent, small, o, binding, found, only⟩
+    have one : indices t o = [i] := unique.mpr ⟨found, only⟩
+    exact ⟨o, i, by simp only [policy, if_pos extent, binding, one, List.map_cons, List.map_nil],
+      rfl, small,
+      by simp [policy, found]⟩
+
+/-- Each approved request addresses one complete record. Recovering the
+index by subtraction and division uses the full section base. -/
+theorem record_address (ok : Approved (policy t target grants) key (some i)) :
+    let address := t.base + 12 * i
+    t.base ≤ address ∧ address + 12 ≤ t.limit ∧ address < 2^64 ∧
+    (address - t.base) % 12 = 0 ∧ (address - t.base) / 12 = i := by
+  obtain ⟨⟨extent, limit, _⟩, _, _, _, found, _⟩ := approved_iff.mp ok
+  obtain ⟨bound, _⟩ := List.getElem?_eq_some_iff.mp found
+  dsimp
+  omega
+
+/-- Inserting any nonempty prefix of records makes the old operand
+invalid for the same grant, even if the old index is still in bounds. -/
+theorem stale_after_prepend (ok : Approved (policy t target grants) key (some i))
+    (extra : List (Option Record)) (added : extra ≠ []) (base limit : Nat)
+    (starts stops : List (Option Nat)) :
+    accepts (policy ⟨base, limit, extra ++ t.rows, starts, stops⟩ target grants) key (some i) = false := by
+  obtain ⟨_, _, o, binding, found, _⟩ := approved_iff.mp ok
+  apply Bool.eq_false_iff.mpr
+  intro accepted
+  obtain ⟨_, _, other, newBinding, _, only⟩ := approved_iff.mp (accepts_iff.mp accepted)
+  have same : o = other := by simpa using binding.symm.trans newBinding
+  subst other
+  have moved := only (extra.length + i) (by
+    rw [List.getElem?_append_right (by omega), Nat.add_sub_cancel_left]
+    exact found)
+  exact added (by simpa using (show extra.length = 0 by omega))
+
+end Linked
+
 /-- The direct, registered operation must preserve the resource state.
 The ordinary call check separately enforces program permission. -/
 def scan (p : Program) (b : Boundary) (w : Policy) (slot root : Nat)

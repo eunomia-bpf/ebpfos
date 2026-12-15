@@ -533,6 +533,19 @@ before considering the operand. A missing or ambiguous binding fails.
 even if the warning never returns. The original flags are `0x903`, the
 record occupies 12 bytes and the warning returns without a message.
 
+`Linked.policy` derives the ordinal from a complete decoded image.
+A unique pair of defined start and stop symbols must match the section.
+The table can contain at most 2^32 slots. Each slot keeps its position
+even if the record has no eligible warning.
+`Linked.approved_iff` requires one resident grant and exactly one matching
+record in the entire table. A request cannot choose between duplicates.
+`Linked.record_address` proves that the complete record fits in the linked
+section and that dividing its byte offset by 12 recovers the operand.
+`Linked.stale_after_prepend` rules out reuse of the old number after
+inserting any nonempty prefix, for the same grant and original identity.
+Extracting every slot and its immutable facts from the linked image
+remains a premise.
+
 `shared_once` uses a single bit per image ordinal across entries. A first
 report subject to panic has no continuation. On normal return,
 `returning_site` preserves the resolved root, resource state and caller

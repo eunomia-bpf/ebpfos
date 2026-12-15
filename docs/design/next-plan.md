@@ -157,7 +157,10 @@ path calls into a `trusted` callee (see issue #2).
    For a returning warning, the [site proof](../../formal/Instances/EBPFOS/SafeWarnings.lean)
    requires a direct, permitted call with one constant 32-bit site number.
    It binds the original no-message record to the entry, owner, instruction,
-   context and successor. A normal return preserves the checked stack and
+   context and successor. The ordinal counts every 12-byte slot from the
+   start of the linked table. With a fixed grant, inserting records at the
+   front invalidates the old number even if it still lies in the table.
+   A normal return preserves the checked stack and
    resource state. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/analysis.md)
    supplies candidate numbers. Resident authorization, the actual reporting
    effects and their write footprint remain separate obligations.
