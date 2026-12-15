@@ -15,3 +15,20 @@ fair,original,4288,299,0,0,load failed: -EINVAL,5595
 fair,lowered,0,307,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,5595
 clock,original,1072,62,0,0,load failed: -EINVAL,5595
 clock,lowered,0,63,1,0,cannot find address for kernel function bpf_ebpfos_warn_once,5595
+reno,original,4512,68,0,0,load failed: -EINVAL,3820
+reno,lowered,0,76,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,3820
+cubic,original,4512,382,0,0,load failed: -EINVAL,3820
+cubic,lowered,0,390,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,3820
+fair,original,4512,299,0,0,load failed: -EINVAL,3820
+fair,lowered,0,307,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,3820
+clock,original,1128,62,0,0,load failed: -EINVAL,3820
+clock,lowered,0,63,1,0,cannot find address for kernel function bpf_ebpfos_warn_once,3820
+cubictcp_init,original,0,24,0,1,verified,3822
+reno,original,4512,68,0,0,load failed: -EINVAL,3822
+reno,lowered,0,76,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,3822
+cubic,original,4512,382,0,0,load failed: -EINVAL,3822
+cubic,lowered,0,390,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,3822
+fair,original,4512,299,0,0,load failed: -EINVAL,3822
+fair,lowered,0,307,4,0,cannot find address for kernel function bpf_ebpfos_warn_once,3822
+clock,original,1128,62,0,0,load failed: -EINVAL,3822
+clock,lowered,0,63,1,0,cannot find address for kernel function bpf_ebpfos_warn_once,3822

@@ -138,3 +138,33 @@ The table measures static relationships. It cannot establish that an
 individual warning condition holds, that a particular context permits
 reporting, or that a submitted object is entitled to trigger a record.
 It does not follow indirect or transitive calls or grant any permission.
+
+## Same-boot publication control
+
+The four lowered objects still stopped at the missing resident function
+with zero instructions processed. The four originals returned `-EINVAL`.
+In the same guest, the ordinary `cubictcp_init` component published at the
+verified tier under `safe`. It had 24 instruction slots, no native bytes
+and no warning calls. The rollback ID matched the publication ID. The
+listing was empty after each of the nine attempts.
+
+| Run | Revision | Paired objects published | Ordinary control published |
+| --- | --- | ---: | ---: |
+| 3820 | `1862a676f7` | 0/8 | not included |
+| 3822 | `1202f3ff85` | 0/8 | 1/1 |
+
+Both runs used the conversion from `6470183f97`, the same kernel image
+as run 3811, four virtual CPUs, 1024 MiB and one boot each. All eight
+paired objects and all four request files matched run 3811 byte for
+byte. Each guest exported BTF identical to the selected image. Each
+conversion accepted the unchanged source and refused eleven altered
+inputs. The [results](results.csv) keep the ordinary control separate
+from both variants of the warning cases.
+
+For these runs the command above takes a fresh output directory.
+The comparison runs before boot and writes `resident.csv` there.
+Each fixture call must match both its containing function and the
+requested ordinal in order. Reading the constant stops at the start
+of the function. This is a check of the emitted fixture layout.
+The positive control establishes publication and rollback only.
+No warning delivery or TCP callback execution was measured.
