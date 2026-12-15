@@ -128,6 +128,16 @@ KVM differential result.
 
 ## Pointer authority and all-writer candidates
 
+The read and pointer-write reports (`--writer-bounds FILE` with suffixes
+`.reads.tsv` and `.pointers.tsv`) also record whole pointer accesses to
+an anonymous union directly inside a structure. When every named arm
+has the same pointer type ID at offset zero, one slot such as
+`{left,right}` names all alternatives in declaration order. Its offset
+is relative to the containing structure. The read keeps
+`unresolved_storage=1` and the write keeps an `unresolved_union_alias`
+obligation. Neither observation selects an active member, proves a
+lifetime, or contributes to pointer authority or non-null candidates.
+
 Add `--pointer-table pointers.tsv --nullability facts.tsv` to analyze original
 pointer writes across the same complete input module. Pointer authority stays
 grouped by source function and includes the stored value's proof obligation.

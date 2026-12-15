@@ -206,6 +206,59 @@ struct stored *made_joined(unsigned n, unsigned choose) {
                                    for row in unknown_layouts), unknown_layouts
     print('CONSTRUCTOR_LAYOUT_CONTROLS 7 errors=0 source_unchanged=1 read_promotions=0')
 
+def alias_controls(tool, out):
+    """Shared pointer storage can be observed without resolving its writer."""
+    out.mkdir()
+    src = out/'slots.c'
+    src.write_text("""struct item { int n; };
+struct other { int n; };
+struct record {
+    unsigned long padding;
+    union { struct item *left; struct item *right; };
+    union { struct item *one; struct other *two; };
+    union { struct item *three; unsigned long bits; };
+};
+struct item *exchange(struct record *p, struct item *v) {
+    struct item *old = p->left;
+    p->right = v;
+    return old;
+}
+struct item *mixed(struct record *p, struct item *v) {
+    struct item *old = p->one;
+    p->one = v;
+    return old;
+}
+struct item *overlay(struct record *p, struct item *v) {
+    struct item *old = p->three;
+    p->three = v;
+    return old;
+}
+""")
+    common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', src]
+    for name, flags in [('slots.o', []), ('slots.bc', ['-emit-llvm'])]:
+        run([*common, *flags, '-o', out/name], out/(name+'.log'),
+            record=out/'commands.json', label=name)
+    run([tool.resolve(), '--input', out/'slots.bc', '--btf', out/'slots.o',
+         '--table', out/'writes', '--report', out/'report', '--load-table', out/'load',
+         '--pointer-table', out/'authority', '--nullability', out/'facts',
+         '--writer-bounds', out/'bounds'], out/'analysis.log',
+        record=out/'commands.json', label='pointer-slots')
+
+    def rows(name):
+        with (out/name).open() as stream:
+            return list(csv.DictReader(stream, delimiter='\t'))
+
+    read, = rows('bounds.reads.tsv')
+    write, = rows('bounds.pointers.tsv')
+    for row in (read, write):
+        assert (row['function'], row['type'], row['field']) == ('exchange', 'record', '{left,right}'), row
+        assert (row['offset'], row['bytes'], row['read_promotion']) == ('8', '8', '0'), row
+    assert read['unresolved_storage'] == '1' and write['value_obligation'] == 'unresolved_union_alias'
+    assert not rows('authority') and not rows('facts') and not rows('load')
+    assert {r['function'] for r in rows('bounds.unknown.tsv')
+            if r['reason'] == 'unresolved_destination_span'} == {'exchange', 'mixed', 'overlay'}
+
+
 def main():
     global a, args, before, check, expected, f, facts, ir, name, nonnull, old, operation, origin, out, p, pointer, text, w
     p=argparse.ArgumentParser(description=__doc__)
@@ -244,5 +297,6 @@ def main():
             effective_nullable=f['effective_nullable'],passed=1))
     with(out/'checks.csv').open('w',newline='')as f:
         w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+    alias_controls(a.tool, out/'aliases')
     constructor_controls(a.tool, out/'constructors')
     print(f'SOURCE_POINTER_WORD_CONTROLS {len(rows)} errors=0 source_unchanged=1 read_promotions=0')
