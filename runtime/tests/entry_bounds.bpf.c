@@ -22,11 +22,15 @@ struct wrapper {
 };
 
 #ifdef CUBIC
+extern void cubictcp_init(struct sock *);
+extern void cubictcp_state(struct sock *, __u8);
 extern void cubictcp_cwnd_event_tx_start(struct sock *);
 extern __u32 cubictcp_recalc_ssthresh(struct sock *);
 extern __u32 tcp_reno_undo_cwnd(struct sock *);
 
 struct tcp_congestion_ops {
+	void (*init)(struct sock *);
+	void (*set_state)(struct sock *, __u8);
 	void (*cwnd_event_tx_start)(struct sock *);
 	__u32 (*ssthresh)(struct sock *);
 	__u32 (*undo_cwnd)(struct sock *);
@@ -52,6 +56,18 @@ __u32 BPF_PROG(undo, struct sock *sk)
 	return tcp_reno_undo_cwnd(sk);
 }
 
+SEC("struct_ops")
+void BPF_PROG(initialize, struct sock *sk)
+{
+	cubictcp_init(sk);
+}
+
+SEC("struct_ops")
+void BPF_PROG(state, struct sock *sk, __u8 next)
+{
+	cubictcp_state(sk, next);
+}
+
 /* Keep the window fixed during the transmit-start exercise. */
 SEC("struct_ops")
 void BPF_PROG(fixed_window, struct sock *sk, __u32 ack, __u32 acked)
@@ -60,6 +76,8 @@ void BPF_PROG(fixed_window, struct sock *sk, __u32 ack, __u32 acked)
 
 SEC(".struct_ops")
 struct tcp_congestion_ops field_ops = {
+	.init = (void *)initialize,
+	.set_state = (void *)state,
 	.cwnd_event_tx_start = (void *)tx_start,
 	.ssthresh = (void *)threshold,
 	.undo_cwnd = (void *)undo,

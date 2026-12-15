@@ -146,7 +146,8 @@ def test_cubic_array_writes(request, tmp_path):
         pytest.skip('provide --runtime-tree with prepared CUBIC callbacks')
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
-    names = ('cubictcp_cwnd_event_tx_start', 'cubictcp_recalc_ssthresh', 'tcp_reno_undo_cwnd')
+    names = ('cubictcp_cwnd_event_tx_start', 'cubictcp_recalc_ssthresh',
+             'cubictcp_init', 'cubictcp_state', 'tcp_reno_undo_cwnd')
     library = libbpf()
     includes = _fixture_includes(library)
     out = request.config.getoption('--guest-results') / 'cubic-fields'
@@ -169,7 +170,7 @@ def test_cubic_array_writes(request, tmp_path):
     assert not sections.get('.bpf.native')
     insns = list(struct.iter_unpack('<BBhi', sections['struct_ops']))
     assert not any(op == 0x85 for op, *_ in insns)
-    assert sum(op in (0x62, 0x63) for op, *_ in insns) == 3
+    assert sum(op == 0x95 for op, *_ in insns) == 6
 
     # Reuse the TCP policy and runtime counter readback.
     build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
@@ -197,20 +198,37 @@ int main(int argc, char **argv)
         checked(bpf_program__set_safety_policy(p, BPF_POLICY_SAFE));
     }
     checked(bpf_object__prepare(object));
-    bpf_ebpfos_field_access rows[3];
+    bpf_ebpfos_field_access rows[32];
     unsigned used = 0;
     bpf_object__for_each_program(p, object) {
         const char *name = bpf_program__name(p);
-        bool tx = !strcmp(name, "tx_start");
-        if (!tx && strcmp(name, "threshold")) continue;
-        ebpfos_named_field_access writes[2];
-        const char *path = "inet_conn.icsk_ca_priv";
-        checked(ebpfos_array_write_request(types, root, path, name, 28, 4, writes));
-        checked(ebpfos_array_write_request(types, root, path, name, 4, 4, writes + 1));
+        ebpfos_named_field_access writes[12];
+        unsigned n = 0;
+        auto request = [&](unsigned at, unsigned size) {
+            checked(ebpfos_array_write_request(types, root, "inet_conn.icsk_ca_priv",
+                                               name, at, size, &writes[n++]));
+        };
+        bool init = !strcmp(name, "initialize");
+        if (!strcmp(name, "tx_start") || !strcmp(name, "threshold")) {
+            request(28, 4);
+            if (!strcmp(name, "threshold") && argc == 1) request(4, 4);
+        } else if (init || !strcmp(name, "state")) {
+            // The reset clears five words. The two adjacent sample bytes
+            // are combined only in the state callback.
+            for (unsigned at = 0; at < 40; at += 8) request(at, 8);
+            request(42, init ? 1 : 2);
+            if (init) request(43, 1);
+            for (unsigned at = 44; at < 60; at += 4) request(at, 4);
+            if (init)
+                writes[n++] = {name, unsigned(root),
+                    offset(types, btf__type_by_id(types, root), "snd_ssthresh"), 4};
+        } else continue;
         __u32 count;
+        assert(used + n <= 32);
         checked(ebpfos_bind_field_authority(bpf_object__btf(object), bpf_program__func_info(p),
-                bpf_program__func_info_cnt(p), sizeof(bpf_func_info), writes,
-                tx || argc > 1 ? 1 : 2, rows + used, 3 - used, &count));
+                bpf_program__func_info_cnt(p), sizeof(bpf_func_info), writes, n,
+                rows + used, 32 - used, &count));
+        assert(count == n);
         checked(bpf_program__set_ebpfos_field_accesses(p, rows + used, count));
         used += count;
         checked(bpf_program__set_log_buf(p, verifier_log, sizeof(verifier_log)));
@@ -224,6 +242,8 @@ int main(int argc, char **argv)
     bpf_object__for_each_program(p, object) profile(p);
     auto *tx = bpf_object__find_program_by_name(object, "tx_start");
     auto *loss = bpf_object__find_program_by_name(object, "threshold");
+    auto *init = bpf_object__find_program_by_name(object, "initialize");
+    auto *state = bpf_object__find_program_by_name(object, "state");
     int stats = checked(bpf_enable_stats(BPF_STATS_RUN_TIME));
     auto *link = bpf_map__attach_struct_ops(bpf_object__find_map_by_name(object, "field_ops"));
     assert(link && !libbpf_get_error(link));
@@ -255,6 +275,8 @@ int main(int argc, char **argv)
     fprintf(stderr, "tx=%llu threshold=%llu retrans=%u ssthresh=%u\n",
             profile(tx).run_cnt, profile(loss).run_cnt, info.tcpi_total_retrans,
             info.tcpi_snd_ssthresh);
+    fprintf(stderr, "init=%llu state=%llu\n", profile(init).run_cnt, profile(state).run_cnt);
+    assert(profile(init).run_cnt && profile(state).run_cnt);
     assert(profile(tx).run_cnt && profile(loss).run_cnt && info.tcpi_total_retrans);
     // Default CUBIC decrease with the initial window of this connection.
     unsigned expected = initial.tcpi_snd_cwnd * 717 / 1024;
@@ -270,8 +292,8 @@ int main(int argc, char **argv)
 """)
     prefix = 'tcp_sock.inet_conn.icsk_ca_priv'
     image = request.config.getoption('--kernel-image')
-    for label, fields in [('default', ''), ('width', f'{prefix}+28/2,{prefix}+4/4'),
-                          ('exact', f'{prefix}+28/4,{prefix}+4/4')]:
+    for label, fields in [('default', ''), ('array', prefix),
+                          ('exact', f'{prefix},tcp_sock.snd_ssthresh')]:
         launch = 'set -e\n/bin/busybox ip link set lo up\n'
         cases = ['partial', 'full'] if label == 'exact' else ['full']
         for case in cases:
@@ -285,7 +307,8 @@ int main(int argc, char **argv)
             log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
             if label != 'exact' or case == 'partial':
                 assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
-                assert ('threshold' if case == 'partial' else 'tx_start') in log, log[-1500:]
+                owner = 'threshold' if case == 'partial' else ('initialize' if label == 'array' else 'tx_start')
+                assert owner in log, log[-1500:]
             else:
                 assert rc == 0, log[-1500:]
                 assert 'tx=' in log and 'threshold=' in log
