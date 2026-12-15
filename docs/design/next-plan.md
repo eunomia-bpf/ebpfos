@@ -102,6 +102,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    Checking each node's simultaneous holdings against a limit suffices
    for bounded replay. Along a given path, replay succeeds exactly when
    every visited state fits, including the state after the last step.
+   For a given typed path, the exact capacity is the entry count plus
+   the peak increase. Segment summaries compose in execution order and
+   give the same answer for every split of that path.
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.

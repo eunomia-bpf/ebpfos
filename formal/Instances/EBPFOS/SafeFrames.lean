@@ -976,6 +976,117 @@ theorem replay_checked (checked : check p = true) (balance : balanced p = true)
     obtain ⟨rfl, next, step, rest⟩ := path
     simp [atPC typed, ih (checked_step checked effects typed step) rest]
 
+/-- A segment needs at least `need` holdings and `spare` free slots
+at entry. At the minimum entry count it leaves `finish` holdings. -/
+structure Capacity where
+  need : Nat
+  spare : Nat
+  finish : Nat
+  deriving DecidableEq
+
+namespace Capacity
+
+def apply (a : Capacity) (limit start : Nat) : Option Nat :=
+  if a.need ≤ start ∧ start + a.spare ≤ limit then
+    some (start - a.need + a.finish)
+  else none
+
+/-- The second segment can spend the holdings left by the first.
+Only the uncovered part of its demand raises the entry requirement. -/
+def join (a b : Capacity) : Capacity :=
+  ⟨a.need + (b.need - a.finish),
+   max a.spare (a.finish + b.spare - a.need),
+   b.finish + (a.finish - b.need)⟩
+
+theorem apply_join (a b : Capacity) (limit start : Nat) :
+    (a.join b).apply limit start =
+      (a.apply limit start).bind (b.apply limit) := by
+  by_cases ok : a.need ≤ start ∧ start + a.spare ≤ limit
+  · have first : a.apply limit start = some (start - a.need + a.finish) :=
+      if_pos ok
+    rw [first]
+    change (a.join b).apply limit start = b.apply limit (start - a.need + a.finish)
+    simp only [apply, join]
+    split <;> split
+    · congr 1 <;> omega
+    · omega
+    · omega
+    · rfl
+  · have first : a.apply limit start = none := if_neg ok
+    rw [first]
+    exact if_neg (by simp only [join]; omega)
+
+theorem join_assoc (a b c : Capacity) :
+    (a.join b).join c = a.join (b.join c) := by
+  simp only [join]
+  congr 1 <;> omega
+
+def summarize : List Bool → Capacity
+  | [] => ⟨0, 0, 0⟩
+  | true :: tail => join ⟨0, 1, 1⟩ (summarize tail)
+  | false :: tail => join ⟨1, 0, 0⟩ (summarize tail)
+
+theorem summarize_append (xs ys : List Bool) :
+    summarize (xs ++ ys) = (summarize xs).join (summarize ys) := by
+  induction xs with
+  | nil => simp [summarize, join]
+  | cons bit tail ih => cases bit <;> simp only [List.cons_append, summarize, ih, join_assoc]
+
+theorem apply_eq (events : List Bool) (limit start : Nat) :
+    (summarize events).apply limit start = replay limit start events := by
+  induction events generalizing start with
+  | nil => simp [summarize, apply, replay]
+  | cons bit tail ih =>
+    cases bit
+    · rw [summarize, apply_join, replay]
+      by_cases ok : 0 < start ∧ start ≤ limit
+      · simp [apply, show 1 ≤ start from ok.1, ok, ok.2, ← ih]
+      · have bad : ¬ (1 ≤ start ∧ start ≤ limit) := by omega
+        simp [apply, bad, ok]
+    · rw [summarize, apply_join, replay]
+      by_cases ok : start < limit
+      · simp [apply, ok, Nat.succ_le_of_lt ok, ← ih]
+      · simp [apply, ok, show ¬ start + 1 ≤ limit by omega]
+
+/-- The exact limit on this typed path includes holdings already
+present at entry. The final state counts even when the last instruction
+acquires a token. -/
+theorem path_iff (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (resolve : String → Nat) (key limit : Nat) :
+    let ids := slots p resolve key kind
+    let summary := summarize (pcs.filterMap (change p ids))
+    (pcs ++ [u.pc]).all (fits p ids limit) = true ↔
+      heldCount m.state ids + summary.spare ≤ limit := by
+  let ids := slots p resolve key kind
+  have enough : checkLimit p ids ids.length = true := by
+    apply List.all_eq_true.mpr
+    intro n _
+    exact decide_eq_true (List.countP_le_length)
+  have wide := replay_checked checked balance effects typed ordinary path resolve key _ enough
+  have exactPath := replay_eq checked balance effects typed ordinary path resolve key limit
+  dsimp only at wide exactPath ⊢
+  rw [← apply_eq, apply] at wide exactPath
+  split at wide
+  · rename_i good
+    simp only [good.1, true_and] at exactPath
+    split at exactPath <;> split at exactPath
+    · exact iff_of_true (by assumption) (by assumption)
+    · contradiction
+    · contradiction
+    · exact iff_of_false (by assumption) (by assumption)
+  · contradiction
+
+-- These segments have zero net change, but only the second can
+-- start at zero. The first can run at a full counter.
+example :
+    summarize [false, true] = ⟨1, 0, 1⟩ ∧
+    summarize [true, false] = ⟨0, 1, 0⟩ ∧
+    summarize [false, true, true, false] = ⟨1, 1, 1⟩ := by decide
+
+end Capacity
+
 end Counted
 
 namespace Locks

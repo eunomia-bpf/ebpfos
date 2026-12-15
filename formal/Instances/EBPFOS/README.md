@@ -479,6 +479,19 @@ limit. This includes the starting state on an empty path and the state
 after the last change. For example, retaining twice from one reference
 and then dropping both needs capacity three even though it returns one.
 
+`B2.Counted.Capacity` summarizes one segment by three counts. It needs
+at least `need` holdings and `spare` free slots at entry. Starting at
+the minimum leaves `finish` holdings. Any additional entry holdings
+increase the final count by the same amount. A release followed by
+an acquisition needs one holding and no free slot. Reversing the two
+needs one free slot and no initial holding.
+
+`summarize_append` and `join_assoc` allow summaries to be combined in
+execution order with any grouping. `apply_eq` proves the same result
+as replay for every starting count and limit, including rejection.
+For a typed path, `path_iff` identifies the least sufficient limit
+as the initial count plus `spare`. This describes the given path only.
+
 `B2.Counted.replay_checked` gives a sufficient static check. It counts
 simultaneous holdings at every node, so slots used at disjoint times
 can share capacity. An unreachable node can make the check conservative.
