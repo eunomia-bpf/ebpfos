@@ -362,7 +362,7 @@ theorem word_origin (ok : checkRecord p r = true)
     (∀ id ∈ owner :: providers, present (r.shape id) reg = true) ∧
     0 < size ∧ size < 2^29 ∧
     ∃ a, r.storage slot = some a ∧ a.origin = .kernelScalar ∧
-      off + size ≤ a.size ∧ a.base.toNat + off + size ≤ 2^64 := by
+      0 < a.base.toNat ∧ off + size ≤ a.size ∧ a.base.toNat + off + size ≤ 2^64 := by
   have word : checkWord p r reg = true := by
     cases reg
     · exact (Bool.and_eq_true_iff.mp ok).1
@@ -379,11 +379,47 @@ theorem word_origin (ok : checkRecord p r = true)
     cases result with
     | root atPC ret _ | via atPC ret _ _ _ _ => exact existsTag atPC ret claim
   obtain ⟨a, backing, storage, span, fit⟩ := origin valid result tag
-  obtain ⟨_, bound, bytes, stable⟩ := span_facts span
+  obtain ⟨nonzero, bound, bytes, stable⟩ := span_facts span
   have within : off + size ≤ a.size := bytes ▸ fit.1
   have limits := (summary_size tag).2
   exact ⟨available word result tag, limits.1, limits.2, a, storage,
-    stable (fit.2 rfl), within, by omega⟩
+    stable (fit.2 rfl), nonzero, within, by omega⟩
+
+/-- Project only this physical word into a caller's buffer argument.
+An absent register or missing summary supplies no pointer evidence.
+The base is the returned address and the count interval belongs to
+the caller. The projection itself does not validate the producer. -/
+def callerSpan (r : RecordFacts) (owner : Nat) (reg : Register) (addr : BitVec 64)
+    (lo hi : Nat) : Option B3.Span := do
+  guard (present (r.shape owner) reg)
+  let view ← summary ((column r reg).claims owner)
+  return ⟨⟨addr, view.size, false, none⟩, lo, hi⟩
+
+/-- For a checked word, the exact caller test only needs its own size
+and the scalar bounds. Extra backing bytes or a larger sibling result
+cannot expand the interval. No write demand can pass. -/
+theorem caller_accepts_iff (ok : checkRecord p r = true)
+    (result : Returns p (column r reg) owner slot off providers)
+    {size : Nat} (claim : r.sizes owner reg = [size])
+    {a : Storage} (storage : r.storage slot = some a)
+    (lo hi : Nat) (d : B3.Demand) :
+    (callerSpan r owner reg (a.base + BitVec.ofNat 64 off) lo hi).any
+      (fun s => s.accepts d) = true ↔
+      lo ≤ hi ∧ d.minimum ≤ lo ∧ hi ≤ size ∧ hi ≤ d.maximum ∧ d.write = false := by
+  obtain ⟨here, positive, small, actual, found, _, nonzero, _, extent⟩ :=
+    word_origin ok result claim
+  have eq := Option.some.inj (storage.symm.trans found)
+  subst actual
+  have availableHere := here owner (by simp)
+  have offBound : off < 2^64 := by omega
+  have sumBound : a.base.toNat + off < 2^64 := by omega
+  have addr : (a.base + BitVec.ofNat 64 off).toNat = a.base.toNat + off := by
+    simp [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt offBound,
+      Nat.mod_eq_of_lt sumBound]
+  simp [callerSpan, guard, availableHere, column, claim, summary, positive, small,
+    B3.Span.accepts, B3.Meets, addr, extent]
+  intro ordered lower
+  simp [Nat.ne_of_gt nonzero, Nat.le_trans lower ordered]
 
 end RecordResult
 
@@ -892,6 +928,17 @@ example : RecordResult.checkRecord program (record .pair [.root 0 4]) = true ∧
     RecordResult.checkRecord program (record .pair [.root 0 4, .root 1 4]) = false ∧
     RecordResult.checkRecord program (record .single [.root 0 4]) = false ∧
     RecordResult.checkRecord program (record .hidden [.root 0 4]) = false := by decide
+
+/- The second word promises four bytes when both registers
+refer to one storage region. Only the first can supply eight. -/
+example :
+    let r := record .pair [.root 0 4]
+    let accepts := fun reg count write =>
+      let addr := if reg = RecordResult.Register.r0 then (4096 : BitVec 64) else 4104
+      (RecordResult.callerSpan r 0 reg addr count count).any fun s =>
+        s.accepts { minimum := 0, write := write }
+    accepts .r0 8 false = true ∧ accepts .r3 8 false = false ∧
+      accepts .r3 4 false = true ∧ accepts .r0 1 true = false := by decide
 
 private def word : List Span := [⟨4, false⟩]
 

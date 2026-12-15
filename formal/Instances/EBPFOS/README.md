@@ -264,6 +264,14 @@ short R3. A hidden result buffer supplies neither register. This proof
 covers forwarding in the same register. It assumes the physical layout
 and source mapping, and leaves writes to hidden buffers to the caller.
 
+`RecordResult.callerSpan` projects one physical word at its returned
+address into a read-only buffer with no write type. A missing register
+or summary provides no span. For a checked return,
+`RecordResult.caller_accepts_iff` characterizes the next call's buffer
+check. The count interval must be ordered, fit that register's declared
+size and satisfy the callee's scalar bounds. A write demand always
+fails, even if the other register points into the same storage region.
+
 `ReadOnly.Nullable.checkResults` uses the same return sites and source
 chains for null-only and nullable typed results. Every alternative must
 produce a known zero or the base of a permanent object of the declared
