@@ -161,7 +161,16 @@ conversion accepted the unchanged source and refused eleven altered
 inputs. The [results](results.csv) keep the ordinary control separate
 from both variants of the warning cases.
 
-For these runs the command above takes a fresh output directory.
+To repeat the paired test, set `tree` to the prepared tree and `out` to
+a new output directory. Use the resulting job number for `job`.
+
+```sh
+export PYTHONPATH=.
+run=experiments/v-verifier/resumable-warnings/run.py
+python3 "$run" "$tree" "$out"
+python3 "$run" --report "$job" "$out"
+```
+
 The comparison runs before boot and writes `resident.csv` there.
 Each fixture call must match both its containing function and the
 requested ordinal in order. Reading the constant stops at the start
