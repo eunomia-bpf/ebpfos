@@ -341,12 +341,20 @@ pointer even though it changes only one byte inside the slot.
 
 At a branch join, `Stack.recover_merge_iff` requires both paths to
 supply the same frame and offset. A full store after the join can
-restore agreement. `Stack.merge_suffix_iff` proves that processing
-the common suffix once gives the same recoverable pointers as replaying
-it separately on each predecessor. `Stack.merged_spill_source` traces
-the selected argument of a successful return chain to a complete spill
-on each path. The proof assumes correct argument areas, pointer
-classification and complete decoded store sequences on both paths.
+restore agreement. `Stack.merge_suffix_iff` permits checking the
+common suffix once even when the argument bounds differ.
+
+`Stack.Flow.replay_iff` extends this to any finite nesting of branches.
+Checking each shared suffix once gives the same recoverable pointers
+as replaying every path independently. An empty branch contributes
+a path, so it cannot silently drop a missing spill.
+`Stack.Flow.failure_iff` gives a witness for rejection. At least one
+path lacks a usable pointer or two paths give different results.
+
+`Stack.merged_spill_source` traces the selected argument of a successful
+return chain to a complete spill of the same pointer on every path.
+The proof assumes correct argument areas, pointer classification
+and complete decoded store sequences, including all incoming paths.
 It does not infer the control-flow graph or check store permission.
 
 The [borrowed stack check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L14207),

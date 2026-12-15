@@ -943,40 +943,119 @@ theorem recover_merge_iff {a b : Area} {pos : Nat} {p : Pointer} :
     exact ⟨aligned, ⟨left, right⟩, ⟨inA, inB⟩, fun i lt => ⟨tagsA i lt, tagsB i lt⟩,
       by simp [savedA, savedB]⟩
 
-/-- Checking the common suffix once after a join gives the same
-recoverable pointers as replaying it on both predecessors. A later
-complete spill can restore agreement even if the inputs disagree. -/
-theorem merge_suffix_iff {pos outgoing incoming : Nat} {p : Pointer}
-    (left right suffix : List Store) :
-    recover (suffix.foldl Area.write
-      ((Area.record outgoing incoming left).merge (Area.record outgoing incoming right))) pos =
-        some p ↔
-    recover (Area.record outgoing incoming (left ++ suffix)) pos = some p ∧
-    recover (Area.record outgoing incoming (right ++ suffix)) pos = some p := by
-  have dims (ws : List Store) :=
-    write_sizes ws (Area.mk outgoing incoming (fun _ => false) (fun _ => none))
-  simp only [Area.record, List.foldl_append, recover_suffix suffix]
+/-- A common suffix can be checked once, including when the two
+predecessors are themselves joins with different argument bounds. -/
+theorem merge_suffix_iff {pos : Nat} {p : Pointer} (a b : Area) (suffix : List Store) :
+    recover (suffix.foldl Area.write (a.merge b)) pos = some p ↔
+      recover (suffix.foldl Area.write a) pos = some p ∧
+      recover (suffix.foldl Area.write b) pos = some p := by
+  simp only [recover_suffix suffix]
   cases suffix.reverse.find? (fun w => w.touches pos) with
   | none => exact recover_merge_iff
   | some w =>
-    simp only [Area.merge, (dims left).1, (dims left).2, (dims right).1,
-      (dims right).2, Nat.min_self, and_self]
+    simp only [Area.merge, Nat.le_min]
+    constructor
+    · rintro ⟨aligned, ⟨outA, outB⟩, ⟨inA, inB⟩, saved⟩
+      exact ⟨⟨aligned, outA, inA, saved⟩, aligned, outB, inB, saved⟩
+    · rintro ⟨⟨aligned, outA, inA, saved⟩, _, outB, inB, _⟩
+      exact ⟨aligned, ⟨outA, outB⟩, ⟨inA, inB⟩, saved⟩
 
-/-- A forwarded stack result must trace back to an intact spill of
-the same pointer on each path into the call, at any wrapper depth. -/
+/-- Finite control flow up to a call. A join processes the common
+stores after either predecessor. A leaf may have no stores, so a path
+that omits the spill remains represented. -/
+inductive Flow where
+  | block (writes : List Store)
+  | join (left right : Flow) (suffix : List Store)
+
+def Flow.run (outgoing incoming : Nat) : Flow → Area
+  | .block ws => Area.record outgoing incoming ws
+  | .join a b ws =>
+    ws.foldl Area.write ((a.run outgoing incoming).merge (b.run outgoing incoming))
+
+/-- Independent path expansion for the specification only. -/
+def Flow.paths : Flow → List (List Store)
+  | .block ws => [ws]
+  | .join a b ws => (a.paths ++ b.paths).map (· ++ ws)
+
+/-- Joining at every branch loses no recoverable pointer common to
+all paths. Carrying the remaining stores through the induction allows
+a later complete spill to repair disagreement at any earlier join. -/
+theorem Flow.replay_iff {pos outgoing incoming : Nat} {p : Pointer}
+    (flow : Flow) (after : List Store) :
+    recover (after.foldl Area.write (flow.run outgoing incoming)) pos = some p ↔
+      ∀ ws ∈ flow.paths, recover (Area.record outgoing incoming (ws ++ after)) pos = some p := by
+  induction flow generalizing after with
+  | block ws => simp [run, paths, Area.record, List.foldl_append]
+  | join a b ws left right =>
+    rw [run, ← List.foldl_append, merge_suffix_iff, left, right]
+    simp [paths, List.append_assoc, or_imp, forall_and]
+
+/-- For any finite nesting of joins, each path's last overlapping
+store must save exactly the same pointer at the selected slot. -/
+theorem Flow.recover_iff {pos outgoing incoming : Nat} {p : Pointer} (flow : Flow) :
+    recover (flow.run outgoing incoming) pos = some p ↔
+      ∀ ws ∈ flow.paths, pos % 8 = 0 ∧ pos + 8 ≤ outgoing ∧ pos + 8 ≤ incoming ∧
+        ws.reverse.find? (fun w => w.touches pos) = some ⟨pos, 8, some p⟩ := by
+  simpa only [List.foldl_nil, List.append_nil, last_spill_iff] using
+    flow.replay_iff (pos := pos) (outgoing := outgoing) (incoming := incoming) (p := p) []
+
+/-- Every failed recovery has a concrete explanation. Either one
+path has no usable spill or two paths recover different pointers. -/
+theorem Flow.failure_iff {pos outgoing incoming : Nat} (flow : Flow) :
+    recover (flow.run outgoing incoming) pos = none ↔
+      (∃ ws ∈ flow.paths, recover (Area.record outgoing incoming ws) pos = none) ∨
+      (∃ a ∈ flow.paths, ∃ b ∈ flow.paths,
+        recover (Area.record outgoing incoming a) pos ≠
+        recover (Area.record outgoing incoming b) pos) := by
+  have all (p : Pointer) :
+      recover (flow.run outgoing incoming) pos = some p ↔
+        ∀ ws ∈ flow.paths, recover (Area.record outgoing incoming ws) pos = some p := by
+    simpa using flow.replay_iff (pos := pos) (outgoing := outgoing) (incoming := incoming)
+      (p := p) []
+  constructor
+  · intro failed
+    have path : ∃ ws, ws ∈ flow.paths := by
+      clear failed all
+      induction flow with
+      | block ws => exact ⟨ws, by simp [paths]⟩
+      | join a b suffix left _ =>
+        obtain ⟨ws, member⟩ := left
+        exact ⟨ws ++ suffix, by rw [paths]; exact List.mem_map.mpr ⟨ws, List.mem_append.mpr (.inl member), rfl⟩⟩
+    obtain ⟨a, ha⟩ := path
+    cases found : recover (Area.record outgoing incoming a) pos with
+    | none => exact Or.inl ⟨a, ha, found⟩
+    | some p =>
+      right
+      apply Classical.byContradiction
+      intro same
+      have result := (all p).mpr fun b hb => by
+        apply Classical.byContradiction
+        intro different
+        exact same ⟨a, ha, b, hb, by rw [found]; exact Ne.symm different⟩
+      rw [failed] at result
+      contradiction
+  · intro reason
+    cases found : recover (flow.run outgoing incoming) pos with
+    | none => rfl
+    | some p =>
+      have every := (all p).mp found
+      rcases reason with ⟨ws, hw, bad⟩ | ⟨a, ha, b, hb, different⟩
+      · rw [every ws hw] at bad
+        contradiction
+      · exact (different ((every a ha).trans (every b hb).symm)).elim
+
+/-- The selected argument of any wrapper in a checked return chain
+comes from an intact spill on every path to that call. -/
 theorem merged_spill_source (ok : checkPath limit sizes actual (first :: rest) = true)
     {call : Call} (member : call ∈ first :: rest) {pos outgoing incoming : Nat}
-    {left right suffix : List Store}
-    (slot : call.slots[call.index]? = some (recover (suffix.foldl Area.write
-      ((Area.record outgoing incoming left).merge (Area.record outgoing incoming right))) pos)) :
+    {flow : Flow}
+    (slot : call.slots[call.index]? = some (recover (flow.run outgoing incoming) pos)) :
     ∃ off, off + call.delta = actual.offset ∧
-      ∀ writes ∈ [left, right], (writes ++ suffix).reverse.find? (fun w => w.touches pos) =
+      ∀ ws ∈ flow.paths, ws.reverse.find? (fun w => w.touches pos) =
         some ⟨pos, 8, some ⟨actual.frame, off⟩⟩ := by
   obtain ⟨off, found, _, _, delta⟩ := (path_iff.mp ok).2 call member
-  obtain ⟨a, b⟩ := (merge_suffix_iff left right suffix).mp (Option.some.inj (slot.symm.trans found))
-  refine ⟨off, delta, ?_⟩
-  simpa only [List.forall_mem_cons, List.not_mem_nil, false_implies, forall_const, and_true]
-    using And.intro (last_spill_iff.mp a).2.2.2 (last_spill_iff.mp b).2.2.2
+  have recovered := Option.some.inj (slot.symm.trans found)
+  exact ⟨off, delta, fun ws path => (flow.recover_iff.mp recovered ws path).2.2.2⟩
 
 /-- After a successful return, a read at a nonnegative displacement
 fits precisely when its end stays at or below the original frame top. -/

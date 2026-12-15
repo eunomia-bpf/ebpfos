@@ -52,8 +52,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    bounds a forwarded read by the extent promised at each call. A stack
    result must still point into a live outer frame at the declared signed
    offset. For stack-passed arguments, the last store touching the
-   selected slot must save the same complete pointer on both paths
-   into a call. A shared suffix can be checked once after the join.
+   selected slot must save the same complete pointer on every path
+   into a call. Across finite nested branches, checking shared stores
+   once after each join agrees with replaying every path separately.
    A nullable typed result needs a null check before use. Each
    physical return register supplies its own read-only bound. Decoding
    and complete coverage of return sources remain assumptions.
