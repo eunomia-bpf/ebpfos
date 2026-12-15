@@ -59,8 +59,12 @@ private theorem seeds_sound : ∀ i ∈ seeds p, Blocks p b i := by
   · exact .mutex present (by assumption) op
   · contradiction
 
+/-- Local marks from a full propagation with the fixed resident boundary. -/
+def initial (p : Program) (b : Boundary) : List Nat :=
+  propagate b p.nodes.length p.nodes (seeds p)
+
 def blocking (p : Program) (b : Boundary) : Nat → Bool :=
-  marked b (propagate b p.nodes.length p.nodes (seeds p))
+  marked b (initial p b)
 
 private theorem marked_sound {seen : List Nat} {id}
     (sound : ∀ i ∈ seen, Blocks p b i) (h : marked b seen id = true) : Blocks p b id := by
@@ -135,29 +139,206 @@ theorem blocking_iff {id} : blocking p b id = true ↔ Blocks p b id := by
     | sleep member action =>
       have known := keep (List.mem_map.mpr
         ⟨_, List.mem_filter.mpr ⟨member, by simp [primitiveBlocks, action]⟩, rfl⟩)
-      simp [blocking, marked, known]
+      simp [blocking, initial, marked, known]
     | mutex member action mutex =>
       have known := keep (List.mem_map.mpr
         ⟨_, List.mem_filter.mpr ⟨member, by simp [primitiveBlocks, action, mutex]⟩, rfl⟩)
-      simp [blocking, marked, known]
+      simp [blocking, initial, marked, known]
     | caller member action _ ih =>
       have known := closed _ member (by simpa [hits, action] using ih)
-      simp [blocking, marked, known]
+      simp [blocking, initial, marked, known]
 
-/-- Check each verified call in its own context, including calls to
-independently checked local bodies. -/
-def checkCalls (p : Program) (b : Boundary) : Bool :=
-  let blocks := blocking p b
+namespace Incremental
+
+/-- Only resolved caller-target pairs affect propagation. A change to
+a continuation or call context still needs a fresh site check below. -/
+private def edges (p : Program) : List (Nat × Nat) :=
+  p.nodes.filterMap fun n =>
+    match n.action with
+    | .call target _ => some (n.owner, target)
+    | _ => none
+
+private theorem edge_iff {owner target : Nat} :
+    (owner, target) ∈ edges p ↔
+      ∃ n ∈ p.nodes, n.owner = owner ∧ ∃ resume, n.action = .call target resume := by
+  rw [edges, List.mem_filterMap]
+  constructor
+  · rintro ⟨n, member, hit⟩
+    split at hit
+    · obtain ⟨same, rfl⟩ := Prod.mk.inj (Option.some.inj hit)
+      exact ⟨n, member, same, _, by assumption⟩
+    · contradiction
+  · rintro ⟨n, member, rfl, resume, call⟩
+    exact ⟨n, member, by rw [call]⟩
+
+private def removed (p q : Program) : List Nat :=
+  let keptSeeds := seeds q
+  let keptEdges := edges q
+  ((seeds p).filter fun i => decide (i ∉ keptSeeds)) ++
+    ((edges p).filter fun e => decide (e ∉ keptEdges)).map Prod.fst
+
+/-- A resident blocker alone is not a change. The invalidation walk
+uses no resident marks. -/
+private def emptyBoundary : Boundary :=
+  ⟨fun _ => none, fun _ => none, fun _ => false⟩
+
+/-- Walk backwards in the replacement from owners with an added or
+deleted blocking seed or call edge. The resident boundary stays fixed. -/
+def affected (p q : Program) : List Nat :=
+  propagate emptyBoundary q.nodes.length q.nodes (removed p q ++ removed q p)
+
+variable {q : Program} {i j : Nat}
+
+private theorem callers (edge : (i, j) ∈ edges q) (hit : j ∈ affected p q) :
+    i ∈ affected p q := by
+  obtain ⟨n, member, rfl, resume, act⟩ := edge_iff.mp edge
+  apply (propagate_closed emptyBoundary q.nodes.length q.nodes
+    (removed p q ++ removed q p) (Nat.le_refl _)).2 n member
+  simpa [hits, act, marked, emptyBoundary, affected] using hit
+
+private theorem changes (p q : Program) :
+    removed p q ++ removed q p ⊆ affected p q :=
+  (propagate_closed emptyBoundary q.nodes.length q.nodes _ (Nat.le_refl _)).1
+
+private theorem transfer {src dst : Program} {dirty : List Nat}
+    (gone : removed src dst ⊆ dirty)
+    (back : ∀ {a t}, (a, t) ∈ edges src → (a, t) ∈ edges dst → t ∈ dirty → a ∈ dirty)
+    (path : Blocks src b i) (stable : i ∉ dirty) : Blocks dst b i := by
+  have keep {a} (hit : a ∈ seeds src) (ok : a ∉ dirty) : Blocks dst b a := by
+    apply seeds_sound
+    apply Classical.byContradiction
+    intro lost
+    exact ok (gone (List.mem_append.mpr (.inl (List.mem_filter.mpr
+      ⟨hit, decide_eq_true lost⟩))))
+  induction path with
+  | resident outside found blocks => exact .resident outside found blocks
+  | sleep member act =>
+    exact keep (List.mem_map.mpr ⟨_, List.mem_filter.mpr
+      ⟨member, by simp [primitiveBlocks, act]⟩, rfl⟩) stable
+  | mutex member act kind =>
+    exact keep (List.mem_map.mpr ⟨_, List.mem_filter.mpr
+      ⟨member, by simp [primitiveBlocks, act, kind]⟩, rfl⟩) stable
+  | @caller n target resume member act _ ih =>
+    have edge : (n.owner, target) ∈ edges src :=
+      edge_iff.mpr ⟨_, member, rfl, _, act⟩
+    have kept : (n.owner, target) ∈ edges dst := by
+      apply Classical.byContradiction
+      intro lost
+      exact stable (gone (List.mem_append.mpr (.inr (List.mem_map.mpr
+        ⟨_, List.mem_filter.mpr ⟨edge, decide_eq_true lost⟩, rfl⟩))))
+    have same := ih (fun hit => stable (back edge kept hit))
+    obtain ⟨node, present, owner, _, action⟩ := edge_iff.mp kept
+    rw [← owner]
+    exact .caller present action same
+
+/-- Outside the reverse closure, additions and deletions preserve
+blocking in both directions, even when a removed edge broke a cycle. -/
+theorem unchanged (stable : i ∉ affected p q) :
+    blocking p b i = blocking q b i := by
+  rw [Bool.eq_iff_iff, blocking_iff, blocking_iff]
+  exact ⟨fun path => transfer (fun _ h => changes p q (List.mem_append.mpr (.inl h)))
+      (fun _ edge => callers edge) path stable,
+    fun path => transfer (fun _ h => changes p q (List.mem_append.mpr (.inr h)))
+      (fun edge _ => callers edge) path stable⟩
+
+/-- Cache the local marks, keeping resident lookups separate. A valid
+cache can come from a full pass or a previous successful refresh. -/
+def Valid (p : Program) (b : Boundary) (cache : List Nat) : Prop :=
+  marked b cache = blocking p b
+
+theorem valid_initial (p : Program) (b : Boundary) : Valid p b (initial p b) := rfl
+
+private def restart (q : Program) (dirty cache : List Nat) : List Nat :=
+  (seeds q).filter (fun i => decide (i ∈ dirty)) ++
+    cache.filter (fun i => decide (i ∉ dirty))
+
+/-- Drop all affected marks before propagation. Retaining even one
+old mark in a disconnected cycle could keep the entire cycle marked. -/
+def refresh (p q : Program) (b : Boundary) (cache : List Nat) : List Nat :=
+  let dirty := affected p q
+  let pending := q.nodes.filter fun n => decide (n.owner ∈ dirty)
+  propagate b pending.length pending (restart q dirty cache)
+
+variable {cache : List Nat}
+
+/-- The new cache answers every query exactly as a fresh closure.
+This invariant composes across arbitrarily many replacements. -/
+theorem valid_refresh (valid : Valid p b cache) : Valid q b (refresh p q b cache) := by
+  let dirty := affected p q
+  let pending := q.nodes.filter fun n => decide (n.owner ∈ dirty)
+  let start := restart q dirty cache
+  let result := propagate b pending.length pending start
+  have stable {a : Nat} (ok : a ∉ dirty) : marked b cache a = blocking q b a :=
+    (congrFun valid a).trans (unchanged ok)
+  have sound : ∀ a ∈ start, Blocks q b a := by
+    intro a h
+    rcases List.mem_append.mp h with fresh | reused
+    · exact seeds_sound _ (List.mem_filter.mp fresh).1
+    · obtain ⟨old, outside⟩ := List.mem_filter.mp reused
+      rw [← blocking_iff, ← stable (of_decide_eq_true outside)]
+      simp [marked, old]
+  obtain ⟨keep, closed⟩ := propagate_closed b pending.length pending start (Nat.le_refl _)
+  have retained {a : Nat} (ok : a ∉ dirty) (path : Blocks q b a) :
+      marked b result a = true := by
+    have cached := (stable ok).trans (blocking_iff.mpr path)
+    simp only [marked, Bool.or_eq_true, List.contains_iff_mem] at cached ⊢
+    exact cached.imp_left fun h => keep (List.mem_append.mpr
+      (.inr (List.mem_filter.mpr ⟨h, decide_eq_true ok⟩)))
+  have seed {a : Nat} (h : a ∈ seeds q) : marked b result a = true := by
+    by_cases hit : a ∈ dirty
+    · have mem : a ∈ result := keep (List.mem_append.mpr
+        (.inl (List.mem_filter.mpr ⟨h, decide_eq_true hit⟩)))
+      simp [marked, mem]
+    · exact retained hit (seeds_sound _ h)
+  change marked b result = blocking q b
+  funext a
+  rw [Bool.eq_iff_iff, blocking_iff]
+  constructor
+  · exact marked_sound (propagate_sound (fun _ h => (List.mem_filter.mp h).1) sound)
+  · intro path
+    induction path with
+    | resident outside found blocks => simp [marked, outside, found, blocks]
+    | sleep member act =>
+      exact seed (List.mem_map.mpr ⟨_, List.mem_filter.mpr
+        ⟨member, by simp [primitiveBlocks, act]⟩, rfl⟩)
+    | mutex member act kind =>
+      exact seed (List.mem_map.mpr ⟨_, List.mem_filter.mpr
+        ⟨member, by simp [primitiveBlocks, act, kind]⟩, rfl⟩)
+    | @caller n target resume member act path ih =>
+      by_cases hit : n.owner ∈ dirty
+      · have mem : n.owner ∈ result := closed n
+          (List.mem_filter.mpr ⟨member, decide_eq_true hit⟩) (by simpa [hits, act] using ih)
+        simp [marked, mem]
+      · exact retained hit (.caller member act path)
+
+end Incremental
+
+private def checkSites (p : Program) (b : Boundary) (blocks : Nat → Bool) : Bool :=
   p.nodes.all fun n =>
     match b.member n.owner, n.action with
     | some .verified, .call target _ => !blocks target || sleepAllowed p.resources n.before
     | _, _ => true
 
+/-- Check each verified call in its own context, including calls to
+independently checked local bodies. -/
+def checkCalls (p : Program) (b : Boundary) : Bool :=
+  checkSites p b (blocking p b)
+
+/-- The closure can be reused but the calling contexts can change
+independently. Always check the new sites against the refreshed marks. -/
+def Incremental.recheck (p q : Program) (b : Boundary) (cache : List Nat) : Bool :=
+  checkSites q b (marked b (Incremental.refresh p q b cache))
+
+theorem Incremental.recheck_eq {q : Program} {cache : List Nat}
+    (valid : Incremental.Valid p b cache) :
+    Incremental.recheck p q b cache = checkCalls q b :=
+  congrArg (checkSites q b) (Incremental.valid_refresh valid)
+
 theorem call_allowed (ok : checkCalls p b = true) {n : Node} {target resume}
     (member : n ∈ p.nodes) (verified : b.member n.owner = some .verified)
     (call : n.action = .call target resume) (path : Blocks p b target) :
     sleepAllowed p.resources n.before = true := by
-  unfold checkCalls at ok
+  unfold checkCalls checkSites at ok
   have site := List.all_eq_true.mp ok n member
   simpa [verified, call, blocking_iff.mpr path] using site
 
@@ -466,6 +647,22 @@ example : check (cycle false) = true ∧ check (cycle true) = true ∧
     blocking (cycle false) boundary 0 = false ∧ blocking (cycle false) boundary 1 = false ∧
     blocking (cycle false) boundary 2 = true ∧ blocking (cycle true) boundary 0 = true ∧
     blocking (cycle true) boundary 1 = true := by decide
+
+-- Removing the only outgoing edge to a blocker clears both callers.
+-- The unmodified leaf stays marked and can seed a later reconnection.
+example :
+    let old := initial (cycle true) boundary
+    let cut := Incremental.refresh (cycle true) (cycle false) boundary old
+    let restored := Incremental.refresh (cycle false) (cycle true) boundary cut
+    marked boundary cut 0 = false ∧ marked boundary cut 1 = false ∧
+    marked boundary cut 2 = true ∧ marked boundary restored 0 = true := by decide
+
+-- Moving the release does not change a single edge or blocking seed.
+-- Reusing the call decision itself would miss the newly held reader.
+example :
+    Incremental.affected (shared false) (shared true) = [] ∧
+    Incremental.recheck (shared false) (shared true) boundary
+      (initial (shared false) boundary) = false := by decide
 
 /- A mark need not describe an executable path. The entry immediately
 returns, but its owner also has an unreachable sleep instruction. -/

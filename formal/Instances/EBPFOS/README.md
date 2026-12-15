@@ -529,6 +529,27 @@ at least one edge, so the node count suffices even for cycles and shared
 callees. `B1.declarations_irrelevant` shows that replacing the function
 table leaves this check unchanged for fixed nodes, resources and boundary.
 
+For a replacement under the same resident boundary, `B1.Incremental`
+compares resolved caller-target pairs and owners of blocking operations.
+A change from a spin lock to a mutex can add a blocking operation even
+when the instructions are identical. Starting from additions and
+deletions, `affected` follows callers in the replacement graph.
+`unchanged` proves that every target outside this set keeps its mark.
+
+`refresh` discards all marks in this set before propagating through
+its nodes. Otherwise two recursive callers could keep each other marked
+after losing their last path to a blocker. `valid_refresh` proves that
+the resulting cache agrees with a full computation on every target.
+The initial cache comes from `B1.initial`, and each result can feed
+the next update. The cache must belong to the previous graph under
+the same boundary. A different resident policy needs a fresh analysis.
+
+`recheck_eq` gives the same admission decision as `B1.checkCalls`.
+All call contexts are checked again. Moving an RCU release across a
+call changes whether that call may sleep even if no mark changes.
+The comparison still scans both graphs. No timing improvement is
+assumed.
+
 `B1.checkCalls` checks the context at each verified call to a marked target.
 With the scope and typing premises above, `B1.reached_blocking_call` lifts
 this check to the state reached before the call. In the shared-leaf example
