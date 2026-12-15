@@ -80,6 +80,13 @@ with the kernel verifier serving as the sole safety trust anchor:
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.
+   Under that producer contract, a counted poll always observes a
+   zero exactly when its initial count reaches or exceeds the product
+   of the work and service bounds. A smaller count still terminates
+   but can exhaust its reads while the flag remains busy. At block
+   exit R2 distinguishes the two outcomes. For a deadline at sample
+   index `d`, a guaranteed clear exit also needs an instruction budget
+   of at least `3 + 9 * d`.
 6. **Real-bug negative corpus and KVM regression matrix.**
    Maintain reproducible KVM positive and negative test suites covering
    real Linux defect patterns (sleep-in-atomic, lock leak, double acquire,
