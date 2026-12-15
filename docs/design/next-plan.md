@@ -22,11 +22,6 @@ with the kernel verifier serving as the sole safety trust anchor:
    For callback downcasts, the [entry proof](../../formal/Instances/EBPFOS/SafeEntry.lean)
    requires a resident binding for the table, slot, argument and member
    offset. The component cannot enlarge the object by changing the load.
-   The [entry store proof](../../formal/Instances/EBPFOS/EntryStores.lean)
-   requires the same bounds for a word store. An operator grant and a
-   matching write request cannot extend a direct entry's prototype.
-   Even when a callback can use a larger enclosing object, the store
-   still needs write permission for the field on that type.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel
@@ -80,6 +75,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    to kernel/operator policy definitions (or statically verified private
    ownership), so a submitted component cannot grant itself write access to
    arbitrary shared fields under `safe`.
+   The [entry store proof](../../formal/Instances/EBPFOS/EntryStores.lean)
+   applies entry load bounds to word stores. An operator grant and a
+   matching write request cannot extend a direct entry's prototype.
+   Even when a callback can use a larger enclosing object, the store
+   still needs write permission for the field on that type.
    The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
    field grants and buffer requirements across forwarding calls.
    For certified word stores, it resolves the operator's field names

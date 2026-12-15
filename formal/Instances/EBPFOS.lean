@@ -35,9 +35,9 @@ import Instances.EBPFOS.FieldReader
 import Instances.EBPFOS.SafeEntry
 import Instances.EBPFOS.FieldWriter
 import Instances.EBPFOS.SafeFields
-import Instances.EBPFOS.EntryStores
 import Instances.EBPFOS.FieldRecords
 import Instances.EBPFOS.FieldStores
+import Instances.EBPFOS.EntryStores
 import Instances.EBPFOS.SafeResults
 import Instances.EBPFOS.WordBridge
 import Instances.EBPFOS.ByteEpoch
