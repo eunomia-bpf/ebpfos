@@ -240,31 +240,24 @@ int main(int argc, char **argv)
         const char *name = bpf_program__name(p);
         ebpfos_named_field_access writes[12];
         unsigned n = 0;
-        auto request = [&](unsigned at, unsigned size) {
-            checked(ebpfos_array_write_request(types, root, "inet_conn.icsk_ca_priv",
-                                               name, at, size, &writes[n++]));
+        if (!reno && strcmp(name, "undo")) {
+            assert(bpf_program__func_info_cnt(p) == 1);
+            checked(ebpfos_callback_array_writes(types, root, "inet_conn.icsk_ca_priv", name,
+                    bpf_program__insns(p), bpf_program__insn_cnt(p), writes, 11, &n));
+            assert(n);
+            if (!strcmp(name, "threshold") && argc == 2)
+                --n; // Omit the last distinct store in the partial request.
+        }
+        auto scalar = [&](const char *field) {
+            assert(n < 12);
+            writes[n++] = {name, unsigned(root), offset(types, btf__type_by_id(types, root), field), 4};
         };
-        bool init = !strcmp(name, "initialize");
-        if (!reno && (!strcmp(name, "tx_start") || !strcmp(name, "threshold"))) {
-            request(28, 4);
-            if (!strcmp(name, "threshold") && argc == 1) request(4, 4);
-        } else if (init || !strcmp(name, "state")) {
-            // The reset clears five words. The two adjacent sample bytes
-            // are combined only in the state callback.
-            for (unsigned at = 0; at < 40; at += 8) request(at, 8);
-            request(42, init ? 1 : 2);
-            if (init) request(43, 1);
-            for (unsigned at = 44; at < 60; at += 4) request(at, 4);
-            if (init)
-                writes[n++] = {name, unsigned(root),
-                    offset(types, btf__type_by_id(types, root), "snd_ssthresh"), 4};
-        } else if (!strcmp(name, "grow_window")) {
-            if (!reno)
-                for (unsigned at : {0u, 8u, 12u, 16u, 20u, 28u, 32u, 36u}) request(at, 4);
-            for (auto field : {"snd_cwnd", "snd_cwnd_cnt"})
-                writes[n++] = {name, unsigned(root),
-                    offset(types, btf__type_by_id(types, root), field), 4};
-        } else continue;
+        if (!strcmp(name, "initialize")) scalar("snd_ssthresh");
+        if (!strcmp(name, "grow_window")) {
+            scalar("snd_cwnd");
+            scalar("snd_cwnd_cnt");
+        }
+        if (!n) continue;
         __u32 count;
         assert(used + n <= 40);
         checked(ebpfos_bind_field_authority(bpf_object__btf(object), bpf_program__func_info(p),
