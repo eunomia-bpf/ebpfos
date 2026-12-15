@@ -48,6 +48,8 @@ def test_address_predicates(request, tmp_path):
     cases = {
         'any': ('((word)p != 0) | ((word)q != 0)', [1, 1, 1, 0]),
         'both_null': ('((word)p == 0) & ((word)q == 0)', [0, 0, 0, 1]),
+        'or_any': ('((word)p | (word)q) != 0', [1, 1, 1, 0]),
+        'or_null': ('0 == ((word)p | (word)q)', [0, 0, 0, 1]),
         'mixed': ('((word)p != 0) | (q != 0)', [1, 1, 1, 0]),
     }
     for name, (expr, _) in cases.items():
