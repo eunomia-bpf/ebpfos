@@ -1,4 +1,4 @@
-"""The component library and single command select complete cgroup versions."""
+"""Exercise scoped component rules and their lifetime in a cgroup v2 guest."""
 import csv
 import gzip
 import io
@@ -21,6 +21,8 @@ def test_component_cgroup_commands(request, tmp_path, *, component_cgroup_modes=
     output.mkdir(parents=True, exist_ok=True)
     files = {name: inputs/name for name in ['python-runtime.tar.gz', 'libcomponent.so',
         'libobserver.so', 'observer.o', 'first.o', 'second.o', 'catalog.json.gz']}
+    # Prepared runtime archives can contain an older copy of the controller.
+    files['component_cgroup_guest.py'] = Path(__file__).with_name('component_cgroup_guest.py')
     for mode in component_cgroup_modes.split(','):
         assert mode in ['oracle', 'objects']
         raw = output/mode
@@ -36,7 +38,7 @@ def test_component_cgroup_commands(request, tmp_path, *, component_cgroup_modes=
 for file in first.o second.o catalog.json.gz; do /bin/busybox cp "/$file" "/inputs/$file"; done
 export RT_COMPONENT_LIBRARY=/libcomponent.so
 export PYTHONPATH=/repo
-/usr/bin/python3.12 /repo/runtime/tests/component_cgroup_guest.py '''+mode+''' > /output/controller.stdout 2> /output/controller.stderr
+/usr/bin/python3.12 /component_cgroup_guest.py '''+mode+''' > /output/controller.stdout 2> /output/controller.stderr
 controller_rc=$?
 echo "$controller_rc" > /output/controller.rc
 exit "$controller_rc"
