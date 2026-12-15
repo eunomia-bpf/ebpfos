@@ -122,6 +122,14 @@ void volatile_input(struct owner *owner, volatile struct buffer *a) {
  struct slot *p = owner->private_data;
  p->data = a->base;
 }
+void volatile_owner(volatile struct owner *owner, struct buffer *a) {
+ struct slot *p = owner->private_data;
+ p->data = a->base;
+}
+void volatile_store(struct owner *owner, struct buffer *a) {
+ volatile struct slot *p = owner->private_data;
+ p->data = a->base;
+}
 void cleared(struct owner *owner) {
  struct slot *p = owner->private_data;
  p->data = 0;
@@ -166,10 +174,14 @@ void cleared(struct owner *owner) {
         assert any(r['function'] == 'replace' and r['instruction'] == row['instruction'] and
                    r['reason'] == 'unbound_destination_or_extent' for r in unknown)
     assert first['base_load'] == second['base_load']
-    assert int(first['value_load']) < int(first['instruction']) < int(second['value_load']) < int(second['instruction'])
+    assert int(first['base_load']) < int(first['value_load']) < int(first['instruction'])
+    assert int(first['instruction']) < int(second['value_load']) < int(second['instruction'])
     assert [first['adjustment'], second['adjustment']] == ['direct', 'byte_gep']
     assert not any(r['function'] == 'replace' for r in pointers)
-    print('LOADED_SOURCE_CONTROLS 4 errors=0 read_promotions=0')
+    for name in ('merged', 'volatile_input', 'volatile_owner', 'volatile_store', 'cleared'):
+        assert any(r['function'] == name and r['reason'] == 'unbound_destination_or_extent'
+                   for r in unknown), name
+    print('LOADED_SOURCE_CONTROLS 6 errors=0 read_promotions=0')
     print('GUARDED_RETURN_CONTROLS 5 errors=0 read_promotions=0')
 
 
