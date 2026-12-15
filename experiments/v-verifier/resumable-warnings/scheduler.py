@@ -14,7 +14,9 @@ def configurations():
     for root, groups in json.loads((run.HERE / 'scheduler.json').read_text()).items():
         case = cases[root] = run.CASES[root]
         for depth, group in enumerate(groups, 1):
-            case = {key: names + group for key, names in case.items()}
+            inputs = group['inputs']
+            case = dict(inputs=case['inputs'] + inputs,
+                        members=case['members'] + inputs + group.get('bundled', []))
             cases[root + str(depth)] = case
     return cases
 
@@ -33,6 +35,11 @@ def boundaries(out, cases):
             run.object_counts(work, variant)
         current = edges(work, 'lowered')
         assert current == edges(work, 'original'), label
+        manifest = json.loads((work / 'component.json').read_text())
+        assert manifest['entry_points'] == [case['inputs'][0]]
+        assert manifest['members'] == case['members']
+        bodies = {name for _, name, local in current if local} | set(manifest['entry_points'])
+        assert bodies == set(manifest['members']), (label, bodies ^ set(manifest['members']))
         if label not in run.CASES:
             added = set(case['inputs']) - set(previous_case['inputs'])
             assert added <= {name for _, name, local in previous if not local}

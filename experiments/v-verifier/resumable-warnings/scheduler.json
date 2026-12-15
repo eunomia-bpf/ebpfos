@@ -1,10 +1,13 @@
 {
   "clock": [
-    ["_update_idle_rq_clock_pelt", "sched_clock_cpu"],
-    ["sched_clock"]
+    {"inputs": ["_update_idle_rq_clock_pelt", "sched_clock_cpu"],
+     "bundled": ["native_sched_clock"]},
+    {"inputs": ["sched_clock"]}
   ],
   "fair": [
-    ["__dequeue_entity", "__update_load_avg_se", "hrtick_start_fair", "__update_load_avg_cfs_rq"],
-    ["__accumulate_pelt_segments", "__do_trace_pelt_se_tp", "__rb_erase_color", "__resched_curr", "hrtick_start"]
+    {"inputs": ["__dequeue_entity", "__update_load_avg_se", "hrtick_start_fair", "__update_load_avg_cfs_rq"],
+     "bundled": ["__do_trace_pelt_cfs_tp.5156"]},
+    {"inputs": ["__accumulate_pelt_segments", "__do_trace_pelt_se_tp", "__rb_erase_color", "__resched_curr", "hrtick_start"],
+     "bundled": ["__do_trace_ipi_send_cpu"]}
   ]
 }
