@@ -21,18 +21,47 @@ subprograms. They measure code size and admission only.
 
 ## Setup
 
-Run 5559 used revision `279b63cb37`, native kernel `574c81e469d6`,
-four virtual CPUs, 1024 MiB and one boot. Both versions used the same
+Runs 5559 and 5595 used revisions `279b63cb37` and `566de161b7`
+respectively. Each used native kernel `574c81e469d6`, four virtual CPUs,
+1024 MiB and one boot. Both versions used the same
 bindings, members and entry point. Each publication targeted the guest
 shell's PID under `safe`. The two TCP roots include the same two growth
 callees. The fair entry includes its load-average subprogram.
 
 Run from the repository root with the matching prepared tree and built
-compiler binaries. Use a fresh output directory.
+compiler binaries. The original command for run 5559 was
 
 ```sh
 PYTHONPATH="$PWD" .venv/bin/python experiments/v-verifier/resumable-warnings/run.py /workspaces/store/trees/edit-loop-native /tmp/vs-resume.QK6U3fn0/checked-out
 ```
+
+Run 5595 used `/tmp/vs-sites.CGyqfIjQ` for `d`. For another run,
+substitute its job number in the report.
+
+```sh
+d=$(mktemp -d /tmp/vs-sites.XXXXXXXX)
+export PYTHONPATH="$PWD" TMPDIR="$d" PYTHONDONTWRITEBYTECODE=1
+run=experiments/v-verifier/resumable-warnings/run.py
+.venv/bin/python "$run" /workspaces/store/trees/edit-loop-native "$d/paired-run"
+.venv/bin/python "$run" --report 5595 "$d/paired-run" > "$d/new.csv"
+```
+
+The report reads the saved objects and guest logs without another boot.
+It sums the bytes in `.bpf.native` and counts eight-byte slots in every
+executable section, including `.text`. It checks each warning relocation
+against a call instruction and compares the count with the requests.
+The publication column comes from the guest exit status after checking
+the diagnostic or the verified entry and rollback ID. To reconstruct
+the first eight rows, use `--report 5559` with the saved output directory
+of run 5559. This reproduced those rows byte for byte. Run 5595 matched
+every field except the job number.
+
+Before boot, the runner disassembles the clock input and checks that
+the unchanged copy lowers successfully. Duplicate indices and duplicate
+locations each returned 2. A missing site, changes to path, column or
+owner, a terminal trap, a repeatable warning, and changes to record size,
+line or format each returned 3. None of the eleven refusals emitted
+bitcode. The inputs remain in `refusals/` under the output directory.
 
 The experiment reads the image's relative bug table and matches the full
 inline chain, including file, line, column and discriminator. It accepts
