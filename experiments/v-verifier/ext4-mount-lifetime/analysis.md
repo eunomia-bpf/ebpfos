@@ -5,6 +5,40 @@ dropped its first buffer reference. On successful reads the same address
 reappeared with a different buffer. A non-null address alone cannot
 establish that the mount still holds a reference covering a read.
 
+## Where does the mount read the descriptor size?
+
+Jobs 6102 and 6104 measured three inlined comparisons in
+`ext4_group_desc_init`. The initial attempt (6100) failed its hit
+check because six standalone descriptor readers had no hits. Both
+subsequent boots kept these six sites as negative controls. The
+snapshot has 1,048,576 blocks in groups of 32,768 and 64-byte
+descriptors. Each of the two attempts reaching group initialization
+per phase must visit all three comparisons in order for every group.
+
+| Observation per boot | Before | Active | After rollback |
+| --- | ---: | ---: | ---: |
+| Allocations returned and matched to attachment | 4 | 4 | 4 |
+| Inlined comparisons for block bitmap, inode bitmap and inode table combined | 192 | 192 | 192 |
+| Standalone descriptor reader hits | 0 | 0 | 0 |
+
+Each allocation requested 2,240 bytes. The argument at each size
+comparison matched both the returned address and the current parent
+field. The reads occurred after buffer installation and before the
+journal option check in the same mount task. Neither early failure
+reached these comparisons. Only the journal option reader was
+published under `safe`. The descriptor comparisons ran in native
+code. This measurement supplies no read permission and does not
+establish the lifetime of an arbitrary object at a separate entry.
+
+Replay the two boots with `check.py 6102=guest2 6104=guest3` using
+the extracted directories from
+`results/verified-scopes/edfe355100-mount-bounds/raw.tar.gz`.
+The archive also retains the initial failure. The second boot used
+the disk geometry check at `edfe355100`. Both recordings passed
+the stricter replay, including the per-task order and counts.
+Each phase rejected 40 earlier pointer changes and 20 additional
+changes to allocation and descriptor records.
+
 ## Which object reaches the reader?
 
 The source passes a superblock to `ext4_has_journal_option`. On the
@@ -122,7 +156,7 @@ The original private archive
 contains both runs. Use `check.py` from `792da55d22` with
 `5827=first 5829=second` for the first six rows of [results.csv](results.csv).
 
-For jobs 6064 and 6065 extract
+For jobs 6064 and 6065 use revision `d4562df66e` and extract
 `results/verified-scopes/c90d653777-mount-private/raw.tar.gz` outside
 the checkout. Run `bash DIR/replay.sh DIR` from the repository root,
 substituting the extraction path for `DIR`. It checks the final six
