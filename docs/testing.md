@@ -1012,6 +1012,12 @@ column keeps its own benchmark source revision separate from the kernel
 and library build revisions. Older runs can omit settings. Replay never
 fills them in from the current checkout.
 
+Each new run saves `latency-placement.json.gz`. At each memory poll the
+host records the last CPU reported for each visible vCPU thread, its
+thread ID and the monotonic timestamp. The report lists the host CPUs
+observed for vCPU 0 over the whole boot. Polls can miss migrations and
+cannot locate individual rounds. Placement may differ across runs.
+
 Copy `benchmark.md` into the PR. Positive deltas mean slower. The guest
 pins its thread to vCPU 0, alternates the two load orders, and records two
 warmups and ten measured rounds in `latency/times.csv.gz`. Each cell is

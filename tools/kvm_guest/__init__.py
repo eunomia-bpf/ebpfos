@@ -5,6 +5,7 @@ import base64
 import gzip
 import io
 import json
+import re
 import shlex
 import shutil
 import tarfile
@@ -153,6 +154,23 @@ def available_memory_gib():
     raise RuntimeError('MemAvailable is unavailable')
 
 
+def _sample_vcpus(task, samples):
+    """Read the last host CPU of each KVM thread visible during this poll."""
+    now = time.monotonic_ns()
+    for thread in (task/'task').iterdir():
+        try:
+            stat = (thread/'stat').read_bytes()
+        except OSError:
+            continue  # Thread exited or its statistics are unavailable.
+        match = re.match(rb'([0-9]+) \(CPU ([0-9]+)/KVM\) ', stat)
+        if match:
+            # Fields after comm start at 3 (state). Processor is field 39.
+            fields = stat[match.end():].split()
+            if len(fields) > 36 and fields[36].isdigit():
+                samples.append(dict(monotonic_ns=now, tid=int(match[1]),
+                                    vcpu=int(match[2]), host_cpu=int(fields[36])))
+
+
 class GuestProcess(subprocess.Popen):
     """Popen-compatible guest with an independent console inactivity timeout."""
 
@@ -166,7 +184,7 @@ class GuestProcess(subprocess.Popen):
         self._peak_rss_kib = None
         super().__init__(command, start_new_session=True, **kwargs)
 
-    def sample_rss(self):
+    def sample_rss(self, vcpu_samples=None):
         """Track the guest's whole process group, not just the wrapper.
 
         QEMU is the wrapper's child, so the group's resident set is the sum
@@ -185,6 +203,8 @@ class GuestProcess(subprocess.Popen):
                     if line.startswith('VmRSS:'):
                         total += int(line.split()[1])
                         break
+                if vcpu_samples is not None:
+                    _sample_vcpus(task, vcpu_samples)
             except (OSError, ProcessLookupError):
                 continue
         if total and (self._peak_rss_kib is None or total > self._peak_rss_kib):
@@ -289,7 +309,7 @@ def retire_launch_payload(staging):
     shutil.rmtree(staging)
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None,export_transport=None,function_events=None,rootfs=None,reserve_mib=12*1024,interactive=False):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None,export_transport=None,function_events=None,rootfs=None,reserve_mib=12*1024,interactive=False,record_placement=False):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
     observe('guest', journal=function_events, image=str(image), raw=str(out), label=label,
@@ -387,6 +407,7 @@ echo RT_COMPONENT_COMPLETE
         time.sleep(10)
     admission = dict(free_mib_before=available_memory_mib(), reserve_mib=reserve_mib,
                      guest_mib=guest_mib, waited_seconds=attempt * 10)
+    vcpu_samples = [] if record_placement else None
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
         process=GuestProcess(args,timeout=timeout_seconds,export_transport='ram' if export_transport is None else export_transport,stdout=stream,stderr=subprocess.STDOUT,stdin=None if interactive else subprocess.PIPE if on_serial else None);serial_offset=0
@@ -396,7 +417,7 @@ echo RT_COMPONENT_COMPLETE
                     if on_serial:
                         source.seek(serial_offset);new=source.read();serial_offset=source.tell()
                     source.seek(max(0,serial.stat().st_size-8192));tail=source.read()
-                process.sample_rss()
+                process.sample_rss(vcpu_samples)
                 if on_serial and new:on_serial(process,new)
                 if b'RT_COMPONENT_COMPLETE' in tail:break
                 if b'Oops:' in tail or b'Kernel panic' in tail:break
@@ -412,6 +433,8 @@ echo RT_COMPONENT_COMPLETE
     # QEMU allocates guest RAM lazily, so the observed RSS understates what a
     # guest can hold; both figures are recorded and the configured size is
     # what the admission guard reserves.
+    if record_placement:
+        packed(out/(label+'-placement.json.gz'), json.dumps(vcpu_samples).encode())
     admission['peak_rss_kib'] = process.peak_rss_kib()
     admission['configured_ram_mib'] = memory_mib
     packed(out/(label+'-memory.json.gz'), json.dumps(admission).encode())
