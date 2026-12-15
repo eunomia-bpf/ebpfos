@@ -111,8 +111,6 @@ def concurrent_rules(policy, component, group, worker, move, observe, check):
                 check('retired_generation', final['detached']
                       and final['epoch'] == current['epoch'] + 1 + (updated is link)
                       and final['program_id'] == program_id(link, old if updated is link else chosen))
-                print(json.dumps(dict(iteration=iteration, owner=winner, active=chosen == active,
-                                      updated_before_removal=updated is link)), flush=True)
                 group.mkdir()
                 move(worker, group)
                 observe('recreated', worker)
@@ -143,6 +141,9 @@ def concurrent_rules(policy, component, group, worker, move, observe, check):
                     with (first, second)[other].bind(scope='cgroup', cgroup=group):
                         observe('after_unlink_rebind', worker, results[other])
                     observe('after_unlink_close', worker)
+                print(json.dumps(dict(iteration=iteration, owner=winner, active=chosen == active,
+                                      updated_before_removal=updated is link,
+                                      updated_before_unlink=changed is owner)), flush=True)
                 move(worker, group.parent)
                 group.rmdir()
 
