@@ -87,6 +87,9 @@ def check_refusals(out, packager):
                                  target], capture_output=True, text=True)
         if result.returncode != expected or target.exists() != (expected == 0):
             raise RuntimeError((name, result.returncode, result.stderr))
+        if expected == 0:
+            request, = result.stdout.splitlines()
+            assert request.split('\t', 1)[0] == fields[0]
         print(name, result.returncode)
 
     def change(index, value):
@@ -95,6 +98,11 @@ def check_refusals(out, packager):
         return '\t'.join(edited) + '\n'
 
     trial('unchanged', 0)
+    # Retaining only one owner must not renumber its request to zero.
+    trial('only-clock', 0, sites=row)
+    trial('reordered', 0, sites=''.join(reversed(table.splitlines(keepends=True))))
+    trial('negative-site', 2, sites=change(0, '-1'))
+    trial('oversize-site', 2, sites=change(0, str(1 << 32)))
     trial('missing', 3, sites=table.replace(row, ''))
     new_id = 1 + max(int(r.split('\t')[0]) for r in table.splitlines())
     trial('duplicate-location', 2, sites=table + change(0, str(new_id)))

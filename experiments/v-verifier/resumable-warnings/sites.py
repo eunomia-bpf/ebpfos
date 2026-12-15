@@ -12,11 +12,25 @@ from tools.aot.elf import ELF
 def candidates(image, owners):
     elf = ELF(image)
     table, = (s for s in elf.sections if s.name == '__bug_table')
-    spans = [(sym[4], sym[4] + sym[5], elf.symbol_name(sym)) for sym in elf.symbols
-             if sym[1] & 15 == 2 and elf.symbol_name(sym) in owners]
+    spans = []
+    bounds = {}
+    for sym in elf.symbols:
+        name = elf.symbol_name(sym)
+        if name in ('__start___bug_table', '__stop___bug_table'):
+            if name in bounds or not sym[3]:
+                raise ValueError('ambiguous warning table boundary')
+            bounds[name] = sym[4]
+        elif sym[1] & 15 == 2 and name in owners:
+            spans.append((sym[4], sym[4] + sym[5], name))
     record = struct.Struct('<iiH2x')
     if record_sizes(image.parent / 'btf-ids', image)['__bug_table'] != record.size:
         raise ValueError('expected relative address, format and flags')
+
+    start = table.header[3]
+    if (bounds.get('__start___bug_table') != start or
+            bounds.get('__stop___bug_table') != start + len(table.data) or
+            len(table.data) % record.size or len(table.data) // record.size > 1 << 32):
+        raise ValueError('expected the complete resident warning table')
 
     def data(address, size):
         section, = (s for s in elf.sections if s.header[2] & 2 and
@@ -24,8 +38,9 @@ def candidates(image, owners):
         start = address - section.header[3]
         return section.data[start:start + size]
 
+    # Ordinals count every linked record, including unrelated owners and traps.
     for index, (offset, fmt, flags) in enumerate(record.iter_unpack(table.data)):
-        base = table.header[3] + index * record.size
+        base = start + index * record.size
         pc = base + offset
         matches = [name for lo, hi, name in spans if lo <= pc and pc + 2 <= hi]
         if not matches or flags != 0x903:
