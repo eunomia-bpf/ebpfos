@@ -626,6 +626,37 @@ private theorem root_suffix {id : Nat} {f : ContextTyping.Function} {r : Root}
     exact (checked_returns_preserve_obligations checked effects typed run atPC ret
       (final.symm ▸ lookup)).trans post
 
+/-- A required binding supplies an accepted initial state, including
+when the first pause occurs before the entry instruction executes. -/
+theorem root_start {q : Program} {next : Boundary} {resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Root} {r : Root}
+    (checked : check q = true)
+    (roots : checkRoots q next.member resolve resources required = true) (needed : r ∈ required) :
+    q.resources = resources ∧
+    ∃ id f, resolve r.slot = some id ∧ q.functions[id]? = some f ∧
+      next.member id = some .verified ∧ f.external = false ∧
+      f.before = r.before ∧ f.after = r.after ∧ Typed q ⟨f.entry, r.before, []⟩ ∧
+      checkResume q next id ⟨f.entry, r.before, []⟩ = true := by
+  obtain ⟨layout, bindings⟩ := Bool.and_eq_true_iff.mp roots
+  refine ⟨of_decide_eq_true layout, ?_⟩
+  have ok := List.all_eq_true.mp bindings r needed
+  obtain ⟨id, binding, ok⟩ := witness ok
+  obtain ⟨tier, fn⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨f, lookup, valid⟩ := witness fn
+  obtain ⟨test, node⟩ := Bool.and_eq_true_iff.mp valid
+  obtain ⟨entry, found, owner⟩ := witness node
+  simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at test
+  obtain ⟨⟨internal, pre⟩, post⟩ := test
+  have same : entry.owner = id := by simpa using owner
+  have verified : next.member id = some .verified := of_decide_eq_true tier
+  have before : entry.before = f.before := by
+    have spec := (Bool.and_eq_true_iff.mp (checked_function checked lookup)).2
+    simpa [internal, found] using spec
+  have typed : Typed q ⟨f.entry, r.before, []⟩ :=
+    ⟨⟨entry, found, (before.trans pre).symm⟩, by simp⟩
+  refine ⟨id, f, binding, lookup, verified, internal, pre, post, typed, ?_⟩
+  simp [checkResume, checkChain, found, before, pre, same, verified]
+
 /-- Each required slot supplies its own verified start, without assuming
 the replacement retained the previous tier or entry index. At an empty
 stack return the active owner is the resolved root again. Only the
@@ -646,28 +677,10 @@ theorem published_root {q : Program} {next : Boundary} {resolve : Nat → Option
         ∀ n, q.nodes[u.pc]? = some n →
           (∀ target resume, n.action = .call target resume → next.member target ≠ some .trusted) ∧
           (u.stack = [] → n.action = .ret → n.owner = id ∧ (NativeSound native → u.state = r.after)) := by
-  obtain ⟨layout, bindings⟩ := Bool.and_eq_true_iff.mp roots
-  refine ⟨of_decide_eq_true layout, ?_⟩
-  have ok := List.all_eq_true.mp bindings r needed
-  obtain ⟨id, binding, ok⟩ := witness ok
-  obtain ⟨tier, fn⟩ := Bool.and_eq_true_iff.mp ok
-  obtain ⟨f, lookup, valid⟩ := witness fn
-  obtain ⟨test, node⟩ := Bool.and_eq_true_iff.mp valid
-  obtain ⟨entry, found, owner⟩ := witness node
-  simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at test
-  obtain ⟨⟨internal, pre⟩, post⟩ := test
-  have same : entry.owner = id := by simpa using owner
-  have verified : next.member id = some .verified := of_decide_eq_true tier
-  have before : entry.before = f.before := by
-    have spec := (Bool.and_eq_true_iff.mp (checked_function checked lookup)).2
-    simpa [internal, found] using spec
-  have typed : Typed q ⟨f.entry, r.before, []⟩ :=
-    ⟨⟨entry, found, (before.trans pre).symm⟩, by simp⟩
-  refine ⟨id, f, binding, lookup, verified, internal, pre, post, typed, ?_⟩
+  obtain ⟨layout, id, f, binding, lookup, verified, internal, pre, post, typed, initial⟩ :=
+    root_start checked roots needed
+  refine ⟨layout, id, f, binding, lookup, verified, internal, pre, post, typed, ?_⟩
   intro native u run
-  have start : next.member entry.owner = some .verified := same.symm ▸ verified
-  have initial : checkResume q next id ⟨f.entry, r.before, []⟩ = true := by
-    simp [checkResume, checkChain, found, before, pre, start, same, verified]
   exact root_suffix (r := r) checked (recheck_admits checked clean updated) lookup post initial run
 
 /-- The resolver binds the oldest continuation to this required slot.
@@ -685,7 +698,7 @@ theorem published_resume {q : Program} {next : Boundary} {resolve : Nat → Opti
       (u.stack = [] → n.action = .ret →
         resolve r.slot = some n.owner ∧ (NativeSound native → u.state = r.after)) := by
   obtain ⟨_, id, f, binding, lookup, _, _, _, post, _⟩ :=
-    published_root checked clean updated roots needed
+    root_start checked roots needed
   rw [binding, Option.any_some] at resume
   obtain ⟨located, done⟩ := root_suffix (r := r) checked (recheck_admits checked clean updated)
     lookup post resume run

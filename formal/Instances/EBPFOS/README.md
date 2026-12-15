@@ -531,10 +531,21 @@ same sequence of acquisitions, retains and releases for every token.
 If the translated start passes the replacement's resume check, then
 `replay_resume` proves the pause passes too, under context checking,
 call admission and sound native effects. Each resource kind retains its
-depth. Entry reachability requires the translated start to be the new
-entry. The path witnesses possible execution without repeating native
-effects on the running system. Register values, stack bytes and pointers
-still need a separate transfer argument.
+depth.
+
+For a required slot, `Relocation.checkBinding` resolves the function
+and its entry in each snapshot. Both indices must match the proposed
+translation, even for a pause before the first step. Otherwise a change
+to the entry alone could leave every visited instruction intact while
+making the old path unreachable. Given a path from the old slot and a
+successful publication check, `published_replay` uses the binding and
+trace checks to derive a path from the new slot and the resume condition
+for `published_resume`. The new path can be used again if another update
+arrives while the call is still paused.
+
+The path witnesses possible execution without repeating native effects
+on the running system. Register values, stack bytes and pointers still
+need a separate transfer argument.
 
 The [typed call cases](../../../runtime/tests/test_typed_calls.py)
 exercise kernel admission independently.

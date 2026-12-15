@@ -97,9 +97,11 @@ path calls into a `trusted` callee (see issue #2).
    its callee and return position. It preserves the verified call
    boundary through the return to the required root. For an actual
    execution from entry, [trace replay](../../formal/Instances/EBPFOS/SafeFrames.lean)
-   proves the translated pause reachable when entries correspond,
-   the resource table is unchanged and the executed steps match under
-   renumbering. Native effects must use the same relation.
+   checks the resolved function and entry of the same slot in both
+   snapshots. With an unchanged resource table, matching executed
+   steps under renumbering and sound native effects under the same
+   relation, `published_replay` derives reachability from the new
+   entry and supplies the resume condition for that slot.
    Migration of active stacks remains open.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes

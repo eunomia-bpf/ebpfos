@@ -542,6 +542,76 @@ theorem replay_resume {id : Nat} (checked : check q = true) (safe : Admitted q b
     (follows_iff.mpr ⟨_, (replay ok path).1⟩), fun k => ?_⟩
   simp only [depth, machine, layout]
 
+/-- Resolve both indices in one snapshot. A slot can move to a
+different function, or its function can change entry in place. -/
+def binding (p : Program) (resolve : Nat → Option Nat) (slot : Nat) : Option (Nat × Nat) := do
+  let id ← resolve slot
+  let f ← p.functions[id]?
+  return (id, f.entry)
+
+/-- Compare the same required slot even when the trace is empty.
+Checking only visited instructions would miss a redirected entry. -/
+def checkBinding (r : Relocation) (p q : Program) (old next : Nat → Option Nat)
+    (slot : Nat) : Bool :=
+  (binding p old slot).any fun (id, entry) =>
+    decide (binding q next slot = some (r.fn id, r.pc entry))
+
+/-- The path starts at the resolved entry with the slot's input
+resources and an empty stack. -/
+def RootTrace (p : Program) (resolve : Nat → Option Nat) (root : Publication.Root)
+    (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+    (pcs : List Nat) (u : Machine) : Prop :=
+  ∃ id entry, binding p resolve root.slot = some (id, entry) ∧
+    Follows (ContextTyping.Step p native) ⟨entry, root.before, []⟩ pcs u
+
+/-- Replay from a required slot supplies both a path from its new
+entry and the premise of published_resume. The path can serve as the
+input to a later publication without assuming a new execution. -/
+theorem published_replay {next : Boundary} {old resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Publication.Root} {root : Publication.Root}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q next = [])
+    (roots : checkRoots q next.member resolve resources required = true)
+    (needed : root ∈ required) (sound : NativeSound native)
+    (bound : r.checkBinding p q old resolve root.slot = true)
+    (ok : r.checkTrace p q pcs = true) (path : RootTrace p old root native pcs u) :
+    RootTrace q resolve root native (pcs.map r.pc) (r.machine u) ∧
+    (resolve root.slot).any (fun id => checkResume q next id (r.machine u)) = true := by
+  obtain ⟨id, entry, src, run⟩ := path
+  obtain ⟨_, target, f, slot, lookup, _, _, _, _, _, initial⟩ :=
+    root_start checked roots needed
+  have dst : binding q resolve root.slot = some (target, f.entry) := by
+    simp [binding, slot, lookup]
+  simp only [checkBinding, src, Option.any_some, dst, decide_eq_true_eq,
+    Option.some.injEq, Prod.mk.injEq] at bound
+  obtain ⟨rfl, atEntry⟩ := bound
+  rw [atEntry] at initial
+  have moved := (replay ok run).1
+  refine ⟨⟨r.fn id, r.pc entry, by rw [dst, atEntry], moved⟩, ?_⟩
+  rw [slot, Option.any_some]
+  exact resume_preserved checked (recheck_admits checked clean updated) initial sound
+    (follows_iff.mpr ⟨_, moved⟩)
+
+/-- A valid slot and matching saved call do not establish reachability.
+Moving the entry to the return leaves the original call in a dead block. -/
+private def entryChange (entry : Nat) : Program :=
+  let s : ContextTyping.State := ⟨.task, true, false, [], []⟩
+  ⟨[], [⟨s, s, entry, false, false⟩, ⟨s, s, 2, false, false⟩],
+    [⟨0, s, .call 1 1⟩, ⟨0, s, .ret⟩, ⟨1, s, .ret⟩]⟩
+
+example :
+    let s : ContextTyping.State := ⟨.task, true, false, [], []⟩
+    let policy : Boundary := ⟨fun _ => some .verified, fun _ => none, fun _ => false⟩
+    let slot := fun _ : Nat => some 0
+    let same : Relocation := ⟨id, id⟩
+    let before := entryChange 0
+    let after := entryChange 1
+    check before = true ∧ check after = true ∧
+    checkRoots after policy.member slot [] [⟨0, s, s⟩] = true ∧
+    checkResume after policy 0 ⟨2, s, [⟨1, 1⟩]⟩ = true ∧
+    same.checkTrace before after [0] = true ∧
+    same.checkBinding before after slot slot 0 = false := by decide
+
 end Relocation
 
 private theorem token_step (checked : check p = true) (balance : balanced p = true)
