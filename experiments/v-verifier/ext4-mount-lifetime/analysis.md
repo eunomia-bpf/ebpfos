@@ -31,8 +31,10 @@ drop, not when the allocator can reuse storage.
 | Active | 0 | 4 |
 | After rollback | 4 | Unpublished |
 
-Each execution sample matched the mount task that reached the option
-check. Both rollbacks matched their publication identifiers and left
+Each sample matched the mount task, instruction pointer, top frame and
+mount stack. The active breakpoint came from the JIT entry of the sole
+program ID in the published kernel membership. The native breakpoint
+stayed at the same instruction across all three phases. Both rollbacks matched their publication identifiers and left
 empty lists. Normal journal loading skipped this callback. A separate
 trial probing the call instruction itself observed native execution
 despite publication. The measured runs observe the return site and use
@@ -45,11 +47,17 @@ repository environment with its root on the module path. Supply the
 matching native image tree, the prepared single-entry component directory
 (unit `0_26224` on this image), the guest recording executable and its
 terminal library, and a fresh output path. Keep assertions enabled.
-The runner checks the instruction layout, uses snapshot mode and checks
-the backing file size and modification time. The component manifest must match [config.json](config.json).
-Replay both exports with `check.py 5782=FIRST 5784=SECOND` to reproduce
-[results.csv](results.csv).
-Keep raw traces private because they include guest addresses.
+The runner checks the instruction layout and compares the guest kernel
+notes, including the build ID, with the checked executable before enabling
+probes. It checks the size and modification time of the snapshot backing
+file. The component manifest must match [config.json](config.json).
+
+The private archive
+`results/verified-scopes/4156275e10-ext4-mount-574c81e469d6/raw.tar.gz`
+contains both runs. Extract it outside the checkout and pass its two
+directories to `check.py 5827=first 5829=second` to reproduce
+[results.csv](results.csv). Keep the traces private because they contain
+guest addresses.
 
 These observations cover two mount failures and a successful unmount.
 They do not establish a bound on every filesystem's private object,
