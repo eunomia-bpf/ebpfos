@@ -25,6 +25,54 @@ GLOBAL unsigned user_role(const struct object __attribute__((btf_type_tag("user"
 
 '''
 
+def test_record_field_after_choice(tmp_path):
+    import os
+
+    source = tmp_path / 'choice.c'
+    source.write_text(r'''
+struct record { unsigned tag, value; unsigned *ptr; };
+unsigned pick(struct record *a, struct record *b, int which) {
+    return (which ? a : b)->value;
+}
+extern struct record *fallback(void);
+unsigned guarded(struct record *a) {
+    struct record *p = a ? a : fallback();
+    return p ? p->value : 0;
+}
+unsigned indexed(struct record *a, struct record *b, int i) {
+    return (i ? a : b)[i].value;
+}
+unsigned long pointer_bits(struct record *a, struct record *b, int which) {
+    unsigned long bits;
+    __builtin_memcpy(&bits, &(which ? a : b)->ptr, sizeof(bits));
+    return bits;
+}
+unsigned advance(struct record *p) {
+    while (p->value) ++p;
+    return p->tag;
+}
+''')
+    ir, image, bound = (tmp_path / name for name in ('choice.bc', 'choice.o', 'bound.ll'))
+    common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', source]
+    subprocess.run([*common, '-emit-llvm', '-o', ir], check=True)
+    subprocess.run([*common, '-o', image], check=True)
+    plugin = toolchain.path('test-btf_type_pass-plugin')
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin),
+                    '-passes=ebpfos-btf-native-object-descriptions,verify', ir, '-S', '-o', bound],
+                   env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
+    emitted = bound.read_text()
+    assert 'phi ptr' in emitted and 'select i1' in emitted
+    # Each origin must supply its own field. Dynamic offsets, a pointer slot
+    # read as an integer and a loop advancing the base have no fixed scalar.
+    for name, count in [('pick', 2), ('guarded', 1), ('indexed', 0),
+                        ('pointer_bits', 0), ('advance', 0)]:
+        definition = next(line for line in emitted.splitlines()
+                          if line.startswith('define ') and '@'+name+'(' in line)
+        assert definition.count('"ebpfos.inferred.read.object"') == count, definition
+    assert 'arg:untrusted' in emitted and 'arg:trusted' not in emitted
+    subprocess.run(['llvm-diff-18', ir, bound], check=True)
+
+
 def test_record_readers(tmp_path):
     source=tmp_path/'source.c';source.write_text(SOURCE);bc=tmp_path/'source.bc';obj=tmp_path/'source.o'
     common=['clang-18','-target','bpf','-O1','-g','-fno-inline','-fno-delete-null-pointer-checks']

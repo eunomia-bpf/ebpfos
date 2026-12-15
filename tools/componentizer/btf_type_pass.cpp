@@ -1289,6 +1289,11 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
     return enter(value,record && btf_is_struct(record) ? object : 0,debug->getBaseType(),0,layout);
   };
   if (!pointee(&argument,pointer,source,true))return false;
+  auto fieldOffset=[&](GetElementPtrInst &gep,Value *base,int64_t offset,int64_t &result) {
+    APInt bytes(types.layout.getIndexTypeSizeInBits(gep.getType()),0);
+    return gep.getPointerOperand()==base && gep.accumulateConstantOffset(types.layout,bytes) &&
+        bytes.isSignedIntN(64) && !__builtin_add_overflow(offset,bytes.getSExtValue(),&result);
+  };
   auto forwarded=[](CallBase &call,Value *value) {
     return call.getCalledOperand()!=value && (call.getCalledFunction() ||
         (!call.isInlineAsm() && any_of(call.args(),[&](const Use &use){return use.get()==value;})));
@@ -1299,12 +1304,9 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
       auto *instruction=dyn_cast<Instruction>(user);
       if (!instruction || isa<DbgInfoIntrinsic>(instruction))continue;
       if (auto *gep=dyn_cast<GetElementPtrInst>(instruction)) {
-        APInt offset(types.layout.getIndexTypeSizeInBits(gep->getType()),0);
-        if (!state.layout || !state.object || gep->getPointerOperand()!=state.value || !gep->accumulateConstantOffset(types.layout,offset) ||
-            !offset.isSignedIntN(64))return false;
-        int64_t delta=offset.getSExtValue();
-        if ((delta>0 && state.offset>INT64_MAX-delta) || (delta<0 && state.offset<INT64_MIN-delta) ||
-            !enter(gep,state.object,state.source,state.offset+delta,state.layout))return false;
+        int64_t offset;
+        if (!state.layout || !state.object || !fieldOffset(*gep,state.value,state.offset,offset) ||
+            !enter(gep,state.object,state.source,offset,state.layout))return false;
       } else if (auto *load=dyn_cast<LoadInst>(instruction)) {
         if (!state.layout || load->getPointerOperand()!=state.value)return false;
         auto width=types.layout.getTypeStoreSize(load->getType());
@@ -1392,20 +1394,32 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         // A choice of field addresses need not have one nominal base.
         // Check scalar reads against this origin's layout and forwarded
         // arguments at the call. Other origins and bounds stay independent.
-        SmallVector<Value *,8> choices{instruction};SmallPtrSet<Value *,16> visited;
+        SmallVector<std::pair<Value *,int64_t>,8> choices{{instruction,state.offset}};
+        DenseMap<Value *,int64_t> visited;
         while(!choices.empty()) {
-          Value *choice=choices.pop_back_val();if(!visited.insert(choice).second)continue;
+          auto [choice,offset]=choices.pop_back_val();
+          auto [where,inserted]=visited.try_emplace(choice,offset);
+          if(!inserted) {
+            // A loop carrying a changing address has no fixed field offset.
+            if(where->second!=offset)return false;
+            continue;
+          }
           for(User *use:choice->users()) {
             if(isa<DbgInfoIntrinsic>(use) || isa<ICmpInst>(use))continue;
             if(isa<PHINode>(use) || isa<SelectInst>(use)) {
-              choices.push_back(cast<Value>(use));continue;
+              choices.emplace_back(use,offset);continue;
+            }
+            if(auto *gep=dyn_cast<GetElementPtrInst>(use)) {
+              int64_t next;
+              if(!state.layout || !state.object || !fieldOffset(*gep,choice,offset,next))return false;
+              choices.emplace_back(gep,next);continue;
             }
             if(auto *call=dyn_cast<CallBase>(use);call && forwarded(*call,choice))continue;
             auto *load=dyn_cast<LoadInst>(use);
             if(!state.layout || !load || load->getPointerOperand()!=choice || !load->getType()->isIntegerTy())return false;
             auto width=types.layout.getTypeStoreSize(load->getType());
             auto field=width.isScalable() ? std::nullopt :
-                types.field(state.object,state.offset,width.getFixedValue());
+                types.field(state.object,offset,width.getFixedValue());
             auto *native=field ? types.image.type(types.image.strip(*field,false)):nullptr;
             if(!native || !(btf_is_int(native) || btf_is_enum(native) || btf_is_enum64(native)))return false;
           }
