@@ -340,6 +340,7 @@ struct ResourceSummary {
  J::Array accesses;
 };
 class SourceResources {
+ decltype(resourceFlow) &analyze;
  const std::vector<SourceResourceFunction> &functions;
  std::function<std::vector<size_t>(size_t,const J::Object &)> resolve;
  std::vector<unsigned> status;
@@ -616,7 +617,10 @@ class SourceResources {
  }
 public:
  SourceResources(const std::vector<SourceResourceFunction> &f,
-  std::function<std::vector<size_t>(size_t,const J::Object &)> r):functions(f),resolve(std::move(r)),status(f.size()),summaries(f.size()),callResults(f.size()){deriveMemoryPointers();derivePointerReturns();}
+  std::function<std::vector<size_t>(size_t,const J::Object &)> r,decltype(resourceFlow) &flow):
+  analyze(flow),functions(f),resolve(std::move(r)),status(f.size()),summaries(f.size()),callResults(f.size()){
+  deriveMemoryPointers();derivePointerReturns();
+ }
  void deriveInterruptSharing() {
   // Context use is independent of a complete effect summary: an unresolved
   // or recursive Native body can still have a known lock access. Close its
@@ -810,7 +814,7 @@ public:
    }
    s.blocks.push_back(std::move(block));
   }
-  s.flow=resourceFlow(s.blocks,cfg->getInteger("entry").value_or(-1));
+  s.flow=analyze(s.blocks,s.entry);
   for(auto &a:postconditions) {
    const auto &actual=a.kind==ResourceAction::Acquire?s.flow.acquired:s.flow.released;
    if(a.resource.empty() || !actual.count(a.resource)) {
