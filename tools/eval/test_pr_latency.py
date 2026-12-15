@@ -138,6 +138,28 @@ def test_repeated_comparisons(tmp_path, monkeypatch, capsys):
     pairs = ('--baseline', base, '--replay', current, '--baseline', base2, '--replay', current2)
     second = replay('--baseline', base2, '--replay', current2)
     assert replay(*pairs) == f'### Comparison 1\n\n{first}\n### Comparison 2\n\n{second}'
+    # +20% and -20% cancel. Dividing the two group medians would give -6.67%.
+    summary = replay(*pairs, '--paired-summary')
+    assert summary.startswith(replay(*pairs) + '\n### Paired changes (2 pairs)')
+    assert summary.count('| +0.00% | -20.00% | +20.00% |') == len(bench.METRICS)
+    for invalid in (pairs[:4], pairs[:-2], (*pairs[:4], '--baseline', base, '--replay', current2)):
+        with pytest.raises(SystemExit):
+            replay(*invalid, '--paired-summary')
+        assert not capsys.readouterr().out
+    # Independently valid comparisons may use different CPUs across pairs.
+    for root in (base2, current2):
+        (root/'latency/cpuinfo.gz').write_bytes(gzip.compress(b'model name : other'))
+    assert '### Comparison 2' in replay(*pairs)
+    with pytest.raises(ValueError, match='cpu'):
+        replay(*pairs, '--paired-summary')
+    assert not capsys.readouterr().out
+    for root in (base2, current2):
+        (root/'latency/cpuinfo.gz').write_bytes(gzip.compress(b'model name : cpu'))
+    metadata = current2/'run.json'
+    metadata.write_text(json.dumps(dict(json.loads(metadata.read_text()), revision='other')))
+    with pytest.raises(ValueError, match='revision'):
+        replay(*pairs, '--paired-summary')
+    assert not capsys.readouterr().out
     shared = replay('--baseline', base, '--replay', current, '--replay', current2)
     assert first in shared and '| 5.00 | 8.00 | +60.00% |' in shared
     assert replay('--replay', current, '--replay', current2).count('### Run ') == 2

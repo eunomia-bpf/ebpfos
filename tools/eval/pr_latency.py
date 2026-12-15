@@ -152,6 +152,25 @@ def reports(runs, baselines, labels):
                      for i, (run, base) in enumerate(pairs, 1))
 
 
+def paired_summary(runs, baselines):
+    """Give each pair of boot medians equal weight."""
+    for side in (runs, baselines):
+        for record in side[1:]:
+            check_config(record['config'], side[0])
+            for key in ('revision', 'kernel', 'input_revisions'):
+                if record.get(key) != side[0].get(key):
+                    raise ValueError(f'paired summary needs consistent {key} within each group')
+
+    lines = [f'### Paired changes ({len(runs)} pairs)', '',
+             '| Benchmark / metric | Median | Minimum | Maximum |',
+             '| --- | --- | --- | --- |']
+    for key, title in METRICS.items():
+        changes = [run['medians'][key] / base['medians'][key] - 1
+                   for run, base in zip(runs, baselines, strict=True)]
+        lines.append(f'| {title} | {median(changes):+.2%} | {min(changes):+.2%} | {max(changes):+.2%} |')
+    return '\n'.join(lines) + '\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -163,6 +182,8 @@ def main():
                         help='previous run directory, repeat to compare in order')
     parser.add_argument('--labels', nargs=2, metavar=('BEFORE', 'AFTER'),
                         help='override the two comparison headings for this report')
+    parser.add_argument('--paired-summary', action='store_true',
+                        help='append the median and range of changes across distinct replay pairs')
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--kernel-revision', help='source revision used to build the image')
     parser.add_argument('--library-revision', help='source revision used to build libcomponent.so')
@@ -179,13 +200,23 @@ def main():
         args.labels = [label.strip() for label in args.labels]
         if any('|' in label or len(label.splitlines()) != 1 for label in args.labels):
             parser.error('use nonempty single-line headings without pipes')
+    if args.paired_summary:
+        if not args.replay or len(args.replay) < 2 or len(args.baseline or []) != len(args.replay):
+            parser.error('--paired-summary requires at least two matching --baseline and --replay pairs')
+        paths = args.baseline + args.replay
+        if len({path.resolve() for path in paths}) != len(paths):
+            parser.error('--paired-summary requires distinct run directories')
     if args.replay and args.baseline:
         counts = len(args.replay), len(args.baseline)
         if min(counts) > 1 and counts[0] != counts[1]:
             parser.error('repeat --replay and --baseline equally or supply a single run on one side')
     baselines = [read_run(path) for path in args.baseline] if args.baseline else [None]
     if args.replay:
-        print(reports([read_run(path) for path in args.replay], baselines, args.labels), end='')
+        runs = [read_run(path) for path in args.replay]
+        report = reports(runs, baselines, args.labels)
+        if args.paired_summary:
+            report += '\n' + paired_summary(runs, baselines)
+        print(report, end='')
         return
     image = args.image.resolve(strict=True)
     out = args.output.resolve()
