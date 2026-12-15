@@ -1058,6 +1058,17 @@ private theorem separate {other : Buffer}
     · exact .inr (.inl (all _ inTail))
     · exact ih rest inTail otherTail
 
+/-- A byte range can belong to at most one whole object in the table. -/
+theorem overlap_unique {other : Buffer} (checked : checkObjects layout objects = true)
+    (seen : root ∈ objects) (hit : other ∈ objects)
+    (left : root.base.toNat < other.base.toNat + other.capacity)
+    (right : other.base.toNat < root.base.toNat + root.capacity) :
+    root = other := by
+  rcases separate (checkObjects_iff.mp checked).2 seen hit with before | after | same
+  · exact False.elim (Nat.not_lt_of_ge before right)
+  · exact False.elim (Nat.not_lt_of_ge after left)
+  · exact same
+
 theorem binds_compatible (checked : checkObjects layout objects = true)
     (seen : root ∈ objects) (bound : binds objects a = true) : Compatible root a := by
   obtain ⟨obj, hit, test⟩ := List.any_eq_true.mp bound
@@ -1456,12 +1467,7 @@ theorem table_trace {before after trace} (checked : checkObjects layout objects 
           ⟨id, offset, ty.symm.trans typed, rfl, fits, selected, row,
             body.trans (congrArg some cert.1)⟩, ?_⟩
         intro other present start stop
-        rcases separate (checkObjects_iff.mp checked).2 present seen with left | right | same
-        · unfold beforeObject at left
-          omega
-        · unfold beforeObject at right
-          omega
-        · exact same
+        exact overlap_unique checked present seen (by omega) (by omega)
       · exact ih.2 who addr value later
 
 private theorem replay_miss (trace : List (Nat × FieldWriter.Event)) (mem : Bytes.Memory)

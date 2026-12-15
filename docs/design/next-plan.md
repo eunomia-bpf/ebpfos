@@ -102,6 +102,20 @@ with the kernel verifier serving as the sole safety trust anchor:
    to kernel/operator policy definitions (or statically verified private
    ownership), so a submitted component cannot grant itself write access to
    arbitrary shared fields under `safe`.
+   The [entry store proof](../../formal/Instances/EBPFOS/EntryStores.lean)
+   applies entry load bounds to word stores. An operator grant and a
+   matching write request cannot extend a direct entry's prototype.
+   Even when a callback can use a larger enclosing object, the store
+   still needs write permission for the field on that type.
+   A shared writer must pass at every registered entry. For aligned
+   objects, the check is independent of the eventual base address
+   and covers the store through exit at each entry. Given a checked
+   table of live objects, the argument and resident member offset
+   identify the writable object. Even a store of the existing value
+   must miss every other listed object. A borrowed B2 reference
+   preserves the lookup across table changes when each reference
+   corresponds to the live allocation and its storage and permissions
+   remain stable. This covers intermediate removals of other objects.
    The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
    field grants and buffer requirements across forwarding calls.
    For certified word stores, it resolves the operator's field names
