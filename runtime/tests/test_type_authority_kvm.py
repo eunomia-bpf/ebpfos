@@ -132,3 +132,216 @@ def check_requests(directory, policy):
                 assert 'safe policy: write to non-allowlisted shared field' in text, detail
             # The retired type-wide grant must never account for a load.
             assert 'relies on verifier option F' not in text, detail
+
+
+@pytest.mark.guest
+def test_cubic_array_writes(request, tmp_path):
+    """Use the prepared TCP bodies in their actual subsystem slots."""
+    import json
+    import subprocess
+    from runtime.tests.fixtures.safety_policy import _fixture_includes
+
+    tree = request.config.getoption('--runtime-tree')
+    if not tree:
+        pytest.skip('provide --runtime-tree with prepared CUBIC callbacks')
+    prepared = tree / 'inputs/prepared'
+    providers = json.loads((prepared / 'source-providers.json').read_text())['units']
+    names = ('cubictcp_cwnd_event_tx_start', 'cubictcp_recalc_ssthresh',
+             'cubictcp_init', 'cubictcp_state', 'tcp_reno_undo_cwnd',
+             'cubictcp_cong_avoid', 'tcp_slow_start', 'tcp_cong_avoid_ai')
+    library = libbpf()
+    includes = _fixture_includes(library)
+    out = request.config.getoption('--guest-results') / 'cubic-fields'
+    out.mkdir(parents=True, exist_ok=True)
+
+    def build(*args, source=None):
+        subprocess.run(args, cwd=tmp_path, check=True, input=source, text=True)
+
+    build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-DCUBIC', '-fshort-wchar',
+          '-emit-llvm', '-c', ROOT/'runtime/tests/entry_bounds.bpf.c', '-o', 'slots.bc')
+    build('llvm-link-18', '--only-needed', '--internalize', 'slots.bc',
+          *(prepared/providers[name][0]/'load.bc' for name in names), '-o', 'linked.bc')
+    sites = tmp_path/'sites.tsv'
+    with sites.open('w') as stream:
+        subprocess.run([sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
+                        tree/'inputs/native.vmlinux', *names[-2:]], stdout=stream, check=True)
+    warnings = [f'tcp_congestion_ops.cong_avoid:{row.split()[0]}'
+                for row in sites.read_text().splitlines()]
+    assert len(warnings) == 4
+    build(toolchain.path('native-component'), '--warning-sites', 'linked.bc', sites, 'lowered.bc')
+    helpers = ('__ebpfos_scalar_computation.cubictcp_cong_avoid',
+               '__ebpfos_scalar_computation.cubictcp_cong_avoid.1')
+    build('opt-18', '-load-pass-plugin=' + str(toolchain.path('loop-counts.so')),
+          '-passes=forceattrs,always-inline,function(ebpfos-subtraction-loops),globaldce,verify',
+          '-force-remove-attribute=noinline', *(f'-force-attribute={n}:alwaysinline' for n in names + helpers),
+          'lowered.bc', '-o', 'inline.bc')
+    build(toolchain.path('bpf-codegen'), '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
+          '-stack-size-section', 'inline.bc', '-o', 'cubic.o')
+    obj = tmp_path/'cubic.o'
+    elf = ELF(obj, machine=247)
+    sections = {s.name: s.data for s in elf.sections}
+    assert not sections.get('.bpf.native')
+    insns = list(struct.iter_unpack('<BBhi', sections['struct_ops']))
+    calls = {8*i for i, (op, *_) in enumerate(insns) if op == 0x85}
+    rel, = (i for i, section in enumerate(elf.sections) if section.name == '.relstruct_ops')
+    assert len(calls) == 4
+    assert calls == {off for off, info in elf.relocation_entries(rel)
+                     if elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once'}
+    assert sum(op == 0x95 for op, *_ in insns) == 6
+
+    # Reuse the TCP policy and runtime counter readback.
+    build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
+          '-o', 'fields.o')
+    build('clang++-18', '-std=c++17', '-O2', '-static', *includes, '-I'+str(ROOT),
+          '-x', 'c++', '-', '-x', 'none', 'fields.o', library, '-lelf', '-lz', '-lzstd',
+          '-o', 'loader', source=r"""
+#define main field_controls
+#include "runtime/measure/type_authority_load.cpp"
+#undef main
+#include <cassert>
+#include <initializer_list>
+#include <linux/filter.h>
+
+int main(int argc, char **argv)
+{
+    safe = true;
+    btf *types = btf__load_vmlinux_btf();
+    int root = btf__find_by_name_kind(types, "tcp_sock", BTF_KIND_STRUCT);
+    assert(root > 0);
+    object = bpf_object__open_file("/cubic.o", nullptr);
+    assert(!libbpf_get_error(object));
+    bpf_program *p;
+    bpf_object__for_each_program(p, object) {
+        checked(bpf_program__set_flags(p, BPF_F_EBPFOS_COMPONENT));
+        checked(bpf_program__set_safety_policy(p, BPF_POLICY_SAFE));
+    }
+    checked(bpf_object__prepare(object));
+    bpf_ebpfos_field_access rows[40];
+    unsigned used = 0;
+    bpf_object__for_each_program(p, object) {
+        const char *name = bpf_program__name(p);
+        ebpfos_named_field_access writes[12];
+        unsigned n = 0;
+        auto request = [&](unsigned at, unsigned size) {
+            checked(ebpfos_array_write_request(types, root, "inet_conn.icsk_ca_priv",
+                                               name, at, size, &writes[n++]));
+        };
+        bool init = !strcmp(name, "initialize");
+        if (!strcmp(name, "tx_start") || !strcmp(name, "threshold")) {
+            request(28, 4);
+            if (!strcmp(name, "threshold") && argc == 1) request(4, 4);
+        } else if (init || !strcmp(name, "state")) {
+            // The reset clears five words. The two adjacent sample bytes
+            // are combined only in the state callback.
+            for (unsigned at = 0; at < 40; at += 8) request(at, 8);
+            request(42, init ? 1 : 2);
+            if (init) request(43, 1);
+            for (unsigned at = 44; at < 60; at += 4) request(at, 4);
+            if (init)
+                writes[n++] = {name, unsigned(root),
+                    offset(types, btf__type_by_id(types, root), "snd_ssthresh"), 4};
+        } else if (!strcmp(name, "grow_window")) {
+            for (unsigned at : {0u, 8u, 12u, 16u, 20u, 28u, 32u, 36u}) request(at, 4);
+            for (auto field : {"snd_cwnd", "snd_cwnd_cnt"})
+                writes[n++] = {name, unsigned(root),
+                    offset(types, btf__type_by_id(types, root), field), 4};
+        } else continue;
+        __u32 count;
+        assert(used + n <= 40);
+        checked(ebpfos_bind_field_authority(bpf_object__btf(object), bpf_program__func_info(p),
+                bpf_program__func_info_cnt(p), sizeof(bpf_func_info), writes, n,
+                rows + used, 40 - used, &count));
+        assert(count == n);
+        checked(bpf_program__set_ebpfos_field_accesses(p, rows + used, count));
+        used += count;
+        checked(bpf_program__set_log_buf(p, verifier_log, sizeof(verifier_log)));
+        checked(bpf_program__set_log_level(p, 1));
+    }
+    int error = bpf_object__load(object);
+    if (error) {
+        fputs(verifier_log, stderr);
+        return -error;
+    }
+    bpf_object__for_each_program(p, object) profile(p);
+    auto *growth = bpf_object__find_program_by_name(object, "grow_window");
+    auto *tx = bpf_object__find_program_by_name(object, "tx_start");
+    auto *loss = bpf_object__find_program_by_name(object, "threshold");
+    auto *init = bpf_object__find_program_by_name(object, "initialize");
+    auto *state = bpf_object__find_program_by_name(object, "state");
+    int stats = checked(bpf_enable_stats(BPF_STATS_RUN_TIME));
+    auto *link = bpf_map__attach_struct_ops(bpf_object__find_map_by_name(object, "field_ops"));
+    assert(link && !libbpf_get_error(link));
+    alarm(20);
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    socklen_t len = sizeof(addr);
+    int listener = checked(socket(AF_INET, SOCK_STREAM, 0));
+    int sender = checked(socket(AF_INET, SOCK_STREAM, 0));
+    checked(bind(listener, (sockaddr *)&addr, len));
+    checked(getsockname(listener, (sockaddr *)&addr, &len));
+    checked(listen(listener, 1));
+    checked(setsockopt(sender, IPPROTO_TCP, TCP_CONGESTION, "field_test", 10));
+    checked(connect(sender, (sockaddr *)&addr, len));
+    int peer = checked(accept(listener, nullptr, nullptr));
+    auto initial = sample(sender);
+    // A tail loss probe can recover a single drop without entering loss.
+    // Keep this peer blocked through the first threshold callback.
+    sock_filter drop = BPF_STMT(BPF_RET | BPF_K, 0);
+    sock_fprog filter = {1, &drop};
+    checked(setsockopt(peer, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
+    assert(send(sender, "x", 1, 0) == 1);
+    while (!profile(loss).run_cnt) usleep(1000);
+    checked(setsockopt(peer, SOL_SOCKET, SO_DETACH_FILTER, &filter, sizeof(filter)));
+    char data;
+    assert(recv(peer, &data, 1, 0) == 1 && data == 'x');
+    auto info = sample(sender);
+    fprintf(stderr, "tx=%llu threshold=%llu retrans=%u ssthresh=%u\n",
+            profile(tx).run_cnt, profile(loss).run_cnt, info.tcpi_total_retrans,
+            info.tcpi_snd_ssthresh);
+    fprintf(stderr, "init=%llu state=%llu\n", profile(init).run_cnt, profile(state).run_cnt);
+    assert(profile(init).run_cnt && profile(state).run_cnt);
+    assert(profile(tx).run_cnt && profile(loss).run_cnt && info.tcpi_total_retrans);
+    // Default CUBIC decrease with the initial window of this connection.
+    unsigned expected = initial.tcpi_snd_cwnd * 717 / 1024;
+    assert(info.tcpi_snd_ssthresh == (expected < 2 ? 2 : expected));
+    // Queue more than the reduced window so the sender is cwnd limited.
+    static char payload[256 * 1024];
+    assert(send(sender, payload, sizeof(payload), 0) == sizeof(payload));
+    assert(recv(peer, payload, sizeof(payload), MSG_WAITALL) == sizeof(payload));
+    auto recovered = sample(sender);
+    fprintf(stderr, "growth=%llu cwnd=%u->%u\n", profile(growth).run_cnt,
+            info.tcpi_snd_cwnd, recovered.tcpi_snd_cwnd);
+    assert(profile(growth).run_cnt && recovered.tcpi_snd_cwnd > info.tcpi_snd_cwnd);
+    close(peer);
+    close(sender);
+    close(listener);
+    checked(bpf_link__destroy(link));
+    close(stats);
+    bpf_object__close(object);
+    btf__free(types);
+}
+""")
+    prefix = 'tcp_sock.inet_conn.icsk_ca_priv'
+    image = request.config.getoption('--kernel-image')
+    for label, fields in [('default', ''), ('array', prefix),
+                          ('exact', f'{prefix},tcp_sock.snd_ssthresh,tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt')]:
+        launch = 'set -e\n/bin/busybox ip link set lo up\n'
+        cases = ['partial', 'full'] if label == 'exact' else ['full']
+        for case in cases:
+            launch += (f'rc=0; /loader {"partial" if case == "partial" else ""} '
+                       f'2>/output/{case}.log || rc=$?; echo $rc >/output/{case}.rc\n')
+        guest(tmp_path/label, out, image.resolve(), {'loader': tmp_path/'loader', 'cubic.o': obj},
+              launch, label, kernel_args=(f'ebpfos_safe_writes={fields} ' if fields else '') +
+              'ebpfos_safe_warn_once=' + ','.join(warnings),
+              memory_mib=1024, retire_staging=True)
+        for case in cases:
+            rc = int(gzip.decompress((out/label/f'{case}.rc.gz').read_bytes()))
+            log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
+            if label != 'exact' or case == 'partial':
+                assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
+                owner = 'threshold' if case == 'partial' else 'initialize'
+                assert owner in log, log[-1500:]
+            else:
+                assert rc == 0, log[-1500:]
+                assert 'tx=' in log and 'threshold=' in log

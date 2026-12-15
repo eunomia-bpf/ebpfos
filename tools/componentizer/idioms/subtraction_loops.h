@@ -15,15 +15,18 @@ using namespace llvm;
 using namespace llvm::PatternMatch;
 namespace ebpfos {
 inline bool entryProvesNoUnderflow(BasicBlock *header, Value *initial, Value *divisor,
-                           DominatorTree &tree, const DataLayout &layout) {
+                           DominatorTree &tree, const DataLayout &layout, bool strict) {
   for (auto *node = tree.getNode(header)->getIDom(); node; node = node->getIDom()) {
     auto *branch = dyn_cast<BranchInst>(node->getBlock()->getTerminator());
     if (!branch || !branch->isConditional()) continue;
-    bool left = tree.dominates(branch->getSuccessor(0), header);
-    bool right = tree.dominates(branch->getSuccessor(1), header);
-    if (left == right) continue;
-    if (isImpliedCondition(branch->getCondition(), ICmpInst::ICMP_UGE,
-            initial, divisor, layout, left) == true) return true;
+    // The other arm can rejoin at the successor, bypassing the guard.
+    auto predicate = strict ? ICmpInst::ICMP_UGT : ICmpInst::ICMP_UGE;
+    for (unsigned edge : {0u, 1u}) {
+      if (!tree.dominates(BasicBlockEdge(branch->getParent(), branch->getSuccessor(edge)),
+                          header)) continue;
+      if (isImpliedCondition(branch->getCondition(), predicate,
+                             initial, divisor, layout, edge == 0) == true) return true;
+    }
   }
   return false;
 }
@@ -44,7 +47,9 @@ struct SubtractionLoops : PassInfoMixin<SubtractionLoops> {
       auto *condition = dyn_cast<ICmpInst>(branch->getCondition());
       if (!condition) continue;
       bool trueExit = branch->getSuccessor(0) == exit;
-      if (condition->getPredicate() != (trueExit ? ICmpInst::ICMP_ULT : ICmpInst::ICMP_UGE)) continue;
+      auto again = trueExit ? condition->getInversePredicate() : condition->getPredicate();
+      bool strict = again == ICmpInst::ICMP_UGT;
+      if (!strict && again != ICmpInst::ICMP_UGE) continue;
       auto *subtract = dyn_cast<BinaryOperator>(condition->getOperand(0));
       if (!subtract || subtract->getOpcode() != Instruction::Sub) continue;
       auto *remaining = dyn_cast<PHINode>(subtract->getOperand(0));
@@ -62,7 +67,7 @@ struct SubtractionLoops : PassInfoMixin<SubtractionLoops> {
       };
       if (!schedulable(initial) || !schedulable(divisor)) continue;
       // At entry at least one subtraction occurs, without unsigned underflow.
-      if (!entryProvesNoUnderflow(header, initial, divisor, tree, function.getParent()->getDataLayout())) continue;
+      if (!entryProvesNoUnderflow(header, initial, divisor, tree, function.getParent()->getDataLayout(), strict)) continue;
       SmallPtrSet<Instruction *, 16> allowed{remaining, subtract, condition, branch};
       struct Accumulator { PHINode *phi; BinaryOperator *update; ConstantInt *step; };
       SmallVector<Accumulator, 4> accumulators;
@@ -154,8 +159,13 @@ struct SubtractionLoops : PassInfoMixin<SubtractionLoops> {
       }
       IRBuilder<> builder(arithmetic->getTerminator());
       builder.SetCurrentDebugLocation(subtract->getDebugLoc());
-      Value *quotient = builder.CreateUDiv(initial, divisor, "subtraction.quotient");
-      Value *remainder = builder.CreateURem(initial, divisor, "subtraction.remainder");
+      // With a strict backedge the final value lies in [1, D]. The
+      // dominating X > D guard permits shifting that interval down by one.
+      auto *one = ConstantInt::get(initial->getType(), 1);
+      Value *dividend = strict ? builder.CreateSub(initial, one) : initial;
+      Value *quotient = builder.CreateUDiv(dividend, divisor, "subtraction.quotient");
+      Value *remainder = builder.CreateURem(dividend, divisor, "subtraction.remainder");
+      if (strict) remainder = builder.CreateAdd(remainder, one);
       auto replaceExternal = [&](Instruction *old, Value *value) {
         old->replaceUsesWithIf(value, [&](Use &use) {
           auto *instruction = dyn_cast<Instruction>(use.getUser());
