@@ -12,7 +12,7 @@ from runtime.tests.fixtures.safety_policy import (
 )
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
-from tools.aot.elf import btf_types
+from tools.aot.elf import ELF, btf_types
 from tools.common import run_logged
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -119,11 +119,19 @@ def test_argument_results(request, tmp_path, *, generator=None, baseline=None):
         17: (-errno.EACCES, "invalid mem access 'scalar'"),
         18: (-errno.EACCES, 'invalid read from stack R0 off=127 size=1'),
         19: (-errno.EACCES, 'write into map forbidden, value_size=12 off=1 size=1'),
+        20: stack,  # wrong displacement on the stack-passed seventh argument
         21: stack,  # one branch returns the second input
     }
     cases = {f'argument-{i}': i for i in sorted(positive.keys() | refusals.keys())}
     image, output, files = _argument_objects(request, tmp_path, 'argument-results',
                                              'argument', cases, generator, baseline)
+
+    def instructions(case):
+        obj = ELF(files[f'argument-{case}.o'], machine=247)
+        return {s.name: s.data for s in obj.sections if s.header[2] & 4}
+
+    # Only the claimed offset should distinguish this pair.
+    assert instructions(20) == instructions(25)
     for mode in ('plain', 'component'):
         profiles = load_objects(tmp_path, image, output, files, cases, mode,
                                 component=mode == 'component')
@@ -138,8 +146,10 @@ def test_argument_results(request, tmp_path, *, generator=None, baseline=None):
                     assert 'is global and assumed valid' not in log, detail
                     if case in (13, 22, 23, 25):
                         target = 'fp[0]-4' if case == 23 else 'fp[0]-3'
-                        assert log.count('returning from callee:') == calls, detail
-                        assert f'frame1: R0={target} ' in log, detail
+                        exits = log.split('returning from callee:')[1:]
+                        assert len(exits) == calls, detail
+                        for depth, state in enumerate(reversed(exits), 1):
+                            assert state.lstrip().startswith(f'frame{depth}: R0={target} '), detail
                 else:
                     expected = refusals.get(case) if case in (18, 19) else None
                 if expected is None:
@@ -231,8 +241,8 @@ def _check_result_tags(obj, group, case):
             expected.append(('forward_argument', 'ret:arg:0:1'))
         elif case == 24:
             expected.append(('nullable_argument', 'ret:arg:0:0'))
-        elif case == 25:
-            expected.append(('stack_argument', 'ret:arg:6:1'))
+        elif case in (20, 25):
+            expected.append(('stack_argument', 'ret:arg:6:2' if case == 20 else 'ret:arg:6:1'))
     elif group == 'nullable':
         expected = [('nullable_result', f'ret:arg_or_null:1:{4 if case == 36 else 0}')]
         if case == 32:

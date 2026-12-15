@@ -101,7 +101,11 @@ const unsigned char *forward_argument(const unsigned char *p BORROWED,const unsi
 __attribute__((noinline))
 const unsigned char *nullable_argument(const unsigned char *p
  __attribute__((btf_decl_tag("arg:readonly")))) {return p;}
-#elif CASE == 25
+#elif CASE == 20 || CASE == 25
+#if CASE == 20
+/* Same seventh argument and code as case 25, wrong declared displacement. */
+__attribute__((btf_decl_tag("ret:arg:6:2")))
+#endif
 __attribute__((noinline))
 const unsigned char *stack_argument(unsigned long a,unsigned long b,unsigned long c,
  unsigned long d,unsigned long e,unsigned long f,const unsigned char *p BORROWED) {return p+1;}
@@ -112,7 +116,7 @@ SEC("syscall") int control(void *ctx)
  const unsigned char *p;
 #if CASE == 24
  p=nullable_argument(0);return p ? 0 : 7;
-#elif CASE == 25
+#elif CASE == 20 || CASE == 25
  p=stack_argument(1,2,3,4,5,6,a);
 #elif CASE == 19
  p=argument_result(short_bytes,b,choice);
