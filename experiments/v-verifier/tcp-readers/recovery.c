@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Observe the retained callbacks on a private pair of loopback sockets. */
-#include "tools/componentizer/idioms/field_authority.h"
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <err.h>
@@ -154,6 +153,9 @@ static unsigned int transfer(const char *algorithm, int loss,
 	return loss ? during.tcpi_snd_ssthresh : after.tcpi_snd_cwnd > before.tcpi_snd_cwnd;
 }
 
+#ifdef FIELD_REQUESTS
+#include "tools/componentizer/idioms/field_authority.h"
+
 struct requests {
 	const struct btf *types;
 	struct ebpfos_field_authority *fields;
@@ -199,13 +201,16 @@ static int load_fields(void)
 	bpf_object__close(obj);
 	return rc != -EINVAL;
 }
+#endif
 
 int main(int argc, char **argv)
 {
 	if (argc != 2)
 		return 2;
+#ifdef FIELD_REQUESTS
 	if (!strcmp(argv[1], "fields"))
 		return load_fields();
+#endif
 	int control = !strcmp(argv[1], "recovery");
 	if (!control && strcmp(argv[1], "livepatch"))
 		return 2;

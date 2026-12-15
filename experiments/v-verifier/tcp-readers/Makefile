@@ -52,6 +52,6 @@ endif
 	$(ids) $(image) < $(@D)/$(name)-symbols.tsv > $(@D)/$(name)-bindings.csv
 	$(emit) $(@D)/$(name)-body.bc -o $@
 
-authority := tools/componentizer/idioms/field_authority
-$(out)/tcp-recovery: $(here)recovery.c $(authority).h $(authority).c $(authority)_load.c $(lib)/libbpf/libbpf.a $(here)Makefile | $(out)
-	$(CC) -O2 -Wall -Wextra -static $(includes) -I. $< $(authority).c $(authority)_load.c $(lib)/libbpf/libbpf.a -lelf -lz -lzstd -o $@
+$(out)/tcp-recovery: $(here)recovery.c $(field_objects) $(lib)/libbpf/libbpf.a $(here)Makefile | $(out)
+	$(CC) -O2 -Wall -Wextra -static $(includes) $(if $(field_objects),-I. -DFIELD_REQUESTS) \
+		$< $(field_objects) $(lib)/libbpf/libbpf.a -lelf -lz -lzstd -o $@

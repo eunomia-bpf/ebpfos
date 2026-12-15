@@ -13,7 +13,7 @@ import sys
 from sites import checked_calls, report
 from runtime.tests.fixtures.safety_policy import component_files
 from tools import toolchain
-from tools.aot.elf import ELF
+from tools.aot.elf import ELF, btf_dump
 from tools.kvm_guest import guest
 
 HERE = Path(__file__).resolve().parent
@@ -201,10 +201,12 @@ def measurements(out, *, include_control=True):
             yield case, variant, *counts, 0, expected
 
 
-def growth_fields(report_path, elf):
+def growth_fields(report_path, elf, native):
     """Match the retained writers to the stores in their sole inlined callback."""
     with report_path.open() as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
+    tcp, = (t for t in btf_dump(native) if t['kind'] == 'STRUCT' and t['name'] == 'tcp_sock')
+    members = {m['name']: m['bits_offset'] for m in tcp['members'] if not m.get('bitfield_size')}
     fields = {}
     expected = Counter()
     for row in rows:
@@ -214,7 +216,9 @@ def growth_fields(report_path, elf):
             raise ValueError(row)
         key = row['field_or_reason']
         field = int(row['btf_id']), int(row['offset']), int(row['size'])
-        if not field[0] or fields.setdefault(key, field) != field:
+        if field[0] != tcp['id'] or members.get(key) != field[1] * 8:
+            raise ValueError(row)
+        if fields.setdefault(key, field) != field:
             raise ValueError(row)
         expected[field[1]] += 1
     if set(fields) != {'snd_cwnd', 'snd_cwnd_cnt'} or len(expected) != 2:
@@ -263,6 +267,8 @@ def recovery(tree, out):
     run('make', '-f', HERE.parent / 'tcp-readers/Makefile', f'tree={tree}', f'out={out}',
         'slot=ssthresh', 'result=__u32', 'body=' + threshold, 'provider=' + units[threshold][0],
         'reno=' + ' '.join(units[name][0] for name in bodies),
+        'field_objects=' + ' '.join(str(toolchain.path(name)) for name in
+                                    ('field-authority.o', 'field-authority-load.o')),
         'packager=' + str(toolchain.path('native-component')), f'warning_sites={out}/sites.tsv')
     obj = out / 'tcp-reno.o'
     elf = ELF(obj, machine=247)
@@ -286,7 +292,7 @@ def recovery(tree, out):
     report_path = out / 'writes.tsv'
     run(toolchain.path('effect-field-writes'), '--input', out / 'tcp-reno-lowered.bc',
         '--btf', native, '--table', out / 'source-fields.tsv', '--report', report_path)
-    fields = growth_fields(report_path, elf)
+    fields = growth_fields(report_path, elf, native)
     table = out / 'fields.tsv'
     with table.open('w') as stream:
         writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
