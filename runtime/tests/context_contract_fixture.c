@@ -36,10 +36,8 @@ static struct hrtimer hard_timer;
 __bpf_kfunc_start_defs();
 __bpf_kfunc unsigned long f8_native_probe(void)
 {
- unsigned long result=0;
- if(in_task())result|=F8_TASK;
- if(in_serving_softirq())result|=F8_SOFTIRQ;
- if(in_hardirq())result|=F8_HARDIRQ;
+ /* A hard IRQ can interrupt a serving softirq. Record the innermost level. */
+ unsigned long result=1UL << interrupt_context_level();
  if(irqs_disabled())result|=F8_IRQ_OFF;
  if(spin_is_locked(&guard))result|=F8_LOCKED;
  if(rcu_read_lock_held())result|=F8_RCU;
