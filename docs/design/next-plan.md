@@ -115,6 +115,10 @@ path calls into a `trusted` callee (see issue #2).
    Across serialized operations on one descriptor, each installed
    program and each removed link advances the epoch once. Restoring
    the original program does not restore its earlier epoch.
+   With fixed task context and selector results, the ordered choices
+   in a disjoint subtree stay unchanged. Reading a rule after reopening
+   requires the rule type on both queries. An entry retains its member
+   order given a complete, consistent enumeration.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes
    (never function-by-function workarounds) on high-value hot paths -- VFS /

@@ -985,6 +985,22 @@ can still succeed. The comparison tests program identity alone.
 `History.preserves` carries ownership and the prepared entry checks
 through every such sequence.
 
+`History.disjoint` fixes a task in a disjoint subtree and holds its
+context and selector evaluation fixed. The ordered list of links
+contributing to its target stays identical, even when taking the other
+group offline removes several links. `History.outside_scope` needs only
+that the task lies outside the affected subtree.
+
+When a pinned link is [opened again](../../../runtime/link/component_version.py),
+the [rule query](../../../runtime/link/component_version.c) checks the link
+type before interpreting the shared fields. `Reopen.rule_iff` requires
+the rule tag on both the initial probe and the later read. The second
+read supplies the reported fields. `Reopen.history_report` relates them
+to the epoch and attachment state after a serialized history, assuming
+coherent snapshots. A failed initial probe falls back to the entry path
+without validating the descriptor. For an entry, `Reopen.entry_members`
+preserves all member pairs in order given a complete, consistent read.
+
 `checkAlternatives` checks the required entry slots for every target
 in every version of one link. Two versions can name the same table but
 resolve its slots to different functions. Even a version with no call

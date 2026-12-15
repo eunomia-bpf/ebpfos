@@ -607,7 +607,153 @@ theorem History.same_epoch (steps : History h n u) :
     have count := offline_count h
     exact (ih (by omega)).trans (offline_same (by omega))
 
+/-- A selector cannot contribute outside the link's subtree. This
+holds even if the selected version would otherwise supply the target. -/
+private theorem outside {l : Link} (miss : ¬ l.ancestry <+: path ctx.cgroup) :
+    selects path run ctx target l = false := by
+  cases hit : selects path run ctx target l with
+  | false => rfl
+  | true => exact (miss (selects_iff.mp hit).1).elim
+
+/-- For a fixed task context and selector evaluation, the entire ordered
+list of contributing links is unchanged outside the affected subtree.
+Group removal can also drop peers on the same group identity. -/
+theorem History.outside_scope (steps : History h n u)
+    (miss : ¬ h.link.ancestry <+: path ctx.cgroup) :
+    u.active.filter (selects path run ctx target) =
+      h.active.filter (selects path run ctx target) := by
+  induction steps with
+  | done => rfl
+  | @update h u n expected next _ ih =>
+    cases live : h.attached with
+    | false =>
+      simp only [Handle.update, live, replace] at ih
+      exact ih miss
+    | true =>
+      by_cases ok : expected = none ∨ expected = some h.link.program
+      · have changed := outside (l := {h.link with program := next}) (path := path)
+          (run := run) (target := target) (ctx := ctx) miss
+        simp [Handle.update, live, replace, ok, active, List.filter_append,
+          List.filter_cons, changed] at ih
+        simpa [active, live, List.filter_append, List.filter_cons, outside miss] using ih miss
+      · simp [Handle.update, live, replace, ok] at ih
+        exact ih miss
+  | @unlink h u n _ ih =>
+    rw [ih miss]
+    cases live : h.attached <;>
+      simp [active, Handle.unlink, live, List.filter_append, List.filter_cons, outside miss]
+  | @offline h u n _ _ ih =>
+    rw [ih miss, (offline_effect h).1, List.filter_filter]
+    apply List.filter_congr
+    intro l _
+    by_cases same : l.ancestry = h.link.ancestry
+    · have denied : ¬ l.ancestry <+: path ctx.cgroup := by rwa [same]
+      simp [outside denied]
+    · simp [same]
+
+/-- An update confined to one group is invisible to a task in any
+disjoint subtree, even if the two links share targets. -/
+theorem History.disjoint (steps : History h n u) {sibling : List Nat}
+    (left : ¬ h.link.ancestry <+: sibling) (right : ¬ sibling <+: h.link.ancestry)
+    (inside : sibling <+: path ctx.cgroup) :
+    u.active.filter (selects path run ctx target) =
+      h.active.filter (selects path run ctx target) := by
+  apply steps.outside_scope
+  intro overlap
+  exact (List.prefix_or_prefix_of_prefix overlap inside).elim left right
+
 end Handle
+
+namespace Reopen
+
+/-- Successful link information, with the first 64, next 32 and next
+32 bits of the union represented by their unsigned values. These words
+also exist on entry links, where they have a different meaning. -/
+structure Info where
+  kind : Nat
+  program : Nat
+  first : Nat
+  second : Nat
+  third : Nat
+
+structure Rule where
+  epoch : Nat
+  versions : Nat
+  detached : Bool
+  program : Nat
+  deriving DecidableEq
+
+/-- The common link header discriminates the union. Entry has tag 15
+and kernel rule has tag 16. A failed query supplies no information. -/
+def probe : Option Info → Option Rule
+  | none => none
+  | some i =>
+    if i.kind = 16 then some ⟨i.first, i.second, i.third != 0, i.program⟩ else none
+
+inductive Report where
+  | rule (row : Rule)
+  | entries (members : List (Nat × Nat))
+  deriving DecidableEq
+
+/-- Opening probes once. Reporting on a rule queries again. The fallback
+assumes successful entry enumeration and takes the arrays from that read.
+The fallback alone does not establish that the descriptor is an entry. -/
+def reopen (initial later : Option Info) (targets programs : List Nat) : Option Report :=
+  if (probe initial).isSome then (probe later).map Report.rule
+  else some (.entries (targets.zip programs))
+
+/-- Neither a failed query nor a different union variant can supply a
+rule report. All reported fields come from the second observation. -/
+theorem rule_iff (initial later : Option Info) (targets programs : List Nat) (row : Rule) :
+    reopen initial later targets programs = some (.rule row) ↔
+      ∃ a b, initial = some a ∧ later = some b ∧ a.kind = 16 ∧ b.kind = 16 ∧
+        row = ⟨b.first, b.second, b.third != 0, b.program⟩ := by
+  cases initial with
+  | none => simp [reopen, probe]
+  | some a =>
+    cases later with
+    | none => by_cases ha : a.kind = 16 <;> simp [reopen, probe, ha]
+    | some b =>
+      by_cases ha : a.kind = 16 <;> by_cases hb : b.kind = 16 <;>
+        simp [reopen, probe, ha, hb, eq_comm]
+
+/-- For an entry, even a plausible rule payload cannot hide or reorder
+any member of a coherent enumeration. -/
+theorem entry_members (i : Info) (entry : i.kind = 15) (later : Option Info)
+    (members : List (Nat × Nat)) :
+    reopen (some i) later (members.map Prod.fst) (members.map Prod.snd) =
+      some (.entries members) := by
+  have zipped : (members.map Prod.fst).zip (members.map Prod.snd) = members := by
+    induction members with
+    | nil => rfl
+    | cons p ps ih => simp [ih]
+  simp [reopen, probe, entry, zipped]
+
+def snapshot (h : Handle) : Info :=
+  ⟨16, h.link.program, h.epoch, h.link.versions.length, (!h.attached).toNat⟩
+
+/-- For accurate snapshots before and after a serialized history, the
+report includes exactly the epoch increments, even after group removal.
+This assumes coherent observations, without proving concurrent reads. -/
+theorem history_report {h u : Handle} {n : Nat} (steps : Handle.History h n u)
+    (targets programs : List Nat) :
+    reopen (some (snapshot h)) (some (snapshot u)) targets programs =
+      some (.rule ⟨h.epoch + n + (h.active.length - u.active.length),
+        h.link.versions.length, !u.attached, u.link.program⟩) := by
+  have versions : u.link.versions = h.link.versions := by
+    induction steps with
+    | done => rfl
+    | @update h u n expected next _ ih =>
+      cases live : h.attached <;>
+        by_cases ok : expected = none ∨ expected = some h.link.program <;>
+        simp [Handle.update, replace, live, ok] at ih <;> exact ih
+    | @unlink h _ _ _ ih =>
+      cases live : h.attached <;> simpa [Handle.unlink, live] using ih
+    | offline _ _ ih => exact ih
+  have det : ((!u.attached).toNat != 0) = (!u.attached) := by cases u.attached <;> rfl
+  simp [reopen, probe, snapshot, steps.accounting.2, versions, det]
+
+end Reopen
 
 /-- A verified local entry together with its call boundary in the
 program that supplied its body. -/
