@@ -17,6 +17,20 @@ struct parent_union { word prefix; union child_union u; word tail; };
 struct wrapper { union child_union u; };
 struct parent_nested { word prefix; struct wrapper wrap; word tail; };
 struct parent_zero { union child_union u; word tail; };
+struct outer { word prefix; struct parent_zero inner; };
+struct sibling { union child_union u; word tail; };
+word expose_outer(struct outer *p) { return p->inner.tail; }
+word expose_sibling(struct sibling *p) { return p->tail; }
+word shared_field(struct child *c, int select) {
+ struct parent_zero *p=(void *)c;
+ struct outer *o=(void *)((char *)c-__builtin_offsetof(struct outer,inner));
+ return select ? p->tail : o->inner.tail;
+}
+word different_parents(struct child *c, int select) {
+ struct parent_zero *p=(void *)c;
+ struct sibling *q=(void *)c;
+ return select ? p->tail : q->tail;
+}
 struct parent_array { word prefix; union { struct child child[2]; word raw[4]; } u; word tail; };
 struct parent_pointer { word prefix; union { struct child *child; word raw; } u; word tail; };
 #define EXPOSE(type) word expose_##type(struct type *p) { return p->tail; }
@@ -48,7 +62,7 @@ def run(*args,**kwargs):
  return r
 def main():
  p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);a=p.parse_args()
- with tempfile.TemporaryDirectory(prefix='union-container-',dir=a.types.resolve().parent) as tmp:
+ with tempfile.TemporaryDirectory(prefix='union-container-') as tmp:
   w=Path(tmp);(w/'fixture.c').write_text(SOURCE)
   run('clang','-O1','-g','-target','bpf','-DNATIVE_BTF','-c',w/'fixture.c','-o',w/'native.o')
   run('clang','-O1','-g','-emit-llvm','-c',w/'fixture.c','-o',w/'source.bc')
@@ -58,8 +72,13 @@ def main():
   facts=run('opt','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/'facts.bc',env=env)
   print('types',json.loads(facts.stdout),flush=True)
   (w/'control.bc').write_bytes((w/'facts.bc').read_bytes())
-  report=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'facts.bc','-o',w/'candidate.bc',env=env).stdout)
-  assert report['container_read_candidates']==5,report
+  checked=run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'facts.bc','-o',w/'candidate.bc',env=env)
+  report=json.loads(checked.stdout)
+  rows=[line.split('\t') for line in checked.stderr.splitlines() if line.startswith('btf_container_candidate\t')]
+  shared=[row for row in rows if row[1]=='shared_field']
+  assert len(shared)==1 and shared[0][-2:]==['0','16'],(report,rows)
+  assert not any(row[1]=='different_parents' for row in rows) and report['ambiguous_reads']==1,report
+  assert report['container_read_candidates']==6,report
   assert (w/'facts.bc').read_bytes()==(w/'candidate.bc').read_bytes()
   print('read-only candidates',report,flush=True)
   run(w/'inspect',w/'facts.bc',w/'candidate.bc',w/'native.o','candidate')
