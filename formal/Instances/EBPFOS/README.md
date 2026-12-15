@@ -167,6 +167,22 @@ This test requires the publication state and quantifies over every
 finite continuation, including an immediate load. It adds no check
 to the reader and assumes no bound on service after the sample.
 
+`Stream.exit_cutoff_iff` gives the equivalent condition in terms of
+FIFO flushes. Number stores from one and let `c` be the position of
+the last store that changes the address, or zero if none changes it.
+A later store of the same value leaves `c` unchanged. Every possible
+read after exit sees the final value exactly when at least `c` stores
+have flushed by the last permitted sample.
+
+If `f` stores have already flushed at sample zero, no wait is needed
+when `f >= c`. Otherwise `Stream.read_by_deadline` gives a sufficient
+initial count of `u * a + (c - f) * b` under the same service bounds.
+For example, take four initially unissued stores to A, B, A and the
+marker, each changing its location. With unit service bounds, B needs
+a count of six, A needs seven and the marker needs eight in the
+schedule that issues all four stores before any flush. The count for
+a payload address does not certify the rest of the publication.
+
 The proof assumes a stable code image, correct entry and cell binding,
 and a readable flag at the address in R0. It covers only these instruction
 forms. Instruction counts imply no scheduling latency bound or guarantee

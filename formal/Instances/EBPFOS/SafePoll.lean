@@ -915,6 +915,84 @@ theorem exit_read_iff {n : BitVec 31} {steps : Nat} {a b c : Word} {t : State}
     exact iff_of_true (s.clear_settled seen address) (s.clear_settled last address)
   · rw [timeout.2.1, Nat.add_sub_cancel]
 
+/-- Number of FIFO flushes through the last write that changes this
+address. Redundant writes after that point need not become visible. -/
+def through (address : Nat) : List (Write Nat Word) → (Nat → Word) → Nat
+  | [], _ => 0
+  | (loc, v) :: rest, mem =>
+    let later := through address rest (put mem loc v)
+    if later = 0 ∧ (loc = address → v = mem address) then 0 else later + 1
+
+private theorem through_zero (address : Nat) (writes : List (Write Nat Word))
+    (mem : Nat → Word) :
+    through address writes mem = 0 ↔
+      ∀ w ∈ writes, w.1 = address → w.2 = mem address := by
+  induction writes generalizing mem with
+  | nil => simp [through]
+  | cons w rest ih =>
+    obtain ⟨loc, v⟩ := w
+    simp only [through, ite_eq_left_iff, Nat.succ_ne_zero, imp_false, Classical.not_not,
+      List.forall_mem_cons, ih]
+    by_cases hit : loc = address
+    · subst loc
+      by_cases same : v = mem address <;> simp [put, same]
+    · simp [put, hit, Ne.symm hit]
+
+private theorem through_append (address : Nat) (first rest : List (Write Nat Word))
+    (mem : Nat → Word) :
+    through address rest (applyWrites first mem) =
+      through address (first ++ rest) mem - first.length := by
+  induction first generalizing mem with
+  | nil => simp [applyWrites]
+  | cons w tail ih =>
+    obtain ⟨loc, v⟩ := w
+    rw [applyWrites, ih, List.cons_append, List.length_cons]
+    conv => rhs; lhs; rw [through]
+    split <;> omega
+
+/-- A threshold fixed by the publication, independent of the issue
+schedule. Count flushes from the beginning, including any before sample zero. -/
+def cutoff (address : Nat) : Nat :=
+  through address (s.payload ++ [(s.marker, 0)]) s.initial
+
+theorem cutoff_le (address : Nat) (away : address ≠ s.marker) :
+    s.cutoff address ≤ s.payload.length := by
+  have last := through_append address s.payload [(s.marker, 0)] s.initial
+  have unchanged : through address [(s.marker, 0)] (applyWrites s.payload s.initial) = 0 := by
+    simp [through, Ne.symm away]
+  exact Nat.sub_eq_zero_iff_le.mp (last.symm.trans unchanged)
+
+private theorem outstanding_le (i : Nat) : s.outstanding i ≤ s.payload.length + 1 := by
+  obtain ⟨⟨_, split, _⟩, _⟩ := s.valid i
+  have len := congrArg List.length split
+  simp only [List.length_append, List.length_cons, List.length_nil] at len
+  unfold outstanding unissued
+  omega
+
+def flushed (i : Nat) : Nat := s.payload.length + 1 - s.outstanding i
+
+theorem settled_cutoff (i address : Nat) :
+    s.settled i address = true ↔ s.cutoff address ≤ s.flushed i := by
+  obtain ⟨⟨emitted, split, stored⟩, _⟩ := s.valid i
+  rw [List.append_assoc] at split
+  have count : s.flushed i = emitted.length := by
+    have length := congrArg List.length split
+    simp only [List.length_append, List.length_cons, List.length_nil] at length
+    unfold flushed outstanding unissued
+    omega
+  simp only [settled, List.all_eq_true, decide_eq_true_eq, ← through_zero,
+    cutoff, count, stored, split, queue, through_append, Nat.sub_eq_zero_iff_le]
+
+/-- The final payload is guaranteed at either exit exactly when
+enough writes have flushed by the last permitted sample. -/
+theorem exit_cutoff_iff {n : BitVec 31} {steps : Nat} {a b c : Word} {t : State}
+    (done : run (block (.counted n)) s.flag steps ⟨0, 0, a, b, c⟩ = some t)
+    (exitPC : t.pc = 10) (address : Nat) (away : address ≠ s.marker) :
+    (∀ value, s.Possible (t.reads - 1) address value →
+      value = applyWrites s.payload s.initial address) ↔
+    s.cutoff address ≤ s.flushed n.toNat :=
+  (s.exit_read_iff done exitPC address away).trans (s.settled_cutoff _ _)
+
 /-- While stores remain to issue, each issue window reduces that count.
 After the last issue, each drain window makes a pending write visible.
 Windows count intervals between samples, with no wall-clock bound. -/
@@ -926,34 +1004,80 @@ def Service (issueGap drainGap : Nat) : Prop :=
 def deadline (issueGap drainGap : Nat) : Nat :=
   s.unissued 0 * issueGap + s.outstanding 0 * drainGap
 
+/-- Every additional drain window accounts for one more flush until
+the queue empties. Some writes may already flush during issue. -/
+private theorem served {issueGap drainGap : Nat} (service : s.Service issueGap drainGap)
+    (k i : Nat) (late : s.unissued 0 * issueGap + k * drainGap ≤ i) :
+    s.outstanding i ≤ s.outstanding 0 - k := by
+  obtain ⟨start, early, issued⟩ := FairProgress.bounded_zero s.unissued _ issueGap
+    (fun j => (s.mono j).1) (fun _ h => h) service.1
+  have mono {a b : Nat} (le : a ≤ b) : s.outstanding b ≤ s.outstanding a :=
+    FairProgress.rank_le s.outstanding (fun j => (s.mono j).2) le
+  induction k generalizing i with
+  | zero => exact mono (Nat.zero_le _)
+  | succ k ih =>
+    rw [Nat.succ_mul] at late
+    let j := s.unissued 0 * issueGap + k * drainGap
+    have bound := ih j (Nat.le_refl _)
+    have empty : s.unissued j = 0 :=
+      Nat.eq_zero_of_le_zero (Nat.le_trans (FairProgress.rank_le s.unissued
+        (fun t => (s.mono t).1) (show start ≤ j by unfold j; omega)) (Nat.le_of_eq issued))
+    have fits : j + drainGap ≤ i := by unfold j; omega
+    by_cases done : s.outstanding j = 0
+    · have := mono (show j ≤ i by omega)
+      omega
+    obtain ⟨t, lo, hi, drop⟩ := service.2 j empty done
+    have later := mono (show t + 1 ≤ i by omega)
+    have before := mono lo
+    omega
+
 /-- Allow the entire initial backlog to drain after the last issue.
 Earlier flushes can shorten this conservative deadline. -/
 theorem visible {issueGap drainGap : Nat} (service : s.Service issueGap drainGap) :
     ∀ i, s.deadline issueGap drainGap ≤ i → s.flag i = 0 := by
-  obtain ⟨start, early, issued⟩ := FairProgress.bounded_zero s.unissued _ issueGap
-    (fun i => (s.mono i).1) (fun _ h => h) service.1
-  let left := fun i => s.outstanding (start + i)
-  have scheduled : FairProgress.BoundedTurns left (fun i => left (i + 1) < left i) drainGap := by
-    intro j pending
-    have empty : s.unissued (start + j) = 0 :=
-      Nat.eq_zero_of_le_zero (issued ▸ FairProgress.rank_le s.unissued
-        (fun i => (s.mono i).1) (Nat.le_add_right start j))
-    obtain ⟨i, lo, hi, drop⟩ := service.2 (start + j) empty pending
-    refine ⟨i - start, by omega, by omega, ?_⟩
-    dsimp only [left]
-    rw [← Nat.add_assoc, Nat.add_sub_of_le (show start ≤ i by omega)]
-    exact drop
-  obtain ⟨time, bound, drained⟩ := FairProgress.bounded_zero left _ drainGap
-    (fun i => (s.mono (start + i)).2) (fun _ h => h) scheduled
-  have backlog : left 0 ≤ s.outstanding 0 :=
-    FairProgress.rank_le s.outstanding (fun i => (s.mono i).2) (Nat.zero_le _)
-  have fits := Nat.le_trans bound (Nat.mul_le_mul_right drainGap backlog)
   intro i late
-  unfold deadline at late
   apply (s.clear_iff i).mpr
-  exact Nat.eq_zero_of_le_zero (Nat.le_trans
-    (FairProgress.rank_le s.outstanding (fun j => (s.mono j).2)
-      (show start + time ≤ i by omega)) (Nat.le_of_eq drained))
+  simpa using s.served service (s.outstanding 0) i late
+
+/-- A sufficient initial count for a particular address. An already
+stable address needs no service. Otherwise budget for all issues and
+only the flushes still needed through the last change. -/
+def readDeadline (address issueGap drainGap : Nat) : Nat :=
+  if s.cutoff address ≤ s.flushed 0 then 0 else
+    s.unissued 0 * issueGap + (s.cutoff address - s.flushed 0) * drainGap
+
+/-- The final marker costs at least one extra drain window in the
+full budget when the initial sample is busy. -/
+theorem readDeadline_lt (address : Nat) (away : address ≠ s.marker)
+    (busy : s.flag 0 ≠ 0) (issueGap drainGap : Nat) (positive : 0 < drainGap) :
+    s.readDeadline address issueGap drainGap < s.deadline issueGap drainGap := by
+  have pending : s.outstanding 0 ≠ 0 := fun h => busy ((s.clear_iff 0).mpr h)
+  have last := s.cutoff_le address away
+  have less : s.cutoff address - s.flushed 0 < s.outstanding 0 := by
+    unfold flushed
+    omega
+  have strict := Nat.mul_lt_mul_of_pos_right less positive
+  unfold readDeadline deadline
+  split <;> omega
+
+theorem read_by_deadline {issueGap drainGap : Nat} (service : s.Service issueGap drainGap)
+    {n : BitVec 31} {steps : Nat} {a b c : Word} {t : State}
+    (done : run (block (.counted n)) s.flag steps ⟨0, 0, a, b, c⟩ = some t)
+    (exitPC : t.pc = 10) (address : Nat) (away : address ≠ s.marker)
+    (enough : s.readDeadline address issueGap drainGap ≤ n.toNat) :
+    ∀ value, s.Possible (t.reads - 1) address value →
+      value = applyWrites s.payload s.initial address := by
+  apply (s.exit_cutoff_iff done exitPC address away).mpr
+  unfold readDeadline at enough
+  split at enough
+  · have := FairProgress.rank_le s.outstanding (fun j => (s.mono j).2) (Nat.zero_le n.toNat)
+    unfold flushed at *
+    omega
+  · have served := s.served service _ _ enough
+    have fits := s.cutoff_le address away
+    have backlog := s.outstanding_le 0
+    unfold flushed at *
+    omega
 
 /-- A fetched counted poll covering both windows reaches a clear exit.
 Any subsequent payload read in this publication sees the final value,
@@ -1028,6 +1152,13 @@ example : restoring.flag 0 ≠ 0 ∧ restoring.settled 0 16 = true ∧
     applyWrites restoring.payload restoring.initial 8 = 1 := by
   rw [Stream.possible_iff]
   decide
+
+-- The restore needs two flushes. The unrelated address needs none.
+example : restoring.cutoff 8 = 2 ∧ restoring.readDeadline 8 1 1 = 4 ∧
+    restoring.deadline 1 1 = 5 ∧ restoring.readDeadline 16 1 1 = 0 := by decide
+
+-- A repeated store after the last change does not extend the wait.
+example : Stream.through 8 [(8, 42), (16, 5), (8, 42)] (fun _ => 1) = 1 := by decide
 
 end Publication
 

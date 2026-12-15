@@ -162,6 +162,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    last permitted sample, every buffered or unissued write to that
    address must agree with the current value. This requires the
    writer’s pending stores and cannot be inferred from a busy flag.
+   `Stream.exit_cutoff_iff` gives the exact FIFO flush threshold for
+   one address. Under the same service bounds, `read_by_deadline`
+   budgets only the flushes through its last value change. This can
+   guarantee that field on timeout while other fields remain pending.
 6. **Real-bug negative corpus and KVM regression matrix.**
    Maintain reproducible KVM positive and negative test suites covering
    real Linux defect patterns (sleep-in-atomic, lock leak, double acquire,
