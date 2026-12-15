@@ -293,10 +293,11 @@ def entry_result(raw, case, variant, missing, read):
     return reason
 
 
-def clock_bodies(work, idle=None):
+def scheduler_bodies(work, variant='lowered'):
     """Compare by function, since the internal body moves to .text."""
-    obj = ELF(work / 'lowered.o', machine=247)
+    obj = ELF(work / (variant + '.o'), machine=247)
     assert not any(s.data for s in obj.sections if s.name == '.bpf.native')
+    defined = {name for _, name, *_ in obj.functions()}
     bodies = {}
     for _, name, sec, start, size in obj.functions():
         assert name not in bodies and size and size % 8 == 0
@@ -309,8 +310,8 @@ def clock_bodies(work, idle=None):
                     continue
                 symbol = obj.symbols[info >> 32]
                 target = obj.symbol_name(symbol)
-                if idle is not None and target == idle:
-                    assert bool(symbol[3]) == (work.name == 'with_idle')
+                if info & 0xffffffff == 10:  # R_BPF_64_32
+                    assert bool(symbol[3]) == (target in defined), (name, target)
                 relocs.append((pos - start, info & 0xffffffff, target))
         bodies[name] = obj.sections[sec].data[start:start + size], sorted(relocs)
     return bodies
@@ -394,6 +395,9 @@ def pelt_values(tree, source, out, *, replay):
     table = [int(v, 16) for v in re.findall(r'0x[0-9a-fA-F]+', header)]
     assert len(table) == 32 and '#define LOAD_AVG_PERIOD 32' in header
     maximum = int(re.search(r'#define LOAD_AVG_MAX (\d+)', header).group(1))
+    standalone = scheduler_bodies(leaf, 'original')
+    assert set(standalone) == {SEGMENTS}
+    assert standalone[SEGMENTS] == scheduler_bodies(source / 'with_segments')[SEGMENTS]
     for path in (leaf / 'original.o', source / 'with_segments/lowered.o', obj):
         elf = ELF(path, machine=247)
         assert not any(s.data for s in elf.sections if s.name == '.bpf.native')
@@ -403,12 +407,13 @@ def pelt_values(tree, source, out, *, replay):
     if not replay:
         guest(out / 'work', out, tree / 'inputs/native.bzImage',
               {'samples.o': obj, 'inputs': inputs, 'check': driver},
-              'set -e\n/bin/busybox cat /sys/kernel/notes > /output/notes\n'
+              'set -e\n/bin/busybox cat /sys/kernel/notes > /output/kernel.notes\n'
+              '/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf\n'
               '/check < /inputs > /output/results.csv 2> /output/check.log\n',
               'values', retire_staging=True)
     raw = out / 'values'
-    notes, = (s.data for s in ELF(tree / 'inputs/native.vmlinux').sections if s.name == '.notes')
-    assert notes and gzip.open(raw / 'notes.gz', 'rb').read() == notes
+    sections = ELF(tree / 'inputs/native.vmlinux').sections
+    check_image(raw, sections)
     assert gzip.open(raw / 'launch.rc.gz', 'rt').read().strip() == '0'
     log = gzip.open(raw / 'kernel.log.gz', 'rt').read()
     assert not any(m in log for m in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
@@ -440,7 +445,7 @@ def scheduler(tree, out, *, replay):
             assert json.loads((folder / 'component.json').read_text()) == dict(
                 id=label, members=spec['members'], entry_points=spec['inputs'][:1])
             assert object_counts(folder, 'original')[0] > 0
-            current = clock_bodies(folder)
+            current = scheduler_bodies(folder)
             assert current.keys() == set(spec['members']), (label, current.keys())
             for fn, body in previous.items():
                 assert current[fn] == body, (label, fn)
@@ -453,7 +458,6 @@ def scheduler(tree, out, *, replay):
                 grants.append(f"{spec['inputs'][0]}:{int(site)}")
         args = 'ebpfos_safe_warn_once=' + ','.join(dict.fromkeys(grants))
         check_entries(tree, work, replay=replay, boots=[('scheduler', args, {})])
-
 
     pelt_values(tree, out / 'fair', out, replay=replay)
 
@@ -479,15 +483,21 @@ def clock_pair(tree, out, *, replay):
     assert len(sites['clock']) == 1 and sites['clock'][0][1] == entry
     assert len(sites[idle]) == 3 and all(owner == idle for _, owner in sites[idle])
     assert sites['with_idle'] == sites['clock'] + sites[idle]
-    caller = clock_bodies(out / 'clock', idle)
-    callee = clock_bodies(out / idle, idle)
+    caller = scheduler_bodies(out / 'clock')
+    callee = scheduler_bodies(out / idle)
     assert set(caller) == {entry} and set(callee) == {idle}
     assert sum(target == idle for _, _, target in caller[entry][1]) == 1
-    assert clock_bodies(out / 'with_idle', idle) == {**caller, **callee}
+    assert scheduler_bodies(out / 'with_idle') == {**caller, **callee}
     keys = [f'{entry}:{n}' for n, _ in sites['with_idle']]
     keys.extend(f'{idle}:{n}' for n, _ in sites[idle])
     args = 'ebpfos_safe_warn_once=' + ','.join(keys)
     check_entries(tree, out, replay=replay, boots=[('linked', args, {})])
+
+
+def check_image(raw, sections):
+    for name, section in [('kernel.notes', '.notes'), ('kernel.btf', '.BTF')]:
+        expected, = (s.data for s in sections if s.name == section)
+        assert expected and gzip.open(raw / (name + '.gz'), 'rb').read() == expected
 
 
 def check_entries(tree, out, *, replay=False, boots=None):
@@ -502,9 +512,7 @@ def check_entries(tree, out, *, replay=False, boots=None):
             return gzip.open(raw / (name + '.gz'), 'rt').read().strip()
 
         assert read('launch.rc') == '0'
-        for name, section in [('kernel.notes', '.notes'), ('kernel.btf', '.BTF')]:
-            expected, = (s.data for s in sections if s.name == section)
-            assert expected and gzip.open(raw / (name + '.gz'), 'rb').read() == expected
+        check_image(raw, sections)
         assert [a for a in read('cmdline').split() if a.startswith('ebpfos_safe_warn_once=')] == args.split()
         assert not any(m in read('kernel.log') for m in ('WARNING:', 'BUG:', 'Oops:', 'Kernel panic'))
         for case, variant in entry_pairs(boot):
