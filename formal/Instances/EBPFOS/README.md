@@ -638,6 +638,57 @@ count at that site. The empty chain covers a direct use. A particular
 caller passing eight bytes cannot justify an eight-byte limit downstream
 if the intermediate function accepts larger counts.
 
+For a resolved operations-table slot, `B3.checkDispatch` compares the
+branch arms with the nonempty target list supplied by the resident
+resolver. `B3.dispatch_iff` proves coverage in both directions. Each arm
+must be an indirect call with the same argument facts and continuation.
+For example, if the caller may supply four to eight bytes, checking a
+second arm only for four bytes could hide a maximum of four in that
+method. The shared interval rules this out.
+
+`B3.reached_method` applies at the branch before a target is chosen.
+For every listed method, it finds an admitted call and proves the
+buffer contract through any finite forwarding chain. When the branch
+itself forwards an input, `B3.reached_relay` recovers the enclosing
+function's entry contract from the checked arms. Even unanimous arms
+cannot substitute a different scalar for the byte count, shift the base
+or grant write access through a read-only entry. The final demand holds
+on the forwarded view, with spare capacity and extra permissions hidden.
+
+`B3.slotDemand` summarizes all alternatives. Take the largest minimum,
+the smallest maximum and require a writable buffer if any method needs
+one. An empty list or a method with no contract yields no summary.
+Disjoint ranges give a minimum above the maximum, so no concrete length
+can satisfy both. `slot_meets_iff` and `slot_accepts_iff` prove that the
+summary is exact for a concrete count, a caller interval or a relay.
+`checked_slot` derives this common contract from the checked call nodes.
+
+For an ordered interval, `rejected_slot_iff` identifies a call arm
+whose contract is missing or fails at an endpoint. If a method accepts
+at most four bytes, a caller offering four to eight fails at eight even
+if the other methods accept the entire range. The endpoint is a value
+in the caller's stated interval. It need not occur in a particular run.
+
+For a method table replacement, `replacement_iff` characterizes when
+every caller of the old slot can keep its buffer contract. The new
+list must be nonempty. Each target must accept the full old count
+interval without demanding extra write permission. This covers both
+concrete spans and relays with unchanged source contracts. A relay of
+the old contract witnesses necessity even if all observed calls use
+shorter buffers. When a buffer can supply the old maximum with exactly
+the old permissions, `replacement_endpoints` reduces the comparison to
+testing the two endpoints on that buffer.
+
+`recheckSlot_eq` proves that the incremental check agrees with rebuilding
+the common demand from the new list. It requires the actual old summary.
+An unchanged declaration outside the old slot still needs a check when
+added to the slot. For example, adding a writer invalidates a read-only
+contract even if every previous method is unchanged. Each snapshot
+still needs its own target resolution, call admission and body proofs.
+
+These results assume the resident list is complete and the slot prototype
+is correct. They exclude unresolved calls and target-specific refinements.
+
 For a certified four-byte access, the body offset must fit the declared
 minimum length. `B3.load_frame` proves readability and unchanged memory.
 A store also requires a writable contract, a trusted owned resident type,
@@ -645,10 +696,82 @@ an operator grant and a request for the exact target, type, offset and
 width. `B3.store_frame` preserves every byte outside the writable,
 operator-authorized region regardless of the submitted requests.
 
+`B3.Resident.bootPolicy` takes the value of `ebpfos_safe_writes` after
+command-line processing. `bootPolicy_iff` requires the complete
+`structure.member` key between comma or string boundaries. For example,
+`item.counted` cannot authorize `item.count`. Leading spaces are significant.
+`boot_allows_iff` proves that every permitted request has a single complete
+entry that would suffice on its own, and that surrounding entries cannot
+cancel that grant.
+
+The [kernel lookup](https://github.com/eunomia-bpf/ebpfos-linux/blob/466d79b874f1375584e4267437533450ae5d7582/kernel/bpf/verifier.c#L9218)
+uses [comma-delimited matching](https://github.com/eunomia-bpf/ebpfos-linux/blob/466d79b874f1375584e4267437533450ae5d7582/lib/cmdline.c#L203).
+Correspondence assumes nonempty resident identifiers containing neither
+dot nor comma, a faithful string up to the first NUL and successful
+construction of the lookup key. An unset option is represented by the
+empty string.
+
+`B3.Resident.resolve` derives the grant for one word store from a
+resident type index and the operator's list of structure and member
+names. It takes the first named member at the exact bit offset that is
+not a bitfield. Only then does it check the name pair, object extent
+and integer layout. For example, a pointer at that position prevents
+a later integer at the same offset from supplying the grant.
+
+`resolve_iff` characterizes the selected member and all earlier members
+in layout order. `allows_iff` also requires a writable demand and an exact
+request by the storing subprogram. `named_store` proves that each changed
+byte lies in that member and is writable, even when the operator also
+grants adjacent fields. Decoding the resident layout and resolving leaf
+types remain separate obligations.
+
+For repeated stores, `Resident.Compatible` requires each writer's span
+to be disjoint from the observed object or to agree on its base and
+resident type. This is a pointer provenance premise. In the example,
+moving the base back four bytes lets a request for the second word
+overwrite the first even though the name and length checks succeed.
+
+Under that premise, `denied_disjoint` uses word alignment to separate
+each granted store from an aligned word with no grant. `protected_trace`
+preserves the store events, even for writes of the same value, across
+any finite sequence of certified writer instructions. Requests, owners
+and argument spans may vary while the layout and policy stay fixed.
+`protected_load` then executes a certified reader with its own borrow
+and recovers the original word. Every memory change must come from such
+a writer. Unrestricted environment writes are outside this guarantee.
+
+To attribute stores to individual functions, `Resident.Issued` fixes the
+request list and the writer body for each function across the trace.
+It records the final callee after any forwarding calls. If two callees
+store the same value at the same address, each needs its own request.
+For every store overlapping the observed object, `issued_trace` recovers
+that request, the resident grant and the exact body at the field offset.
+Erasing the callee identities recovers the same memory execution and
+the same sequence of stores. This assumes accurate call paths, argument
+facts and body bindings for the snapshot.
+
+For an aligned word inside the object, `Resident.writesAt` keeps the
+values stored at its address in execution order. Alignment rules out
+partial overlaps. If two writes to the word surround a write to its
+neighbor, `word_history` retains both values for the first word even
+when they are equal. `word_load` shows that a certified reader with a
+live borrow returns the last of those values, or the initial word if
+the list is empty. For a word without a grant, `protected_quiet` proves
+the list is empty even when the final bytes alone could not distinguish
+a write followed by restoration.
+
+For an individual byte, `Resident.byte_history` identifies the last
+covering store in the trace, its granted field and the byte of the
+stored value that remains in memory. If no store covers that address,
+the original byte remains. The address can be unaligned or in padding.
+A store of the original value still appears in the history. The result
+uses the same fixed layout, policy and alias assumptions as the word
+guarantee above.
+
 These results assume complete resolution of direct and indirect targets,
 correct binding of contracts and certified bodies, and accurate argument
 facts for every execution of each node. The verifier must establish the
-base offset and scalar identities for each forwarding edge. Layout resolution, pointer
+base offset and scalar identities for each forwarding edge. Pointer
 provenance, alignment and the lifetime of the backing span are premises.
 Calls without a buffer contract receive no buffer guarantee.
 
