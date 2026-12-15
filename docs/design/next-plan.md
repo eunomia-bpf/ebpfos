@@ -57,6 +57,8 @@ with the kernel verifier serving as the sole safety trust anchor:
    unchanged caller contracts and accurate target resolution.
    The [operations map proof](../../formal/Instances/EBPFOS/Operations.lean)
    distinguishes deletion from a present row with no method overrides.
+   It derives the whole edit from the individual field checks. A failed
+   attempt preserves the prior row and contributes no dispatch targets.
    For serialized edits, checking the original target and all installed
    targets of a slot covers exactly the calls possible between edits.
    The proof assumes a fixed native table and resolved method bindings.

@@ -706,6 +706,17 @@ resolved targets. Missing overrides fall back to the native method.
 A row containing only zeros is present. Deletion removes the row.
 A failed edit leaves the preceding state unchanged.
 
+`Attempt.commit_eq` relates a scan of the method fields to one edit.
+The scan reads each native slot, including slots with a zero descriptor
+and all slots on deletion. A nonzero descriptor must resolve in its own
+slot. Success also requires temporary storage and a prepared code set.
+`Attempt.failure` removes any failed attempt from a serialized history
+without changing the final snapshot. In particular, a failed deletion
+preserves the previous row. By `attempt_targets_iff`, a target staged before
+another field failed cannot enter the caller contract through that
+attempt. Allocation, native reads, resolution and code preparation
+outcomes are inputs. The proof does not address resource reclamation.
+
 `lookup_eq` and `next_eq` identify the only visible key. Enumeration
 starts at zero for a present row, stops after zero and restarts on an
 unknown key. `erase_history` shows that updates before deletion do

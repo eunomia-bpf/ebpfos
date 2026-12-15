@@ -166,6 +166,137 @@ theorem callers_iff {log : List (Edit n)} {i : Fin n}
     obtain ⟨before, after, split, rfl⟩ := (alternatives_iff native).mp member
     exact all arg source valid before after split
 
+/-- Inputs and outcomes for one update. A missing value requests
+deletion. A zero descriptor selects the native method. Resolution
+is specific to the slot and the descriptor at the time of the call. -/
+structure Attempt (n : Nat) where
+  value : Option (Fin n → Nat)
+  allocated : Bool
+  readable : Fin n → Bool
+  resolve : Fin n → Nat → Option Method
+  codeReady : Bool
+
+namespace Attempt
+
+variable (a : Attempt n)
+
+def fd (i : Fin n) : Nat := (a.value.map (fun f => f i)).getD 0
+
+def binding (i : Fin n) : Option Method :=
+  if a.fd i = 0 then none else a.resolve i (a.fd i)
+
+/-- Even an unbound slot needs a successful native read. -/
+def Valid (i : Fin n) : Prop :=
+  a.readable i = true ∧ (a.fd i ≠ 0 → (a.resolve i (a.fd i)).isSome = true)
+
+instance (i : Fin n) : Decidable (a.Valid i) := by unfold Valid; infer_instance
+
+def Ready : Prop := a.allocated = true ∧ (∀ i, a.Valid i) ∧ a.codeReady = true
+
+instance : Decidable a.Ready := by unfold Ready; infer_instance
+
+/-- Stage method fields in private storage. A failed read or a
+missing method stops the scan before it can publish a partial row. -/
+def stage : List (Fin n) → Row n → Option (Row n)
+  | [], row => some row
+  | i :: rest, row =>
+    if a.readable i && (a.fd i == 0 || (a.resolve i (a.fd i)).isSome) then
+      stage rest (fun j => if j = i then a.binding i else row j)
+    else none
+
+private theorem stage_eq (slots : List (Fin n)) (row : Row n) :
+    a.stage slots row =
+      if ∀ i ∈ slots, a.Valid i then
+        some (fun j => if j ∈ slots then a.binding j else row j)
+      else none := by
+  induction slots generalizing row with
+  | nil => simp [stage]
+  | cons i rest ih =>
+    have step : (a.readable i && (a.fd i == 0 || (a.resolve i (a.fd i)).isSome)) = true ↔
+        a.Valid i := by
+      by_cases zero : a.fd i = 0 <;> simp [Valid, zero]
+    rw [stage, ih]
+    simp only [step, List.forall_mem_cons]
+    by_cases hi : a.Valid i
+    · simp only [hi, true_and, if_true]
+      split
+      · congr 1
+        funext j
+        by_cases same : j = i <;> simp [List.mem_cons, same]
+      · rfl
+    · simp [hi]
+
+def commit : Edit n :=
+  if a.allocated then
+    match a.stage (List.finRange n) (fun _ => none) with
+    | none => .failed
+    | some row =>
+      if a.codeReady then
+        if a.value.isSome then .put row else .erase
+      else .failed
+  else .failed
+
+theorem commit_eq :
+    a.commit = if a.Ready then
+      (if a.value.isSome then .put a.binding else .erase)
+    else .failed := by
+  rw [commit, stage_eq]
+  have all (i : Fin n) : i ∈ List.finRange n := by
+    exact List.mem_iff_getElem.mpr ⟨i.val, by simp, by simp⟩
+  simp only [all, forall_const, if_true, Ready]
+  by_cases allocated : a.allocated = true <;> by_cases slots : ∀ i, a.Valid i <;>
+    by_cases code : a.codeReady = true <;> simp [allocated, slots, code]
+
+/-- A failed attempt can be dropped anywhere in the history. This
+also covers a failed deletion, which must retain the existing row. -/
+theorem failure (bad : ¬a.Ready) (before after : List (Edit n)) :
+    run native (before ++ a.commit :: after) = run native (before ++ after) := by
+  simp [commit_eq, bad, run, List.foldl_append, applyEdit]
+
+private theorem installed_iff (i : Fin n) (target : Nat) :
+    installed i a.commit = some target ↔
+      a.Ready ∧ a.fd i ≠ 0 ∧
+        ∃ m, a.resolve i (a.fd i) = some m ∧ m.target = target := by
+  rw [commit_eq]
+  by_cases ready : a.Ready
+  · rw [if_pos ready]
+    cases val : a.value with
+    | none => simp [fd, val, installed]
+    | some f =>
+      by_cases zero : a.fd i = 0
+      · simp [installed, binding, zero]
+      · simp [installed, binding, zero, ready]
+  · simp [ready, installed]
+
+end Attempt
+
+/-- Dispatch at a prefix can see only the native method or the
+result of a fully successful attempt. A method resolved before a
+later field failed contributes no target. -/
+theorem attempt_targets_iff (attempts : List (Attempt n)) (i : Fin n) (target : Nat) :
+    (∃ before after, attempts = before ++ after ∧
+      (run native (before.map Attempt.commit)).method i = target) ↔
+    native i = target ∨ ∃ a ∈ attempts, a.Ready ∧ a.fd i ≠ 0 ∧
+      ∃ m, a.resolve i (a.fd i) = some m ∧ m.target = target := by
+  have reachable : target ∈ alternatives native (attempts.map Attempt.commit) i ↔
+      ∃ before after, attempts = before ++ after ∧
+        (run native (before.map Attempt.commit)).method i = target := by
+    rw [alternatives_iff]
+    constructor
+    · rintro ⟨_, _, split, hit⟩
+      obtain ⟨before, after, eq, rfl, rfl⟩ := List.map_eq_append_iff.mp split
+      exact ⟨before, after, eq, hit⟩
+    · rintro ⟨before, after, rfl, hit⟩
+      exact ⟨_, _, List.map_append, hit⟩
+  rw [← reachable, alternatives, List.mem_cons, eq_comm, List.mem_filterMap]
+  apply or_congr Iff.rfl
+  constructor
+  · rintro ⟨edit, member, value⟩
+    obtain ⟨a, belongs, rfl⟩ := List.mem_map.mp member
+    exact ⟨a, belongs, (a.installed_iff i target).mp value⟩
+  · rintro ⟨a, member, valid⟩
+    exact ⟨_, List.mem_map.mpr ⟨a, member, rfl⟩, (a.installed_iff i target).mpr valid⟩
+
 /-- A present row can bind no programs. Its dispatch matches an
 empty map, but both lookup and enumeration still report a value. -/
 theorem present_native (before : List (Edit n)) :
@@ -173,6 +304,20 @@ theorem present_native (before : List (Edit n)) :
     s.method = native ∧ lookup s 0 = some (fun _ => 0) ∧ nextKey s none = some 0 := by
   simp [run, List.foldl_append, applyEdit, lookup, nextKey]
   rfl
+
+-- The first slot resolves, but the second descriptor is invalid.
+-- Deletion also fails if a native field cannot be read.
+example :
+    let orig := fun i : Fin 2 => 10 + i.val
+    let first : Attempt 2 := ⟨some (fun i => if i = 0 then 1 else 0), true,
+      fun _ => true, fun _ fd => if fd = 1 then some ⟨31, 20⟩ else none, true⟩
+    let second := { first with
+      value := some (fun i => i.val + 1)
+      resolve := fun _ fd => if fd = 1 then some ⟨32, 21⟩ else none }
+    let erase := { first with value := none, readable := fun i => i == 0 }
+    let log := [first.commit, second.commit, erase.commit]
+    (lookup (run orig log) 0).map (fun row => row 0) = some 31 ∧
+    alternatives orig log 0 = [10, 20] := by decide
 
 -- A successful replacement clears the other method. Reinsertion
 -- restores exactly the supplied ID, even if a later update fails.
