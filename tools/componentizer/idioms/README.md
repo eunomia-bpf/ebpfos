@@ -723,3 +723,16 @@ the aggregate access at the same displacement. The row still carries
 `phase_obligation=1` and `read_promotion=0`. A nonzero address and a matching
 layout establish neither a live allocation nor permission to read its fields.
 Other unresolved aggregate accesses retain `source_aggregate_layout_candidate`.
+
+For unresolved pointer stores, `<writer-bounds>.sources.tsv` links the
+store to the loads supplying its destination base and stored value.
+`instruction`, `base_load` and `value_load` use the same zero-based
+instruction order within the function as the writer effects report.
+`direct` means the value came straight from a load. `byte_gep` records
+one byte-indexed adjustment whose range still needs checking. The offsets
+locate fields in the candidate layouts, not bytes added to the loaded value.
+
+For example, two stores can share a base load and use different value loads
+after a buffer replacement. Each backing object needs its own lifetime
+proof. The report omits ambiguous field layouts and volatile or atomic
+accesses. Every reported store remains unresolved and grants no read.
