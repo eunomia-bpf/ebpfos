@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Compare original and lowered objects from one prepared tree in a single safe guest."""
+from collections import Counter
 import csv
 import gzip
 import json
 import os
 from pathlib import Path
+import struct
 import subprocess
 import sys
 
@@ -199,6 +201,55 @@ def measurements(out, *, include_control=True):
             yield case, variant, *counts, 0, expected
 
 
+def growth_fields(report_path, elf):
+    """Match the retained writers to the stores in their sole inlined callback."""
+    with report_path.open() as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    fields = {}
+    expected = Counter()
+    for row in rows:
+        if (row['function'] not in CASES['reno']['inputs'] or row['origin'] != 'argument'
+                or row['argument'] != '0' or row['status'] != 'field' or row['type'] != 'tcp_sock'
+                or row['size'] != '4' or row['atomic'] != '0'):
+            raise ValueError(row)
+        key = row['field_or_reason']
+        field = int(row['btf_id']), int(row['offset']), int(row['size'])
+        if not field[0] or fields.setdefault(key, field) != field:
+            raise ValueError(row)
+        expected[field[1]] += 1
+    if set(fields) != {'snd_cwnd', 'snd_cwnd_cnt'} or len(expected) != 2:
+        raise ValueError(fields)
+    stores = Counter()
+    for _, name, section, start, size in elf.functions():
+        code = elf.sections[section].data[start:start + size]
+        for op, _, offset, _ in struct.iter_unpack('<BBhi', code):
+            if op & 7 in (2, 3):
+                if name != 'grow_window' or op not in (0x62, 0x63):
+                    raise ValueError((name, op, offset))
+                stores[offset] += 1
+    if stores != expected:
+        raise ValueError((stores, expected))
+    return sorted(fields.values())
+
+
+def check_fields(raw, fields, native):
+    def read(name):
+        return gzip.open(raw / (name + '.gz'), 'rt').read().strip()
+
+    log = read('fields.log')
+    assert read('launch.rc') == '0', log[-1500:]
+    assert gzip.open(raw / 'kernel.btf.gz', 'rb').read() == next(
+        s.data for s in ELF(native).sections if s.name == '.BTF')
+    assert [arg for arg in read('cmdline').split() if arg.startswith('ebpfos_safe_writes=')] == [
+        'ebpfos_safe_writes=tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt']
+    bindings = list(csv.reader(read('fields.csv').splitlines()))
+    assert bindings == [['read_socket', '0'], ['undo_window', '0'],
+                        ['grow_window', '2', *(f'0:{t}:{o}:{n}' for t, o, n in fields)]], bindings
+    assert "prog 'grow_window': failed to load" in log, log[-1500:]
+    assert 'cannot find address for kernel function bpf_ebpfos_warn_once' in log, log[-1500:]
+    assert 'processed 0 insns' in log, log[-1500:]
+
+
 def recovery(tree, out):
     """Exercise the real TCP table with returning calls in its growth slot."""
     prepared = tree / 'inputs/prepared'
@@ -228,6 +279,27 @@ def recovery(tree, out):
     guest(out / 'work', out, tree / 'inputs/native.bzImage',
           {'reno.o': obj, 'run': out / 'tcp-recovery'}, launch, 'recovery', retire_staging=True)
     check_recovery(out / 'recovery')
+
+    # After inlining the pointer comes from the callback context. Keep the
+    # typed stores from before inlining, but bind only the surviving owner.
+    native = tree / 'inputs/native.vmlinux'
+    report_path = out / 'writes.tsv'
+    run(toolchain.path('effect-field-writes'), '--input', out / 'tcp-reno-lowered.bc',
+        '--btf', native, '--table', out / 'source-fields.tsv', '--report', report_path)
+    fields = growth_fields(report_path, elf)
+    table = out / 'fields.tsv'
+    with table.open('w') as stream:
+        writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
+        writer.writerow(['function', 'btf_id', 'offset', 'size'])
+        for field in fields:
+            writer.writerow(['grow_window', *field])
+    guest(out / 'work', out, tree / 'inputs/native.bzImage',
+          {'reno.o': obj, 'run': out / 'tcp-recovery', 'fields.tsv': table},
+          'set -e\n/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf\n'
+          '/run fields > /output/fields.csv 2> /output/fields.log\n',
+          'fields', kernel_args='ebpfos_safe_writes=tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt',
+          retire_staging=True)
+    check_fields(out / 'fields', fields, native)
 
 
 def check_recovery(raw):

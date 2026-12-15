@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Observe the retained callbacks on a private pair of loopback sockets. */
+#include "tools/componentizer/idioms/field_authority.h"
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <err.h>
@@ -153,10 +154,58 @@ static unsigned int transfer(const char *algorithm, int loss,
 	return loss ? during.tcpi_snd_ssthresh : after.tcpi_snd_cwnd > before.tcpi_snd_cwnd;
 }
 
+struct requests {
+	const struct btf *types;
+	struct ebpfos_field_authority *fields;
+};
+
+static int bind_fields(struct bpf_program *prog, struct bpf_prog_load_opts *opts, long cookie)
+{
+	struct requests *req = (void *)cookie;
+	int rc = ebpfos_field_authority_prepare(req->types, opts, req->fields);
+
+	if (rc)
+		return rc;
+	printf("%s,%u", bpf_program__name(prog), opts->ebpfos_field_access_cnt);
+	for (__u32 i = 0; i < opts->ebpfos_field_access_cnt; ++i) {
+		const struct bpf_ebpfos_field_access *row = &opts->ebpfos_field_accesses[i];
+
+		printf(",%u:%u:%u:%u", row->func_info_idx, row->btf_id, row->offset, row->size);
+	}
+	putchar('\n');
+	return 0;
+}
+
+/* Inspect the final function bindings without attaching any program. */
+static int load_fields(void)
+{
+	struct bpf_map *table;
+	struct bpf_object *obj = prepare_table(0, BPF_POLICY_SAFE, &table);
+	struct requests req = { .types = bpf_object__btf(obj) };
+	struct bpf_program *prog;
+	char log[65536] = {};
+
+	check(ebpfos_field_authority_open("/fields.tsv", &req.fields));
+	bpf_object__for_each_program(prog, obj) {
+		if (!bpf_program__autoload(prog))
+			continue;
+		check(bpf_program__set_prepare_load_fn(prog, bind_fields, (long)&req));
+		if (!strcmp(bpf_program__name(prog), "grow_window"))
+			check(bpf_program__set_log_buf(prog, log, sizeof(log)));
+	}
+	int rc = bpf_object__load(obj);
+	fprintf(stderr, "%s\n", log);
+	ebpfos_field_authority_close(req.fields);
+	bpf_object__close(obj);
+	return rc != -EINVAL;
+}
+
 int main(int argc, char **argv)
 {
 	if (argc != 2)
 		return 2;
+	if (!strcmp(argv[1], "fields"))
+		return load_fields();
 	int control = !strcmp(argv[1], "recovery");
 	if (!control && strcmp(argv[1], "livepatch"))
 		return 2;
