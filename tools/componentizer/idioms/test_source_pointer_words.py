@@ -153,12 +153,17 @@ void cleared(struct owner *owner) {
     effects = table('effects.tsv')
     unknown = table('bounds.tsv.unknown.tsv')
     pointers = table('pointers.tsv')
+    guards = table('bounds.tsv.guards.tsv')
+    assert sorted(r['function'] for r in guards) == ['guarded', 'joined']
+    for guard in guards:
+        assert int(guard['checked_base']) < int(guard['instruction'])
+        assert any(all(effect[key] == value for key, value in guard.items()
+                       if key != 'checked_base') for effect in effects)
     for name in ('guarded', 'joined', 'unchecked', 'unrelated', 'mixed'):
-        kind = ('guarded_return_layout_candidate' if name in ('guarded', 'joined')
-                else 'source_aggregate_layout_candidate')
         row, = [r for r in effects if r['function'] == name and
                 r['effect'].endswith('layout_candidate')]
-        assert row['effect'] == kind and row['offset'] == '8' and row['bytes'] == '8', row
+        assert row['effect'] == 'source_aggregate_layout_candidate'
+        assert row['offset'] == '8' and row['bytes'] == '8', row
         assert row['phase_obligation'] == '1' and row['read_promotion'] == '0', row
         assert any(r['function'] == name and r['instruction'] == row['instruction'] and
                    r['reason'] == 'unbound_destination_or_extent'

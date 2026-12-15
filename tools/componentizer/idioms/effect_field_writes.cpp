@@ -826,18 +826,18 @@ static Binding sourceStorageBinding(Value *destination,const ebpfos::BTF &image,
 // Corroborate a layout candidate with the source of its guarded base.
 // A nonzero address is not an allocation or lifetime proof. Keep this
 // evidence out of loadingBindings and all writer authority tables.
-static bool guardedReturnLayout(Value *destination, unsigned record, int64_t offset,
+static Instruction *guardedReturnLayout(Value *destination, unsigned record, int64_t offset,
                                 Instruction &store, DominatorTree &dominance) {
-  if (!StorageTypes || !isa<StoreInst>(store))return false;
+  if (!StorageTypes || !isa<StoreInst>(store))return nullptr;
   int64_t displacement=0;
   Value *base=GetPointerBaseWithConstantOffset(destination,displacement,StorageTypes->layout);
   if (displacement!=offset || !base->getType()->isPointerTy() ||
-      base->getType()->getPointerAddressSpace())return false;
+      base->getType()->getPointerAddressSpace())return nullptr;
   // Single-input exit PHIs preserve the exact value checked inside a loop.
   SmallPtrSet<Value *,8> seen;
   while (auto *phi=dyn_cast<PHINode>(base)) {
     if (phi->getNumIncomingValues()!=1)break;
-    if (!seen.insert(phi).second)return false;
+    if (!seen.insert(phi).second)return nullptr;
     base=phi->getIncomingValue(0);
   }
   SmallVector<Value *,4> alternatives;
@@ -854,10 +854,12 @@ static bool guardedReturnLayout(Value *destination, unsigned record, int64_t off
     if (!callee || callee->isDeclaration() || call->hasOperandBundles() ||
         call->getCallingConv()!=callee->getCallingConv() ||
         call->getFunctionType()!=callee->getFunctionType() ||
-        ebpfos::sourceReturnStorage(*callee,*StorageTypes,true)!=record)return false;
+        ebpfos::sourceReturnStorage(*callee,*StorageTypes,true)!=record)return nullptr;
     producer=true;
   }
-  return producer && ebpfos::image_nonnull_detail::sourceNonnullByBranch(base,store,dominance);
+  if(!producer || !ebpfos::image_nonnull_detail::sourceNonnullByBranch(base,store,dominance))
+    return nullptr;
+  return cast<Instruction>(base);
 }
 
 static std::vector<Binding> loadingBindingsImpl(Value *destination, Function &function,
@@ -1302,6 +1304,15 @@ static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
     unsigned root,uint64_t offset,unsigned bytes,std::set<unsigned> &active) {
   return storedField(image,root,offset,bytes,active,true);
 }
+static unsigned instructionNumber(Instruction *value,
+    DenseMap<const Instruction *,unsigned> &indices) {
+  if(indices.empty()) {
+    unsigned n=0;
+    for(auto &inst:instructions(value->getFunction()))indices[&inst]=n++;
+  }
+  return indices.find(value)->second;
+}
+
 // Link an unresolved pointer store to the two loads it actually uses.
 // The two records can have independent owners. Neither the loaded base nor
 // the byte displacement establishes a live allocation or a valid extent.
@@ -1332,18 +1343,14 @@ static void recordLoadedSources(raw_ostream &out,StoreInst &store,unsigned site,
   };
   auto base=loadedField(owner),input=loadedField(source);
   if(!base || base->name.empty() || !input || input->name.empty())return;
-  if(indices.empty()) {
-    unsigned n=0;
-    for(auto &inst:instructions(store.getFunction()))indices[&inst]=n++;
-  }
   auto field=[&](const PointerField &f) {
     out<<'\t'<<f.root<<'\t'<<image.name(f.root)<<'\t'<<f.name<<'\t'<<f.offset;
   };
   out<<store.getFunction()->getName()<<'\t'<<site;
   field(*target);
-  out<<'\t'<<indices.lookup(owner);
+  out<<'\t'<<instructionNumber(owner,indices);
   field(*base);
-  out<<'\t'<<indices.lookup(source);
+  out<<'\t'<<instructionNumber(source,indices);
   field(*input);
   out<<'\t'<<(index ? "byte_gep" : "direct")<<"\t1\t0\n";
 }
@@ -1428,6 +1435,9 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   raw_fd_ostream fieldReads(WriterBounds+".reads.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   fieldReads<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tbytes\tunresolved_storage\tread_promotion\n";
+  raw_fd_ostream guards(WriterBounds+".guards.tsv",ec);
+  if(ec){errs()<<ec.message()<<'\n';return 1;}
+  guards<<"function\tinstruction\tbtf_id\toffset\tbytes\tchecked_base\tphase_obligation\tread_promotion\n";
   raw_fd_ostream sources(WriterBounds+".sources.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   sources<<"function\tinstruction\tbtf_id\ttype\tfield\toffset"
@@ -1661,9 +1671,10 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         for(auto address:SourceAccesses->writes(destination,bytes)) {
           if(auto *store=dyn_cast<StoreInst>(&instruction))
             recordLoadedSources(sources,*store,site,address,image,indices);
-          bool guarded=guardedReturnLayout(destination,address.object,address.offset,instruction,dominance);
-          effects<<function.getName()<<'\t'<<site<<'\t'
-              <<(guarded ? "guarded_return_layout_candidate" : "source_aggregate_layout_candidate")<<'\t'
+          if(auto *base=guardedReturnLayout(destination,address.object,address.offset,instruction,dominance))
+            guards<<function.getName()<<'\t'<<site<<'\t'<<address.object<<'\t'<<address.offset
+                <<'\t'<<bytes<<'\t'<<instructionNumber(base,indices)<<"\t1\t0\n";
+          effects<<function.getName()<<'\t'<<site<<"\tsource_aggregate_layout_candidate\t"
               <<address.object<<'\t'<<address.offset<<'\t'<<bytes<<"\t0\t1\t0\n";
           // The stored integer's branch bound is useful independently of
           // the still-unresolved destination. Keep this in the diagnostic

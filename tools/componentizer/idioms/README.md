@@ -716,13 +716,15 @@ fact follows from the metadata. The [schema and pending writer checks](../../../
 and [matched scheduler group](../../../archive/experiments/u-imports/generated-field-hints-20261017/analysis.md)
 record supported bounds/qualifiers and remaining phase obligations.
 
-In the writer effects report, `guarded_return_layout_candidate` identifies
-an unresolved store whose base passes a source branch check. Each alternative
-other than null must be a direct call whose source return record agrees with
-the aggregate access at the same displacement. The row still carries
-`phase_obligation=1` and `read_promotion=0`. A nonzero address and a matching
-layout establish neither a live allocation nor permission to read its fields.
-Other unresolved aggregate accesses retain `source_aggregate_layout_candidate`.
+The writer effects report keeps every unresolved aggregate store under
+`source_aggregate_layout_candidate`. The companion `<writer-bounds>.guards.tsv`
+identifies the subset with a branch check on the destination base. Join on
+`function`, `instruction`, `btf_id`, `offset` and `bytes`. `checked_base`
+locates the checked pointer definition in the same function, skipping
+single-input exit joins. Every non-null alternative must be a direct call
+whose source return record agrees with the aggregate layout. These rows
+retain `phase_obligation=1` and `read_promotion=0`. A nonzero address and
+a matching layout establish neither a live allocation nor a read permission.
 
 For unresolved pointer stores, `<writer-bounds>.sources.tsv` links the
 store to the loads supplying its destination base and stored value.
