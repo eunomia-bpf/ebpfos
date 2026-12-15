@@ -76,6 +76,13 @@ notes, including the build ID, with the checked executable before enabling
 probes. It checks the size and modification time of the snapshot backing
 file. The component manifest must match [config.json](config.json).
 
+Replay requires the retained `guest/active.data.gz` recording. The checker
+reads the BPF symbol registration at the published JIT entry and compares
+the complete symbol, including its tag, with each active frame and its
+origin. Missing or ambiguous registrations fail the check. This checks
+agreement with the recording and does not authenticate the recording.
+Run `test_replay.py` for the host checks with synthetic records.
+
 The original private archive
 `results/verified-scopes/4156275e10-ext4-mount-574c81e469d6/raw.tar.gz`
 contains both runs. Use `check.py` from `792da55d22` with
