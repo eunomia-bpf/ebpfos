@@ -501,6 +501,25 @@ matches the resident postcondition. The proof assumes the required list
 is complete and the resolved bindings are the ones actually invoked.
 It does not prove termination or authorize switching a running stack.
 
+For a proposed continuation, `Publication.checkResume` checks the
+current instruction and its resource state, then follows every saved
+return to the required root. Each frame must name a verified local
+callee and a matching call with that return position in the replacement
+program. The context check at that call supplies the expected state at
+the return position. Redirecting a call from one verified function to
+another can invalidate a saved frame even if both have identical
+contracts and the new call and entry checks pass.
+
+`published_resume` proves that execution from an accepted state stays
+in verified scope, excludes trusted targets and returns to the resolved
+root if the stack empties at a return. Sound native effects give the
+root's return state and let `resume_preserved` revalidate later pauses.
+The proposed state already uses the new snapshot's program indices and
+resource identities. A matching call need not be reachable from entry.
+The check proves neither historical reachability nor correspondence to
+old register values, stack bytes or pointers. Live transfer of those
+values remains outside the proof.
+
 The [typed call cases](../../../runtime/tests/test_typed_calls.py)
 exercise kernel admission independently.
 

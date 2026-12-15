@@ -92,6 +92,11 @@ path calls into a `trusted` callee (see issue #2).
    the same failing sites in the same order as a full scan. Each required
    entry slot must keep a verified binding even if all its callers change
    tier. The guarantee covers new executions in a fixed snapshot.
+   For a proposed continuation in the new snapshot, `published_resume`
+   checks the current resource state and every saved local call against
+   its callee and return position. It preserves the verified call
+   boundary through the return to the required root. This assumes a
+   faithful translation of the paused state into the new snapshot.
    Migration of active stacks remains open.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes
