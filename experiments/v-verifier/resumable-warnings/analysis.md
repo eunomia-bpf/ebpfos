@@ -49,8 +49,9 @@ run=experiments/v-verifier/resumable-warnings/run.py
 The report reads the saved objects and guest logs without another boot.
 It sums the bytes in `.bpf.native` and counts eight-byte slots in every
 executable section, including `.text`. It checks each warning relocation
-against a call instruction and compares its constant argument with the
-request at the same position in the fixture.
+against a call instruction. The constant, enclosing function and source
+file, line and column must match the requested sites with their original
+multiplicities. Section order and basic block order can change during emission.
 The publication column comes from the guest exit status after checking
 the diagnostic or the verified entry and rollback ID. To reconstruct
 the first eight rows, use `--report 5559` with the saved output directory
@@ -191,3 +192,115 @@ The earlier image lacked the resident function. With it, argument,
 pointer and callee checks still prevent direct entry admission.
 All three Reno callbacks ran through the TCP table with the field and
 site grants. No trusted or livepatch retry was used.
+
+## Which scheduler calls can stay inside the component?
+
+Can the original bodies replace the two external clock targets and the
+four external fair scheduling targets reported above? What calls remain
+after adding the next group of available source bodies?
+
+Run 5871 used revision `ed8a6183cb`, image `574c81e469d6`, four virtual
+CPUs and 1024 MiB. One boot attempted 12 PID-scoped publications under
+`safe`. The [configuration](scheduler.json) lists the groups of source inputs
+and the expected call refusals with the resident function. Each row adds to the
+previous row for that entry. Counts are direct call relocations, excluding
+the warning function. Multiple calls to one target count separately.
+The [paired rows](scheduler.csv) also list the distinct external targets.
+
+| Case | Local calls | External calls | Warning calls after conversion | Slots after conversion |
+| --- | ---: | ---: | ---: | ---: |
+| clock | 0 | 2 | 1 | 63 |
+| clock1 | 4 | 3 | 4 | 309 |
+| clock2 | 7 | 2 | 4 | 327 |
+| fair | 1 | 6 | 4 | 307 |
+| fair1 | 6 | 9 | 5 | 1853 |
+| fair2 | 13 | 10 | 5 | 2257 |
+
+The first group brought all six targets into the objects. Each earlier
+caller kept its original targets and call counts. After the second group
+both external clock calls went to `preempt_schedule_notrace_thunk`, defined
+in `arch/x86/entry/thunk.S`. Fair scheduling still had five trace targets,
+two lock operations, a timer start, a time read and an asynchronous call
+to another CPU. The counts describe object boundaries. They cannot tell
+which external calls the kernel would admit.
+
+Run 5861 omitted three bundled bodies from the manifests. All eight
+expanded loads stopped at unlisted calls and the report failed. Run 5863
+listed those bodies and checked the local targets before boot. All twelve
+object files matched 5861 byte for byte. Run 5871 repeated 5863 with a
+guest symbol check. Objects and measurements matched apart from the job
+number. All six original loads returned `-EINVAL`. The six converted
+objects contained zero native instruction bytes. The guest lacked
+`bpf_ebpfos_warn_once`, so the verifier processed zero instructions.
+Nothing published or ran. All listings were empty.
+
+To repeat on that image from the repository root, use a fresh output
+directory and substitute the new job number for 5871.
+
+```sh
+d=$(mktemp -d /tmp/scheduler.XXXXXXXX)
+export PYTHONPATH="$PWD" TMPDIR="$d" PYTHONDONTWRITEBYTECODE=1
+run=experiments/v-verifier/resumable-warnings/scheduler.py
+.venv/bin/python "$run" /workspaces/store/trees/edit-loop-native "$d/paired"
+.venv/bin/python "$run" --report 5871 "$d/paired" > "$d/results.csv"
+```
+
+The check matches the ordinal to its function and source location even
+when the emitted order changes. For example, the idle clock body requested
+966, 967 and 968 and emitted 968, 966 and 967. The three share a source
+location. The object check cannot distinguish a permutation among sites
+with identical locations in the same body. The earlier conversion checks
+the full inline chain.
+
+### What does the resident verifier reject after linking?
+
+The scheduler experiment now reads each additional unit's defined
+functions using the existing census reader. It combines those names
+with the requested inputs before packaging. This includes local bodies
+carried by more than one unit exactly once. It also checks the resulting
+manifest against the entry and the targets actually defined in the
+emitted object. It never adds a member on the basis of a refusal.
+
+Run 5892 on `467c7d91c8` completed all twelve loads on `cf2b92bf6c1c`.
+The report stopped at the first expanded clock case because the earlier
+expectations covered only the two controls. Replaying its logs with the
+expanded expectations and rerunning on `392c17a3ac` in 5897 agreed on
+every field except the job number. All six manifests, twelve objects and
+six request lists were byte-identical across the two runs. Each used one
+boot with four virtual CPUs and 1024 MiB. The [saved rows](scheduler.csv)
+include every reported unverified call with repeated targets preserved.
+
+| Entry | Control | First group | Second group |
+| --- | ---: | ---: | ---: |
+| Clock, rejected calls | 2 | 3 | 1 |
+| Fair, rejected calls | 4 | 7 | 7 |
+
+The external call columns count named relocations. The verifier checks
+the resolved instructions. These counts answer different questions.
+For example, the second clock group has two relocations to
+`preempt_schedule_notrace_thunk`. Its only reported rejection was
+`bpf_ebpfos_x86_rdtsc`, the timestamp operation inside the linked clock
+implementation. The second fair group exposed five trace calls,
+`hrtimer_start_range_ns` and `smp_call_function_single_async`.
+
+All six originals failed with `-EINVAL`. The six conversions carried zero
+native warning bytes and failed with `-EACCES`. None published or ran.
+Each list was empty. No alternate policy was attempted. Linking moved
+the call boundary for both roots. Neither root reached body verification.
+
+### Replaying the scheduler measurements
+
+Both archives are under `results/verified-scopes/`. Extract each into a
+separate directory. The last column gives the directory to pass to
+`scheduler.py --report JOB DIR` relative to that extraction.
+
+| Job | Archive | Directory |
+| --- | --- | --- |
+| 5861 | `6e58c8a117-scheduler-local-574c81e469d6/raw.tar.gz` | `measured` (incomplete manifests, inspect `paired/` directly) |
+| 5863 | `6e58c8a117-scheduler-local-574c81e469d6/raw.tar.gz` | `complete` |
+| 5871 | `6e58c8a117-scheduler-local-574c81e469d6/raw.tar.gz` | `final-run` |
+| 5892 | `e4bc6e491d-resident-cf2b92bf6c1c/raw.tar.gz` | `scheduler` |
+| 5897 | `e4bc6e491d-resident-cf2b92bf6c1c/raw.tar.gz` | `repeat-run` |
+
+Packaging and replay both read the defined functions from the rebound
+bitcode saved alongside each run. Replay needs no prepared source tree.

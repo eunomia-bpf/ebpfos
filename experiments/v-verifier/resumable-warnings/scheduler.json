@@ -1,0 +1,17 @@
+{
+  "clock": [
+    {"inputs": ["_update_idle_rq_clock_pelt", "sched_clock_cpu"],
+     "blocked": ["sched_clock", "sched_clock", "bpf_ebpfos_x86_rdtsc"]},
+    {"inputs": ["sched_clock"],
+     "blocked": ["bpf_ebpfos_x86_rdtsc"]}
+  ],
+  "fair": [
+    {"inputs": ["__dequeue_entity", "__update_load_avg_se", "hrtick_start_fair", "__update_load_avg_cfs_rq"],
+     "blocked": ["__rb_erase_color", "__accumulate_pelt_segments", "__do_trace_pelt_se_tp",
+                 "__accumulate_pelt_segments", "__SCT__tp_func_pelt_cfs_tp", "__resched_curr", "hrtick_start"]},
+    {"inputs": ["__accumulate_pelt_segments", "__do_trace_pelt_se_tp", "__rb_erase_color", "__resched_curr", "hrtick_start"],
+     "blocked": ["__SCT__tp_func_pelt_se_tp", "__SCT__tp_func_pelt_cfs_tp", "__do_trace_sched_set_need_resched_tp",
+                 "__do_trace_sched_wake_idle_without_ipi", "__SCT__tp_func_ipi_send_cpu",
+                 "hrtimer_start_range_ns", "smp_call_function_single_async"]}
+  ]
+}
