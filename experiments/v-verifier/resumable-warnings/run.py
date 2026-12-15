@@ -24,6 +24,7 @@ def run(*args, **kwargs):
 
 
 CONTROL = 'cubictcp_init'
+LEAVES = ('tcp_slow_start', 'tcp_cong_avoid_ai', '_update_idle_rq_clock_pelt')
 
 
 def build(tree, out, packager, *, entries=False):
@@ -259,6 +260,8 @@ def measurements(out):
 
 if __name__ == '__main__':
     if sys.argv[1] == '--entries':
+        for name in LEAVES:
+            CASES[name] = dict(inputs=[name], members=[name])
         tree, out = (Path(arg).resolve() for arg in sys.argv[2:])
         out.mkdir()
         packager = toolchain.path('native-component')
