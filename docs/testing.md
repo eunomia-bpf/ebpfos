@@ -116,6 +116,13 @@ rejection, and the upstream may_goto probes. A completed serial result is
 required; a QEMU exit by itself is not a test result. The runner shuts down
 guests that halt without turning off their virtual machine.
 
+The `test_native_jit_export` guest case uses the selected build's
+`inputs/native.bzImage`, export driver, smoke objects and kernel configuration.
+It checks six standard exports, six patchable exports and five symbol exports.
+Pass `--runtime-tree` if the image path does not identify the build directory.
+The separate `test_aot_jit_export` case also needs the prepared relocation
+checks in its `--inputs` directory.
+
 Tests of prepared compiler outputs need their original inputs. Supply one
 JSON mapping from test directory to its argument list using
 `--guest-config=/path/to/cases.json` in `PYTEST_ARGS`. Here `OPERATION_FILE` is a caller-supplied existing file:
