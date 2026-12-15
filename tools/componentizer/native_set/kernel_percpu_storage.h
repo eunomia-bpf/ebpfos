@@ -67,8 +67,6 @@ inline bool cpuNullTest(llvm::Use &use) {
 inline llvm::Value *joinCpuSelections(llvm::Instruction *join,
                               const llvm::SmallPtrSetImpl<llvm::Value *> &fields) {
   using namespace llvm;
-  if(!any_of(join->uses(),cpuNullTest) &&
-      !any_of(join->users(),[](User *user){return isa<PHINode,SelectInst>(user);}))return nullptr;
   unsigned first=isa<SelectInst>(join) ? 1:0;
   Value *offset=nullptr;
   for(unsigned i=first;i<join->getNumOperands();++i) {
@@ -80,11 +78,15 @@ inline llvm::Value *joinCpuSelections(llvm::Instruction *join,
   }
   auto *point=isa<PHINode>(join) ? join->getParent()->getFirstNonPHI():join->getNextNode();
   if(!offset || point->isEHPad())return nullptr;
+  auto *base=join->clone();
   for(unsigned i=first;i<join->getNumOperands();++i)
-    join->setOperand(i,cast<GetElementPtrInst>(join->getOperand(i))->getPointerOperand());
+    base->setOperand(i,cast<GetElementPtrInst>(join->getOperand(i))->getPointerOperand());
+  base->insertBefore(join);
   IRBuilder<> builder(point);
-  auto *field=builder.CreateGEP(builder.getInt8Ty(),join,offset,"kernel.cpu.field");
-  join->replaceUsesWithIf(field,[&](Use &use){return use.getUser()!=field && !cpuNullTest(use);});
+  auto *field=builder.CreateGEP(builder.getInt8Ty(),base,offset,"kernel.cpu.field");
+  join->replaceUsesWithIf(base,cpuNullTest);
+  join->replaceAllUsesWith(field);
+  join->eraseFromParent();
   return field;
 }
 
@@ -99,14 +101,24 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
   auto *offsets=module.getGlobalVariable("__per_cpu_offset",true);
   if(!offsets || offsets->getSection()!=".ksyms" || offsets->hasInitializer())return 0;
   SmallVector<WeakTrackingVH,16> addresses;
-  for(Function &function:module)for(Instruction &instruction:instructions(function))
+  SmallSetVector<Instruction *,8> guarded;
+  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
     if(auto *address=dyn_cast<IntToPtrInst>(&instruction))addresses.push_back(address);
+    else if(isa<PHINode,SelectInst>(instruction) && instruction.getType()->isPointerTy() &&
+            any_of(instruction.uses(),cpuNullTest))guarded.insert(&instruction);
+  }
+  // Trace only choices feeding a source null test. An unguarded merge
+  // should keep its original field addresses and debug locations.
+  for(unsigned i=0;i<guarded.size();++i)
+    for(Value *input:guarded[i]->operands())
+      if(input->getType()->isPointerTy() && isa<PHINode,SelectInst>(input))
+        guarded.insert(cast<Instruction>(input));
   SmallPtrSet<Value *,16> fields;
   SmallSetVector<Instruction *,8> joins;
   auto rememberField=[&](Value *field) {
     fields.insert(field);
     for(User *user:field->users())
-      if(isa<PHINode,SelectInst>(user))joins.insert(cast<Instruction>(user));
+      if(auto *use=dyn_cast<Instruction>(user);use && guarded.contains(use))joins.insert(use);
   };
   unsigned changed=0;
   for(auto &candidate:addresses) {
