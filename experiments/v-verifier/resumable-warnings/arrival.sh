@@ -33,12 +33,17 @@ echo "$target" > /output/target
 native=$($b awk '$3=="__accumulate_pelt_segments" {print $1}' /proc/kallsyms)
 test -n "$native"
 body=$($b printf '%x' "$((0x$native + 7))")
-echo "$body" > /output/body
+se=$($b awk '$3=="__update_load_avg_se" {print $1}' /proc/kallsyms)
+rq=$($b awk '$3=="__update_load_avg_cfs_rq" {print $1}' /proc/kallsyms)
+test -n "$se" && test -n "$rq"
+se=$($b printf '%x' "$((0x$se + 0x180))")
+rq=$($b printf '%x' "$((0x$rq + 0x18b))")
+echo "$body $se $rq" > /output/sites
 
 exercise() {
     prefix=/output/$1
     ebpfos list > "$prefix.list"
-    set -- -e "mem:0x$body:x"
+    set -- -e "mem:0x$body:x" -e "mem:0x$se:x" -e "mem:0x$rq:x"
     if [ "$prefix" = /output/active ]; then
         jit=$("$py" -c '
 import json

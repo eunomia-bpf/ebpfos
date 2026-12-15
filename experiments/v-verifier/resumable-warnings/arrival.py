@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Observe the scheduler leaf on a paced task in the matching guest."""
+from collections import Counter
 import gzip
 import json
 from pathlib import Path
@@ -36,20 +37,31 @@ def check(raw, sections):
     assert member['versions'] == 1 and member['program_id'] > 0
     assert program['id'] > 0 and program['id'] != member['program_id'] and program['entry'] > 0
     assert re.fullmatch(r'bpf_prog_[0-9a-f]{16}_' + SEGMENTS, program['symbol'])
-    native, jit = read('body'), format(program['entry'], 'x')
-    assert native != jit
+    native, se, rq = read('sites').split()
+    jit = format(program['entry'], 'x')
+    returns = {se: '__update_load_avg_se+0x180', rq: '__update_load_avg_cfs_rq+0x18b'}
+    assert len({native, jit, se, rq}) == 4
     for phase in ('before', 'active', 'after'):
         assert read(phase + '.done') == f'{pid} 48 {48 * 199999 * 100000}'
         samples = read(phase + '.samples') + '\n'
-        hits = re.findall(r'python3.12\s+(\d+)\s+.*?mem:0x(\w+):x:[ \t]*\n'
+        hits = re.findall(r'python3\.12\s+(\d+)\s+.*?mem:0x(\w+):x:[ \t]*\n'
                           r'\s*(\w+) (\S+) .*?\n((?:[ \t]+.*\n)+)', samples)
         assert len(hits) == samples.count('mem:') > 0, phase
         expected = jit if phase == 'active' else native
+        entry = program['symbol'] + '+0x0' if phase == 'active' else SEGMENTS + '+0x7'
+        frames = {expected: entry, **returns}
         for task, site, ip, frame, stack in hits:
-            assert int(task) == pid and site == ip == expected, (phase, frame)
-            assert frame == (program['symbol'] + '+0x0' if phase == 'active' else SEGMENTS + '+0x7')
-            assert 'update_load_avg' in stack
-        print(phase, len(hits), 'samples')
+            assert int(task) == pid and site == ip and frames[site] == frame, (phase, frame)
+            if site == native:
+                assert any(symbol in stack for symbol in returns.values())
+        # A JIT entry need not unwind to its kernel caller. Sample both
+        # return addresses independently and count adjacent pairs only.
+        sites = [hit[1] for hit in hits]
+        pairs = Counter(b for a, b in zip(sites, sites[1:]) if a == expected and b in returns)
+        print(phase, 'entries', sites.count(expected), 'returns', sites.count(se), sites.count(rq),
+              'paired', pairs[se], pairs[rq])
+        assert pairs[se] and pairs[rq]
+
 
 
 def main(tree, source, out, *, replay):
@@ -60,6 +72,13 @@ def main(tree, source, out, *, replay):
     pos = addr - section.header[3]
     # The second instruction is past the redirected entry.
     assert size > 8 and section.data[pos:pos+9] == bytes.fromhex('48 81 ff e0 07 00 00 77 2e')
+    for name, offset in [('__update_load_avg_se', 0x180), ('__update_load_avg_cfs_rq', 0x18b)]:
+        (_, _, index, base, size), = (f for f in kernel.functions() if f[1] == name)
+        section = kernel.sections[index]
+        end = base + offset - section.header[3]
+        call = section.data[end-5:end]
+        assert offset < size and call[0] == 0xe8
+        assert base + offset + int.from_bytes(call[1:], 'little', signed=True) == addr
     if not replay:
         out.mkdir()
         files = component_files(out)
@@ -73,7 +92,7 @@ def main(tree, source, out, *, replay):
         lib = tree / 'inputs/workloads/userland-data/root/usr/lib'
         perf = lib / 'linux-tools-6.8.0-151/perf'
         files.update(runtime_dependencies({'perf': perf}, ()))
-        files['lib/x86_64-linux-gnu/libpython3.12.so.1.0'] = lib / 'x86_64-linux-gnu/libpython3.12.so.1.0'
+        files['lib/x86_64-linux-gnu/libpython3\.12.so.1.0'] = lib / 'x86_64-linux-gnu/libpython3\.12.so.1.0'
         files.update({'perf': perf, 'lib/x86_64-linux-gnu/libslang.so.2': lib / 'x86_64-linux-gnu/libslang.so.2.3.3'})
         guest(out / 'work', out, tree / 'inputs/native.bzImage', files,
               Path(__file__).with_suffix('.sh').read_text(), 'guest', memory_mib=2048, retire_staging=True)
