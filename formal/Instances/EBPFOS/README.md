@@ -227,22 +227,27 @@ A missing function is reported even if the context check has yet to run.
 For a context-checked program, `clean_iff` proves that the list is empty
 exactly when `Admitted` holds.
 
-With a fixed resident contract table, `Publication.recheck` scans the
-replacement program and compares each call with the previous decision
-at the same index. The request records whether a verified caller needs
-a decision, the resolved target and its tier. Local targets also carry
-the owner of the entry node. External targets carry the call form and
-the sleep declaration. A new index receives a fresh check. For example,
-rebinding a verified call to a trusted leaf or changing a direct call
-to an indirect call can invalidate admission without changing any tier.
+`Publication.recheck` compares each replacement call with the decision
+at the same index in the previous snapshot. The request records whether
+a verified caller needs a decision, the resolved target and its tier.
+Local targets also carry the owner of the entry node. External targets
+carry the call form, sleep declaration and the target's resident contract.
+A new index receives a fresh check.
 
-Given an initially clean list, `recheck_eq` proves equality with a full
-check of the replacement, including the order of all failing indices.
+Given a clean previous snapshot, `recheck_eq` proves equality with a
+full check, including the order of failing indices, even when the code
+and resident policy change together. If only policy changes,
+`policy_violation_iff` identifies exactly the previously authorized
+external calls that lose authorization. For two calls to one registered
+target, withdrawing indirect ABI support affects only the indirect call.
+Removing the contract, revoking program permission or newly classifying
+the target as blocking can invalidate both calls.
+
 `published_call` excludes trusted targets at every call depth for a new
 execution starting at a verified entry in the context-checked replacement.
-This assumes complete target resolution and stable resident identities.
-It does not cover migration of live stacks. The context and B1 blocking
-checks remain separate obligations.
+Each snapshot needs complete resolution and accurate resident contracts.
+The new execution uses the checked snapshot throughout. Live stack
+migration, context checks and B1 blocking checks remain separate obligations.
 
 A clean call scan alone can be vacuous. Demoting every caller to
 `trusted` leaves no verified calls to check. `Publication.checkRoots`
