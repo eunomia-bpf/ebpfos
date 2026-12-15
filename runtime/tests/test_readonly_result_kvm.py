@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 from runtime.tests.fixtures.safety_policy import (
-    build_driver, check_readonly_execution, load_objects, profile_inputs,
+    build_driver, check_readonly_execution, load_objects, profile_inputs, result_declarations,
 )
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
@@ -253,15 +253,7 @@ def _check_result_tags(obj, group, case):
         expected = [('leaf', 'ret:ro_mem:4'), ('borrow', 'ret:ro_mem:4'),
                     ('middle', f'ret:ro_mem:{span}'), ('outer', f'ret:ro_mem:{span}')]
 
-    types = btf_types(obj)
-    actual = []
-    for tag in types.values():
-        if tag['kind'] != 17 or not tag['name'].startswith('ret:'):
-            continue
-        target = types[tag['target']]
-        # A function declaration has component index -1. Keep duplicate tags.
-        assert target['kind'] == 12 and tag['payload'] == b'\xff' * 4, (obj.name, tag)
-        actual.append((target['name'], tag['name']))
+    actual = result_declarations(obj)
     assert sorted(actual) == sorted(expected), (obj.name, actual, expected)
 
 

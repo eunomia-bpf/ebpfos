@@ -1,12 +1,16 @@
 """Compare independent return summaries against the values at each exit."""
+import csv
+import errno
+import gzip
+import io
+
 import pytest
 
 from runtime.tests.fixtures.safety_policy import (
-    build_driver, check_readonly_execution, load_objects, profile_inputs,
+    build_driver, check_readonly_execution, load_objects, profile_inputs, result_declarations,
 )
 from tests.toolchain import ROOT, libbpf
 from tools import toolchain
-from tools.aot.elf import btf_types
 from tools.common import run_logged
 
 
@@ -35,9 +39,15 @@ def test_nullable_summaries(request, tmp_path):
                  f'-DCASE={case}', *includes, '-I'+str(tmp_path), '-emit-llvm', '-c',
                  ROOT/f'runtime/measure/{kind}_result.bpf.c', '-o', bc])
             run([generator, '-mcpu=v3', bc, '-o', obj])
-            tags = [t['name'] for t in btf_types(obj).values() if t['kind'] == 17]
-            expected = 'ret:ro_kernel_btf' if kind == 'typed' else 'ret:null'
-            assert (expected + ('junk' if name == 'null-5' else '')) in tags, (name, tags)
+            # A forwarder's declaration cannot stand in for the leaf's.
+            leaf = 'u_ops_result' if kind == 'typed' else 'u_null_leaf'
+            tags = sorted(tag for fn, tag in result_declarations(obj) if fn == leaf)
+            expected = ['ret:ro_kernel_btf'] if kind == 'typed' else ['ret:null']
+            if name == 'null-5':
+                expected = ['ret:nulljunk']
+            elif name == 'null-6':
+                expected.append('ret:ro_mem:1')
+            assert tags == expected, (name, tags)
             files[obj.name] = obj
             cases[name] = case
     refusal = {
@@ -67,10 +77,6 @@ def test_nullable_summaries(request, tmp_path):
 
 @pytest.mark.guest
 def test_record_summaries(request, tmp_path):
-    import csv
-    import gzip
-    import io
-
     from tools.componentizer.tests.native_abi.test_record_result_guest import build_record_driver
     from tools.kvm_guest import guest
 
@@ -81,9 +87,24 @@ def test_record_summaries(request, tmp_path):
     build_record_driver(tmp_path, output, tree/'build', toolchain.path('bpf-codegen'))
     files = {name: tmp_path/name for name in ('program.o', 'driver')}
     positive = {'ro_first', 'ro_second', 'ro_only', 'ro_both', 'ro_wide'}
-    negative = {'bad_bounds', 'bad_write', 'bad_forged', 'bad_borrowed', 'bad_second_branch',
-                'bad_hidden_bounds', 'bad_hidden_write', 'bad_hidden_borrowed', 'bad_hidden_overwrite'}
-    for label in ('safe', 'safe-component'):
+    storage = 'read-only result requires stable read-only storage'
+    bounds = 'min value is outside of the allowed memory range'
+    write = 'cannot write into rdonly_mem'
+    refusal = {
+        'bad_forged': storage, 'bad_borrowed': storage, 'bad_second_branch': storage,
+        'bad_bounds': bounds, 'bad_hidden_bounds': bounds,
+        'bad_write': write, 'bad_hidden_write': write,
+        'bad_hidden_borrowed': 'cannot spill pointers to stack into stack frame of the caller',
+        'bad_hidden_overwrite': "invalid mem access 'scalar'",
+    }
+    # Livepatch preserves the original compiler contracts. Even a successful
+    # load of a negative control must report zero comparisons.
+    livepatch = (positive - {'ro_wide'}) | {'bad_forged', 'bad_borrowed', 'bad_second_branch'}
+    cases = positive | refusal.keys()
+    profiles = {'safe': positive, 'safe-component': positive, 'livepatch': livepatch,
+                'livepatch-component': cases - {'bad_bounds'}}
+    for label, admitted in profiles.items():
+        safe = label.startswith('safe')
         guest(tmp_path/label, output, image.resolve(), files,
               f'/driver /program.o /output --{label} > /output/results.csv 2> /output/stderr\n',
               label, memory_mib=2048, timeout_seconds=240, retire_staging=True)
@@ -92,11 +113,15 @@ def test_record_summaries(request, tmp_path):
             return gzip.decompress((output/label/(name+'.gz')).read_bytes()).decode()
 
         rows = list(csv.DictReader(io.StringIO(read('results.csv'))))
-        assert {row['program'] for row in rows} == positive | negative, rows
+        assert len(rows) == len(cases) and {row['program'] for row in rows} == cases, rows
         for row in rows:
             name = row['program']
-            assert row['passed'] == '1' and row['errors'] == '0', row
-            assert int(row['comparisons']) == (512 if name in positive else 0), row
-            if name in {'bad_forged', 'bad_borrowed', 'bad_second_branch'}:
-                assert 'read-only result requires stable read-only storage' in read(name+'.verifier')
+            error = errno.EINVAL if safe and name == 'bad_hidden_borrowed' else errno.EACCES
+            assert int(row['load_rc']) == (0 if name in admitted else -error), (label, row)
+            assert row['errors'] == '0', (label, row)
+            execute = name in positive and name in admitted
+            assert int(row['comparisons']) == (512 if execute else 0), (label, row)
+            if safe and name in refusal:
+                log = read(name+'.verifier')
+                assert refusal[name] in log, (label, row, log[-1200:])
         assert read('launch.rc').strip() == '0', read('stderr')[-1000:]

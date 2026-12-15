@@ -38,36 +38,51 @@ static bpf_object *open_program(const char *path,const char *name,bpf_program **
 }
 int main(int argc,char **argv)
 {
- bool component=argc==4&&!std::strcmp(argv[3],"--safe-component");
- bool safe=component||(argc==4&&!std::strcmp(argv[3],"--safe"));
- if(argc!=3&&!safe)return 2;
+ bool paired=argc==4;
+ if(argc!=3&&!paired)return 2;
+ std::string mode=paired?argv[3]:"";
+ bool safe=mode=="--safe"||mode=="--safe-component";
+ bool component=mode=="--safe-component"||mode=="--livepatch-component";
+ if(paired&&!safe&&mode!="--livepatch"&&!component)return 2;
  unsigned failures=0;
- std::puts("program,load_rc,link_rc,expected_admission,passed,comparisons,errors");
+ std::puts(paired?"program,load_rc,comparisons,errors":
+           "program,load_rc,link_rc,expected_admission,passed,comparisons,errors");
  const char *names[]={"ro_first","ro_second","ro_only","ro_both","ro_wide","ro_array","bad_bounds","bad_write","bad_forged","bad_borrowed","bad_program_storage","bad_program_bridge","bad_second_branch","bad_hidden_bounds","bad_hidden_write","bad_hidden_borrowed","bad_hidden_overwrite","bad_hidden_program"};
  for(unsigned n=0;n<sizeof(names)/sizeof(names[0]);n++) {
   // The paired fixture checks register words and the caller's wide buffer.
   // Array lowering and local symbol binding need separate inputs.
-  if(safe&&(!std::strcmp(names[n],"ro_array")||std::strstr(names[n],"program")))continue;
+  if(paired&&(!std::strcmp(names[n],"ro_array")||std::strstr(names[n],"program")))continue;
   bpf_program *selected;bpf_object *object=open_program(argv[1],names[n],&selected);
   if(!object)return 3;
   std::vector<char> log(4<<20);bpf_program__set_log_buf(selected,log.data(),log.size());bpf_program__set_log_level(selected,2);
   if(safe&&bpf_program__set_safety_policy(selected,BPF_POLICY_SAFE))return 10;
   if(component&&bpf_program__set_flags(selected,bpf_program__flags(selected)|BPF_F_EBPFOS_COMPONENT))return 11;
-  int loaded=bpf_object__load(object);bool expected=n<6;
+  int loaded=bpf_object__load(object);
+  // Only the six native reference functions have executable controls.
+  // A permissive load verdict never selects a negative for execution.
+  bool positive=n<6;
   FILE *file=std::fopen((std::string(argv[2])+"/"+names[n]+".verifier").c_str(),"w");
   if(!file)return 4;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
   unsigned comparisons=0,errors=0;
-  if(!loaded&&expected)for(unsigned i=0;i<512;i++) {
+  if(!loaded&&positive)for(unsigned i=0;i<512;i++) {
    word x=i*0x9e3779b97f4a7c15UL^((i+1UL)<<47),context[38]{};context[0]=x;
    bpf_test_run_opts run{};run.sz=sizeof(run);run.ctx_in=context;run.ctx_size_in=sizeof(context);
    if(bpf_prog_test_run_opts(bpf_program__fd(selected),&run)||run.retval)return 5;
    errors+=context[22]!=record_result_expected(n,x);comparisons++;
   }
-  bool passed=(loaded==0)==expected&&!errors&&!std::strstr(log.data(),"verifier bug");failures+=!passed;
-  std::printf("%s,%d,0,%u,%u,%u,%u\n",names[n],loaded,expected,passed,comparisons,errors);std::fflush(stdout);
+  bool valid=!errors&&!std::strstr(log.data(),"verifier bug");
+  if(paired) {
+   // The guest test compares the same object under all four policies and modes.
+   std::printf("%s,%d,%u,%u\n",names[n],loaded,comparisons,errors);
+  } else {
+   valid=valid&&((loaded==0)==positive);
+   std::printf("%s,%d,0,%u,%u,%u,%u\n",names[n],loaded,positive,valid,comparisons,errors);
+  }
+  failures+=!valid;
+  std::fflush(stdout);
   bpf_object__close(object);
  }
- if(safe)return failures?1:0;
+ if(paired)return failures?1:0;
  int device=open("/dev/p_record_result",O_RDWR),btffd=module_btf();
  if(device<0||btffd<0)return 6;
  btf *base=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
