@@ -1,5 +1,6 @@
 import Core.RuleSelection
 import Instances.EBPFOS.Leaf
+import Instances.EBPFOS.SafeCalls
 
 namespace Replacement.EBPFOS.Rules
 open RuleSelection
@@ -186,6 +187,28 @@ def selects (path : Nat → List Nat) (run : Nat → Context → Nat)
     | 0 => false
     | i + 1 => link.versions[i]?.any fun version => decide (target ∈ version)
 
+variable {path : Nat → List Nat} {run : Nat → Context → Nat} {ctx : Context} {target : Target}
+
+theorem selects_iff :
+    selects path run ctx target a = true ↔
+      a.ancestry <+: path ctx.cgroup ∧ ∃ i version,
+        run a.program ctx = i + 1 ∧ a.versions[i]? = some version ∧ target ∈ version := by
+  unfold selects
+  rw [Bool.and_eq_true, List.isPrefixOf_iff_prefix]
+  apply and_congr_right
+  intro _
+  cases value : run a.program ctx with
+  | zero => simp
+  | succ i =>
+    constructor
+    · intro hit
+      cases found : a.versions[i]? with
+      | none => simp [found] at hit
+      | some v => exact ⟨i, v, rfl, found, by simpa [found] using hit⟩
+    · rintro ⟨j, v, same, found, member⟩
+      cases Nat.succ.inj same
+      simp [found, member]
+
 /-- In one published snapshot, even arbitrary selection programs
 cannot contribute two bindings for the same task address or table. -/
 theorem selected_once (published : Published links) (path : Nat → List Nat)
@@ -193,15 +216,90 @@ theorem selected_once (published : Published links) (path : Nat → List Nat)
     links.countP (selects path run ctx target) ≤ 1 := by
   refine Nat.le_trans (List.countP_mono_left ?_) (exclusive published (path ctx.cgroup) target)
   intro link _ hit
-  obtain ⟨scope, choice⟩ := Bool.and_eq_true_iff.mp hit
-  refine Bool.and_eq_true_iff.mpr ⟨scope, List.any_eq_true.mpr ?_⟩
-  cases chosen : run link.program ctx with
-  | zero => simp [chosen] at choice
-  | succ i =>
-    cases version : link.versions[i]? with
-    | none => simp [chosen, version] at choice
-    | some v =>
-      exact ⟨v, List.mem_of_getElem? version, by simpa [chosen, version] using choice⟩
+  obtain ⟨scope, _, v, _, found, contains⟩ := selects_iff.mp hit
+  exact Bool.and_eq_true_iff.mpr ⟨List.isPrefixOf_iff_prefix.mpr scope,
+    List.any_eq_true.mpr ⟨v, List.mem_of_getElem? found, decide_eq_true contains⟩⟩
+
+open ContextTyping SafeCalls.Publication
+
+/-- One link's prepared versions in a common checked program. The
+resident slot contracts are shared, but each alternative resolves its
+own local function for each slot of each target. -/
+structure VersionBindings where
+  resources : List Resource
+  required : Target → List Root
+  resolve : Nat → Target → Nat → Option Nat
+
+variable {q : Program} {tiers : Nat → Option TrustTier} {bindings : VersionBindings}
+
+def checkTarget (q : Program) (tiers : Nat → Option TrustTier) (bindings : VersionBindings)
+    (index : Nat) (target : Target) : Bool :=
+  !(bindings.required target).isEmpty &&
+    checkRoots q tiers (bindings.resolve index target) bindings.resources (bindings.required target)
+
+def checkAlternatives (q : Program) (tiers : Nat → Option TrustTier)
+    (bindings : VersionBindings) (link : Link) : Bool :=
+  link.versions.zipIdx.all fun (version, i) => version.all (checkTarget q tiers bindings i)
+
+/-- Scanning the prepared versions once is equivalent to checking every
+possible selection. A constant selector witnesses each individual version. -/
+theorem alternatives_iff (context : Context) :
+    checkAlternatives q tiers bindings a = true ↔
+      ∀ path run target, selects path run context target a = true →
+        checkTarget q tiers bindings (run a.program context - 1) target = true := by
+  constructor
+  · intro checked path run target chosen
+    obtain ⟨_, i, version, index, found, member⟩ := selects_iff.mp chosen
+    have hit : (version, i) ∈ a.versions.zipIdx := List.mem_zipIdx_iff_getElem?.mpr found
+    have valid := List.all_eq_true.mp checked _ hit
+    rw [index, Nat.add_sub_cancel]
+    exact List.all_eq_true.mp valid target member
+  · intro all
+    apply List.all_eq_true.mpr
+    rintro ⟨version, i⟩ hit
+    apply List.all_eq_true.mpr
+    intro target member
+    have found := List.mem_zipIdx_iff_getElem?.mp hit
+    exact all (fun _ => a.ancestry) (fun _ _ => i + 1) target
+      (selects_iff.mpr ⟨List.prefix_rfl, i, version, rfl, found, member⟩)
+
+/-- Replacing the selector cannot expose an unchecked binding. This
+requires the same prepared versions, slot resolutions and resident facts. -/
+theorem replace_preserves {expected : Option Nat} {next : Nat}
+    (ok : replace (some a) expected next = some b) :
+    checkAlternatives q tiers bindings b = checkAlternatives q tiers bindings a := by
+  obtain ⟨link, same, _, rfl⟩ := replace_iff.mp ok
+  cases Option.some.inj same
+  rfl
+
+/-- The selected target has one contributing link. The actual version's
+required entry starts verified, and no call at any depth targets trusted
+code during a new execution in this snapshot. -/
+theorem selected_root {p : Program} {old next : SafeCalls.Boundary}
+    (published : Published links) (member : a ∈ links)
+    (chosen : selects path run ctx target a = true)
+    (checked : check q = true) (clean : violations p old = [])
+    (updated : recheck p old q next = [])
+    (bound : checkAlternatives q next.member bindings a = true) :
+    links.countP (selects path run ctx target) = 1 ∧
+    bindings.required target ≠ [] ∧ ∀ r ∈ bindings.required target,
+      ∃ id f, bindings.resolve (run a.program ctx - 1) target r.slot = some id ∧
+        q.functions[id]? = some f ∧ next.member id = some .verified ∧ f.external = false ∧
+        Typed q ⟨f.entry, r.before, []⟩ ∧
+        ∀ native u, ContextTyping.Execution (ContextTyping.Step q native)
+          ⟨f.entry, r.before, []⟩ u →
+          ∀ n, q.nodes[u.pc]? = some n →
+            ∀ callee resume, n.action = .call callee resume → next.member callee ≠ some .trusted := by
+  have unique := selected_once published path run ctx target
+  have active := List.countP_pos_iff.mpr ⟨a, member, chosen⟩
+  have valid := (alternatives_iff ctx).mp bound path run target chosen
+  obtain ⟨nonempty, roots⟩ := Bool.and_eq_true_iff.mp valid
+  refine ⟨by omega, by simpa using nonempty, ?_⟩
+  intro r needed
+  obtain ⟨_, id, f, resolved, found, tier, localFn, _, _, typed, safe⟩ :=
+    published_root checked clean updated roots needed
+  exact ⟨id, f, resolved, found, tier, localFn, typed,
+    fun native u exec n atPC => ((safe native u exec).2 n atPC).1⟩
 
 /- Both alternatives reserve the same table but count as one owner.
 A task binding with the same number is a separate kind of target. -/
@@ -213,6 +311,25 @@ example :
     checkOwner ⟨[], [[.table 7]], 20⟩ [parent] = false ∧
     checkOwner ⟨[1, 4], [[.table 7]], 20⟩ [parent] = true ∧
     checkOwner ⟨[1, 2], [[.task 7]], 20⟩ [parent] = true := by decide
+
+/- Both versions have an entry, but only the first is verified.
+There are no call edges to expose the second version's tier. -/
+private def input : ContextTyping.State := ⟨.task, true, false, [], []⟩
+private def leaves : Program :=
+  ⟨[], [⟨input, input, 0, false, false⟩, ⟨input, input, 1, false, false⟩],
+    [⟨0, input, .ret⟩, ⟨1, input, .ret⟩]⟩
+private def slots : VersionBindings :=
+  ⟨[], fun _ => [⟨0, input, input⟩], fun i _ _ => some i⟩
+
+example :
+    let tier := fun i => some (if i == 0 then TrustTier.verified else .trusted)
+    check leaves = true ∧
+    violations leaves ⟨tier, fun _ => none, fun _ => false⟩ = [] ∧
+    checkTarget leaves tier slots 0 (.table 7) = true ∧
+    checkAlternatives leaves tier slots parent = false ∧
+    checkAlternatives leaves (fun _ => some .verified) slots parent = true ∧
+    checkAlternatives leaves (fun _ => some .verified)
+      {slots with required := fun _ => []} parent = false := by decide
 
 end Ownership
 

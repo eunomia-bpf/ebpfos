@@ -660,13 +660,32 @@ belonged to the removed group. A surviving ancestor can still block it.
 `selected_once` counts contributions in a single snapshot for arbitrary
 program results, including zero and out-of-range selections.
 
+`checkAlternatives` checks the required entry slots for every target
+in every version of one link. Two versions can name the same table but
+resolve its slots to different functions. Even a version with no call
+edges must provide a verified local entry for each required slot.
+An empty list of requirements for a listed target fails the check.
+
+`alternatives_iff` shows that scanning the prepared alternatives covers
+exactly the checks needed for arbitrary selection programs and ancestry
+paths. For the reverse direction, a constant selector can choose any
+version in its own scope. `replace_preserves` keeps that result when
+only the selector changes. With a clean prior call snapshot and a
+successful [publication recheck](SafeCalls.lean), `selected_root`
+gives one contributing link, a nonempty set of required slots and a
+verified start for each slot. Every finite execution from that start
+excludes trusted call targets while the snapshot stays fixed.
+
+This result assumes the versions of the link are represented in one
+context-checked program with a common resource layout. Resident policy
+must supply all required slots and the actual resolution for each
+version. A zero or out-of-range selection provides no entry guarantee.
+
 The [ownership check and updates](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/kernel/ebpfos/kernel_rule.c#L471)
 supply the implementation reference. The proof assumes accurate target
 and ancestry resolution, stable group identities and serialized publication.
-It covers the ownership condition only. Liveness checks, resource limits,
-locking, program verification and correspondence to a complete cached
-choice remain separate obligations.
-
+Liveness checks, resource limits, locking, program verification and
+correspondence to a complete cached choice remain separate obligations.
 
 ## Queue drain before representation movement
 
