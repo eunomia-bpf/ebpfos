@@ -195,6 +195,10 @@ path calls into a `trusted` callee (see issue #2).
    every group of slots that can pass. With a matching resource table,
    `LocalOnly.batch_iff` shows that slots admitted separately can be
    admitted together, even when they share callees.
+   For balanced functions, `B2.local_return_history` also proves that
+   on return to the outer slot, every ordinary token acquired or
+   retained since entry has a matching release. Inherited tokens have
+   no changes anywhere in the trace, including nested calls.
    For a proposed continuation in the new snapshot, `published_resume`
    checks the current resource state and every saved local call against
    its callee and return position. It preserves the verified call

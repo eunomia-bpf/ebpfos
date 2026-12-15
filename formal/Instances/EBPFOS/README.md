@@ -961,6 +961,15 @@ relation. In particular the relation can forbid all native steps.
 call chain from a checked pause through the outer return. Use
 `Publication.root_start` to obtain the initial pause at a required slot.
 
+For a balanced program, `B2.local_return_history` applies the reverse
+selection to an entire instruction trace from a required slot.
+`B2.local_trace` replays the same addresses with native steps disabled,
+so the token argument covers nested calls without a native effect
+assumption. At an outer return, each ordinary token inherited at entry
+has an empty history. Each other ordinary token has a sequence of
+acquisition or retain and release pairs. Interrupt saves use a separate
+stack and are outside this statement.
+
 These results assume a complete list of resolved call targets, including
 each indirect alternative. They do not establish termination, compare
 the behavior of two different bodies or measure subsystem coverage.

@@ -408,6 +408,21 @@ theorem follows_iff {step : Machine → Machine → Prop} :
       obtain ⟨_, t, step, tail⟩ := path
       exact .cons step (ih tail)
 
+/-- Replay a local path without changing any instruction address. Reaching
+the same endpoint alone would not determine the token history. -/
+theorem local_trace {ids : List Nat} {pcs : List Nat}
+    {other : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p (LocalOnly.boundary b ids))
+    (here : Located p (LocalOnly.boundary b ids) m.pc m.stack)
+    (path : Follows (ContextTyping.Step p native) m pcs u) :
+    Follows (ContextTyping.Step p other) m pcs u := by
+  induction pcs generalizing m with
+  | nil => exact (show m = u from path)
+  | cons pc rest ih =>
+    obtain ⟨atPC, next, step, tail⟩ := path
+    exact ⟨atPC, next, LocalOnly.move safe here step,
+      ih (step_located checked safe here step) tail⟩
+
 /-- Track acquisitions, retains and releases by token. Interrupt save
 slots use separate stack operations and are excluded from replay. -/
 def tokenChange (p : Program) (token pc : Nat) : Option Bool :=
@@ -1098,6 +1113,53 @@ theorem return_pairs (checked : check p = true) (balance : balanced p = true)
   have exit := (return_exact checked balance effects typed run found action fn).1
   have dropped : owns u.state token = false := by simpa [owns, exit] using empty
   simpa [start, dropped] using token_pairs checked balance effects typed resource ordinary path
+
+/-- A required slot admitted by the reverse scan has balanced histories
+at every outer return. Inherited tokens are untouched even in nested
+calls. No assumption on the native effect relation is needed. -/
+theorem local_return_history {resolve : Nat → Option Nat} {resources : List Resource}
+    {required : List Publication.Root} {r : Publication.Root}
+    (checked : check p = true) (balance : balanced p = true)
+    (roots : Publication.checkRoots p (LocalOnly.boundary b (LocalOnly.available p b)).member
+      resolve resources required = true) (needed : r ∈ required) :
+    ∃ id f, resolve r.slot = some id ∧ p.functions[id]? = some f ∧
+      ∀ {pcs u}, Follows (ContextTyping.Step p native) ⟨f.entry, r.before, []⟩ pcs u →
+      ∀ {n}, p.nodes[u.pc]? = some n → u.stack = [] → n.action = .ret →
+      ∀ {object token kind}, p.resources[token]? = some ⟨object, kind⟩ → kind ≠ .irqSave →
+      ∃ count : Nat, pcs.filterMap (tokenChange p token) =
+        (List.replicate count [true, false]).flatten ∧
+        (owns r.before token = true → count = 0) := by
+  obtain ⟨_, id, f, binding, fn, tier, body, pre, post, typed, start⟩ :=
+    Publication.root_start (next := LocalOnly.boundary b (LocalOnly.available p b))
+      checked roots needed
+  refine ⟨id, f, binding, fn, ?_⟩
+  intro pcs u path n found empty ret object token kind resource ordinary
+  obtain ⟨entry, atEntry, _⟩ := typed.1
+  change p.nodes[f.entry]? = some entry at atEntry
+  have owner : entry.owner = id := by
+    have slot := List.all_eq_true.mp (Bool.and_eq_true_iff.mp roots).2 r needed
+    simpa [binding, fn, tier, body, pre, post, atEntry] using slot
+  have clean := LocalOnly.available_clean checked b
+  have safe : Admitted p (LocalOnly.boundary b (LocalOnly.available p b)) :=
+    (Publication.clean_iff checked).mp clean
+  have here := (local_start checked fn atEntry owner body tier).2.1
+  have replay := local_trace (other := fun _ _ _ => False) checked safe here path
+  have sound : NativeSound (fun _ _ _ => False) := fun _ _ _ _ _ h => h.elim
+  cases held : owns r.before token with
+  | true =>
+    rw [← pre] at replay held
+    have quiet := inherited_history checked balance safe sound fn atEntry owner body tier
+      resource ordinary held replay
+    exact ⟨0, by simpa using quiet, fun _ => rfl⟩
+  | false =>
+    have done := (LocalOnly.resume checked clean roots needed
+      (by rw [binding, Option.any_some]; exact start) (follows_iff.mpr ⟨pcs, path⟩)).2.2
+      n found empty ret
+    have returned : n.owner = id := Option.some.inj (done.1.symm.trans binding)
+    have endFn : p.functions[n.owner]? = some f := by rw [returned]; exact fn
+    obtain ⟨count, pairs⟩ := return_pairs checked balance sound typed resource ordinary
+      replay found ret endFn (by rw [pre]; exact held) held
+    exact ⟨count, pairs, by simp [held]⟩
 
 /-- Last ownership change, with its instruction address. A later retain
 can reuse the slot after an earlier release. -/

@@ -1026,7 +1026,8 @@ theorem reached (checked : check p = true) (clean : violations p (boundary b ids
     calls_resolve checked ((clean_iff checked).mp clean) here run found call
   exact ⟨f, lookup, target_iff.mp permitted⟩
 
-private theorem move (safe : Admitted p (boundary b ids))
+/-- A step in a closed local scope keeps its successor under any native effects. -/
+theorem move (safe : Admitted p (boundary b ids))
     (here : Located p (boundary b ids) m.pc m.stack)
     (step : ContextTyping.Step p native m u) : ContextTyping.Step p other m u := by
   cases step with
