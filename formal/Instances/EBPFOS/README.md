@@ -360,9 +360,48 @@ For a stack-passed argument, `Stack.recover` uses byte tags and the saved
 pointer at an offset in the outgoing argument area. `Stack.spill_source`
 shows that a recovered pointer used in a successful chain must have all
 eight spill tags and an aligned slot fitting both argument areas. The
-signed result displacement applies to the saved pointer. Locating the
-argument areas, classifying the pointer and tracking spills through
-control flow remain extraction premises.
+signed result displacement applies to the saved pointer.
+
+`Stack.last_spill_iff` relates forward byte tracking from an empty area
+to the last store touching the slot. That store must save a known
+pointer at the aligned slot start and cover exactly eight bytes.
+A two-byte store starting just before the slot invalidates the old
+pointer even though it changes only one byte inside the slot.
+
+At a branch join, `Stack.recover_merge_iff` requires both paths to
+supply the same frame and offset. A full store after the join can
+restore agreement. `Stack.merge_suffix_iff` permits checking the
+common suffix once even when the argument bounds differ.
+
+`Stack.Flow.replay_iff` extends this to any finite nesting of branches.
+Checking each shared suffix once gives the same recoverable pointers
+as replaying every path independently. An empty branch contributes
+a path, so it cannot silently drop a missing spill.
+`Stack.Flow.failure_iff` gives a witness for rejection. At least one
+path lacks a usable pointer or two paths give different results.
+
+`Stack.merged_spill_source` traces the selected argument of a successful
+return chain to a complete spill of the same pointer on every path.
+The proof assumes correct argument areas, pointer classification
+and complete decoded store sequences, including all incoming paths.
+It does not infer the control-flow graph or check store permission.
+
+`Stack.Flow.read_spill` connects recovery to the eight little-endian
+bytes read from memory after a concrete sequence of writes. The
+initial bytes are arbitrary. An ordinary one-byte store invalidates
+the spill even if it writes back exactly the original byte.
+`Stack.loaded_borrow` adds the wrapper's signed displacement to the
+loaded word and derives the caller's bounded read from that address.
+Given that address and borrow, `Stack.load_after_spills` executes the
+certified reader on memory after the argument writes. If every write
+misses the selected four bytes, the reader returns their original
+value. Writes to adjacent fields are allowed. Recovering the pointer
+alone does not establish that the field contents stayed unchanged.
+
+This requires a complete ordered trace of writes at nonwrapping
+addresses, correct frame tops and accurate bytes for classified
+pointer stores. Mapping, lifetime and readability remain premises.
+The result does not cover concurrent modification of the slot.
 
 The [borrowed stack check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L14207),
 the [independent exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L23557)
@@ -529,6 +568,92 @@ owner is again that root. With sound native effects the returned state
 matches the resident postcondition. The proof assumes the required list
 is complete and the resolved bindings are the ones actually invoked.
 It does not prove termination or authorize switching a running stack.
+
+For a proposed continuation, `Publication.checkResume` checks the
+current instruction and its resource state, then follows every saved
+return to the required root. Each frame must name a verified local
+callee and a matching call with that return position in the replacement
+program. The context check at that call supplies the expected state at
+the return position. Redirecting a call from one verified function to
+another can invalidate a saved frame even if both have identical
+contracts and the new call and entry checks pass.
+
+`published_resume` proves that execution from an accepted state stays
+in verified scope, excludes trusted targets and returns to the resolved
+root if the stack empties at a return. Sound native effects give the
+root's return state and let `resume_preserved` revalidate later pauses.
+A saved call can match an unreachable instruction. For example, a
+replacement might return at entry and leave the old call in a dead
+block. The stack check alone would still find the call.
+
+[Trace replay](SafeFrames.lean) gives a sufficient condition for
+reachability from a translated start. Given an actual old execution,
+`Relocation.checkTrace` compares the resource table and each executed
+instruction after renumbering functions, branch destinations and return
+addresses. Local calls must still enter the corresponding body. Native
+calls keep their complete function record and use the same effect
+relation. An instruction at the pause can change if it has yet to run.
+
+`Relocation.replay` constructs a path with the translated stack and the
+same sequence of acquisitions, retains and releases for every token.
+If the translated start passes the replacement's resume check, then
+`replay_resume` proves the pause passes too, under context checking,
+call admission and sound native effects. Each resource kind retains its
+depth.
+
+For a required slot, `Relocation.checkBinding` resolves the function
+and its entry in each snapshot. Both indices must match the proposed
+translation, even for a pause before the first step. Otherwise a change
+to the entry alone could leave every visited instruction intact while
+making the old path unreachable. Given a path from the old slot and a
+successful publication check, `published_replay` uses the binding and
+trace checks to derive a path from the new slot and the resume condition
+for `published_resume`. The new path can be used again if another update
+arrives while the call is still paused.
+
+A publication can also check a finite region once for all pauses
+from the same slot. `Relocation.checkRegion` requires the old entry,
+every branch destination, each local callee entry and every call's
+return address. Native calls need their continuation and matching
+function record. They need no local body. A return follows the address
+saved by its caller. `region_covers` keeps every saved address and the
+current instruction inside the region, even through loops.
+
+`published_region` derives reachability and the resume check for any
+reachable pause without taking a log of executed instructions as input.
+The region check is conservative. Changing a reachable but unvisited
+branch can fail the check even if replay of the actual prefix succeeds.
+It establishes no termination bound and still requires the old pause
+to be reachable from the resolved slot.
+
+For rollback, `Relocation.inverseAt` checks that the return map
+recovers each instruction index, its owner and any call target in
+the old region. It includes native targets because they may have no
+body in the region. Indices outside these sets can change freely.
+`reverse_region` proves that the translated region is closed in the
+replacement and passes the replay checks in the opposite direction.
+
+A task can keep running in the replacement and pause on a different
+branch or inside a nested call. Given a path from the replacement
+entry, `published_rollback` derives a path in the restored program
+and validates the translated continuation for the same required
+slot. The restored snapshot must still pass its policy, entry and
+context checks. No prior trace from the old program is needed.
+
+For a pause reached before publication, `Relocation.undo_pause`
+restores the exact instruction, resource state and ordered stack of
+callee indices and return addresses. The proof tracks newly pushed
+callees as well as the continuations in the closed region.
+
+`Relocation.rollback_after` also covers any finite continuation from
+the translated pause. Mapping that continuation back yields a path
+starting at the original pause with the same sequence of changes for
+each resource token. Translating the restored endpoint again gives
+the exact endpoint reached in the replacement.
+
+The path witnesses possible execution without repeating native effects
+on the running system. Register values, stack bytes and pointers still
+need a separate transfer argument.
 
 The [typed call cases](../../../runtime/tests/test_typed_calls.py)
 exercise kernel admission independently.

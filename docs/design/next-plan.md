@@ -69,7 +69,16 @@ with the kernel verifier serving as the sole safety trust anchor:
    The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
    bounds a forwarded read by the extent promised at each call. A stack
    result must still point into a live outer frame at the declared signed
-   offset. A nullable typed result needs a null check before use. Each
+   offset. For stack-passed arguments, the last store touching the
+   selected slot must save the same complete pointer on every path
+   into a call. Across finite nested branches, checking shared stores
+   once after each join agrees with replaying every path separately.
+   For a complete write sequence with accurate pointer payloads,
+   `loaded_borrow` derives the caller's read bounds from the eight
+   bytes loaded at the selected slot and the signed displacement.
+   If the argument stores also miss the selected field, the certified
+   reader returns the value that preceded those stores.
+   A nullable typed result needs a null check before use. Each
    physical return register supplies its own read-only bound. Decoding
    and complete coverage of return sources remain assumptions.
 4. **Policy-owned B3 write allowlists.**
@@ -134,7 +143,28 @@ path calls into a `trusted` callee (see issue #2).
    the same failing sites in the same order as a full scan. Each required
    entry slot must keep a verified binding even if all its callers change
    tier. The guarantee covers new executions in a fixed snapshot.
-   Migration of active stacks remains open.
+   For a proposed continuation in the new snapshot, `published_resume`
+   checks the current resource state and every saved local call against
+   its callee and return position. It preserves the verified call
+   boundary through the return to the required root. For an actual
+   execution from entry, [trace replay](../../formal/Instances/EBPFOS/SafeFrames.lean)
+   checks the resolved function and entry of the same slot in both
+   snapshots. With an unchanged resource table, matching executed
+   steps under renumbering and sound native effects under the same
+   relation, `published_replay` derives reachability from the new
+   entry and supplies the resume condition for that slot.
+   Alternatively, `published_region` checks a finite set closed under
+   branches, local calls and returns. A single check then covers all
+   reachable pauses from the slot, including those inside loops,
+   without requiring a log of executed instructions.
+   For rollback, checking the inverse mapping on the region's instruction
+   indices, owners and call targets also covers pauses reached after
+   the replacement continues running. Immediate rollback recovers
+   every saved callee and return address. After further execution,
+   `rollback_after` gives a continuation from the original pause
+   with the same per-token changes. The restored snapshot must pass
+   its own admission checks. Moving live register values, pointers
+   and stack bytes between native frames remains open.
    The [scoped rule proof](../../formal/Instances/EBPFOS/RuleSelection.lean)
    checks ownership across all prepared versions, including inactive
    ones. Replacing only the selector preserves the entry checks. An
