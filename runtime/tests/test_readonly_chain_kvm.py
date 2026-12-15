@@ -5,6 +5,7 @@ import gzip
 import io
 from pathlib import Path
 import pytest
+from runtime.tests.fixtures.safety_policy import check_default_results
 from tests.toolchain import libbpf
 from tools.aot.elf import btf_types
 from tools.kvm_guest import guest
@@ -49,9 +50,5 @@ def test_readonly_chain(request,tmp_path, *, baseline=None):
         if not accepted:
             log=gzip.decompress((output/label/'control-0.verifier.gz').read_bytes()).decode()
             assert 'read-only result requires stable unmanaged array storage' in log,log[-2500:]
-        if accepted:
-            rejected=list(csv.DictReader(io.StringIO(gzip.decompress((output/label/'negative.csv.gz').read_bytes()).decode())))
-            assert len(rejected)==4 and all(row['loaded']=='0' for row in rejected),rejected
-            for case in (2,3):
-                log=gzip.decompress((output/label/f'control-{case-2}.verifier.gz').read_bytes()).decode()
-                assert 'read-only result requires stable unmanaged array storage' in log,log[-2500:]
+        else:
+            check_default_results(output / label, 'readonly_chain', range(2, 6))
