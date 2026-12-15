@@ -226,6 +226,125 @@ it retains the same native extraction/JIT and cold protocol assumptions.
 | `EvolutionMemory.Step.epoch/privateWrite`, `private_default`, `migration_future`, `composition/infinite_composition` | `entry_epoch_apply/update/undo` in [function_entry_epoch.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entry_epoch.h) is the cold stopped-population counterpart; direct field stores remain normal LLVM/BPF instructions. | Establish global population coverage, matching relocated code and scalar/default correspondence. Hidden implementation-field writes may not erase source operation observations. The joined proof is not a concrete arbitrary migration-generator certificate. |
 | `EvolutionMemory.complete_return`, `representation_return`, `AvailableStep` | `entry_prepare`, saved generations, `entry_switch` and `entry_tables_apply/undo` in [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c) restore bindings; `entry_epoch_apply/update/undo` supplies a single cold transfer transaction. | A delayed representation return must convert current retained values; an earlier transaction snapshot is insufficient after subsequent writes. The general current-data conversion and matching compiled-artifact retention still need concrete certificates. The epoch's single model transition bounds neither copy work nor population size. |
 
+## Read-only byte results
+
+[`SafeResults.lean`](SafeResults.lean) checks the byte range a local
+function promises to return. A pointer result needs a single positive
+size below 2²⁹. Each annotated return must have at least one possible
+source. Every source must cover the promised span, including alternatives
+the caller may never observe.
+
+A component cannot use its own declaration to supply a missing external
+body. Permission to call a resident function establishes no result
+contract here. `ReadOnly.forward_provider` checks each forwarding alternative
+against the resolved call in the returning function. Under call admission,
+a verified wrapper must get that result from another verified member.
+`verified_providers` extends this fact to every supplier along a finite
+return chain, for both direct and resolved indirect calls.
+
+For example, a callee can return eight bytes starting four bytes into a
+twelve-byte array. A wrapper that advances another four bytes may return
+four bytes. It cannot promise five, or claim kernel lifetime for a result
+whose immediate supplier promises only program lifetime. This restriction
+holds even if the underlying bytes happen to reside in the kernel.
+
+`ReadOnly.origin` follows a finite chain of producing calls to the same
+storage slot and adds the offsets. `reached_result` connects that result to
+an admitted call and proves the address is nonzero without wrapping.
+`load_frame` gives the existing aligned word reader a borrow limited to the
+declared range and proves that its instruction preserves memory. The
+result carries no write grant.
+
+`ReadOnly.RecordResult.checkRecord` checks the physical words of a
+native record separately. Each register has its own declared size and
+return sources. `RecordResult.word_origin` proves that every provider
+in a forwarding chain returns that register and the promised bytes fit
+a kernel scalar region. A valid R0 cannot compensate for a missing or
+short R3. A hidden result buffer supplies neither register. This proof
+covers forwarding in the same register. It assumes the physical layout
+and source mapping, and leaves writes to hidden buffers to the caller.
+
+`RecordResult.callerSpan` projects one physical word at its returned
+address into a read-only buffer with no write type. A missing register
+or summary provides no span. For a checked return,
+`RecordResult.caller_accepts_iff` characterizes the next call's buffer
+check. The count interval must be ordered, fit that register's declared
+size and satisfy the callee's scalar bounds. A write demand always
+fails, even if the other register points into the same storage region.
+
+`ReadOnly.Nullable.checkResults` uses the same return sites and source
+chains for null-only and nullable typed results. Every alternative must
+produce a known zero or the base of a permanent object of the declared
+core type. Equal address bits in an ordinary scalar do not establish
+object identity. A wrapper can forward a null-only result as nullable.
+It cannot narrow a nullable declaration to null-only or change the type.
+
+`Nullable.origin` proves that a finite chain starting in a verified
+member retains zero displacement and uses verified providers under call
+admission. After a nonzero address check, `Nullable.guarded` identifies
+the permanent base. Its read-only buffer projection cannot meet a write
+demand or carry a shared field grant. Pointer prototype checks, unique
+core type resolution, actual storage lifetime and readable field bounds
+remain independent obligations.
+
+`ReadOnly.Relative.validate` checks a result declared relative to a pointer
+argument. It requires a single declaration with an in-range argument
+index. Both arms of a branch must return that argument at the declared
+byte offset or return null when permitted. It sums fixed displacements
+before machine arithmetic can wrap. Even arguments with equal addresses
+have distinct indices.
+
+`Relative.exact_result` relates the check to each possible return.
+`result_borrow` requires a null guard for an optional result and restricts
+the readable suffix to the caller's original range. `forwarded_read`
+composes this rule with a checked chain of read-only results. A wrapper
+that returns four bytes into an eight-byte view leaves room for one
+four-byte load, even if the original allocation was larger.
+
+These statements assume the true argument count, pointer inputs and all
+return alternatives are represented. They cover input references, null,
+branches and fixed nonnegative byte additions. They do not infer a
+caller borrow from a declaration or predict kernel admission.
+
+For stack pointers, `ReadOnly.Stack.path_iff` characterizes a nonempty
+chain of wrappers forwarding the same result. Stack slots come from
+the actual arguments. Every selected slot must supply a known pointer
+to the same frame, and its signed displacement must reach the same byte.
+That byte must belong to a frame already live before the outer call.
+A wrapper may borrow its own local in a nested call but cannot forward
+that local to its caller. `Stack.displacement_iff` shows that changing
+only the declared displacement at any depth breaks a successful check
+unless the new displacement equals the original one.
+
+`Stack.result_extent` relates the signed offset from the frame top to the
+64-bit address counted from the allocation base. A read at a nonnegative
+displacement fits exactly when the offset plus displacement plus width
+is at most zero. A result at offset −1 allows one byte there, but even
+a byte read 128 bytes later falls outside the frame. For a word read,
+`Stack.result_borrow` also requires alignment, room for the whole view
+and independent evidence that its bytes are readable. Frame sizes and
+identities, the tracking limit, decoded arguments and the actual returned
+pointer are inputs. Two slots with identical stack pointers are
+indistinguishable in this address check.
+
+For a stack-passed argument, `Stack.recover` uses byte tags and the saved
+pointer at an offset in the outgoing argument area. `Stack.spill_source`
+shows that a recovered pointer used in a successful chain must have all
+eight spill tags and an aligned slot fitting both argument areas. The
+signed result displacement applies to the saved pointer. Locating the
+argument areas, classifying the pointer and tracking spills through
+control flow remain extraction premises.
+
+The [borrowed stack check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L14207),
+the [independent exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L23557)
+and the [result cases](../../../runtime/tests/test_readonly_result_kvm.py)
+are separate implementation evidence. The proof assumes correct pointer
+prototype and tag decoding, complete return origins, resolved calls and
+accurate storage and lifetime facts. The storage proof covers read-only,
+readable, unmanaged arrays and resident scalar regions with fixed
+nonnegative offsets. It does not establish termination, general pointer provenance
+or equivalence with the kernel checks.
+
 ## Local composition, rollback and trust
 
 `Progress.lean`, `certified_fair_response` and `certified_trace_response`, specialize the observed-response

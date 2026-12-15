@@ -1,0 +1,1015 @@
+import Instances.EBPFOS.SafeFields
+import Instances.EBPFOS.FieldReader
+
+/-! Read-only byte results for local functions. The analysis supplies the
+possible origins at each return, including the precise producing call for
+a forwarded result. The submitted result sizes do not supply storage facts. -/
+namespace Replacement.EBPFOS.SafeCalls.ReadOnly
+
+open ContextTyping
+
+structure Span where
+  size : Nat
+  kernel : Bool
+  deriving DecidableEq
+
+/-- The input lists all result declarations for a pointer prototype.
+Conflicting or out-of-range declarations cannot produce a usable span. -/
+def summary : List Span → Option Span
+  | [s] => if 0 < s.size ∧ s.size < 2^29 then some s else none
+  | _ => none
+
+theorem summary_size {claims : List Span} {s : Span} (ok : summary claims = some s) :
+    claims = [s] ∧ 0 < s.size ∧ s.size < 2^29 := by
+  match claims with
+  | [v] =>
+    by_cases bounds : 0 < v.size ∧ v.size < 2^29
+    · simp [summary, bounds] at ok
+      subst v
+      exact ⟨rfl, bounds⟩
+    · simp [summary, bounds] at ok
+  | [] | _ :: _ :: _ => simp [summary] at ok
+
+def Fits (backing : Span) (off : Nat) (view : Span) : Prop :=
+  off + view.size ≤ backing.size ∧ (view.kernel = true → backing.kernel = true)
+
+instance (a : Span) (off : Nat) (v : Span) : Decidable (Fits a off v) := by
+  unfold Fits
+  infer_instance
+
+theorem Fits.trans {a b c : Span} {i j : Nat} (ab : Fits a i b) (bc : Fits b j c) :
+    Fits a (i + j) c :=
+  ⟨by have := ab.1; have := bc.1; omega, fun h => ab.2 (bc.2 h)⟩
+
+/-- A scalar region is already resolved against the resident layout.
+Its base and size describe only the scalar bytes of that region. -/
+inductive Origin where
+  | array (readOnly unmanaged readable : Bool)
+  | kernelScalar
+  | other
+
+structure Storage where
+  base : BitVec 64
+  size : Nat
+  origin : Origin
+
+def Storage.span (a : Storage) : Option Span :=
+  if 0 < a.base.toNat ∧ a.base.toNat + a.size ≤ 2^64 then
+    match a.origin with
+    | .array true true true => some ⟨a.size, false⟩
+    | .kernelScalar => some ⟨a.size, true⟩
+    | _ => none
+  else none
+
+inductive Source where
+  | root (slot offset : Nat)
+  | via (callPC offset : Nat)
+
+structure ResultFacts (Claim Value : Type) where
+  storage : Nat → Option Value
+  claims : Nat → List Claim
+  sources : Nat → List Source
+
+abbrev Facts := ResultFacts Span Storage
+
+/-- This proof discharges results using local bodies. A permission to
+call a resident function does not certify its return storage. -/
+def localBody (p : Program) (id : Nat) : Bool :=
+  (p.functions[id]?).any fun f => !f.external
+
+def accepts (p : Program) (facts : Facts) (owner : Nat) (view : Span) : Source → Bool
+  | .root slot off =>
+    ((facts.storage slot).bind Storage.span).any fun s => decide (Fits s off view)
+  | .via pc off =>
+    (p.nodes[pc]?).any fun n => n.owner == owner &&
+      match n.action with
+      | .call target _ => localBody p target &&
+        (summary (facts.claims target)).any fun s => decide (Fits s off view)
+      | _ => false
+
+/-- A missing declaration is allowed only outside the result discipline.
+Each annotated return needs at least one origin, and every alternative
+must justify the same declaration. -/
+private def checkExits {α β : Type} (p : Program) (facts : ResultFacts α β)
+    (decode : List α → Option α) (accept : Nat → α → Source → Bool) : Bool :=
+  p.nodes.zipIdx.all fun (n, pc) =>
+    match n.action, facts.claims n.owner with
+    | .ret, tags@(_ :: _) => (decode tags).any fun view =>
+      localBody p n.owner && (!(facts.sources pc).isEmpty &&
+        (facts.sources pc).all (accept n.owner view))
+    | _, _ => true
+
+def checkResults (p : Program) (facts : Facts) : Bool :=
+  checkExits p facts summary (accepts p facts)
+
+/-- Finite return provenance, independent of claims and storage checks.
+The list records the successive callees, starting with the first
+forwarded call and ending at the function that supplies storage. -/
+inductive Returns {α β : Type} (p : Program) (facts : ResultFacts α β) :
+    Nat → Nat → Nat → List Nat → Prop where
+  | root {pc n slot off} (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
+      (source : Source.root slot off ∈ facts.sources pc) :
+      Returns p facts n.owner slot off []
+  | via {pc n site call target resume slot start off rest}
+      (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
+      (source : Source.via site off ∈ facts.sources pc)
+      (atCall : p.nodes[site]? = some call) (action : call.action = .call target resume)
+      (inner : Returns p facts target slot start rest) :
+      Returns p facts n.owner slot (start + off) (target :: rest)
+
+variable {p : Program} {facts : Facts} {owner slot off : Nat} {view : Span} {providers : List Nat}
+
+private theorem exit_source {α β : Type} {inputs : ResultFacts α β}
+    {decode : List α → Option α} {accept : Nat → α → Source → Bool} {result : α}
+    (empty : decode [] = none) (ok : checkExits p inputs decode accept = true)
+    {pc : Nat} {n : Node} {src : Source} (atPC : p.nodes[pc]? = some n)
+    (ret : n.action = .ret) (source : src ∈ inputs.sources pc)
+    (claim : decode (inputs.claims n.owner) = some result) :
+    localBody p n.owner = true ∧ accept n.owner result src = true := by
+  have member : (n, pc) ∈ p.nodes.zipIdx := List.mem_zipIdx_iff_getElem?.mpr atPC
+  have valid := List.all_eq_true.mp ok _ member
+  cases tags : inputs.claims n.owner with
+  | nil => simp [tags, empty] at claim
+  | cons h t =>
+    rw [tags] at claim
+    simp [ret, tags, claim] at valid
+    exact ⟨valid.1, valid.2.2 src source⟩
+
+private theorem checked_exit (ok : checkResults p facts = true)
+    {pc : Nat} {n : Node} {src : Source} (atPC : p.nodes[pc]? = some n)
+    (ret : n.action = .ret) (source : src ∈ facts.sources pc)
+    (claim : summary (facts.claims n.owner) = some view) :
+    localBody p n.owner = true ∧ accepts p facts n.owner view src = true :=
+  exit_source rfl ok atPC ret source claim
+
+private theorem local_verified {b : Boundary} {site target : Nat} {f : ContextTyping.Function}
+    (body : localBody p target = true) (fn : p.functions[target]? = some f)
+    (allowed : Target p b site target f) : b.member target = some .verified := by
+  have internal : f.external = false := by simpa [localBody, fn] using body
+  simp [Target, internal] at allowed
+  exact allowed.1
+
+/-- This applies to every forwarding alternative, even without a completed
+return chain. Permission to call an external function is insufficient. -/
+theorem forward_provider (ok : checkResults p facts = true)
+    {pc site target resume : Nat} {n call : Node}
+    (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
+    (source : Source.via site off ∈ facts.sources pc)
+    (atCall : p.nodes[site]? = some call) (action : call.action = .call target resume)
+    (claim : summary (facts.claims n.owner) = some view) :
+    localBody p n.owner = true ∧ localBody p target = true ∧
+    (∃ sub, summary (facts.claims target) = some sub ∧ Fits sub off view) ∧
+    ∀ b, Admitted p b → b.member n.owner = some .verified → b.member target = some .verified := by
+  obtain ⟨caller, hit⟩ := checked_exit ok atPC ret source claim
+  cases s : summary (facts.claims target) with
+  | none => simp [accepts, atCall, action, s] at hit
+  | some sub =>
+    simp [accepts, atCall, action, s] at hit
+    obtain ⟨same, body, fit⟩ := hit
+    refine ⟨caller, body, ⟨sub, rfl, fit⟩, ?_⟩
+    intro b safe verified
+    cases fn : p.functions[target]? with
+    | none => simp [localBody, fn] at body
+    | some f =>
+      exact local_verified body fn (safe atCall (same.symm ▸ verified) action fn)
+
+/-- Each producing call is checked at its own site. A verified caller
+cannot forward a trusted result even through several wrappers. -/
+theorem verified_providers {b : Boundary} (safe : Admitted p b)
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
+    (claim : summary (facts.claims owner) = some view) :
+    localBody p owner = true ∧ (b.member owner = some .verified →
+      ∀ id ∈ providers, b.member id = some .verified) := by
+  induction result generalizing view with
+  | root atPC ret source =>
+    exact ⟨(checked_exit ok atPC ret source claim).1, by simp⟩
+  | via atPC ret source atCall action _ ih =>
+    obtain ⟨body, _, ⟨_, subClaim, _⟩, step⟩ :=
+      forward_provider ok atPC ret source atCall action claim
+    refine ⟨body, ?_⟩
+    intro caller id member
+    have verified := step b safe caller
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact verified
+    · exact (ih subClaim).2 verified id tail
+
+/-- Following actual return origins all the way to storage preserves
+the slot, accumulated offset, byte bound and required lifetime. -/
+theorem origin (ok : checkResults p facts = true)
+    (result : Returns p facts owner slot off providers)
+    (claim : summary (facts.claims owner) = some view) :
+    ∃ a backing, facts.storage slot = some a ∧ a.span = some backing ∧ Fits backing off view := by
+  induction result generalizing view with
+  | @root pc n slot off atPC ret source =>
+    have hit := (checked_exit ok atPC ret source claim).2
+    cases s : facts.storage slot with
+    | none => simp [accepts, s] at hit
+    | some a =>
+      cases span : a.span with
+      | none => simp [accepts, s, span] at hit
+      | some backing => exact ⟨a, backing, rfl, span, by simpa [accepts, s, span] using hit⟩
+  | @via pc n site call target resume slot start off rest atPC ret source atCall action inner ih =>
+    obtain ⟨_, _, ⟨_, subClaim, fit⟩, _⟩ :=
+      forward_provider ok atPC ret source atCall action claim
+    obtain ⟨a, backing, storage, span, fits⟩ := ih subClaim
+    exact ⟨a, backing, storage, span, fits.trans fit⟩
+
+private theorem span_facts {a : Storage} {backing : Span} (span : a.span = some backing) :
+    0 < a.base.toNat ∧ a.base.toNat + a.size ≤ 2^64 ∧ backing.size = a.size ∧
+    (backing.kernel = true → a.origin = .kernelScalar) := by
+  unfold Storage.span at span
+  by_cases h : 0 < a.base.toNat ∧ a.base.toNat + a.size ≤ 2^64
+  · refine ⟨h.1, h.2, ?_⟩
+    cases kind : a.origin with
+    | array ro plain rd =>
+      cases ro <;> cases plain <;> cases rd <;> simp [h, kind] at span
+      subst backing; simp
+    | kernelScalar => simp [h, kind] at span; subst backing; simp
+    | other => simp [h, kind] at span
+  · simp [h] at span
+
+/-- At a resolved call, the actual returned slice is nonnull and fits
+without machine wrap. A program array cannot supply a kernel lifetime,
+including through a chain with intermediate weaker declarations. -/
+theorem reached_result {b : Boundary} {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} {resume} (found : p.nodes[u.pc]? = some n)
+    (call : n.action = .call owner resume)
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
+    (claim : summary (facts.claims owner) = some view) :
+    (∀ id ∈ owner :: providers, b.member id = some .verified) ∧
+    ∃ f a, p.functions[owner]? = some f ∧ Target p b u.pc owner f ∧
+      facts.storage slot = some a ∧
+      (a.base + BitVec.ofNat 64 off).toNat = a.base.toNat + off ∧
+      0 < a.base.toNat + off ∧ off + view.size ≤ a.size ∧ a.base.toNat + off + view.size ≤ 2^64 ∧
+      (view.kernel = true → a.origin = .kernelScalar) := by
+  obtain ⟨f, fn, target, _⟩ := calls_resolve checked safe here run found call
+  obtain ⟨body, chain⟩ := verified_providers safe ok result claim
+  have verified := local_verified body fn target
+  refine ⟨List.forall_mem_cons.mpr ⟨verified, chain verified⟩, ?_⟩
+  obtain ⟨a, backing, storage, span, fits⟩ := origin ok result claim
+  obtain ⟨pos, bound, size, kernel⟩ := span_facts span
+  have within := fits.1
+  have positive := (summary_size claim).2.1
+  have small : off < 2^64 := by omega
+  have nowrap : a.base.toNat + off < 2^64 := by omega
+  refine ⟨f, a, fn, target, storage, ?_, by omega, by omega, by omega, fun h => kernel (fits.2 h)⟩
+  simp [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt small, Nat.mod_eq_of_lt nowrap]
+
+/-- A returned byte range grants a borrow for exactly the advertised
+size. The owner supplies liveness through the read, even after return. -/
+theorem borrow {readable : Nat → Prop} {a : Storage} {field : Nat}
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
+    (claim : summary (facts.claims owner) = some view)
+    (storage : facts.storage slot = some a)
+    (live : ∀ i, i < a.size → readable (a.base.toNat + i))
+    (inside : field + 4 ≤ view.size) (aligned : (a.base.toNat + off + field) % 4 = 0) :
+    0 < a.base.toNat ∧ (a.base + BitVec.ofNat 64 off).toNat = a.base.toNat + off ∧
+      FieldReader.Borrow readable (a.base + BitVec.ofNat 64 off) view.size field := by
+  obtain ⟨actual, backing, found, span, fits⟩ := origin ok result claim
+  have eq := Option.some.inj (found.symm.trans storage)
+  subst actual
+  obtain ⟨pos, bound, size, _⟩ := span_facts span
+  have within := fits.1
+  have addr := Bytes.address_no_wrap a.base off a.size bound (by omega)
+  refine ⟨pos, addr, by rw [addr]; omega, inside, by rw [addr]; exact aligned, ?_⟩
+  intro i lt
+  rw [addr, Nat.add_assoc]
+  exact live (off + i) (by omega)
+
+/-- The certified word load reads only live bytes and leaves memory intact. -/
+theorem load_frame {readable : Nat → Prop} {a : Storage} {field : Nat}
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
+    (claim : summary (facts.claims owner) = some view)
+    (storage : facts.storage slot = some a)
+    (live : ∀ i, i < a.size → readable (a.base.toNat + i))
+    (inside : field + 4 ≤ view.size) (aligned : (a.base.toNat + off + field) % 4 = 0)
+    {program s u event} (certificate : FieldReader.Certificate program field)
+    (valid : FieldReader.Invariant s) (argument : s.argument = a.base + BitVec.ofNat 64 off)
+    (actual : FieldReader.tick program s = some (event, u)) :
+    u.bytes = s.bytes ∧
+      ∀ i, i < 4 → readable ((s.argument + BitVec.ofNat 64 field).toNat + i) := by
+  obtain ⟨_, _, read⟩ := borrow ok result claim storage live inside aligned
+  have extent : s.argument.toNat + view.size ≤ 2^64 := argument.symm ▸ read.extent
+  have step := FieldReader.instruction_refines certificate valid view.size extent inside actual
+  rw [argument]
+  exact ⟨step.2.1, FieldReader.access_readable read⟩
+
+namespace RecordResult
+
+/-- Physical result slots for a native record. A hidden result buffer
+does not also supply a register result. -/
+inductive Register where
+  | r0 | r3
+  deriving DecidableEq
+
+inductive Shape where
+  | hidden | single | pair
+  deriving DecidableEq
+
+def present : Shape → Register → Bool
+  | .hidden, _ | .single, .r3 => false
+  | _, _ => true
+
+structure RecordFacts where
+  shape : Nat → Shape
+  storage : Nat → Option Storage
+  sizes : Nat → Register → List Nat
+  sources : Nat → Register → List Source
+
+/-- Keep the physical word fixed through forwarding. Each register has
+its own exit alternatives. Only kernel lifetime suffices for a record. -/
+def column (r : RecordFacts) (reg : Register) : Facts :=
+  ⟨r.storage, fun id => (r.sizes id reg).map fun n => ⟨n, true⟩, fun pc => r.sources pc reg⟩
+
+def checkWord (p : Program) (r : RecordFacts) (reg : Register) : Bool :=
+  checkResults p (column r reg) && p.nodes.all fun n =>
+    match n.action with
+    | .ret => (r.sizes n.owner reg).isEmpty || present (r.shape n.owner) reg
+    | _ => true
+
+def checkRecord (p : Program) (r : RecordFacts) : Bool :=
+  checkWord p r .r0 && checkWord p r .r3
+
+variable {r : RecordFacts} {reg : Register}
+
+private theorem available (ok : checkWord p r reg = true)
+    (result : Returns p (column r reg) owner slot off providers)
+    (claim : summary ((column r reg).claims owner) = some view) :
+    ∀ id ∈ owner :: providers, present (r.shape id) reg = true := by
+  obtain ⟨valid, shapes⟩ := Bool.and_eq_true_iff.mp ok
+  have here {pc : Nat} {n : Node} (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
+      {s} (h : summary ((column r reg).claims n.owner) = some s) :
+      present (r.shape n.owner) reg = true := by
+    have test := List.all_eq_true.mp shapes n (lookup_member atPC)
+    cases sizes : r.sizes n.owner reg with
+    | nil => simp [column, sizes, summary] at h
+    | cons => simpa [ret, sizes] using test
+  induction result generalizing view with
+  | root atPC ret _ => exact List.forall_mem_cons.mpr ⟨here atPC ret claim, by simp⟩
+  | via atPC ret source atCall act _ ih =>
+    obtain ⟨_, _, ⟨_, sub, _⟩, _⟩ := forward_provider valid atPC ret source atCall act claim
+    exact List.forall_mem_cons.mpr ⟨here atPC ret claim, ih sub⟩
+
+/-- Every provider must actually return this register. The promised
+range fits permanent storage even when the other register has a larger
+range or a different origin. -/
+theorem word_origin (ok : checkRecord p r = true)
+    (result : Returns p (column r reg) owner slot off providers)
+    {size : Nat} (claim : r.sizes owner reg = [size]) :
+    (∀ id ∈ owner :: providers, present (r.shape id) reg = true) ∧
+    0 < size ∧ size < 2^29 ∧
+    ∃ a, r.storage slot = some a ∧ a.origin = .kernelScalar ∧
+      0 < a.base.toNat ∧ off + size ≤ a.size ∧ a.base.toNat + off + size ≤ 2^64 := by
+  have word : checkWord p r reg = true := by
+    cases reg
+    · exact (Bool.and_eq_true_iff.mp ok).1
+    · exact (Bool.and_eq_true_iff.mp ok).2
+  have valid := (Bool.and_eq_true_iff.mp word).1
+  have tag : summary ((column r reg).claims owner) = some ⟨size, true⟩ := by
+    have existsTag {pc : Nat} {n : Node} (atPC : p.nodes[pc]? = some n) (ret : n.action = .ret)
+        (decl : r.sizes n.owner reg = [size]) :
+        summary ((column r reg).claims n.owner) = some ⟨size, true⟩ := by
+      have hit := List.all_eq_true.mp valid (n, pc) (List.mem_zipIdx_iff_getElem?.mpr atPC)
+      by_cases h : 0 < size ∧ size < 2^29
+      · simp [column, decl, summary, h]
+      · simp [column, decl, summary, ret, h] at hit
+    cases result with
+    | root atPC ret _ | via atPC ret _ _ _ _ => exact existsTag atPC ret claim
+  obtain ⟨a, backing, storage, span, fit⟩ := origin valid result tag
+  obtain ⟨nonzero, bound, bytes, stable⟩ := span_facts span
+  have within : off + size ≤ a.size := bytes ▸ fit.1
+  have limits := (summary_size tag).2
+  exact ⟨available word result tag, limits.1, limits.2, a, storage,
+    stable (fit.2 rfl), nonzero, within, by omega⟩
+
+/-- Project only this physical word into a caller's buffer argument.
+An absent register or missing summary supplies no pointer evidence.
+The base is the returned address and the count interval belongs to
+the caller. The projection itself does not validate the producer. -/
+def callerSpan (r : RecordFacts) (owner : Nat) (reg : Register) (addr : BitVec 64)
+    (lo hi : Nat) : Option B3.Span := do
+  guard (present (r.shape owner) reg)
+  let view ← summary ((column r reg).claims owner)
+  return ⟨⟨addr, view.size, false, none⟩, lo, hi⟩
+
+/-- For a checked word, the exact caller test only needs its own size
+and the scalar bounds. Extra backing bytes or a larger sibling result
+cannot expand the interval. No write demand can pass. -/
+theorem caller_accepts_iff (ok : checkRecord p r = true)
+    (result : Returns p (column r reg) owner slot off providers)
+    {size : Nat} (claim : r.sizes owner reg = [size])
+    {a : Storage} (storage : r.storage slot = some a)
+    (lo hi : Nat) (d : B3.Demand) :
+    (callerSpan r owner reg (a.base + BitVec.ofNat 64 off) lo hi).any
+      (fun s => s.accepts d) = true ↔
+      lo ≤ hi ∧ d.minimum ≤ lo ∧ hi ≤ size ∧ hi ≤ d.maximum ∧ d.write = false := by
+  obtain ⟨here, positive, small, actual, found, _, nonzero, _, extent⟩ :=
+    word_origin ok result claim
+  have eq := Option.some.inj (storage.symm.trans found)
+  subst actual
+  have availableHere := here owner (by simp)
+  have offBound : off < 2^64 := by omega
+  have sumBound : a.base.toNat + off < 2^64 := by omega
+  have addr : (a.base + BitVec.ofNat 64 off).toNat = a.base.toNat + off := by
+    simp [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt offBound,
+      Nat.mod_eq_of_lt sumBound]
+  simp [callerSpan, guard, availableHere, column, claim, summary, positive, small,
+    B3.Span.accepts, B3.Meets, addr, extent]
+  intro ordered lower
+  simp [Nat.ne_of_gt nonzero, Nat.le_trans lower ordered]
+
+end RecordResult
+
+namespace Nullable
+
+/-- A core type index is resolved against the resident table. Only
+a unique declaration on a pointer prototype can supply a summary. -/
+inductive Claim where
+  | nullOnly
+  | core (id : Nat)
+  deriving DecidableEq
+
+def decode : List Claim → Option Claim
+  | [.nullOnly] => some .nullOnly
+  | [.core (id + 1)] => some (.core (id + 1))
+  | _ => none
+
+/-- The producer supplies the value independently of its declaration.
+A scalar must be exactly zero. Only the base of a permanent core
+object can justify the nonnull arm. -/
+inductive Value where
+  | scalar (bits : BitVec 64)
+  | object (id : Nat) (base : BitVec 64) (permanent : Bool)
+  deriving DecidableEq
+
+def Value.address : Value → BitVec 64
+  | .scalar bits => bits
+  | .object _ base _ => base
+
+def Supports (c : Claim) : Value → Prop
+  | .scalar bits => bits = 0
+  | .object id base permanent => c = .core id ∧ base ≠ 0 ∧ permanent = true
+
+instance (c : Claim) (v : Value) : Decidable (Supports c v) := by
+  cases v <;> unfold Supports <;> infer_instance
+
+abbrev Inputs := ResultFacts Claim Value
+
+def accepts (p : Program) (inputs : Inputs) (owner : Nat) (c : Claim) : Source → Bool
+  | .root slot off => off == 0 && (inputs.storage slot).any fun v => decide (Supports c v)
+  | .via pc off =>
+    off == 0 && (p.nodes[pc]?).any fun n => n.owner == owner &&
+      match n.action with
+      | .call target _ => localBody p target &&
+        (decode (inputs.claims target)).any fun sub => decide (sub = .nullOnly ∨ sub = c)
+      | _ => false
+
+def checkResults (p : Program) (inputs : Inputs) : Bool :=
+  checkExits p inputs decode (accepts p inputs)
+
+variable {inputs : Inputs} {c : Claim} {b : Boundary}
+
+/-- No wrapper may change a nonnull type, add an interior displacement
+or turn a callee that may return a pointer into a constant null. -/
+theorem origin (ok : checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (claim : decode (inputs.claims owner) = some c)
+    (safe : Admitted p b) (verified : b.member owner = some .verified) :
+    off = 0 ∧ (∀ id ∈ providers, b.member id = some .verified) ∧
+      ∃ v, inputs.storage slot = some v ∧ Supports c v := by
+  induction result generalizing c with
+  | @root pc n slot off atPC ret source =>
+    have hit := (exit_source rfl ok atPC ret source claim).2
+    cases row : inputs.storage slot with
+    | none => simp [accepts, row] at hit
+    | some v =>
+      simp [accepts, row] at hit
+      exact ⟨hit.1, by simp, v, rfl, hit.2⟩
+  | @via pc n site call target resume slot start off rest atPC ret source atCall action _ ih =>
+    have hit := (exit_source rfl ok atPC ret source claim).2
+    cases tag : decode (inputs.claims target) with
+    | none => simp [accepts, atCall, action, tag] at hit
+    | some sub =>
+      simp [accepts, atCall, action, tag] at hit
+      obtain ⟨zero, same, body, refines⟩ := hit
+      have tier : b.member target = some .verified := by
+        cases fn : p.functions[target]? with
+        | none => simp [localBody, fn] at body
+        | some f => exact local_verified body fn (safe atCall (same.symm ▸ verified) action fn)
+      obtain ⟨base, chain, v, row, value⟩ := ih tag tier
+      refine ⟨by simp [base, zero], List.forall_mem_cons.mpr ⟨tier, chain⟩, v, row, ?_⟩
+      rcases refines with rfl | rfl
+      · cases v <;> simp_all only [Supports, reduceCtorEq, false_and]
+      · exact value
+
+/-- After a null test the exact object is known. Projecting it to a
+read-only buffer cannot meet a writer's demand or grant a shared store.
+The extent of any readable scalar region still needs independent proof. -/
+theorem guarded {v : Value} (ok : checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (claim : decode (inputs.claims owner) = some c)
+    (safe : Admitted p b) (verified : b.member owner = some .verified)
+    (row : inputs.storage slot = some v) (nonnull : v.address ≠ 0) :
+    off = 0 ∧ ∃ id base, c = .core id ∧ v = .object id base true ∧ base ≠ 0 ∧
+      ∀ size, let arg : B3.Buffer := ⟨base, size, false, none⟩
+        (∀ count d, B3.Meets arg count d → d.write = false) ∧
+        ∀ grants requests writer d field,
+          B3.writeAllowed grants requests writer arg d field = false := by
+  obtain ⟨zero, _, actual, storage, value⟩ := origin ok result claim safe verified
+  have same := Option.some.inj (storage.symm.trans row)
+  subst actual
+  cases v with
+  | scalar bits =>
+    have eq : bits = 0 := value
+    exact False.elim (nonnull eq)
+  | object id base permanent =>
+    obtain ⟨ty, pos, stable⟩ := value
+    refine ⟨zero, id, base, ty, by rw [stable], pos, ?_⟩
+    intro size
+    refine ⟨?_, by intros; rfl⟩
+    intro count d meets
+    cases write : d.write with
+    | false => rfl
+    | true => exact (Bool.noConfusion (meets.2.2.2.2.2 write))
+
+end Nullable
+
+namespace Relative
+
+/-- A pointer result may be null or may refer to exactly one argument
+at a fixed byte displacement. Equal addresses do not identify arguments. -/
+structure Claim where
+  index : Nat
+  delta : Nat
+  nullable : Bool
+  deriving DecidableEq
+
+inductive Expr where
+  | null
+  | input (index : Nat)
+  | advance (body : Expr) (bytes : Nat)
+  | branch (left right : Expr)
+
+/-- Concrete pointer arithmetic, independent of the declaration. Keep
+the original argument number through additions and either branch. -/
+inductive Produces (args : Nat → BitVec 64) : Expr → Option Nat → BitVec 64 → Prop where
+  | null : Produces args .null none 0
+  | input (i) : Produces args (.input i) (some i) (args i)
+  | advance {e src addr} (bytes) : Produces args e src addr →
+      Produces args (.advance e bytes) src (addr + BitVec.ofNat 64 bytes)
+  | left {e src addr} (other) : Produces args e src addr →
+      Produces args (.branch e other) src addr
+  | right {e src addr} (other) : Produces args e src addr →
+      Produces args (.branch other e) src addr
+
+/-- Accumulate displacements without modular reduction. Every branch
+must match. Null cannot justify a nonzero displacement. -/
+private def matchesAt (c : Claim) (pending : Nat) : Expr → Bool
+  | .null => c.nullable && pending == 0
+  | .input i => i == c.index && pending == c.delta
+  | .advance e n => matchesAt c (n + pending) e
+  | .branch l r => matchesAt c pending l && matchesAt c pending r
+
+def validate (arity : Nat) (body : Expr) : List Claim → Option Claim
+  | [c] => if c.index < arity ∧ matchesAt c 0 body = true then some c else none
+  | _ => none
+
+variable {args : Nat → BitVec 64} {body : Expr} {src : Option Nat} {addr : BitVec 64}
+  {c : Claim} {claims : List Claim} {arity : Nat}
+
+private theorem matches_sound (actual : Produces args body src addr) {pending : Nat}
+    (ok : matchesAt c pending body = true) :
+    (src = none ∧ addr = 0 ∧ c.nullable = true ∧ pending = 0) ∨
+    (src = some c.index ∧
+      addr + BitVec.ofNat 64 pending = args c.index + BitVec.ofNat 64 c.delta) := by
+  induction actual generalizing pending with
+  | null => exact .inl ⟨rfl, rfl, by simpa [matchesAt] using ok⟩
+  | input i =>
+    simp [matchesAt] at ok
+    exact .inr (by simp [ok.1, ok.2])
+  | advance bytes _ ih =>
+    rcases ih (pending := bytes + pending) ok with ⟨none, zero, nullable, sum⟩ | ⟨idx, eq⟩
+    · have h : bytes = 0 := by omega
+      exact .inl ⟨none, by simp [zero, h], nullable, by omega⟩
+    · exact .inr ⟨idx, by simpa [BitVec.add_assoc, BitVec.ofNat_add] using eq⟩
+  | left _ _ ih => exact ih (Bool.and_eq_true_iff.mp ok).1
+  | right _ _ ih => exact ih (Bool.and_eq_true_iff.mp ok).2
+
+theorem exact_result (valid : validate arity body claims = some c)
+    (actual : Produces args body src addr) :
+    claims = [c] ∧ c.index < arity ∧ ((src = none ∧ addr = 0 ∧ c.nullable = true) ∨
+      (src = some c.index ∧ addr = args c.index + BitVec.ofNat 64 c.delta)) := by
+  match claims with
+  | [tag] =>
+    by_cases h : tag.index < arity ∧ matchesAt tag 0 body = true
+    · simp only [validate, if_pos h, Option.some.injEq] at valid
+      subst tag
+      exact ⟨rfl, h.1, by simpa using matches_sound actual h.2⟩
+    · simp only [validate, if_neg h, reduceCtorEq] at valid
+  | [] | _ :: _ :: _ => simp [validate] at valid
+
+/-- A read requires a caller borrow at the combined displacement and a
+null check for optional results. No byte before the result or beyond the
+caller extent is included in the new borrow. -/
+theorem result_borrow {readable : Nat → Prop} {size field : Nat}
+    (valid : validate arity body claims = some c) (actual : Produces args body src addr)
+    (nonnull : 0 < (args c.index).toNat) (guarded : c.nullable = false ∨ addr ≠ 0)
+    (caller : FieldReader.Borrow readable (args c.index) size (c.delta + field)) :
+    src = some c.index ∧ addr.toNat = (args c.index).toNat + c.delta ∧
+      0 < addr.toNat ∧ FieldReader.Borrow readable addr (size - c.delta) field := by
+  rcases (exact_result valid actual).2.2 with ⟨_, zero, optional⟩ | ⟨idx, eq⟩
+  · simp [optional, zero] at guarded
+  have limit := caller.extent
+  have inside := caller.field
+  have base : addr.toNat = (args c.index).toNat + c.delta := by
+    rw [eq, Bytes.address_no_wrap _ _ size limit (by omega)]
+  refine ⟨idx, base, by omega, by omega, by omega, ?_, ?_⟩
+  · rw [base, Nat.add_assoc]
+    exact caller.aligned
+  · intro i lt
+    rw [base, Nat.add_assoc]
+    exact caller.owned (c.delta + i) (by omega)
+
+/-- The input can itself come from a chain of checked read-only results.
+The final read must fit the immediate view, even if the backing storage
+is larger. The returned pointer retains the caller's argument identity. -/
+theorem forwarded_read {readable : Nat → Prop} {a : Storage} {field : Nat}
+    (ok : checkResults p facts = true) (result : Returns p facts owner slot off providers)
+    (claim : summary (facts.claims owner) = some view)
+    (storage : facts.storage slot = some a)
+    (live : ∀ i, i < a.size → readable (a.base.toNat + i))
+    (valid : validate arity body claims = some c) (actual : Produces args body src addr)
+    (input : args c.index = a.base + BitVec.ofNat 64 off)
+    (guarded : c.nullable = false ∨ addr ≠ 0)
+    (inside : c.delta + field + 4 ≤ view.size)
+    (aligned : (a.base.toNat + off + (c.delta + field)) % 4 = 0) :
+    src = some c.index ∧ addr.toNat = a.base.toNat + off + c.delta ∧
+      ∀ i, i < 4 → readable ((addr + BitVec.ofNat 64 field).toNat + i) := by
+  obtain ⟨pos, raw, caller⟩ := borrow ok result claim storage live inside aligned
+  rw [← input] at caller raw
+  obtain ⟨idx, exactAddr, _, read⟩ := result_borrow valid actual (by omega) guarded caller
+  exact ⟨idx, exactAddr.trans (by rw [raw]), FieldReader.access_readable read⟩
+
+/- Equal byte addresses cannot substitute for the declared argument.
+Both arms matter, including a null arm the current caller never selects. -/
+private def optional : Claim := ⟨1, 0, true⟩
+
+example : validate 3 (.branch (.input 1) .null) [optional] = some optional ∧
+    validate 3 (.branch (.input 2) .null) [optional] = none ∧
+    validate 3 (.branch (.advance (.input 1) 4) .null) [optional] = none ∧
+    validate 3 (.branch (.input 1) .null) [optional, ⟨1, 0, false⟩] = none := by decide
+
+example : validate 1 (.advance (.advance (.input 0) 3) 1) [⟨0, 4, false⟩] =
+      some ⟨0, 4, false⟩ ∧
+    validate 1 (.branch (.input 0) .null) [⟨0, 0, false⟩] = none ∧
+    validate 1 (.advance (.input 0) (2^64 + 4)) [⟨0, 4, false⟩] = none ∧
+    validate 1 .null [optional] = none := by decide
+
+end Relative
+
+namespace Stack
+
+/-- Only ordinary stack pointers with known constant offsets are represented.
+Frame numbers count from the oldest live caller. Offsets are relative to
+the high end of that frame, before any machine address arithmetic. -/
+structure Pointer where
+  frame : Nat
+  offset : Int
+  deriving DecidableEq
+
+/-- An absent slot gives no pointer evidence. This includes a partial
+spill. The slots come from the actual arguments, independently of the
+declaration selecting one of them. -/
+structure Call where
+  slots : List (Option Pointer)
+  index : Nat
+  delta : Int
+  localSize : Nat
+
+def expected (limit : Nat) (sizes : List Nat) (call : Call) : Option Pointer := do
+  let input ← call.slots[call.index]?.join
+  let size ← sizes[input.frame]?
+  let off := input.offset + call.delta
+  if -(limit : Int) ≤ input.offset ∧ input.offset ≤ 0 ∧ -(size : Int) ≤ off ∧ off < 0
+  then some ⟨input.frame, off⟩ else none
+
+/-- Outer call first. Each wrapper forwards the actual inner result
+unchanged. Its own frame is live for the inner call but not at its exit. -/
+def checkPath (limit : Nat) (sizes : List Nat) (actual : Pointer) : List Call → Bool
+  | [] => true
+  | call :: rest =>
+    expected limit sizes call == some actual &&
+    checkPath limit (sizes ++ [call.localSize]) actual rest
+
+def Matches (limit : Nat) (actual : Pointer) (call : Call) : Prop :=
+  ∃ off : Int, call.slots[call.index]? = some (some ⟨actual.frame, off⟩) ∧
+    -(limit : Int) ≤ off ∧ off ≤ 0 ∧ off + call.delta = actual.offset
+
+variable {limit : Nat} {sizes : List Nat} {actual : Pointer} {first : Call} {rest : List Call}
+
+private theorem expected_iff :
+    expected limit sizes first = some actual ↔
+      (∃ size, sizes[actual.frame]? = some size ∧ -(size : Int) ≤ actual.offset ∧
+        actual.offset < 0) ∧ Matches limit actual first := by
+  rcases actual with ⟨frame, pos⟩
+  cases slot : first.slots[first.index]? with
+  | none => simp [expected, Matches, slot]
+  | some arg =>
+    cases arg with
+    | none => simp [expected, Matches, slot]
+    | some ptr =>
+      rcases ptr with ⟨src, off⟩
+      by_cases same : src = frame
+      · subst src
+        cases h : sizes[frame]? with
+        | none => simp [expected, Matches, slot, h]
+        | some size =>
+          simp [expected, Matches, slot, h]
+          omega
+      · cases h : sizes[src]? <;> simp [expected, Matches, slot, h, same]
+
+/-- The result survives every pop precisely when its byte belongs to a
+frame that predates the outer call and every declared input agrees.
+Newer locals cannot extend the original frame, even at equal offsets. -/
+theorem path_iff :
+    checkPath limit sizes actual (first :: rest) = true ↔
+      (∃ size, sizes[actual.frame]? = some size ∧ -(size : Int) ≤ actual.offset ∧
+        actual.offset < 0) ∧ ∀ call ∈ first :: rest, Matches limit actual call := by
+  induction rest generalizing sizes first with
+  | nil => simp [checkPath, expected_iff]
+  | cons next tail ih =>
+    rw [checkPath, Bool.and_eq_true, beq_iff_eq, expected_iff, ih]
+    constructor
+    · rintro ⟨⟨live, matchFirst⟩, _, more⟩
+      exact ⟨live, List.forall_mem_cons.mpr ⟨matchFirst, more⟩⟩
+    · rintro ⟨⟨size, found, low, high⟩, all⟩
+      obtain ⟨matchFirst, more⟩ := List.forall_mem_cons.mp all
+      have bound := (List.getElem?_eq_some_iff.mp found).choose
+      exact ⟨⟨⟨size, found, low, high⟩, matchFirst⟩,
+        ⟨size, by rwa [List.getElem?_append_left bound], low, high⟩, more⟩
+
+/-- With the returned pointer and argument slots fixed, a declaration
+at any depth has exactly one possible signed displacement. -/
+theorem displacement_iff {pre post : List Call} {call : Call} (delta : Int)
+    (ok : checkPath limit sizes actual (pre ++ call :: post) = true) :
+    checkPath limit sizes actual (pre ++ {call with delta := delta} :: post) = true ↔
+      delta = call.delta := by
+  induction pre generalizing sizes with
+  | nil =>
+    simp only [List.nil_append] at ok ⊢
+    constructor
+    · intro changed
+      obtain ⟨x, origSlot, _, _, orig⟩ := (path_iff.mp ok).2 call (by simp)
+      obtain ⟨y, nextSlot, _, _, newEq⟩ :=
+        (path_iff.mp changed).2 {call with delta := delta} (by simp)
+      change call.slots[call.index]? = some (some ⟨actual.frame, y⟩) at nextSlot
+      have same : x = y := by simpa using origSlot.symm.trans nextSlot
+      change y + delta = actual.offset at newEq
+      omega
+    · rintro rfl
+      exact ok
+  | cons head tail ih =>
+    simp only [List.cons_append, checkPath, Bool.and_eq_true] at ok ⊢
+    rw [ih ok.2, and_iff_right ok.1]
+
+/-- The caller supplies byte tags and the saved pointer for each
+outgoing slot. Offsets start at the argument area, not the frame top. -/
+structure Area where
+  outgoing : Nat
+  incoming : Nat
+  spilled : Nat → Bool
+  saved : Nat → Option Pointer
+
+def recover (area : Area) (pos : Nat) : Option Pointer :=
+  if pos % 8 = 0 ∧ pos + 8 ≤ min area.outgoing area.incoming ∧
+      (List.range 8).all (fun i => area.spilled (pos + i)) = true
+  then area.saved pos else none
+
+/-- A stack-passed input used anywhere along the return chain has
+a complete pointer spill covering both argument areas. The signed
+adjustment applies to the saved pointer, not the argument slot. -/
+theorem spill_source (ok : checkPath limit sizes actual (first :: rest) = true)
+    {call : Call} (member : call ∈ first :: rest) {area : Area} {pos : Nat}
+    (slot : call.slots[call.index]? = some (recover area pos)) :
+    pos % 8 = 0 ∧ pos + 8 ≤ area.outgoing ∧ pos + 8 ≤ area.incoming ∧
+    (∀ i, i < 8 → area.spilled (pos + i) = true) ∧
+    ∃ off, area.saved pos = some ⟨actual.frame, off⟩ ∧
+      off + call.delta = actual.offset := by
+  obtain ⟨off, found, _, _, delta⟩ := (path_iff.mp ok).2 call member
+  have ptr := Option.some.inj (slot.symm.trans found)
+  unfold recover at ptr
+  split at ptr
+  · rename_i h
+    obtain ⟨aligned, fits, tags⟩ := h
+    have outgoing := Nat.le_trans fits (Nat.min_le_left _ _)
+    have incoming := Nat.le_trans fits (Nat.min_le_right _ _)
+    exact ⟨aligned, outgoing, incoming,
+      fun i small => List.all_eq_true.mp tags i (List.mem_range.mpr small), off, ptr, delta⟩
+  · contradiction
+
+/-- After a successful return, a read at a nonnegative displacement
+fits precisely when its end stays at or below the original frame top. -/
+theorem result_extent {base : BitVec 64} {size : Nat}
+    (ok : checkPath limit sizes actual (first :: rest) = true)
+    (frame : sizes[actual.frame]? = some size) (extent : base.toNat + size ≤ 2^64) :
+    let pos := (size + actual.offset).toNat
+    let addr := base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset
+    addr.toNat = base.toNat + pos ∧
+      ∀ skip width : Nat, pos + skip + width ≤ size ↔ actual.offset + skip + width ≤ 0 := by
+  obtain ⟨other, found, low, high⟩ := (path_iff.mp ok).1
+  have same := Option.some.inj (frame.symm.trans found)
+  subst other
+  have bound : (size + actual.offset).toNat + 1 ≤ size := by omega
+  have shift : BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset =
+      BitVec.ofNat 64 (size + actual.offset).toNat := by
+    have eq : (size : Int) + actual.offset = ↑(size + actual.offset).toNat := by omega
+    calc
+      _ = BitVec.ofInt 64 (size + actual.offset) := by simp [BitVec.ofInt_add]
+      _ = _ := by simpa only [BitVec.ofInt_natCast] using congrArg (BitVec.ofInt 64) eq
+  have addr : (base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset).toNat =
+      base.toNat + (size + actual.offset).toNat := by
+    rw [BitVec.add_assoc, shift]
+    rw [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt (show
+      (size + actual.offset).toNat < 2^64 by omega), Nat.mod_eq_of_lt (by omega)]
+  exact ⟨addr, fun _ _ => by omega⟩
+
+/-- An exit places the first byte inside the frame. A subsequent load needs its entire
+view inside the original allocation and independent evidence that the
+bytes are readable. The allocation base is its lowest byte address. -/
+theorem result_borrow {base : BitVec 64} {size view field : Nat} {readable : Nat → Prop}
+    (ok : checkPath limit sizes actual (first :: rest) = true)
+    (frame : sizes[actual.frame]? = some size) (extent : base.toNat + size ≤ 2^64)
+    (fits : actual.offset + view ≤ 0) (inside : field + 4 ≤ view)
+    (aligned : (base.toNat + (size + actual.offset).toNat + field) % 4 = 0)
+    (live : ∀ i, i < view → readable (base.toNat + (size + actual.offset).toNat + i)) :
+    let pos := (size + actual.offset).toNat
+    let addr := base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset
+    pos + view ≤ size ∧ addr.toNat = base.toNat + pos ∧
+      FieldReader.Borrow readable addr view field := by
+  obtain ⟨addr, within⟩ := result_extent ok frame extent
+  have bound : (size + actual.offset).toNat + view ≤ size := by
+    simpa using (within 0 view).mpr (by simpa using fits)
+  exact ⟨bound, addr, by rw [addr]; omega, inside, by rwa [addr], by rwa [addr]⟩
+
+/- The seventh slot supplies an interior pointer. Both wrappers return
+the same byte, one by moving backwards and the other forwards. -/
+private def outer : Call :=
+  ⟨List.replicate 6 none ++ [some ⟨0, -4⟩], 6, -4, 32⟩
+private def inner : Call := ⟨[some ⟨0, -12⟩], 0, 4, 16⟩
+
+example : checkPath 512 [16] ⟨0, -8⟩ [outer, inner] = true ∧
+    checkPath 512 [16] ⟨0, -8⟩ [{outer with index := 5}, inner] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩ [outer, {inner with delta := 8}] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩ [outer, {inner with slots := [some ⟨1, -12⟩]}] =
+      false := by decide
+
+private def outgoing : Area :=
+  ⟨16, 16, fun _ => true, fun pos => if pos = 8 then some ⟨0, -4⟩ else none⟩
+
+private def seventh (area : Area) : Call :=
+  {outer with slots := List.replicate 6 none ++ [recover area 8]}
+
+example : checkPath 512 [16] ⟨0, -8⟩ [seventh outgoing, inner] = true ∧
+    checkPath 512 [16] ⟨0, -8⟩
+      [seventh {outgoing with spilled := fun i => i != 15}, inner] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩
+      [seventh {outgoing with incoming := 15}, inner] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩
+      [seventh {outgoing with outgoing := 15}, inner] = false := by decide
+
+/- A wrapper's local survives the inner return only. A matching offset
+in another live frame cannot discharge the outer obligation. -/
+private def localResult : Call := ⟨[some ⟨1, -8⟩], 0, 0, 16⟩
+example : checkPath 512 [16, 32] ⟨1, -8⟩ [localResult] = true ∧
+    checkPath 512 [16] ⟨1, -8⟩ [outer, localResult] = false ∧
+    checkPath 512 [16, 32] ⟨1, -8⟩ [outer] = false := by decide
+
+/- A valid last byte does not suffice for a four-byte read. -/
+example : checkPath 512 [16] ⟨0, -1⟩ [{outer with delta := 3}] = true ∧
+    (∀ view field : Nat, (-1 : Int) + view ≤ 0 → field + 4 > view) := by
+  exact ⟨by decide, by intros; omega⟩
+
+example : checkPath 512 [16] ⟨0, 0⟩ [{outer with delta := 4}] = false ∧
+    checkPath 512 [16] ⟨0, -16⟩ [{outer with delta := -12}] = true ∧
+    checkPath 512 [16] ⟨0, -17⟩ [{outer with delta := -13}] = false := by decide
+
+end Stack
+
+section
+
+private def state : ContextTyping.State := ⟨.task, true, false, [], []⟩
+
+private def program : Program :=
+  ⟨[], [⟨state, state, 0, false, false⟩, ⟨state, state, 2, false, false⟩],
+   [⟨0, state, .call 1 1⟩, ⟨0, state, .ret⟩, ⟨1, state, .ret⟩]⟩
+
+/- The inner result starts four bytes into a twelve-byte region.
+The outer result takes the last word of its eight-byte contract. -/
+private def fixture (kind : Origin) (outer : List Span) (extra : List Source := []) : Facts :=
+  ⟨fun i => if i = 0 then some ⟨4096, 12, kind⟩ else none,
+   fun i => if i = 0 then outer else [⟨8, false⟩],
+   fun pc => if pc = 1 then [.via 0 4] else .root 0 4 :: extra⟩
+
+private def array : Origin := .array true true true
+private def record (shape : RecordResult.Shape) (second : List Source) : RecordResult.RecordFacts :=
+  ⟨fun id => if id = 0 then .pair else shape,
+   fun i => if i = 0 then some ⟨4096, 12, .kernelScalar⟩ else some ⟨8192, 12, array⟩,
+   fun id reg => if reg = .r0 then [8] else if id = 0 then [4] else [8],
+   fun pc reg => if reg = .r0 then [.root 0 0] else if pc = 1 then [.via 0 4] else second⟩
+
+/- The same valid R0 cannot supply a missing, short or program-backed R3.
+The nested provider must return two words to forward the second. -/
+example : RecordResult.checkRecord program (record .pair [.root 0 4]) = true ∧
+    RecordResult.checkRecord program (record .pair []) = false ∧
+    RecordResult.checkRecord program (record .pair [.root 0 5]) = false ∧
+    RecordResult.checkRecord program (record .pair [.root 0 4, .root 1 4]) = false ∧
+    RecordResult.checkRecord program (record .single [.root 0 4]) = false ∧
+    RecordResult.checkRecord program (record .hidden [.root 0 4]) = false := by decide
+
+/- The second word promises four bytes when both registers
+refer to one storage region. Only the first can supply eight. -/
+example :
+    let r := record .pair [.root 0 4]
+    let accepts := fun reg count write =>
+      let addr := if reg = RecordResult.Register.r0 then (4096 : BitVec 64) else 4104
+      (RecordResult.callerSpan r 0 reg addr count count).any fun s =>
+        s.accepts { minimum := 0, write := write }
+    accepts .r0 8 false = true ∧ accepts .r3 8 false = false ∧
+      accepts .r3 4 false = true ∧ accepts .r0 1 true = false := by decide
+
+private def word : List Span := [⟨4, false⟩]
+
+example : check program = true ∧ checkResults program (fixture array word) = true := by decide
+
+example : Returns program (fixture array word) 0 0 8 [1] := by
+  exact .via (pc := 1) (n := ⟨0, state, .ret⟩) (site := 0)
+    (call := ⟨0, state, .call 1 1⟩) (target := 1) (resume := 1) (start := 4) (off := 4)
+    rfl rfl (by simp [fixture]) rfl rfl
+    (.root (pc := 2) (n := ⟨1, state, .ret⟩) rfl rfl (by simp [fixture]))
+
+example : checkResults program
+    { fixture .kernelScalar word with
+      claims := fun i => if i = 0 then [⟨4, true⟩] else [⟨8, true⟩] } = true := by decide
+
+/- Keep the call and both spans valid, but remove the supplying body.
+The context check permits this external call. Its declaration alone
+cannot underwrite a local result, even when another source fits. -/
+private def external : Program :=
+  ⟨[], [⟨state, state, 0, false, false⟩, ⟨state, state, 0, true, false⟩],
+   [⟨0, state, .call 1 1⟩, ⟨0, state, .ret⟩]⟩
+
+example : check external = true ∧
+    checkResults external ⟨fun _ => none, fun _ => word, fun _ => [.via 0 0]⟩ = false ∧
+    checkResults external { fixture array word with sources := fun _ => [.root 0 0, .via 0 4] }
+      = false := by decide
+
+/- A spurious return node cannot manufacture a body for an external. -/
+example : checkResults { program with functions := external.functions }
+    { fixture array word with sources := fun _ => [.root 0 0] } = false := by decide
+
+example : checkResults program (fixture array word [.root 0 5]) = false := by decide
+example : checkResults program (fixture array word [.root 1 0]) = false := by decide
+example : checkResults program (fixture array [⟨5, false⟩]) = false := by decide
+example : checkResults program (fixture .kernelScalar [⟨4, true⟩]) = false := by decide
+example : checkResults program (fixture (.array false true true) word) = false := by decide
+example : checkResults program (fixture (.array true false true) word) = false := by decide
+example : checkResults program (fixture (.array true true false) word) = false := by decide
+example : checkResults program (fixture array (word ++ word)) = false := by decide
+example : summary [⟨0, false⟩] = none ∧ summary [⟨2^29, false⟩] = none := by decide
+
+/- A wrapper forwards a choice between zero and a permanent object.
+A matching null arm cannot compensate for an invalid second arm. -/
+private def typedInputs (other : Nullable.Value) (outer : List Nullable.Claim)
+    (shift : Nat := 0) : Nullable.Inputs :=
+  ⟨fun slot => [Nullable.Value.scalar 0, other][slot]?,
+   fun id => if id = 0 then outer else [.core 7],
+   fun pc => if pc = 1 then [.via 0 shift] else [.root 0 0, .root 1 0]⟩
+
+private def symbol : Nullable.Value := .object 7 4096 true
+
+example : Nullable.checkResults program (typedInputs symbol [.core 7]) = true ∧
+    Nullable.checkResults program (typedInputs symbol [.core 7] 4) = false ∧
+    Nullable.checkResults program (typedInputs symbol [.core 8]) = false ∧
+    Nullable.checkResults program (typedInputs symbol [.nullOnly]) = false ∧
+    Nullable.checkResults program (typedInputs symbol [.core 7, .nullOnly]) = false ∧
+    Nullable.checkResults external (typedInputs symbol [.core 7]) = false := by decide
+
+example : Nullable.checkResults program (typedInputs (.scalar 4096) [.core 7]) = false ∧
+    Nullable.checkResults program (typedInputs (.object 7 4096 false) [.core 7]) = false ∧
+    Nullable.checkResults program (typedInputs (.object 8 4096 true) [.core 7]) = false ∧
+    Nullable.checkResults program (typedInputs (.object 7 0 true) [.core 7]) = false ∧
+    Nullable.decode [.core 0] = none := by decide
+
+example : Nullable.checkResults program
+    {typedInputs (.scalar 0) [.core 7] with
+      claims := fun id => if id = 0 then [.core 7] else [.nullOnly]} = true ∧
+    Nullable.checkResults program
+    {typedInputs symbol [.core 7] with
+      claims := fun id => if id = 0 then [.core 7] else [.nullOnly]} = false := by decide
+
+end
+
+end Replacement.EBPFOS.SafeCalls.ReadOnly
