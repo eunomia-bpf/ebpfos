@@ -211,6 +211,95 @@ def main(mode):
             return
         raise AssertionError(name+' unexpectedly succeeded')
 
+    def scoped_ownership(policy, component):
+        sibling = root/'sibling'
+        parent.mkdir()
+        child.mkdir()
+        sibling.mkdir()
+        move(a, child)
+        move(b, sibling)
+        with ComponentVersion(component, '/inputs/first.o', policy=policy) as first, \
+             ComponentVersion(component, '/inputs/second.o', policy=policy) as second:
+            first.load()
+            second.load()
+            with second.bind(scope='cgroup', cgroup=sibling):
+                for owner, conflict in [(parent, child), (child, parent)]:
+                    with first.bind(scope='cgroup', cgroup=owner) as link, \
+                         selection(link, owner, 0) as off, selection(link, owner, 1) as on:
+                        initial = link.info()
+                        link.update(off)
+                        disabled = link.info()
+                        check('off_epoch', disabled['epoch'] == initial['epoch'] + 1)
+                        observe('off', a)
+                        with refused('reserved_while_off', errno.EBUSY):
+                            second.bind(scope='cgroup', cgroup=conflict).close()
+                        check('reservation_unchanged', link.info() == disabled)
+                        observe('peer_while_off', b, [64001, 64002])
+
+                        link.update(on, expected=off)
+                        enabled = link.info()
+                        check('on_epoch', enabled['epoch'] == disabled['epoch'] + 1)
+                        observe('on', a, [63001, 63002])
+                        with refused('old_selector', errno.EPERM):
+                            link.update(off, expected=off)
+                        check('generation_unchanged', link.info() == enabled)
+                        observe('peer_while_on', b, [64001, 64002])
+
+                        link.update(off, expected=on)
+                        check('off_again', link.info() == dict(disabled, epoch=disabled['epoch'] + 2))
+                        observe('off_again', a)
+                        # Matching compares the current program, even after two updates.
+                        link.update(on, expected=off)
+                        check('on_again', link.info() == dict(enabled, epoch=enabled['epoch'] + 2))
+                        observe('on_again', a, [63001, 63002])
+                        link.unlink()
+                        check('unlinked_once', link.info() == dict(
+                            enabled, detached=True, epoch=enabled['epoch'] + 3))
+                        observe('withdrawn', a)
+                        observe('peer_after_withdrawal', b, [64001, 64002])
+                        with second.bind(scope='cgroup', cgroup=conflict):
+                            observe('reservation_reused', a, [64001, 64002])
+                        observe('released', a)
+                observe('peer_after_release', b, [64001, 64002])
+
+                # Keep only the pin during removal. The same path must not
+                # reconnect the retired rule to the new cgroup.
+                pin = '/sys/fs/bpf/inactive_rule'
+                with second.bind(scope='cgroup', cgroup=child) as link:
+                    with selection(link, child, 0) as off:
+                        link.update(off)
+                    disabled = link.info()
+                    link.pin(pin)
+                observe('pinned_off', a)
+                move(a, parent)
+                child.rmdir()
+                with ComponentLink.open(pin) as retired:
+                    os.unlink(pin)
+                    check('retired_pin', retired.info() == dict(
+                        disabled, detached=True, epoch=disabled['epoch'] + 1))
+                    child.mkdir()
+                    move(a, child)
+                    observe('new_child_native', a)
+                    observe('peer_after_removal', b, [64001, 64002])
+                    with first.bind(scope='cgroup', cgroup=child) as fresh, \
+                         selection(fresh, child, 1) as active:
+                        current = fresh.info()
+                        with refused('retired_update', errno.ENOLINK):
+                            retired.update(active)
+                        check('fresh_unchanged', fresh.info() == current)
+                        observe('new_child_selected', a, [63001, 63002])
+                        retired.close()
+                        check('fresh_after_close', fresh.info() == current)
+                        observe('new_child_still_selected', a, [63001, 63002])
+                        observe('peer_after_close', b, [64001, 64002])
+                    observe('new_child_released', a)
+            observe('peer_restored', b)
+        move(a, root)
+        move(b, root)
+        child.rmdir()
+        parent.rmdir()
+        sibling.rmdir()
+
     root = Path('/sys/fs/cgroup')
     parent, child = root/'component', root/'component/child'
     try:
@@ -231,6 +320,7 @@ def main(mode):
                          entry_bindings=[dict(function=name, target=name) for name in component['entry_points']])
         if mode in ('safe', 'livepatch'):
             concurrent_rules(mode, component, parent, a, move, observe, check)
+            scoped_ownership(mode, component)
             return
         parent.mkdir();child.mkdir()
         move(a, parent);move(b, child)

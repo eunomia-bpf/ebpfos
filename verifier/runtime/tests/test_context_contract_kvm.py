@@ -1,13 +1,16 @@
 """F8: typed mixed calls on real task, timer softirq and hard hrtimer paths."""
+from collections import Counter
 import csv
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import time
 
 import pytest
+from tools.common import file_lock
 from tools.kvm_guest import case_option, guest
 from verifier.runtime.tests.test_derived_source_obligations import standalone_reader, artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch, recorded_entry_sleepability
 
@@ -16,19 +19,38 @@ ROOT = Path(__file__).resolve().parents[3]
 
 @pytest.mark.guest
 def test_execution_context_contracts(request, tmp_path):
-    supplied = case_option(request, '--inputs', type=Path)
-    if not supplied:
-        pytest.skip('add the prepared F8 inputs to --guest-config')
-    inputs = Path(supplied)
+    inputs = case_option(request, '--inputs', type=Path)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
+    config = case_option(request, '--kernel-config', type=Path)
     assert image and output
     output = output.resolve()
+    results = case_option(request, '--results-csv', type=Path)
+    if inputs is None:
+        tree = request.config.getoption('--runtime-tree')
+        if (tree is None or not (tree / 'inputs/native.bzImage').is_file()
+                or not image.samefile(tree / 'inputs/native.bzImage')):
+            pytest.skip('provide matching --runtime-tree or prepared F8 --inputs')
+        inputs = ROOT / '.build/verifier/f8'
+        inputs.mkdir(parents=True, exist_ok=True)
+        tree = tree.resolve()
+        config = tree / 'build/.config'
+        output = output / 'execution-context'
+        output.mkdir(parents=True, exist_ok=True)
+        results = results or output / 'results.csv'
+        env = dict(os.environ, F8_KERNEL_SOURCE=str(tree / 'kernel'),
+                   F8_KERNEL_BUILD=str(tree / 'build'), F8_INPUTS=str(inputs),
+                   F8_KERNEL_BTF=str(tree / 'build/vmlinux'),
+                   PAHOLE=str(ROOT / 'scripts/pahole-globals.sh'))
+        with file_lock(inputs.parent / 'readers.lock'), (output / 'prepare.log').open('w') as log:
+            subprocess.run(['sh', Path(__file__).with_name('prepare_context_contract.sh')],
+                           env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     output.mkdir(parents=True, exist_ok=True)
     memory = subprocess.check_output(['free', '-g'], text=True)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
     (output / 'memory.txt').write_text(memory)
     files = {name: inputs / name for name in ('controller', 'fixture.ko', 'good.o', 'badref.o', 'badrcu.o', 'badcycle.o')}
+    unload_disabled = config and '# CONFIG_MODULE_UNLOAD is not set' in config.read_text().splitlines()
     launch = '''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
 rc=$?; echo "$rc" > /output/insmod.rc
@@ -37,7 +59,13 @@ if [ "$rc" != 0 ]; then exit "$rc"; fi
 rc=$?; echo "$rc" > /output/controller.rc
 /bin/busybox dmesg > /output/dmesg
 if [ "$rc" != 0 ]; then exit "$rc"; fi
-attempt=0
+'''
+    if unload_disabled:
+        launch += '''/bin/busybox rmmod f8_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
+echo $? > /output/rmmod.rc
+'''
+    else:
+        launch += '''attempt=0
 while :; do
  /bin/busybox rmmod f8_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
  rc=$?
@@ -58,29 +86,49 @@ exit "$rc"
         def read(name):
             return gzip.decompress((output / 'run' / (name + '.gz')).read_bytes()).decode()
 
-        for phase in ('insmod', 'controller', 'rmmod'):
+        for phase in ('insmod', 'controller'):
             assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
+        if unload_disabled:
+            assert int(read('rmmod.rc')) != 0
+            assert read('rmmod.stderr').strip().endswith('Function not implemented')
+        else:
+            assert read('rmmod.rc').strip() == '0', read('rmmod.stderr')
         rows = list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert rows and all(row['passed'] == '1' for row in rows)
-        assert {'real_task', 'real_softirq', 'real_hardirq', 'context_link_admitted',
-                'reference_consumption_refused', 'rcu_consumption_refused', 'rcu_recreation_refused',
-                'derived_entry_context_found', 'derived_entry_context_contains_fixture',
-                'failed_admission_keeps_revision', 'original_context_restored',
-                'verified_body_executed', 'native_leaf_executed',
-                'reference_balance', 'irq_balance', 'rollback_original_body'} <= {row['check'] for row in rows}
+        counts = Counter(row['check'] for row in rows)
+        # Original, selected, three refused updates, then restored.
+        for check in ('real_task', 'real_softirq', 'real_hardirq', 'native_leaf_executed',
+                      'rollback_original_body'):
+            assert counts[check] == 6, (check, counts)
+        for check in ('context_link_admitted', 'reference_consumption_refused',
+                      'rcu_consumption_refused', 'rcu_recreation_refused', 'detach'):
+            assert counts[check] == 1, (check, counts)
+        for check in ('failed_admission_keeps_revision', 'failed_admission_keeps_programs',
+                      'resource_failure_reason'):
+            assert counts[check] == 3, (check, counts)
+        for check in ('reference_balance', 'irq_balance', 'original_context_restored',
+                      'original_resources_at_native_call'):
+            assert counts[check] == 18, (check, counts)
+        for check in ('derived_entry_context_found', 'derived_entry_context_contains_fixture',
+                      'verified_body_executed', 'normal_verified_body'):
+            assert counts[check] == 12, (check, counts)
         programs = list(csv.DictReader(io.StringIO(read('programs.csv'))))
-        assert programs and all(row['scope_options'] == 'D' and
-                                row['native_effects'] == 'source contracts' for row in programs)
+        expected = {(variant, entry) for variant in ('good', 'badref', 'badrcu', 'badcycle')
+                    for entry in ('f8_task', 'f8_softirq', 'f8_hardirq')}
+        assert len(programs) == len(expected)
+        assert {(r['variant'], r['entry']) for r in programs} == expected
+        assert all(r['tier'] == '0' and r['scope_options'] == 'D' and
+                   r['native_effects'] == 'source contracts' for r in programs)
         verdict = 'passed'
     finally:
-        path = ROOT / case_option(request, '--results-csv', default='experiments/formal-f8/results.csv')
+        path = ROOT / (results or 'experiments/formal-f8/results.csv')
         path.parent.mkdir(parents=True, exist_ok=True)
         exists = path.exists()
         with path.open('a') as stream:
             writer = csv.writer(stream, lineterminator='\n')
             if not exists:
                 writer.writerow(['run', 'verdict', 'contexts', 'seconds', 'scope'])
-            writer.writerow([str(output.relative_to(ROOT)), verdict, 'task;softirq;hardirq',
+            writer.writerow([os.path.relpath(output, ROOT), verdict, 'task;softirq;hardirq',
                              f'{time.monotonic() - started:.3f}',
                              'loaded eBPF versions; original Native owner and declared Native effects'])
 
@@ -319,6 +367,9 @@ def test_source_assumption_entry_metadata(request, tmp_path, source_entry_contra
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'), files,
           launch, 'run', memory_mib=2048, timeout_seconds=180, retire_staging=True)
     assert gzip.decompress((output/'run/launch.rc.gz').read_bytes()).strip() == b'0'
+    matrix = gzip.decompress((output/'run/matrix.log.gz').read_bytes()).decode().splitlines()
+    assert matrix == ['callback object layouts: 11 cross-namespace controls passed',
+                      'native context contracts: 351 standalone controls passed'], matrix
     for label, _, _, _, verdict in cases:
         assert gzip.decompress((output/'run'/(label+'.log.gz')).read_bytes()).strip() == (
             'source entry context: '+verdict).encode()
