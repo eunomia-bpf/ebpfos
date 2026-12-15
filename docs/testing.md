@@ -46,6 +46,12 @@ of command arguments, in that precedence order. For example:
 }
 ```
 
+On x86, `test_clock_publication` uses `--runtime-tree` with prepared
+`rdtsc` and `native_sched_clock` bodies and the matching native image.
+It checks the clock operation in each emitted entry, publishes under
+both policies with PID scope and rolls back each version. This covers
+admission and publication only. It does not measure clock accuracy.
+
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
 case prepares its own inputs unless supplied explicitly. The
 `test_derived_state_families` case checks inode and socket summaries against
@@ -978,6 +984,15 @@ an export receipt, only the timing file identity can be checked. Equal
 measurements from separate boots are valid.
 Guest settings must match across the full set. Within each side, the recorded
 source revisions and kernel version must also agree.
+
+The paired report also divides each boot's active getpid median by its
+ordinary getpid median, then compares those ratios within each pair.
+If both times double, the ratio change is zero. Read the absolute timings
+alongside the ratio to see slowdowns shared by both paths. Pair numbers
+match the comparison headings. The last observed host CPU for vCPU 0
+comes from the recorded sample order and appears as `unavailable` if
+there was no observation. It cannot identify where a timed round ran.
+All pairs contribute regardless of placement.
 The individual tables remain available to inspect outliers.
 
 To reproduce the table after replacing the image, keep both run directories
