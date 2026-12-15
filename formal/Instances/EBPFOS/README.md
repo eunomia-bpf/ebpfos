@@ -405,9 +405,15 @@ method. The shared interval rules this out.
 
 `B3.reached_method` applies at the branch before a target is chosen.
 For every listed method, it finds an admitted call and proves the
-buffer contract through any finite forwarding chain. The proof assumes
-the resident list is complete and the slot prototype is correct. It
-does not cover unresolved calls or target-specific refinements.
+buffer contract through any finite forwarding chain. When the branch
+itself forwards an input, `B3.reached_relay` recovers the enclosing
+function's entry contract from the checked arms. Even unanimous arms
+cannot substitute a different scalar for the byte count, shift the base
+or grant write access through a read-only entry. The final demand holds
+on the forwarded view, with spare capacity and extra permissions hidden.
+
+Both results assume the resident list is complete and the slot prototype
+is correct. They exclude unresolved calls and target-specific refinements.
 
 For a certified four-byte access, the body offset must fit the declared
 minimum length. `B3.load_frame` proves readability and unchanged memory.

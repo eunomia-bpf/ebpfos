@@ -213,6 +213,23 @@ theorem dispatch_iff {arg : Argument} :
     | some n => cases act : n.action <;> simp [matchesArm, Arm, h, act, and_assoc]
   simp [checkDispatch, List.all_eq_true, List.any_eq_true, hit, and_assoc]
 
+private theorem reached_arm {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} (found : p.nodes[u.pc]? = some n) (branch : n.action = .branch arms)
+    {arg : Argument} (slot : checkDispatch p b args arg resume arms targets = true)
+    {target} (member : target ∈ targets) :
+    ∃ pc ∈ arms, Arm p b args arg resume pc target ∧
+      ∃ f, p.functions[target]? = some f ∧ Target p b pc target f := by
+  obtain ⟨pc, edge, arm⟩ := (dispatch_iff.mp slot).2.2 target member
+  obtain ⟨node, atPC, call⟩ := arm.2.2
+  have step : ContextTyping.Execution (ContextTyping.Step p native) u
+      ⟨pc, u.state, u.stack⟩ := .cons (.branch found branch edge) (.nil _)
+  obtain ⟨f, fn, allowed, _⟩ :=
+    calls_resolve checked safe (execution_located checked safe here run) step atPC call
+  exact ⟨pc, edge, arm, f, fn, allowed⟩
+
 /-- Reaching the dispatch suffices to check any resident alternative,
 even one not taken in a particular run. Its exact target is admitted
 and the original count interval meets every forwarded demand. -/
@@ -228,12 +245,50 @@ theorem reached_method {m u : Machine}
       ∃ f final, p.functions[target]? = some f ∧ Target p b pc target f ∧
         demand last = some final ∧ s.lo ≤ s.hi ∧
         ∀ len, s.lo ≤ len → len ≤ s.hi → Meets s.buffer len final := by
-  obtain ⟨pc, edge, arm⟩ := (dispatch_iff.mp slot).2.2 target member
+  obtain ⟨pc, edge, arm, f, fn, allowed⟩ :=
+    reached_arm checked safe here run found branch slot member
   obtain ⟨node, atPC, call⟩ := arm.2.2
-  have step : ContextTyping.Execution (ContextTyping.Step p native) u
-      ⟨pc, u.state, u.stack⟩ := .cons (.branch found branch edge) (.nil _)
-  exact ⟨pc, edge, arm, reached_site checked safe (execution_located checked safe here run)
-    sites step atPC call arm.2.1 path⟩
+  obtain ⟨final, facts⟩ := site_meets sites atPC call arm.2.1 path
+  exact ⟨pc, edge, arm, f, final, fn, allowed, facts⟩
+
+/-- A dispatch that forwards the enclosing function's input must use
+that function's contract. Every method preserves the count identity
+and base. Subsequent relays see only the forwarded bytes and rights. -/
+theorem reached_relay {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (sites : checkCalls p demand args = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} (found : p.nodes[u.pc]? = some n) (branch : n.action = .branch arms)
+    {sizeId countId offset}
+    (slot : checkDispatch p b args (.relay sizeId countId offset) resume arms targets = true)
+    {target last} (member : target ∈ targets) (path : Relays p args target last) :
+    sizeId ≠ 0 ∧ countId = sizeId ∧ offset = 0 ∧
+    ∃ pc ∈ arms, Arm p b args (.relay sizeId countId offset) resume pc target ∧
+      ∃ f outer final,
+      p.functions[target]? = some f ∧ Target p b pc target f ∧
+      demand n.owner = some outer ∧ demand last = some final ∧
+      (final.write = true → outer.write = true) ∧
+      ∀ buf len, Meets buf len outer → Meets (forward buf len outer) len final := by
+  obtain ⟨pc, edge, arm, f, fn, allowed⟩ :=
+    reached_arm checked safe here run found branch slot member
+  obtain ⟨node, atPC, call⟩ := arm.2.2
+  obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+  have all := (Bool.and_eq_true_iff.mp (by simpa only [branch] using ok)).2
+  have cont := List.all_eq_true.mp all _ edge
+  have owner : node.owner = n.owner := by
+    simp [continues, atPC] at cont
+    exact cont.1
+  cases entry : demand node.owner with
+  | none =>
+    obtain ⟨_, _, required⟩ := checked_arg sites atPC call arm.2.1
+    simp [Argument.accepts, entry] at required
+  | some outer =>
+    obtain ⟨known, same, base, next, dst, permission, pass⟩ :=
+      relay_step sites atPC call arm.2.1 entry
+    obtain ⟨final, out, write, rest⟩ := relay_path sites path dst
+    exact ⟨known, same, base, pc, edge, arm, f, outer, final, fn, allowed, owner ▸ entry, out,
+      fun h => permission (write h), fun buf len h => rest _ len (pass buf len h)⟩
 
 structure Field where
   typeId : Nat
@@ -436,6 +491,17 @@ example :
     test 3 [] [] = false ∧ test 4 [1, 2] [1, 2] = false ∧
     checkDispatch methods {boundary with indirect := fun pc => pc == 1}
       (methodArgs 8) (counts 8) 3 [1, 2] [1, 2] = false := by decide
+
+/- All arms can agree on the same erroneous relay. The per-call
+checks still reject a different count or a writable second method. -/
+example :
+    let args := fun count pc =>
+      if pc == 1 || pc == 2 then some (Argument.relay 3 count 0) else none
+    let demands := fun write id => some {reader with write := id == 2 && write}
+    checkDispatch methods boundary (args 2) (.relay 3 2 0) 3 [1, 2] [1, 2] = true ∧
+    checkCalls methods (demands false) (args 2) = false ∧
+    checkCalls methods (demands true) (args 3) = false ∧
+    checkCalls methods (demands false) (args 3) = true := by decide
 
 private def field : Field := ⟨7, 4, 4⟩
 private def rows := [(1, field)]
