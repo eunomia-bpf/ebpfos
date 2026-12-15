@@ -1199,6 +1199,118 @@ theorem history (checked : check p = true) (balance : balanced p = true)
   have old : owns f.before w.1 = true := by simpa only [owns, same_tokens balance fn] using held
   simp [old] at absent
 
+variable {q : Program} {r back : Relocation}
+
+/-- The trace check compares actions, not their state annotations.
+Typing supplies the saved bit at the source and the restored bit at
+the destination, even if the trace ends immediately after a restore. -/
+private theorem move_advance (ok : r.checkAt p q m.pc = true)
+    (old : Typed p m) (new : Typed q (r.machine m))
+    (oldNext : Typed p u) (newNext : Typed q (r.machine u))
+    (step : ContextTyping.Step p native m u) (pending : Saves) :
+    advance q (r.pc m.pc) pending = advance p m.pc pending := by
+  obtain ⟨n, found, before⟩ := old.1
+  obtain ⟨t, atPC, _, same, _⟩ := Relocation.instruction ok found
+  obtain ⟨current, lookup, state⟩ := new.1
+  have eq : current = t := Option.some.inj (lookup.symm.trans atPC)
+  subst current
+  have source : t.before = n.before := state.symm.trans before
+  have next : ∀ op dest, n.action = .primitive op dest → u.pc = dest := by
+    intro op dest act
+    cases step with
+    | primitive hit action =>
+      have sameNode := Option.some.inj (found.symm.trans hit)
+      subst n
+      rw [action] at act
+      exact (Action.primitive.inj act).2
+    | branch hit action _ | call hit action _ _ | nativeCall hit action _ _ _ |
+      ret hit action _ =>
+      have sameNode := Option.some.inj (found.symm.trans hit)
+      subst n
+      rw [action] at act
+      contradiction
+  cases act : n.action with
+  | primitive op dest =>
+    obtain ⟨a, pa, sa⟩ := oldNext.1
+    obtain ⟨b, pb, sb⟩ := newNext.1
+    change q.nodes[r.pc u.pc]? = some b at pb
+    rw [next _ _ act] at pa pb
+    have successor : b.before = a.before := sb.symm.trans sa
+    cases op <;> simp [advance, found, atPC, same, act, Relocation.action, source, pa, pb, successor]
+  | _ => simp [advance, found, atPC, same, act, Relocation.action]
+
+/-- Renumbering a typed path preserves replay for every initial save
+stack. An unmatched restore still fails after translation. -/
+theorem relocated {pcs : List Nat} (checked : check p = true) (target : check q = true)
+    (effects : NativeSound native) (old : Typed p m) (new : Typed q (r.machine m))
+    (ok : r.checkTrace p q pcs = true) (path : Follows (ContextTyping.Step p native) m pcs u)
+    (pending : Saves) :
+    replay q (pcs.map r.pc) pending = replay p pcs pending := by
+  induction pcs generalizing m pending with
+  | nil => rfl
+  | cons pc rest ih =>
+    obtain ⟨rfl, next, step, tail⟩ := path
+    simp only [Relocation.checkTrace, List.all_cons, Bool.and_eq_true] at ok
+    have oldNext := checked_step checked effects old step
+    have newNext := checked_step target effects new (Relocation.move_step ok.2.1 step)
+    have restOK : r.checkTrace p q rest = true := Bool.and_eq_true_iff.mpr ⟨ok.1, ok.2.2⟩
+    rw [List.map_cons, replay, replay, move_advance ok.2.1 old new oldNext newNext step]
+    exact congrArg _ (funext (ih oldNext newNext restOK tail))
+
+private theorem replay_append (first last : List Nat) (pending : Saves) :
+    replay p (first ++ last) pending = (replay p first pending).bind (replay p last) := by
+  induction first generalizing pending with
+  | nil => rfl
+  | cons pc rest ih =>
+    cases update : advance p pc pending <;> simp [replay, update, ih]
+
+/-- The save stack at a pause can feed the replacement directly. The
+result of its continuation is exactly the local stack after rollback.
+Only the original snapshot needs a balance and external stack check
+for this region, since every replacement step maps back to it. -/
+theorem rollback_history {pcs more region : List Nat} {v : Machine}
+    (checked : check p = true) (target : check q = true) (balance : balanced p = true)
+    (opaqueOK : externalOK p = true) (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified)
+    (new : Typed q ⟨r.pc f.entry, f.before, []⟩)
+    (ok : r.checkRegion p q f.entry region = true)
+    (inv : region.all (r.inverseAt back p) = true)
+    (before : Follows (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ pcs u)
+    (after : Follows (ContextTyping.Step q native) (r.machine u) more v) :
+    ∃ carried pending,
+      replay p pcs [] = some carried ∧ replay q (pcs.map r.pc) [] = some carried ∧
+      u.state.saved = carried ++ f.before.saved ∧
+      replay q more carried = some pending ∧
+      replay p (pcs ++ more.map back.pc) [] = some pending ∧
+      v.state.saved = pending ++ f.before.saved ∧
+      (∀ n, p.nodes[back.pc v.pc]? = some n → v.stack = [] → n.action = .ret → pending = []) := by
+  have old := (local_start checked fn found owner body tier).1
+  have prefixOK := (Relocation.region_covers ok before).1
+  have moved := (Relocation.replay prefixOK before).1
+  have whole : Follows (ContextTyping.Step q native) ⟨r.pc f.entry, f.before, []⟩
+      (pcs.map r.pc ++ more) v := Relocation.append_path moved after
+  have all := (Relocation.region_covers (Relocation.reverse_region ok inv) whole).1
+  simp only [Relocation.checkTrace, List.all_append, Bool.and_eq_true] at all
+  have tailOK : back.checkTrace q p more = true := Bool.and_eq_true_iff.mpr ⟨all.1, all.2.2⟩
+  have paused := checked_execution checked effects old (follows_iff.mpr ⟨_, before⟩)
+  have translated := checked_execution target effects new (follows_iff.mpr ⟨_, moved⟩)
+  have restored : Typed p (back.machine (r.machine u)) := by
+    rw [Relocation.undo_pause ok inv before]
+    exact paused
+  obtain ⟨carried, first, start, _⟩ := history checked balance opaqueOK safe effects
+    fn found owner body tier before
+  have continuation := (Relocation.rollback_after ok inv before after).1
+  obtain ⟨pending, result, final, _, exit⟩ := history checked balance opaqueOK safe effects
+    fn found owner body tier (Relocation.append_path before continuation)
+  refine ⟨carried, pending, first, (relocated checked target effects old new prefixOK before
+    []).trans first, start, ?_, result, final, ?_⟩
+  · rw [replay_append, first] at result
+    exact (relocated target checked effects translated restored tailOK after carried).symm.trans result
+  · intro n lookup empty ret
+    exact exit n lookup (by simp [Relocation.machine, empty]) ret
+
 -- The outer save inherited at entry records interrupts enabled. A
 -- nested save must restore the disabled state even after an enable.
 private def inheritedSave : ContextTyping.State :=
@@ -1220,6 +1332,21 @@ example : check nestedSave = true ∧ balanced nestedSave = true ∧ externalOK 
     replay nestedSave [0, 1, 4, 5] [] = some [(2, false), (1, true)] ∧
     replay nestedSave [0, 1, 4, 5, 6, 7, 8, 2] [] = some [] ∧
     replay nestedSave [0, 1, 4, 5, 2] [] = none ∧ replay nestedSave [2] [] = none := by decide
+
+-- Action matching alone allows a different bit at the entry. Both
+-- programs check independently, but the initial states do not match.
+private def oneSave (off : Bool) : Program :=
+  let start := {inheritedSave with irqOff := off}
+  let saved := ContextTyping.execute start (.saveIRQ 1)
+  ⟨nestedSave.resources, [⟨start, start, 0, false, false⟩],
+   [⟨0, start, .primitive (.saveIRQ 1) 1⟩, ⟨0, saved, .primitive (.restoreIRQ 1) 2⟩,
+    ⟨0, start, .ret⟩]⟩
+
+example : check (oneSave false) = true ∧ check (oneSave true) = true ∧
+    Relocation.checkTrace ⟨id, id⟩ (oneSave false) (oneSave true) [0, 1] = true ∧
+    replay (oneSave false) [0] [] ≠ replay (oneSave true) [0] [] ∧
+    replay (oneSave false) [1] [(1, false)] = some [] ∧
+    replay (oneSave true) [1] [(1, false)] = none := by decide
 
 -- Matching token bits alone do not constrain the saved interrupt bit
 -- at the boundary of a native call.

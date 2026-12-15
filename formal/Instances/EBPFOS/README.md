@@ -892,6 +892,23 @@ starting at the original pause with the same sequence of changes for
 each resource token. Translating the restored endpoint again gives
 the exact endpoint reached in the replacement.
 
+`B2.IRQ.relocated` preserves interrupt save replay for any starting
+stack, including rejection of an unmatched restore. Action matching
+alone misses different saved bits. Both snapshots must pass context
+checking and accept the same starting state at the corresponding
+instructions. This also determines the interrupt bit at the successor
+of a restore, even when the trace stops there.
+
+With the inverse region check, `B2.IRQ.rollback_history` connects the
+two parts of an execution. A save in the original program can be
+consumed in the replacement. Starting the replacement continuation
+with the pending local saves gives exactly the stack obtained by
+replaying the entire path in the restored program. Its inherited
+suffix survives and an outer return there has no pending local saves.
+The original program supplies balance and external stack preservation
+for this argument. The replacement still needs its own admission
+checks before publication.
+
 The path witnesses possible execution without repeating native effects
 on the running system. Register values, stack bytes and pointers still
 need a separate transfer argument.

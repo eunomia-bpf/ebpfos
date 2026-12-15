@@ -196,7 +196,12 @@ path calls into a `trusted` callee (see issue #2).
    the replacement continues running. Immediate rollback recovers
    every saved callee and return address. After further execution,
    `rollback_after` gives a continuation from the original pause
-   with the same per-token changes. The restored snapshot must pass
+   with the same per-token changes.
+   For interrupt saves, `IRQ.rollback_history` carries the pending
+   stack into the replacement. Restoring a token there consumes the
+   same saved bit as replaying the continuation in the original
+   program. Both snapshots must accept the translated entry state.
+   The restored snapshot must pass
    its own admission checks. Moving live register values, pointers
    and stack bytes between native frames remains open.
    For a returning warning, the [site proof](../../formal/Instances/EBPFOS/SafeWarnings.lean)
