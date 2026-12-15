@@ -132,6 +132,53 @@ arithmetic source/JIT bridge for the kernel operation-table fixture is not
 claimed by the scalar LLVM/ELF certificate; normal verifier memory admission,
 native platform and cold lifetime contracts are stated separately.
 
+## Callback argument bounds
+
+[`SafeEntry.lean`](SafeEntry.lean) checks the object bounds of unsigned
+loads through a callback argument. The resident subsystem identifies the
+operations table, callback slot and argument. Its prototype and optional
+promotion select the enclosing type and the byte offset of the argument
+within it. Without a promotion, the argument starts at offset zero in
+its own type. `member_layout` requires a nonempty member that fits in
+full. `larger_view` proves that any access outside the prototype extent
+requires a larger type authorized at that entry.
+
+For example, a twelve-byte member at offset eight in a twenty-byte
+object permits a four-byte load at displacement −8. Displacement +12
+starts past the end. A different callback with the same prototype
+cannot reuse this promotion. `recover_base` proves that the member
+address does not wrap and subtracting the resident offset recovers
+the base. Nonzero member placement is a proof case only.
+
+The [TCP callback controls](../../../runtime/tests/entry_bounds.bpf.c)
+illustrate the distinction. The socket argument may use the enclosing
+TCP socket. The acknowledgement sample keeps its own extent. A load at
+displacement −4 from the last member can read the previous field, while
+the same displacement from the sample base falls outside the object.
+A component's `container_of` expression supplies no additional authority.
+
+`fits_iff` proves the signed endpoint checks equivalent to containment
+for every register offset in a nonempty interval. `access_bytes` bounds
+each byte of the final 64-bit effective address. `fetched_read` uses the
+decoded displacement and load width. `word_borrow` connects aligned
+four-byte reads to the existing field reader.
+
+For straight-line callbacks, `checkPath` checks the context slot selected
+by the first load, any sequence of signed immediate additions to the
+same register, and the source register of the field load. It rejects
+instruction fields that would truncate during encoding. Given the
+relocated instruction image, `path_read` derives the register value
+from the fetched instructions and proves every loaded byte readable.
+`Carries.unique` proves that the same context and instruction addresses
+determine a unique register and value.
+
+These results assume correct resident layouts, context words and entry
+binding. The subsystem must supply a live readable object and pass the
+address of the specified member. Other instruction sequences still
+need independent register provenance and bounds for `fetched_read`.
+Field permissions, relocation correctness and the rest of verifier
+admission are separate obligations.
+
 ## Rules and mechanisms
 
 The joined model in Core/Evolution.lean and Core/EvolutionRetention.lean uses

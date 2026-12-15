@@ -32,6 +32,7 @@ import Instances.EBPFOS.Progress
 import Instances.EBPFOS.ImplementationProgress
 import Instances.EBPFOS.Queued
 import Instances.EBPFOS.FieldReader
+import Instances.EBPFOS.SafeEntry
 import Instances.EBPFOS.FieldWriter
 import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.FieldRecords
