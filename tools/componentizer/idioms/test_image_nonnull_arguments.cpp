@@ -571,6 +571,35 @@ yes: %again=load ptr,ptr @cell
 done: ret void
 }
 )",{});
+  auto ordered = [&](StringRef comparison, bool truth, std::set<std::string> expected) {
+    std::string source = "define internal void @sink(ptr %a, ptr %b) {ret void}\n"
+        "define void @root(ptr %a, ptr %b) null_pointer_is_valid {\n"
+        "%ok = icmp " + comparison.str() + "\nbr i1 %ok, " +
+        (truth ? "label %call, label %done" : "label %done, label %call") +
+        "\ncall: call void @sink(ptr %a, ptr %b) br label %done\ndone: ret void\n}";
+    test(comparison,source,expected);
+  };
+  ordered("ugt ptr %a, %b",true,{"sink:0"});
+  ordered("ult ptr %a, %b",true,{"sink:1"});
+  ordered("uge ptr %a, %b",false,{"sink:1"});
+  ordered("ule ptr %a, %b",false,{"sink:0"});
+  ordered("ugt ptr %a, %b",false,{});
+  ordered("ule ptr %a, %b",true,{});
+  ordered("sgt ptr %a, %b",true,{});
+  ordered("ne ptr %a, %b",true,{});
+  ordered("ugt ptr %a, inttoptr (i64 -4096 to ptr)",true,{});
+  test("ordered comparison does not cover a reload",R"(
+    define internal void @sink(ptr %a) { ret void }
+    define void @root(ptr %slot, ptr %b) {
+      %a = load ptr, ptr %slot
+      %ok = icmp ugt ptr %a, %b
+      br i1 %ok, label %yes, label %done
+    yes:
+      %next = load ptr, ptr %slot
+      call void @sink(ptr %next)
+      br label %done
+    done: ret void
+    })",{});
   auto booleanGuard = [&](StringRef name, StringRef compare, StringRef combine,
                           StringRef edges, bool expected) {
     std::string source = "define internal void @sink(ptr %p) {ret void}\n"
