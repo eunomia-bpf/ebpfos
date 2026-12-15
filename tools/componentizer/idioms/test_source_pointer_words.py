@@ -118,19 +118,23 @@ void mixed(int choose, void *value) {
 
     def table(name):
         with (out/name).open() as data:
-            return list(csv.DictReader(data, delimiter='\\t'))
+            return list(csv.DictReader(data, delimiter='\t'))
 
+    effects = table('effects.tsv')
+    unknown = table('bounds.tsv.unknown.tsv')
+    pointers = table('pointers.tsv')
     for name in ('guarded', 'joined', 'unchecked', 'unrelated', 'mixed'):
         kind = ('guarded_return_layout_candidate' if name in ('guarded', 'joined')
                 else 'source_aggregate_layout_candidate')
-        row, = [r for r in table('effects.tsv') if r['function'] == name and
+        row, = [r for r in effects if r['function'] == name and
                 r['effect'].endswith('layout_candidate')]
         assert row['effect'] == kind and row['offset'] == '8' and row['bytes'] == '8', row
         assert row['phase_obligation'] == '1' and row['read_promotion'] == '0', row
         assert any(r['function'] == name and r['instruction'] == row['instruction'] and
                    r['reason'] == 'unbound_destination_or_extent'
-                   for r in table('bounds.tsv.unknown.tsv')), row
-        assert not any(r['function'] == name for r in table('pointers.tsv')), row
+                   for r in unknown), row
+        assert not any(r['function'] == name for r in pointers), row
+    print('GUARDED_RETURN_CONTROLS 5 errors=0 read_promotions=0')
 
 
 def constructor_controls(tool, out):
