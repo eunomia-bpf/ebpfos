@@ -55,6 +55,16 @@ def check_sites(vmlinux):
     return notes
 
 
+def stage_recorder(files, perf, slang):
+    """Resolve the recorder and the libraries shipped beside its terminal library."""
+    libdir = "lib/x86_64-linux-gnu"
+    recorder = {"perf": perf, f"{libdir}/libslang.so.2": slang}
+    for name, source in runtime_dependencies(recorder, [(slang.parent, libdir)]).items():
+        # Preserve the runtime already selected for the publication command.
+        files.setdefault(name, source)
+    files.update(recorder)
+
+
 def run(tree, component, perf, slang, out):
     if not __debug__:
         raise RuntimeError("Mount checks require assertions")
@@ -76,8 +86,7 @@ def run(tree, component, perf, slang, out):
     (out / "expected.notes").write_bytes(notes)
     files["expected.notes"] = out / "expected.notes"
     files.update({"reader/component.json": config, "reader/version.o": obj})
-    files.update(runtime_dependencies({"perf": perf}, ()))
-    files.update({"perf": perf, "lib/x86_64-linux-gnu/libslang.so.2": slang})
+    stage_recorder(files, perf, slang)
     disk = tree / "inputs/workloads/compilation/workload-data.ext4"
     before = disk.stat()
     args = ["-drive", "if=virtio,format=raw,snapshot=on,file=" + str(disk)]
