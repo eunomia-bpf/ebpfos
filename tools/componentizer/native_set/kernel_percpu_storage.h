@@ -55,10 +55,22 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
   }
 }
 
-inline bool cpuNullTest(llvm::Use &use) {
-  auto *cmp=llvm::dyn_cast<llvm::ICmpInst>(use.getUser());
-  return cmp && cmp->isEquality() &&
-      llvm::isa<llvm::ConstantPointerNull>(cmp->getOperand(1-use.getOperandNo()));
+inline llvm::ICmpInst *cpuNullTest(llvm::Use &use) {
+  using namespace llvm;
+  Use *operand=&use;
+  // A zero comparison can precede pointer canonicalization. Redirect the
+  // cast only when it preserves the whole address and has no other observer.
+  if(auto *word=dyn_cast<PtrToIntInst>(use.getUser())) {
+    auto &layout=word->getModule()->getDataLayout();
+    if(!word->hasOneUse() || layout.isNonIntegralPointerType(use->getType()) ||
+        !word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(use->getType())))
+      return nullptr;
+    operand=&*word->use_begin();
+  }
+  auto *cmp=dyn_cast<ICmpInst>(operand->getUser());
+  if(!cmp || !cmp->isEquality())return nullptr;
+  auto *other=dyn_cast<Constant>(cmp->getOperand(1-operand->getOperandNo()));
+  return other && other->isNullValue() ? cmp:nullptr;
 }
 
 // Adding a field displacement to an explicit null arm would change its
@@ -67,8 +79,7 @@ inline bool guardedCpuFieldUses(llvm::Instruction *join) {
   using namespace llvm;
   DominatorTree dom(*join->getFunction());
   for(Use &use:join->uses()) {
-    if(!cpuNullTest(use))continue;
-    auto *cmp=cast<ICmpInst>(use.getUser());
+    auto *cmp=cpuNullTest(use);if(!cmp)continue;
     for(User *user:cmp->users()) {
       auto *branch=dyn_cast<BranchInst>(user);
       if(!branch || !branch->isConditional() || branch->getCondition()!=cmp)continue;

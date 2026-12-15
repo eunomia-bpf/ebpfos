@@ -253,7 +253,7 @@ int main(int argc,char **argv) {
   // A full address word may carry the test. A truncated, observed or
   // nonzero comparison must keep the original field pointer.
   for(unsigned mode=0;mode<10;++mode) {
-    bool nullArm=mode>=4,observeNull=mode==5 || mode==8;
+    bool nullArm=mode>=4;
     auto *f=Function::Create(FunctionType::get(wide,{word,word},false),
         GlobalValue::ExternalLinkage,"choice",module);
     IRBuilder<> b(BasicBlock::Create(context,"entry",f));
@@ -267,20 +267,21 @@ int main(int argc,char **argv) {
         mode==2 ? counter:instance(f->getArg(1),mode==1 ?
         b.CreateGEP(b.getInt8Ty(),counter,b.getInt64(1)):counter);
     auto *choice=b.CreateSelect(b.CreateIsNull(f->getArg(0)),first,second);
-    // A second choice alone does not imply a null check.
-    auto *test=cast<ICmpInst>(nullArm ? b.CreateIsNull(choice) :
-        mode==3 ? b.CreateICmpNE(choice,counter):b.CreateIsNotNull(choice));
     Value *bits=nullptr;
+    ICmpInst *test;
     if(mode>=6) {
-      test->eraseFromParent();
       bits=b.CreatePtrToInt(choice,mode==7 ? word:wide);
       auto *constant=ConstantInt::get(bits->getType(),mode==9 ? 1:0);
       test=cast<ICmpInst>(b.CreateICmpEQ(constant,bits));
+    } else {
+      // A second choice alone does not imply a null check.
+      test=cast<ICmpInst>(nullArm ? b.CreateIsNull(choice) :
+          mode==3 ? b.CreateICmpNE(choice,counter):b.CreateIsNotNull(choice));
     }
     auto *yes=BasicBlock::Create(context,"yes",f),*no=BasicBlock::Create(context,"no",f);
     b.CreateCondBr(test,nullArm ? no:yes,nullArm ? yes:no);
     b.SetInsertPoint(no);
-    b.CreateRet(mode==8 ? bits:observeNull ? b.CreatePtrToInt(choice,wide):b.getInt64(0));
+    b.CreateRet(mode==8 ? bits:mode==5 ? b.CreatePtrToInt(choice,wide):b.getInt64(0));
     b.SetInsertPoint(yes);
     auto *used=mode==3 ? b.CreateSelect(b.CreateIsNull(f->getArg(1)),choice,counter):choice;
     auto *load=b.CreateLoad(b.getInt8Ty(),used);
