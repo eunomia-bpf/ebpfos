@@ -891,6 +891,18 @@ uses a registered target. In `registered.gz` both entries must report
 `verified`. The rollback ID must match the publication and the two system
 calls must return their original values again.
 
+For [shared field requests](../runtime/link/component_version.md#safe-publication),
+use the same command with a fresh output directory and select
+`runtime/tests/test_safety_policy_kvm.py::test_component_field_requests`.
+Three boots grant neither task field, only `pid`, or both `pid` and `tgid`.
+The same nested writer occurs at different depths in two entries.
+The second entry also has a writer that needs both fields.
+Inspect `$OUT/results/component-field-requests/` for the request tables,
+per-entry verifier logs and publication records. Only the complete table
+and the matching combination of table and object tag publish with both
+grants. The target sleeps throughout the check. This covers loading,
+PID selection and rollback without exercising the stores.
+
 ### Check the proof assumptions
 
 Run the same proof build as [formal CI](../.github/workflows/formal.yml)

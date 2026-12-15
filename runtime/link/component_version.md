@@ -51,8 +51,9 @@ the existing component-program flag and BTF target information. This adds nothin
 policy as `ComponentVersion(..., policy='safe')`. The default remains
 `livepatch`. Use a matching component library and kernel for safe publication.
 
-For shared field writes, pass the compiler's write table from the matching
-kernel build with `--safe --field-requests fields.tsv`, or call
+For shared field writes, use the [compiler's load table](../../tools/componentizer/idioms/field-write-table.md)
+from the matching kernel build. Pass the file produced by `--load-table`
+with `--safe --field-requests load.tsv`, or call
 `version.load(field_requests=path)` on a safe version. The tab-separated
 columns are `function`, `btf_id`, `offset` and `size`. Offsets and sizes
 are in bytes. Use the source name of the function that performs the store.
@@ -62,7 +63,10 @@ caller does not request writes for its callees.
 
 The running kernel still requires an eligible pointer and a matching boot
 grant for every shared field write. A request cannot enlarge the object
-or authorize a field on its own. Existing object field tags still apply.
+or authorize a field on its own. A function can combine requests from its
+own object tags and table rows. If two functions write the same field,
+each needs its own request. When several entries reach the same writer,
+one source row follows that writer into each entry.
 
 Before loading any entry, the library reports trusted entries separately and
 inspects relocated calls and callback references in each remaining BPF entry,
