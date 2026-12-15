@@ -219,7 +219,7 @@ try:
     original = sample('original')
     assert original['inside'] >= 0 and original['outside'] >= 0
     # Reopen the link from a different working directory than the publisher.
-    publication = command('publish', str(Path('syscall.component').resolve()), '--scope', 'cgroup',
+    publication = command('publish', *sys.argv[1:], str(Path('syscall.component').resolve()), '--scope', 'cgroup',
                           '--cgroup', 'cgroup/ebpfos_cli', '--pins', 'bpf/ebpfos', cwd='/sys/fs')
     publications = 1
     listing = command('list')
@@ -438,14 +438,49 @@ def test_installed_cli_cgroup(request):
     settings = json.loads((work/'prepared.json').read_text())
     output = request.config.getoption('--guest-results')
     assert output is not None
-    output.mkdir(parents=True,exist_ok=True)
-    environment = dict(os.environ,PYTHONPATH=settings['install'])
-    with (output/'console.log').open('w') as log:
-        result = subprocess.run([settings['console'],'--bundle',settings['sdk'],'vm','--image','aot',
-            '--out',output,'--idle-timeout','180','--command','python3 run.py'],
-            cwd=settings['case'],env=environment,stdout=log,stderr=subprocess.STDOUT)
-    assert result.returncode == 0, (output/'console.log').read_text()[-4000:]
+    overrides = vm_overrides(request)
+    runs = [(output, 'livepatch', 'python3 run.py')]
+    if '--kernel-image' in overrides and '--library' in overrides:
+        # Run both profiles with the installed command and its matching library.
+        overrides.append('--current-cli')
+        runs.append((output/'safe', 'safe', 'python3 run.py --safe'))
+    environment = dict(os.environ, PYTHONPATH=settings['install'])
+    for out, policy, command in runs:
+        out.mkdir(parents=True, exist_ok=True)
+        with (out/'console.log').open('w') as log:
+            result = subprocess.run([settings['console'], '--bundle', settings['sdk'], 'vm',
+                *overrides, '--out', out, '--idle-timeout', '180', '--command', command],
+                cwd=settings['case'], env=environment, stdout=log, stderr=subprocess.STDOUT)
+        assert result.returncode == 0, (out/'console.log').read_text()[-4000:]
+        check_installed_cgroup(out, request.config.getoption('--kernel-image'), policy)
+
+
+def check_installed_cgroup(output, image, policy):
+    """Correlate the installed command's receipts with the worker's samples."""
     data = json.loads(gzip.decompress((output/'vm/scopes.json.gz').read_bytes()))
     assert data['cpus'] == 4 and data['publications'] == data['rollbacks'] == 1
-    assert len(data['observations']) == 3 and data['observations'][1]['inside'] == 63001
-    (output/'readback.json').write_text(json.dumps(dict(data,kvm_guests=1,image='aot',observed_calls=6))+'\n')
+    original, active, restored = data['observations']
+    assert [row['phase'] for row in data['observations']] == ['original', 'published', 'rollback']
+    assert active['inside'] == 63001 and restored['inside'] == original['inside'] != 63001
+    assert original['outside'] == active['outside'] == restored['outside']
+
+    lines = gzip.decompress((output/'vm/commands.jsonl.gz').read_bytes()).splitlines()
+    rows = [json.loads(line) for line in lines]
+    assert [row['argv'][0] for row in rows] == ['list', 'publish', 'list', 'rollback', 'list']
+    assert all(row['rc'] == 0 for row in rows)
+    before, receipt, listing, rollback, after = [json.loads(row['stdout']) for row in rows]
+    assert before == after == []
+    link, = listing
+    assert link['id'] == receipt['id'] == rollback['rolled_back']
+    assert link['pin'] == receipt['pin'] == '/sys/fs/bpf/ebpfos/' + receipt['id']
+    assert link['scope'] == receipt['scope'] == 'cgroup'
+    assert link['cgroup'] == receipt['cgroup'] == '/sys/fs/cgroup/ebpfos_cli'
+    if image:
+        argv = json.loads(gzip.decompress((output/'vm-command.json.gz').read_bytes()))['argv']
+        assert Path(argv[argv.index('-kernel') + 1]).samefile(image)
+        assert link['policy'] == receipt['policy'] == policy
+        assert link['entry_tiers'] == receipt['entry_tiers'] == {'__x64_sys_getpgid': 'verified'}
+        assert receipt['rollback'] == {'publication': receipt['id']}
+    readback = dict(data, kvm_guests=1, image=str(image.resolve()) if image else 'aot',
+                    observed_calls=6)
+    (output/'readback.json').write_text(json.dumps(readback) + '\n')
