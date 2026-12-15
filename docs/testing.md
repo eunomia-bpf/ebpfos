@@ -38,6 +38,13 @@ of command arguments, in that precedence order. For example:
 }
 ```
 
+The guest check `runtime/tests/test_address_predicates_kvm.py::test_address_predicates`
+needs only the kernel image and guest results directory. It checks two independent
+map lookups under `safe` for all four hit and miss combinations. The objects test
+whether either address is nonzero, both are zero, or one nonzero test uses a
+pointer directly. Inspect `address-predicates/run/load.csv.gz` for admission and
+`run-0.csv.gz` through `run-2.csv.gz` in the same directory for return values.
+
 For `runtime/tests/test_cli_kvm.py::test_saved_selection_hello`, supply
 `--bundle` and `--component` in the case configuration. The test rebuilds
 from the saved component row using the bundle's BTF. To run it against a

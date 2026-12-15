@@ -111,10 +111,15 @@ inline unsigned lowerPointerPredicates(llvm::Module &module) {
       value=extend->getOperand(0);
     }
     auto *compare=dyn_cast<ICmpInst>(value);
-    return compare && compare->isEquality() &&
-        compare->getOperand(0)->getType()->isPointerTy() &&
-        (isa<ConstantPointerNull>(compare->getOperand(0)) ||
-         isa<ConstantPointerNull>(compare->getOperand(1))) ? compare : nullptr;
+    if (!compare || !compare->isEquality())return nullptr;
+    for (Value *operand:compare->operands()) {
+      if (isa<ConstantPointerNull>(operand))return compare;
+      // The address may still be a full-width integer here. Require every
+      // use of that conversion, including this comparison, to test zero.
+      if (auto *word=dyn_cast<PtrToIntInst>(operand);word && addressWordNullTest(word))
+        return compare;
+    }
+    return nullptr;
   };
   unsigned count=0;
   for (Function &function:module) {
