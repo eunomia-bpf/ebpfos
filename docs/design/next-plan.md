@@ -49,6 +49,12 @@ with the kernel verifier serving as the sole safety trust anchor:
    Treat compiler-inferred argument and buffer-length contracts as untrusted
    hints: verify preconditions at every call site (direct calls and typed
    indirect operations tables) before allowing callees to rely on them.
+   The [method contract proof](../../formal/Instances/EBPFOS/SafeFields.lean)
+   checks each branch against the resident slot's complete target list.
+   A replacement preserves all callers of the old slot if and only if
+   the new list is nonempty and every method accepts the old length
+   interval without requiring additional write permission. This assumes
+   unchanged caller contracts and accurate target resolution.
    The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
    bounds a forwarded read by the extent promised at each call. A stack
    result must still point into a live outer frame at the declared signed
@@ -62,6 +68,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    arbitrary shared fields under `safe`.
    The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
    field grants and buffer requirements across forwarding calls.
+   For certified word stores, it resolves the operator's field names
+   against the resident layout and identifies the final callee's request
+   for every store overlapping the observed object. With consistent
+   aliases, an aligned word without a grant receives no stores, even
+   if a writer would restore the original value.
 5. **B2 lock, RCU, and refcount pairing plus loop/downcast boundaries.**
    Extend `safe`-mode pairing beyond basic locks to cover RCU read-side
    sections, inherited-lock non-release, and reference counts. Constrain
