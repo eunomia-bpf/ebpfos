@@ -203,9 +203,13 @@ def main():
     if args.paired_summary:
         if not args.replay or len(args.replay) < 2 or len(args.baseline or []) != len(args.replay):
             parser.error('--paired-summary requires at least two matching --baseline and --replay pairs')
-        paths = args.baseline + args.replay
-        if len({path.resolve() for path in paths}) != len(paths):
-            parser.error('--paired-summary requires distinct run directories')
+        seen = set()
+        for path in args.baseline + args.replay:
+            sample = (path/'latency/times.csv.gz').stat()
+            key = sample.st_dev, sample.st_ino
+            if key in seen:
+                parser.error(f'--paired-summary requires distinct timing files, reused in {path}')
+            seen.add(key)
     if args.replay and args.baseline:
         counts = len(args.replay), len(args.baseline)
         if min(counts) > 1 and counts[0] != counts[1]:

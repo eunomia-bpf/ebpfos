@@ -891,9 +891,10 @@ must match. Without a baseline, each `--replay` gets a separate report.
 Add `--paired-summary` to the repeated replay above to append the median,
 minimum and maximum percentage change for each metric. Each pair contributes
 one change computed from its two boot medians. For example, changes of +20%
-and −20% give a median change of 0%. Supply at least two pairs and use each
-run directory once. Guest settings must match across the full set. Within
-each side, the recorded source revisions and kernel version must also agree.
+and −20% give a median change of 0%. Supply at least two pairs. Use each
+boot once, even if multiple directories link to its timing file. Guest
+settings must match across the full set. Within each side, the recorded
+source revisions and kernel version must also agree.
 The individual tables remain available to inspect outliers.
 
 To reproduce the table after replacing the image, keep both run directories
