@@ -2328,13 +2328,18 @@ int main(int argc,char **argv) {
         if (!binding.root && binding.reason=="unknown_pointer" &&
             isa<SelectInst,PHINode>(getUnderlyingObject(destination))) {
           auto choices=loadingBindingsImpl(destination,function,signature,image,true,path);
-          if (!choices.empty() && llvm::all_of(choices,[&](const Binding &other) {
-                const auto &first=choices.front();
-                return other.root==first.root && other.loadRoot()==first.loadRoot() &&
-                       other.offset==first.offset && other.origin==first.origin &&
-                       other.argument==first.argument;
-              }))
-            binding=choices.front();
+          if (!choices.empty()) {
+            const auto &first=choices.front();
+            // A shared layout alone cannot identify a returned allocation,
+            // indirect pointer or global. Keep those joins unresolved.
+            if ((first.origin=="argument" || first.origin=="percpu_object") &&
+                llvm::all_of(choices,[&](const Binding &other) {
+                  return other.root==first.root && other.loadRoot()==first.loadRoot() &&
+                         other.offset==first.offset && other.origin==first.origin &&
+                         other.argument==first.argument;
+                }))
+              binding=first;
+          }
         }
         root=binding.root;origin=binding.origin;argument=binding.argument;
         offset=binding.offset;detail=binding.reason;
