@@ -572,6 +572,7 @@ END
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
 $b sleep 300 &
 target=$!
+echo "$target" > /output/target
 for writer in caller partial shared both tagged tagged_peer tagged_partial; do
     prefix=/output/$writer
     case "$writer" in tagged*) root=/tagged ;; *) root=/plain ;; esac
@@ -609,7 +610,11 @@ kill "$target"
                 assert result['entry_tiers'] == dict.fromkeys(entries, 'verified')
                 active, = json.loads(read(writer+'.active'))
                 assert active['id'] == json.loads(read(writer+'.rollback'))['rolled_back'] == result['id']
-                assert active['kernel']['count'] == 2 and not active['kernel']['detached']
+                assert active['pid'] == result['pid'] == int(read('target'))
+                assert active['entry_tiers'] == result['entry_tiers']
+                rule = active['kernel']
+                assert rule['type'] == 'kernel_rule' and rule['versions'] == 1
+                assert rule['program_id'] > 0 and not rule['detached']
             else:
                 assert int(read(writer+'.rc')) == 1
                 if phase == 'default' or writer in ('caller', 'tagged_peer'):
