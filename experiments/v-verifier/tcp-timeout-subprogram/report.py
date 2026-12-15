@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Replay one guest's publications, recovery windows and execution samples."""
+import argparse
 import csv
 import gzip
 import json
@@ -8,11 +9,12 @@ import re
 import sys
 
 
+def stamp(line):
+    return float(re.search(r'(\d+\.\d+):', line)[1])
+
+
 def direct_expiry(trace, first, second, samples, worker):
     """Match the second retransmission and every sample to one timer callback."""
-    def stamp(line):
-        return float(re.search(r'(\d+\.\d+):', line)[1])
-
     before, after = trace.split(second)
     start = next(line for line in reversed(before.splitlines())
                  if '[001]' in line and 'timer_expire_entry:' in line)
@@ -57,7 +59,60 @@ def direct_expiry(trace, first, second, samples, worker):
     return task, len(native)
 
 
-def replay(directory):
+def callbacks(read, mode, worker, timer, trace, loss, second, recovery, samples):
+    """Count only rate and state hits on the retransmission stack during loss."""
+    def probe(name, offset):
+        row, = [r.split() for r in read('live.info').splitlines() if r.split()[1] == name]
+        assert offset < int(row[3])
+        return int(row[2], 16) + offset
+
+    caller = int(timer[2], 16)
+    sites = {'state': probe('cubictcp_state', 119), 'rate': probe('tcp_rate_skb_se', 343),
+             'local': int(timer[7], 16) + 29}
+    if mode.startswith('a'):
+        sites['init'] = probe('cubictcp_init', 12)
+    else:
+        sites['entry'] = caller + 35
+    assert len(set(sites.values())) == 4
+    assert sorted(int(v, 16) for v in read('live-' + mode + '.sites').split()) == sorted(sites.values())
+    send, first, _ = [stamp(line) for line in trace.splitlines() if 'tracing_mark_write: stage ' in line]
+    hits = []
+    entries = 0
+    for block in samples.split('\n\n') if samples else []:
+        header, *frames = block.splitlines()
+        assert re.search(rf'^work\s+{worker} \[001\]', header)
+        ip = int(re.search(r'mem:0x([a-f0-9]+):x:', header)[1], 16)
+        assert int(frames[0].split()[0], 16) == ip
+        name, = [k for k, v in sites.items() if v == ip]
+        when = stamp(header)
+        if name == 'init':
+            assert send <= when <= first and 'tcp_init_congestion_control+' in block
+        else:
+            if name == 'rate' and 'tcp_retransmit_timer+' not in block:
+                continue
+            assert 'tcp_retransmit_timer+' in block and 'tcp_release_cb+' in block
+            if name == 'entry':
+                entries += 1
+                continue
+            if name == 'local':
+                assert int(frames[1].split()[0], 16) == caller + 151
+                assert stamp(second) <= when <= stamp(recovery)
+            else:
+                assert stamp(loss) <= when <= stamp(second)
+                if name == 'state':
+                    assert 'tcp_set_ca_state+' in block and 'tcp_enter_loss+' in block
+                else:
+                    assert '__tcp_retransmit_skb+' in block
+        hits.append((when, name))
+    assert hits == sorted(hits, key=lambda hit: hit[0])
+    order = ['init', 'state', 'rate', 'local']
+    observed = [name for _, name in hits]
+    assert observed == [name for name in order if name in observed]
+    return [int(name in observed) if name in sites else '' for name in order] + [
+        entries if 'entry' in sites else '']
+
+
+def replay(directory, callback_report=False):
     def read(name):
         return gzip.open(directory / (name + '.gz'), 'rt').read().strip()
 
@@ -73,6 +128,8 @@ def replay(directory):
     assert read('launch.rc') == '0' and not read('worker.err')
     direct = (directory / 'direct.gz').exists()
     probed = (directory / 'native_probe.gz').exists()
+    if callback_report:
+        assert not direct and '[mono]' in read('clock').split()
     if probed:
         assert direct and read('native_probe') == 'p:timeout/native_body retransmits_timed_out+7'
     scope = read('direct') if direct else 'cgroup'
@@ -136,11 +193,14 @@ def replay(directory):
                  if f' sport={port} ' in line and 'cong_state=4' in line]
         assert trace.index('stage first ') < trace.index(first) < trace.index('stage second ')
         assert trace.index('stage second ') < trace.index(loss) < trace.index(second)
-        assert any(f' sport={port} ' in line and 'cong_state=0' in line
-                   for line in trace.split(second)[1].splitlines())
+        recovery = next(line for line in trace.split(second)[1].splitlines()
+                        if f' sport={port} ' in line and 'cong_state=0' in line)
         assert not read(label + '.decode') and not read(label + '.err')
         samples = read(label + '.samples')
         if phase == 'live' and not mode.startswith('c'):
+            if callback_report:
+                yield (mode, port, *callbacks(read, mode, worker, timer, trace, loss,
+                                             second, recovery, samples))
             continue
         native, = [int(r.split()[0], 16) for r in read(phase + '.syms').splitlines()
                    if r.split()[2] == 'retransmits_timed_out']
@@ -193,17 +253,26 @@ def replay(directory):
             row += (scope, task)
             if probed:
                 row += (native_count,)
-        yield row
+        if not callback_report:
+            yield row
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('job', type=int)
+    parser.add_argument('out', type=Path)
+    parser.add_argument('--callbacks', action='store_true', help='report ordered recovery callbacks')
+    args = parser.parse_args()
     writer = csv.writer(sys.stdout, lineterminator='\n')
-    directory = Path(sys.argv[2]) / 'guest'
+    directory = args.out / 'guest'
     header = ['job', 'phase', 'case', 'port', 'context', 'path', 'native', 'call', 'local', 'return']
     if (directory / 'direct.gz').exists():
         header += ['scope', 'interrupted']
     if (directory / 'native_probe.gz').exists():
         header.append('native_trace')
+    if args.callbacks:
+        header = ['job', 'case', 'port', 'init', 'loss_state', 'rate', 'local', 'timeout_entry_hits']
+    rows = list(replay(directory, args.callbacks))
     writer.writerow(header)
-    for row in replay(directory):
-        writer.writerow([int(sys.argv[1]), *row])
+    for row in rows:
+        writer.writerow([args.job, *row])

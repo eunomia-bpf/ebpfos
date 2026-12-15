@@ -21,6 +21,8 @@ done
 echo 1 > /trace/events/timer/timer_expire_exit/enable
 echo "stacktrace if function == 0x$write_timer" > /trace/events/timer/timer_start/trigger
 echo stacktrace > /trace/events/tcp/tcp_retransmit_skb/trigger
+echo mono > /trace/trace_clock
+$b cat /trace/trace_clock > /output/clock
 echo 1 > /trace/tracing_on
 ebpfos() { /usr/bin/python3.12 -c "from runtime.cli import main; raise SystemExit(main())" "$@"; }
 /work > /output/worker.log 2>/output/worker.err &
@@ -31,7 +33,6 @@ scope=cgroup
 if test -f /direct; then
  read -r scope < /direct
  echo "$scope" > /output/direct
- echo mono > /trace/trace_clock
  echo 'p:timeout/native_body retransmits_timed_out+7' > /trace/kprobe_events
  echo stacktrace > /trace/events/timeout/native_body/trigger
  echo 1 > /trace/events/timeout/native_body/enable
@@ -100,8 +101,7 @@ for phase in before live partial after; do
    set -- -e "mem:0x$rn:x" -e "mem:0x$cn:x" -e "mem:0x$rj:x"  -e "mem:0x$cj:x"
   fi
   echo "$rn $cn $rj $cj" > "/output/$phase-$task.sites"
-  if test -f /direct; then set -- -k mono "$@"; fi
-  set -- "$@" -- $b timeout 16 $b sh /exercise "$task"
+  set -- -k mono "$@" -- $b timeout 16 $b sh /exercise "$task"
   f=/output/$phase-$task
   echo > /trace/trace
   /perf record -q -a -c 1 -g -o "$f.data" "$@" > "$f.out" 2> "$f.err"
