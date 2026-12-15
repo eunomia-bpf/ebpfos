@@ -725,6 +725,207 @@ theorem return_releases (checked : check p = true) (balance : balanced p = true)
         cases op <;> simp [tokenChange, lookup, act] at change ⊢ <;> simp [change]
       | _ => simp [tokenChange, lookup, act] at change
 
+namespace Locks
+
+/-- The resident resolver maps aliases to one lock identity. Independent
+site facts record that identity, the lock kind and acquisition (true)
+or release (false). Other instructions have no lock event. -/
+abbrev Event := Nat × ResourceKind × Bool
+
+def exclusive : ResourceKind → Bool
+  | .spin | .spinIRQ | .mutex => true
+  | _ => false
+
+private def key (resolve : String → Option Nat) (r : Resource) : Option Nat :=
+  if exclusive r.kind then resolve r.object else none
+
+/-- Require a unique slot for each exclusive lock, even across kinds.
+Reader and reference slots can repeat an object. -/
+def checkKeys (p : Program) (resolve : String → Option Nat) : Bool :=
+  p.resources.zipIdx.all fun (r, i) =>
+    !exclusive r.kind || (resolve r.object).any fun k =>
+      decide (p.resources.findIdx (fun s => key resolve s == some k) = i)
+
+private def event (p : Program) (resolve : String → Option Nat) (token : Nat) (take : Bool) :
+    Option Event := do
+  let r ← p.resources[token]?
+  let k ← key resolve r
+  return (k, r.kind, take)
+
+private def project (p : Program) (resolve : String → Option Nat) (n : Node) : Option Event :=
+  match n.action with
+  | .primitive (.acquire t) _ | .primitive (.getRef t _) _ => event p resolve t true
+  | .primitive (.release t) _ => event p resolve t false
+  | _ => none
+
+/-- Compare the entire instruction list, including silent sites. This
+also rejects missing or extra observations. Context typing separately
+checks which operations are permitted for each resource kind. -/
+def checkSites (p : Program) (resolve : String → Option Nat) (sites : List (Option Event)) : Bool :=
+  checkKeys p resolve && decide (p.nodes.map (project p resolve) = sites)
+
+def change (sites : List (Option Event)) (k pc : Nat) : Option Bool :=
+  match sites[pc]?.getD none with
+  | some (id, _, bit) => if id = k then some bit else none
+  | none => none
+
+variable {resolve : String → Option Nat} {sites : List (Option Event)}
+  {object : String} {kind : ResourceKind} {token k : Nat}
+
+private theorem canonical (checked : checkKeys p resolve = true)
+    (resource : p.resources[token]? = some ⟨object, kind⟩) (lock : exclusive kind = true) :
+    ∃ id, resolve object = some id ∧
+      p.resources.findIdx (fun s => key resolve s == some id) = token := by
+  have member : (⟨object, kind⟩, token) ∈ p.resources.zipIdx :=
+    List.mem_zipIdx_iff_getElem?.mpr resource
+  have ok := List.all_eq_true.mp checked _ member
+  cases h : resolve object with
+  | none => simp [lock, h] at ok
+  | some id => exact ⟨id, rfl, by simpa [lock, h] using ok⟩
+
+theorem unique (checked : checkKeys p resolve = true)
+    (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (lock : exclusive kind = true) (bound : resolve object = some k)
+    {other name mode} (second : p.resources[other]? = some ⟨name, mode⟩)
+    (also : exclusive mode = true) (alias : resolve name = some k) : other = token := by
+  obtain ⟨_, h, first⟩ := canonical checked resource lock
+  obtain ⟨_, g, next⟩ := canonical checked second also
+  rw [bound] at h
+  rw [alias] at g
+  cases h
+  cases g
+  exact next.symm.trans first
+
+private theorem event_at (checked : checkKeys p resolve = true)
+    (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (lock : exclusive kind = true) (bound : resolve object = some k)
+    (i : Nat) (take : Bool) :
+    (match event p resolve i take with
+      | some (id, _, bit) => if id = k then some bit else none
+      | none => none) = if i = token then some take else none := by
+  by_cases eq : i = token
+  · subst i
+    simp [event, resource, key, lock, bound]
+  cases found : p.resources[i]? with
+  | none => simp [event, found, eq]
+  | some r =>
+    cases r with
+    | mk name mode =>
+      cases isLock : exclusive mode with
+      | false => simp [event, found, key, isLock, eq]
+      | true =>
+        cases h : resolve name with
+        | none => simp [event, found, key, isLock, h, eq]
+        | some id =>
+          have different : id ≠ k := by
+            intro same
+            subst id
+            exact eq (unique checked resource lock bound found isLock h)
+          simp [event, found, key, isLock, h, different, eq]
+
+/-- Projecting the independently resolved events by lock identity gives
+the same history as tracking the token, including repeated visits. -/
+theorem change_eq (ok : checkSites p resolve sites = true)
+    (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (lock : exclusive kind = true) (bound : resolve object = some k) :
+    change sites k = tokenChange p token := by
+  obtain ⟨checked, agree⟩ := Bool.and_eq_true_iff.mp ok
+  rw [← of_decide_eq_true agree]
+  funext pc
+  cases found : p.nodes[pc]? with
+  | none => simp [change, tokenChange, found]
+  | some n =>
+    cases act : n.action with
+    | primitive op next =>
+      cases op <;> simp [change, tokenChange, found, project, act] <;>
+        exact event_at checked resource lock bound _ _
+    | _ => simp [change, tokenChange, found, project, act]
+
+private theorem event_key {i : Nat} {take bit : Bool}
+    (hit : event p resolve i take = some (k, kind, bit)) :
+    ∃ name, p.resources[i]? = some ⟨name, kind⟩ ∧ exclusive kind = true ∧
+      resolve name = some k := by
+  cases found : p.resources[i]? with
+  | none => simp [event, found] at hit
+  | some r =>
+    obtain ⟨name, mode⟩ := r
+    cases lock : exclusive mode with
+    | false => simp [event, found, key, lock] at hit
+    | true =>
+      cases bound : resolve name with
+      | none => simp [event, found, key, lock, bound] at hit
+      | some id =>
+        simp [event, found, key, lock, bound] at hit
+        obtain ⟨rfl, rfl, _⟩ := hit
+        exact ⟨name, rfl, lock, bound⟩
+
+/-- Every reported operation has a token. The identity determines it
+uniquely even if a different name or lock kind is proposed. -/
+theorem site_binding (ok : checkSites p resolve sites = true)
+    {pc : Nat} {take : Bool} (hit : sites[pc]? = some (some (k, kind, take))) :
+    ∃ (token : Nat) (name : String), p.resources[token]? = some ⟨name, kind⟩ ∧ exclusive kind = true ∧
+      resolve name = some k ∧ tokenChange p token pc = some take ∧
+      ∀ j other mode, p.resources[j]? = some ⟨other, mode⟩ → exclusive mode = true →
+        resolve other = some k → j = token := by
+  have origin : ∃ (i : Nat) (name : String), p.resources[i]? = some ⟨name, kind⟩ ∧ exclusive kind = true ∧
+      resolve name = some k := by
+    rw [← of_decide_eq_true (Bool.and_eq_true_iff.mp ok).2, List.getElem?_map] at hit
+    cases found : p.nodes[pc]? with
+    | none => simp [found] at hit
+    | some n =>
+      have op : project p resolve n = some (k, kind, take) := by simpa [found] using hit
+      cases act : n.action with
+      | primitive prim next =>
+        cases prim <;> simp only [project, act, reduceCtorEq] at op <;>
+          exact ⟨_, event_key op⟩
+      | _ => simp [project, act] at op
+  obtain ⟨i, name, resource, lock, bound⟩ := origin
+  refine ⟨i, name, resource, lock, bound, ?_, fun _ _ _ => ?_⟩
+  · rw [← change_eq ok resource lock bound]
+    simp [change, hit]
+  · exact unique (Bool.and_eq_true_iff.mp ok).1 resource lock bound
+
+private theorem ordinary (lock : exclusive kind = true) : kind ≠ .irqSave := by
+  intro eq
+  subst kind
+  contradiction
+
+/-- For every exclusive token the checked table supplies an identity.
+Changes at all sites for that identity alternate, with exactly one
+open acquisition at the end if the lock is still held. -/
+theorem pairs (ok : checkSites p resolve sites = true)
+    (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    (resource : p.resources[token]? = some ⟨object, kind⟩) (lock : exclusive kind = true)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u) :
+    ∃ id count, resolve object = some id ∧
+      (if owns m.state token then [true] else []) ++ pcs.filterMap (change sites id) =
+        (List.replicate count [true, false]).flatten ++
+          (if owns u.state token then [true] else []) := by
+  obtain ⟨id, bound, _⟩ := canonical (Bool.and_eq_true_iff.mp ok).1 resource lock
+  obtain ⟨count, paired⟩ := token_pairs checked balance effects typed resource (ordinary lock) path
+  exact ⟨id, count, bound, by rwa [change_eq ok resource lock bound]⟩
+
+/-- No resolved acquisition or release through any alias of an
+inherited lock occurs in a finite prefix, even across local calls. -/
+theorem inherited (ok : checkSites p resolve sites = true)
+    (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified)
+    (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (lock : exclusive kind = true) (held : owns f.before token = true)
+    {pcs} (path : Follows (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ pcs u) :
+    ∃ key, resolve object = some key ∧ pcs.filterMap (change sites key) = [] := by
+  obtain ⟨key, bound, _⟩ := canonical (Bool.and_eq_true_iff.mp ok).1 resource lock
+  refine ⟨key, bound, ?_⟩
+  rw [change_eq ok resource lock bound]
+  exact inherited_history checked balance safe effects fn found owner body tier resource
+    (ordinary lock) held path
+
+end Locks
+
 /- Both paths hold exactly one mutex at the last unlock. Only the
 identity of the unlock argument changes. -/
 private def switchLock (last : Nat) : Program :=
@@ -759,6 +960,22 @@ example : check (aliases 1 2) = true ∧ check (aliases 2 1) = true ∧
     check (aliases 1 1) = false ∧ check (aliases 2 2) = false ∧
     lastChange (aliases 1 2) 2 [0, 1, 2] = some (1, true) ∧
     lastChange (aliases 2 1) 1 [0, 1, 2] = some (0, true) := by decide
+
+-- The token check accepts both mutex slots. The resident mapping
+-- can still reveal that the two names identify the same lock.
+private def mutexSites : List (Option Locks.Event) :=
+  [some (7, .mutex, true), some (7, .mutex, false),
+   some (8, .mutex, true), some (8, .mutex, false), none]
+
+example :
+    let resolve := fun name => some (if name = "a" then 7 else 8)
+    Locks.checkSites (switchLock 1) resolve mutexSites = true ∧
+    Locks.checkSites (switchLock 1) resolve
+      (mutexSites.set 3 (some (7, .mutex, false))) = false ∧
+    Locks.checkKeys (switchLock 1) (fun _ => some 7) = false ∧
+    Locks.checkKeys {switchLock 1 with resources := [⟨"a", .spin⟩, ⟨"b", .spinIRQ⟩]}
+      (fun _ => some 7) = false ∧
+    Locks.checkSites (aliases 1 2) (fun _ => none) (List.replicate 5 none) = true := by decide
 
 /- Reusing the first slot makes the second retain its only live origin. -/
 private def reused : Program :=

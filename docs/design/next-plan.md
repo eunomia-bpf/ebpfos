@@ -77,6 +77,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    local entry, `inherited_history` excludes both acquisition and release
    of that token throughout every finite prefix, including nested calls.
    This assumes consistent token identities across aliases.
+   For mutexes and spin locks, the frame proof checks that distinct
+   tokens name distinct locks and compares every acquisition and release
+   with independently resolved instruction facts. This transfers the
+   pairing and inheritance guarantees to lock identities. Extracting
+   those identities and site facts remains open.
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.

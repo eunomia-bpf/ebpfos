@@ -477,6 +477,25 @@ the example, acquiring B after releasing A restores the depth to one
 but cannot justify a second unlock of A. The owner must map native
 arguments to tokens consistently, including aliases of the same lock.
 
+For exclusive locks, `B2.Locks.checkKeys` checks the token table
+against a resident mapping from names to lock identities. Each mutex,
+spin lock and IRQ-shared spin lock must resolve. Two slots cannot
+identify the same lock, even under different names or kinds. Nested
+RCU readers and references to one object keep separate tokens.
+
+`checkSites` compares the projected lock changes with an independent
+list in instruction order. Each entry gives an identity, kind and
+direction, or records no lock change. `site_binding` gives a unique
+token for each observed change. `change_eq` connects all sites for
+one identity to the token history, including repeated visits.
+`Locks.pairs` then gives alternating acquisitions and releases, and
+`Locks.inherited` excludes changes to inherited locks in nested calls.
+
+These checks require accurate resident identities and complete site
+facts for this snapshot. They do not resolve pointers or expose
+operations inside opaque native calls. Context typing still checks
+which primitive is legal for each resource kind.
+
 [`SafeCalls.lean`](SafeCalls.lean) uses the existing context machine for
 one fixed component and kernel. `Admitted` requires every call from a
 verified member to enter the exact verified local body or use a resident
