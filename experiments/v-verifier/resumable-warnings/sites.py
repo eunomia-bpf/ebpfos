@@ -16,8 +16,8 @@ def candidates(image, owners, *, elf=None):
     if elf is None:
         elf = ELF(image)
     table, = (s for s in elf.sections if s.name == '__bug_table')
-    spans = [(sym[4], sym[4] + sym[5], elf.symbol_name(sym)) for sym in elf.symbols
-             if sym[1] & 15 == 2 and elf.symbol_name(sym) in owners]
+    spans = [(base, base + size, name) for _, name, _, base, size in elf.functions()
+             if name in owners]
     record = struct.Struct('<iiH2x')
     if record_sizes(image.parent / 'btf-ids', image)['__bug_table'] != record.size:
         raise ValueError('expected relative address, format and flags')
@@ -60,11 +60,9 @@ def resident_sites(image, roots):
     text, = (s for s in elf.sections if s.name == '.text')
     symbols = defaultdict(list)
     addresses = defaultdict(list)
-    for sym in elf.symbols:
-        if sym[1] & 15 == 2 and sym[5]:
-            name = elf.symbol_name(sym)
-            symbols[name].append((sym[4], sym[5]))
-            addresses[sym[4]].append(name)
+    for _, name, _, base, size in elf.functions():
+        symbols[name].append((base, size))
+        addresses[base].append(name)
 
     edges = defaultdict(set)
     for root in sorted(roots):
@@ -109,18 +107,17 @@ def warning_owners(obj):
                 continue
             if info & 0xffffffff != 10 or off % 8 or code.data[off] != 0x85:
                 raise ValueError('expected a relocated call')
-            owner, = (obj.symbol_name(sym) for sym in obj.symbols
-                      if sym[1] & 15 == 2 and sym[3] == sec and sym[4] <= off
-                      and off + 8 <= sym[4] + sym[5])
+            owner, = (name for _, name, section, start, size in obj.functions()
+                      if section == sec and start <= off and off + 8 <= start + size)
             yield owner
 
 
 def compare(rows, obj, requests):
-    defined = {obj.symbol_name(sym) for sym in obj.symbols if sym[1] & 15 == 2 and sym[5]}
+    defined = Counter(name for _, name, *_ in obj.functions())
     imports = {obj.symbol_name(sym) for sym in obj.symbols if not sym[3]}
     expected = Counter()
     for root, _, _, owner, _, ordinal in rows:
-        if root not in defined or (owner in defined) == (owner in imports):
+        if defined[root] != 1 or defined[owner] + (owner in imports) != 1:
             raise ValueError(f'unresolved entry or owner {root} {owner}')
         if owner in defined:
             expected[owner, ordinal] += 1
