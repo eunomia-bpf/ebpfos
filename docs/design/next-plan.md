@@ -61,6 +61,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    attempt preserves the prior row and contributes no dispatch targets.
    For serialized edits, checking the original target and all installed
    targets of a slot covers exactly the calls possible between edits.
+   When observation starts later, the current binding and subsequent
+   edits determine the required indirect arms. At a reached branch in
+   a fixed checked program, each such target satisfies the call policy
+   and each forwarded buffer meets the final method's demand.
    The proof assumes a fixed native table and resolved method bindings.
    The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
    bounds a forwarded read by the extent promised at each call. A stack

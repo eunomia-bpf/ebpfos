@@ -297,6 +297,127 @@ theorem attempt_targets_iff (attempts : List (Attempt n)) (i : Fin n) (target : 
   · rintro ⟨a, member, valid⟩
     exact ⟨_, List.mem_map.mpr ⟨a, member, rfl⟩, (a.installed_iff i target).mpr valid⟩
 
+/-- The caller starts observing a slot in an already populated map.
+Index zero is the current binding. Every subsequent edit occupies one
+position, including failed requests and repeated installations. -/
+def dispatchTrace (i : Fin n) (start : Snapshot n) : List (Edit n) → List Nat
+  | [] => [start.method i]
+  | e :: rest => start.method i :: dispatchTrace i (applyEdit native start e) rest
+
+theorem trace_at (i : Fin n) (start : Snapshot n) (edits : List (Edit n)) (k : Nat) :
+    (dispatchTrace native i start edits)[k]? =
+      if k ≤ edits.length then
+        some (((edits.take k).foldl (applyEdit native) start).method i)
+      else none := by
+  induction edits generalizing start k with
+  | nil => cases k <;> simp [dispatchTrace]
+  | cons e rest ih =>
+    cases k with
+    | zero => simp [dispatchTrace]
+    | succ k => simp [dispatchTrace, ih]
+
+theorem trace_member {i : Fin n} {prior edits : List (Edit n)} {target : Nat} :
+    target ∈ dispatchTrace native i (run native prior) edits ↔
+      ∃ k ≤ edits.length, (run native (prior ++ edits.take k)).method i = target := by
+  rw [List.mem_iff_getElem?]
+  apply exists_congr
+  intro k
+  rw [trace_at]
+  simp [run, List.foldl_append]
+
+open ContextTyping
+
+/-- Every arm is justified by an observation time, and every time
+has an arm with the same argument and continuation. Neither a retired
+target nor an absent native fallback is required by the check. -/
+theorem trace_arms_iff {p : Program} {b : Boundary} {args : Nat → Option Argument}
+    {arg : Argument} {resume : Nat} {arms : List Nat}
+    (i : Fin n) (prior edits : List (Edit n)) :
+    checkDispatch p b args arg resume arms
+        (dispatchTrace native i (run native prior) edits) = true ↔
+      (∀ pc ∈ arms, ∃ k ≤ edits.length, Arm p b args arg resume pc
+        ((run native (prior ++ edits.take k)).method i)) ∧
+      ∀ k ≤ edits.length, ∃ pc ∈ arms, Arm p b args arg resume pc
+        ((run native (prior ++ edits.take k)).method i) := by
+  rw [dispatch_iff]
+  constructor
+  · rintro ⟨_, sound, complete⟩
+    constructor
+    · intro pc arm
+      obtain ⟨target, mem, found⟩ := sound pc arm
+      obtain ⟨k, le, rfl⟩ := (trace_member native).mp mem
+      exact ⟨k, le, found⟩
+    · intro k le
+      exact complete _ ((trace_member native).mpr ⟨k, le, rfl⟩)
+  · rintro ⟨sound, complete⟩
+    refine ⟨by cases edits <;> simp [dispatchTrace], ?_, ?_⟩
+    · intro pc arm
+      obtain ⟨k, le, found⟩ := sound pc arm
+      exact ⟨_, (trace_member native).mpr ⟨k, le, rfl⟩, found⟩
+    · intro target mem
+      obtain ⟨k, le, rfl⟩ := (trace_member native).mp mem
+      exact complete k le
+
+variable {p : Program} {b : Boundary} {args : Nat → Option Argument}
+  {resume : Nat} {arms : List Nat} {demand : Nat → Option Demand}
+  {s : Span} {i : Fin n} {prior edits : List (Edit n)}
+
+/-- A rejected span has a witness at an actual edit count. Even a
+method removed before the last observation can explain the refusal. -/
+theorem trace_rejected_iff (ordered : s.lo ≤ s.hi)
+    (slot : checkDispatch p b args (.span s) resume arms
+      (dispatchTrace native i (run native prior) edits) = true) :
+    (¬ ∃ d, slotDemand demand (dispatchTrace native i (run native prior) edits) = some d ∧
+      s.accepts d = true) ↔
+      ∃ k ≤ edits.length,
+        let target := (run native (prior ++ edits.take k)).method i
+        demand target = none ∨ ∃ d, demand target = some d ∧
+          (¬ Meets s.buffer s.lo d ∨ ¬ Meets s.buffer s.hi d) := by
+  rw [rejected_slot_iff ordered slot]
+  constructor
+  · rintro ⟨id, mem, _, _, _, reason⟩
+    obtain ⟨k, le, rfl⟩ := (trace_member native).mp mem
+    exact ⟨k, le, reason⟩
+  · rintro ⟨k, le, reason⟩
+    obtain ⟨pc, edge, arm⟩ := ((trace_arms_iff native i prior edits).mp slot).2 k le
+    exact ⟨_, (trace_member native).mpr ⟨k, le, rfl⟩, pc, edge, arm, reason⟩
+
+/-- At a reached branch in a fixed checked program, every observed
+method has an admitted indirect arm. The terminal demand holds for
+the whole span even if more map updates follow the observation. -/
+theorem reached_dispatch {m u : Machine}
+    {effects : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (sites : checkCalls p demand args = true)
+    (exec : ContextTyping.Execution (ContextTyping.Step p effects) m u)
+    {node : Node} (found : p.nodes[u.pc]? = some node) (branch : node.action = .branch arms)
+    (slot : checkDispatch p b args (.span s) resume arms
+      (dispatchTrace native i (run native prior) edits) = true)
+    {k last : Nat} (time : k ≤ edits.length)
+    (path : Relays p args ((run native (prior ++ edits.take k)).method i) last) :
+    let target := (run native (prior ++ edits.take k)).method i
+    b.member target ≠ some .trusted ∧
+      ∃ pc ∈ arms, Arm p b args (.span s) resume pc target ∧
+        ∃ f final, p.functions[target]? = some f ∧ Target p b pc target f ∧
+          demand last = some final ∧ s.lo ≤ s.hi ∧
+          ∀ len, s.lo ≤ len → len ≤ s.hi → Meets s.buffer len final := by
+  have mem : (run native (prior ++ edits.take k)).method i ∈
+      dispatchTrace native i (run native prior) edits :=
+    (trace_member native).mpr ⟨k, time, rfl⟩
+  obtain ⟨pc, edge, arm, f, final, fn, allowed, rest⟩ :=
+    reached_method checked safe here sites exec found branch slot mem path
+  refine ⟨?_, pc, edge, arm, f, final, fn, allowed, rest⟩
+  unfold Target at allowed
+  split at allowed <;> simp [allowed.1]
+
+-- The caller arrives after a replacement. A failed write leaves the
+-- new binding in place. Only deletion brings back the native method.
+example :
+    let orig := fun _ : Fin 1 => 10
+    let start := run orig [.put (fun _ => some ⟨31, 20⟩), .put (fun _ => some ⟨32, 21⟩)]
+    dispatchTrace orig 0 start [.failed, .erase, .put (fun _ => some ⟨33, 22⟩)] =
+      [21, 21, 10, 22] := by decide
+
 /-- A present row can bind no programs. Its dispatch matches an
 empty map, but both lookup and enumeration still report a value. -/
 theorem present_native (before : List (Edit n)) :

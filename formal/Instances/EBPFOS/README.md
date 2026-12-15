@@ -727,6 +727,22 @@ dispatch. This assumes serialized operations, a fixed native table
 and accurate resolution. It does not establish concurrent snapshot
 consistency, creation permissions or selection between maps.
 
+A caller can start observing a populated slot after earlier replacements.
+`dispatchTrace` records the binding at that point and after each edit.
+A failed request repeats the current target. Deletion and an unbound
+slot restore the original method. A retired target appears only if it
+becomes visible again. `trace_at` relates each position to replay from
+the starting snapshot.
+
+For a fixed checked program and boundary, `trace_arms_iff` requires a
+matching indirect arm for every observation and an observation for
+every arm. `trace_rejected_iff` locates an incompatible ordered buffer
+span at a specific edit count, even if the method later disappears.
+At a reached branch, `reached_dispatch` excludes a trusted target and
+proves the terminal buffer demand along a forwarding chain. The trace
+records possible observations. It makes no claim about which one a
+concurrent caller would see.
+
 `B3.reached_method` applies at the branch before a target is chosen.
 For every listed method, it finds an admitted call and proves the
 buffer contract through any finite forwarding chain. When the branch
