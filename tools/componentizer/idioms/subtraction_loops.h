@@ -19,12 +19,14 @@ inline bool entryProvesNoUnderflow(BasicBlock *header, Value *initial, Value *di
   for (auto *node = tree.getNode(header)->getIDom(); node; node = node->getIDom()) {
     auto *branch = dyn_cast<BranchInst>(node->getBlock()->getTerminator());
     if (!branch || !branch->isConditional()) continue;
-    bool left = tree.dominates(branch->getSuccessor(0), header);
-    bool right = tree.dominates(branch->getSuccessor(1), header);
-    if (left == right) continue;
+    // The other arm can rejoin at the successor, bypassing the guard.
     auto predicate = strict ? ICmpInst::ICMP_UGT : ICmpInst::ICMP_UGE;
-    if (isImpliedCondition(branch->getCondition(), predicate,
-            initial, divisor, layout, left) == true) return true;
+    for (unsigned edge : {0u, 1u}) {
+      if (!tree.dominates(BasicBlockEdge(branch->getParent(), branch->getSuccessor(edge)),
+                          header)) continue;
+      if (isImpliedCondition(branch->getCondition(), predicate,
+                             initial, divisor, layout, edge == 0) == true) return true;
+    }
   }
   return false;
 }
