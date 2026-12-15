@@ -212,6 +212,19 @@ so the set of referenced objects stays fixed as individual counts change.
 This result covers same-object retains. A lookup that produces a first
 reference to a different object requires a separate contract.
 
+When two retains name the same object, depth alone cannot identify which
+one survived a partial release. `B2.Follows` records each executed source
+PC in order. Erasing the list gives exactly the original finite executions
+(`B2.follows_iff`). For each reference slot, `B2.reference_replay` recovers
+its held bit from the last retain or release, falling back to the initial
+bit if neither occurred. For an initially empty slot still held at the end,
+`B2.outstanding_retain` locates the retain on that path and proves there
+was no subsequent release or reuse of the slot. `B2.return_releases` finds
+a release of that exact slot on any path from a held state to a return
+whose entry lacked it. The examples cover both release orders, duplicate
+releases and slot reuse. Mapping slots and PCs to native acquisitions and
+diagnostics remains a separate obligation.
+
 [`SafeCalls.lean`](SafeCalls.lean) uses the existing context machine for
 one fixed component and kernel. `Admitted` requires every call from a
 verified member to enter the exact verified local body or use a resident

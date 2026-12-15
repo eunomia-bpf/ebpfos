@@ -376,6 +376,231 @@ theorem reference_objects (checked : check p = true) (balance : balanced p = tru
   rintro ⟨i, ref, held⟩
   exact ⟨i, ref, keep i held⟩
 
+/-- Record the source PC of each step, excluding the final machine.
+The list distinguishes different visits to one instruction in a loop. -/
+def Follows (step : Machine → Machine → Prop) : Machine → List Nat → Machine → Prop
+  | s, [], u => s = u
+  | s, pc :: rest, u => pc = s.pc ∧ ∃ t, step s t ∧ Follows step t rest u
+
+theorem follows_iff {step : Machine → Machine → Prop} :
+    ContextTyping.Execution step m u ↔ ∃ pcs, Follows step m pcs u := by
+  constructor
+  · intro run
+    induction run with
+    | nil => exact ⟨[], rfl⟩
+    | cons step _ ih =>
+      obtain ⟨pcs, tail⟩ := ih
+      exact ⟨_ :: pcs, rfl, _, step, tail⟩
+  · rintro ⟨pcs, path⟩
+    induction pcs generalizing m with
+    | nil =>
+      have eq : m = u := path
+      exact eq ▸ .nil _
+    | cons pc pcs ih =>
+      obtain ⟨_, t, step, tail⟩ := path
+      exact .cons step (ih tail)
+
+/-- Only an explicit retain or release of this slot counts. Using the
+slot as a parent does not consume it. -/
+def refChange (p : Program) (token pc : Nat) : Option Bool :=
+  match (p.nodes[pc]?).map Node.action with
+  | some (.primitive (.getRef t _) _) => if t = token then some true else none
+  | some (.primitive (.release t) _) => if t = token then some false else none
+  | _ => none
+
+private theorem ref_step (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object token} (ref : p.resources[token]? = some ⟨object, .reference⟩)
+    (step : ContextTyping.Step p native m u) :
+    owns u.state token = (refChange p token m.pc).getD (owns m.state token) := by
+  cases step with
+  | primitive found action =>
+    have allowed := checked_primitive_obligations checked typed found action
+    have basic := (Bool.and_eq_true_iff.mp allowed).1
+    have len := width (Bool.and_eq_true_iff.mp allowed).2
+    rename_i n op next
+    cases op with
+    | getRef t parent =>
+      by_cases eq : t = token
+      · subst t
+        obtain ⟨bound, _⟩ := List.getElem?_eq_some_iff.mp ref
+        simp [ContextTyping.execute] at len
+        have h : token < m.state.held.length := by rwa [len]
+        simp [refChange, found, action, owns, ContextTyping.execute, List.getElem?_set_self', h]
+      · simp [refChange, found, action, eq, owns, ContextTyping.execute, List.getElem?_set_ne eq]
+    | release t =>
+      by_cases eq : t = token
+      · subst t
+        simp [refChange, found, action, release_clears]
+      · simp [refChange, found, action, eq, owns, ContextTyping.execute, List.getElem?_set_ne eq]
+    | acquire t | saveIRQ t | restoreIRQ t =>
+      by_cases eq : t = token
+      · subst t
+        simp [basicPermitted, resourceIs, ref] at basic
+      · simp [refChange, found, action, owns, ContextTyping.execute, List.getElem?_set_ne eq]
+    | use | sleep | disableIRQ | enableIRQ | requireIRQ =>
+      simp [refChange, found, action, owns, ContextTyping.execute]
+  | nativeCall found action callee external executed =>
+    obtain ⟨⟨n, lookup, state⟩, _⟩ := typed
+    have same := Option.some.inj (lookup.symm.trans found)
+    have entry := (call_facts (checked_node checked found) action callee).1
+    have before := state.trans (same ▸ entry)
+    have after := effects _ _ _ external before executed
+    simp [refChange, found, action, owns, before, after, same_tokens balance callee]
+  | call found action _ _ | branch found action _ | ret found action _ =>
+    simp [refChange, found, action]
+
+/-- Last ownership change, with its instruction address. A later retain
+can reuse the slot after an earlier release. -/
+def lastRef (p : Program) (token : Nat) : List Nat → Option (Nat × Bool)
+  | [] => none
+  | pc :: rest => (lastRef p token rest).orElse fun _ =>
+      (refChange p token pc).map fun bit => (pc, bit)
+
+theorem reference_replay (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object token} (ref : p.resources[token]? = some ⟨object, .reference⟩)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u) :
+    owns u.state token = ((lastRef p token pcs).map Prod.snd).getD (owns m.state token) := by
+  induction pcs generalizing m with
+  | nil =>
+    have eq : m = u := path
+    subst u
+    rfl
+  | cons pc rest ih =>
+    obtain ⟨rfl, t, step, tail⟩ := path
+    rw [ih (checked_step checked effects typed step) tail, ref_step checked balance effects typed ref step]
+    cases h : lastRef p token rest <;> cases c : refChange p token m.pc <;>
+      simp [lastRef, h, c, Option.orElse]
+
+theorem lastRef_split {token pc bit pcs} (last : lastRef p token pcs = some (pc, bit)) :
+    ∃ pre post, pcs = pre ++ pc :: post ∧ refChange p token pc = some bit ∧
+      ∀ j ∈ post, refChange p token j = none := by
+  have quiet (xs : List Nat) (h : lastRef p token xs = none) :
+      ∀ j ∈ xs, refChange p token j = none := by
+    induction xs with
+    | nil => simp
+    | cons i xs ih =>
+      cases tail : lastRef p token xs with
+      | some => simp [lastRef, tail, Option.orElse] at h
+      | none =>
+        simp [lastRef, tail, Option.orElse] at h
+        exact List.forall_mem_cons.mpr ⟨h, ih tail⟩
+  induction pcs with
+  | nil => simp [lastRef] at last
+  | cons i xs ih =>
+    cases tail : lastRef p token xs with
+    | some pair =>
+      simp [lastRef, tail, Option.orElse] at last
+      subst pair
+      obtain ⟨pre, post, eq, change, later⟩ := ih tail
+      exact ⟨i :: pre, post, by rw [eq]; rfl, change, later⟩
+    | none =>
+      cases c : refChange p token i with
+      | none => simp [lastRef, tail, c, Option.orElse] at last
+      | some b =>
+        simp [lastRef, tail, c, Option.orElse] at last
+        obtain ⟨rfl, rfl⟩ := last
+        exact ⟨[], xs, rfl, c, quiet xs tail⟩
+
+/-- If an initially empty slot is occupied, the witness is an actual
+retain on this path with no later release or reuse of that slot. -/
+theorem outstanding_retain (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object token} (ref : p.resources[token]? = some ⟨object, .reference⟩)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (empty : owns m.state token = false) (live : owns u.state token = true) :
+    ∃ pre pc post n parent next, pcs = pre ++ pc :: post ∧ p.nodes[pc]? = some n ∧
+      n.action = .primitive (.getRef token parent) next ∧
+      ∀ j ∈ post, refChange p token j = none := by
+  have eq := reference_replay checked balance effects typed ref path
+  rw [live, empty] at eq
+  cases last : lastRef p token pcs with
+  | none => simp [last] at eq
+  | some pair =>
+    obtain ⟨pc, bit⟩ := pair
+    simp [last] at eq
+    subst bit
+    obtain ⟨pre, post, split, change, later⟩ := lastRef_split last
+    unfold refChange at change
+    split at change
+    · rename_i t parent next act
+      have same : t = token := by simpa using change
+      subst t
+      cases lookup : p.nodes[pc]? with
+      | none => simp [lookup] at act
+      | some n =>
+        exact ⟨pre, pc, post, n, parent, next, split, lookup, by simpa [lookup] using act, later⟩
+    · split at change <;> contradiction
+    · contradiction
+
+/-- Any path from a locally held reference to a return whose entry
+lacked it must contain a release of that very slot. Returning the same
+number of references to the same object cannot stand in for it. -/
+theorem return_releases (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object token} (ref : p.resources[token]? = some ⟨object, .reference⟩)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    {n f} (found : p.nodes[u.pc]? = some n) (action : n.action = .ret)
+    (fn : p.functions[n.owner]? = some f)
+    (empty : owns f.before token = false) (live : owns m.state token = true) :
+    ∃ pc ∈ pcs, ∃ node next, p.nodes[pc]? = some node ∧
+      node.action = .primitive (.release token) next := by
+  have run := follows_iff.mpr ⟨pcs, path⟩
+  have exit := (return_exact checked balance effects typed run found action fn).1
+  have dropped : owns u.state token = false := by simpa [owns, exit] using empty
+  have eq := reference_replay checked balance effects typed ref path
+  rw [dropped, live] at eq
+  cases last : lastRef p token pcs with
+  | none => simp [last] at eq
+  | some pair =>
+    obtain ⟨pc, bit⟩ := pair
+    simp [last] at eq
+    subst bit
+    obtain ⟨pre, post, split, change, _⟩ := lastRef_split last
+    refine ⟨pc, by simp [split], ?_⟩
+    unfold refChange at change
+    split at change
+    · split at change <;> contradiction
+    · rename_i t next act
+      have same : t = token := by simpa using change
+      subst t
+      cases lookup : p.nodes[pc]? with
+      | none => simp [lookup] at act
+      | some node => exact ⟨node, next, rfl, by simpa [lookup] using act⟩
+    · contradiction
+
+/- Two retains of the same object. After either first release the depth
+is two, but the remaining local reference comes from a different PC. -/
+private def refStart : ContextTyping.State := ⟨.task, true, false, [true, false, false], []⟩
+
+private def aliases (first second : Nat) : Program :=
+  let rs : List Resource := List.replicate 3 ⟨"file", .reference⟩
+  let start := refStart
+  let one := ContextTyping.execute start (.getRef 1 0)
+  let both := ContextTyping.execute one (.getRef 2 0)
+  let remaining := ContextTyping.execute both (.release first)
+  ⟨rs, [⟨start, start, 0, false, false⟩],
+    [⟨0, start, .primitive (.getRef 1 0) 1⟩, ⟨0, one, .primitive (.getRef 2 0) 2⟩,
+     ⟨0, both, .primitive (.release first) 3⟩, ⟨0, remaining, .primitive (.release second) 4⟩,
+     ⟨0, start, .ret⟩]⟩
+
+example : check (aliases 1 2) = true ∧ check (aliases 2 1) = true ∧
+    check (aliases 1 1) = false ∧ check (aliases 2 2) = false ∧
+    lastRef (aliases 1 2) 2 [0, 1, 2] = some (1, true) ∧
+    lastRef (aliases 2 1) 1 [0, 1, 2] = some (0, true) := by decide
+
+/- Reusing the first slot makes the second retain its only live origin. -/
+private def reused : Program :=
+  let p := aliases 1 2
+  let start := refStart
+  let one := ContextTyping.execute start (.getRef 1 0)
+  {p with nodes := [⟨0, start, .primitive (.getRef 1 0) 1⟩,
+    ⟨0, one, .primitive (.release 1) 2⟩, ⟨0, start, .primitive (.getRef 1 0) 3⟩,
+    ⟨0, one, .primitive (.release 1) 4⟩, ⟨0, start, .ret⟩]}
+
+example : check reused = true ∧ lastRef reused 1 [0, 1, 2] = some (2, true) := by decide
+
 /- Two RCU tokens, two references to the same object, and a spin lock.
 The second frame can acquire and release its own tokens while borrowing
 the first reader and the original reference. -/
