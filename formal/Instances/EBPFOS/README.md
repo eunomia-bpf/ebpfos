@@ -579,15 +579,25 @@ check remains separate. The record supplies the eligibility premise for
 `Once.approved_delivery`. The worker uses the flags at report time,
 including intervening native reports and resets.
 
-On normal return from the request, `returning_site` preserves the
-resolved root, resource state and caller stack. Given a complete list
-of writes to private scalar cells, the heap remains well typed for the
-same live objects and every protected cell retains its value.
+For a normal return, `Deferred.returning_request` ties the published
+entry to a required root slot and derives the constant at the reached
+instruction. It supplies a `Source` for that entry and ordinal. The
+ordinary call check establishes permission for the program, while
+`validate` establishes the entry grant. Neither check alone suffices.
+This result needs no unique inline identity. It does require the
+published destination to match the actual slot.
+
+Both `Deferred.returning_request` and the inline rule's `returning_site`
+preserve the resolved root, resource state and caller stack at the
+instruction's successor. Given a complete list of writes to private
+scalar cells, the heap remains well typed for the same live objects
+and every protected cell retains its value.
 
 The [candidate records](../../../experiments/v-verifier/resumable-warnings/analysis.md)
 provide no authority. The argument decoder, exact target and signature,
-binding of the original inline chain and successor, resident context
-policy and immutable image facts must be accurate for this snapshot.
+successor, resident context policy and immutable image facts must be
+accurate for this snapshot. The inline rule also requires the original
+inline chain to be bound correctly.
 The proof assumes sound native effects and serialized access to the
 original once state. It does not establish reporting, taint, panic policy,
 worker scheduling, concurrent implementation behavior or successful

@@ -167,7 +167,10 @@ path calls into a `trusted` callee (see issue #2).
    For entry grants, `Deferred.published_take` traces the request to a
    checked version with matching requested and published entries.
    This assumes complete call attribution and fixed image and boot grants.
-   Caller return preserves the checked stack and resource state
+   For a normal return, `Deferred.returning_request` derives the
+   constant from the reached call under the resolved root. Both the
+   entry grant and ordinary program permission are required. The
+   successor preserves the checked stack and resource state
    independently of later reporting. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/analysis.md)
    supplies candidate numbers. Resident authorization, the actual reporting
    effects and their write footprint remain separate obligations.

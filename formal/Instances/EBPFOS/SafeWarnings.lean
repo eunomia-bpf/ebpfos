@@ -229,6 +229,41 @@ variable {p : Program} {b : Boundary} {w : Policy} {slot root : Nat}
   {arg : Nat → Option Nat} {m u : Machine} {n : Node} {resume : Nat}
   {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
 
+private theorem reachedCall {id : Nat} {allow : Node → Nat → Nat → Bool}
+    (checked : check p = true) (safe : Admitted p b)
+    (sites : scanCalls p b id allow = true) (initial : checkResume p b root m = true)
+    (start : Located p b m.pc m.stack)
+    (sound : NativeSound native)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    (found : p.nodes[u.pc]? = some n) (call : n.action = .call id resume) :
+    allow n u.pc resume = true ∧ u.state = n.before ∧
+    b.indirect u.pc = false ∧ b.member id = none ∧
+    (∃ c, b.resident id = some c ∧ c.registered = true ∧
+      c.permitted = true ∧ c.blocking = false) ∧
+    ∃ f, p.functions[id]? = some f ∧ f.external = true ∧
+      f.before = u.state ∧ f.after = u.state := by
+  have now := resume_preserved checked safe initial sound run
+  have actual : u.state = n.before := by
+    simpa [found] using (Bool.and_eq_true_iff.mp now).1
+  have test := List.all_eq_true.mp sites (n, u.pc) (List.mem_zipIdx_iff_getElem?.mpr found)
+  cases fn : p.functions[id]? with
+  | none => simp [call, fn] at test
+  | some f =>
+    cases row : b.resident id with
+    | none => simp [call, row] at test
+    | some c =>
+      simp [call, fn, row] at test
+      obtain ⟨⟨⟨direct, registered, quiet⟩, ext, same⟩, ok⟩ := test
+      obtain ⟨node, lookup, tier, _⟩ := execution_located checked safe start run
+      have eq := Option.some.inj (lookup.symm.trans found)
+      subst node
+      have target := safe found tier call fn
+      simp [Target, ext, row, Contract.allowed, registered, direct] at target
+      have pre := (call_facts (checked_node checked found) call fn).1
+      exact ⟨ok, actual, direct, target.1,
+        ⟨c, rfl, registered, target.2.1, quiet⟩, f, rfl, ext,
+        pre.symm.trans actual.symm, same.symm.trans (pre.symm.trans actual.symm)⟩
+
 /-- Even before a call returns (or if reporting panics), the reached
 instruction has an unambiguous authorization in the actual context. -/
 theorem reached (checked : check p = true) (safe : Admitted p b)
@@ -243,27 +278,8 @@ theorem reached (checked : check p = true) (safe : Admitted p b)
       c.permitted = true ∧ c.blocking = false) ∧
     ∃ f, p.functions[w.target]? = some f ∧ f.external = true ∧
       f.before = u.state ∧ f.after = u.state := by
-  have now := resume_preserved checked safe initial sound run
-  have actual : u.state = n.before := by
-    simpa [found] using (Bool.and_eq_true_iff.mp now).1
-  have test := List.all_eq_true.mp sites (n, u.pc) (List.mem_zipIdx_iff_getElem?.mpr found)
-  cases fn : p.functions[w.target]? with
-  | none => simp [call, fn] at test
-  | some f =>
-    cases row : b.resident w.target with
-    | none => simp [call, row] at test
-    | some c =>
-      simp [call, fn, row, accepts_iff] at test
-      obtain ⟨⟨⟨direct, registered, quiet⟩, ext, same⟩, ok⟩ := test
-      obtain ⟨node, lookup, tier, _⟩ := execution_located checked safe start run
-      have eq := Option.some.inj (lookup.symm.trans found)
-      subst node
-      have target := safe found tier call fn
-      simp [Target, ext, row, Contract.allowed, registered, direct] at target
-      have pre := (call_facts (checked_node checked found) call fn).1
-      exact ⟨by rw [actual]; exact ok, direct, target.1,
-        ⟨c, rfl, registered, target.2.1, quiet⟩, f, rfl, ext,
-        pre.symm.trans actual.symm, same.symm.trans (pre.symm.trans actual.symm)⟩
+  obtain ⟨ok, actual, rest⟩ := reachedCall checked safe sites initial start sound run found call
+  exact ⟨by rw [actual]; exact accepts_iff.mp ok, rest⟩
 
 /-- Serialized reporting uses the image's shared once bit, even for calls
 from distinct entries. A panic on the first report has no successor. -/
@@ -579,6 +595,54 @@ theorem report_frame {heap : Heap} {schema : Schema} {live : Nat → Nat → Pro
     have ne : a ≠ x.1 := fun eq => outside (eq ▸ inside)
     simp [put, ne]
 
+private theorem returnFrom {id : Nat} {allow : Node → Nat → Nat → Bool}
+    {resolve : Nat → Option Nat} {resources : List Resource}
+    {required : List Root} {r : Root} {entry : ContextTyping.Function}
+    {heap : Heap} {schema : TypedFields.Schema} {live : Nat → Nat → Prop}
+    {protectedCell : Address → Prop} {writes : List (Address × Nat)}
+    {result : ContextTyping.State}
+    (checked : check p = true) (safe : Admitted p b)
+    (roots : checkRoots p b.member resolve resources required = true) (needed : r ∈ required)
+    (binding : resolve r.slot = some root) (first : p.functions[root]? = some entry)
+    (sites : scanCalls p b id allow = true) (sound : NativeSound native)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨entry.entry, r.before, []⟩ u)
+    (found : p.nodes[u.pc]? = some n) (call : n.action = .call id resume)
+    (returned : ∃ g, p.functions[id]? = some g ∧ native g u.state result)
+    (typed : TypedFields.HeapTyped schema live heap)
+    (privateWrites : ∀ x ∈ writes, ¬ protectedCell x.1 ∧ schema x.1 = .scalar) :
+    allow n u.pc resume = true ∧ u.state = n.before ∧ b.indirect u.pc = false ∧
+    (∃ c, b.resident id = some c ∧ c.registered = true ∧ c.permitted = true ∧ c.blocking = false) ∧
+    result = u.state ∧ b.member id = none ∧
+    checkResume p b root ⟨resume, result, u.stack⟩ = true ∧
+    TypedFields.HeapTyped schema live (store heap writes) ∧
+    ∀ a, protectedCell a → store heap writes a = heap a := by
+  obtain ⟨_, index, f, resolved, lookup, tier, _, _, _, _, initial⟩ :=
+    root_start (next := b) checked roots needed
+  have eq := Option.some.inj (resolved.symm.trans binding)
+  subst index
+  have same := Option.some.inj (lookup.symm.trans first)
+  subst f
+  have start : Located p b entry.entry [] := by
+    have valid := List.all_eq_true.mp (Bool.and_eq_true_iff.mp roots).2 r needed
+    cases atEntry : p.nodes[entry.entry]? with
+    | none => simp [binding, first, atEntry] at valid
+    | some node =>
+      have owner : node.owner = root := by
+        simp [binding, first, atEntry] at valid
+        exact valid.2.2
+      exact ⟨node, atEntry, owner.symm ▸ tier, trivial⟩
+  obtain ⟨approved, actual, direct, external, permitted, fn, callee, ext, pre, post⟩ :=
+    reachedCall checked safe sites initial start sound run found call
+  have paused := resume_preserved checked safe initial sound run
+  obtain ⟨g, lookup, executed⟩ := returned
+  have eq := Option.some.inj (lookup.symm.trans callee)
+  subst g
+  have step : ContextTyping.Step p native u ⟨resume, result, u.stack⟩ :=
+    .nativeCall found call callee ext executed
+  exact ⟨approved, actual, direct, permitted, (sound _ _ _ ext pre.symm executed).trans post, external,
+    resume_preserved checked safe paused sound (.cons step (.nil _)),
+    report_frame typed privateWrites⟩
+
 /-- Bind the checked slot to its resolved entry. The caller's return is
 independent of subsequent reporting. The normal successor preserves
 the resource state, caller stack and root admission. The
@@ -603,32 +667,48 @@ theorem returning_site {resolve : Nat → Option Nat} {resources : List Resource
     checkResume p b root ⟨resume, result, u.stack⟩ = true ∧
     TypedFields.HeapTyped schema live (store heap writes) ∧
     ∀ a, protectedCell a → store heap writes a = heap a := by
-  obtain ⟨_, id, f, resolved, lookup, tier, _, _, _, _, initial⟩ :=
-    root_start (next := b) checked roots needed
-  have eq := Option.some.inj (resolved.symm.trans binding)
-  subst id
-  have same := Option.some.inj (lookup.symm.trans first)
-  subst f
-  have start : Located p b entry.entry [] := by
-    have valid := List.all_eq_true.mp (Bool.and_eq_true_iff.mp roots).2 r needed
-    cases atEntry : p.nodes[entry.entry]? with
-    | none => simp [binding, first, atEntry] at valid
-    | some node =>
-      have owner : node.owner = root := by
-        simp [binding, first, atEntry] at valid
-        exact valid.2.2
-      exact ⟨node, atEntry, owner.symm ▸ tier, trivial⟩
-  obtain ⟨approved, _, external, _, fn, callee, ext, pre, post⟩ :=
-    reached checked safe sites initial start sound run found call
-  have paused := resume_preserved checked safe initial sound run
-  obtain ⟨g, lookup, executed⟩ := returned
-  have eq := Option.some.inj (lookup.symm.trans callee)
-  subst g
-  have step : ContextTyping.Step p native u ⟨resume, result, u.stack⟩ :=
-    .nativeCall found call callee ext executed
-  rw [operand] at approved
-  exact ⟨approved, (sound _ _ _ ext pre.symm executed).trans post, external,
-    resume_preserved checked safe paused sound (.cons step (.nil _)),
-    report_frame typed privateWrites⟩
+  obtain ⟨ok, actual, _, _, rest⟩ := returnFrom checked safe roots needed binding first sites
+    sound run found call returned typed privateWrites
+  refine ⟨?_, rest⟩
+  rw [actual, ← operand]
+  exact accepts_iff.mp ok
+
+/-- Entry grants need no inline-site identity. The reached instruction
+supplies its own constant and a source for the deferred queue. Ordinary
+program permission still comes from admission at the verified root. -/
+theorem Deferred.returning_request {s : Deferred.Submission} {t : Linked.Table}
+    {grant : Nat → Nat → Bool} {resolve : Nat → Option Nat} {resources : List Resource}
+    {required : List Root} {r : Root} {entry : ContextTyping.Function}
+    {heap : Heap} {schema : TypedFields.Schema} {live : Nat → Nat → Prop}
+    {protectedCell : Address → Prop} {writes : List (Address × Nat)}
+    {result : ContextTyping.State}
+    (checked : check s.program = true) (safe : Admitted s.program s.boundary)
+    (roots : checkRoots s.program s.boundary.member resolve resources required = true)
+    (needed : r ∈ required) (binding : resolve r.slot = some root)
+    (first : s.program.functions[root]? = some entry) (destination : s.published = some r.slot)
+    (valid : Deferred.validate t grant s = true) (sound : NativeSound native)
+    (run : ContextTyping.Execution (ContextTyping.Step s.program native) ⟨entry.entry, r.before, []⟩ u)
+    (found : s.program.nodes[u.pc]? = some n) (call : n.action = .call s.target resume)
+    (returned : ∃ g, s.program.functions[s.target]? = some g ∧ native g u.state result)
+    (typed : TypedFields.HeapTyped schema live heap)
+    (privateWrites : ∀ x ∈ writes, ¬ protectedCell x.1 ∧ schema x.1 = .scalar) :
+    (∃ i, s.operand u.pc = some i ∧ Deferred.Source s r.slot i ∧
+      s.requested = some r.slot ∧ Linked.Fits t ∧ grant r.slot i = true ∧
+      i < 2^32 ∧ ∃ o, t.rows[i]? = some (some ⟨o, 0x903, 12, true, false⟩)) ∧
+    s.boundary.indirect u.pc = false ∧
+    (∃ c, s.boundary.resident s.target = some c ∧ c.registered = true ∧
+      c.permitted = true ∧ c.blocking = false) ∧
+    result = u.state ∧ s.boundary.member s.target = none ∧
+    checkResume s.program s.boundary root ⟨resume, result, u.stack⟩ = true ∧
+    TypedFields.HeapTyped schema live (store heap writes) ∧
+    ∀ a, protectedCell a → store heap writes a = heap a := by
+  obtain ⟨ok, _, rest⟩ := returnFrom checked safe roots needed binding first valid
+    sound run found call returned typed privateWrites
+  refine ⟨?_, rest⟩
+  cases operand : s.operand u.pc with
+  | none => cases s.requested <;> simp [operand] at ok
+  | some i =>
+    have source : Deferred.Source s r.slot i := ⟨destination, u.pc, n, resume, found, call, operand⟩
+    exact ⟨i, rfl, source, Deferred.source_grant valid source⟩
 
 end Replacement.EBPFOS.SafeCalls.Warnings
