@@ -563,12 +563,21 @@ For the [deferred reporting proposal](https://github.com/eunomia-bpf/ebpfos-linu
 `Deferred.pending_iff` identifies exactly when the bitmap contains a site.
 An enqueue that observed a clear DONE bit must follow the last take of
 that site, if any. Multiple requests may share one pending bit.
-`Deferred.authorized_take` traces a successful take to an authorized entry
-and eligible record, assuming those checks for each incoming request.
-That record supplies the eligibility premise for `Once.approved_delivery`.
-The worker uses the flags at report time, including intervening native
-reports and resets. The entry and ordinal grant in the proposal does
-not establish the stronger inline binding used by `scan`.
+`Deferred.validate` checks the proposal's entry and ordinal grants on
+the same resolved calls as `scan`. An entry may have several grants.
+Each warning needs its own constant, a matching image record and the
+same resolved entry at request and publication. This check does not
+require the stronger inline binding used by `scan`.
+
+`Deferred.published_take` derives the grant and eligible record for a
+worker take from validated versions, including earlier versions whose
+requests are still pending. Every request in the history must come
+from a resolved call with that constant in a listed version. The image
+and boot grants stay fixed. Function and operations-slot identities must
+be resolved accurately and kept distinct. The ordinary program permission
+check remains separate. The record supplies the eligibility premise for
+`Once.approved_delivery`. The worker uses the flags at report time,
+including intervening native reports and resets.
 
 On normal return from the request, `returning_site` preserves the
 resolved root, resource state and caller stack. Given a complete list

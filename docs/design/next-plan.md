@@ -164,6 +164,9 @@ path calls into a `trusted` callee (see issue #2).
    suppresses another report until the next full clear. Neither operation
    changes the taint code. A successful worker take requires a request
    that observed a clear once bit since the previous take of that site.
+   For entry grants, `Deferred.published_take` traces the request to a
+   checked version with matching requested and published entries.
+   This assumes complete call attribution and fixed image and boot grants.
    Caller return preserves the checked stack and resource state
    independently of later reporting. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/analysis.md)
    supplies candidate numbers. Resident authorization, the actual reporting

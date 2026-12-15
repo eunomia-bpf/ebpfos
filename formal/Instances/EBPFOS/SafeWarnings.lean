@@ -207,18 +207,23 @@ end Linked
 
 /-- The direct, registered operation must preserve the resource state.
 The ordinary call check separately enforces program permission. -/
-def scan (p : Program) (b : Boundary) (w : Policy) (slot root : Nat)
-    (arg : Nat → Option Nat) : Bool :=
+private def scanCalls (p : Program) (b : Boundary) (target : Nat)
+    (allow : Node → Nat → Nat → Bool) : Bool :=
   p.nodes.zipIdx.all fun (n, pc) =>
     match n.action with
     | .call id resume =>
-      if id = w.target then
+      if id = target then
         !b.indirect pc &&
         (b.resident id).any (fun c => c.registered && !c.blocking) &&
         (p.functions[id]?).any (fun f => f.external && decide (f.before = f.after)) &&
-        accepts w ⟨slot, root, n.owner, pc, resume, n.before⟩ (arg pc)
+        allow n pc resume
       else true
     | _ => true
+
+def scan (p : Program) (b : Boundary) (w : Policy) (slot root : Nat)
+    (arg : Nat → Option Nat) : Bool :=
+  scanCalls p b w.target fun n pc resume =>
+    accepts w ⟨slot, root, n.owner, pc, resume, n.before⟩ (arg pc)
 
 variable {p : Program} {b : Boundary} {w : Policy} {slot root : Nat}
   {arg : Nat → Option Nat} {m u : Machine} {n : Node} {resume : Nat}
@@ -471,6 +476,79 @@ theorem authorized_take {events : List Event} {i : Nat} {t : Linked.Table}
   obtain ⟨allowed, small, found⟩ := admitted entry i false (by rw [eq]; simp)
   exact ⟨⟨before, entry, after, eq, survives, allowed⟩, small, found,
     by simp [pending, List.foldl_append, step, put]⟩
+
+/-- Entry numbers denote resolved resident identities, with separate
+identities for functions and operations slots. A missing or unsupported
+binding at either stage is represented by none. -/
+structure Submission where
+  program : Program
+  boundary : Boundary
+  target : Nat
+  operand : Nat → Option Nat
+  requested : Option Nat
+  published : Option Nat
+
+/-- Entry grants allow multiple eligible ordinals per entry. Check the
+constant at each instruction, then bind the grant to the actual destination.
+Programs without warning calls incur no warning-specific restriction. -/
+def validate (t : Linked.Table) (grant : Nat → Nat → Bool) (s : Submission) : Bool :=
+  scanCalls s.program s.boundary s.target fun _ pc _ =>
+    match s.requested, s.operand pc with
+    | some entry, some i =>
+      decide (s.published = some entry) && decide (Linked.Fits t) &&
+      decide (i < 2^32) && grant entry i &&
+      (t.rows[i]?.join).any fun r => decide (r = ⟨r.origin, 0x903, 12, true, false⟩)
+    | _, _ => false
+
+/-- The publication and the resolved instruction determine the entry
+and constant in the event. Execution and exact decoding are external
+obligations. No grant or record test appears in this relation. -/
+def Source (s : Submission) (entry i : Nat) : Prop :=
+  s.published = some entry ∧ ∃ pc n resume,
+    s.program.nodes[pc]? = some n ∧ n.action = .call s.target resume ∧
+    s.operand pc = some i
+
+theorem source_grant {t : Linked.Table} {grant : Nat → Nat → Bool}
+    {s : Submission} {entry i : Nat}
+    (valid : validate t grant s = true) (src : Source s entry i) :
+    s.requested = some entry ∧ Linked.Fits t ∧ grant entry i = true ∧
+    i < 2^32 ∧ ∃ o, t.rows[i]? = some (some ⟨o, 0x903, 12, true, false⟩) := by
+  obtain ⟨published, pc, n, resume, found, call, arg⟩ := src
+  have hit := List.all_eq_true.mp valid (n, pc) (List.mem_zipIdx_iff_getElem?.mpr found)
+  cases requested : s.requested with
+  | none => simp [call, requested] at hit
+  | some id =>
+    cases row : t.rows[i]? with
+    | none => simp [call, requested, arg, row] at hit
+    | some item =>
+      cases item with
+      | none => simp [call, requested, arg, row] at hit
+      | some r =>
+        simp [call, requested, arg, published, row] at hit
+        obtain ⟨_, ⟨⟨⟨eq, layout⟩, small⟩, allowed⟩, shape⟩ := hit
+        subst id
+        exact ⟨rfl, layout, allowed, small, r.origin, by rw [← shape]⟩
+
+/-- A worker can combine calls from several published versions in one
+fixed image. Every successful take has a matching entry grant on a
+source after the last take, even if that version is no longer current. -/
+theorem published_take {t : Linked.Table} {grant : Nat → Nat → Bool}
+    {versions : List Submission} {events : List Event} {i : Nat}
+    (valid : versions.all (validate t grant) = true)
+    (coverage : ∀ entry j done, Event.request entry j done ∈ events →
+      ∃ s ∈ versions, Source s entry j)
+    (hit : pending events i = true) :
+    (∃ before entry after, events = before ++ .request entry i false :: after ∧
+      Event.take i ∉ after ∧ grant entry i = true ∧
+      ∃ s ∈ versions, s.requested = some entry ∧ Source s entry i) ∧
+    i < 2^32 ∧ (∃ o, t.rows[i]? = some (some ⟨o, 0x903, 12, true, false⟩)) ∧
+    pending (events ++ [.take i]) i = false := by
+  refine authorized_take (grant := fun entry j => grant entry j = true ∧
+    ∃ s ∈ versions, s.requested = some entry ∧ Source s entry j) ?_ hit
+  intro entry j done member
+  obtain ⟨s, listed, src⟩ := coverage entry j done member
+  obtain ⟨eq, _, ok, rest⟩ := source_grant (List.all_eq_true.mp valid s listed) src
+  exact ⟨⟨ok, s, listed, eq, src⟩, rest⟩
 
 end Deferred
 
