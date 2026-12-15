@@ -119,6 +119,11 @@ guests that halt without turning off their virtual machine.
 The `test_native_jit_export` guest case uses the selected build's
 `inputs/native.bzImage`, export driver, smoke objects and kernel configuration.
 It checks six standard exports, six patchable exports and five symbol exports.
+For each loaded entry program it records the return value before and after
+export on the same descriptor. Socket results must agree with a native build
+of the fixture. The three symbol programs must return zero. The test compares
+the exported objects byte for byte with the standard driver output. It does
+not execute the relocatable objects.
 Pass `--runtime-tree` if the image path does not identify the build directory.
 The separate `test_aot_jit_export` case also needs the prepared relocation
 checks in its `--inputs` directory.

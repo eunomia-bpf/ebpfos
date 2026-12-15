@@ -8,6 +8,7 @@ import struct
 
 import pytest
 
+from tests.toolchain import libbpf
 from tools.aot.elf import ELF, RELA
 from tools.aot.jit import finish, objtool
 from tools.kvm_guest import case_option, guest
@@ -33,8 +34,31 @@ def test_native_jit_export(request, tmp_path):
     config = tree/'build/.config'
     assert config.read_bytes() == (tree/'inputs/kernel.config').read_bytes()
     output = request.config.getoption('--guest-results')/'native-export'
-    _run_exports(tmp_path, output, image, tree/'inputs/exporter', config,
-                 tree/'build/tools/objtool/objtool')
+    library = libbpf()
+    live = tmp_path/'live-export'
+    reference = tmp_path/'smoke-native.o'
+    subprocess.run(['cc', '-O2', '-Wall', '-Werror', '-c', ROOT/'runtime/aot/smoke.bpf.c',
+                    '-o', reference], check=True)
+    subprocess.run(['cc', '-O2', '-static', '-Wall', '-Wextra', '-Werror',
+                    '-I', library.parent.parent/'uapi', '-I', ROOT/'kernel/tools/lib',
+                    '-idirafter', ROOT/'kernel/include/uapi',
+                    ROOT/'verifier/runtime/aot/live_export.c', reference,
+                    library, '-lelf', '-lz', '-lzstd', '-o', live], check=True)
+    read = _run_exports(tmp_path, output, image, tree/'inputs/exporter', config,
+                        tree/'build/tools/objtool/objtool', live=live)
+    for mode in ('objects', 'patchable', 'symbols'):
+        label = 'export' if mode == 'objects' else mode
+        rows = list(csv.DictReader(io.StringIO(read('live-'+label+'.stdout').decode())))
+        records = read(mode+'/objects.csv').splitlines()
+        manifest = list(csv.DictReader(line.decode() for line in records))
+        assert [r['program'] for r in rows] == [r['program'] for r in manifest if r['index'] == '0']
+        for row in rows:
+            assert row['before_rc'] == row['export_rc'] == row['after_rc'] == '0', row
+            assert row['before'] == row['after'] == row['expected'], row
+        assert read('live-'+mode+'/rows.csv').splitlines() == records[1:]
+        for row in manifest:
+            path = mode+'/'+row['file']
+            assert read('live-'+path) == read(path), path
 
 
 @pytest.mark.guest
@@ -115,14 +139,21 @@ def test_aot_jit_export(request, tmp_path):
     assert ('jiffies_64', 1) in references
 
 
-def _run_exports(tmp_path, output, image, inputs, config, tool, *, checker=None):
+def _run_exports(tmp_path, output, image, inputs, config, tool, *, checker=None, live=None):
     output.mkdir(parents=True, exist_ok=True)
     files = {name: inputs/name for name in ('export', 'smoke.bpf.o', 'symbols.bpf.o')}
-    steps = [
-        ('export', '/export /smoke.bpf.o /output/objects'),
-        ('patchable', 'AOTJIT_PATCHABLE_JUMPS=1 /export /smoke.bpf.o /output/patchable'),
-        ('symbols', '/export /symbols.bpf.o /output/symbols'),
-    ]
+
+    def export_steps(driver, prefix):
+        return [
+            (prefix+'export', f'/{driver} /smoke.bpf.o /output/{prefix}objects'),
+            (prefix+'patchable', f'AOTJIT_PATCHABLE_JUMPS=1 /{driver} /smoke.bpf.o /output/{prefix}patchable'),
+            (prefix+'symbols', f'/{driver} /symbols.bpf.o /output/{prefix}symbols'),
+        ]
+
+    steps = export_steps('export', '')
+    if live:
+        files['live-export'] = live
+        steps.extend(export_steps('live-export', 'live-'))
     if checker:
         files['check_relocations'] = checker
         steps.insert(0, ('helper-check', '/check_relocations --helpers /symbols.bpf.o'))
