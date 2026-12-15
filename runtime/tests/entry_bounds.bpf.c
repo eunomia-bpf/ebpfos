@@ -21,65 +21,64 @@ struct wrapper {
 	__u32 suffix;
 };
 
-#ifdef CUBIC
-extern void cubictcp_cong_avoid(struct sock *, __u32, __u32);
-extern void cubictcp_init(struct sock *);
-extern void cubictcp_state(struct sock *, __u8);
-extern void cubictcp_cwnd_event_tx_start(struct sock *);
-extern __u32 cubictcp_recalc_ssthresh(struct sock *);
+#if defined(CUBIC) || defined(RENO)
+#ifdef RENO
+#define GROW tcp_reno_cong_avoid
+#define REDUCE tcp_reno_ssthresh
+#else
+#define GROW cubictcp_cong_avoid
+#define REDUCE cubictcp_recalc_ssthresh
+#endif
+extern void GROW(struct sock *, __u32, __u32);
+extern __u32 REDUCE(struct sock *);
 extern __u32 tcp_reno_undo_cwnd(struct sock *);
 
 struct tcp_congestion_ops {
+#ifdef CUBIC
 	void (*init)(struct sock *);
 	void (*set_state)(struct sock *, __u8);
 	void (*cwnd_event_tx_start)(struct sock *);
+#endif
 	__u32 (*ssthresh)(struct sock *);
 	__u32 (*undo_cwnd)(struct sock *);
 	void (*cong_avoid)(struct sock *, __u32, __u32);
 	char name[16];
 };
 
-SEC("struct_ops")
-void BPF_PROG(tx_start, struct sock *sk)
-{
-	cubictcp_cwnd_event_tx_start(sk);
-}
+#ifdef CUBIC
+extern void cubictcp_init(struct sock *);
+extern void cubictcp_state(struct sock *, __u8);
+extern void cubictcp_cwnd_event_tx_start(struct sock *);
 
 SEC("struct_ops")
-__u32 BPF_PROG(threshold, struct sock *sk)
-{
-	return cubictcp_recalc_ssthresh(sk);
-}
+void BPF_PROG(initialize, struct sock *sk) { cubictcp_init(sk); }
 
 SEC("struct_ops")
-__u32 BPF_PROG(undo, struct sock *sk)
-{
-	return tcp_reno_undo_cwnd(sk);
-}
+void BPF_PROG(state, struct sock *sk, __u8 next) { cubictcp_state(sk, next); }
 
 SEC("struct_ops")
-void BPF_PROG(initialize, struct sock *sk)
-{
-	cubictcp_init(sk);
-}
+void BPF_PROG(tx_start, struct sock *sk) { cubictcp_cwnd_event_tx_start(sk); }
+#endif
 
 SEC("struct_ops")
-void BPF_PROG(state, struct sock *sk, __u8 next)
-{
-	cubictcp_state(sk, next);
-}
+__u32 BPF_PROG(threshold, struct sock *sk) { return REDUCE(sk); }
+
+SEC("struct_ops")
+__u32 BPF_PROG(undo, struct sock *sk) { return tcp_reno_undo_cwnd(sk); }
 
 SEC("struct_ops")
 void BPF_PROG(grow_window, struct sock *sk, __u32 ack, __u32 acked)
 {
-	cubictcp_cong_avoid(sk, ack, acked);
+	GROW(sk, ack, acked);
 }
 
 SEC(".struct_ops")
 struct tcp_congestion_ops field_ops = {
+#ifdef CUBIC
 	.init = (void *)initialize,
 	.set_state = (void *)state,
 	.cwnd_event_tx_start = (void *)tx_start,
+#endif
 	.ssthresh = (void *)threshold,
 	.undo_cwnd = (void *)undo,
 	.cong_avoid = (void *)grow_window,
