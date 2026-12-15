@@ -14,7 +14,8 @@ int main(int argc, char **argv)
  bool shifted = !std::strcmp(argv[3], "shifted") || !std::strcmp(argv[3], "extended");
  bool nested = !std::strcmp(argv[3], "nested");
  bool choice = nested || !std::strcmp(argv[3], "choice");
- bool checked = choice || !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed") ||
+ bool optional = !std::strcmp(argv[3], "optional");
+ bool checked = optional || choice || !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed") ||
                 !std::strcmp(argv[3], "pointer") || !std::strcmp(argv[3], "local");
  bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined") || checked;
  unsigned errors = 0;
@@ -70,6 +71,7 @@ int main(int argc, char **argv)
    for (unsigned repeat = 0; repeat < (indexed ? 64 : 32); ++repeat) {
     unsigned requested = indexed ? (cpu + repeat / 2) % 8 : cpu;
     unsigned slot = shifted && !(repeat & 1) ? 7 : requested;
+    if (optional && !(repeat & 1)) slot = 7;
     if (choice && !(repeat & 1)) slot ^= 4;
     if (nested && (repeat & 1) && (requested & 2)) slot ^= 1;
     unsigned expected = slot < 4 ? slot : ~0U;

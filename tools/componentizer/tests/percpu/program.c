@@ -23,7 +23,11 @@ SEC("syscall") int joined(void *ctx)
 #endif
 			number = (void *)((unsigned long)&cpu_number + __per_cpu_offset[cpu]);
 	} else
+#ifdef NULL_ARM
+		number = 0;
+#else
 		number = (void *)((unsigned long)&cpu_number + __per_cpu_offset[cpu ^ 4]);
+#endif
 	return number ? *number : -1;
 #else
 	long index;

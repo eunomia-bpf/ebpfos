@@ -36,6 +36,7 @@ def test_guest(guest_arguments):
              'joined': ['-DJOINED_INDEX'], 'shifted': ['-DJOINED_INDEX', '-DSHIFTED_INDEX'],
              'integer': ['-DJOINED_INDEX', '-DINTEGER_GUARD'],
              'nested': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNESTED_CHOICE'],
+             'optional': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNULL_ARM'],
              'choice': ['-DJOINED_INDEX', '-DJOINED_POINTER'],
              'local': ['-DJOINED_INDEX', '-DINTEGER_GUARD', '-DLOCAL_GUARDS'],
              'pointer': ['-DJOINED_INDEX', '-DPOINTER_GUARD'],
@@ -86,7 +87,7 @@ def test_guest(guest_arguments):
             continue
         indexed = '-DJOINED_INDEX' in flags
         assert {row['route'] for row in rows} == ({'joined'} if indexed else {'existing', 'selected', 'merged'})
-        comparisons, null_returns = ('256', '192' if '-DSHIFTED_INDEX' in flags else '128') if indexed else ('128', '0')
+        comparisons, null_returns = ('256', '192' if '-DSHIFTED_INDEX' in flags or '-DNULL_ARM' in flags else '128') if indexed else ('128', '0')
         assert all(row['load_rc'] == '0' and row['comparisons'] == comparisons and
                    row['null_returns'] == null_returns and row['failures'] == '0' for row in rows), rows
         for row in rows:
