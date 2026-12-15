@@ -21,6 +21,7 @@
 #include "idioms/fixed_readonly_arguments.h"
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
+#include "idioms/pointer_predicates.h"
 #include "idioms/checked_pointer_reads.h"
 #include "idioms/finite_symbol_results.h"
 #include "idioms/global_read_address_cells.h"
@@ -1304,6 +1305,10 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
     return gep.getPointerOperand()==base && gep.accumulateConstantOffset(types.layout,bytes) &&
         bytes.isSignedIntN(64) && !__builtin_add_overflow(offset,bytes.getSExtValue(),&result);
   };
+  // Keep the comparison unchanged and preserve only a read description.
+  auto addressTest=[&](User *user) {
+    return !followLoadedPointers && ebpfos::addressWordNullTest(user);
+  };
   auto forwarded=[](CallBase &call,Value *value) {
     return call.getCalledOperand()!=value && (call.getCalledFunction() ||
         (!call.isInlineAsm() && any_of(call.args(),[&](const Use &use){return use.get()==value;})));
@@ -1415,7 +1420,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
             continue;
           }
           for(User *use:choice->users()) {
-            if(isa<DbgInfoIntrinsic>(use) || isa<ICmpInst>(use))continue;
+            if(isa<DbgInfoIntrinsic>(use) || isa<ICmpInst>(use) || addressTest(use))continue;
             if(isa<PHINode>(use) || isa<SelectInst>(use)) {
               choices.emplace_back(use,offset);continue;
             }
@@ -1450,6 +1455,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
       } else if (isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction)) {
         if (!enter(instruction,state.object,state.source,state.offset,state.layout))return false;
       } else if (auto *bits=dyn_cast<PtrToIntInst>(instruction)) {
+        if(addressTest(bits))continue;
         // Linux's scalar assembly ABI can carry a pointer unchanged into a
         // typed CPU slot. That consumer requires a BTF pointer at the compiled
         // entry, even when the source never dereferences this argument. This
