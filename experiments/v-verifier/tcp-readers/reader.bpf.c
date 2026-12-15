@@ -40,18 +40,27 @@ __u32 BPF_PROG(undo_window, struct sock *sk)
 	return tcp_reno_undo_cwnd(sk);
 }
 
-#ifdef GROWTH
 extern void tcp_reno_cong_avoid(struct sock *, __u32, __u32);
-#endif
 
-/* Registration requires a growth callback even for the recovery control. */
 SEC("struct_ops")
 void BPF_PROG(grow_window, struct sock *sk, __u32 ack, __u32 acked)
 {
-#ifdef GROWTH
 	tcp_reno_cong_avoid(sk, ack, acked);
-#endif
 }
+
+/* TCP requires this slot even for the control without window growth. */
+SEC("struct_ops")
+void BPF_PROG(hold_window, struct sock *sk, __u32 ack, __u32 acked)
+{
+}
+
+SEC(".struct_ops")
+struct tcp_congestion_ops control_ops = {
+	.ssthresh = (void *)read_socket,
+	.undo_cwnd = (void *)undo_window,
+	.cong_avoid = (void *)hold_window,
+	.name = "reader_test",
+};
 #endif
 
 SEC(".struct_ops")
