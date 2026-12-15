@@ -19,6 +19,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    ownership tables) is fixed at boot. Under `safe`, dynamically loaded
    components are untrusted inputs: the verifier must reject or ignore
    component-supplied relaxation or privilege annotations.
+   For callback downcasts, the [entry proof](../../formal/Instances/EBPFOS/SafeEntry.lean)
+   requires a resident binding for the table, slot, argument and member
+   offset. The component cannot enlarge the object by changing the load.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel
@@ -40,12 +43,18 @@ with the kernel verifier serving as the sole safety trust anchor:
    to kernel/operator policy definitions (or statically verified private
    ownership), so a submitted component cannot grant itself write access to
    arbitrary shared fields under `safe`.
+   The [B3 proof](../../formal/Instances/EBPFOS/SafeFields.lean) checks
+   field grants and buffer requirements across forwarding calls.
 5. **B2 lock, RCU, and refcount pairing plus loop/downcast boundaries.**
    Extend `safe`-mode pairing beyond basic locks to cover RCU read-side
    sections, inherited-lock non-release, and reference counts. Constrain
    `protocol-loop` termination assumptions and `container_of` downcasts via
    explicit ops-table / subsystem entry contracts rather than unconstrained
    compiler annotations.
+   The [B2 proof](../../formal/Instances/EBPFOS/SafeFrames.lean) covers
+   non-transferring frames. The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
+   derives the instruction bound for a counted poll and isolates the
+   producer progress assumption needed by an unbounded poll.
 6. **Real-bug negative corpus and KVM regression matrix.**
    Maintain reproducible KVM positive and negative test suites covering
    real Linux defect patterns (sleep-in-atomic, lock leak, double acquire,

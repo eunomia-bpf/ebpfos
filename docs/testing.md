@@ -888,6 +888,14 @@ and a single candidate can be compared with several baselines. This also
 works with one live `--image` run. If both options repeat, their counts
 must match. Without a baseline, each `--replay` gets a separate report.
 
+Add `--paired-summary` to the repeated replay above to append the median,
+minimum and maximum percentage change for each metric. Each pair contributes
+one change computed from its two boot medians. For example, changes of +20%
+and −20% give a median change of 0%. Supply at least two pairs and use each
+run directory once. Guest settings must match across the full set. Within
+each side, the recorded source revisions and kernel version must also agree.
+The individual tables remain available to inspect outliers.
+
 To reproduce the table after replacing the image, keep both run directories
 and run the following command. It prints Markdown without starting a guest
 or changing either directory.
