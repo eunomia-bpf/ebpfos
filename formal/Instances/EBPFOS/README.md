@@ -252,6 +252,19 @@ that one new entry alone witnesses the same minimum. This checks reuse
 of old reads only. Dropping a limiting entry can widen the window, so
 the old window cannot serve as the summary of the next snapshot.
 
+`refresh` starts with the known old window and intersects it with the
+new registrations. Two hints name current entries that set the lower
+and upper bounds. The same entry can supply both. Each hint must be a
+member of the replacement list and its resident view must give the
+claimed endpoint. `ends_iff` shows that suitable hints exist exactly
+when this candidate is the complete new window.
+
+A removed entry can still narrow the candidate. If the candidate or
+either hint fails, a full scan recovers any newly readable bytes.
+`refresh_eq` proves agreement with that scan for arbitrary hints,
+including empty or unresolved replacement lists. The resident layout
+must stay fixed. Argument positions still need a separate check.
+
 These results assume correct resident layouts, context words and entry
 binding. The subsystem must supply a live readable object and pass the
 address of the specified member. Other instruction sequences still

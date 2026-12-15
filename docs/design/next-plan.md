@@ -35,6 +35,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    only new registrations gives the same first loss. For a nonempty
    replacement, a single new registration witnesses any such loss.
    Newly enabled reads still require the updated window.
+   To refresh the range, two current entries can certify its endpoints
+   after intersecting the old window with new registrations. With a
+   full scan on failure, `refresh_eq` gives the exact updated window
+   for any pair of hints under the same resident layout.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel
