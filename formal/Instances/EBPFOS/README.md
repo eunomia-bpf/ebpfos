@@ -597,6 +597,43 @@ at least one edge, so the node count suffices even for cycles and shared
 callees. `B1.declarations_irrelevant` shows that replacing the function
 table leaves this check unchanged for fixed nodes, resources and boundary.
 
+For a replacement under the same resident boundary, `B1.Incremental`
+compares resolved caller-target pairs and owners of blocking operations.
+A change from a spin lock to a mutex can add a blocking operation even
+when the instructions are identical. Starting from additions and
+deletions, `affected` follows callers in the replacement graph.
+`unchanged` proves that every target outside this set keeps its mark.
+
+`refresh` discards all marks in this set before propagating through
+its nodes. Otherwise two recursive callers could keep each other marked
+after losing their last path to a blocker. `valid_refresh` proves that
+the resulting cache agrees with a full computation on every target.
+The initial cache comes from `B1.initial`, and each result can feed
+the next update. Direct reuse requires a valid cache for the previous
+graph under the same resident boundary.
+
+For an untrusted list, `certify` checks the previous graph in two
+directions. First, each listed owner must have a blocking operation
+or a call to a resident blocker or to an owner justified later in the
+list. Two recursive callers cannot justify each other without a path
+to a blocker. Second, no blocking operation or caller of a marked
+target may be missing. The first check excludes invented marks and
+the second catches omissions.
+
+`certify_initial` and `certify_refresh` prove that both full and
+incremental propagation produce certificates in the required order.
+The same set of marks in a different order can fail this check.
+`fromHint` then recomputes the replacement from scratch. For any
+supplied list, `checkHint_eq` proves that the final decision agrees
+with a full check, assuming complete resolved graphs and the same
+resident boundary throughout the comparison.
+
+`recheck_eq` gives the same admission decision as `B1.checkCalls`.
+All call contexts are checked again. Moving an RCU release across a
+call changes whether that call may sleep even if no mark changes.
+The comparison still scans both graphs. No timing improvement is
+assumed.
+
 `B1.checkCalls` checks the context at each verified call to a marked target.
 With the scope and typing premises above, `B1.reached_blocking_call` lifts
 this check to the state reached before the call. In the shared-leaf example
@@ -803,6 +840,30 @@ that request, the resident grant and the exact body at the field offset.
 Erasing the callee identities recovers the same memory execution and
 the same sequence of stores. This assumes accurate call paths, argument
 facts and body bindings for the snapshot.
+
+For a fixed table of resident objects, the publisher can check the
+alias premise once. `Resident.checkObjects` checks each nonempty extent
+against the type layout and the address space. Comparing consecutive
+objects in address order suffices to separate every pair.
+`checkViews` binds each concrete typed writable argument at a call to
+an object with the same base and type, sufficient capacity and write
+permission. A shorter view is fine. Read-only and untyped arguments
+cannot authorize a store, and forwarding preserves the original base.
+
+Starting from `IssuedFor` with no alias restriction, `observe` recovers
+an `Issued` execution for any object in the table. `objects_quiet`
+therefore gives both an empty store history and an unchanged value
+for every protected word across all listed objects.
+
+`table_trace` reconstructs final memory by replaying the stores in order.
+Each store fits inside a writable object and cannot overlap any other
+listed object. Its offset identifies the resident grant, the final
+callee's request and the certified body. For example, two objects may
+have the same type and a grant for the same field. If only one object
+is writable, `readonly_bytes` rules out even a temporary write to any
+byte of the other. `outside_writable` also covers gaps between objects.
+The table must describe real, live objects throughout the trace. These
+checks do not establish the provenance of the supplied addresses.
 
 For an aligned word inside the object, `Resident.writesAt` keeps the
 values stored at its address in execution order. Alignment rules out

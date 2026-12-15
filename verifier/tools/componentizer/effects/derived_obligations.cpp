@@ -15,6 +15,7 @@
 #include <vector>
 #include <deque>
 #include "../../../../tools/componentizer/native_set/derived_resource_summary.h"
+#include "derived_resource_flow.h"
 #include "derived_context_certificate.h"
 #include "derived_state_protocol.h"
 #define EBPFOS_SOURCE_BINDING_DOMAINS_LIBRARY
@@ -110,7 +111,7 @@ int main(int argc,char **argv) {
  for(auto &f:functions)resourceFunctions.push_back({f.unit,f.id,&f.source,f.contexts});
  ebpfos::contexts::SourceResources resources(resourceFunctions,[&](size_t index,const json::Object &event) {
   return domains.targets(index,event);
- });
+ },ebpfos::contexts::checkedResourceFlow);
  // Derive before moving source objects into the output: the solver retains
  // references while composing source callees across translation units.
  for(size_t i=0;i<functions.size();++i)resources.derive(i);

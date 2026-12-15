@@ -1,23 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Compare the compiler and actual kernel cold matcher, without executing code.
+// Check standalone entry metadata with the shared BTF layout and tag readers.
 #include "native_entry_abi.h"
 #include <bpf/libbpf.h>
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
-using u32=uint32_t;
-#define btf_type_by_id btf__type_by_id
-#define btf_type_is_func btf_is_func
-#define btf_type_is_func_proto btf_is_func_proto
-#define btf_type_vlen btf_vlen
-#define btf_name_by_offset btf__name_by_offset
-#include "../../../../kernel/kernel/ebpfos/function_arguments.h"
-#include "../../../../kernel/kernel/ebpfos/function_context_requirements.h"
-#undef btf_type_by_id
-#undef btf_type_is_func
-#undef btf_type_is_func_proto
-#undef btf_type_vlen
-#undef btf_name_by_offset
 int main(int argc,char **argv) {
  if(argc!=1) {
   assert(argc==5);
@@ -27,8 +14,8 @@ int main(int argc,char **argv) {
   int cf=btf__find_by_name_kind(compiled,argv[3],BTF_KIND_FUNC);
   assert(nf>0 && cf>0);
   auto reason=ebpfos::component_link::entryTypeRefusal(native,nf,compiled,cf);
-  bool kernel=cell_context_requirements(native,btf__type_by_id(native,nf),compiled,btf__type_by_id(compiled,cf));
-  assert(kernel==ebpfos::component_link::entryContextRequirements(native,nf,compiled,cf));
+  bool compatible=ebpfos::component_link::entryContextRequirements(native,nf,compiled,cf);
+  assert(compatible==(std::strcmp(argv[4],"compatible")==0));
   if((reason.empty()?std::string("compatible"):reason)!=argv[4]) {
    std::fprintf(stderr,"source entry context: expected %s, got %s\n",argv[4],reason.empty()?"compatible":reason.c_str());
    return 1;
@@ -87,13 +74,43 @@ int main(int argc,char **argv) {
  }
  for(const char *bad:{"bpf:abi-align:","bpf:abi-align:0","bpf:abi-align:03","bpf:abi-align:-8", "bpf:abi-align:4294967296"})
   assert(cell_abi_alignment_tag(bad)==~0u);
+ // A matching number of variadic arguments does not imply matching types.
+ auto tail=[](const char *declared,const char *compiled) {
+  auto make=[](btf *types,const char *tail) {
+   int word=btf__add_int(types,"word",8,0);
+   int proto=btf__add_func_proto(types,word);
+   assert(!btf__add_func_param(types,"first",word));
+   assert(!btf__add_func_param(types,nullptr,0));
+   int fn=btf__add_func(types,"entry",BTF_FUNC_GLOBAL,proto);
+   assert(fn>0);
+   if(tail)assert(btf__add_decl_tag(types,tail,fn,-1)>0);
+   return fn;
+  };
+  auto *n=btf__new_empty(),*c=btf__new_empty();
+  auto reason=ebpfos::component_link::entryTypeRefusal(n,make(n,declared),c,make(c,compiled));
+  btf__free(n);btf__free(c);
+  return reason;
+ };
+ const char *pair="native:variadic_scalar_tail:s32,u64";
+ assert(tail(pair,pair).empty());
+ for(auto *other:{"native:variadic_scalar_tail:s32","native:variadic_scalar_tail:u32,u64",
+                  "native:variadic_scalar_tail:s32,bad","native:variadic_tail_unused"}) {
+  assert(tail(pair,other)=="variadic_tail_contract");
+  assert(tail(other,pair)=="variadic_tail_contract");
+ }
+ assert(tail(pair,nullptr)=="variadic_tail_contract");
+ assert(tail(nullptr,pair)=="variadic_tail_contract");
  unsigned checks=0;
- const char *contracts[]={"context_acquire:lock","context_release:lock",
-  "context_acquire_shared:lock","context_release_shared:lock","context_try_acquire_shared:1:lock",
-  "context_try_acquire:1:lock","context_require:lock",
-  "context_require:irq","context_require:rcu","context_require:reference",
-  "context_require_shared:lock","context_exclude:lock","context_future:unmodeled"};
- for(auto *contract:contracts)for(unsigned shape=0;shape<3;++shape)
+ // Keep the expected classifications independent of the decoder under test.
+ const struct { const char *name; bool precondition; } contracts[]={
+  {"context_acquire:lock",false},{"context_release:lock",false},
+  {"context_acquire_shared:lock",false},{"context_release_shared:lock",false},
+  {"context_try_acquire_shared:1:lock",false},{"context_try_acquire:1:lock",false},
+  {"context_require:lock",true},{"context_require:irq",true},
+  {"context_require:rcu",true},{"context_require:reference",true},
+  {"context_require_shared:lock",true},{"context_exclude:lock",true},
+  {"context_future:unmodeled",false}};
+ for(auto [contract,precondition]:contracts)for(unsigned shape=0;shape<3;++shape)
   for(unsigned mode=0;mode<9;++mode) {
    auto *n=btf__new_empty(),*c=btf__new_empty();
    auto make=[&](btf *types,bool native) {
@@ -121,9 +138,7 @@ int main(int argc,char **argv) {
    }
    // Non-context compiler metadata is not a calling requirement.
    assert(btf__add_decl_tag(c,"ebpfos.source.body:test",cf,-1)>0);
-   bool expected=mode==0 || ((mode==1||mode==3) &&
-                 ebpfos::component_link::entryContextPrecondition(contract));
-   assert(cell_context_requirements(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf))==expected);
+   bool expected=mode==0 || ((mode==1||mode==3) && precondition);
    assert(ebpfos::component_link::entryContextRequirements(n,nf,c,cf)==expected);
    assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
    btf__free(n);btf__free(c);++checks;
@@ -134,8 +149,8 @@ int main(int argc,char **argv) {
   int word=btf__add_int(c,"u64",8,0),proto=btf__add_func_proto(c,word);
   int fn=btf__add_func(c,"entry",BTF_FUNC_GLOBAL,proto);
   if(mode)assert(btf__add_decl_tag(c,mode==1?"context_require:lock":"context_acquire:lock",fn,-1)>0);
-  assert(cell_context_requirements(n,nullptr,c,btf__type_by_id(c,fn))==(mode==0));
+  assert(ebpfos::component_link::entryContextRequirements(n,0,c,fn)==(mode==0));
   btf__free(n);btf__free(c);
  }
- std::printf("native context contracts: %u compiler/kernel parity controls passed\n",checks);
+ std::printf("native context contracts: %u standalone controls passed\n",checks);
 }

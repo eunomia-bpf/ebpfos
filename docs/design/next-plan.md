@@ -36,6 +36,13 @@ with the kernel verifier serving as the sole safety trust anchor:
    balanced frames, a typed start and sound native effects, a blocking
    operation requires zero spin-lock and RCU depths in the current state
    and at each suspended return point. Interrupts may be off on return.
+   With a fixed resident boundary, `Incremental.valid_refresh` proves
+   that recomputing marks for changed owners and their callers agrees
+   with a full analysis, including after deleting edges from cycles.
+   Each call still needs its current context checked. For an untrusted
+   cache, `checkHint_eq` proves that validating the blocking paths and
+   checking for omissions, with a full scan on failure, preserves the
+   decision for every supplied list.
    The [guest cases](../../runtime/tests/test_b1_closure.py) exercise the
    kernel separately, including sibling calls inside an RCU read section.
 3. **Bidirectional modular contract verification (`nonnull`, `readonly`, `buf+len`).**
@@ -75,6 +82,12 @@ with the kernel verifier serving as the sole safety trust anchor:
    for every store overlapping the observed object. With consistent
    aliases, an aligned word without a grant receives no stores, even
    if a writer would restore the original value.
+   For a fixed table of live objects, the [resident checks](../../formal/Instances/EBPFOS/SafeFields.lean)
+   derive alias consistency for all listed objects by checking adjacent
+   extents and binding typed writable arguments to their original bases.
+   Replaying all stores reconstructs memory. Each store fits in one
+   writable object, so a type grant leaves read-only instances untouched.
+   Extracting accurate object and argument facts remains open.
 5. **B2 lock, RCU, and refcount pairing plus loop/downcast boundaries.**
    Extend `safe`-mode pairing beyond basic locks to cover RCU read-side
    sections, inherited-lock non-release, and reference counts. Constrain
