@@ -105,6 +105,28 @@ stopped before boot on the launch argument type. Run 5557 collected the
 load errors but looked for the diagnostic on standard error. Run 5559
 retained the separate kernel logs.
 
+## Comparison with the resident warning function
+
+Run 3915 used revision `53b0b2e1e9` and kernel `81f3c1f685` with
+the same four pairs in one guest. The guest recorded the presence of
+`bpf_ebpfos_warn_once` before loading either variant. The four original
+objects returned `-EINVAL`. All four replacements reached later checks
+and returned `-EACCES`. No object published or ran. All lists were empty.
+
+| Entry | First remaining check |
+| --- | --- |
+| Reno | First argument of `tcp_slow_start` |
+| CUBIC | Access through a possibly null pointer |
+| Fair | Four unverified calls |
+| Clock | Two unverified calls |
+
+The [rows for run 3915](results.csv) include the full callee lists.
+Replay with `--report 3915 DIR`, where `DIR` is the retained output
+directory. For older runs without the symbol record, the first lowered
+result determines which diagnostics the remaining pairs must match.
+Replaying 3811 preserved all four missing-function results. Replaying
+3897 and 3902 reproduced the same eight outcomes as 3915.
+
 ## Limits and conclusion
 
 The thirteen calls resolve to nine candidate records. Both TCP objects
@@ -116,5 +138,6 @@ and preserve reporting, taint, panic policy and normal continuation.
 Other call and store checks remain in force.
 
 The prototype removed the native payloads and preserved the continuations.
-The missing resident function still prevents safe admission. No trusted
-or livepatch retry was used.
+The earlier image lacked the resident function. With it, argument,
+pointer and callee checks still prevent admission. No trusted or livepatch
+retry was used.

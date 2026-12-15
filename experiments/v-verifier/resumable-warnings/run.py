@@ -188,6 +188,8 @@ def compare(tree, out, cases=CASES):
     files = component_files(out)
     launch = ['set -e', 'export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1',
               '/bin/busybox mount -t bpf bpf /sys/fs/bpf',
+              """/bin/busybox awk '$3=="bpf_ebpfos_warn_once" {seen=1} END {print seen+0}' """
+              '/proc/kallsyms > /output/resident',
               """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }"""]
     for case in cases:
         for variant in ['original', 'lowered']:
@@ -205,39 +207,71 @@ def compare(tree, out, cases=CASES):
           memory_mib=1024, retire_staging=True)
 
 
+def resident_diagnostic(case, lines):
+    if case in ('reno', 'cubic'):
+        reason = {'reno': 'unsatisfied argument contract for tcp_slow_start arg#0',
+                  'cubic': "invalid mem access 'trusted_ptr_or_null_'"}[case]
+        assert any(reason in line for line in lines), (case, lines)
+        return reason
+    expected = {
+        'fair': ['__dequeue_entity', '__update_load_avg_cfs_rq', '__update_load_avg_se', 'hrtick_start_fair'],
+        'clock': ['_update_idle_rq_clock_pelt', 'sched_clock_cpu'],
+    }
+    edges = sorted(line.split('verified -> unverified: ')[1] for line in lines
+                   if 'verified -> unverified: ' in line)
+    assert case in expected and edges == expected[case], (case, lines)
+    return 'unverified callees ' + ' '.join(edges)
+
+
 def measurements(out, cases=CASES):
     def read(name):
         return gzip.open(out / 'paired' / (name + '.gz'), 'rt').read().strip()
 
     assert read('launch.rc') == '0'
+    raw = out / 'paired'
+    # Archives predating the symbol check still describe a single boot.
+    resident = None
+    if (raw / 'resident.gz').exists():
+        resident = {'0': False, '1': True}[read('resident')]
+    missing = 'cannot find address for kernel function bpf_ebpfos_warn_once'
     for case, variant in product(cases, ('original', 'lowered')):
         label = case + '-' + variant
         counts = object_counts(out / case, variant)
         assert json.loads(read(label + '.list')) == []
         if read(label + '.rc') == '0':
+            assert variant == 'lowered' and resident is not False, label
+            resident = True
             result = json.loads(read(label + '.out'))
             assert result['policy'] == 'safe' and result['tier'] == 'verified'
             assert result['entry_tiers'] == {cases[case]['inputs'][0]: 'verified'}
             assert json.loads(read(label + '.rollback'))['rolled_back'] == result['id']
             yield case, variant, *counts, 1, 'verified'
         else:
-            assert read(label + '.rc') == '1'
+            assert read(label + '.rc') == '1' and not (raw / (label + '.rollback.gz')).exists()
             error = read(label + '.err')
-            for log in (out / 'paired' / (label + '.logs')).glob('*/*.gz'):
-                error += gzip.open(log, 'rt').read()
-            expected = ('cannot find address for kernel function bpf_ebpfos_warn_once'
-                        if variant == 'lowered' else 'load failed: -EINVAL')
-            assert expected in error, (label, error)
+            if variant == 'original':
+                expected = 'load failed: -EINVAL'
+                assert expected in error, (label, error)
+            else:
+                log, = (raw / (label + '.logs')).glob('*/*.gz')
+                lines = gzip.open(log, 'rt').read().splitlines()
+                if resident is None:
+                    resident = missing not in lines
+                assert resident == (missing not in lines), label
+                status = '-EACCES' if resident else '-EINVAL'
+                assert 'load failed: ' + status in error, (label, error)
+                expected = resident_diagnostic(case, lines) if resident else missing
             yield case, variant, *counts, 0, expected
 
 
 if __name__ == '__main__':
     if sys.argv[1] == '--report':
         _, _, job, output = sys.argv
+        rows = list(measurements(Path(output)))
         writer = csv.writer(sys.stdout, lineterminator='\n')
         writer.writerow(['case', 'variant', 'native_bytes', 'instruction_slots', 'warning_calls',
                          'published', 'first_diagnostic', 'job'])
-        for row in measurements(Path(output)):
+        for row in rows:
             writer.writerow((*row, int(job)))
     else:
         tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
