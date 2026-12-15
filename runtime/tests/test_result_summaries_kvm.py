@@ -14,6 +14,19 @@ from tools import toolchain
 from tools.common import run_logged
 
 
+def _check_call_result(log, function, *registers):
+    """Inspect the caller state immediately after each summarized call."""
+    lines = log.splitlines()
+    calls = [i for i, line in enumerate(lines)
+             if f"('{function}') is global and assumed valid" in line]
+    assert calls, (function, log[-1200:])
+    for i in calls:
+        # Pointer IDs vary between calls. Keep the actual type and extent.
+        state = [value.partition('(id=')[0] for value in lines[i + 1].partition(': ')[2].split()]
+        for register in registers:
+            assert register in state, (function, register, state)
+
+
 @pytest.mark.guest
 def test_nullable_summaries(request, tmp_path):
     tree = request.config.getoption('--runtime-tree')
@@ -93,6 +106,12 @@ def test_nullable_summaries(request, tmp_path):
                         assert reason in log, (mode, policy, name, log[-1200:])
                     continue
                 detail = (mode, policy, name, row, log[-1200:])
+                if policy == 'safe' and name == 'null-0':
+                    for fn in ('u_null_leaf', 'u_null_forward', 'u_null_byte'):
+                        _check_call_result(log, fn, 'R0=0')
+                if policy == 'safe' and name == 'typed-0':
+                    for fn in ('u_ops_result', 'u_ops_forward'):
+                        _check_call_result(log, fn, 'R0=rdonly_ptr_or_null_file_operations')
                 if not cases[name] or policy == 'livepatch':
                     assert (row['loaded'], row['error']) == ('1', '0'), detail
                     continue
@@ -136,8 +155,8 @@ def test_record_summaries(request, tmp_path):
     refusal = {
         'bad_program_storage': storage, 'bad_program_bridge': storage,
         'bad_forged': storage, 'bad_borrowed': storage, 'bad_second_branch': storage,
-        'bad_bounds': bounds, 'bad_hidden_bounds': bounds,
-        'bad_write': write, 'bad_hidden_write': write,
+        'bad_bounds': 'R3 ' + bounds, 'bad_hidden_bounds': bounds,
+        'bad_write': 'R0 ' + write, 'bad_hidden_write': write,
         'bad_hidden_borrowed': 'cannot spill pointers to stack into stack frame of the caller',
         'bad_hidden_overwrite': "invalid mem access 'scalar'",
     }
@@ -174,6 +193,13 @@ def test_record_summaries(request, tmp_path):
                 log = read(name+'.verifier')
                 assert refusal[name] in log, (label, row, log[-1200:])
         if safe:
+            # Scalar fields must stay scalar even beside a returned pointer.
+            _check_call_result(read('ro_first.verifier'), 'compiled_ro_first',
+                               'R0=rdonly_mem(sz=14)', 'R3=scalar()')
+            _check_call_result(read('ro_second.verifier'), 'compiled_ro_second',
+                               'R0=scalar()', 'R3=rdonly_mem(sz=17)')
+            _check_call_result(read('ro_both.verifier'), 'compiled_ro_both',
+                               'R0=rdonly_mem(sz=16)', 'R3=rdonly_mem(sz=15)')
             for name in ('ro_array', 'bad_hidden_program'):
                 log = read(name+'.verifier')
                 _, returned, caller = log.partition('returning from callee:')
