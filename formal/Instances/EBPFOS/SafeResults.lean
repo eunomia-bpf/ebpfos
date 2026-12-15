@@ -1,6 +1,7 @@
 import Core.NativeCells
 import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.FieldReader
+import Core.RootDiscovery
 
 /-! Read-only byte results for local functions. The analysis supplies the
 possible origins at each return, including the precise producing call for
@@ -670,6 +671,487 @@ example : validate 1 (.advance (.advance (.input 0) 3) 1) [⟨0, 4, false⟩] =
     validate 1 .null [optional] = none := by decide
 
 end Relative
+
+namespace AddressTest
+
+/-- A comparison may have the constant on either side. Other uses of
+the integer word, including stores, cannot serve as null tests. -/
+inductive Use (width : Nat) where
+  | compare (equal : Bool) (constant : BitVec width)
+  | other
+
+variable {width : Nat} {uses : List (Use width)} {integral : Bool} {u : Use width}
+
+def check (integral : Bool) (uses : List (Use width)) : Bool :=
+  integral && decide (width = 64) && !uses.isEmpty && uses.all fun
+    | .compare _ k => k == 0
+    | .other => false
+
+/-- Evaluate the actual comparison on the converted address. -/
+def observe (addr : BitVec 64) : Use width → Option Bool
+  | .compare equal k => some ((BitVec.ofNat width addr.toNat == k) == equal)
+  | .other => none
+
+def onNull : Use width → Bool
+  | .compare equal _ => equal
+  | .other => false
+
+theorem observes (ok : check integral uses = true) (mem : u ∈ uses) (addr : BitVec 64) :
+    observe addr u = some (if addr = 0 then onNull u else !onNull u) := by
+  simp only [check, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨⟨_, rfl⟩, _⟩, every⟩ := ok
+  have test := List.all_eq_true.mp every u mem
+  cases u with
+  | other => contradiction
+  | compare equal k =>
+    have zero : k = 0 := beq_iff_eq.mp test
+    subst k
+    rw [observe, BitVec.ofNat_toNat, BitVec.setWidth_eq]
+    by_cases h : addr = 0
+    · simp [h, onNull]
+    · have ne : (addr == 0) = false := beq_eq_false_iff_ne.mpr h
+      rw [ne, if_neg h]
+      cases equal <;> rfl
+
+/-- For integral pointers and nonempty lists, the check is exact among
+conversions no wider than the source. A narrower word cannot distinguish
+zero from the first address above its range. Widening is outside the rule. -/
+theorem check_iff (narrow : width ≤ 64) (used : uses ≠ []) :
+    check true uses = true ↔
+      ∀ u ∈ uses, ∀ addr, observe addr u =
+        some (if addr = 0 then onNull u else !onNull u) := by
+  constructor
+  · exact fun ok _ mem addr => observes ok mem addr
+  · intro exactTest
+    have full : width = 64 := by
+      apply Classical.byContradiction
+      intro ne
+      obtain ⟨use, mem⟩ := List.exists_mem_of_ne_nil uses used
+      have bound : 2^width < (2:Nat)^64 := Nat.pow_lt_pow_of_lt (by decide) (by omega)
+      let high := BitVec.ofNat 64 (2^width)
+      have val : high.toNat = 2^width := by
+        simp [high, BitVec.toNat_ofNat, Nat.mod_eq_of_lt bound]
+      have pos : high ≠ 0 := by
+        intro eq
+        have nz : 0 < (2:Nat)^width := Nat.pow_pos (by decide)
+        rw [eq] at val
+        change 0 = 2^width at val
+        omega
+      have same : observe high use = observe 0 use := by
+        have trunc : BitVec.ofNat width high.toNat = BitVec.ofNat width (0 : BitVec 64).toNat := by
+          apply BitVec.eq_of_toNat_eq
+          rw [BitVec.toNat_ofNat, val, Nat.mod_self, BitVec.toNat_ofNat]
+          exact (Nat.zero_mod _).symm
+        cases use <;> simp only [observe, trunc]
+      rw [exactTest use mem, exactTest use mem, if_neg pos, if_pos rfl] at same
+      cases h : onNull use <;> simp [h] at same
+    subst width
+    simp only [check, decide_true, Bool.true_and, Bool.and_eq_true]
+    refine ⟨by simpa using used, List.all_eq_true.mpr ?_⟩
+    intro use mem
+    have h := exactTest use mem 0
+    cases use with
+    | other => contradiction
+    | compare equal k =>
+      have zero : (0 : BitVec 64) = k := by
+        cases equal <;> simpa [observe, onNull] using h
+      exact beq_iff_eq.mpr zero.symm
+
+/-- Both integral addresses are converted before an ordinary bitwise
+OR. Only the comparison observes the combined word. -/
+def paired (x y : BitVec 64) : Use width → Option Bool
+  | .compare equal k =>
+    some (((BitVec.ofNat width x.toNat ||| BitVec.ofNat width y.toNat) == k) == equal)
+  | .other => none
+
+private theorem paired_eq (x y : BitVec 64) (use : Use width) :
+    paired x y use = observe (x ||| y) use := by
+  cases use <;> simp only [paired, observe, BitVec.toNat_or, BitVec.ofNat_or]
+
+private theorem or_null (x y : BitVec 64) : x ||| y = 0 ↔ x = 0 ∧ y = 0 :=
+  BitVec.or_eq_zero_iff
+
+private theorem or_nil (x : BitVec 64) : x ||| 0 = x := BitVec.or_zero
+
+private theorem paired_observes (ok : check integral [u] = true) (x y : BitVec 64) :
+    paired x y u = some (if x = 0 ∧ y = 0 then onNull u else !onNull u) := by
+  simp only [paired_eq, observes ok (List.mem_singleton_self u), or_null]
+
+/-- Checking the final comparison is exact for the pair too. Fixing
+the other input at zero recovers the single-address necessity result. -/
+theorem paired_iff (narrow : width ≤ 64) :
+    check true [u] = true ↔
+      ∀ x y, paired x y u = some (if x = 0 ∧ y = 0 then onNull u else !onNull u) := by
+  constructor
+  · exact paired_observes
+  · intro exactPair
+    apply (check_iff narrow (by simp)).mpr
+    intro v mem x
+    obtain rfl := List.mem_singleton.mp mem
+    simpa only [paired_eq, or_nil, and_true, eq_self] using exactPair x 0
+
+/-- After both operands have been evaluated, equality splits into
+two tests joined by AND and inequality into two tests joined by OR. -/
+theorem split_pair (ok : check integral [u] = true) (x y : BitVec 64) :
+    paired x y u = (do
+      let a ← observe x u
+      let b ← observe y u
+      return if onNull u then a && b else a || b) := by
+  have test := observes ok (List.mem_singleton_self u)
+  rw [paired_observes ok, test, test]
+  by_cases hx : x = 0 <;> by_cases hy : y = 0 <;> cases h : onNull u <;>
+    simp [hx, hy, h]
+
+/-- Exact information about either input when its sibling is unknown.
+On the nonzero branch every left address remains possible, including
+zero. The right witness need not come from any particular program. -/
+theorem possible_iff (ok : check integral [u] = true) (x : BitVec 64) (bit : Bool) :
+    (∃ y, paired x y u = some bit) ↔ (bit = onNull u → x = 0) := by
+  constructor
+  · rintro ⟨y, pair⟩ rfl
+    rw [paired_observes ok] at pair
+    split at pair
+    · exact ‹x = 0 ∧ y = 0›.1
+    · cases h : onNull u <;> simp [h] at pair
+  · intro valid
+    by_cases zero : bit = onNull u
+    · exact ⟨0, by rw [paired_observes ok, if_pos (And.intro (valid zero) (rfl : (0 : BitVec 64) = 0)), zero]⟩
+    · refine ⟨1, ?_⟩
+      rw [paired_observes ok, if_neg (fun h => (by decide : (1 : BitVec 64) ≠ 0) h.2)]
+      cases bit <;> cases h : onNull u <;> simp [h] at zero ⊢
+
+/-- Recover the premise for classification or borrowing. A nonzero
+pair requires an independent null fact about the other address. -/
+theorem recover_test {x y : BitVec 64} {bit : Bool} (ok : check integral [u] = true)
+    (pair : paired x y u = some bit) (guard : bit ≠ onNull u → y = 0) :
+    observe x u = some bit := by
+  by_cases zero : bit = onNull u
+  · have hx := (possible_iff ok x bit).mp ⟨y, pair⟩ zero
+    rw [observes ok (List.mem_singleton_self u), if_pos hx, zero]
+  · simpa only [paired_eq, guard zero, or_nil] using pair
+
+/-- Recover the selected source of a nullable result, including
+forwarded choices. A comparison alone cannot supply a core type. -/
+theorem classify {inputs : Nullable.Inputs} {c : Nullable.Claim} {b : Boundary}
+    {v : Nullable.Value} {bit : Bool}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (tested : observe v.address u = some bit)
+    (valid : Nullable.checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (claim : Nullable.decode (inputs.claims owner) = some c)
+    (safe : Admitted p b) (verified : b.member owner = some .verified)
+    (row : inputs.storage slot = some v) :
+    off = 0 ∧ (∀ id ∈ providers, b.member id = some .verified) ∧
+      if bit = onNull u then v = .scalar 0 else
+        ∃ id base, c = .core id ∧ v = .object id base true ∧ base ≠ 0 := by
+  obtain ⟨zero, chain, actual, stored, supported⟩ :=
+    Nullable.origin valid result claim safe verified
+  have same := Option.some.inj (stored.symm.trans row)
+  subst actual
+  refine ⟨zero, chain, ?_⟩
+  rw [observes ok mem] at tested
+  cases v with
+  | scalar bits =>
+    have eq : bits = 0 := supported
+    simp [Nullable.Value.address, eq] at tested
+    simp [eq, tested]
+  | object id base permanent =>
+    obtain ⟨ty, pos, stable⟩ := supported
+    rw [Nullable.Value.address, if_neg pos, Option.some.injEq] at tested
+    have different : bit ≠ onNull u := by
+      rw [← tested]
+      cases onNull u <;> decide
+    rw [if_neg different]
+    exact ⟨id, base, ty, by rw [stable], pos⟩
+
+/-- A comparison on the returned word can discharge the null guard.
+The argument index and extent still come from the checked expression
+and the caller's borrow, even if other inputs have the same address. -/
+theorem borrow {args : Nat → BitVec 64} {body : Relative.Expr} {src : Option Nat}
+    {addr : BitVec 64} {claims : List Relative.Claim} {c : Relative.Claim}
+    {readable : Nat → Prop} {arity size field : Nat}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (nonzero : observe addr u = some (!onNull u))
+    (valid : Relative.validate arity body claims = some c)
+    (actual : Relative.Produces args body src addr)
+    (base : 0 < (args c.index).toNat)
+    (caller : FieldReader.Borrow readable (args c.index) size (c.delta + field)) :
+    src = some c.index ∧ addr.toNat = (args c.index).toNat + c.delta ∧
+      0 < addr.toNat ∧ FieldReader.Borrow readable addr (size - c.delta) field := by
+  apply Relative.result_borrow valid actual base (.inr ?_) caller
+  intro eq
+  rw [observes ok mem, if_pos eq] at nonzero
+  cases h : onNull u <;> simp [h] at nonzero
+
+/-- A pointer choice preserves the selected value unchanged. Follow
+edges from the tested pointer back to the return that supplied it. -/
+inductive Choice (n : Nat) where
+  | source (owner : Nat)
+  | join (first : Fin n) (rest : List (Fin n))
+
+variable {n : Nat} {graph : Fin n → Choice n} {root : Fin n}
+
+/-- A finite selection can visit a join repeatedly. It must end at
+an actual producer, regardless of whether other paths terminate. -/
+inductive Selects (graph : Fin n → Choice n) : Fin n → Nat → Prop where
+  | source {i id} : graph i = .source id → Selects graph i id
+  | join {i j id first rest} : graph i = .join first rest → j ∈ first :: rest →
+      Selects graph j id → Selects graph i id
+
+private def incoming (graph : Fin n → Choice n) (i j : Fin n) : Bool :=
+  match graph i with
+  | .source _ => false
+  | .join first rest => (first :: rest).contains j
+
+def owners (graph : Fin n → Choice n) (root : Fin n) : List Nat :=
+  (RootDiscovery.discover [root] (incoming graph)).filterMap fun i =>
+    match graph i with
+    | .source id => some id
+    | .join .. => none
+
+/-- Enumerating the finite graph preserves exactly the possible
+producer identities, including choices with cycles and shared inputs. -/
+theorem owners_exact : owner ∈ owners graph root ↔ Selects graph root owner := by
+  constructor
+  · intro mem
+    obtain ⟨i, found, value⟩ := List.mem_filterMap.mp mem
+    have selected : Selects graph i owner := by
+      cases h : graph i with
+      | source id =>
+        simp [h] at value
+        exact .source (value ▸ h)
+      | join => simp [h] at value
+    have reach := (RootDiscovery.discovery_exact ..).mp found
+    clear value found
+    induction reach with
+    | root mem =>
+      simp at mem
+      exact mem ▸ selected
+    | @next before after _ edge ih =>
+      cases h : graph before with
+      | source => simp [incoming, h] at edge
+      | join first rest => exact ih (.join h (by simpa [incoming, h] using edge) selected)
+  · intro path
+    apply List.mem_filterMap.mpr
+    suffices ∀ i, Selects graph i owner → RootDiscovery.Reached [root] (incoming graph) i →
+        ∃ j, RootDiscovery.Reached [root] (incoming graph) j ∧ graph j = .source owner by
+      obtain ⟨j, reached, src⟩ := this root path (.root (by simp))
+      exact ⟨j, (RootDiscovery.discovery_exact ..).mpr reached, by simp [src]⟩
+    clear path
+    intro i sel
+    induction sel with
+    | source h => exact fun reach => ⟨_, reach, h⟩
+    | join h mem _ ih =>
+      intro reach
+      exact ih (.next reach (by simpa [incoming, h] using mem))
+
+variable {inputs : Nullable.Inputs} {b : Boundary} {c : Nullable.Claim}
+
+/-- Combine the producers of one pointer choice. A failed decoding
+persists even when another producer always returns null. -/
+private def combine : Option Nullable.Claim → Option Nullable.Claim → Option Nullable.Claim
+  | none, _ | _, none => none
+  | some .nullOnly, x | x, some .nullOnly => x
+  | some (.core i), some (.core j) => if i = j then some (.core i) else none
+
+private def allows (result : Option Nullable.Claim) (target : Nullable.Claim) : Prop :=
+  ∃ sub, result = some sub ∧ (sub = .nullOnly ∨ sub = target)
+
+private theorem combine_iff (x y : Option Nullable.Claim) :
+    allows (combine x y) c ↔ allows x c ∧ allows y c := by
+  match x, y with
+  | none, _ | some _, none => simp [combine, allows]
+  | some .nullOnly, some _ | some (.core _), some .nullOnly => simp [combine, allows]
+  | some (.core i), some (.core j) =>
+    by_cases h : i = j
+    · simp [combine, h, allows]
+    · simp [combine, h, allows]
+      rintro rfl
+      exact fun eq => h (by cases eq; rfl)
+
+private def gather (b : Boundary) (inputs : Nullable.Inputs) : List Nat → Option Nullable.Claim
+  | [] => some .nullOnly
+  | id :: ids =>
+    if b.member id = some .verified then
+      combine (Nullable.decode (inputs.claims id)) (gather b inputs ids)
+    else none
+
+private theorem gather_iff (ids : List Nat) :
+    allows (gather b inputs ids) c ↔
+      ∀ id ∈ ids, b.member id = some .verified ∧ allows (Nullable.decode (inputs.claims id)) c := by
+  induction ids with
+  | nil => simp [gather, allows]
+  | cons id ids ih =>
+    rw [gather, List.forall_mem_cons]
+    split
+    · rename_i tier
+      simp [combine_iff, ih, tier]
+    · rename_i tier
+      simp [allows, tier]
+
+/-- Infer the strongest common declaration without a requested type.
+An empty set has no producer and cannot establish a null result. -/
+def inferChoice (graph : Fin n → Choice n) (root : Fin n)
+    (b : Boundary) (inputs : Nullable.Inputs) : Option Nullable.Claim :=
+  let ids := owners graph root
+  if ids.isEmpty then none else gather b inputs ids
+
+private theorem infer_allows : allows (inferChoice graph root b inputs) c ↔
+    (∃ id, Selects graph root id) ∧
+    ∀ id, Selects graph root id → b.member id = some .verified ∧
+      allows (Nullable.decode (inputs.claims id)) c := by
+  simp only [inferChoice, ← owners_exact]
+  cases owners graph root with
+  | nil => simp [allows]
+  | cons => simp [gather_iff]
+
+def checkChoice (graph : Fin n → Choice n) (root : Fin n)
+    (b : Boundary) (inputs : Nullable.Inputs) (c : Nullable.Claim) : Bool :=
+  decide (Nullable.decode [c] = some c) &&
+    (inferChoice graph root b inputs).any fun sub => decide (sub = .nullOnly ∨ sub = c)
+
+theorem choice_iff : checkChoice graph root b inputs c = true ↔
+    Nullable.decode [c] = some c ∧ (∃ id, Selects graph root id) ∧
+    ∀ id, Selects graph root id → b.member id = some .verified ∧
+      ∃ sub, Nullable.decode (inputs.claims id) = some sub ∧ (sub = .nullOnly ∨ sub = c) := by
+  simp only [checkChoice, Bool.and_eq_true, decide_eq_true_eq]
+  apply and_congr_right
+  intro _
+  apply Iff.trans _ (infer_allows (graph := graph) (root := root) (b := b) (inputs := inputs) (c := c))
+  cases inferChoice graph root b inputs <;> simp [allows]
+
+/-- The inferred declaration is itself supplied by a reachable
+producer. It accepts exactly the callers justified by all producers.
+In particular, an all-null choice cannot invent a core type. -/
+theorem infer_exact : inferChoice graph root b inputs = some c ↔
+    checkChoice graph root b inputs c = true ∧
+    ∃ id, Selects graph root id ∧ Nullable.decode (inputs.claims id) = some c := by
+  constructor
+  · intro inferred
+    have accepted : allows (inferChoice graph root b inputs) c := ⟨c, inferred, .inr rfl⟩
+    obtain ⟨nonempty, every⟩ := infer_allows.mp accepted
+    have witness : ∃ id, Selects graph root id ∧ Nullable.decode (inputs.claims id) = some c := by
+      apply Classical.byContradiction
+      intro missing
+      have only : allows (inferChoice graph root b inputs) .nullOnly := by
+        apply infer_allows.mpr
+        refine ⟨nonempty, ?_⟩
+        intro id path
+        obtain ⟨tier, sub, tag, subOK⟩ := every id path
+        refine ⟨tier, sub, tag, .inl ?_⟩
+        exact subOK.resolve_right fun eq => missing ⟨id, path, eq ▸ tag⟩
+      have null : c = .nullOnly := by simpa [allows, inferred] using only
+      obtain ⟨id, path⟩ := nonempty
+      obtain ⟨_, sub, tag, subOK⟩ := every id path
+      have eq : sub = c := subOK.elim (fun h => h.trans null.symm) (fun h => h)
+      exact missing ⟨id, path, eq ▸ tag⟩
+    refine ⟨choice_iff.mpr ⟨?_, nonempty, every⟩, witness⟩
+    obtain ⟨id, _, tag⟩ := witness
+    generalize inputs.claims id = tags at tag
+    match tags with
+    | [.nullOnly] | [.core (_+1)] => simp [Nullable.decode] at tag; subst c; rfl
+    | [] | [.core 0] | _ :: _ :: _ => simp [Nullable.decode] at tag
+  · rintro ⟨checked, id, path, tag⟩
+    obtain ⟨_, nonempty, every⟩ := choice_iff.mp checked
+    have accepts : allows (inferChoice graph root b inputs) c := infer_allows.mpr ⟨nonempty, every⟩
+    obtain ⟨best, inferred, refines⟩ := accepts
+    have self : allows (inferChoice graph root b inputs) best := ⟨best, inferred, .inr rfl⟩
+    obtain ⟨_, sub, same, subOK⟩ := (infer_allows.mp self).2 id path
+    have eq := Option.some.inj (same.symm.trans tag)
+    subst sub
+    rcases refines with rfl | rfl
+    · rw [show c = .nullOnly by simpa using subOK]
+      exact inferred
+    · exact inferred
+
+/-- Duplicating or reordering a join, or changing an unreachable
+declaration, preserves inference. Only the reachable producers and
+their verified status and decoded claims need to agree. -/
+theorem infer_congr {m : Nat} {next : Fin m → Choice m} {start : Fin m}
+    {after : Boundary} {updated : Nullable.Inputs}
+    (same : ∀ id, Selects graph root id ↔ Selects next start id)
+    (tiers : ∀ id, Selects graph root id →
+      (b.member id = some .verified ↔ after.member id = some .verified))
+    (tags : ∀ id, Selects graph root id →
+      Nullable.decode (inputs.claims id) = Nullable.decode (updated.claims id)) :
+    inferChoice graph root b inputs = inferChoice next start after updated := by
+  apply Option.ext
+  intro target
+  change inferChoice graph root b inputs = some target ↔
+    inferChoice next start after updated = some target
+  simp only [infer_exact, choice_iff, ← same]
+  apply and_congr
+  · apply and_congr_right
+    intro _
+    apply and_congr_right
+    intro _
+    apply forall_congr'
+    intro id
+    apply forall_congr'
+    intro path
+    rw [tags id path, tiers id path]
+  · apply exists_congr
+    intro id
+    apply and_congr_right
+    intro path
+    rw [tags id path]
+
+/-- Classify the actual selected return, retaining the provider chain
+of that return. A zero comparison on a sibling is insufficient. -/
+theorem classify_choice {v : Nullable.Value} {bit : Bool}
+    (ok : check integral uses = true) (mem : u ∈ uses)
+    (tested : observe v.address u = some bit)
+    (common : checkChoice graph root b inputs c = true)
+    (selected : Selects graph root owner)
+    (valid : Nullable.checkResults p inputs = true)
+    (result : Returns p inputs owner slot off providers)
+    (safe : Admitted p b) (row : inputs.storage slot = some v) :
+    off = 0 ∧ (∀ id ∈ owner :: providers, b.member id = some .verified) ∧
+      if bit = onNull u then v = .scalar 0 else
+        ∃ id base, c = .core id ∧ v = .object id base true ∧ base ≠ 0 := by
+  obtain ⟨tier, sub, tag, refines⟩ := (choice_iff.mp common).2.2 owner selected
+  obtain ⟨zero, chain, value⟩ := classify ok mem tested valid result tag safe tier row
+  refine ⟨zero, List.forall_mem_cons.mpr ⟨tier, chain⟩, ?_⟩
+  by_cases isNull : bit = onNull u
+  · simpa only [if_pos isNull] using value
+  · rw [if_neg isNull] at value ⊢
+    obtain ⟨id, base, ty, actual, pos⟩ := value
+    rcases refines with rfl | rfl
+    · contradiction
+    · exact ⟨id, base, ty, actual, pos⟩
+
+-- A loop can choose the null arm or either occurrence of the same
+-- typed return. A different reachable type invalidates the join.
+private def diamond (i : Fin 4) : Choice 4 :=
+  match i.val with
+  | 0 => .join 1 [2]
+  | 1 => .join 0 [2, 3]
+  | 2 => .source 7
+  | _ => .source 8
+
+example :
+    let b : Boundary := ⟨fun _ => some .verified, fun _ => none, fun _ => false⟩
+    let facts := fun alt : Nullable.Claim =>
+      (⟨fun _ => none, fun i => if i = 7 then [.core 3] else [alt], fun _ => []⟩ : Nullable.Inputs)
+    checkChoice diamond 0 b (facts .nullOnly) (.core 3) = true ∧
+    inferChoice diamond 0 b (facts .nullOnly) = some (.core 3) ∧
+    inferChoice diamond 3 b (facts .nullOnly) = some .nullOnly ∧
+    inferChoice diamond 0 b (facts (.core 4)) = none ∧
+    checkChoice diamond 0 b (facts (.core 4)) (.core 3) = false ∧
+    checkChoice diamond 2 b (facts (.core 4)) (.core 3) = true ∧
+    checkChoice (fun i : Fin 1 => .join i []) 0 b (facts .nullOnly) (.core 3) = false := by decide
+
+example :
+    check true [Use.compare (width := 64) true 0, .compare false 0] = true ∧
+    check true [Use.compare (width := 64) true 0, .compare false 1] = false ∧
+    check true [Use.compare (width := 64) true 0, .other] = false ∧
+    check false [Use.compare (width := 64) true 0] = false ∧
+    check true ([] : List (Use 64)) = false ∧
+    check true [Use.compare (width := 32) true 0] = false ∧
+    observe (BitVec.ofNat 64 (2^32)) (Use.compare (width := 32) true 0) = some true ∧
+    observe (BitVec.ofNat 64 (2^32)) (Use.compare (width := 64) true 0) = some false := by decide
+
+end AddressTest
 
 namespace Stack
 

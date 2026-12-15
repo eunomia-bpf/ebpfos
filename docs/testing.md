@@ -75,6 +75,13 @@ and `module/operations_entry_fixture.ko` under `--inputs`. The same
 The full transaction case still requires both `bpftool` and `versions.o`
 under `--inputs` and a kernel that supports unloading.
 
+For `runtime/tests/test_examples.py`, set `--inputs`, `--bundle` and
+`--console` in the case configuration. By default, `hello` boots the
+bundled AOT image and the other examples boot the bundled native image.
+Use `--kernel-image` to select a different kernel and set `--library` in
+the case configuration to supply its component library. Each override is
+optional. The test checks the recorded kernel path for each guest.
+
 For `runtime/tests/test_cli_kvm.py::test_installed_cli_cgroup`, supply
 `--inputs` with the directory produced by `prepare` in that file. The default
 uses the bundled AOT image. To check both default and safe publication,
@@ -197,6 +204,15 @@ Protocol-loop and type-authority controls under `tools/componentizer/tests/`
 use the same configuration, with keys matching their test directories.
 An omitted prepared case is reported as skipped. These cases neither replace
 nor rebuild the kernel image automatically.
+
+The [field grant test](../runtime/tests/test_type_authority_kvm.py) checks
+task and TCP stores under both policies across six guest boots. Only the
+safe TCP table with both requested fields and both boot grants runs.
+On three fresh loopback connections, the first transfer grows the window
+by two segments. The second transfer must run the callback again without
+further growth. The guest then detaches the table and checks that a new
+socket cannot select it. This bounded callback tests field writes and
+per-socket state independently of the Reno growth implementation.
 
 Host tests and mocks are diagnostics. Kernel execution evidence comes from
 real KVM tests, with each run appended to the workstream CSV and a milestone analysis when the
