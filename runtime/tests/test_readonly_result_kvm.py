@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 from runtime.tests.fixtures.safety_policy import (
-    build_driver, check_readonly_execution, load_objects, profile_inputs,
+    build_driver, check_readonly_execution, load_objects, profile_inputs, result_declarations,
 )
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
@@ -67,49 +67,90 @@ def test_readonly_result(request,tmp_path, *, baseline=None):
                 assert message in log,(case,log[-2000:])
 
 
+def _argument_objects(request, tmp_path, directory, group, cases, generator, baseline):
+    image, output, run = profile_inputs(request, directory)
+    driver, includes = build_driver(tmp_path, run)
+    if generator is None:
+        generator = toolchain.path('bpf-codegen' if group == 'argument' else
+                                   'test-whole_kernel-bpf_codegen')
+    files = {'driver': driver}
+    for name, case in cases.items():
+        # Keep the calls and distinct input identities intact through optimization.
+        before = tmp_path/f'before-{case}.bc'
+        bc = tmp_path/f'{name}.bc'
+        obj = tmp_path/f'{name}.o'
+        run(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes',
+             '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c',
+             ROOT/'runtime/measure/readonly_result.bpf.c', '-o', before])
+        run(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc])
+        run([generator, bc, '-o', obj])
+        _check_result_tags(obj, group, case)
+        files[obj.name] = obj
+
+    if baseline:
+        # Compare only the original controls on the optional older image.
+        loader = tmp_path/'loader'
+        run(['cc', '-O2', '-static', *includes, ROOT/'runtime/measure/owned_scalar_load.c',
+             libbpf(), '-lelf', '-lz', '-lzstd', '-o', loader])
+        objects = [f'{name}.o' for name in cases
+                   if group == 'argument' or cases[name] in (28, 29, 33, 34, 35, 36)]
+        args = ' '.join('/' + obj for obj in objects)
+        guest(tmp_path/'baseline', output, Path(baseline).resolve(),
+              {'loader': loader, **{obj: files[obj] for obj in objects}},
+              f'/loader {args} > /output/results.csv 2> /output/loader.log\n',
+              'baseline', memory_mib=2048, timeout_seconds=240, retire_staging=True)
+        with gzip.open(output/'baseline/results.csv.gz', 'rt') as stream:
+            rows = list(csv.DictReader(stream))
+        assert [row['case'] for row in rows] == ['/' + obj for obj in objects]
+        assert all(row['loaded'] == '0' for row in rows), rows
+
+    return image, output, files
+
+
 @pytest.mark.guest
-def test_argument_results(request,tmp_path, *, generator=None, baseline=None):
-    """Exact input-relative results preserve caller bounds and provenance."""
-    image=request.config.getoption('--kernel-image')
-    output=request.config.getoption('--guest-results')/'argument-results'
-    output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
-    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
-              '-I/usr/include/x86_64-linux-gnu']
-    loader=tmp_path/'loader'
-    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
-    files={'loader':loader}
-    if not generator:pytest.skip('production native-ABI backend required (generator argument)')
-    positive={13:2,22:2,23:7,24:7,25:2};negative=[14,15,16,17,18,19,21]
-    for case in [*positive,*negative]:
-        before=tmp_path/f'before-{case}.bc'
-        bc=tmp_path/f'argument-{case}.bc';obj=tmp_path/f'argument-{case}.o'
-        run_logged(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_result.bpf.c', '-o', before], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        # Preserve real calls and both input identities; IPO must not
-        # specialize away a wrong-origin negative.
-        run_logged(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_logged([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
-        tags=[t['name']for t in btf_types(obj).values()if t['kind']==17]
-        assert any(tag.startswith('ret:arg:')for tag in tags),(case,tags)
-    arms=[('baseline',Path(baseline),False)]if baseline else[]
-    arms.append(('candidate',image,True))
-    for label,kernel,accepted in arms:
-        launch='/loader '+('--execute 'if accepted else'')+' '.join(f'/argument-{case}.o'for case in positive)+' > /output/positive.csv 2> /output/positive.log\n'
-        launch+='mkdir /output/positive-verifiers; mv /output/control-*.verifier /output/positive-verifiers/\n'
-        launch+='/loader '+' '.join(f'/argument-{case}.o'for case in negative)+' > /output/negative.csv 2> /output/negative.log\n'
-        guest(tmp_path/label,output,kernel.resolve(),files,launch,label,
-              memory_mib=2048,timeout_seconds=240,retire_staging=True)
-        def read(name):
-            return gzip.decompress((output/label/(name+'.gz')).read_bytes()).decode()
-        positives=list(csv.DictReader(io.StringIO(read('positive.csv'))))
-        negatives=list(csv.DictReader(io.StringIO(read('negative.csv'))))
-        assert len(positives)==len(positive) and len(negatives)==len(negative),(positives,negatives)
-        assert all((row['loaded']=='1')==accepted for row in positives),positives
-        assert all(row['loaded']=='0'for row in negatives),negatives
-        if accepted:
-            assert [row['run_error']for row in positives]==['0']*len(positive),positives
-            assert [row['return_value']for row in positives]==list(map(str,positive.values())),positives
-            for i in (1,6):
-                assert 'result must retain its declared input pointer and offset'in read(f'control-{i}.verifier')
+def test_argument_results(request, tmp_path, *, generator=None, baseline=None):
+    """Only the actual borrowed stack address can cross a safe return."""
+    positive = {13: 2, 22: 2, 23: 7, 24: 7, 25: 2}
+    stack = (-errno.EINVAL, 'cannot return stack pointer to the caller')
+    refusals = {
+        14: stack,  # second input
+        15: stack,  # wrong displacement
+        16: stack,  # callee local
+        17: (-errno.EACCES, "invalid mem access 'scalar'"),
+        18: (-errno.EACCES, 'invalid read from stack R0 off=127 size=1'),
+        19: (-errno.EACCES, 'write into map forbidden, value_size=12 off=1 size=1'),
+        21: stack,  # one branch returns the second input
+    }
+    cases = {f'argument-{i}': i for i in sorted(positive.keys() | refusals.keys())}
+    image, output, files = _argument_objects(request, tmp_path, 'argument-results',
+                                             'argument', cases, generator, baseline)
+    for mode in ('plain', 'component'):
+        profiles = load_objects(tmp_path, image, output, files, cases, mode,
+                                component=mode == 'component')
+        for policy, records in profiles.items():
+            for name, (row, log) in records.items():
+                case = cases[name]
+                detail = mode, policy, name, row, log[-1600:]
+                if policy == 'safe':
+                    expected = refusals.get(case)
+                    calls = 2 if case == 22 else 1
+                    assert log.count('in caller context: argument result') == calls, detail
+                    assert 'is global and assumed valid' not in log, detail
+                    if case in (13, 22, 23, 25):
+                        target = 'fp[0]-4' if case == 23 else 'fp[0]-3'
+                        assert log.count('returning from callee:') == calls, detail
+                        assert f'frame1: R0={target} ' in log, detail
+                else:
+                    expected = refusals.get(case) if case in (18, 19) else None
+                if expected is None:
+                    assert (row['loaded'], row['error']) == ('1', '0'), detail
+                else:
+                    code, reason = expected
+                    assert row['loaded'] == '0' and int(row['error']) == code, detail
+                    assert any(line.endswith(reason) for line in log.splitlines()), detail
+
+    check_readonly_execution(tmp_path, output, image, files,
+                             {f'argument-{i}': value for i, value in positive.items()})
 
 
 @pytest.mark.guest
@@ -146,40 +187,9 @@ def test_boolean_results(request,tmp_path, *, candidate=None, baseline=None):
 @pytest.mark.guest
 def test_nullable_argument_results(request, tmp_path, *, generator=None, baseline=None):
     """Verify actual returns when argument identity, offset or nullability is disputed."""
-    image, output, run = profile_inputs(request, 'nullable-argument-results')
-    driver, includes = build_driver(tmp_path, run)
-    if generator is None:
-        generator = toolchain.path('test-whole_kernel-bpf_codegen')
-    files = {'driver': driver}
     cases = {f'nullable-{i}': i for i in range(28, 38)}
-    for name, case in cases.items():
-        before = tmp_path/f'before-{case}.bc'
-        bc = tmp_path/f'{name}.bc'
-        obj = tmp_path/f'{name}.o'
-        run(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes',
-             '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c',
-             ROOT/'runtime/measure/readonly_result.bpf.c', '-o', before])
-        run(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc])
-        run([generator, bc, '-o', obj])
-        _check_result_tags(obj, 'nullable', case)
-        files[obj.name] = obj
-
-    if baseline:
-        # Keep the original default-loader comparison on the older image.
-        loader = tmp_path/'loader'
-        run(['cc', '-O2', '-static', *includes, ROOT/'runtime/measure/owned_scalar_load.c',
-             libbpf(), '-lelf', '-lz', '-lzstd', '-o', loader])
-        objects = [f'nullable-{i}.o' for i in (28, 29, 33, 34, 35, 36)]
-        args = ' '.join('/' + obj for obj in objects)
-        guest(tmp_path/'baseline', output, Path(baseline).resolve(),
-              {'loader': loader, **{obj: files[obj] for obj in objects}},
-              f'/loader {args} > /output/results.csv 2> /output/loader.log\n',
-              'baseline', memory_mib=2048, timeout_seconds=240, retire_staging=True)
-        with gzip.open(output/'baseline/results.csv.gz', 'rt') as stream:
-            rows = list(csv.DictReader(stream))
-        assert [row['case'] for row in rows] == ['/' + obj for obj in objects]
-        assert all(row['loaded'] == '0' for row in rows), rows
-
+    image, output, files = _argument_objects(request, tmp_path, 'nullable-argument-results',
+                                             'nullable', cases, generator, baseline)
     for mode in ('plain', 'component'):
         profiles = load_objects(tmp_path, image, output, files, cases, mode,
                                 component=mode == 'component')
@@ -215,7 +225,15 @@ def test_nullable_argument_results(request, tmp_path, *, generator=None, baselin
 
 def _check_result_tags(obj, group, case):
     """Check the function and span of every emitted byte result before loading."""
-    if group == 'nullable':
+    if group == 'argument':
+        expected = [('argument_result', 'ret:arg:0:-1' if case == 23 else 'ret:arg:0:1')]
+        if case == 22:
+            expected.append(('forward_argument', 'ret:arg:0:1'))
+        elif case == 24:
+            expected.append(('nullable_argument', 'ret:arg:0:0'))
+        elif case == 25:
+            expected.append(('stack_argument', 'ret:arg:6:1'))
+    elif group == 'nullable':
         expected = [('nullable_result', f'ret:arg_or_null:1:{4 if case == 36 else 0}')]
         if case == 32:
             expected.append(('nullable_result', 'ret:arg:1:0'))
@@ -235,15 +253,7 @@ def _check_result_tags(obj, group, case):
         expected = [('leaf', 'ret:ro_mem:4'), ('borrow', 'ret:ro_mem:4'),
                     ('middle', f'ret:ro_mem:{span}'), ('outer', f'ret:ro_mem:{span}')]
 
-    types = btf_types(obj)
-    actual = []
-    for tag in types.values():
-        if tag['kind'] != 17 or not tag['name'].startswith('ret:'):
-            continue
-        target = types[tag['target']]
-        # A function declaration has component index -1. Keep duplicate tags.
-        assert target['kind'] == 12 and tag['payload'] == b'\xff' * 4, (obj.name, tag)
-        actual.append((target['name'], tag['name']))
+    actual = result_declarations(obj)
     assert sorted(actual) == sorted(expected), (obj.name, actual, expected)
 
 
