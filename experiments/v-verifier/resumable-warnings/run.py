@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from sites import checked_calls, report, warning_calls
+from sites import checked_calls, report
 from runtime.tests.fixtures.safety_policy import component_files
 from tools import toolchain
 from tools.aot.elf import ELF
@@ -216,19 +216,40 @@ def recovery(tree, out):
     obj = out / 'tcp-reno.o'
     elf = ELF(obj, machine=247)
     assert not any(s.data for s in elf.sections if s.name == '.bpf.native')
-    ordinals = [int(line.split('\t')[0]) for line in (out / 'requests.tsv').read_text().splitlines()]
-    assert len(set(ordinals)) == len(ordinals) == 4
-    assert sorted(warning_calls(elf)) == sorted(('grow_window', n) for n in ordinals)
+    with (out / 'requests.tsv').open() as stream:
+        requests = list(csv.reader(stream, delimiter='\t'))
+    # Inlining preserves the request order, with a single containing callback.
+    calls = checked_calls(elf, ((n, 'grow_window', line, op) for n, _, line, op in requests))
+    assert len(set(calls)) == len(calls) == 4
     launch = """set -e
 /bin/busybox ip link set lo up
 /run recovery > /output/safe.csv 2> /output/safe.log
 """
     guest(out / 'work', out, tree / 'inputs/native.bzImage',
           {'reno.o': obj, 'run': out / 'tcp-recovery'}, launch, 'recovery', retire_staging=True)
-    raw = out / 'recovery'
+    check_recovery(out / 'recovery')
+
+
+def check_recovery(raw):
     log = gzip.open(raw / 'safe.log.gz', 'rt').read()
     assert gzip.open(raw / 'launch.rc.gz', 'rt').read().strip() == '0', log[-2000:]
+    assert "prog 'grow_window': failed to load" in log, log[-2000:]
     assert 'cannot find address for kernel function bpf_ebpfos_warn_once' in log, log[-2000:]
+    with gzip.open(raw / 'safe.csv.gz', 'rt') as stream:
+        rows = list(csv.DictReader(stream))
+    names = {'read_socket', 'undo_window', 'hold_window'}
+    assert {row['name'] for row in rows} == names
+    for name in names:
+        events = [row for row in rows if row['name'] == name]
+        assert len({row['id'] for row in events}) == 1
+        loss, refused = [row for row in events if row['phase'] in ('loss', 'refused')]
+        assert loss['phase'] == 'loss' and dict(loss, phase='refused') == refused
+        if name == 'hold_window':
+            clean, = (row for row in events if row['phase'] == 'clean')
+            assert int(clean['runs']) > 0
+        else:
+            assert int(loss['runs']) == int(name == 'read_socket')
+            assert [int(row['runs']) for row in events if row['phase'] == 'recovery'] == [1, 2, 3]
 
 
 if __name__ == '__main__':
