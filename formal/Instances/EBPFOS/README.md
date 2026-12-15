@@ -766,6 +766,22 @@ gap list with existence of a passing selection. Changing tiers outside
 the list cannot affect this decision. Recompute the requirements if
 the program, bindings or contracts change.
 
+For many slot queries against one context-checked program and tier
+table, `LocalOnly.available` starts at external functions, functions
+without a verified tier and functions whose entry is missing or owned
+by another body. It follows calls backwards to exclude their callers.
+A cycle survives if all its bodies and everything they call qualify.
+
+`LocalOnly.available_clean` proves that the remaining bodies have no
+call violations. For each query, run `Publication.checkRoots` with
+membership restricted to that selection. The query still checks the
+resource layout, slot bindings and entry contracts.
+`LocalOnly.available_iff_accepts` proves this gives the same answer as
+searching all selections. By `LocalOnly.batch_iff`, if the resource
+layout matches, a group passes exactly when each slot passes alone.
+Even the empty group requires a matching layout. Recompute the
+selection whenever the program or tiers change.
+
 For a checked program and a clean scan, `LocalOnly.reached` resolves
 each reached call to a selected verified body with the correct entry
 owner. This includes a call that has yet to take a step. Given a

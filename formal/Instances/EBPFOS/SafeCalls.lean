@@ -892,6 +892,126 @@ theorem gaps_iff (checked : check p = true) {needs : List Nat}
       exact fun gap => gap (least checked pass hit).2
   · contradiction
 
+/-- A candidate entry must identify its own verified local body. -/
+private def localBody (p : Program) (b : Boundary) (id : Nat) : Bool :=
+  decide (b.member id = some .verified) &&
+    (p.functions[id]?).any fun f =>
+      !f.external && (p.nodes[f.entry]?).any fun n => n.owner == id
+
+private def invalid (p : Program) (b : Boundary) :=
+  (List.finRange p.functions.length).filter fun i => !localBody p b i.val
+
+private def blocked (p : Program) (b : Boundary) :=
+  RootDiscovery.discover (invalid p b) (fun i j => edge p j i)
+
+/-- Compute one selection for all slot queries against the same program
+and tiers. Remove invalid bodies and their transitive callers. -/
+def available (p : Program) (b : Boundary) : List Nat :=
+  let bad := blocked p b
+  ((List.finRange p.functions.length).filter fun i => i ∉ bad).map Fin.val
+
+private theorem available_iff {id : Nat} :
+    id ∈ available p b ↔ ∃ i : Fin p.functions.length, i ∉ blocked p b ∧ i.val = id := by
+  simp only [available, List.mem_map, List.mem_filter, decide_eq_true_eq]
+  exact exists_congr fun i => by
+    have mem : i ∈ List.finRange p.functions.length := List.mem_ofFn.mpr ⟨i, rfl⟩
+    simp [mem]
+
+private theorem good_body {i : Fin p.functions.length} (ok : i ∉ blocked p b) :
+    localBody p b i.val = true := by
+  apply Classical.byContradiction
+  intro bad
+  exact ok (RootDiscovery.discovered_root (invalid p b) _
+    (List.mem_filter.mpr ⟨List.mem_ofFn.mpr ⟨i, rfl⟩, by simp [bad]⟩))
+
+/-- Every resolved call from a surviving body has a surviving target,
+even inside a cycle. The resource contracts of roots are checked later. -/
+theorem available_clean (checked : check p = true) (b : Boundary) :
+    violations p (boundary b (available p b)) = [] := by
+  apply (clean_iff checked).mpr
+  intro pc n target resume f found tier call lookup
+  obtain ⟨i, ok, owner⟩ := available_iff.mp (selected.mp tier).1
+  obtain ⟨lt, _⟩ := List.getElem?_eq_some_iff.mp lookup
+  let j : Fin p.functions.length := ⟨target, lt⟩
+  have link : edge p i j = true :=
+    edge_iff.mpr ⟨n, lookup_member found, owner.symm, resume, call⟩
+  have safe : j ∉ blocked p b :=
+    fun hit => ok (RootDiscovery.discovered_successor (invalid p b)
+      (fun x y => edge p y x) hit link)
+  have valid : localBody p b target = true := good_body safe
+  simp only [localBody, lookup, Option.any_some, Bool.and_eq_true, decide_eq_true_eq,
+    Bool.not_eq_true'] at valid
+  obtain ⟨verified, internal, entry⟩ := valid
+  obtain ⟨node, atEntry, owned⟩ := witness entry
+  exact target_iff.mpr ⟨internal, available_iff.mpr ⟨j, safe, rfl⟩, verified,
+    node, atEntry, by simpa using owned⟩
+
+private theorem avoids_blocked (checked : check p = true)
+    (safe : Admitted p (boundary b ids)) {i : Fin p.functions.length}
+    (hit : i.val ∈ ids) (valid : localBody p b i.val = true) :
+    i ∉ blocked p b := by
+  intro bad
+  have path := (RootDiscovery.discovery_exact (invalid p b) (fun x y => edge p y x) i).mp bad
+  clear bad
+  induction path with
+  | root initial =>
+    have fail := (List.mem_filter.mp initial).2
+    simp [valid] at fail
+  | next _ link ih =>
+    obtain ⟨n, member, owner, resume, call⟩ := edge_iff.mp link
+    obtain ⟨pc, found⟩ := List.mem_iff_getElem?.mp member
+    obtain ⟨_, _, okCall⟩ := node_action (checked_node checked found)
+    rw [call] at okCall
+    obtain ⟨f, lookup, _⟩ := witness okCall
+    have tier := (selected (b := b)).mpr ⟨hit, of_decide_eq_true (Bool.and_eq_true_iff.mp valid).1⟩
+    rw [← owner] at tier
+    obtain ⟨internal, mem, verified, entry, atEntry, owned⟩ :=
+      target_iff.mp (safe found tier call lookup)
+    exact ih mem (by simp [localBody, verified, lookup, internal, atEntry, owned])
+
+/-- After reverse propagation, a slot query needs only the root checks.
+The result agrees with searching all selections for that entire list. -/
+theorem available_iff_accepts (checked : check p = true) :
+    checkRoots p (boundary b (available p b)).member resolve resources required = true ↔
+      ∃ ids, accepts p b resolve resources required ids = true := by
+  constructor
+  · intro roots
+    exact ⟨_, Bool.and_eq_true_iff.mpr ⟨roots, decide_eq_true (available_clean checked b)⟩⟩
+  rintro ⟨ids, ok⟩
+  obtain ⟨roots, clean⟩ := Bool.and_eq_true_iff.mp ok
+  have safe : Admitted p (boundary b ids) := (clean_iff checked).mp (of_decide_eq_true clean)
+  obtain ⟨layout, all⟩ := Bool.and_eq_true_iff.mp roots
+  refine Bool.and_eq_true_iff.mpr ⟨layout, List.all_eq_true.mpr ?_⟩
+  intro r needed
+  obtain ⟨_, id, f, binding, lookup, tier, internal, _, _, typed, start⟩ :=
+    root_start (next := boundary b ids) checked roots needed
+  obtain ⟨entry, atEntry, _⟩ := typed.1
+  have owned : entry.owner = id := ((resume_iff checked).mp start).2.2.1 entry atEntry
+  obtain ⟨lt, _⟩ := List.getElem?_eq_some_iff.mp lookup
+  obtain ⟨hit, verified⟩ := selected.mp tier
+  have valid : localBody p b id = true := by
+    simp [localBody, verified, lookup, internal, atEntry, owned]
+  have keep : id ∈ available p b :=
+    available_iff.mpr ⟨⟨id, lt⟩, avoids_blocked checked safe hit valid, rfl⟩
+  have same := (selected (b := b)).mpr ⟨keep, verified⟩
+  simpa only [binding, Option.any_some, tier, same] using List.all_eq_true.mp all r needed
+
+/-- Independently admitted slots can share one selection, even when
+their callees overlap. An empty batch still checks the resource layout. -/
+theorem batch_iff (checked : check p = true) :
+    (∃ ids, accepts p b resolve resources required ids = true) ↔
+      p.resources = resources ∧
+      ∀ r ∈ required, ∃ ids, accepts p b resolve resources [r] ids = true := by
+  simp only [← available_iff_accepts checked, checkRoots, Bool.and_eq_true,
+    decide_eq_true_eq, List.all_eq_true, List.mem_singleton]
+  constructor
+  · rintro ⟨layout, all⟩
+    refine ⟨layout, fun r mem => ⟨layout, ?_⟩⟩
+    rintro _ rfl
+    exact all _ mem
+  · rintro ⟨layout, each⟩
+    exact ⟨layout, fun r mem => (each r mem).2 r rfl⟩
+
 /-- Even a call that has not taken a step must have an exact local
 entry. In particular a missing native effect cannot hide a blocked call. -/
 theorem reached (checked : check p = true) (clean : violations p (boundary b ids) = [])
@@ -1086,6 +1206,24 @@ example :
     test (some 4) = false ∧ test none = false ∧
     LocalOnly.accepts isolated (members .verified) (slots (some 0)) [] required [0, 1, 2] =
       false := by decide
+
+-- The first two bodies call one another and depend on the third.
+-- Losing the third excludes the whole cycle but leaves the fourth.
+private def cycleWithExit : Program :=
+  ⟨[], [⟨task, task, 0, false, false⟩, ⟨task, task, 2, false, false⟩,
+        ⟨task, task, 3, false, false⟩, ⟨task, task, 4, false, false⟩],
+    [⟨0, task, .call 1 1⟩, ⟨0, task, .call 2 0⟩, ⟨1, task, .call 0 2⟩,
+     ⟨2, task, .ret⟩, ⟨3, task, .ret⟩]⟩
+
+example :
+    let ids := LocalOnly.available cycleWithExit splitTiers
+    let query := Publication.checkRoots cycleWithExit
+      (LocalOnly.boundary splitTiers ids).member
+    check cycleWithExit = true ∧
+    LocalOnly.available cycleWithExit (members .verified) = [0, 1, 2, 3] ∧
+    ids = [3] ∧ query (fun _ => some 3) [] required = true ∧
+    query (slots (some 3)) [] required = false ∧
+    query (fun _ => some 3) [⟨"lock", .spin⟩] [] = false := by decide
 
 -- A repeated callee leaves one obligation. The external call from
 -- the third body rules out every tier assignment.

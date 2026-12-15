@@ -176,6 +176,11 @@ path calls into a `trusted` callee (see issue #2).
    tier assignment can satisfy this local scope. On success,
    `LocalOnly.gaps_iff` proves that a selection can pass exactly when
    the current table verifies every listed body.
+   For fixed code and tiers, `LocalOnly.available` follows calls
+   backwards from invalid bodies. The remaining selection works for
+   every group of slots that can pass. With a matching resource table,
+   `LocalOnly.batch_iff` shows that slots admitted separately can be
+   admitted together, even when they share callees.
    For a proposed continuation in the new snapshot, `published_resume`
    checks the current resource state and every saved local call against
    its callee and return position. It preserves the verified call
