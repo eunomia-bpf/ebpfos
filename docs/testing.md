@@ -220,6 +220,16 @@ further growth. The guest then detaches the table and checks that a new
 socket cannot select it. This bounded callback tests field writes and
 per-socket state independently of the Reno growth implementation.
 
+`test_cubic_array_writes` in the same file links the prepared CUBIC
+callbacks into their `tcp_congestion_ops` slots with `--runtime-tree` and
+its `inputs/native.bzImage`. It requests each `icsk_ca_priv` slice the
+callbacks write and boots three times: without grants, with the array
+grant only, and with the array, `snd_ssthresh`, `snd_cwnd` and
+`snd_cwnd_cnt` grants. The first two boots and the exact boot without
+the threshold callback's request must fail with `EACCES`. The full exact
+boot must load, enter loss on a loopback connection, set the CUBIC
+threshold and grow the window during recovery.
+
 Host tests and mocks are diagnostics. Kernel execution evidence comes from
 real KVM tests, with each run appended to the workstream CSV and a milestone analysis when the
 milestone finishes, as required by [CONTRIBUTING.md](../CONTRIBUTING.md).

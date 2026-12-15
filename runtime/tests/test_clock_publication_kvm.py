@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""Publish direct and inlined x86 timestamp reads from the prepared kernel."""
+"""Check publication of prepared timestamp and filesystem readers."""
 import gzip
 import json
 import os
@@ -16,22 +16,42 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 def test_clock_publication(request, tmp_path):
+    check_readers(request, tmp_path, 'clock', dict(rdtsc={}, native_sched_clock={}),
+                  ('safe', 'livepatch'))
+
+
+@pytest.mark.guest
+def test_ext4_publication(request, tmp_path):
+    extent = 'safe policy: untrusted read requires a known memory extent'
+    nullable = "invalid mem access 'untrusted_ptr_or_null_'"
+    cases = dict(ext4_buffer_uptodate={}, ext4_has_journal_option={})
+    for name in ('block_bitmap', 'inode_bitmap', 'inode_table', 'free_group_clusters',
+                 'free_inodes_count', 'itable_unused_count', 'get_group_number',
+                 'get_group_no_and_offset', 'orphan_file_empty'):
+        cases['ext4_' + name] = {'safe': extent}
+    for name in ('ext4_get_stripe_size', 'ext4_inode_blocks'):
+        cases[name] = {'safe': nullable}
+    check_readers(request, tmp_path, 'ext4', cases, ('safe',))
+
+
+def check_readers(request, tmp_path, group, cases, policies):
     tree = request.config.getoption('--runtime-tree')
     if not tree:
-        pytest.skip('provide --runtime-tree with prepared x86 clock bodies')
+        pytest.skip(f'provide --runtime-tree with prepared {group} bodies')
     native = tree / 'inputs/native.vmlinux'
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
     image = request.config.getoption('--kernel-image')
-    output = request.config.getoption('--guest-results') / 'clock-publication'
+    output = request.config.getoption('--guest-results') / f'{group}-publication'
     output.mkdir(parents=True, exist_ok=True)
-    descriptor, = (t['id'] for t in btf_dump(native)
-                   if t['kind'] == 'FUNC' and t['name'] == 'bpf_ebpfos_kop_rdtsc')
+    if group == 'clock':
+        descriptor, = (t['id'] for t in btf_dump(native)
+                       if t['kind'] == 'FUNC' and t['name'] == 'bpf_ebpfos_kop_rdtsc')
     census = toolchain.path('census-unit')
     plugin = toolchain.path('btf-types.so')
     codegen = toolchain.path('bpf-codegen')
     entries = {}
-    for name in ('rdtsc', 'native_sched_clock'):
+    for name in cases:
         unit = providers[name][0]
         work = tmp_path / name
         work.mkdir()
@@ -53,7 +73,8 @@ def test_clock_publication(request, tmp_path):
         assert not any(s.data for s in sections if s.name == '.bpf.native')
         code, = (s.data for s in sections if s.name == 'component/' + name)
         # Require the checked operation itself, even if the source body changes.
-        assert (0x85, 0x40, 0, descriptor) in struct.iter_unpack('<BBhi', code), name
+        if group == 'clock':
+            assert (0x85, 0x40, 0, descriptor) in struct.iter_unpack('<BBhi', code), name
         entries[name] = obj
 
     files = {}
@@ -61,14 +82,14 @@ def test_clock_publication(request, tmp_path):
 export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/notes > /output/kernel.notes
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
-""" + ordinary_entries(tmp_path, files, entries)
-    guest(tmp_path / 'guest', output, image.resolve(), files, launch, 'clock',
+""" + ordinary_entries(tmp_path, files, entries, policies)
+    guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
           memory_mib=1024, retire_staging=True)
-    raw = output / 'clock'
+    raw = output / group
     assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
     sections = ELF(native).sections
     for filename, section in [('kernel.notes', '.notes'), ('kernel.btf', '.BTF')]:
         expected, = (s.data for s in sections if s.name == section)
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
-    check_publications(raw, {name: {} for name in entries})
+    check_publications(raw, cases, policies)

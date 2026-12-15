@@ -85,8 +85,8 @@ def component_files(tmp_path):
     return files
 
 
-def ordinary_entries(tmp_path, files, entries):
-    """Publish and roll back each ordinary entry under both policies."""
+def ordinary_entries(tmp_path, files, entries, policies=('safe', 'livepatch')):
+    """Publish and roll back each ordinary entry under each requested policy."""
     files.update(component_files(tmp_path))
     setup = """/bin/busybox mount -t bpf bpf /sys/fs/bpf
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
@@ -96,7 +96,7 @@ ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExi
         catalog.write_text(json.dumps(dict(id=name, members=[name], entry_points=[name])))
         files[f'{name}/component.json'] = catalog
         files[f'{name}/version.o'] = obj
-        for policy in ('safe', 'livepatch'):
+        for policy in policies:
             out = f'/output/{name}-{policy}'
             setup += f"""rc=0
 ebpfos publish /{name} --policy {policy} --library /libcomponent.so --scope pid --pid $$ > {out}.out 2> {out}.err || rc=$?
@@ -107,13 +107,13 @@ if [ "$rc" = 0 ]; then ebpfos rollback > {out}.rollback; fi
     return setup + 'ebpfos list > /output/remaining.json\n'
 
 
-def check_publications(raw, cases):
+def check_publications(raw, cases, policies=('safe', 'livepatch')):
     def read(name):
         return gzip.decompress((raw / (name + '.gz')).read_bytes())
 
     assert json.loads(read('remaining.json')) == []
     for name, case in cases.items():
-        for policy in ('safe', 'livepatch'):
+        for policy in policies:
             prefix = f'{name}-{policy}'
             rc = int(read(prefix + '.rc'))
             if policy in case:

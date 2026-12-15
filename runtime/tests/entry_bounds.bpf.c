@@ -21,6 +21,71 @@ struct wrapper {
 	__u32 suffix;
 };
 
+#ifdef CUBIC
+extern void cubictcp_cong_avoid(struct sock *, __u32, __u32);
+extern void cubictcp_init(struct sock *);
+extern void cubictcp_state(struct sock *, __u8);
+extern void cubictcp_cwnd_event_tx_start(struct sock *);
+extern __u32 cubictcp_recalc_ssthresh(struct sock *);
+extern __u32 tcp_reno_undo_cwnd(struct sock *);
+
+struct tcp_congestion_ops {
+	void (*init)(struct sock *);
+	void (*set_state)(struct sock *, __u8);
+	void (*cwnd_event_tx_start)(struct sock *);
+	__u32 (*ssthresh)(struct sock *);
+	__u32 (*undo_cwnd)(struct sock *);
+	void (*cong_avoid)(struct sock *, __u32, __u32);
+	char name[16];
+};
+
+SEC("struct_ops")
+void BPF_PROG(tx_start, struct sock *sk)
+{
+	cubictcp_cwnd_event_tx_start(sk);
+}
+
+SEC("struct_ops")
+__u32 BPF_PROG(threshold, struct sock *sk)
+{
+	return cubictcp_recalc_ssthresh(sk);
+}
+
+SEC("struct_ops")
+__u32 BPF_PROG(undo, struct sock *sk)
+{
+	return tcp_reno_undo_cwnd(sk);
+}
+
+SEC("struct_ops")
+void BPF_PROG(initialize, struct sock *sk)
+{
+	cubictcp_init(sk);
+}
+
+SEC("struct_ops")
+void BPF_PROG(state, struct sock *sk, __u8 next)
+{
+	cubictcp_state(sk, next);
+}
+
+SEC("struct_ops")
+void BPF_PROG(grow_window, struct sock *sk, __u32 ack, __u32 acked)
+{
+	cubictcp_cong_avoid(sk, ack, acked);
+}
+
+SEC(".struct_ops")
+struct tcp_congestion_ops field_ops = {
+	.init = (void *)initialize,
+	.set_state = (void *)state,
+	.cwnd_event_tx_start = (void *)tx_start,
+	.ssthresh = (void *)threshold,
+	.undo_cwnd = (void *)undo,
+	.cong_avoid = (void *)grow_window,
+	.name = "field_test",
+};
+#else
 struct tcp_congestion_ops {
 	void (*init)(struct sock *);
 	void (*pkts_acked)(struct sock *, const struct ack_sample *);
@@ -68,5 +133,7 @@ struct tcp_congestion_ops bounds_ops = {
 	.init = (void *)entry_init,
 	.pkts_acked = (void *)entry_bounds,
 };
+
+#endif
 
 char LICENSE[] SEC("license") = "GPL";

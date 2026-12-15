@@ -63,6 +63,21 @@ int main(void)
 	info[2].type_id = btf__add_func(types, "__wk_btf_7772697465720", BTF_FUNC_GLOBAL, proto);
 	assert(!BIND(rows, 1, 2) && count == 0);
 	puts("partial_encoding_grants_nothing,1");
+	int array = btf__add_array(types, integer, integer, 3);
+	int storage = btf__add_struct(types, "storage", 16);
+	assert(!btf__add_field(types, "slots", array, 32, 0));
+	int root = btf__add_struct(types, "context", 24);
+	assert(!btf__add_field(types, "private", storage, 64, 0));
+#define SLICE(path, at, size) ebpfos_array_write_request(types, root, path, "entry", at, size, rows)
+	assert(!SLICE("private.slots", 10, 2));
+	assert(!BIND(rows, 1, 2) && count == 1 && bound[0].func_info_idx == 0);
+	assert(bound[0].btf_id == (unsigned)root && bound[0].offset == 22 && bound[0].size == 2);
+	assert(SLICE("private.slots", 3, 2) == -EINVAL);
+	assert(SLICE("private.slots", 12, 1) == -EINVAL);
+	assert(SLICE("private.slots", ~0u, 4) == -EINVAL);
+	assert(SLICE("private", 0, 4) == -EINVAL);
+	assert(SLICE("private.slot", 0, 4) == -ENOENT);
+	puts("nested_array_slice,1");
 	btf__free(types);
 	return 0;
 }
