@@ -698,6 +698,24 @@ For example, if the caller may supply four to eight bytes, checking a
 second arm only for four bytes could hide a maximum of four in that
 method. The shared interval rules this out.
 
+[`B3.Operations`](Operations.lean) follows one single-entry operations
+map after successful creation. It describes the method fields of
+[lookup and enumeration](https://github.com/eunomia-bpf/ebpfos-linux/blob/eafb0c23d0e9b1e3aafbe8b331458c26d1f99773/kernel/ebpfos/operations.c)
+in a fixed snapshot. A row exposes program IDs, while dispatch uses
+resolved targets. Missing overrides fall back to the native method.
+A row containing only zeros is present. Deletion removes the row.
+A failed edit leaves the preceding state unchanged.
+
+`lookup_eq` and `next_eq` identify the only visible key. Enumeration
+starts at zero for a present row, stops after zero and restarts on an
+unknown key. `erase_history` shows that updates before deletion do
+not affect later lookup. They can still matter to earlier callers.
+`alternatives_iff` identifies the slot targets across all prefixes,
+and `callers_iff` relates their joint contract to every individual
+dispatch. This assumes serialized operations, a fixed native table
+and accurate resolution. It does not establish concurrent snapshot
+consistency, creation permissions or selection between maps.
+
 `B3.reached_method` applies at the branch before a target is chosen.
 For every listed method, it finds an admitted call and proves the
 buffer contract through any finite forwarding chain. When the branch

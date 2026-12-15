@@ -170,6 +170,9 @@ captured executions. Initial LLVM/ELF/native image binding remains explicit.
 [`SafeFields.lean`](../formal/Instances/EBPFOS/SafeFields.lean) connects
 per-call buffer checks and operator grants to the byte effects of the
 certified field reader and writer.
+[`Operations.lean`](../formal/Instances/EBPFOS/Operations.lean) links
+single-entry map updates and enumeration to the method contracts
+that must hold between writes.
 
 `Core/X86Control.lean` supplies direct e8rel32 bytes; the existing physical
 `Core/X86Store.lean` relation includes CALL's original FIFO store and RET's

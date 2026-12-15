@@ -55,6 +55,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    the new list is nonempty and every method accepts the old length
    interval without requiring additional write permission. This assumes
    unchanged caller contracts and accurate target resolution.
+   The [operations map proof](../../formal/Instances/EBPFOS/Operations.lean)
+   distinguishes deletion from a present row with no method overrides.
+   For serialized edits, checking the original target and all installed
+   targets of a slot covers exactly the calls possible between edits.
+   The proof assumes a fixed native table and resolved method bindings.
    The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
    bounds a forwarded read by the extent promised at each call. A stack
    result must still point into a live outer frame at the declared signed
