@@ -137,9 +137,17 @@ objects and four request files matched 5887 byte for byte.
 ### Separate TCP callback comparison
 
 The [callback counters](reno.csv) are supplementary observations from
-two additional boots in run 5887. [The integration report](https://github.com/eunomia-bpf/ebpfos/pull/145)
-records the separate fixture revision, commands, image checks and grants.
-It checks actual TCP callbacks, whose socket context differs from a
+two additional boots in run 5887 on kernel `cf2b92bf6c1c`. The run used
+the packager and site reader from `d46de410b0` and the [TCP fixture](https://github.com/eunomia-bpf/ebpfos/commit/72a78a76416bae65b49bbcd6fa4b72838153e8de)
+from `72a78a7641`. From the repository root, with the fixture extracted
+under `$d` and its `sites.py` linked to the site reader as in the
+[integration report](https://github.com/eunomia-bpf/ebpfos/pull/145), run
+
+```sh
+.venv/bin/python "$d/experiments/v-verifier/resumable-warnings/granted.py" "$tree" "$d/reno"
+```
+
+The fixture checks actual TCP callbacks, whose socket context differs from a
 direct function argument. Each column from attachment to detachment is
 a cumulative invocation count. The clean transfer grew the window from
 10 to 40 segments, matching native Reno. The two readers ran once each
