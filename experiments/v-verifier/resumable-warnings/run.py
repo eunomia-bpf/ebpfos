@@ -6,6 +6,8 @@ from itertools import product
 import json
 import os
 from pathlib import Path
+import re
+import struct
 import subprocess
 import sys
 
@@ -358,6 +360,68 @@ def scheduler_groups(name, tree):
     return groups
 
 
+def pelt_values(tree, source, out, *, replay):
+    """Run the same prepared calculation in a test context with explicit inputs."""
+    from runtime.tests.fixtures.safety_policy import _fixture_includes
+    from tests.toolchain import libbpf
+
+    leaf = source / SEGMENTS
+    body = source / (SEGMENTS + '.bc')
+    obj = out / 'samples.o'
+    inputs = out / 'samples.bin'
+    periods = [*range(1, 2019), 2**32 - 1, 2**32, 2**63, 2**64 - 1]
+    samples = list(product(periods, (1, 512, 1024), (0, 511, 1023)))
+    data = b''.join(struct.pack('<QII', *row) for row in samples)
+    if not replay:
+        library = libbpf()
+        includes = _fixture_includes(library)
+        driver = out / 'check'
+        slot, joined, inlined = (out / (name + '.bc') for name in ('input', 'linked', 'inlined'))
+        run('cc', '-O2', '-Wall', '-Wextra', '-static', *includes, HERE / 'pelt.c',
+            library, '-lelf', '-lz', '-lzstd', '-o', driver)
+        run('clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar', *includes,
+            '-emit-llvm', '-c', HERE / 'pelt.c', '-o', slot)
+        run('llvm-link-18', '--only-needed', slot, body, '-o', joined)
+        run('opt-18', '-passes=forceattrs,internalize,always-inline,globaldce,verify',
+            f'-force-remove-attribute={SEGMENTS}:noinline', f'-force-attribute={SEGMENTS}:alwaysinline',
+            '-internalize-public-api-list=contribution,LICENSE', joined, '-o', inlined)
+        run(BIN / 'bpf-codegen', '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
+            '--koperation-bindings=' + str(leaf / 'ids.csv'), inlined, '-o', obj)
+        inputs.write_bytes(data)
+    assert inputs.read_bytes() == data
+    header = Path('kernel/kernel/sched/sched-pelt.h').read_text()
+    table = [int(v, 16) for v in re.findall(r'0x[0-9a-fA-F]+', header)]
+    assert len(table) == 32 and '#define LOAD_AVG_PERIOD 32' in header
+    maximum = int(re.search(r'#define LOAD_AVG_MAX (\d+)', header).group(1))
+    for path in (leaf / 'original.o', source / 'with_segments/lowered.o', obj):
+        elf = ELF(path, machine=247)
+        assert not any(s.data for s in elf.sections if s.name == '.bpf.native')
+        constants, = (s.data for s in elf.sections if s.name == '.rodata')
+        assert constants == struct.pack('<32I', *table)
+    assert [f[1] for f in elf.functions()] == ['contribution']
+    if not replay:
+        guest(out / 'work', out, tree / 'inputs/native.bzImage',
+              {'samples.o': obj, 'inputs': inputs, 'check': driver},
+              'set -e\n/bin/busybox cat /sys/kernel/notes > /output/notes\n'
+              '/check < /inputs > /output/results.csv 2> /output/check.log\n',
+              'values', retire_staging=True)
+    raw = out / 'values'
+    notes, = (s.data for s in ELF(tree / 'inputs/native.vmlinux').sections if s.name == '.notes')
+    assert notes and gzip.open(raw / 'notes.gz', 'rb').read() == notes
+    assert gzip.open(raw / 'launch.rc.gz', 'rt').read().strip() == '0'
+    log = gzip.open(raw / 'kernel.log.gz', 'rt').read()
+    assert not any(m in log for m in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+
+    def decay(x, p):
+        return 0 if p > 2016 else ((x >> (p // 32)) * table[p % 32]) >> 32
+
+    with gzip.open(raw / 'results.csv.gz', 'rt') as stream:
+        for (n, a, b), row in zip(samples, csv.reader(stream), strict=True):
+            expected = decay(a, n) + maximum - decay(maximum, n) - 1024 + b
+            assert tuple(map(int, row)) == (n, a, b, expected), (row, expected)
+    print('PELT samples', len(samples))
+
+
 def scheduler(tree, out, *, replay):
     for name in ('clock', 'fair'):
         groups = scheduler_groups(name, tree)
@@ -388,6 +452,9 @@ def scheduler(tree, out, *, replay):
                 grants.append(f"{spec['inputs'][0]}:{int(site)}")
         args = 'ebpfos_safe_warn_once=' + ','.join(dict.fromkeys(grants))
         check_entries(tree, work, replay=replay, boots=[('scheduler', args, {})])
+
+
+    pelt_values(tree, out / 'fair', out, replay=replay)
 
 
 def clock_pair(tree, out, *, replay):
