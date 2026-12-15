@@ -5,6 +5,7 @@
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
 #include "../idioms/percpu_pointer_type.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SetVector.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
@@ -94,7 +95,7 @@ inline bool guardedCpuFieldUses(llvm::Instruction *join) {
 // Factor a common displacement from bound selections, keeping each
 // helper on its original path and testing the chosen base.
 inline llvm::Value *joinCpuSelections(llvm::Instruction *join,
-                              const llvm::SmallPtrSetImpl<llvm::Value *> &fields) {
+                              llvm::DenseMap<llvm::Value *,llvm::Value *> &fields) {
   using namespace llvm;
   unsigned first=isa<SelectInst>(join) ? 1:0;
   Value *offset=nullptr;
@@ -102,17 +103,31 @@ inline llvm::Value *joinCpuSelections(llvm::Instruction *join,
   for(unsigned i=first;i<join->getNumOperands();++i) {
     Value *input=join->getOperand(i);
     if(isa<ConstantPointerNull>(input)) {nullableArm=true;continue;}
-    if(!fields.contains(input))return nullptr;
-    auto *index=cast<GetElementPtrInst>(input)->getOperand(1);
-    if(offset && offset!=index)return nullptr;
+    auto *index=fields.lookup(input);
+    if(!index || (offset && offset!=index))return nullptr;
+    if(!isa<GetElementPtrInst>(input))nullableArm=true;
     offset=index;
   }
   auto *point=isa<PHINode>(join) ? join->getParent()->getFirstNonPHI():join->getNextNode();
-  if(!offset || point->isEHPad() || (nullableArm && !guardedCpuFieldUses(join)))return nullptr;
+  if(!offset || point->isEHPad())return nullptr;
+  // Defer a nullable choice used only by another choice. Leave the
+  // original values intact until the final guard and all offsets agree.
+  if(nullableArm && join->hasOneUse() && isa<PHINode,SelectInst>(*join->user_begin())) {
+    fields[join]=offset;
+    return join;
+  }
+  if(nullableArm && !guardedCpuFieldUses(join))return nullptr;
   auto *base=join->clone();
-  for(unsigned i=first;i<join->getNumOperands();++i)
-    if(auto *field=dyn_cast<GetElementPtrInst>(join->getOperand(i)))
-      base->setOperand(i,field->getPointerOperand());
+  SmallVector<Instruction *,4> pending{base};
+  while(!pending.empty()) {
+    auto *choice=pending.pop_back_val();
+    for(Use &input:choice->operands()) {
+      if(auto *field=dyn_cast<GetElementPtrInst>(input.get()))
+        input.set(field->getPointerOperand());
+      else if(input->getType()->isPointerTy() && isa<PHINode,SelectInst>(input.get()))
+        pending.push_back(cast<Instruction>(input.get()));
+    }
+  }
   base->insertBefore(join);
   IRBuilder<> builder(point);
   auto *field=builder.CreateGEP(builder.getInt8Ty(),base,offset,"kernel.cpu.field");
@@ -145,10 +160,10 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     for(Value *input:guarded[i]->operands())
       if(input->getType()->isPointerTy() && isa<PHINode,SelectInst>(input))
         guarded.insert(cast<Instruction>(input));
-  SmallPtrSet<Value *,16> fields;
+  DenseMap<Value *,Value *> fields;
   SmallSetVector<Instruction *,8> joins;
   auto rememberField=[&](Value *field) {
-    fields.insert(field);
+    if(auto *gep=dyn_cast<GetElementPtrInst>(field))fields[field]=gep->getOperand(1);
     for(User *user:field->users())
       if(auto *use=dyn_cast<Instruction>(user);use && guarded.contains(use))joins.insert(use);
   };
