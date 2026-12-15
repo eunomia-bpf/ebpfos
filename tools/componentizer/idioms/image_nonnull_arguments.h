@@ -406,6 +406,18 @@ inline bool nonnullCondition(llvm::Value *value, llvm::Value *condition, bool tr
     if (left == value && isa<ConstantPointerNull>(right))
       result = (comparison->getPredicate() == CmpInst::ICMP_NE && truth) ||
           (comparison->getPredicate() == CmpInst::ICMP_EQ && !truth);
+    // A strict unsigned ordering between two runtime addresses excludes
+    // zero only for the larger operand. Keep literal sentinels and other
+    // address spaces out of this rule. This establishes no object range.
+    if (comparison->isUnsigned() && (value == left || value == right) &&
+        value->getType()->isPointerTy() &&
+        !value->getType()->getPointerAddressSpace() &&
+        !isa<Constant>(left) && !isa<Constant>(right) &&
+        !comparison->getModule()->getDataLayout().isNonIntegralPointerType(value->getType())) {
+      auto predicate = truth ? comparison->getPredicate() : comparison->getInversePredicate();
+      result = (predicate == CmpInst::ICMP_UGT && value == left) ||
+               (predicate == CmpInst::ICMP_ULT && value == right);
+    }
   } else if (auto *selection = dyn_cast<SelectInst>(condition)) {
     if (selection->getType()->isIntegerTy(1)) {
       bool feasible = false;
