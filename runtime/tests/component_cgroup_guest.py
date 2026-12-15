@@ -111,8 +111,6 @@ def concurrent_rules(policy, component, group, worker, move, observe, check):
                 check('retired_generation', final['detached']
                       and final['epoch'] == current['epoch'] + 1 + (updated is link)
                       and final['program_id'] == program_id(link, old if updated is link else chosen))
-                print(json.dumps(dict(iteration=iteration, owner=winner, active=chosen == active,
-                                      updated_before_removal=updated is link)), flush=True)
                 group.mkdir()
                 move(worker, group)
                 observe('recreated', worker)
@@ -126,6 +124,26 @@ def concurrent_rules(policy, component, group, worker, move, observe, check):
                     check('rebound_unchanged', fresh.info() == rebound)
                     observe('retired_closed', worker, results[other])
                 observe('rebound_closed', worker)
+
+                # Keep the worker in the live cgroup. Both predicates select
+                # it, so only explicit rollback can restore native dispatch.
+                with (first, second)[winner].bind(scope='cgroup', cgroup=group) as owner, \
+                     selection(owner, group, 1) as replacement:
+                    initial = owner.info()
+                    observe('before_unlink', worker, values)
+                    changed, unlinked = race(lambda: owner.update(replacement), owner.unlink)
+                    check('unlink_order', unlinked is None and (changed is owner or changed == errno.ENOLINK))
+                    retained = program_id(owner, replacement) if changed is owner else initial['program_id']
+                    check('unlink_generation', owner.info() == dict(
+                        initial, detached=True, epoch=initial['epoch'] + 1 + (changed is owner),
+                        program_id=retained))
+                    observe('unlinked', worker)
+                    with (first, second)[other].bind(scope='cgroup', cgroup=group):
+                        observe('after_unlink_rebind', worker, results[other])
+                    observe('after_unlink_close', worker)
+                print(json.dumps(dict(iteration=iteration, owner=winner, active=chosen == active,
+                                      updated_before_removal=updated is link,
+                                      updated_before_unlink=changed is owner)), flush=True)
                 move(worker, group.parent)
                 group.rmdir()
 
