@@ -157,6 +157,10 @@ RCU or reference leaks under the B2 balance check.
 call targets and kernel permissions to the existing context and return-stack
 proofs in `Core/ContextTyping.lean`.
 
+[`SafeWarnings.lean`](../formal/Instances/EBPFOS/SafeWarnings.lean) checks
+returning warning requests against the running image and relates a normal
+return to the verified continuation and protected heap cells.
+
 [`SafeSleep.lean`](../formal/Instances/EBPFOS/SafeSleep.lean) derives B1
 sleepability from resident contracts and checks transitive calls against
 the caller's current context.

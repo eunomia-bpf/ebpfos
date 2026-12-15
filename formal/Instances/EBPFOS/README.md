@@ -580,6 +580,103 @@ kernel contract. The latter follows the registered and primitive cases in
 A registered target needs permission for this program and, for an indirect
 call, the native ABI. A blocking contract requires a sleepable declaration.
 
+[`SafeWarnings.lean`](SafeWarnings.lean) specializes this boundary to
+`bpf_ebpfos_warn_once(u32 site)`. For one submitted entry, `scan` covers
+every resolved call to that function in the program, including unreachable
+nodes. The resident lookup must select one original site and ordinal
+before considering the operand. A missing or ambiguous binding fails.
+`reached` derives program permission and checks the actual calling context
+even if the warning never returns. The original flags are `0x903`, the
+record occupies 12 bytes and the warning returns without a message.
+
+`Linked.policy` derives the ordinal from a complete decoded image.
+A unique pair of defined start and stop symbols must match the section.
+The table can contain at most 2^32 slots. Each slot keeps its position
+even if the record has no eligible warning.
+`Linked.approved_iff` requires one resident grant and exactly one matching
+record in the entire table. A request cannot choose between duplicates.
+`Linked.record_address` proves that the complete record fits in the linked
+section and that dividing its byte offset by 12 recovers the operand.
+`Linked.stale_after_prepend` rules out reuse of the old number after
+inserting any nonempty prefix, for the same grant and original identity.
+Extracting every slot and its immutable facts from the linked image
+remains a premise.
+
+`shared_once` uses a single bit per image ordinal across entries. Panic on a
+first report stops the reporting context. A deferred request can already
+have returned to its caller. For the 16-bit flags in
+[`__report_bug` and `clear_once_table`](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/lib/bug.c#L204-L390),
+`Once.stable` proves that marking or clearing changes only bit 2.
+`Once.mark_delivery` relates the updated flags to the shared once state.
+After any serialized history, `Once.approved_delivery` gives the exact
+word for an approved site, assuming the initial flags agree with the
+linked records outside bit 2. A mark at the site suppresses later reports
+until a full clear. Without either event the initial bit decides.
+The word is `0x903` when fresh and `0x907` when suppressed. Both yield
+taint code 9. This covers serialized updates to one fixed image.
+
+For [deferred reporting](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/lib/bug.c#L279-L354),
+`Deferred.pending_iff` identifies exactly when the bitmap contains a site.
+An enqueue that observed a clear DONE bit must follow the last take of
+that site, if any. Multiple requests may share one pending bit.
+`Deferred.validate` checks the [entry and ordinal grants](https://github.com/eunomia-bpf/ebpfos-linux/blob/cf2b92bf6c1c598949a2ee63002c3c61dc6e1ebb/kernel/bpf/verifier.c#L19283-L19337) on
+the same resolved calls as `scan`. An entry may have several grants.
+Each warning needs its own constant, a matching image record and the
+same resolved entry at request and publication. This check does not
+require the stronger inline binding used by `scan`.
+
+`Deferred.published_take` derives the grant and eligible record for a
+worker take from validated versions, including earlier versions whose
+requests are still pending. Every request in the history must come
+from a resolved call with that constant in a listed version. The image
+and boot grants stay fixed. Function and operations-slot identities must
+be resolved accurately and kept distinct. The ordinary program permission
+check remains separate. The record supplies the eligibility premise for
+`Once.approved_delivery`. The worker uses the flags at report time,
+including intervening native reports and resets.
+
+`Deferred.Worker.covered` accounts for the interval between setting a
+fresh bit and submitting the work. The cursor marks the first ordinal
+the current pass has yet to examine. A pending bit behind it requires
+either a queued pass or an outstanding submission. A request arriving
+just after a take can therefore require another pass. A repeated request
+while the bit is still set creates no additional scheduling obligation.
+
+Once all submissions have completed and no new requests arrive,
+`Worker.drain` proves that the remaining visits and at most one queued
+pass take each pending ordinal exactly once. For a table with `n` slots,
+`Worker.budget` bounds this by `2 * n + 1` abstract steps, counting a
+pass start and expanding the set-bit iterator into ordinal visits.
+`Worker.published_drain` traces each take to an authorized source.
+This assumes serialized bitmap operations, a single advancing worker
+and the ability to queue another pass while one runs. The bound counts
+neither elapsed time nor kernel instructions. It requires the worker
+to keep advancing and says nothing about reports after a panic.
+
+For a normal return, `Deferred.returning_request` ties the published
+entry to a required root slot and derives the constant at the reached
+instruction. It supplies a `Source` for that entry and ordinal. The
+ordinary call check establishes permission for the program, while
+`validate` establishes the entry grant. Neither check alone suffices.
+This result needs no unique inline identity. It does require the
+published destination to match the actual slot.
+
+Both `Deferred.returning_request` and the inline rule's `returning_site`
+preserve the resolved root, resource state and caller stack at the
+instruction's successor. Given a complete list of writes to private
+scalar cells, the heap remains well typed for the same live objects
+and every protected cell retains its value.
+
+The [candidate records](../../../experiments/v-verifier/resumable-warnings/analysis.md)
+provide no authority. The argument decoder, exact target and signature,
+successor, resident context policy and immutable image facts must be
+accurate for this snapshot. The inline rule also requires the original
+inline chain to be bound correctly.
+The proof assumes sound native effects and serialized access to the
+original once state. It does not establish reporting, taint, panic policy,
+worker scheduling, concurrent implementation behavior or successful
+kernel publication.
+
 `Publication.violations` lists every failing call index in program order.
 It checks each resolved target separately, including repeated calls to
 the same function. `violation_iff` characterizes each reported index.
