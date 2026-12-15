@@ -302,6 +302,54 @@ kernel contract. The latter follows the registered and primitive cases in
 A registered target needs permission for this program and, for an indirect
 call, the native ABI. A blocking contract requires a sleepable declaration.
 
+`Publication.violations` lists every failing call index in program order.
+It checks each resolved target separately, including repeated calls to
+the same function. `violation_iff` characterizes each reported index.
+A missing function is reported even if the context check has yet to run.
+For a context-checked program, `clean_iff` proves that the list is empty
+exactly when `Admitted` holds.
+
+`Publication.recheck` compares each replacement call with the decision
+at the same index in the previous snapshot. The request records whether
+a verified caller needs a decision, the resolved target and its tier.
+Local targets also carry the owner of the entry node. External targets
+carry the call form, sleep declaration and the target's resident contract.
+A new index receives a fresh check.
+
+Given a clean previous snapshot, `recheck_eq` proves equality with a
+full check, including the order of failing indices, even when the code
+and resident policy change together. If only policy changes,
+`policy_violation_iff` identifies exactly the previously authorized
+external calls that lose authorization. For two calls to one registered
+target, withdrawing indirect ABI support affects only the indirect call.
+Removing the contract, revoking program permission or newly classifying
+the target as blocking can invalidate both calls.
+
+`published_call` excludes trusted targets at every call depth for a new
+execution starting at a verified entry in the context-checked replacement.
+Each snapshot needs complete resolution and accurate resident contracts.
+The new execution uses the checked snapshot throughout. Live stack
+migration, context checks and B1 blocking checks remain separate obligations.
+
+A clean call scan alone can be vacuous. Demoting every caller to
+`trusted` leaves no verified calls to check. `Publication.checkRoots`
+takes the required entry slots, their input and return contexts and
+the resource layout from resident policy. Every slot must resolve to
+a verified local function that owns its entry node. Its index may change
+as long as the binding meets those requirements.
+
+`published_root` derives a typed start for each required slot. Every
+finite execution from that start stays in verified scope and excludes
+trusted call targets. While a nested call runs, the oldest saved
+continuation identifies the root. At an empty-stack return the active
+owner is again that root. With sound native effects the returned state
+matches the resident postcondition. The proof assumes the required list
+is complete and the resolved bindings are the ones actually invoked.
+It does not prove termination or authorize switching a running stack.
+
+The [typed call cases](../../../runtime/tests/test_typed_calls.py)
+exercise kernel admission independently.
+
 Given a checked program and an initial verified scope including saved returns,
 `execution_in_scope` preserves that scope and `no_trusted_target` excludes
 calls to trusted members. Starting at an existing verified node with an

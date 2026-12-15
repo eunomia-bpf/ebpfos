@@ -17,6 +17,7 @@ structure Contract where
   nativeABI : Bool
   primitive : Bool
   blocking : Bool
+  deriving DecidableEq
 
 def Contract.allowed (c : Contract) (indirect : Bool) : Bool :=
   if c.registered then c.permitted && (!indirect || c.nativeABI) else c.primitive
@@ -236,6 +237,327 @@ theorem reached_call (checked : check p = true) (safe : Admitted p b)
     rw [if_neg localCall]
     exact targetOK.1
 
+namespace Publication
+
+/-- Decision inputs include the resident row only for external calls.
+Only a verified call needs a decision. A missing function fails closed. -/
+private inductive Request where
+  | skip
+  | missing
+  | component (target : Nat) (tier : Option TrustTier) (entryOwner : Option Nat)
+  | kernel (target : Nat) (tier : Option TrustTier) (indirect maySleep : Bool)
+      (contract : Option Contract)
+  deriving DecidableEq
+
+private def requestFor (p : Program) (b : Boundary) (pc target : Nat)
+    (f : ContextTyping.Function) : Request :=
+  if f.external then .kernel target (b.member target) (b.indirect pc) f.maySleep (b.resident target)
+  else .component target (b.member target) ((p.nodes[f.entry]?).map Node.owner)
+
+private def Request.allowed : Request → Bool
+  | .skip => true
+  | .missing => false
+  | .component target tier owner =>
+    decide (tier = some .verified) && decide (owner = some target)
+  | .kernel _ tier indirect maySleep contract =>
+    tier.isNone && contract.any fun c =>
+      c.allowed indirect && (!c.blocking || maySleep)
+
+private theorem permits_iff (p : Program) (b : Boundary) (pc target : Nat)
+    (f : ContextTyping.Function) :
+    (requestFor p b pc target f).allowed = true ↔ Target p b pc target f := by
+  cases ext : f.external with
+  | false =>
+    cases h : p.nodes[f.entry]? <;> simp [requestFor, Request.allowed, Target, ext, h]
+  | true =>
+    cases row : b.resident target with
+    | none => simp [requestFor, Request.allowed, Target, ext, row]
+    | some c =>
+      cases blocking : c.blocking <;> simp [requestFor, Request.allowed, Target, ext, row, blocking]
+
+private def request (p : Program) (b : Boundary) (n : Node) (pc : Nat) : Request :=
+  match n.action with
+  | .call target _ =>
+    if b.member n.owner = some .verified then
+      match p.functions[target]? with
+      | some f => requestFor p b pc target f
+      | none => .missing
+    else .skip
+  | _ => .skip
+
+private def siteOK (p : Program) (b : Boundary) (n : Node) (pc : Nat) : Bool :=
+  (request p b n pc).allowed
+
+/-- Report every failing resolved call index, including a verified
+call whose target is absent from the function table. -/
+def violations (p : Program) (b : Boundary) : List Nat :=
+  (p.nodes.zipIdx.filter fun pair => !siteOK p b pair.1 pair.2).map Prod.snd
+
+theorem violation_iff {pc : Nat} :
+    pc ∈ violations p b ↔
+      ∃ n target resume, p.nodes[pc]? = some n ∧ b.member n.owner = some .verified ∧
+        n.action = .call target resume ∧
+        ¬ ∃ f, p.functions[target]? = some f ∧ Target p b pc target f := by
+  constructor
+  · intro hit
+    obtain ⟨⟨n, i⟩, member, rfl⟩ := List.mem_map.mp hit
+    obtain ⟨node, bad⟩ := List.mem_filter.mp member
+    have found := List.mem_zipIdx_iff_getElem?.mp node
+    cases act : n.action with
+    | call target resume =>
+      by_cases verified : b.member n.owner = some .verified
+      · refine ⟨n, target, resume, found, verified, act, ?_⟩
+        rintro ⟨f, fn, allowed⟩
+        simp [siteOK, request, act, verified, fn, (permits_iff _ _ _ _ _).mpr allowed] at bad
+      · simp [siteOK, request, Request.allowed, act, verified] at bad
+    | _ => simp [siteOK, request, Request.allowed, act] at bad
+  · rintro ⟨n, target, resume, found, verified, act, missing⟩
+    refine List.mem_map.mpr ⟨(n, pc), List.mem_filter.mpr
+      ⟨List.mem_zipIdx_iff_getElem?.mpr found, ?_⟩, rfl⟩
+    cases fn : p.functions[target]? with
+    | none => simp [siteOK, request, Request.allowed, act, verified, fn]
+    | some f =>
+      have denied : (requestFor p b pc target f).allowed ≠ true :=
+        fun h => missing ⟨f, fn, (permits_iff _ _ _ _ _).mp h⟩
+      simp [siteOK, request, act, verified, fn, denied]
+
+private theorem all_sites :
+    violations p b = [] ↔
+      ∀ {pc n}, p.nodes[pc]? = some n → siteOK p b n pc = true := by
+  simp only [violations, List.map_eq_nil_iff, List.filter_eq_nil_iff]
+  constructor
+  · intro ok pc n found
+    have h := ok (n, pc) (List.mem_zipIdx_iff_getElem?.mpr found)
+    simpa using h
+  · rintro ok ⟨n, pc⟩ node
+    simp [ok (List.mem_zipIdx_iff_getElem?.mp node)]
+
+/-- The context check already rules out missing function indices. On
+that domain the executable test is equivalent to call admission. -/
+theorem clean_iff (checked : check p = true) :
+    violations p b = [] ↔ Admitted p b := by
+  rw [List.eq_nil_iff_forall_not_mem]
+  constructor
+  · intro clean pc n target resume f found verified act fn
+    exact Classical.byContradiction fun denied =>
+      clean pc (violation_iff.mpr ⟨n, target, resume, found, verified, act, by
+        simpa [fn] using denied⟩)
+  · intro safe pc hit
+    obtain ⟨n, target, resume, found, verified, act, missing⟩ := violation_iff.mp hit
+    cases fn : p.functions[target]? with
+    | none =>
+      obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+      simp [act, fn] at ok
+    | some f => exact missing ⟨f, fn, safe found verified act fn⟩
+
+/-- Only reuse a decision at the same index with identical inputs.
+External calls depend on the resolved target's policy row in each
+snapshot. Missing rows and missing prior indices cannot supply grants. -/
+def recheck (p : Program) (b : Boundary) (q : Program) (next : Boundary) : List Nat :=
+  (q.nodes.zipIdx.filter fun (n, pc) =>
+    let now := request q next n pc
+    match p.nodes[pc]? with
+    | none => !now.allowed
+    | some old =>
+      if request p b old pc = now then false else !now.allowed).map Prod.snd
+
+/-- The complete ordered result agrees with a fresh check, including
+when resident permissions and the replacement program change together. -/
+theorem recheck_eq (clean : violations p b = []) (q : Program) (next : Boundary) :
+    recheck p b q next = violations q next := by
+  unfold recheck violations
+  apply congrArg (List.map Prod.snd)
+  apply List.filter_congr
+  rintro ⟨n, pc⟩ _
+  cases found : p.nodes[pc]? with
+  | none => simp [found, siteOK]
+  | some old =>
+    have prior := all_sites.mp clean found
+    unfold siteOK at prior
+    by_cases same : request p b old pc = request q next n pc
+    · rw [same] at prior
+      simp [found, siteOK, same, prior]
+    · simp [found, siteOK, same]
+
+/-- With only resident policy changing, exactly the external calls
+that lose authorization are reported. Neither a local edge nor an
+unrelated resident row can produce a new failure. -/
+theorem policy_violation_iff (clean : violations p b = [])
+    (resident : Nat → Option Contract) {pc : Nat} :
+    pc ∈ recheck p b p {b with resident := resident} ↔
+      ∃ n target resume f, p.nodes[pc]? = some n ∧ b.member n.owner = some .verified ∧
+        n.action = .call target resume ∧ p.functions[target]? = some f ∧
+        f.external = true ∧ Target p b pc target f ∧ b.resident target ≠ resident target ∧
+        ¬ Target p {b with resident := resident} pc target f := by
+  rw [recheck_eq clean, violation_iff]
+  constructor
+  · rintro ⟨n, target, resume, found, verified, act, missing⟩
+    have prior : ∃ f, p.functions[target]? = some f ∧ Target p b pc target f := by
+      apply Classical.byContradiction
+      intro denied
+      have hit : pc ∈ violations p b :=
+        violation_iff.mpr ⟨n, target, resume, found, verified, act, denied⟩
+      simp [clean] at hit
+    obtain ⟨f, fn, allowed⟩ := prior
+    have denied : ¬ Target p {b with resident := resident} pc target f :=
+      fun ok => missing ⟨f, fn, ok⟩
+    refine ⟨n, target, resume, f, found, verified, act, fn, ?_, allowed, ?_, denied⟩
+    · cases ext : f.external with
+      | true => rfl
+      | false => exact False.elim (denied (by simpa [Target, ext] using allowed))
+    · intro same
+      exact denied (by simpa [Target, same] using allowed)
+  · rintro ⟨n, target, resume, f, found, verified, act, fn, _, _, _, denied⟩
+    exact ⟨n, target, resume, found, verified, act, by simpa [fn] using denied⟩
+
+theorem recheck_admits {q : Program} {next : Boundary}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q next = []) :
+    Admitted q next := by
+  rw [← clean_iff checked, ← recheck_eq clean]
+  exact updated
+
+/-- A new execution starts in the replacement program. Its own context
+check is required even if every call decision could be reused. -/
+theorem published_call {q : Program} {next : Boundary} {entry : Node} {pc st}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q next = [])
+    (start : q.nodes[pc]? = some entry) (verified : next.member entry.owner = some .verified)
+    (run : ContextTyping.Execution (ContextTyping.Step q native) ⟨pc, st, []⟩ u)
+    {n : Node} {target resume : Nat} (found : q.nodes[u.pc]? = some n)
+    (call : n.action = .call target resume) :
+    ∃ f, q.functions[target]? = some f ∧
+      Target q next u.pc target f ∧
+      next.member target ≠ some .trusted := by
+  exact calls_resolve (m := ⟨pc, st, []⟩) checked (recheck_admits checked clean updated)
+    ⟨entry, start, verified, trivial⟩ run found call
+
+/-- Required entry slots and their contexts come from resident policy.
+The resolved function index for a slot may change on publication. -/
+structure Root where
+  slot : Nat
+  before : ContextTyping.State
+  after : ContextTyping.State
+
+/-- Check the full required list even if no verified call changed.
+A required entry must have a local body owned by the resolved member. -/
+def checkRoots (q : Program) (tiers : Nat → Option TrustTier)
+    (resolve : Nat → Option Nat) (resources : List Resource) (required : List Root) : Bool :=
+  decide (q.resources = resources) && required.all fun r => (resolve r.slot).any fun id =>
+    decide (tiers id = some .verified) &&
+    (q.functions[id]?).any fun f =>
+      !f.external && decide (f.before = r.before) && decide (f.after = r.after) &&
+        (q.nodes[f.entry]?).any fun n => n.owner == id
+
+/-- While the initial call is suspended, its continuation is in
+the oldest frame. A return exposes the very same instruction. -/
+private def bottom (pc : Nat) : List Frame → Nat
+  | [] => pc
+  | frame :: rest => bottom frame.resume rest
+
+private def Rooted (q : Program) (id pc : Nat) (stack : List Frame) : Prop :=
+  ∀ n, q.nodes[bottom pc stack]? = some n → n.owner = id
+
+private theorem advance_root {id pc next : Nat} {stack : List Frame} {n : Node} {s}
+    (root : Rooted p id pc stack) (found : p.nodes[pc]? = some n)
+    (cont : continues p n.owner next s = true) : Rooted p id next stack := by
+  cases stack with
+  | cons => exact root
+  | nil =>
+    intro node lookup
+    change p.nodes[next]? = some node at lookup
+    have eq : node.owner = n.owner ∧ node.before = s := by simpa [continues, lookup] using cont
+    exact eq.1.trans (root n found)
+
+private theorem execution_rooted {id : Nat} (checked : check p = true)
+    (root : Rooted p id m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    Rooted p id u.pc u.stack := by
+  induction run with
+  | nil => exact root
+  | cons step _ ih =>
+    apply ih
+    cases step with
+    | primitive found action =>
+      obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+      exact advance_root root found (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+    | branch found action member =>
+      obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+      have all := (Bool.and_eq_true_iff.mp (by simpa only [action] using ok)).2
+      exact advance_root root found (List.all_eq_true.mp all _ member)
+    | call found action callee _ =>
+      have saved := advance_root root found (call_facts (checked_node checked found) action callee).2
+      exact saved
+    | nativeCall found action callee _ _ =>
+      exact advance_root root found (call_facts (checked_node checked found) action callee).2
+    | ret => exact root
+
+private theorem witness {α : Type} {item : Option α} {test : α → Bool}
+    (hit : item.any test = true) : ∃ x, item = some x ∧ test x = true := by
+  cases item <;> simp_all
+
+/-- Each required slot supplies its own verified start, without assuming
+the replacement retained the previous tier or entry index. At an empty
+stack return the active owner is the resolved root again. Only the
+postcondition on actual state needs sound native effects. -/
+theorem published_root {q : Program} {next : Boundary} {resolve : Nat → Option Nat}
+    {resources : List Resource} {required : List Root} {r : Root}
+    (checked : check q = true) (clean : violations p b = [])
+    (updated : recheck p b q next = [])
+    (roots : checkRoots q next.member resolve resources required = true) (needed : r ∈ required) :
+    q.resources = resources ∧
+    ∃ id f, resolve r.slot = some id ∧ q.functions[id]? = some f ∧
+      next.member id = some .verified ∧ f.external = false ∧
+      f.before = r.before ∧ f.after = r.after ∧ Typed q ⟨f.entry, r.before, []⟩ ∧
+      ∀ (native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop)
+        (u : Machine), ContextTyping.Execution (ContextTyping.Step q native)
+          ⟨f.entry, r.before, []⟩ u →
+        Located q next u.pc u.stack ∧
+        ∀ n, q.nodes[u.pc]? = some n →
+          (∀ target resume, n.action = .call target resume → next.member target ≠ some .trusted) ∧
+          (u.stack = [] → n.action = .ret → n.owner = id ∧ (NativeSound native → u.state = r.after)) := by
+  obtain ⟨layout, bindings⟩ := Bool.and_eq_true_iff.mp roots
+  refine ⟨of_decide_eq_true layout, ?_⟩
+  have ok := List.all_eq_true.mp bindings r needed
+  obtain ⟨id, binding, ok⟩ := witness ok
+  obtain ⟨tier, fn⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨f, lookup, valid⟩ := witness fn
+  obtain ⟨test, node⟩ := Bool.and_eq_true_iff.mp valid
+  obtain ⟨entry, found, owner⟩ := witness node
+  simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at test
+  obtain ⟨⟨internal, pre⟩, post⟩ := test
+  have same : entry.owner = id := by simpa using owner
+  have verified : next.member id = some .verified := of_decide_eq_true tier
+  have before : entry.before = f.before := by
+    have spec := (Bool.and_eq_true_iff.mp (checked_function checked lookup)).2
+    simpa [internal, found] using spec
+  have typed : Typed q ⟨f.entry, r.before, []⟩ :=
+    ⟨⟨entry, found, (before.trans pre).symm⟩, by simp⟩
+  refine ⟨id, f, binding, lookup, verified, internal, pre, post, typed, ?_⟩
+  intro native u run
+  have start : next.member entry.owner = some .verified := same.symm ▸ verified
+  have safe : Admitted q next :=
+    recheck_admits checked clean updated
+  refine ⟨from_entry checked safe found start run, ?_⟩
+  intro n atPC
+  constructor
+  · intro target resume call
+    obtain ⟨_, _, _, allowed⟩ := calls_resolve (m := ⟨f.entry, r.before, []⟩)
+      checked safe ⟨entry, found, start, trivial⟩ run atPC call
+    exact allowed
+  · intro empty ret
+    have initial : Rooted q id f.entry [] := by
+      intro node h
+      exact Option.some.inj (found.symm.trans h) ▸ same
+    have root := execution_rooted (m := ⟨f.entry, r.before, []⟩) checked initial run
+    rw [empty] at root
+    have final := root n atPC
+    refine ⟨final, fun effects => ?_⟩
+    exact (checked_returns_preserve_obligations checked effects typed run atPC ret
+      (final.symm ▸ lookup)).trans post
+
+end Publication
+
 /- A context-correct call can still cross into a trusted body. Changing only
 the callee tier leaves the source program and its context checks unchanged. -/
 private def task : ContextTyping.State := ⟨.task, true, false, [], []⟩
@@ -250,18 +572,111 @@ private def members (callee : TrustTier) : Boundary :=
 example : check pair = true := by decide
 
 example (tier : TrustTier) : Admitted pair (members tier) ↔ tier = .verified := by
-  constructor
-  · intro safe
-    have target := safe (pc := 0) (n := ⟨0, task, .call 1 1⟩)
-      (f := ⟨task, task, 2, false, false⟩) rfl rfl rfl rfl
-    exact Option.some.inj target.1
-  · rintro rfl pc n target resume f lookup _ action called
-    have node := lookup_member lookup
-    simp only [pair, List.mem_cons, List.not_mem_nil, or_false] at node
-    rcases node with rfl | rfl | rfl <;> cases action
-    simp [pair] at called
-    subst f
-    exact ⟨rfl, ⟨⟨1, task, .ret⟩, rfl, rfl⟩⟩
+  rw [← Publication.clean_iff (by decide)]
+  cases tier <;> decide
+
+/- Promoting the wrapper exposes its calls to a trusted leaf.
+Demoting the leaf invalidates incoming calls.
+Both call indices must be reported, even with the same target. -/
+private def repeated : Program :=
+  ⟨[], [⟨task, task, 0, false, false⟩, ⟨task, task, 3, false, false⟩],
+   [⟨0, task, .call 1 1⟩, ⟨0, task, .call 1 2⟩, ⟨0, task, .ret⟩, ⟨1, task, .ret⟩]⟩
+
+private def allTrusted : Boundary :=
+  {members .trusted with member := fun _ => some .trusted}
+
+example : check repeated = true ∧ Publication.violations repeated allTrusted = [] ∧
+    Publication.recheck repeated allTrusted repeated (members .trusted) = [0, 1] := by decide
+
+example : Publication.violations repeated (members .verified) = [] ∧
+    Publication.recheck repeated (members .verified) repeated (members .trusted) = [0, 1] := by decide
+
+/- An unchanged edge can still be invalid if the prior table was
+never checked. Rechecking the empty change alone cannot admit it. -/
+example : Publication.violations pair (members .trusted) = [0] ∧
+    Publication.recheck pair (members .trusted) pair (members .trusted) = [] := by decide
+
+/- The caller and the old callee both remain verified. The new
+resolution points at a third function already classified as trusted. -/
+private def redirected (target : Nat) : Program :=
+  ⟨[], pair.functions ++ [⟨task, task, 3, false, false⟩],
+    [⟨0, task, .call target 1⟩, ⟨0, task, .ret⟩, ⟨1, task, .ret⟩, ⟨2, task, .ret⟩]⟩
+
+private def splitTiers : Boundary :=
+  {members .verified with member := fun i => if i = 2 then some .trusted else some .verified}
+
+example : check (redirected 1) = true ∧ check (redirected 2) = true ∧
+    Publication.violations (redirected 1) splitTiers = [] ∧
+    Publication.recheck (redirected 1) splitTiers (redirected 2)
+      splitTiers = [0] := by decide
+
+/- The target index is unchanged, but its entry now belongs to the
+caller. Matching entry states alone do not establish ownership. -/
+private def wrongOwner : Program :=
+  {pair with functions := [⟨task, task, 0, false, false⟩, ⟨task, task, 1, false, false⟩]}
+
+example : check wrongOwner = true ∧ Publication.violations pair splitTiers = [] ∧
+    Publication.recheck pair splitTiers wrongOwner
+      splitTiers = [0] := by decide
+
+/- Demoting the root removes the call from the set of verified callers.
+The call scan alone cannot establish that an entry is still verified. -/
+private def required : List Publication.Root := [⟨7, task, task⟩, ⟨9, task, task⟩]
+
+private def slots (second : Option Nat) (slot : Nat) : Option Nat :=
+  if slot = 7 then some 0 else if slot = 9 then second else none
+
+example : Publication.violations pair (members .verified) = [] ∧
+    Publication.recheck pair (members .verified) pair allTrusted = [] ∧
+    Publication.checkRoots pair allTrusted.member (slots (some 1)) [] required = false := by decide
+
+/- Rebinding is allowed, but a missing slot, wrong owner or changed
+return context fails even when the replacement passes context typing. -/
+example : Publication.checkRoots pair splitTiers.member (slots (some 1)) [] required = true ∧
+    Publication.checkRoots pair splitTiers.member (slots (some 0)) [] required = true ∧
+    Publication.checkRoots pair splitTiers.member (slots none) [] required = false ∧
+    Publication.checkRoots wrongOwner splitTiers.member (slots (some 1)) [] required = false ∧
+    Publication.checkRoots pair splitTiers.member (slots (some 1)) []
+      [⟨9, task, {task with irqOff := true}⟩] = false := by decide
+
+/- Only the second call is indirect. Changing the ABI permission
+requires a fresh check even though the two targets are identical. -/
+private def externalPair : Program :=
+  {repeated with
+    functions := [⟨task, task, 0, false, false⟩, ⟨task, task, 0, true, false⟩]
+    nodes := repeated.nodes.take 3}
+
+private def registered (abi : Bool) : Boundary :=
+  ⟨fun i => if i = 0 then some .verified else none,
+   fun _ => some ⟨true, true, abi, true, false⟩, fun pc => pc == 1⟩
+
+example : check externalPair = true ∧
+    Publication.violations externalPair (registered true) = [] ∧
+    Publication.recheck externalPair (registered true) externalPair (registered false) = [1] ∧
+    Publication.violations externalPair (registered false) = [1] := by decide
+
+/- A missing row, revocation of program permission or a new blocking
+requirement affects both sites. An unrelated row affects neither. -/
+private def rowAt (id : Nat) (row : Option Contract) : Boundary :=
+  {registered true with resident := fun i => if i = id then row else (registered true).resident i}
+
+example : Publication.recheck externalPair (registered true) externalPair (rowAt 1 none) = [0, 1] ∧
+    Publication.recheck externalPair (registered true) externalPair
+      (rowAt 1 (some ⟨true, false, true, true, false⟩)) = [0, 1] ∧
+    Publication.recheck externalPair (registered true) externalPair
+      (rowAt 1 (some ⟨true, true, true, true, true⟩)) = [0, 1] ∧
+    Publication.recheck externalPair (registered true) externalPair (rowAt 2 none) = [] := by decide
+
+/- Only the call form at index 1 changes. The fixed contract
+permits a direct call but withholds the indirect ABI. -/
+private def directOnly : Boundary :=
+  {registered false with indirect := fun _ => false}
+
+example : Publication.violations externalPair directOnly = [] ∧
+    Publication.recheck externalPair directOnly externalPair (registered false) = [1] := by decide
+
+example : Publication.violations {pair with functions := pair.functions.take 1}
+    (members .verified) = [0] := by decide
 
 -- A declaration cannot hide a resident primitive's blocking behavior.
 example : ¬ Target pair
@@ -293,17 +708,8 @@ private def start : Machine := ⟨0, task, []⟩
 
 private theorem checked : check prog = true := by decide
 private theorem admitted : Admitted prog boundary := by
-  intro pc n target resume f lookup _ action called
-  have node := lookup_member lookup
-  simp only [prog, List.mem_cons, List.not_mem_nil, or_false] at node
-  rcases node with rfl | rfl | rfl | rfl <;> cases action
-  · have eq : f = inner := Option.some.inj (called.symm.trans rfl)
-    subst f
-    exact ⟨rfl, nested, rfl, rfl⟩
-  · have eq : f = external := Option.some.inj (called.symm.trans rfl)
-    subst f
-    refine ⟨rfl, contract, rfl, ?_, fun _ => rfl⟩
-    simp [Contract.allowed, contract]
+  rw [← Publication.clean_iff checked]
+  decide
 
 private def arbitrary (_ : ContextTyping.Function)
     (_ _ : ContextTyping.State) : Prop := True
