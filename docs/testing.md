@@ -52,6 +52,25 @@ It checks the clock operation in each emitted entry, publishes under
 both policies with PID scope and rolls back each version. This covers
 admission and publication only. It does not measure clock accuracy.
 
+`test_idle_clock_publication` in the same file prepares
+`_update_idle_rq_clock_pelt`, resumes its three returning warning sites
+and runs `ebpfos-btf-write-requests<runqueues>`, which requests
+`clock_pelt`, `clock_idle` and `clock_pelt_idle` and gives the `rq`
+argument the nominal writer ABI. The guest grants those three `rq` fields
+and the warning sites, publishes under `safe` with PID scope, and counts
+kprobe hits on the tail transfer from `update_rq_clock` and on the native
+body over 16 forks before, during and after publication. The native body
+must not run while the entry is published. Two more boots must fail
+publication: one withholds the `clock_pelt_idle` grant, the other loads
+the same instructions without the field requests and writer ABI.
+
+`test_ext4_publication` publishes the fixed ext4 readers under `safe`.
+On a journal-less ext4 image mounted read-only, kprobes past the entry
+patch sample the native bodies of `ext4_buffer_uptodate` and
+`ext4_has_journal_option` before publication, while each one is
+published and after rollback. Only the published reader's native body
+stops running; the other one serves as the positive control.
+
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
 case prepares its own inputs unless supplied explicitly. The
 `test_derived_state_families` case checks inode and socket summaries against
@@ -222,13 +241,24 @@ per-socket state independently of the Reno growth implementation.
 
 `test_cubic_array_writes` in the same file links the prepared CUBIC
 callbacks into their `tcp_congestion_ops` slots with `--runtime-tree` and
-its `inputs/native.bzImage`. It requests each `icsk_ca_priv` slice the
-callbacks write and boots three times: without grants, with the array
-grant only, and with the array, `snd_ssthresh`, `snd_cwnd` and
-`snd_cwnd_cnt` grants. The first two boots and the exact boot without
-the threshold callback's request must fail with `EACCES`. The full exact
-boot must load, enter loss on a loopback connection, set the CUBIC
-threshold and grow the window during recovery.
+its `inputs/native.bzImage`. It requests each `icsk_ca_priv` slice that
+the direct stores of each final callback write
+(`ebpfos_callback_array_writes`) and boots three times: without grants,
+with the array and `snd_nxt` grants, and with the array, `snd_ssthresh`,
+`snd_cwnd` and `snd_cwnd_cnt` grants. The first two boots and the exact
+boot without the threshold callback's last request must fail with
+`EACCES`. In the second boot a single store to `snd_nxt` must also fail
+with `EACCES` despite its grant. The full exact boot must load, enter
+loss on a loopback connection, set the CUBIC threshold and grow the
+window during recovery.
+
+The `reno` parameter links `tcp_reno_ssthresh`, `tcp_reno_undo_cwnd` and
+`tcp_reno_cong_avoid` instead and boots once with the `snd_cwnd` and
+`snd_cwnd_cnt` grants. Dropping the first ACK forces a retransmission
+that must run the threshold and undo callbacks and then grow the window.
+The loader then prints 16 alternating pairs of 8192 4 KiB loopback
+transfers under native `reno` and the safe table, without execution
+counters; these timings are not checked.
 
 Host tests and mocks are diagnostics. Kernel execution evidence comes from
 real KVM tests, with each run appended to the workstream CSV and a milestone analysis when the
