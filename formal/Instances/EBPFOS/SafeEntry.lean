@@ -575,15 +575,10 @@ def refreshSizes (kernel : Resident) (sizes : Nat → Option Nat) (changed : Nat
   refresh {kernel with size := sizes} (prior.filter (unaffected kernel changed))
     next old left right
 
-theorem refreshSizes_eq {old : Window} {sizes : Nat → Option Nat} {changed : Nat → Bool}
-    (known : sharedWindow kernel entries = some old)
+private theorem unaffected_view {sizes : Nat → Option Nat} {changed : Nat → Bool}
     (complete : ∀ t, changed t = false → sizes t = kernel.size t)
-    (next : List Entry) (left right : Entry) :
-    refreshSizes kernel sizes changed entries next old left right =
-      sharedWindow {kernel with size := sizes} next := by
-  unfold refreshSizes
-  refine refresh_across known ?_ left right
-  intro e _ kept
+    (e : Entry) (kept : e ∈ entries.filter (unaffected kernel changed)) :
+    e ∈ entries ∧ Resident.resolve {kernel with size := sizes} e = kernel.resolve e := by
   obtain ⟨mem, clean⟩ := List.mem_filter.mp kept
   refine ⟨mem, ?_⟩
   cases src : kernel.prototype e with
@@ -596,6 +591,16 @@ theorem refreshSizes_eq {old : Window} {sizes : Nat → Option Nat} {changed : N
     | some g =>
       simp [unaffected, src, binding] at clean
       simp [Resident.resolve, src, binding, complete t clean.1, complete g.target clean.2]
+
+theorem refreshSizes_eq {old : Window} {sizes : Nat → Option Nat} {changed : Nat → Bool}
+    (known : sharedWindow kernel entries = some old)
+    (complete : ∀ t, changed t = false → sizes t = kernel.size t)
+    (next : List Entry) (left right : Entry) :
+    refreshSizes kernel sizes changed entries next old left right =
+      sharedWindow {kernel with size := sizes} next := by
+  unfold refreshSizes
+  refine refresh_across known ?_ left right
+  exact fun e _ => unaffected_view complete e
 
 /-- Reject unencodable fields, including immediates that would truncate
 when written to the eight-byte instruction image. -/
@@ -705,7 +710,8 @@ def Window.firstLoss (old next : Window) : Option Nat :=
     some (if next.hi < old.hi then min left right else left)
   else if next.hi < old.hi then some right else none
 
-private def preserves (limit : Nat) : Option Nat → Bool
+/-- A path with at most this many additions cannot reach the first loss. -/
+def preserves (limit : Nat) : Option Nat → Bool
   | none => true
   | some n => decide (limit < n)
 
@@ -790,30 +796,27 @@ def checkReuse (kernel : Resident) (prior next : List Entry) (arg : Instruction)
     (limit : Nat) : Bool :=
   preserves limit (firstLoss kernel prior next arg)
 
-/-- One accepted direct load establishes a usable original context.
-The first loss characterizes preservation of every accepted path up
-to the addition limit, including the empty prefix. -/
-theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat}
+private theorem lossFrom_iff {target : Resident} {next : List Entry} {arg seed : Instruction} {limit : Nat}
     (ready : checkSharedPath kernel entries arg [] seed = true) :
-    checkReuse kernel entries next arg limit = true ↔
+    preserves limit (lossFrom target (sharedWindow kernel entries) next arg) = true ↔
       ∀ (adds : Program) (read : Instruction), adds.length ≤ limit →
         checkSharedPath kernel entries arg adds read = true →
-        checkSharedPath kernel next arg adds read = true := by
+        checkSharedPath target next arg adds read = true := by
   cases before : sharedWindow kernel entries with
   | none => simp [checkSharedPath, before] at ready
   | some old =>
-    cases after : sharedWindow kernel next with
+    cases after : sharedWindow target next with
     | none =>
       constructor
-      · simp [checkReuse, firstLoss, lossFrom, before, after, preserves]
+      · simp [lossFrom, before, after, preserves]
       · intro preserve
         have invalid := preserve [] seed (by simp) ready
         simp [checkSharedPath, after] at invalid
     | some w =>
-      have test : checkReuse kernel entries next arg limit = true ↔
+      have test : preserves limit (lossFrom target (some old) next arg) = true ↔
           (next.all fun e => decide (arg.offset = 8 * (e.argument : Int))) = true ∧
           preserves limit (old.firstLoss w) = true := by
-        simp only [checkReuse, firstLoss, lossFrom, before, after]
+        simp only [lossFrom, after]
         split
         · rename_i slots
           rw [slots]
@@ -841,6 +844,17 @@ theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat
         simp only [checkSharedPath, before, after, Option.any_some, Bool.and_eq_true,
           Window.accepts, fetched, decide_eq_true_eq, pos] at ok
         exact (ok ⟨⟨shape, ready.1.2⟩, Int.le_refl _, lo, hi⟩).2.2
+
+/-- One accepted direct load establishes a usable original context.
+The first loss characterizes preservation of every accepted path up
+to the addition limit, including the empty prefix. -/
+theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat}
+    (ready : checkSharedPath kernel entries arg [] seed = true) :
+    checkReuse kernel entries next arg limit = true ↔
+      ∀ (adds : Program) (read : Instruction), adds.length ≤ limit →
+        checkSharedPath kernel entries arg adds read = true →
+        checkSharedPath kernel next arg adds read = true := by
+  exact lossFrom_iff ready
 
 /-- No finite sequence of additions can invalidate a previously
 accepted load exactly when there is no first loss. -/
@@ -888,9 +902,9 @@ theorem firstLoss_minimal {next : List Entry} {arg seed : Instruction} {n : Nat}
     · exact earlier adds read lt ok)
   simp [checkReuse, loss, preserves] at valid
 
-/-- Reuse the prior window only for the fixed resident layout that
-produced it. Removed registrations impose no obligations, but a callback
-with no remaining registration must still fail closed. -/
+/-- Skip only prior registrations with unchanged resident views.
+Removed registrations impose no obligations, but a callback with
+no remaining registration must still fail closed. -/
 def recheckLoss (kernel : Resident) (prior next : List Entry) (old : Window)
     (arg : Instruction) : Option Nat :=
   if next.isEmpty then some 0 else
@@ -913,48 +927,70 @@ private theorem same_loss {x y : Option Nat}
       simp [preserves] at ha hb
       exact congrArg some (by omega)
 
+private theorem recheck_across {target : Resident} {retained next : List Entry}
+    {arg seed : Instruction} {old : Window}
+    (ready : checkSharedPath kernel entries arg [] seed = true)
+    (known : sharedWindow kernel entries = some old)
+    (stable : ∀ e ∈ next, e ∈ retained → e ∈ entries ∧ target.resolve e = kernel.resolve e) :
+    recheckLoss target retained next old arg =
+      lossFrom target (sharedWindow kernel entries) next arg := by
+  by_cases empty : next = []
+  · simp [recheckLoss, empty, lossFrom, sharedWindow, known]
+  let added := next.filter fun e => decide (e ∉ retained)
+  have fresh (e : Entry) : e ∈ added ↔ e ∈ next ∧ e ∉ retained := by simp [added]
+  have nonempty : next.isEmpty = false := by simpa using empty
+  apply same_loss
+  intro limit
+  rw [lossFrom_iff ready, recheckLoss, nonempty, if_neg (by decide)]
+  change preserves limit (if added.isEmpty then none else lossFrom target (some old) added arg) =
+    true ↔ _
+  rw [← known]
+  constructor
+  · intro keep adds read short accepted
+    refine shared_path_iff.mpr ⟨empty, ?_⟩
+    intro e he
+    by_cases seen : e ∈ retained
+    · obtain ⟨mem, same⟩ := stable e he seen
+      simpa only [checkPath, check, same] using (shared_path_iff.mp accepted).2 e mem
+    have mem := (fresh e).mpr ⟨he, seen⟩
+    rw [if_neg (by simpa using List.ne_nil_of_mem mem), lossFrom_iff ready] at keep
+    exact (shared_path_iff.mp (keep adds read short accepted)).2 e mem
+  · intro keep
+    split
+    · rfl
+    · rename_i live
+      rw [lossFrom_iff ready]
+      intro adds read short accepted
+      refine shared_path_iff.mpr ⟨by simpa using live, ?_⟩
+      intro e mem
+      exact (shared_path_iff.mp (keep adds read short accepted)).2 e ((fresh e).mp mem).1
+
 /-- Filtering retained registrations preserves the exact first failing
 addition count, even when the update removes the old limiting entry. -/
 theorem recheckLoss_eq {next : List Entry} {arg seed : Instruction} {old : Window}
     (ready : checkSharedPath kernel entries arg [] seed = true)
     (known : sharedWindow kernel entries = some old) :
     recheckLoss kernel entries next old arg = firstLoss kernel entries next arg := by
-  by_cases empty : next = []
-  · simp [recheckLoss, empty, firstLoss, lossFrom, sharedWindow, known]
-  let added := next.filter fun e => decide (e ∉ entries)
-  have fresh (e : Entry) : e ∈ added ↔ e ∈ next ∧ e ∉ entries := by simp [added]
-  have nonempty : next.isEmpty = false := by simpa using empty
-  unfold recheckLoss
-  rw [nonempty, if_neg (by decide)]
-  change (if added.isEmpty then none else lossFrom kernel (some old) added arg) = _
-  by_cases unchanged : added = []
-  · rw [if_pos (by simp [unchanged])]
-    apply Eq.symm
-    apply (firstLoss_none_iff ready).mpr
-    intro adds read accepted
-    refine shared_path_iff.mpr ⟨empty, fun e he => (shared_path_iff.mp accepted).2 e ?_⟩
-    apply Classical.byContradiction
-    intro missing
-    have := (fresh e).mpr ⟨he, missing⟩
-    simp [unchanged] at this
-  rw [if_neg (by simpa using unchanged), ← known]
-  change firstLoss kernel entries added arg = _
-  apply same_loss
-  intro limit
-  change checkReuse kernel entries added arg limit = true ↔
-    checkReuse kernel entries next arg limit = true
-  rw [checkReuse_iff ready, checkReuse_iff ready]
-  constructor
-  · intro preserve adds read short accepted
-    refine shared_path_iff.mpr ⟨empty, ?_⟩
-    intro e he
-    by_cases seen : e ∈ entries
-    · exact (shared_path_iff.mp accepted).2 e seen
-    exact (shared_path_iff.mp (preserve adds read short accepted)).2 e ((fresh e).mpr ⟨he, seen⟩)
-  · intro preserve adds read short accepted
-    refine shared_path_iff.mpr ⟨unchanged, ?_⟩
-    intro e he
-    exact (shared_path_iff.mp (preserve adds read short accepted)).2 e ((fresh e).mp he).1
+  exact recheck_across ready known (fun _ _ h => ⟨h, rfl⟩)
+
+/-- Check reuse without rebuilding the new window. An old registration
+can restrict reads when its prototype or enclosing size changes. -/
+def recheckSizes (kernel : Resident) (sizes : Nat → Option Nat) (changed : Nat → Bool)
+    (prior next : List Entry) (old : Window) (arg : Instruction) : Option Nat :=
+  recheckLoss {kernel with size := sizes} (prior.filter (unaffected kernel changed))
+    next old arg
+
+theorem recheckSizes_iff {sizes : Nat → Option Nat} {changed : Nat → Bool}
+    {next : List Entry} {arg seed : Instruction} {old : Window} {limit : Nat}
+    (ready : checkSharedPath kernel entries arg [] seed = true)
+    (known : sharedWindow kernel entries = some old)
+    (complete : ∀ t, changed t = false → sizes t = kernel.size t) :
+    preserves limit (recheckSizes kernel sizes changed entries next old arg) = true ↔
+      ∀ (adds : Program) (read : Instruction), adds.length ≤ limit →
+        checkSharedPath kernel entries arg adds read = true →
+        checkSharedPath {kernel with size := sizes} next arg adds read = true := by
+  unfold recheckSizes
+  rw [recheck_across ready known (fun e _ => unaffected_view complete e), lossFrom_iff ready]
 
 /-- In a nonempty replacement a single new registration witnesses the
 same shortest loss. No combination of individually safe entries can
@@ -1194,6 +1230,18 @@ example :
     (refreshSizes large smaller (· == 2) both both old other other).any
       (fun w => w.lo == 0 && w.hi == 12) = true ∧
     (refreshSizes large larger (· == 0) both both old other other).isNone = true := by decide
+
+-- Shrinking the same registered object by one byte preserves direct
+-- reads but loses a read after one addition. Widening the prototype
+-- beyond the enclosing size instead invalidates the direct read.
+example :
+    let prior := [callback]
+    let old : Window := ⟨0, 32776⟩
+    let shrink := fun t => if t = 2 then some 32775 else large.size t
+    let grow := fun t => if t = 0 then some 32777 else large.size t
+    recheckSizes large shrink (· == 2) prior prior old sample = some 1 ∧
+    recheckSizes large shrink (fun _ => true) prior prior old sample = some 1 ∧
+    recheckSizes large grow (· == 0) prior prior old sample = some 0 := by decide
 
 example : firstLoss large [callback] [other] sample = some 1 ∧
     firstLoss large [other] [callback] sample = none ∧

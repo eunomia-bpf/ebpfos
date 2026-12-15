@@ -279,6 +279,19 @@ any endpoint hints, provided the set covers every change to the size
 table. Extra types are harmless. A size becoming unavailable counts
 as a change.
 
+When only old reads need to be reused, `recheckSizes` skips the
+endpoint checks. It resolves new entries and those affected by the
+size changes. For any limit on signed additions, `recheckSizes_iff`
+proves that the result permits reuse exactly when all previously
+accepted reads within that limit remain valid. The original context
+load must admit a direct read and the old window must be exact.
+
+For example, the same callback can keep its argument slot while its
+enclosing type shrinks from 32776 to 32775 bytes. At offset zero this
+preserves every direct read but loses the eight-byte read at 32767
+after adding one. If the prototype no longer fits, even the direct
+read fails. Newly enabled reads still require the updated window.
+
 These results assume correct resident layouts, context words and entry
 binding. The subsystem must supply a live readable object and pass the
 address of the specified member. Other instruction sequences still

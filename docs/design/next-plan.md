@@ -43,6 +43,9 @@ with the kernel verifier serving as the sole safety trust anchor:
    proves the same result by revisiting new registrations and those
    whose prototype or enclosing type may have changed size. The resident
    change set must include every size change, including missing sizes.
+   Under the same assumptions, `recheckSizes_iff` decides whether every
+   previously accepted read up to a given addition count remains valid.
+   This reuse check needs the old range but no new endpoint hints.
 2. **Independent B1 (`fn:sleepable`) transitive-closure verification.**
    Replace blind trust in compiler-emitted `fn:sleepable` decl tags with a
    direct call-graph closure check against the fixed set of blocking kernel
