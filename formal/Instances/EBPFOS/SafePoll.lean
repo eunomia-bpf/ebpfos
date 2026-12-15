@@ -538,6 +538,109 @@ theorem timeout_possible_iff (budget : Budget) (n : BitVec 31) (a b c : Word) :
     · intro i within
       simp [Nat.lt_of_le_of_lt within early]
 
+private theorem exit_unique {code flag s a b t u}
+    (first : run code flag a s = some t) (left : t.pc = code.length)
+    (second : run code flag b s = some u) (right : u.pc = code.length) :
+    a = b ∧ t = u := by
+  have eq : a = b := by
+    rcases Nat.lt_trichotomy a b with lt | same | gt
+    · rw [past_exit first left lt] at second
+      contradiction
+    · exact same
+    · rw [past_exit second right gt] at first
+      contradiction
+  subst b
+  exact ⟨rfl, Option.some.inj (first.symm.trans second)⟩
+
+/-- Classify every counted exit before the subsequent value load.
+On a clear sample R1 still holds the remaining count. On exhaustion
+the decrement wraps and both R1 and R2 hold all ones. -/
+theorem exit_registers {n : BitVec 31} {flag : Samples} {steps : Nat} {a b c : Word} {t : State}
+    (done : run (block (.counted n)) flag steps ⟨0, 0, a, b, c⟩ = some t)
+    (exitPC : t.pc = 10) :
+    (∃ i, i ≤ n.toNat ∧ Stops .plain flag i ∧ t.reads = i + 1 ∧
+      steps = 3 + 9 * i ∧ t.r1.toNat = n.toNat - i ∧ t.r2 = 0) ∨
+    ((∀ i, i ≤ n.toNat → flag i ≠ 0) ∧ t.reads = n.toNat + 1 ∧
+      steps = 1 + 9 * (n.toNat + 1) ∧ t.r1 = -1 ∧ t.r2 = -1 ∧ t.r3 = 0) := by
+  obtain ⟨i, within, stop⟩ := counted_stops n flag
+  obtain ⟨⟨pc, reads, r1, r2, r3⟩, pre, ready⟩ := reach_read (.counted n) flag i a b c stop.1
+  obtain ⟨rfl, rfl, rfl⟩ : i = reads ∧ 1 = pc ∧ counter n i = r1 :=
+    ⟨ready.1.symm, ready.2.1.symm, ready.2.2.symm⟩
+  have test := test_flag n flag i (counter n i) r2 r3
+  have value := counter_value n i within
+  by_cases clear : flag i = 0
+  · have zero := (wide_zero _).mpr clear
+    rw [if_pos zero] at test
+    obtain ⟨cost, rfl⟩ := exit_unique done exitPC (append_run pre test) rfl
+    refine Or.inl ⟨i, within, ⟨fun j lt => (stop.1 j lt).1, fun busy => busy clear⟩,
+      rfl, ?_, value, zero⟩
+    rw [cost, beforeRead]
+    omega
+  · have last : i = n.toNat := by
+      have ended := stop.2
+      rw [counted_back n flag i within] at ended
+      exact Nat.le_antisymm within (Nat.le_of_not_lt fun lt => ended ⟨clear, lt⟩)
+    have zero : counter n i = 0 := BitVec.eq_of_toNat_eq (by rw [value, last, Nat.sub_self]; rfl)
+    rw [if_neg (mt (wide_zero _).mp clear)] at test
+    have tail := test_count n flag (i + 1) (counter n i) ((flag i).setWidth 64) r3
+    have finish := append_run pre (append_run test tail)
+    rw [zero] at finish
+    obtain ⟨cost, rfl⟩ := exit_unique done exitPC finish rfl
+    refine Or.inr ⟨?_, congrArg Nat.succ last, ?_, rfl, rfl, rfl⟩
+    · intro j le
+      by_cases same : j = i
+      · exact same.symm ▸ clear
+      · exact (stop.1 j (by omega)).1
+    · rw [cost, beforeRead]
+      omega
+
+/-- A nonzero R2 on exit means that every permitted read was busy.
+This concerns the samples already read, not any subsequent observation. -/
+theorem exhausted_iff {n : BitVec 31} {flag : Samples} {steps : Nat} {a b c : Word} {t : State}
+    (done : run (block (.counted n)) flag steps ⟨0, 0, a, b, c⟩ = some t)
+    (exitPC : t.pc = 10) :
+    t.r2 ≠ 0 ↔ ∀ i, i ≤ n.toNat → flag i ≠ 0 := by
+  rcases exit_registers done exitPC with clear | busy
+  · obtain ⟨i, le, first, _, _, _, zero⟩ := clear
+    exact ⟨fun nz => (nz zero).elim, fun all => (first.2 (all i le)).elim⟩
+  · obtain ⟨all, _, _, _, wrapped, _⟩ := busy
+    rw [wrapped]
+    exact ⟨fun _ => all, fun _ => by decide⟩
+
+/-- A clear exit is guaranteed for every compatible producer exactly
+when the counter reaches the deadline and the instruction budget
+covers a first zero at that index. The zero takes the short exit,
+even if it uses the final read. -/
+theorem clear_budget_iff {memory pc} (budget : Budget) (n : BitVec 31)
+    (image : Image memory pc (block (.counted n))) (a b c : Word) (fuel : Nat) :
+    (∀ flag, Progress budget flag →
+      ∃ steps t, steps ≤ fuel ∧
+        run (fetch memory pc (block (.counted n)).length) flag steps ⟨0, 0, a, b, c⟩ = some t ∧
+        t.pc = 10 ∧ t.r2 = 0) ↔
+    budget.work * budget.gap ≤ n.toNat ∧ 3 + 9 * (budget.work * budget.gap) ≤ fuel := by
+  rw [fetch_block _ _ _ image]
+  constructor
+  · intro guarantee
+    let latest : Samples := fun i => if i < budget.work * budget.gap then 1 else 0
+    have progress : Progress budget latest :=
+      (progress_iff _ _).mpr fun _ le => if_neg (Nat.not_lt_of_ge le)
+    obtain ⟨steps, t, fits, done, exited, zero⟩ := guarantee latest progress
+    rcases exit_registers done exited with clear | busy
+    · obtain ⟨i, le, first, _, cost, _⟩ := clear
+      have late : budget.work * budget.gap ≤ i := by
+        apply Nat.le_of_not_lt
+        intro early
+        exact first.2 (by simp [back, latest, early])
+      omega
+    · exact ((exhausted_iff done exited).mpr busy.1 zero).elim
+  · rintro ⟨enough, fits⟩ flag progress
+    obtain ⟨i, early, clear, _, t, done, exited, _⟩ :=
+      deadline_run image progress enough a b c
+    rw [fetch_block _ _ _ image] at done
+    refine ⟨3 + 9 * i, t, by omega, done, exited, ?_⟩
+    exact Classical.byContradiction fun nz =>
+      (exhausted_iff done exited).mp nz i (Nat.le_trans early enough) clear
+
 /-- A permanently busy cell attains the counted instruction bound. -/
 theorem busy_run (n : BitVec 31) (flag : Samples) (busy : ∀ i, flag i ≠ 0) (a b c : Word) :
     ∃ t, run (block (.counted n)) flag (1 + 9 * (n.toNat + 1)) ⟨0, 0, a, b, c⟩ = some t ∧

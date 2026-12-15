@@ -102,6 +102,12 @@ instructions. Eight busy reads take 73. Both paths make eight reads.
 `timeout_iff` characterizes the longer path using just the samples up
 to the last permitted read.
 
+`exit_registers` distinguishes these outcomes at the end of the
+counted block. A zero sample leaves R2 at zero and R1 at the unused
+count. Exhaustion decrements zero, leaving all bits set in R1 and R2
+and zero in R3. Thus `exhausted_iff` lets a reader distinguish the two
+outcomes from R2 alone, before the next instruction changes it.
+
 `progress_iff` characterizes the sample streams compatible with the
 producer budget. Starting at zero-based index `work * gap`, all samples
 must be zero. Earlier zeros may be transient. The converse constructs
@@ -111,6 +117,13 @@ that the fetched block and a plain poll on the same stream stop at the
 same first zero. For every smaller count, `timeout_possible_iff` gives
 a compatible stream that exhausts the counter. Neither result guarantees
 the value of a later read.
+
+For a producer deadline `d = work * gap`, `clear_budget_iff` gives two
+necessary and sufficient conditions for a guaranteed clear exit from
+the fetched block within a given instruction budget. The initial count
+must be at least `d` and the budget must cover `3 + 9 * d` instructions.
+A stream that stays busy until index `d` attains that cost. Extra
+instructions cannot compensate for too few reads.
 
 The proof assumes a stable code image, correct entry and cell binding,
 and a readable flag at the address in R0. It covers only these instruction
