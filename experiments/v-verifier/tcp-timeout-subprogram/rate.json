@@ -1,0 +1,12 @@
+{
+    "id": "tcp_timers",
+    "members": [
+        "retransmits_timed_out",
+        "__ebpfos_scalar_computation.retransmits_timed_out",
+        "tcp_rate_skb_sent"
+    ],
+    "entry_points": [
+        "retransmits_timed_out",
+        "tcp_rate_skb_sent"
+    ]
+}
