@@ -369,7 +369,8 @@ compiler output and real context-switch code remain separate obligations.
 [`SafeResults.lean`](../formal/Instances/EBPFOS/SafeResults.lean) checks
 read-only byte results across local calls. It traces returned slices to
 their storage, bounds their lifetime and size at each hop, and connects
-an aligned read to the existing word reader.
+an aligned read to the existing word reader. For forwarded stack results
+it checks the original frame and signed offset at each return.
 
 ## Compiler
 

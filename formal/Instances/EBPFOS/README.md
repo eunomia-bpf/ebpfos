@@ -192,13 +192,30 @@ return alternatives are represented. They cover input references, null,
 branches and fixed nonnegative byte additions. They do not infer a
 caller borrow from a declaration or predict kernel admission.
 
+For stack pointers, `ReadOnly.Stack.path_iff` characterizes a nonempty
+chain of wrappers forwarding the same result. Stack slots come from
+the actual arguments. Every selected slot must supply a known pointer
+to the same frame, and its signed displacement must reach the same byte.
+That byte must belong to a frame already live before the outer call.
+A wrapper may borrow its own local in a nested call but cannot forward
+that local to its caller.
+
+`Stack.result_borrow` relates the signed offset from the frame top to the
+64-bit address counted from the allocation base. Returning the last byte
+can pass the exit check while leaving too little room for a word load.
+A read still requires alignment, room for the whole view and independent
+evidence that its bytes are readable. Frame sizes and identities, the
+tracking limit, decoded arguments and the actual returned pointer are
+inputs. Register and spill recovery are outside the proof. Two slots with
+identical stack pointers are indistinguishable in this address check.
+
 The [exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/905edd0436cbfd1e275dc4e7128d386655f98271/kernel/bpf/verifier.c#L23374)
 and the [result cases](../../../runtime/tests/test_readonly_result_kvm.py)
 are separate implementation evidence. The proof assumes correct pointer
 prototype and tag decoding, complete return origins, resolved calls and
-accurate storage and lifetime facts. It covers read-only, readable,
-unmanaged arrays and resident scalar regions with fixed nonnegative
-offsets. It does not establish termination, general pointer provenance
+accurate storage and lifetime facts. The storage proof covers read-only,
+readable, unmanaged arrays and resident scalar regions with fixed
+nonnegative offsets. It does not establish termination, general pointer provenance
 or equivalence with the kernel checks.
 
 ## Local composition, rollback and trust

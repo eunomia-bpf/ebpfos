@@ -414,6 +414,146 @@ example : validate 1 (.advance (.advance (.input 0) 3) 1) [⟨0, 4, false⟩] =
 
 end Relative
 
+namespace Stack
+
+/-- Only ordinary stack pointers with known constant offsets are represented.
+Frame numbers count from the oldest live caller. Offsets are relative to
+the high end of that frame, before any machine address arithmetic. -/
+structure Pointer where
+  frame : Nat
+  offset : Int
+  deriving DecidableEq
+
+/-- An absent slot gives no pointer evidence. This includes a partial
+spill. The slots come from the actual arguments, independently of the
+declaration selecting one of them. -/
+structure Call where
+  slots : List (Option Pointer)
+  index : Nat
+  delta : Int
+  localSize : Nat
+
+def expected (limit : Nat) (sizes : List Nat) (call : Call) : Option Pointer := do
+  let input ← call.slots[call.index]?.join
+  let size ← sizes[input.frame]?
+  let off := input.offset + call.delta
+  if -(limit : Int) ≤ input.offset ∧ input.offset ≤ 0 ∧ -(size : Int) ≤ off ∧ off < 0
+  then some ⟨input.frame, off⟩ else none
+
+/-- Outer call first. Each wrapper forwards the actual inner result
+unchanged. Its own frame is live for the inner call but not at its exit. -/
+def checkPath (limit : Nat) (sizes : List Nat) (actual : Pointer) : List Call → Bool
+  | [] => true
+  | call :: rest =>
+    expected limit sizes call == some actual &&
+    checkPath limit (sizes ++ [call.localSize]) actual rest
+
+def Matches (limit : Nat) (actual : Pointer) (call : Call) : Prop :=
+  ∃ off : Int, call.slots[call.index]? = some (some ⟨actual.frame, off⟩) ∧
+    -(limit : Int) ≤ off ∧ off ≤ 0 ∧ off + call.delta = actual.offset
+
+variable {limit : Nat} {sizes : List Nat} {actual : Pointer} {first : Call} {rest : List Call}
+
+private theorem expected_iff :
+    expected limit sizes first = some actual ↔
+      (∃ size, sizes[actual.frame]? = some size ∧ -(size : Int) ≤ actual.offset ∧
+        actual.offset < 0) ∧ Matches limit actual first := by
+  rcases actual with ⟨frame, pos⟩
+  cases slot : first.slots[first.index]? with
+  | none => simp [expected, Matches, slot]
+  | some arg =>
+    cases arg with
+    | none => simp [expected, Matches, slot]
+    | some ptr =>
+      rcases ptr with ⟨src, off⟩
+      by_cases same : src = frame
+      · subst src
+        cases h : sizes[frame]? with
+        | none => simp [expected, Matches, slot, h]
+        | some size =>
+          simp [expected, Matches, slot, h]
+          omega
+      · cases h : sizes[src]? <;> simp [expected, Matches, slot, h, same]
+
+/-- The result survives every pop precisely when its byte belongs to a
+frame that predates the outer call and every declared input agrees.
+Newer locals cannot extend the original frame, even at equal offsets. -/
+theorem path_iff :
+    checkPath limit sizes actual (first :: rest) = true ↔
+      (∃ size, sizes[actual.frame]? = some size ∧ -(size : Int) ≤ actual.offset ∧
+        actual.offset < 0) ∧ ∀ call ∈ first :: rest, Matches limit actual call := by
+  induction rest generalizing sizes first with
+  | nil => simp [checkPath, expected_iff]
+  | cons next tail ih =>
+    rw [checkPath, Bool.and_eq_true, beq_iff_eq, expected_iff, ih]
+    constructor
+    · rintro ⟨⟨live, matchFirst⟩, _, more⟩
+      exact ⟨live, List.forall_mem_cons.mpr ⟨matchFirst, more⟩⟩
+    · rintro ⟨⟨size, found, low, high⟩, all⟩
+      obtain ⟨matchFirst, more⟩ := List.forall_mem_cons.mp all
+      have bound := (List.getElem?_eq_some_iff.mp found).choose
+      exact ⟨⟨⟨size, found, low, high⟩, matchFirst⟩,
+        ⟨size, by rwa [List.getElem?_append_left bound], low, high⟩, more⟩
+
+/-- An exit places the first byte inside the frame. A subsequent load needs its entire
+view inside the original allocation and independent evidence that the
+bytes are readable. The allocation base is its lowest byte address. -/
+theorem result_borrow {base : BitVec 64} {size view field : Nat} {readable : Nat → Prop}
+    (ok : checkPath limit sizes actual (first :: rest) = true)
+    (frame : sizes[actual.frame]? = some size) (extent : base.toNat + size ≤ 2^64)
+    (fits : actual.offset + view ≤ 0) (inside : field + 4 ≤ view)
+    (aligned : (base.toNat + (size + actual.offset).toNat + field) % 4 = 0)
+    (live : ∀ i, i < view → readable (base.toNat + (size + actual.offset).toNat + i)) :
+    let pos := (size + actual.offset).toNat
+    let addr := base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset
+    pos + view ≤ size ∧ addr.toNat = base.toNat + pos ∧
+      FieldReader.Borrow readable addr view field := by
+  obtain ⟨other, found, low, high⟩ := (path_iff.mp ok).1
+  have same := Option.some.inj (frame.symm.trans found)
+  subst other
+  have bound : (size + actual.offset).toNat + view ≤ size := by omega
+  have shift : BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset =
+      BitVec.ofNat 64 (size + actual.offset).toNat := by
+    have eq : (size : Int) + actual.offset = ↑(size + actual.offset).toNat := by omega
+    calc
+      _ = BitVec.ofInt 64 (size + actual.offset) := by simp [BitVec.ofInt_add]
+      _ = _ := by simpa only [BitVec.ofInt_natCast] using congrArg (BitVec.ofInt 64) eq
+  have addr : (base + BitVec.ofNat 64 size + BitVec.ofInt 64 actual.offset).toNat =
+      base.toNat + (size + actual.offset).toNat := by
+    rw [BitVec.add_assoc, shift]
+    exact Bytes.address_no_wrap _ _ size extent (by omega)
+  exact ⟨bound, addr, by rw [addr]; omega, inside, by rwa [addr], by rwa [addr]⟩
+
+/- The seventh slot supplies an interior pointer. Both wrappers return
+the same byte, one by moving backwards and the other forwards. -/
+private def outer : Call :=
+  ⟨List.replicate 6 none ++ [some ⟨0, -4⟩], 6, -4, 32⟩
+private def inner : Call := ⟨[some ⟨0, -12⟩], 0, 4, 16⟩
+
+example : checkPath 512 [16] ⟨0, -8⟩ [outer, inner] = true ∧
+    checkPath 512 [16] ⟨0, -8⟩ [{outer with index := 5}, inner] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩ [outer, {inner with delta := 8}] = false ∧
+    checkPath 512 [16] ⟨0, -8⟩ [outer, {inner with slots := [some ⟨1, -12⟩]}] =
+      false := by decide
+
+/- A wrapper's local survives the inner return only. A matching offset
+in another live frame cannot discharge the outer obligation. -/
+private def localResult : Call := ⟨[some ⟨1, -8⟩], 0, 0, 16⟩
+example : checkPath 512 [16, 32] ⟨1, -8⟩ [localResult] = true ∧
+    checkPath 512 [16] ⟨1, -8⟩ [outer, localResult] = false ∧
+    checkPath 512 [16, 32] ⟨1, -8⟩ [outer] = false := by decide
+
+/- A valid last byte does not suffice for a four-byte read. -/
+example : checkPath 512 [16] ⟨0, -1⟩ [{outer with delta := 3}] = true ∧
+    (∀ view field : Nat, (-1 : Int) + view ≤ 0 → field + 4 > view) := by
+  exact ⟨by decide, by intros; omega⟩
+
+example : checkPath 512 [16] ⟨0, 0⟩ [{outer with delta := 4}] = false ∧
+    checkPath 512 [16] ⟨0, -16⟩ [{outer with delta := -12}] = true ∧
+    checkPath 512 [16] ⟨0, -17⟩ [{outer with delta := -13}] = false := by decide
+
+end Stack
+
 section
 
 private def state : ContextTyping.State := ⟨.task, true, false, [], []⟩
