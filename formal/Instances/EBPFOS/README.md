@@ -192,6 +192,78 @@ each byte of the final 64-bit effective address. `fetched_read` uses the
 decoded displacement and load width. `word_borrow` connects aligned
 four-byte reads to the existing field reader.
 
+[`EntryStores.lean`](EntryStores.lean) checks a certified word store
+through the same argument. The [TCP entry rule](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/net/ipv4/bpf_tcp_ca.c#L43-L60)
+can promote a callback's socket argument to `tcp_sock`. A direct entry
+whose prototype supplies only `sock` cannot use a `tcp_sock.snd_cwnd`
+grant to obtain the missing extent. Conversely, a larger extent alone
+supplies no field authority.
+
+`EntryStores.check_iff` requires the buffer's write type to match the
+resolved object, including when two types have the same size. Both
+the operator's field selection and the actual owner's request use
+the offset from the object base. The instruction uses the displacement
+from the argument. `requires_promotion` derives the enclosing type
+when the store crosses the prototype end. For a certified STXW and
+exit, `instruction` gives the exact store event, the resulting word and
+preservation of every byte outside it, even for an interior argument.
+
+This assumes accurate resident layouts and entry bindings, a live
+buffer with independently established write type and permissions, a
+scalar value and the actual subprogram identity. The instruction
+certificate restricts the displacement to a nonnegative signed
+16-bit value. The proof covers the word writer, without establishing
+kernel admission of a complete callback.
+
+For a writer shared by multiple callbacks, `publish` checks the same
+body, owner and displacement at every registration. Each registration
+may place the argument at a different offset. For example, a store
+at displacement four writes at byte four of an object with a leading
+argument and at byte twelve if the argument starts eight bytes in.
+The owner needs both requests and the operator must grant both fields.
+
+The shared check assumes word-aligned object bases. It uses the least
+nonzero such address (four) and just the resolved size. By `admits_iff`,
+this check succeeds exactly when some aligned buffer would pass.
+An object too large to fit anywhere therefore fails. By `relocate`,
+any live, writable binding of the same type with enough capacity gives
+the same permission. With a complete, nonempty registration list and
+the selected argument supplied in R1, `shared_execution` derives the
+single store event and final memory through exit. Changing the bindings
+or policy requires rechecking the affected registrations.
+
+Given a live object table accepted by `B3.Resident.checkObjects`,
+`lookup_iff` recovers the binding from R1 and the resident entry.
+Subtracting the member offset in 64-bit arithmetic finds a writable
+object exactly when the original argument is at that offset without
+wraparound and the type, size and alignment agree. The lookup describes
+the proof obligation for a concrete call. It adds no runtime search.
+For every step of the published writer, `resident_instruction` excludes
+even partial overlap with any other listed object and preserves every
+byte there. The table must accurately describe the live allocations
+and their permissions. An address alone cannot establish lifetime
+or distinguish reuse of the same storage.
+
+`Retention.History` interleaves context instructions with the
+[object transitions](../../Core/Objects.lean) and records each resulting
+object state, including changes with no visible event. Before each
+object transition, an abstract reference to the tracked allocation
+must correspond to a real reference in that state. The reference slot
+can change. Starting with a reference at the use site, B2 traces it back
+to every transition. The removal rule then gives `descriptor_history`, which proves that
+the original descriptor survives throughout. Removing an object and
+recreating it with the same layout would break this property even if
+the address and the final lookup result were identical.
+
+For a verified entry that borrows the reference, `retained_lookup`
+derives the use-site reference and transports a successful lookup to
+every recorded table. Other objects may come and go. This requires a
+complete history, an accurate correspondence between references and
+allocations, and checked tables that represent the surviving allocation
+with stable storage and permissions. The argument value and resident
+entry facts stay fixed. The proof does not recover allocation identities
+from addresses or cover unrecorded changes inside opaque calls.
+
 For straight-line callbacks, `checkPath` checks the context slot selected
 by the first load, any sequence of signed immediate additions to the
 same register, and the source register of the field load. It rejects
