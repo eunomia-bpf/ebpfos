@@ -36,6 +36,13 @@ with the kernel verifier serving as the sole safety trust anchor:
    balanced frames, a typed start and sound native effects, a blocking
    operation requires zero spin-lock and RCU depths in the current state
    and at each suspended return point. Interrupts may be off on return.
+   With a fixed resident boundary, `Incremental.valid_refresh` proves
+   that recomputing marks for changed owners and their callers agrees
+   with a full analysis, including after deleting edges from cycles.
+   Each call still needs its current context checked. For an untrusted
+   cache, `checkHint_eq` proves that validating the blocking paths and
+   checking for omissions, with a full scan on failure, preserves the
+   decision for every supplied list.
    The [guest cases](../../runtime/tests/test_b1_closure.py) exercise the
    kernel separately, including sibling calls inside an RCU read section.
 3. **Bidirectional modular contract verification (`nonnull`, `readonly`, `buf+len`).**
