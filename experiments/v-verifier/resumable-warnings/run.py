@@ -129,6 +129,31 @@ def check_refusals(out, packager):
         trial(label, 3, source=ir.replace(call, edited))
 
 
+def check_leaf_locations(work, elf, offsets, sites, expected):
+    """Block placement can move a cold call ahead of its source predecessor."""
+    owner = work.name
+    functions = list(elf.functions())
+    _, name, section, start, size = functions[0]
+    assert len(functions) == 1 and name == owner
+    assert len(set(sites)) == len(sites) and sorted(sites) == sorted(expected)
+    with (work.parent / 'sites.tsv').open() as stream:
+        records = {int(key): fields for key, *fields in csv.reader(stream, delimiter='\t')}
+    cmd = ['llvm-symbolizer-18', '--output-style=JSON', '--inlines',
+           '--obj=' + str(work / 'lowered.o')]
+    locations = json.loads(subprocess.check_output(cmd + [hex(pos) for _, pos in offsets]))
+    for (sec, pos), site, loc in zip(offsets, sites, locations, strict=True):
+        assert sec == section and start <= pos < start + size and int(loc['Address'], 16) == pos
+        frames = loc['Symbol']
+        # Local block labels can hide the outer function name. Use the
+        # enclosing ELF function above and keep every source coordinate.
+        fields = []
+        for i, frame in enumerate(frames):
+            function = owner if i == len(frames) - 1 else frame['FunctionName']
+            fields.extend([function, frame['FileName'], str(frame['Line']),
+                           str(frame['Column']), str(frame['Discriminator'])])
+        assert records[site] == fields, (site, fields, records[site])
+
+
 def object_counts(work, variant):
     elf = ELF(work / (variant + '.o'), machine=247)
     native = sum(len(s.data) for s in elf.sections if s.name == '.bpf.native')
@@ -137,7 +162,7 @@ def object_counts(work, variant):
         if section.header[2] & 4:  # SHF_EXECINSTR includes local subprograms in .text
             assert len(section.data) % 8 == 0
             slots += len(section.data) // 8
-    sites = []
+    sites, offsets = [], []
     for index, section in enumerate(elf.sections):
         if section.header[1] != 9:  # SHT_REL
             continue
@@ -153,11 +178,15 @@ def object_counts(work, variant):
                 while pos >= 0 and code.data[pos] == 0xbf and code.data[pos + 1] & 15 != 1:
                     pos -= 8
                 assert pos >= 0 and code.data[pos:pos + 4] == b'\xb4\x01\0\0'
+                offsets.append((section.header[7], offset))
                 sites.append(int.from_bytes(code.data[pos + 4:pos + 8], 'little'))
     requests = (work / 'requests.tsv').read_text().splitlines()
     assert slots and requests and bool(native) == (variant == 'original')
     expected = [int(row.split('\t')[0]) for row in requests] if variant == 'lowered' else []
-    assert sites == expected
+    if work.name in LEAVES and variant == 'lowered':
+        check_leaf_locations(work, elf, offsets, sites, expected)
+    else:
+        assert sites == expected
     return native, slots, len(sites)
 
 
