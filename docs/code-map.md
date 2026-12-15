@@ -483,6 +483,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Job | Module |
 |---|---|
 | Exercise trusted CFG structure with raw instructions, before compiler DCE. | [cfg_control.c](../runtime/aot/cfg_control.c) |
+| Compare live program results before and after JIT export | [live_export.c](../verifier/runtime/aot/live_export.c) runs the socket and symbol fixtures in the guest. |
 | Run the image's own verifier/fixups and x86 JIT in the build guest. | [export.c](../runtime/aot/export.c) |
 | Provide export compiler interfaces; entry points `aot_prog_info`, `aot_dump_export_failure`, `aot_export_fd`. | [export.h](../runtime/aot/export.h) |
 | CSV quoting preserves multiline verifier text without parsing it in C. Keep diagnostic artifacts quarantined even without the parameter sysfs view. | [image_export.c](../runtime/aot/image_export.c) |
