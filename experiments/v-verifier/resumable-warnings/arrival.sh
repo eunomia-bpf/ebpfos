@@ -45,7 +45,7 @@ import json
 from pathlib import Path
 from runtime.measure.host_contention import guest_program_snapshot
 active, = json.loads(Path("/output/active.list").read_text())
-member, = active["kernel"]["members"]
+member = active["kernel"]
 program, = guest_program_snapshot(member["program_id"], jit_details=True)["programs"]
 entry, = program["jited_ksyms"]
 Path("/output/program.json").write_text(json.dumps(dict(id=program["id"], entry=entry)))

@@ -30,8 +30,8 @@ def check(raw, sections):
     assert json.loads(read('before.list')) == json.loads(read('after.list')) == []
     active, = json.loads(read('active.list'))
     assert active['id'] == result['id'] == json.loads(read('rollback'))['rolled_back']
-    assert not active['kernel']['detached']
-    member, = active['kernel']['members']
+    assert active['kernel']['type'] == 'kernel_rule' and not active['kernel']['detached']
+    member = active['kernel']
     program = json.loads(read('program.json'))
     assert program['id'] == member['program_id'] > 0 and program['entry'] > 0
     native, jit = read('body'), format(program['entry'], 'x')
