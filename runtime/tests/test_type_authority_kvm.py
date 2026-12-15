@@ -171,7 +171,7 @@ def test_cubic_array_writes(request, tmp_path):
     assert not any(op == 0x85 for op, *_ in insns)
     assert sum(op in (0x62, 0x63) for op, *_ in insns) == 3
 
-    # Reuse the TCP fixture’s policy and runtime counter readback.
+    # Reuse the TCP policy and runtime counter readback.
     build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
           '-o', 'fields.o')
     build('clang++-18', '-std=c++17', '-O2', '-static', *includes, '-I'+str(ROOT),
@@ -240,6 +240,7 @@ int main(int argc, char **argv)
     checked(setsockopt(sender, IPPROTO_TCP, TCP_CONGESTION, "field_test", 10));
     checked(connect(sender, (sockaddr *)&addr, len));
     int peer = checked(accept(listener, nullptr, nullptr));
+    auto initial = sample(sender);
     // A tail loss probe can recover a single drop without entering loss.
     // Keep this peer blocked through the first threshold callback.
     sock_filter drop = BPF_STMT(BPF_RET | BPF_K, 0);
@@ -255,6 +256,9 @@ int main(int argc, char **argv)
             profile(tx).run_cnt, profile(loss).run_cnt, info.tcpi_total_retrans,
             info.tcpi_snd_ssthresh);
     assert(profile(tx).run_cnt && profile(loss).run_cnt && info.tcpi_total_retrans);
+    // Default CUBIC decrease with the initial window of this connection.
+    unsigned expected = initial.tcpi_snd_cwnd * 717 / 1024;
+    assert(info.tcpi_snd_ssthresh == (expected < 2 ? 2 : expected));
     close(peer);
     close(sender);
     close(listener);
@@ -281,6 +285,7 @@ int main(int argc, char **argv)
             log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
             if label != 'exact' or case == 'partial':
                 assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
+                assert ('threshold' if case == 'partial' else 'tx_start') in log, log[-1500:]
             else:
                 assert rc == 0, log[-1500:]
                 assert 'tx=' in log and 'threshold=' in log
