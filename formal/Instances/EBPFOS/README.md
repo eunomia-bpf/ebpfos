@@ -273,6 +273,97 @@ from the fetched instructions and proves every loaded byte readable.
 `Carries.unique` proves that the same context and instruction addresses
 determine a unique register and value.
 
+A callback used by several operations tables must work for every
+registration. `sharedWindow` intersects their byte ranges relative to
+the argument. For example, two twenty-byte objects with member offsets
+eight and four give ranges [−8, 12) and [−4, 16). Their common range
+is [−4, 12). Taking the smaller object size alone would miss both
+limits. An empty list or an unresolved registration yields no range.
+
+`shared_path_iff` proves that checking the instruction shape once,
+matching each context slot and checking the common range agrees with
+checking the path separately at every entry of a nonempty list.
+`shared_read` applies the result to the register carried by the fetched
+code at any listed entry. When registrations change, `reuse_iff` shows
+that all previous byte bounds remain valid exactly when the new range
+contains the first and last bytes of the old range. The argument slot
+still needs its own check.
+
+For a context load that admits a direct read in the original
+registrations, `firstLoss` returns the least number of signed pointer
+additions needed to expose a lost read. A changed argument slot or an
+unresolved new registration loses the direct read immediately. If the
+slot still matches, only a shrinking edge of the shared range matters.
+
+With no additions, a byte load can start at −32768. An eight-byte
+load can start at 32767 and touch byte 32774. Each addition extends
+the negative reach by 2147483648 and the positive reach by 2147483647.
+Clipping these endpoints to the original range is exact because every
+resolved range contains the argument byte. Even if the range is less
+than eight bytes long, a byte load can reach its last byte.
+
+`firstLoss_minimal` proves that an encodable path loses its read at
+the reported count and all shorter paths retain theirs. For example,
+shrinking [0, 32776) to [0, 32775) preserves all direct reads. Adding
+one before the eight-byte load at 32767 reaches the excluded byte.
+`firstLoss_none_iff` characterizes reuse for every finite path length.
+`checkReuse_iff` specializes the result to a given addition limit.
+These guarantees concern the context load, additions and field load
+checked by `checkSharedPath` under complete resident registration lists.
+
+For a fixed resident layout, `recheckLoss` takes the known old window
+and resolves only registrations absent from the old list. It compares
+the table, member and argument together. Removing an entry leaves
+every previously admitted read valid at the retained entries. An
+empty replacement still fails immediately. Reordering and duplicates
+do not affect the result.
+
+`recheckLoss_eq` proves that this gives the same first failing count as
+a full check. For a nonempty replacement, `loss_registration` shows
+that one new entry alone witnesses the same minimum. This checks reuse
+of old reads only. Dropping a limiting entry can widen the window, so
+the old window cannot serve as the summary of the next snapshot.
+
+`refresh` starts with the known old window and intersects it with the
+new registrations. Two hints name current entries that set the lower
+and upper bounds. The same entry can supply both. Each hint must be a
+member of the replacement list and its resident view must give the
+claimed endpoint. `ends_iff` shows that suitable hints exist exactly
+when this candidate is the complete new window.
+
+A removed entry can still narrow the candidate. If the candidate or
+either hint fails, a full scan recovers any newly readable bytes.
+`refresh_eq` proves agreement with that scan for arbitrary hints,
+including empty or unresolved replacement lists. The resident layout
+must stay fixed. Argument positions still need a separate check.
+
+After a layout change, two endpoints alone can miss a third entry
+whose range shrank. `refresh_across` permits skipping a live entry
+only with evidence that it belonged to the old set and resolves to
+the same view. Removed entries need no such evidence.
+
+For fixed prototypes and promotion bindings, `refreshSizes` uses the
+resident set of changed type sizes to decide which entries to revisit.
+A larger prototype can stop fitting inside its enclosing object. A
+smaller enclosing type can move the upper bound even if the prototype
+still fits. `refreshSizes_eq` proves agreement with a full scan for
+any endpoint hints, provided the set covers every change to the size
+table. Extra types are harmless. A size becoming unavailable counts
+as a change.
+
+When only old reads need to be reused, `recheckSizes` skips the
+endpoint checks. It resolves new entries and those affected by the
+size changes. For any limit on signed additions, `recheckSizes_iff`
+proves that the result permits reuse exactly when all previously
+accepted reads within that limit remain valid. The original context
+load must admit a direct read and the old window must be exact.
+
+For example, the same callback can keep its argument slot while its
+enclosing type shrinks from 32776 to 32775 bytes. At offset zero this
+preserves every direct read but loses the eight-byte read at 32767
+after adding one. If the prototype no longer fits, even the direct
+read fails. Newly enabled reads still require the updated window.
+
 These results assume correct resident layouts, context words and entry
 binding. The subsystem must supply a live readable object and pass the
 address of the specified member. Other instruction sequences still
