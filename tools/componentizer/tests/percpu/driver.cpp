@@ -13,7 +13,7 @@ int main(int argc, char **argv)
  bool load_only = !std::strcmp(argv[3], "unchecked") || !std::strcmp(argv[3], "bounded");
  bool shifted = !std::strcmp(argv[3], "shifted") || !std::strcmp(argv[3], "extended");
  bool checked = !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed") ||
-                !std::strcmp(argv[3], "pointer");
+                !std::strcmp(argv[3], "pointer") || !std::strcmp(argv[3], "local");
  bool indexed = load_only || shifted || !std::strcmp(argv[3], "joined") || checked;
  unsigned errors = 0;
  std::puts("route,load_rc,comparisons,failures,null_returns");
