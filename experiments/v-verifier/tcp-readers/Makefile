@@ -25,6 +25,11 @@ all: $(out)/$(name).o $(if $(reno),$(out)/tcp-recovery,$(out)/bound.tmp.o)
 $(out):
 	mkdir -p $@
 
+# A fresh checkout has no static library until the first runtime build.
+# Recovery can be built before the publication fixture or on its own.
+$(lib)/libbpf/libbpf.a:
+	python3 -m tools.toolchain libbpf
+
 # Emit the ordinary control with the same bindings and backend as the slot.
 emit = $(backend) -mtriple=bpf -mcpu=v4 -filetype=obj -stack-size-section \
 	--koperation-bindings=$(out)/$(name)-bindings.csv \
