@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from sites import checked_calls, report
+from sites import checked_calls, report, warning_calls
 from runtime.tests.fixtures.safety_policy import component_files
 from tools import toolchain
 from tools.aot.elf import ELF
@@ -199,8 +199,42 @@ def measurements(out, *, include_control=True):
             yield case, variant, *counts, 0, expected
 
 
+def recovery(tree, out):
+    """Exercise the real TCP table with returning calls in its growth slot."""
+    prepared = tree / 'inputs/prepared'
+    units = json.loads((prepared / 'source-providers.json').read_text())['units']
+    threshold = 'tcp_reno_ssthresh'
+    bodies = ['tcp_reno_undo_cwnd', *CASES['reno']['inputs']]
+    out.mkdir()
+    with (out / 'sites.tsv').open('w') as stream:
+        run(sys.executable, HERE / 'sites.py', tree / 'inputs/native.vmlinux',
+            *CASES['reno']['inputs'], stdout=stream)
+    run('make', '-f', HERE.parent / 'tcp-readers/Makefile', f'tree={tree}', f'out={out}',
+        'slot=ssthresh', 'result=__u32', 'body=' + threshold, 'provider=' + units[threshold][0],
+        'reno=' + ' '.join(units[name][0] for name in bodies),
+        'packager=' + str(toolchain.path('native-component')), f'warning_sites={out}/sites.tsv')
+    obj = out / 'tcp-reno.o'
+    elf = ELF(obj, machine=247)
+    assert not any(s.data for s in elf.sections if s.name == '.bpf.native')
+    ordinals = [int(line.split('\t')[0]) for line in (out / 'requests.tsv').read_text().splitlines()]
+    assert len(set(ordinals)) == len(ordinals) == 4
+    assert sorted(warning_calls(elf)) == sorted(('grow_window', n) for n in ordinals)
+    launch = """set -e
+/bin/busybox ip link set lo up
+/run recovery > /output/safe.csv 2> /output/safe.log
+"""
+    guest(out / 'work', out, tree / 'inputs/native.bzImage',
+          {'reno.o': obj, 'run': out / 'tcp-recovery'}, launch, 'recovery', retire_staging=True)
+    raw = out / 'recovery'
+    log = gzip.open(raw / 'safe.log.gz', 'rt').read()
+    assert gzip.open(raw / 'launch.rc.gz', 'rt').read().strip() == '0', log[-2000:]
+    assert 'cannot find address for kernel function bpf_ebpfos_warn_once' in log, log[-2000:]
+
+
 if __name__ == '__main__':
-    if sys.argv[1] == '--report':
+    if sys.argv[1] == '--recovery':
+        recovery(*(Path(arg).resolve() for arg in sys.argv[2:]))
+    elif sys.argv[1] == '--report':
         _, _, job, output = sys.argv
         writer = csv.writer(sys.stdout, lineterminator='\n')
         writer.writerow(['case', 'variant', 'native_bytes', 'instruction_slots', 'warning_calls',

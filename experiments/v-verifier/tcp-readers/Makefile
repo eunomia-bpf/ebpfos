@@ -34,15 +34,18 @@ $(out)/bound.tmp.o: $(inputs) $(backend) $(image) $(out)/$(name).o
 
 # Inline the retained bodies so the verifier follows the argument from the
 # subsystem context. Do not call the exported native functions as kfuncs.
-$(out)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)config.json $(backend) $(symbols) $(ids) $(image) | $(out)
+$(out)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)config.json $(backend) $(symbols) $(ids) $(image) $(warning_sites) $(packager) | $(out)
 	clang-18 -target bpf -O2 -g -fshort-wchar $(includes) -DSLOT=$(slot) -DREADER=$(body) -DRESULT=$(result) \
 		$(if $(second),'-DSECOND=$(second)') \
 		$(if $(reno),-DRECOVERY) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
 	llvm-link-18 --only-needed $(@D)/$(name)-slot.bc $(inputs) -o $(@D)/$(name).bc
+ifneq ($(warning_sites),)
+	$(packager) --warning-sites $(@D)/$(name).bc $(warning_sites) $(@D)/$(name)-lowered.bc > $(@D)/requests.tsv
+endif
 	opt-18 -passes=forceattrs,internalize,always-inline,globaldce,verify \
 		$(foreach fn,$(bodies),-force-remove-attribute=$(fn):noinline -force-attribute=$(fn):alwaysinline) \
 		-internalize-public-api-list=reader_ops,read_socket,undo_window,grow_window,control_ops,hold_window,LICENSE \
-		$(@D)/$(name).bc -o $(@D)/$(name)-body.bc
+		$(@D)/$(name)$(if $(warning_sites),-lowered).bc -o $(@D)/$(name)-body.bc
 	$(symbols) --bindings $(@D)/$(name)-body.bc read_socket $(@D)/$(name)-symbols.tsv
 	# Linked units repeat the same operation metadata. Keep distinct ID/name pairs.
 	LC_ALL=C sort -u -o $(@D)/$(name)-symbols.tsv $(@D)/$(name)-symbols.tsv

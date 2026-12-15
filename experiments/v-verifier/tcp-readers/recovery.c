@@ -113,8 +113,16 @@ static unsigned int transfer(const char *algorithm, int loss,
 		struct bpf_map *table;
 		struct bpf_object *full = prepare_table(0, BPF_POLICY_SAFE, &table);
 
+		char log[65536] = {};
+		struct bpf_program *growth = bpf_object__find_program_by_name(full, "grow_window");
+
+		if (!growth)
+			errx(1, "missing growth callback");
+		check(bpf_program__set_log_buf(growth, log, sizeof(log)));
 		snapshot(active, "loss", BPF_POLICY_SAFE);
 		int rc = bpf_object__load(full);
+		if (rc && log[0])
+			fprintf(stderr, "%s\n", log);
 		fprintf(stderr, "safe Reno load=%d during loss\n", rc);
 		bpf_object__close(full);
 		if (rc != -EINVAL || sample(sender).tcpi_ca_state != TCP_CA_Loss)
