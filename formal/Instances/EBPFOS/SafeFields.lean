@@ -14,11 +14,13 @@ structure Buffer where
   capacity : Nat
   writable : Bool
   writeType : Option Nat
+  deriving DecidableEq
 
 structure Demand where
   minimum : Nat
   write : Bool
   maximum : Nat := 2^64 - 1
+  deriving DecidableEq
 
 /-- A nonnull buffer may have length zero. Capacity comes from the
 caller, while the scalar maximum is a separate callee precondition. -/
@@ -36,6 +38,7 @@ structure Span where
   buffer : Buffer
   lo : Nat
   hi : Nat
+  deriving DecidableEq
 
 def Span.accepts (s : Span) (d : Demand) : Bool :=
   decide (s.lo ≤ s.hi ∧ d.minimum ≤ s.lo ∧ Meets s.buffer s.hi d)
@@ -73,14 +76,20 @@ identity attached to that buffer. Zero denotes a missing identity. -/
 inductive Argument where
   | span (s : Span)
   | relay (sizeId countId : Nat) (offset : Int)
+  deriving DecidableEq
+
+/-- A replacement must accept the full old length interval without
+asking a read-only caller for write permission. -/
+def Demand.covers (next old : Demand) : Bool :=
+  decide (next.minimum ≤ old.minimum ∧ old.maximum ≤ next.maximum ∧
+    (next.write = true → old.write = true))
 
 def Argument.accepts (arg : Argument) (source : Option Demand) (d : Demand) : Bool :=
   match arg with
   | .span s => s.accepts d
   | .relay sizeId countId offset =>
     source.any fun outer => decide (sizeId ≠ 0 ∧ countId = sizeId ∧ offset = 0 ∧
-      d.minimum ≤ outer.minimum ∧ outer.maximum ≤ d.maximum ∧
-      (d.write = true → outer.write = true))
+      d.covers outer = true)
 
 /-- Every resolved alternative has its own call node. A forwarding
 edge requires contracts at both ends. -/
@@ -125,7 +134,7 @@ theorem relay_step (checked : checkCalls p demand args = true)
     ∃ next, demand target = some next ∧ (next.write = true → d.write = true) ∧
       ∀ buf len, Meets buf len d → Meets (forward buf len d) len next := by
   obtain ⟨next, dst, ok⟩ := checked_arg checked found call actual
-  simp only [Argument.accepts, entry, Option.any_some, decide_eq_true_eq] at ok
+  simp only [Argument.accepts, entry, Option.any_some, decide_eq_true_eq, Demand.covers] at ok
   obtain ⟨known, same, base, lo, hi, permission⟩ := ok
   refine ⟨known, same, base, next, dst, permission, ?_⟩
   rintro buf len ⟨nonnull, extent, minimum, fits, maximum, _⟩
@@ -173,6 +182,392 @@ theorem reached_site {b : Boundary} {m u : Machine}
   obtain ⟨f, fn, allowed, _⟩ := calls_resolve checked safe here run found call
   obtain ⟨final, facts⟩ := site_meets sites found call actual path
   exact ⟨f, final, fn, allowed, facts⟩
+
+/-- A branch represents one indirect call through a resolved method
+slot. Each arm must use the same argument and continuation. -/
+def Arm (p : Program) (b : Boundary) (args : Nat → Option Argument)
+    (arg : Argument) (resume pc target : Nat) : Prop :=
+  b.indirect pc = true ∧ args pc = some arg ∧
+    ∃ n, p.nodes[pc]? = some n ∧ n.action = .call target resume
+
+private def matchesArm (p : Program) (b : Boundary) (args : Nat → Option Argument)
+    (arg : Argument) (resume pc target : Nat) : Bool :=
+  b.indirect pc && decide (args pc = some arg) && (p.nodes[pc]?).any fun n =>
+    match n.action with
+    | .call id next => id == target && next == resume
+    | _ => false
+
+/-- Targets come from the resident slot resolution, independently of
+the component's branch. Order and repeated targets do not matter. -/
+def checkDispatch (p : Program) (b : Boundary) (args : Nat → Option Argument)
+    (arg : Argument) (resume : Nat) (arms targets : List Nat) : Bool :=
+  let hit := matchesArm p b args arg resume
+  !targets.isEmpty && (arms.all fun pc => targets.any (hit pc)) &&
+    targets.all fun id => arms.any fun pc => hit pc id
+
+variable {arms targets : List Nat} {resume : Nat} {b : Boundary}
+
+theorem dispatch_iff {arg : Argument} :
+    checkDispatch p b args arg resume arms targets = true ↔
+      targets ≠ [] ∧
+      (∀ pc ∈ arms, ∃ id ∈ targets, Arm p b args arg resume pc id) ∧
+      ∀ id ∈ targets, ∃ pc ∈ arms, Arm p b args arg resume pc id := by
+  have hit (pc id : Nat) :
+      matchesArm p b args arg resume pc id = true ↔ Arm p b args arg resume pc id := by
+    cases h : p.nodes[pc]? with
+    | none => simp [matchesArm, Arm, h]
+    | some n => cases act : n.action <;> simp [matchesArm, Arm, h, act, and_assoc]
+  simp [checkDispatch, List.all_eq_true, List.any_eq_true, hit, and_assoc]
+
+/-- One argument must satisfy all methods. The lower and upper limits
+can come from different methods, as can the need for a writable view. -/
+def Demand.combine (d e : Demand) : Demand :=
+  ⟨max d.minimum e.minimum, d.write || e.write, min d.maximum e.maximum⟩
+
+/-- A missing contract invalidates the entire slot. In particular,
+there is no default demand for an unresolved or empty slot. -/
+def slotDemand (demand : Nat → Option Demand) : List Nat → Option Demand
+  | [] => none
+  | [id] => demand id
+  | id :: next :: rest => do
+    let d ← demand id
+    let e ← slotDemand demand (next :: rest)
+    return d.combine e
+
+private theorem slot_all (ok : Demand → Prop)
+    (both : ∀ d e, ok (d.combine e) ↔ ok d ∧ ok e) (ids : List Nat) :
+    (∃ d, slotDemand demand ids = some d ∧ ok d) ↔
+      ids ≠ [] ∧ ∀ id ∈ ids, ∃ d, demand id = some d ∧ ok d := by
+  induction ids with
+  | nil => simp [slotDemand]
+  | cons i rest ih =>
+    cases rest with
+    | nil => simp [slotDemand]
+    | cons j tail =>
+      have step : (∃ d, slotDemand demand (i :: j :: tail) = some d ∧ ok d) ↔
+          (∃ d, demand i = some d ∧ ok d) ∧
+          (∃ d, slotDemand demand (j :: tail) = some d ∧ ok d) := by
+        rw [slotDemand]
+        cases demand i <;> cases slotDemand demand (j :: tail) <;> simp [both]
+      rw [step, ih]
+      simp
+
+private theorem combine_meets (d e : Demand) :
+    Meets a count (d.combine e) ↔ Meets a count d ∧ Meets a count e := by
+  simp only [Demand.combine, Meets, Bool.or_eq_true, or_imp]
+  constructor
+  · rintro ⟨base, extent, lo, fits, hi, left, right⟩
+    exact ⟨⟨base, extent, by omega, fits, by omega, left⟩,
+           ⟨base, extent, by omega, fits, by omega, right⟩⟩
+  · rintro ⟨⟨base, extent, lo, fits, hi, left⟩, _, _, lo', _, hi', right⟩
+    exact ⟨base, extent, by omega, fits, by omega, left, right⟩
+
+theorem slot_meets_iff :
+    (∃ d, slotDemand demand targets = some d ∧ Meets a count d) ↔
+      targets ≠ [] ∧ ∀ id ∈ targets, ∃ d, demand id = some d ∧ Meets a count d :=
+  slot_all (Meets a count) combine_meets targets
+
+/-- Summarizing the slot is exact for the caller's entire span or for
+an independent forwarding contract, including the count identity. -/
+theorem slot_accepts_iff {arg : Argument} {source : Option Demand} :
+    (∃ d, slotDemand demand targets = some d ∧ arg.accepts source d = true) ↔
+      targets ≠ [] ∧ ∀ id ∈ targets, ∃ d, demand id = some d ∧ arg.accepts source d = true := by
+  apply slot_all (fun d => arg.accepts source d = true)
+  intro d e
+  cases arg with
+  | span s =>
+    simp only [Argument.accepts, accepts_iff, combine_meets]
+    constructor
+    · rintro ⟨ordered, all⟩
+      exact ⟨⟨ordered, fun n lo hi => (all n lo hi).1⟩,
+             ⟨ordered, fun n lo hi => (all n lo hi).2⟩⟩
+    · rintro ⟨⟨ordered, left⟩, _, right⟩
+      exact ⟨ordered, fun n lo hi => ⟨left n lo hi, right n lo hi⟩⟩
+  | relay =>
+    cases source with
+    | none => simp [Argument.accepts]
+    | some outer =>
+      simp only [Argument.accepts, Option.any_some, decide_eq_true_eq,
+        Demand.combine, Demand.covers, Bool.or_eq_true, or_imp]
+      constructor
+      · rintro ⟨known, same, base, lo, hi, left, right⟩
+        exact ⟨⟨known, same, base, by omega, by omega, left⟩,
+               ⟨known, same, base, by omega, by omega, right⟩⟩
+      · rintro ⟨⟨known, same, base, lo, hi, left⟩, _, _, _, lo', hi', right⟩
+        exact ⟨known, same, base, by omega, by omega, left, right⟩
+
+/-- A single relay of the old contract tests necessity, even when
+the callers seen so far use only a strict subinterval. -/
+theorem covers_iff {next : Demand} :
+    next.covers d = true ↔
+      ∀ arg : Argument, ∀ source, arg.accepts source d = true →
+        arg.accepts source next = true := by
+  rw [Demand.covers, decide_eq_true_eq]
+  constructor
+  · rintro ⟨lo, hi, write⟩ arg source accepted
+    cases arg with
+    | span s =>
+      obtain ⟨ordered, all⟩ := (accepts_iff s d).mp accepted
+      refine (accepts_iff s next).mpr ⟨ordered, ?_⟩
+      intro n low high
+      obtain ⟨base, extent, minimum, fits, maximum, permission⟩ := all n low high
+      exact ⟨base, extent, Nat.le_trans lo minimum, fits, Nat.le_trans maximum hi, permission ∘ write⟩
+    | relay =>
+      cases source with
+      | none => simp [Argument.accepts] at accepted
+      | some outer =>
+        simp only [Argument.accepts, Option.any_some, decide_eq_true_eq, Demand.covers] at accepted ⊢
+        obtain ⟨known, same, base, minimum, maximum, permission⟩ := accepted
+        exact ⟨known, same, base, Nat.le_trans lo minimum, Nat.le_trans maximum hi, permission ∘ write⟩
+  · intro all
+    have pass := all (.relay 1 1 0) (some d) (by simp [Argument.accepts, Demand.covers])
+    simp only [Argument.accepts, Option.any_some, decide_eq_true_eq, Demand.covers] at pass
+    exact pass.2.2.2
+
+/-- The old slot summary is fixed. The replacement may change both
+the target list and the contracts of the methods it retains. -/
+def checkReplacement (old : Demand) (demand : Nat → Option Demand)
+    (targets : List Nat) : Bool :=
+  (slotDemand demand targets).any fun next => next.covers old
+
+theorem replacement_iff :
+    checkReplacement d demand targets = true ↔
+      ∀ arg : Argument, ∀ source, arg.accepts source d = true →
+        targets ≠ [] ∧ ∀ id ∈ targets, ∃ next, demand id = some next ∧
+          arg.accepts source next = true := by
+  simp only [← slot_accepts_iff]
+  cases summary : slotDemand demand targets with
+  | none =>
+    have relay : (Argument.relay 1 1 0).accepts (some d) d = true := by
+      simp [Argument.accepts, Demand.covers]
+    constructor
+    · simp [checkReplacement, summary]
+    · intro all
+      obtain ⟨_, impossible, _⟩ := all _ _ relay
+      cases impossible
+  | some next => simp [checkReplacement, summary, covers_iff]
+
+/-- On a buffer realizing the old maximum and offering exactly the
+old permission, both endpoints suffice to test every new method.
+Extra permission could mask a newly writable target. -/
+theorem replacement_endpoints (fits : Meets a d.maximum d) (rights : a.writable = d.write) :
+    checkReplacement d demand targets = true ↔
+      targets ≠ [] ∧ ∀ id ∈ targets, ∃ next, demand id = some next ∧
+        Meets a d.minimum next ∧ Meets a d.maximum next := by
+  have ordered := fits.2.2.1
+  rw [replacement_iff]
+  constructor
+  · intro keep
+    have accepted : (Span.mk a d.minimum d.maximum).accepts d = true := by
+      rw [Span.accepts, decide_eq_true_eq]
+      exact ⟨ordered, Nat.le_refl _, fits⟩
+    obtain ⟨nonempty, all⟩ := keep (.span ⟨a, d.minimum, d.maximum⟩) none accepted
+    refine ⟨nonempty, ?_⟩
+    intro id member
+    obtain ⟨next, found, ok⟩ := all id member
+    have pass := ((accepts_iff ⟨a, d.minimum, d.maximum⟩ next).mp ok).2
+    exact ⟨next, found, pass _ (Nat.le_refl _) ordered, pass _ ordered (Nat.le_refl _)⟩
+  · rintro ⟨nonempty, all⟩ arg source accepted
+    refine ⟨nonempty, ?_⟩
+    intro id member
+    obtain ⟨next, found, low, _, _, _, _, high, write⟩ := all id member
+    have covers : next.covers d = true := by
+      rw [Demand.covers, decide_eq_true_eq]
+      exact ⟨low.2.2.1, high, fun h => rights.symm.trans (write h)⟩
+    exact ⟨next, found, covers_iff.mp covers arg source accepted⟩
+
+private theorem replacement_targets :
+    checkReplacement d demand targets = true ↔
+      targets ≠ [] ∧ ∀ id ∈ targets, (demand id).any (fun next => next.covers d) = true := by
+  rw [replacement_iff]
+  constructor
+  · intro keep
+    obtain ⟨nonempty, all⟩ := keep (.relay 1 1 0) (some d) (by simp [Argument.accepts, Demand.covers])
+    refine ⟨nonempty, ?_⟩
+    intro id member
+    obtain ⟨next, known, ok⟩ := all id member
+    simp only [Argument.accepts, Option.any_some, decide_eq_true_eq] at ok
+    rw [known]
+    exact ok.2.2.2
+  · rintro ⟨nonempty, all⟩ arg source accepted
+    refine ⟨nonempty, ?_⟩
+    intro id member
+    have pass := all id member
+    cases known : demand id with
+    | none => simp [known] at pass
+    | some next =>
+      rw [known] at pass
+      exact ⟨next, rfl, covers_iff.mp pass arg source accepted⟩
+
+/-- Reuse an old method's result only while its identity and entire
+contract match. A newly added method needs a check even if its old
+declaration was already present elsewhere in the program. -/
+def recheckSlot (old : Demand) (previous : Nat → Option Demand) (prior : List Nat)
+    (demand : Nat → Option Demand) (targets : List Nat) : Bool :=
+  !targets.isEmpty && targets.all fun id =>
+    (decide (id ∈ prior) && decide (demand id = previous id)) ||
+    (demand id).any fun next => next.covers old
+
+theorem recheckSlot_eq {previous : Nat → Option Demand} {prior : List Nat}
+    (summary : slotDemand previous prior = some d) :
+    recheckSlot d previous prior demand targets = checkReplacement d demand targets := by
+  have old : checkReplacement d previous prior = true := by
+    simp [checkReplacement, summary, Demand.covers]
+  have reuse := (replacement_targets.mp old).2
+  rw [Bool.eq_iff_iff, replacement_targets]
+  simp only [recheckSlot, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq,
+    List.all_eq_true, Bool.not_eq_true', List.isEmpty_eq_false_iff]
+  constructor
+  · rintro ⟨nonempty, all⟩
+    refine ⟨nonempty, ?_⟩
+    intro id member
+    rcases all id member with ⟨was, same⟩ | checked
+    · rw [same]
+      exact reuse id was
+    · exact checked
+  · rintro ⟨nonempty, all⟩
+    exact ⟨nonempty, fun id member => .inr (all id member)⟩
+
+private theorem arm_owner (checked : check p = true) {pc arm : Nat} {n node : Node}
+    (found : p.nodes[pc]? = some n) (branch : n.action = .branch arms)
+    (edge : arm ∈ arms) (atPC : p.nodes[arm]? = some node) : node.owner = n.owner := by
+  obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+  have all := (Bool.and_eq_true_iff.mp (by simpa only [branch] using ok)).2
+  have cont := List.all_eq_true.mp all _ edge
+  simp [continues, atPC] at cont
+  exact cont.1
+
+/-- Recover the common contract from independently checked call nodes.
+The enclosing function owns every arm, even if its targets differ. -/
+theorem checked_slot (checked : check p = true) (sites : checkCalls p demand args = true)
+    {pc : Nat} {n : Node} (found : p.nodes[pc]? = some n) (branch : n.action = .branch arms)
+    {arg : Argument} (slot : checkDispatch p b args arg resume arms targets = true) :
+    ∃ d, slotDemand demand targets = some d ∧ arg.accepts (demand n.owner) d = true := by
+  obtain ⟨nonempty, _, cover⟩ := dispatch_iff.mp slot
+  refine slot_accepts_iff.mpr ⟨nonempty, ?_⟩
+  intro id member
+  obtain ⟨arm, edge, _, actual, node, atPC, call⟩ := cover id member
+  have owner := arm_owner checked found branch edge atPC
+  rw [← owner]
+  exact checked_arg sites atPC call actual
+
+/-- For an ordered caller interval, every refusal has a witness at a
+real call arm. Either the method lacks a contract or one of the two
+endpoints already violates it. No search over intermediate lengths is needed. -/
+theorem rejected_slot_iff {s : Span} (ordered : s.lo ≤ s.hi)
+    (slot : checkDispatch p b args (.span s) resume arms targets = true) :
+    (¬ ∃ d, slotDemand demand targets = some d ∧ s.accepts d = true) ↔
+      ∃ id ∈ targets, ∃ pc ∈ arms, Arm p b args (.span s) resume pc id ∧
+        (demand id = none ∨ ∃ d, demand id = some d ∧
+          (¬ Meets s.buffer s.lo d ∨ ¬ Meets s.buffer s.hi d)) := by
+  obtain ⟨nonempty, _, cover⟩ := dispatch_iff.mp slot
+  have summary := slot_accepts_iff (demand := demand) (targets := targets)
+    (arg := .span s) (source := none)
+  simp only [Argument.accepts] at summary
+  rw [summary]
+  constructor
+  · intro denied
+    apply Classical.byContradiction
+    intro absent
+    apply denied
+    refine ⟨nonempty, ?_⟩
+    intro id member
+    obtain ⟨pc, edge, arm⟩ := cover id member
+    cases known : demand id with
+    | none => exact False.elim (absent ⟨id, member, pc, edge, arm, .inl known⟩)
+    | some d =>
+      have lo : Meets s.buffer s.lo d := by
+        apply Classical.byContradiction
+        intro h
+        exact absent ⟨id, member, pc, edge, arm, .inr ⟨d, known, .inl h⟩⟩
+      have hi : Meets s.buffer s.hi d := by
+        apply Classical.byContradiction
+        intro h
+        exact absent ⟨id, member, pc, edge, arm, .inr ⟨d, known, .inr h⟩⟩
+      refine ⟨d, rfl, ?_⟩
+      rw [Span.accepts, decide_eq_true_eq]
+      exact ⟨ordered, lo.2.2.1, hi⟩
+  · rintro ⟨id, member, _, _, _, reason⟩ ⟨_, all⟩
+    obtain ⟨d, known, ok⟩ := all id member
+    have pass := (accepts_iff s d).mp ok |>.2
+    rcases reason with missing | ⟨other, lookup, bad⟩
+    · simp [known] at missing
+    · have same := Option.some.inj (known.symm.trans lookup)
+      subst other
+      exact bad.elim (fun h => h (pass s.lo (Nat.le_refl _) ordered))
+        (fun h => h (pass s.hi ordered (Nat.le_refl _)))
+
+private theorem reached_arm {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} (found : p.nodes[u.pc]? = some n) (branch : n.action = .branch arms)
+    {arg : Argument} (slot : checkDispatch p b args arg resume arms targets = true)
+    {target} (member : target ∈ targets) :
+    ∃ pc ∈ arms, Arm p b args arg resume pc target ∧
+      ∃ f, p.functions[target]? = some f ∧ Target p b pc target f := by
+  obtain ⟨pc, edge, arm⟩ := (dispatch_iff.mp slot).2.2 target member
+  obtain ⟨node, atPC, call⟩ := arm.2.2
+  have step : ContextTyping.Execution (ContextTyping.Step p native) u
+      ⟨pc, u.state, u.stack⟩ := .cons (.branch found branch edge) (.nil _)
+  obtain ⟨f, fn, allowed, _⟩ :=
+    calls_resolve checked safe (execution_located checked safe here run) step atPC call
+  exact ⟨pc, edge, arm, f, fn, allowed⟩
+
+/-- Reaching the dispatch suffices to check any resident alternative,
+even one not taken in a particular run. Its exact target is admitted
+and the original count interval meets every forwarded demand. -/
+theorem reached_method {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (sites : checkCalls p demand args = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} (found : p.nodes[u.pc]? = some n) (branch : n.action = .branch arms)
+    {s : Span} (slot : checkDispatch p b args (.span s) resume arms targets = true)
+    {target last} (member : target ∈ targets) (path : Relays p args target last) :
+    ∃ pc ∈ arms, Arm p b args (.span s) resume pc target ∧
+      ∃ f final, p.functions[target]? = some f ∧ Target p b pc target f ∧
+        demand last = some final ∧ s.lo ≤ s.hi ∧
+        ∀ len, s.lo ≤ len → len ≤ s.hi → Meets s.buffer len final := by
+  obtain ⟨pc, edge, arm, f, fn, allowed⟩ :=
+    reached_arm checked safe here run found branch slot member
+  obtain ⟨node, atPC, call⟩ := arm.2.2
+  obtain ⟨final, facts⟩ := site_meets sites atPC call arm.2.1 path
+  exact ⟨pc, edge, arm, f, final, fn, allowed, facts⟩
+
+/-- A dispatch that forwards the enclosing function's input must use
+that function's contract. Every method preserves the count identity
+and base. Subsequent relays see only the forwarded bytes and rights. -/
+theorem reached_relay {m u : Machine}
+    {native : ContextTyping.Function → ContextTyping.State → ContextTyping.State → Prop}
+    (checked : check p = true) (safe : Admitted p b) (here : Located p b m.pc m.stack)
+    (sites : checkCalls p demand args = true)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
+    {n : Node} (found : p.nodes[u.pc]? = some n) (branch : n.action = .branch arms)
+    {sizeId countId offset}
+    (slot : checkDispatch p b args (.relay sizeId countId offset) resume arms targets = true)
+    {target last} (member : target ∈ targets) (path : Relays p args target last) :
+    sizeId ≠ 0 ∧ countId = sizeId ∧ offset = 0 ∧
+    ∃ pc ∈ arms, Arm p b args (.relay sizeId countId offset) resume pc target ∧
+      ∃ f outer final,
+      p.functions[target]? = some f ∧ Target p b pc target f ∧
+      demand n.owner = some outer ∧ demand last = some final ∧
+      (final.write = true → outer.write = true) ∧
+      ∀ buf len, Meets buf len outer → Meets (forward buf len outer) len final := by
+  obtain ⟨pc, edge, arm, f, fn, allowed⟩ :=
+    reached_arm checked safe here run found branch slot member
+  obtain ⟨node, atPC, call⟩ := arm.2.2
+  have owner := arm_owner checked found branch edge atPC
+  cases entry : demand node.owner with
+  | none =>
+    obtain ⟨_, _, required⟩ := checked_arg sites atPC call arm.2.1
+    simp [Argument.accepts, entry] at required
+  | some outer =>
+    obtain ⟨known, same, base, next, dst, permission, pass⟩ :=
+      relay_step sites atPC call arm.2.1 entry
+    obtain ⟨final, out, write, rest⟩ := relay_path sites path dst
+    exact ⟨known, same, base, pc, edge, arm, f, outer, final, fn, allowed, owner ▸ entry, out,
+      fun h => permission (write h), fun buf len h => rest _ len (pass buf len h)⟩
 
 structure Field where
   typeId : Nat
@@ -924,6 +1319,78 @@ example : chainOK (.relay 5 5 8) reader = false := by decide
 example : chainOK (.relay 5 5 0) {reader with write := true} = false := by decide
 example : chainOK (.relay 5 5 0) {reader with minimum := 4} = false := by decide
 example : chainOK (.relay 5 5 0) {reader with maximum := 8} = false := by decide
+
+/- The same argument can reach either method. Checking the two nodes
+in isolation would allow a smaller count interval on the second arm. -/
+private def methods : Program :=
+  ⟨[], [0, 4, 5].map (fun pc => ⟨task, task, pc, false, false⟩),
+    [⟨0, task, .branch [1, 2]⟩, ⟨0, task, .call 1 3⟩, ⟨0, task, .call 2 3⟩,
+     ⟨0, task, .ret⟩, ⟨1, task, .ret⟩, ⟨2, task, .ret⟩]⟩
+
+private def boundary : Boundary :=
+  ⟨fun _ => some .verified, fun _ => none, fun pc => pc == 1 || pc == 2⟩
+
+private def counts (hi : Nat) : Argument := .span ⟨buffer, 4, hi⟩
+private def methodArgs (hi : Nat) : Nat → Option Argument
+  | 1 => some (counts 8)
+  | 2 => some (counts hi)
+  | _ => none
+
+private def limits (hi : Nat) (id : Nat) : Option Demand :=
+  some {reader with maximum := if id = 2 then hi else 8}
+
+example : check methods = true ∧
+    checkCalls methods (limits 8) (methodArgs 8) = true ∧
+    checkDispatch methods boundary (methodArgs 8) (counts 8) 3 [1, 2] [2, 1] = true ∧
+    checkCalls methods (limits 4) (methodArgs 8) = false ∧
+    checkCalls methods (limits 4) (methodArgs 4) = true ∧
+    checkDispatch methods boundary (methodArgs 4) (counts 8) 3 [1, 2] [1, 2] = false := by decide
+
+example :
+    let test := checkDispatch methods boundary (methodArgs 8) (counts 8)
+    test 3 [1, 1] [1, 2] = false ∧ test 3 [1, 2] [1] = false ∧
+    test 3 [] [] = false ∧ test 4 [1, 2] [1, 2] = false ∧
+    checkDispatch methods {boundary with indirect := fun pc => pc == 1}
+      (methodArgs 8) (counts 8) 3 [1, 2] [1, 2] = false := by decide
+
+/- All arms can agree on the same erroneous relay. The per-call
+checks still reject a different count or a writable second method. -/
+example :
+    let args := fun count pc =>
+      if pc == 1 || pc == 2 then some (Argument.relay 3 count 0) else none
+    let demands := fun write id => some {reader with write := id == 2 && write}
+    checkDispatch methods boundary (args 2) (.relay 3 2 0) 3 [1, 2] [1, 2] = true ∧
+    checkCalls methods (demands false) (args 2) = false ∧
+    checkCalls methods (demands true) (args 3) = false ∧
+    checkCalls methods (demands false) (args 3) = true := by decide
+
+/- Distinct methods supply the lower bound, upper bound and write
+requirement. Repeating a method cannot hide the writable alternative. -/
+private def mixed : Nat → Option Demand
+  | 1 => some ⟨4, false, 12⟩
+  | 2 => some ⟨0, false, 8⟩
+  | 3 => some ⟨0, true, 16⟩
+  | _ => none
+
+example :
+    let slot := slotDemand mixed [2, 1, 3, 2]
+    slot.any (fun d => d.minimum == 4 && d.maximum == 8 && d.write) = true ∧
+    slot.any (Span.accepts ⟨buffer, 4, 8⟩) = true ∧
+    slot.any (Span.accepts ⟨{buffer with writable := false}, 4, 8⟩) = false ∧
+    slot.any (Span.accepts ⟨buffer, 3, 8⟩) = false ∧
+    (slotDemand mixed [2, 4, 1]).isNone = true := by decide
+
+/- The old methods accept four to eight bytes without write permission.
+Adding method 3 changes the common permission even though its own
+contract is unchanged. Narrowing method 2 also needs a fresh check. -/
+example :
+    let old : Demand := ⟨4, false, 8⟩
+    let keep := recheckSlot old mixed [1, 2]
+    let shorter := fun id => if id == 2 then some {old with maximum := 6} else mixed id
+    slotDemand mixed [1, 2] = some old ∧
+    keep mixed [2, 1, 2] = true ∧ keep mixed [1] = true ∧
+    keep mixed [1, 2, 3] = false ∧ keep shorter [1, 2] = false ∧
+    keep mixed [1, 4] = false ∧ keep mixed [] = false := by decide
 
 private def field : Field := ⟨7, 4, 4⟩
 private def rows := [(1, field)]

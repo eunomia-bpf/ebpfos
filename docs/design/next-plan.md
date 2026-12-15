@@ -42,6 +42,12 @@ with the kernel verifier serving as the sole safety trust anchor:
    Treat compiler-inferred argument and buffer-length contracts as untrusted
    hints: verify preconditions at every call site (direct calls and typed
    indirect operations tables) before allowing callees to rely on them.
+   The [method contract proof](../../formal/Instances/EBPFOS/SafeFields.lean)
+   checks each branch against the resident slot's complete target list.
+   A replacement preserves all callers of the old slot if and only if
+   the new list is nonempty and every method accepts the old length
+   interval without requiring additional write permission. This assumes
+   unchanged caller contracts and accurate target resolution.
    The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
    bounds a forwarded read by the extent promised at each call. A stack
    result must still point into a live outer frame at the declared signed

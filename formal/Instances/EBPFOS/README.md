@@ -624,6 +624,57 @@ count at that site. The empty chain covers a direct use. A particular
 caller passing eight bytes cannot justify an eight-byte limit downstream
 if the intermediate function accepts larger counts.
 
+For a resolved operations-table slot, `B3.checkDispatch` compares the
+branch arms with the nonempty target list supplied by the resident
+resolver. `B3.dispatch_iff` proves coverage in both directions. Each arm
+must be an indirect call with the same argument facts and continuation.
+For example, if the caller may supply four to eight bytes, checking a
+second arm only for four bytes could hide a maximum of four in that
+method. The shared interval rules this out.
+
+`B3.reached_method` applies at the branch before a target is chosen.
+For every listed method, it finds an admitted call and proves the
+buffer contract through any finite forwarding chain. When the branch
+itself forwards an input, `B3.reached_relay` recovers the enclosing
+function's entry contract from the checked arms. Even unanimous arms
+cannot substitute a different scalar for the byte count, shift the base
+or grant write access through a read-only entry. The final demand holds
+on the forwarded view, with spare capacity and extra permissions hidden.
+
+`B3.slotDemand` summarizes all alternatives. Take the largest minimum,
+the smallest maximum and require a writable buffer if any method needs
+one. An empty list or a method with no contract yields no summary.
+Disjoint ranges give a minimum above the maximum, so no concrete length
+can satisfy both. `slot_meets_iff` and `slot_accepts_iff` prove that the
+summary is exact for a concrete count, a caller interval or a relay.
+`checked_slot` derives this common contract from the checked call nodes.
+
+For an ordered interval, `rejected_slot_iff` identifies a call arm
+whose contract is missing or fails at an endpoint. If a method accepts
+at most four bytes, a caller offering four to eight fails at eight even
+if the other methods accept the entire range. The endpoint is a value
+in the caller's stated interval. It need not occur in a particular run.
+
+For a method table replacement, `replacement_iff` characterizes when
+every caller of the old slot can keep its buffer contract. The new
+list must be nonempty. Each target must accept the full old count
+interval without demanding extra write permission. This covers both
+concrete spans and relays with unchanged source contracts. A relay of
+the old contract witnesses necessity even if all observed calls use
+shorter buffers. When a buffer can supply the old maximum with exactly
+the old permissions, `replacement_endpoints` reduces the comparison to
+testing the two endpoints on that buffer.
+
+`recheckSlot_eq` proves that the incremental check agrees with rebuilding
+the common demand from the new list. It requires the actual old summary.
+An unchanged declaration outside the old slot still needs a check when
+added to the slot. For example, adding a writer invalidates a read-only
+contract even if every previous method is unchanged. Each snapshot
+still needs its own target resolution, call admission and body proofs.
+
+These results assume the resident list is complete and the slot prototype
+is correct. They exclude unresolved calls and target-specific refinements.
+
 For a certified four-byte access, the body offset must fit the declared
 minimum length. `B3.load_frame` proves readability and unchanged memory.
 A store also requires a writable contract, a trusted owned resident type,
