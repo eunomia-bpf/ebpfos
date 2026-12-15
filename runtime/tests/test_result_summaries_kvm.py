@@ -86,11 +86,24 @@ def test_record_summaries(request, tmp_path):
     image, output, _ = profile_inputs(request, 'record-summaries')
     build_record_driver(tmp_path, output, tree/'build', toolchain.path('bpf-codegen'))
     files = {name: tmp_path/name for name in ('program.o', 'driver')}
-    positive = {'ro_first', 'ro_second', 'ro_only', 'ro_both', 'ro_wide'}
+    declarations = result_declarations(files['program.o'])
+    # Check each field's own offset and remaining extent before any load.
+    expected = {
+        'compiled_ro_array': ['ret:record-ro:0:16', 'ret:record-ro:1:15', 'ret:record-ro:2:14'],
+        'program_record': ['ret:record-ro:0:8'],
+        'program_scalar': ['ret:ro_mem:7'],
+        'bridge_record': ['ret:record-ro:0:1'],
+        'hidden_program': ['ret:record-ro:0:8'],
+    }
+    for function, tags in expected.items():
+        actual = sorted(tag for fn, tag in declarations if fn == function)
+        assert actual == tags, (function, actual)
+    positive = {'ro_first', 'ro_second', 'ro_only', 'ro_both', 'ro_wide', 'ro_array'}
     storage = 'read-only result requires stable read-only storage'
     bounds = 'min value is outside of the allowed memory range'
     write = 'cannot write into rdonly_mem'
     refusal = {
+        'bad_program_storage': storage, 'bad_program_bridge': storage,
         'bad_forged': storage, 'bad_borrowed': storage, 'bad_second_branch': storage,
         'bad_bounds': bounds, 'bad_hidden_bounds': bounds,
         'bad_write': write, 'bad_hidden_write': write,
@@ -99,9 +112,14 @@ def test_record_summaries(request, tmp_path):
     }
     # Livepatch preserves the original compiler contracts. Even a successful
     # load of a negative control must report zero comparisons.
-    livepatch = (positive - {'ro_wide'}) | {'bad_forged', 'bad_borrowed', 'bad_second_branch'}
-    cases = positive | refusal.keys()
-    profiles = {'safe': positive, 'safe-component': positive, 'livepatch': livepatch,
+    livepatch = (positive - {'ro_wide', 'ro_array'}) | {
+        'bad_forged', 'bad_borrowed', 'bad_second_branch', 'bad_program_storage', 'bad_program_bridge',
+    }
+    # The caller can read its own map through the actual buffer stores.
+    # This control must never acquire the permanent kernel result summary.
+    checked = positive | {'bad_hidden_program'}
+    cases = checked | refusal.keys()
+    profiles = {'safe': checked, 'safe-component': checked, 'livepatch': livepatch,
                 'livepatch-component': cases - {'bad_bounds'}}
     for label, admitted in profiles.items():
         safe = label.startswith('safe')
@@ -124,4 +142,15 @@ def test_record_summaries(request, tmp_path):
             if safe and name in refusal:
                 log = read(name+'.verifier')
                 assert refusal[name] in log, (label, row, log[-1200:])
+        if safe:
+            for name in ('ro_array', 'bad_hidden_program'):
+                log = read(name+'.verifier')
+                _, returned, caller = log.partition('returning from callee:')
+                assert returned and 'is global and assumed valid' not in log, log[-1500:]
+                if name == 'ro_array':
+                    for offset in (1, 2, 3):
+                        assert f'rdonly_mem(sz=17,imm={offset})' in caller, caller[-1500:]
+                else:
+                    assert 'map_value(map=program.rodata,' in caller, caller[-1500:]
+                    assert 'rdonly_mem(' not in caller, caller[-1500:]
         assert read('launch.rc').strip() == '0', read('stderr')[-1000:]

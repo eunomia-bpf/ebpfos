@@ -49,9 +49,6 @@ int main(int argc,char **argv)
            "program,load_rc,link_rc,expected_admission,passed,comparisons,errors");
  const char *names[]={"ro_first","ro_second","ro_only","ro_both","ro_wide","ro_array","bad_bounds","bad_write","bad_forged","bad_borrowed","bad_program_storage","bad_program_bridge","bad_second_branch","bad_hidden_bounds","bad_hidden_write","bad_hidden_borrowed","bad_hidden_overwrite","bad_hidden_program"};
  for(unsigned n=0;n<sizeof(names)/sizeof(names[0]);n++) {
-  // The paired fixture checks register words and the caller's wide buffer.
-  // Array lowering and local symbol binding need separate inputs.
-  if(paired&&(!std::strcmp(names[n],"ro_array")||std::strstr(names[n],"program")))continue;
   bpf_program *selected;bpf_object *object=open_program(argv[1],names[n],&selected);
   if(!object)return 3;
   std::vector<char> log(4<<20);bpf_program__set_log_buf(selected,log.data(),log.size());bpf_program__set_log_level(selected,2);

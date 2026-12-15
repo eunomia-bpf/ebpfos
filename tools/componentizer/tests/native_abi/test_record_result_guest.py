@@ -19,9 +19,10 @@ def build_record_driver(work, out, kernel_build, codegen):
     # Use the production native-global binder. Function-local optimization
     # keeps callers consuming the actual record result registers.
     run_logged(['opt-18', '-passes=function(sroa,instcombine,simplifycfg)', work / 'source.bc', '-o', work / 'optimized.bc'], out / ('optimize' + '.log.gz'))
-    run_logged(['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), kernel_build.resolve() / 'vmlinux', work / 'native.o'], out / ('native-btf' + '.log.gz'))
+    # The full symbol table distinguishes private program constants from
+    # resident allocations, including symbols without a typed declaration.
     binder = toolchain.path('test-native_set-typed_kernel_globals')
-    run_logged([binder, work / 'optimized.bc', work / 'native.btf', work / 'bound.bc'], out / ('bind' + '.log.gz'))
+    run_logged([binder, work / 'optimized.bc', kernel_build.resolve() / 'vmlinux', work / 'bound.bc'], out / ('bind' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     run_logged([codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
     entries = work / 'entries'
