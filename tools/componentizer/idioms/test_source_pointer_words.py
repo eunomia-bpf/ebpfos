@@ -104,6 +104,28 @@ void mixed(int choose, void *value) {
  struct slot *p = choose ? make_slot() : (struct slot *)make_other();
  if (p) p->data = value;
 }
+struct owner { int id; void *private_data; };
+struct buffer { int id; char *base; };
+extern void observe(struct slot *);
+void replace(struct owner *owner, struct buffer *a, struct buffer *b, unsigned n) {
+ struct slot *p = owner->private_data;
+ p->data = a->base;
+ observe(p);
+ p->data = b->base + n;
+}
+void merged(struct owner *owner, struct buffer *a, struct buffer *b, int choose) {
+ struct slot *p = owner->private_data;
+ char *left = a->base, *right = b->base;
+ p->data = choose ? left : right;
+}
+void volatile_input(struct owner *owner, volatile struct buffer *a) {
+ struct slot *p = owner->private_data;
+ p->data = a->base;
+}
+void cleared(struct owner *owner) {
+ struct slot *p = owner->private_data;
+ p->data = 0;
+}
 """)
     unit, image = out/'guard.bc', out/'guard.o'
     common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-delete-null-pointer-checks']
@@ -134,6 +156,20 @@ void mixed(int choose, void *value) {
                    r['reason'] == 'unbound_destination_or_extent'
                    for r in unknown), row
         assert not any(r['function'] == name for r in pointers), row
+    first, second = table('bounds.tsv.sources.tsv')
+    for row in (first, second):
+        assert row['function'] == 'replace'
+        assert (row['type'], row['field'], row['offset']) == ('slot', 'data', '8')
+        assert (row['base_type'], row['base_field'], row['base_offset']) == ('owner', 'private_data', '8')
+        assert (row['value_type'], row['value_field'], row['value_offset']) == ('buffer', 'base', '8')
+        assert row['phase_obligation'] == '1' and row['read_promotion'] == '0'
+        assert any(r['function'] == 'replace' and r['instruction'] == row['instruction'] and
+                   r['reason'] == 'unbound_destination_or_extent' for r in unknown)
+    assert first['base_load'] == second['base_load']
+    assert int(first['value_load']) < int(first['instruction']) < int(second['value_load']) < int(second['instruction'])
+    assert [first['adjustment'], second['adjustment']] == ['direct', 'byte_gep']
+    assert not any(r['function'] == 'replace' for r in pointers)
+    print('LOADED_SOURCE_CONTROLS 4 errors=0 read_promotions=0')
     print('GUARDED_RETURN_CONTROLS 5 errors=0 read_promotions=0')
 
 
