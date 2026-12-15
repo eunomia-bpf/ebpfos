@@ -104,6 +104,21 @@ path calls into a `trusted` callee (see issue #2).
    entry slot must keep a verified binding even if all its callers change
    tier. The guarantee covers new executions in a fixed snapshot.
    Migration of active stacks remains open.
+   The [scoped rule proof](../../formal/Instances/EBPFOS/RuleSelection.lean)
+   checks ownership across all prepared versions, including inactive
+   ones. Replacing only the selector preserves the entry checks. An
+   update racing group removal can change the retained program only
+   if it publishes first. Both orders remove the same links. Explicit
+   rollback releases only one link's reservations. A new selection
+   for a released target can come only from a new binding. Work
+   already holding a provider relies on its original verified body.
+   Across serialized operations on one descriptor, each installed
+   program and each removed link advances the epoch once. Restoring
+   the original program does not restore its earlier epoch.
+   With fixed task context and selector results, the ordered choices
+   in a disjoint subtree stay unchanged. Reading a rule after reopening
+   requires the rule type on both queries. An entry retains its member
+   order given a complete, consistent enumeration.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes
    (never function-by-function workarounds) on high-value hot paths -- VFS /
