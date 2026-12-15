@@ -376,6 +376,14 @@ encoding and supply the two certificate/byte-step constructors. Old positive
 creation APIs specialize them. Other instruction forms, actual verifier/JIT/
 compiler output and real context-switch code remain separate obligations.
 
+[`SafeResults.lean`](../formal/Instances/EBPFOS/SafeResults.lean) checks
+read-only byte results across local calls. It traces returned slices to
+their storage, bounds their lifetime and size at each hop, and connects
+an aligned read to the existing word reader. For forwarded stack results
+it checks the original frame, signed offset and complete argument spills.
+It also checks nullable typed bases and the two physical record words
+independently.
+
 ## Compiler
 
 `tools/componentizer/` owns the compiler implementation. `driver.py` reads the

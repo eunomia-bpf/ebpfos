@@ -42,6 +42,12 @@ with the kernel verifier serving as the sole safety trust anchor:
    Treat compiler-inferred argument and buffer-length contracts as untrusted
    hints: verify preconditions at every call site (direct calls and typed
    indirect operations tables) before allowing callees to rely on them.
+   The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
+   bounds a forwarded read by the extent promised at each call. A stack
+   result must still point into a live outer frame at the declared signed
+   offset. A nullable typed result needs a null check before use. Each
+   physical return register supplies its own read-only bound. Decoding
+   and complete coverage of return sources remain assumptions.
 4. **Policy-owned B3 write allowlists.**
    Move shared-object field write allowlists from component-emitted decl tags
    to kernel/operator policy definitions (or statically verified private
@@ -81,6 +87,12 @@ path calls into a `trusted` callee (see issue #2).
    Track cross-tier call edges at component load/publication time and reject
    (or explicitly gate behind audited base-kernel primitives) escapes from a
    `safe` verified component into `trusted` code.
+   The [publication proof](../../formal/Instances/EBPFOS/SafeCalls.lean)
+   shows that rechecking changed requests against a clean snapshot gives
+   the same failing sites in the same order as a full scan. Each required
+   entry slot must keep a verified binding even if all its callers change
+   tier. The guarantee covers new executions in a fixed snapshot.
+   Migration of active stacks remains open.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes
    (never function-by-function workarounds) on high-value hot paths -- VFS /
