@@ -1,17 +1,16 @@
-"""Verify F's default type permission without executing any task-field writer."""
-from tools import toolchain
+"""Check field requests and operator grants without running task-field writers."""
 import csv
+import errno
 import gzip
-import io
 from pathlib import Path
 import sys
 
 import pytest
 
 from tests.toolchain import libbpf
+from tools import toolchain
 from tools.kvm_guest import guest
 from tools.common import run_logged
-from tools.eval.whole_image.runtime_scopes import record_runtime_scopes
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -46,19 +45,44 @@ def test_type_authority_default(request, tmp_path):
         build(['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE=' + str(case),
                *includes, '-c', ROOT / 'runtime/measure/type_authority.bpf.c', '-o', obj])
         files[obj.name] = obj
-    guest(tmp_path / 'guest', output, image.resolve(), files,
-          '/loader > /output/results.csv 2> /output/loader.log\necho $? > /output/result\n',
-          'run', memory_mib=2048, timeout_seconds=240, retire_staging=True)
-    assert gzip.decompress((output / 'run/result.gz').read_bytes()).strip() == b'0'
-    rows = list(csv.DictReader(io.StringIO(gzip.decompress(
-        (output / 'run/results.csv.gz').read_bytes()).decode())))
-    assert len(rows) == 9
-    assert all(row['loaded'] == row['expected'] for row in rows)
 
-    for case, owner in [('new_scalar_field', 'entry'), ('callee_authority', 'writer')]:
-        log = gzip.decompress((output / 'run' / (case + '.verifier.gz')).read_bytes()).decode()
-        record = dict(function='entry', verifier_scope_options=[])
-        record_runtime_scopes(record, log)
-        assert record['function_verifier_scope_options'].get(owner) == ['F']
-        assert record['scope_runtime_options'] == (['F'] if owner == 'entry' else [])
-        assert not record['scope_runtime_unmapped']
+    launch = 'set -e\n'
+    for policy in ('safe', 'livepatch'):
+        launch += f'/loader {policy} > /output/{policy}.csv 2> /output/{policy}.log\n'
+    for label in ('default', 'flags', 'pid'):
+        grant = '' if label == 'default' else f'ebpfos_safe_writes=task_struct.{label}'
+        guest(tmp_path / 'guest', output, image.resolve(), files, launch, label,
+              kernel_args=grant, memory_mib=2048, timeout_seconds=240, retire_staging=True)
+        directory = output / label
+        with gzip.open(directory / 'cmdline.gz', 'rt') as stream:
+            grants = [arg for arg in stream.read().split() if arg.startswith('ebpfos_safe_writes=')]
+            assert grants == ([grant] if grant else [])
+        with gzip.open(directory / 'launch.rc.gz', 'rt') as stream:
+            assert stream.read().strip() == '0'
+        for policy in ('safe', 'livepatch'):
+            check_requests(directory, policy)
+
+
+def check_requests(directory, policy):
+    permitted = {
+        'default': set(),
+        'flags': {'original_field'},
+        'pid': {'existing_second_field', 'callee_authority'},
+    }
+    names = ('original_field', 'existing_second_field', 'new_scalar_field', 'typed_pointer',
+             'forged_pointer', 'partial_pointer', 'missing_authority', 'wrong_function',
+             'callee_other_field', 'callee_authority')
+    with gzip.open(directory / f'{policy}.csv.gz', 'rt') as stream:
+        for name, row in zip(names, csv.DictReader(stream), strict=True):
+            assert row['case'] == name, row
+            with gzip.open(directory / f'{policy}-{name}.verifier.gz', 'rt') as log:
+                text = log.read()
+            detail = (directory.name, policy, row, text[-1000:])
+            allowed = policy == 'livepatch' or name in permitted[directory.name]
+            if allowed:
+                assert row['loaded'] == '1' and row['error'] == '0', detail
+            else:
+                assert row['loaded'] == '0' and int(row['error']) == -errno.EACCES, detail
+                assert 'safe policy: write to non-allowlisted shared field' in text, detail
+            # The retired type-wide grant must never account for a load.
+            assert 'relies on verifier option F' not in text, detail
