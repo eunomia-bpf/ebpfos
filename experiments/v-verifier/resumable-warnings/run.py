@@ -85,6 +85,7 @@ def compare(tree, out):
                        f'--scope pid --pid $$ > {prefix}.out 2> {prefix}.err || rc=$?',
                        f'echo "$rc" > {prefix}.rc',
                        f'if [ "$rc" = 0 ]; then ebpfos rollback > {prefix}.rollback; fi',
+                       f'if [ -d /{label}/verifier ]; then /bin/busybox mv /{label}/verifier {prefix}.logs; fi',
                        f'ebpfos list > {prefix}.list']
     guest(out / 'work', out, tree / 'inputs/native.bzImage', files, '\n'.join(launch), 'paired',
           memory_mib=1024, retire_staging=True)
@@ -98,10 +99,14 @@ def compare(tree, out):
         if read(label + '.rc') == '0':
             result = json.loads(read(label + '.out'))
             assert result['policy'] == 'safe' and result['tier'] == 'verified'
+            assert result['entry_tiers'] == {CASES[label.split('-')[0]]['inputs'][0]: 'verified'}
             assert json.loads(read(label + '.rollback'))['rolled_back'] == result['id']
             print(label, 'verified')
         else:
+            assert read(label + '.rc') == '1'
             error = read(label + '.err')
+            for log in (out / 'paired' / (label + '.logs')).glob('*/*.gz'):
+                error += gzip.open(log, 'rt').read()
             expected = ('cannot find address for kernel function bpf_ebpfos_warn_once'
                         if label.endswith('-lowered') else 'load failed: -EINVAL')
             assert expected in error, (label, error)
