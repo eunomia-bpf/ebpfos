@@ -46,7 +46,9 @@ matching native image tree, the prepared single-entry component directory
 (unit `0_26224` on this image), the guest recording executable and its
 terminal library, and a fresh output path. Keep assertions enabled.
 The runner checks the instruction layout, uses snapshot mode and checks
-the backing file size and modification time. Replay with `check.py OUT`.
+the backing file size and modification time. The component manifest must match [config.json](config.json).
+Replay both exports with `check.py 5782=FIRST 5784=SECOND` to reproduce
+[results.csv](results.csv).
 Keep raw traces private because they include guest addresses.
 
 These observations cover two mount failures and a successful unmount.

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Replay the captured mount and publication records without booting a guest."""
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -92,6 +93,7 @@ def check(out):
     for row in profile:
         _, hits, missed = row.split()
         assert int(hits) and not int(missed)
+    results = []
     for phase in ("before", "active", "after"):
         tasks, reuse = mounts(read(phase + ".trace"))
         sites = read(phase + ".sites").split()
@@ -103,8 +105,16 @@ def check(out):
         hits = re.findall(r"busybox\s+(\d+)\s+\[.*?mem:0x(\w+):x:", samples)
         assert hits == [(str(pid), sites[-1]) for pid in tasks], phase
         body = "verified" if phase == "active" else "native"
-        print(phase, "same address with new buffer", reuse, "of 2", body, "hits", len(hits))
+        results.append((phase, len(tasks), reuse, body, len(hits)))
+    return results
 
 
 if __name__ == "__main__":
-    check(Path(sys.argv[1]))
+    if len(sys.argv) < 2:
+        raise SystemExit("usage: check.py [JOB=]OUTPUT ...")
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow(["job", "phase", "reloads", "same_address_new_buffer", "body", "hits"])
+    for arg in sys.argv[1:]:
+        job, sep, path = arg.partition("=")
+        for row in check(Path(path if sep else arg)):
+            writer.writerow([int(job) if sep else "", *row])

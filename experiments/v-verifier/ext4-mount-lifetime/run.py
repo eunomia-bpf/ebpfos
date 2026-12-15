@@ -49,11 +49,12 @@ def run(tree, component, perf, slang, out):
         raise RuntimeError("Mount checks require assertions")
     check_sites(tree / "inputs/native.vmlinux")
     out.mkdir()
-    name = "ext4_has_journal_option"
+    expected = json.loads((HERE / "config.json").read_text())
+    name, = expected["entry_points"]
     config = component / "component.json"
     obj = component / "version.o"
     manifest = json.loads(config.read_text())
-    assert manifest["entry_points"] == manifest["members"] == [name]
+    assert manifest == expected
     image = ELF(obj, machine=247)
     assert not any(s.name == ".bpf.native" and s.data for s in image.sections)
     code, = (s.data for s in image.sections if s.name == "component/" + name)
