@@ -1,0 +1,54 @@
+# Which buffer owns the ext4 superblock during a mount?
+
+On the tested 4 KiB filesystem, the address in `s_es` survived a buffer
+replacement in all 12 observed reloads. The mount dropped its reference to
+the first buffer before reading the second. Equal addresses alone cannot
+establish that the old reference still covers a read.
+
+## What ran
+
+Two independent boots used the same x86-64 image from kernel revision
+`574c81e469d6` and a disposable snapshot of the compilation disk. Each boot
+ran three read-only mounts before, during and after global publication of
+`ext4_has_journal_option` under `safe`. The verified body has 23 instruction
+slots, no calls and no native payload. The caller remained native.
+
+| Mount options | Observed result in each phase | Reference dropped at |
+| --- | --- | --- |
+| `sb=2` | Invalid superblock, no option check, EINVAL | Initial read failure path |
+| `noload,commit=10` | Non-null option, diagnostic naming commit, EINVAL | Replacement and failed mount cleanup |
+| `noload` | Null option, success, then unmount | Replacement and teardown before clearing private state |
+
+The first read used a 1 KiB block with offset zero. Both later paths
+dropped that buffer, switched to 4 KiB and stored the new data address
+plus 1024 bytes into the same private object. Cleanup passed the second
+buffer to the release function. A release call establishes a reference
+drop, not when the allocator can reuse storage.
+
+| Phase across two boots | Native body hits | Verified body hits |
+| --- | ---: | ---: |
+| Before | 4 | Unpublished |
+| Active | 0 | 4 |
+| After rollback | 4 | Unpublished |
+
+Each execution sample matched the mount task that reached the option
+check. Both rollbacks matched their publication identifiers and left
+empty lists. Normal journal loading skipped this callback. A separate
+trial probing the call instruction itself observed native execution
+despite publication. The measured runs observe the return site and use
+hardware execution samples to distinguish the bodies.
+
+## Reproduction
+
+Run `run.py TREE COMPONENT RECORDER TERMINAL_LIBRARY OUT` from the
+repository environment with its root on the module path. Supply the
+matching native image tree, the prepared single-entry component directory
+(unit `0_26224` on this image), the guest recording executable and its
+terminal library, and a fresh output path. Keep assertions enabled.
+The runner checks the instruction layout, uses snapshot mode and checks
+the backing file size and modification time. Replay with `check.py OUT`.
+Keep raw traces private because they include guest addresses.
+
+These observations cover two mount failures and a successful unmount.
+They do not establish a bound on every filesystem's private object,
+cover a failed second read, or establish full-path verification.
