@@ -1,4 +1,4 @@
-"""Verified source stores retain native storage, bounds and function authority."""
+"""Compare default global stores with read-only and policy refusals under safe."""
 from tools import toolchain
 import csv
 import gzip
@@ -29,29 +29,41 @@ def test_global_writes(request,tmp_path, *, global_writes_baseline_image=None):
         run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/global_writes_entry.bpf.c', '-o', bc], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
         run_logged((['llc-18', '-mcpu=v4', '-filetype=obj'] if case in (2, 3) else [codegen]) + [bc, '-o', obj], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
         files[obj.name]=obj
-    arms=[]
-    if old:=global_writes_baseline_image:
-        arms.append(('baseline',Path(old),False))
-    arms.append(('candidate',image,True))
-    observed=[]
-    for label,kernel,accepted in arms:
-        guest(tmp_path/label,output,kernel,files,
-              '/check '+' '.join(f'/case-{case}.o' for case in range(11))+
-              ' > /output/results.csv 2> /output/loader.log\n',
-              label,memory_mib=2048,timeout_seconds=240,retire_staging=True)
-        rows=list(csv.DictReader(io.StringIO(gzip.decompress(
-            (output/label/'results.csv.gz').read_bytes()).decode())))
-        observed.append((label,accepted,rows))
-    for label,accepted,rows in observed:
-        assert len(rows)==11
-        for case,row in enumerate(rows):
-            assert (row['loaded']=='1')==((accepted and case<2) or case==10),row
-            if row['loaded']=='1':
-                assert row['tier']=='0' and int(row['verified_insns'])>0,row
-                assert row['run_error']=='0' and row['return_value']==str(11 if case==10 else 17),row
-        if accepted:
-            for case,reason in [(2,'lacks source authority'),(3,'lacks source authority'),
-                                (4,'invalid access'),(5,'cannot write'),(6,'cannot write'),
-                                (7,'cannot write'),(8,'fixed scalar span'),(9,'cannot write')]:
-                log=gzip.decompress((output/label/f'case-{case}.verifier.gz').read_bytes()).decode()
-                assert reason in log,(case,log[-4000:])
+    arms = []
+    if old := global_writes_baseline_image:
+        arms.append(('baseline', Path(old)))
+    arms.extend([('candidate', image), ('safe', image)])
+    objects = ' '.join(f'/case-{case}.o' for case in range(11))
+    for label, kernel in arms:
+        flag = ' --safe' if label == 'safe' else ''
+        guest(tmp_path/label, output, kernel, files,
+              f'/check{flag} {objects} > /output/results.csv 2> /output/loader.log\n',
+              label, memory_mib=2048, timeout_seconds=240, retire_staging=True)
+
+    for label, _ in arms:
+        def read(name):
+            return gzip.decompress((output/label/f'{name}.gz').read_bytes()).decode()
+
+        assert read('launch.rc').strip() == '0', read('loader.log')[-1000:]
+        rows = list(csv.DictReader(io.StringIO(read('results.csv'))))
+        livepatch = label == 'candidate'
+        for case, row in zip(range(11), rows, strict=True):
+            assert row['case'] == str(case), row
+            # Case 9 is a plain program. Only the read control is common to all arms.
+            loaded = case == 10 or (livepatch and case != 9)
+            assert row['loaded'] == ('1' if loaded else '0'), (label, row)
+            if loaded:
+                assert row['tier'] == '0' and int(row['verified_insns']) > 0, row
+            if case == 10 or (livepatch and case < 2):
+                assert row['run_error'] == '0' and row['return_value'] == str(11 if case == 10 else 17), row
+            else:
+                assert row['run_error'] == '-1', row
+            if not loaded and label != 'baseline':
+                log = read(f'case-{case}.verifier')
+                if case in (5, 6, 9):
+                    reason = 'cannot write into rdonly_mem'
+                elif case == 7:
+                    reason = 'safe policy: write through a read-only BTF pointer'
+                else:
+                    reason = 'safe policy: write to non-allowlisted global'
+                assert reason in log, (label, case, log[-1000:])

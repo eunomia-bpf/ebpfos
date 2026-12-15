@@ -96,6 +96,51 @@ static void check_rule_scope(struct bpf_kernel_rule_function entries[2])
  puts("array refused, scoped pair attached then detached on removal");
 }
 
+static uint32_t check_program(int fd, uint32_t target, enum bpf_safety_policy policy,
+                              struct btf *base)
+{
+ struct bpf_prog_info info = {};
+ struct btf *provider = NULL;
+ uint32_t size = sizeof(info);
+
+ assert(!bpf_prog_get_info_by_fd(fd,&info,&size));
+ assert(size >= offsetof(struct bpf_prog_info,safety_policy) + sizeof(info.safety_policy));
+ assert(info.type == BPF_PROG_TYPE_TRACING && info.tier == BPF_PROG_TIER_VERIFIED);
+ assert(info.safety_policy == policy);
+ assert(!rt_btf_source_load(info.attach_btf_obj_id,base,&provider) && !provider);
+ assert(info.attach_btf_id == target && info.id);
+ return info.id;
+}
+
+/* After the publisher exits, resolve the programs from the live link alone. */
+static void check_publication(const char *pin, enum bpf_safety_policy policy)
+{
+ struct btf *base = btf__load_vmlinux_btf();
+ uint32_t targets[2] = {}, programs[2] = {};
+ struct bpf_link_info info = {};
+ uint32_t size = sizeof(info);
+ int link = bpf_obj_get(pin);
+
+ assert(link >= 0 && base && !libbpf_get_error(base));
+ info.entry.count = 2;
+ info.entry.target_btf_ids = (uintptr_t)targets;
+ info.entry.prog_ids = (uintptr_t)programs;
+ assert(!bpf_link_get_info_by_fd(link,&info,&size));
+ assert(info.type == BPF_LINK_TYPE_ENTRY && !info.entry.detached && info.entry.count == 2);
+ assert(programs[0] != programs[1]);
+ for (int i = 0; i < 2; ++i) {
+  const struct btf_type *type = btf__type_by_id(base,targets[i]);
+  int fd = bpf_prog_get_fd_by_id(programs[i]);
+
+  assert(type && btf_is_func(type) && fd >= 0);
+  assert(check_program(fd,targets[i],policy,base) == programs[i]);
+  printf("%s %u %u\n",btf__name_by_offset(base,type->name_off),targets[i],programs[i]);
+  close(fd);
+ }
+ close(link);
+ btf__free(base);
+}
+
 /* These entries have the same prototype. Check the kernel's actual target
  * and policy, including after closing the original object and reopening pins.
  */
@@ -106,20 +151,12 @@ static void check_entries(struct rt_component_version *v, const char **names,
  struct bpf_kernel_rule_function entries[2] = {};
  for (int i = 0; i < 2; ++i) {
   struct member *member = find_member(v,names[i]);
-  struct bpf_prog_info info = {};
-  struct btf *provider = NULL;
-  uint32_t size = sizeof(info);
   int target = btf__find_by_name_kind(base,names[i],BTF_KIND_FUNC);
 
   assert(member && member->entry && target > 0);
-  assert(!bpf_prog_get_info_by_fd(member->fd,&info,&size));
-  assert(size >= offsetof(struct bpf_prog_info,safety_policy) + sizeof(info.safety_policy));
-  assert(info.type == BPF_PROG_TYPE_TRACING && info.tier == BPF_PROG_TIER_VERIFIED);
-  assert(info.safety_policy == policy);
-  assert(!rt_btf_source_load(info.attach_btf_obj_id,base,&provider) && !provider);
-  assert(info.attach_btf_id == (uint32_t)target);
-  assert(info.id && (!reopened || info.id == ids[i]));
-  ids[i] = info.id;
+  uint32_t id = check_program(member->fd,target,policy,base);
+  assert(!reopened || id == ids[i]);
+  ids[i] = id;
   entries[i].btf_id = target;
   entries[i].prog_fd = member->fd;
  }
@@ -142,6 +179,11 @@ static int publish_pair(struct rt_component_version *v, const char *stage)
 
 int main(int argc, char **argv)
 {
+ if (argc == 4 && !strcmp(argv[1],"--published")) {
+  assert(!strcmp(argv[2],"safe") || !strcmp(argv[2],"livepatch"));
+  check_publication(argv[3],!strcmp(argv[2],"safe") ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH);
+  return 0;
+ }
  if (argc == 2 && !strcmp(argv[1],"--native")) { native_policy();return 0; }
  if (argc == 2) { calls(argv[1]);return 0; }
  assert(argc == 5 || argc == 6);
