@@ -143,6 +143,17 @@ Data used only as retained initializer evidence keeps its definition with LLVM
 `available_externally` linkage and source debug metadata. The field reader uses
 those declarations too; avoiding an emitted allocation must not discard NULL,
 poison, pointee or phase obligations.
+
+The companion `<writer-bounds>.allocations.tsv` links a pointer store
+to the direct allocation result it stores. Both instruction numbers are
+zero-based within that function. The callee must declare a single size
+operand, the request must be a positive constant, and a source branch
+must establish that the exact result is nonzero at the store. Conflicting
+call-site declarations, products, interior pointers and reloads are omitted.
+The requested byte count describes that call only. A resident allocation
+and its lifetime at a later read still require independent verification.
+The table grants no access.
+
 Nullability is keyed by the BTF struct that declares the pointer member, not
 by a writer's enclosing object view. Embedded structs and arrays of those
 structs contribute to that same member; all elements of a pointer array

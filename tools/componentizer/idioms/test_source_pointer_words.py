@@ -244,6 +244,49 @@ merge:
         assert (row['argument'], row['offset'], row['field_or_reason']) == ('0', '8', 'count'), row
 
 
+def allocation_controls(tool, out):
+    unit = out/'allocation.ll'
+    bounds = out/'allocation.bounds'
+    unit.write_text("""target datalayout = "e-p:64:64"
+declare ptr @reserve(i32, i64) allocsize(1)
+declare ptr @array(i64, i64) allocsize(0,1)
+declare ptr @unknown(i64)
+define void @word_store(ptr %n, ptr %v, ptr %w, i32 %c) {
+entry:
+  %other = call ptr @reserve(i32 1, i64 96)
+  %raw = call ptr @reserve(i32 2, i64 80)
+  %count = zext i32 %c to i64
+  %dynamic = call ptr @reserve(i32 3, i64 %count)
+  %product = call ptr @array(i64 2, i64 16)
+  %zero = call ptr @reserve(i32 4, i64 0)
+  %missing = call ptr @unknown(i64 128)
+  %conflict = call ptr @reserve(i32 16, i64 192) allocsize(0)
+  %ok = icmp ne ptr %raw, null
+  br i1 %ok, label %yes, label %done
+yes:
+  store ptr %raw, ptr %n
+  store ptr %other, ptr %n
+  %part = getelementptr i8, ptr %raw, i64 1
+  %again = load ptr, ptr %n
+""" + ''.join(f"""  %ok{i} = icmp ne ptr %{value}, null
+  br i1 %ok{i}, label %write{i}, label %done
+write{i}:
+  store ptr %{value}, ptr %n
+""" for i, value in enumerate(('dynamic', 'product', 'zero', 'missing', 'conflict', 'part', 'again'))) +
+                    "  br label %done\ndone: ret void\n}\n")
+    run(['opt-18', '-passes=verify', '-disable-output', unit], out/'allocation-verify.log',
+        record=out/'commands.json', label='allocation-verify')
+    run([tool.resolve(), '--input', unit, '--btf', out/'reference.o',
+         '--table', out/'allocation.fields', '--report', out/'allocation.sites',
+         '--pointer-table', out/'allocation.pointers', '--nullability', out/'allocation.nulls',
+         '--writer-bounds', bounds], out/'allocation.log', record=out/'commands.json', label='allocation')
+    with (out/'allocation.bounds.allocations.tsv').open() as stream:
+        row, = csv.DictReader(stream, delimiter='\t')
+    assert (row['instruction'], row['callsite'], row['callee'], row['requested_bytes']) == (
+        '10', '1', 'reserve', '80'), row
+    assert row['field']=='next' and row['read_promotion']=='0', row
+
+
 def main():
     global a, args, before, check, expected, f, facts, ir, name, nonnull, old, operation, origin, out, p, pointer, text, w
     p=argparse.ArgumentParser(description=__doc__)
@@ -282,6 +325,7 @@ def main():
             effective_nullable=f['effective_nullable'],passed=1))
     with(out/'checks.csv').open('w',newline='')as f:
         w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+    allocation_controls(a.tool, out)
     joined_destination_controls(a.tool, out)
     constructor_controls(a.tool, out/'constructors')
     print(f'SOURCE_POINTER_WORD_CONTROLS {len(rows)} errors=0 source_unchanged=1 read_promotions=0')

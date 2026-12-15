@@ -1188,6 +1188,23 @@ static PointerOrigin pointerOrigin(Value *value, SmallPtrSetImpl<Value *> &activ
   active.erase(value);
   return result;
 }
+// Record the actual size operand of a direct allocation, never a bound
+// derived from a dereference, type layout or optimizer nonnull promise.
+// A request alone cannot establish allocation success or a live extent.
+static ConstantInt *requestedBytes(CallInst &call) {
+  auto *target=call.getCalledFunction();
+  if(!target || target->isIntrinsic() || !call.getType()->isPointerTy() ||
+     call.getType()->getPointerAddressSpace())return nullptr;
+  auto size=target->getFnAttribute(Attribute::AllocSize);
+  auto site=call.getAttributes().getFnAttr(Attribute::AllocSize);
+  if(!size.isValid() || (site.isValid() && site!=size))return nullptr;
+  auto [index,count]=size.getAllocSizeArgs();
+  if(count || index>=call.arg_size())return nullptr;
+  auto *bytes=dyn_cast<ConstantInt>(call.getArgOperand(index));
+  return bytes && !bytes->isZero() && !bytes->isNegative() &&
+      bytes->getBitWidth()<=64 ? bytes : nullptr;
+}
+
 struct PointerFact {
   std::string name;
   unsigned writes=0, nulls=0, maybe=0, candidates=0, initializers=0, integerAddresses=0;
@@ -1342,6 +1359,9 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   raw_fd_ostream pointerWrites(WriterBounds+".pointers.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   pointerWrites<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tbytes\tvalue_obligation\tconditional\tread_promotion\n";
+  raw_fd_ostream allocations(WriterBounds+".allocations.tsv",ec);
+  if(ec){errs()<<ec.message()<<'\n';return 1;}
+  allocations<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tcallsite\tcallee\trequested_bytes\tread_promotion\n";
   raw_fd_ostream fieldReads(WriterBounds+".reads.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   fieldReads<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tbytes\tunresolved_storage\tread_promotion\n";
@@ -1377,6 +1397,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
     const auto *signature=prototype(function,image);
     DominatorTree dominance(function);
     std::set<std::tuple<unsigned,uint64_t,unsigned,std::string>> authority;
+    DenseMap<const Instruction *,unsigned> callsites;
     std::set<std::tuple<Value *,unsigned,uint64_t>> summarized;
     unsigned instructionIndex=0;
     for (Instruction &instruction:instructions(function)) {
@@ -1738,6 +1759,25 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           } else {
             if (first) ++fact->maybe;
             if (origin==PointerOrigin::Unknown) obligation="unproved_pointer_origin";
+          }
+        }
+        if(first && obligation=="verify_nonnull_pointee" && isa<StoreInst>(instruction)) {
+          auto *call=dyn_cast<CallInst>(value);
+          auto *size=call ? requestedBytes(*call) : nullptr;
+          if(size && ebpfos::image_nonnull_detail::sourceNonnullByBranch(call,instruction,dominance)) {
+            // Block order need not follow dominance. Number the same original
+            // instructions as the writer table, once per matching function.
+            if(callsites.empty()) {
+              unsigned index=0;
+              for(auto &inst:instructions(function)) {
+                if(isa<CallInst>(inst))callsites[&inst]=index;
+                ++index;
+              }
+            }
+            allocations<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
+                <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t'
+                <<callsites.lookup(call)<<'\t'<<call->getCalledFunction()->getName()<<'\t'
+                <<size->getZExtValue()<<"\t0\n";
           }
         }
         if(!stack)authority.emplace(binding.root,binding.offset,bytes,obligation);
