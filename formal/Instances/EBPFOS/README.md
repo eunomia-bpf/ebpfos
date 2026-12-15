@@ -360,9 +360,48 @@ For a stack-passed argument, `Stack.recover` uses byte tags and the saved
 pointer at an offset in the outgoing argument area. `Stack.spill_source`
 shows that a recovered pointer used in a successful chain must have all
 eight spill tags and an aligned slot fitting both argument areas. The
-signed result displacement applies to the saved pointer. Locating the
-argument areas, classifying the pointer and tracking spills through
-control flow remain extraction premises.
+signed result displacement applies to the saved pointer.
+
+`Stack.last_spill_iff` relates forward byte tracking from an empty area
+to the last store touching the slot. That store must save a known
+pointer at the aligned slot start and cover exactly eight bytes.
+A two-byte store starting just before the slot invalidates the old
+pointer even though it changes only one byte inside the slot.
+
+At a branch join, `Stack.recover_merge_iff` requires both paths to
+supply the same frame and offset. A full store after the join can
+restore agreement. `Stack.merge_suffix_iff` permits checking the
+common suffix once even when the argument bounds differ.
+
+`Stack.Flow.replay_iff` extends this to any finite nesting of branches.
+Checking each shared suffix once gives the same recoverable pointers
+as replaying every path independently. An empty branch contributes
+a path, so it cannot silently drop a missing spill.
+`Stack.Flow.failure_iff` gives a witness for rejection. At least one
+path lacks a usable pointer or two paths give different results.
+
+`Stack.merged_spill_source` traces the selected argument of a successful
+return chain to a complete spill of the same pointer on every path.
+The proof assumes correct argument areas, pointer classification
+and complete decoded store sequences, including all incoming paths.
+It does not infer the control-flow graph or check store permission.
+
+`Stack.Flow.read_spill` connects recovery to the eight little-endian
+bytes read from memory after a concrete sequence of writes. The
+initial bytes are arbitrary. An ordinary one-byte store invalidates
+the spill even if it writes back exactly the original byte.
+`Stack.loaded_borrow` adds the wrapper's signed displacement to the
+loaded word and derives the caller's bounded read from that address.
+Given that address and borrow, `Stack.load_after_spills` executes the
+certified reader on memory after the argument writes. If every write
+misses the selected four bytes, the reader returns their original
+value. Writes to adjacent fields are allowed. Recovering the pointer
+alone does not establish that the field contents stayed unchanged.
+
+This requires a complete ordered trace of writes at nonwrapping
+addresses, correct frame tops and accurate bytes for classified
+pointer stores. Mapping, lifetime and readability remain premises.
+The result does not cover concurrent modification of the slot.
 
 The [borrowed stack check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L14207),
 the [independent exit check](https://github.com/eunomia-bpf/ebpfos-linux/blob/c56e321c9e33bd1837dc4ae9a57979904ff190c6/kernel/bpf/verifier.c#L23557)
