@@ -314,6 +314,28 @@ def clock_bodies(work, idle):
     return bodies
 
 
+def scheduler_groups(name):
+    """Keep the entry fixed as each requested source definition is linked."""
+    if name == 'fair':
+        root = 'set_next_task_fair'
+        shared = ['update_cfs_rq_load_avg']
+        steps = [('with_dequeue', '__dequeue_entity'), ('with_erase', '__rb_erase_color')]
+    elif name == 'clock':
+        root = 'update_rq_clock'
+        shared = []
+        steps = [('with_idle', '_update_idle_rq_clock_pelt'), ('with_cpu', 'sched_clock_cpu'),
+                 ('with_clock', 'sched_clock')]
+    else:
+        raise ValueError(name)
+    groups = {}
+    inputs = [root]
+    for label, callee in [(name, None), *steps]:
+        if callee:
+            inputs.append(callee)
+        groups[label] = dict(inputs=inputs.copy(), members=inputs + shared)
+    return groups
+
+
 def clock_pair(tree, out, *, replay):
     """Hold the entry and policy fixed while supplying one real callee."""
     idle = '_update_idle_rq_clock_pelt'
