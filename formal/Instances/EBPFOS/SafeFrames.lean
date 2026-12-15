@@ -452,6 +452,71 @@ private theorem token_step (checked : check p = true) (balance : balanced p = tr
   | call found action _ _ | branch found action _ | ret found action _ =>
     simp [tokenChange, found, action]
 
+private theorem change_requires (checked : check p = true) (typed : Typed p m)
+    {token bit} (change : tokenChange p token m.pc = some bit) :
+    owns m.state token = !bit := by
+  obtain ⟨n, found, _⟩ := typed.1
+  cases act : n.action with
+  | primitive op next =>
+    have basic := (Bool.and_eq_true_iff.mp
+      (checked_primitive_obligations checked typed found act)).1
+    cases op <;> simp [tokenChange, found, act] at change
+    all_goals
+      obtain ⟨rfl, rfl⟩ := change
+      simp [basicPermitted] at basic
+      simp [basic]
+  | _ => simp [tokenChange, found, act] at change
+
+/-- Keep only changes of one slot. Crediting a token held at the start
+gives complete acquisition/release pairs followed by exactly one open
+acquisition if the token is held at the end. This includes repeated
+visits to the same instruction and reuse of the same slot. -/
+theorem token_pairs (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u) :
+    ∃ count : Nat,
+      (if owns m.state token then [true] else []) ++ pcs.filterMap (tokenChange p token) =
+        (List.replicate count [true, false]).flatten ++
+          (if owns u.state token then [true] else []) := by
+  induction pcs generalizing m with
+  | nil =>
+    have eq : m = u := path
+    subst u
+    exact ⟨0, by simp⟩
+  | cons pc pcs ih =>
+    obtain ⟨rfl, t, step, tail⟩ := path
+    obtain ⟨count, pairs⟩ := ih (checked_step checked effects typed step) tail
+    rw [token_step checked balance effects typed resource ordinary step] at pairs
+    cases change : tokenChange p token m.pc with
+    | none => exact ⟨count, by simpa [change] using pairs⟩
+    | some bit =>
+      have before := change_requires checked typed change
+      cases bit with
+      | true => exact ⟨count, by simpa [before, change] using pairs⟩
+      | false =>
+        refine ⟨count + 1, ?_⟩
+        simp [change] at pairs
+        simp [before, change, List.replicate_succ, pairs]
+
+/-- At a return, a slot absent both at the start of the path and in
+the returning function's entry contract has no unmatched operation. -/
+theorem return_pairs (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    {n f} (found : p.nodes[u.pc]? = some n) (action : n.action = .ret)
+    (fn : p.functions[n.owner]? = some f)
+    (empty : owns f.before token = false) (start : owns m.state token = false) :
+    ∃ count : Nat, pcs.filterMap (tokenChange p token) =
+      (List.replicate count [true, false]).flatten := by
+  have run := follows_iff.mpr ⟨pcs, path⟩
+  have exit := (return_exact checked balance effects typed run found action fn).1
+  have dropped : owns u.state token = false := by simpa [owns, exit] using empty
+  simpa [start, dropped] using token_pairs checked balance effects typed resource ordinary path
+
 /-- Last ownership change, with its instruction address. A later retain
 can reuse the slot after an earlier release. -/
 def lastChange (p : Program) (token : Nat) : List Nat → Option (Nat × Bool)

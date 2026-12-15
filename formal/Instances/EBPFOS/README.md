@@ -302,6 +302,15 @@ reader or reference token from its last acquisition or release, falling
 back to the initial bit if neither occurred. Interrupt save slots use
 separate stack operations and are outside this replay.
 
+`B2.token_pairs` checks the whole history of a slot. Count a token
+held at the start as an initial acquisition. The resulting sequence is
+a list of acquisition and release pairs, with one final acquisition
+exactly when the token remains held. This applies even when a loop
+reuses a slot at the same instruction. At a return, `B2.return_pairs`
+gives complete pairs for a slot absent both at the start of the path
+and in the returning function's entry contract. The sequence is per
+token, so two references to one object can be released in either order.
+
 For an initially empty reference slot still held at the end,
 `B2.outstanding_retain` locates its retain on the path and proves there
 was no subsequent release or reuse. `B2.return_releases` finds a release
