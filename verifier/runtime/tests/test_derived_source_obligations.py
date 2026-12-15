@@ -1,13 +1,26 @@
 """Configured source facts are image inputs, never pre-compiler refusal gates."""
+from functools import cache
 import json
 import subprocess
 from pathlib import Path
 
 import pytest
 from tests.toolchain import build, libbpf
+from tools.common import file_lock
 from tools.kvm_guest import case_option
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+@cache
+def standalone_reader(name):
+    """Build the relocated readers once per worker, serializing shared outputs."""
+    directory = ROOT / '.build/verifier'
+    directory.mkdir(parents=True, exist_ok=True)
+    with file_lock(directory / 'readers.lock'):
+        subprocess.run(['make', '-C', ROOT / 'verifier', f'../.build/verifier/{name}',
+                        'LIBBPF_A=' + str(libbpf())], check=True)
+    return directory / name
 
 
 def derived_tools(request):
@@ -15,7 +28,7 @@ def derived_tools(request):
     plugin = case_option(request, '--derived-plugin', type=Path)
     tool = case_option(request, '--derived-tool', type=Path)
     return (plugin if plugin is not None else build('native_set/source_context_effects.cpp', plugin=True),
-            tool if tool is not None else build('effects/derived_obligations.cpp'))
+            tool if tool is not None else standalone_reader('derived-obligations'))
 
 
 def derive_fixture(arguments, **kwargs):
@@ -129,7 +142,7 @@ def artifacts(tmp_path_factory, request):
 def private_writer_contract(artifacts, request):
     work, _ = artifacts
     plugin, tool = derived_tools(request)
-    state_tool = build('effects/state_contract.cpp')
+    state_tool = standalone_reader('state-contract')
     facts, modules = [], []
     for label, mask in [('low', 7), ('high', 255)]:
         source = work/(label+'-private.c')
@@ -743,7 +756,7 @@ def source_entry_contracts(source_shared_contracts):
     library = libbpf()
     subprocess.run(['clang++-18', '-std=c++17', '-O1', '-static',
                     '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
-                    ROOT/'tools/componentizer/component_link/test_native_context_requirements.cpp',
+                    ROOT/'verifier/tools/componentizer/component_link/test_native_context_requirements.cpp',
                     library, '-lelf', '-lz', '-lzstd', '-o', checker], check=True)
     cases = [('identical', 'assertion-entry.o', 'assertion-entry.o', 'assumption', 'compatible'),
              ('weaker', 'assertion-entry.o', 'weaker-entry.o', 'assumption', 'compatible'),

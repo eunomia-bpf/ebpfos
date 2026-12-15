@@ -9,8 +9,7 @@ import time
 
 import pytest
 from tools.kvm_guest import case_option, guest
-from tests.toolchain import build
-from verifier.runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch, recorded_entry_sleepability
+from verifier.runtime.tests.test_derived_source_obligations import standalone_reader, artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch, recorded_entry_sleepability
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -90,7 +89,7 @@ exit "$rc"
 def test_source_derived_private_writer_contracts(request, tmp_path, private_writer_contract):
     work, summary = private_writer_contract
     assert summary['fields'][0]['write_max'] == '255'
-    tool = build('effects/state_contract.cpp')
+    tool = standalone_reader('state-contract')
     for symbol, maximum in [('copies', '7'), ('wide', '255')]:
         spec = json.loads((work/'private-writers.spec.json').read_text())
         spec['symbol'] = symbol
@@ -118,7 +117,7 @@ int main(void) {
 ''')
     binary = tmp_path/'check'
     subprocess.run(['clang-18', '-static', '-Wall', '-Wextra', '-Werror',
-                    '-I'+str(ROOT/'runtime/link'), '-I'+str(tmp_path), source,
+                    '-I'+str(ROOT/'verifier/runtime/link'), '-I'+str(tmp_path), source,
                     ROOT/'verifier/runtime/link/state_contract.c', '-o', binary], check=True)
     memory = subprocess.check_output(['free', '-g'], text=True)
     assert int(memory.splitlines()[1].split()[-1]) >= 6, memory
@@ -294,7 +293,7 @@ def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 
                       '\n'.join(declarations)+'\nint main(void){struct rt_context_error error={};\n'+
                       '\n'.join(checks)+'\nputs("source context certificates checked");return 0;}\n')
     subprocess.run(['clang-18','-static','-Wall','-Wextra','-Werror',
-                    '-I'+str(ROOT/'runtime/link'),source,ROOT/'verifier/runtime/link/context_contract.c',
+                    '-I'+str(ROOT/'verifier/runtime/link'),source,ROOT/'verifier/runtime/link/context_contract.c',
                     '-o',binary],check=True)
     memory = subprocess.check_output(['free','-g'],text=True)
     assert int(memory.splitlines()[1].split()[-1]) >= 6, memory
