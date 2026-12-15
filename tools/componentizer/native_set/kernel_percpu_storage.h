@@ -81,25 +81,31 @@ inline bool cpuNullTest(llvm::Use &use) {
 // value. Only form the field for uses reached through the non-null edge.
 inline bool guardedCpuFieldUses(llvm::Instruction *join) {
   using namespace llvm;
-  DominatorTree dom(*join->getFunction());
-  auto guardsField=[&](User *cmpUser) {
-    auto *cmp=cast<ICmpInst>(cmpUser);
+  SmallVector<BasicBlockEdge,4> nonnull;
+  auto collect=[&](User *test) {
+    auto *cmp=cast<ICmpInst>(test);
     for(User *user:cmp->users()) {
       auto *branch=dyn_cast<BranchInst>(user);
       if(!branch || !branch->isConditional() || branch->getCondition()!=cmp)continue;
-      BasicBlockEdge edge(branch->getParent(),branch->getSuccessor(cmp->getPredicate()==ICmpInst::ICMP_EQ));
-      if(all_of(join->uses(),[&](Use &u){return cpuNullTest(u) || dom.dominates(edge,u);}))
-        return true;
+      auto *target=branch->getSuccessor(cmp->getPredicate()==ICmpInst::ICMP_EQ);
+      nonnull.emplace_back(branch->getParent(),target);
     }
-    return false;
   };
   for(Use &use:join->uses()) {
     if(!cpuNullTest(use))continue;
     if(auto *word=dyn_cast<PtrToIntInst>(use.getUser())) {
-      if(any_of(word->users(),guardsField))return true;
-    } else if(guardsField(use.getUser()))return true;
+      for(User *test:word->users())collect(test);
+    } else collect(use.getUser());
   }
-  return false;
+  if(nonnull.empty())return false;
+  // Independent branches can guard different reads of the same choice.
+  // Every field use still needs a dominating non-null edge of its own.
+  DominatorTree dom(*join->getFunction());
+  return all_of(join->uses(),[&](Use &use) {
+    return cpuNullTest(use) || any_of(nonnull,[&](const BasicBlockEdge &edge) {
+      return dom.dominates(edge,use);
+    });
+  });
 }
 
 // Factor a common displacement from bound selections, keeping each
