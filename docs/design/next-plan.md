@@ -264,7 +264,7 @@ path calls into a `trusted` callee (see issue #2).
    constant from the reached call under the resolved root. Both the
    entry grant and ordinary program permission are required. The
    successor preserves the checked stack and resource state
-   independently of later reporting. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/analysis.md)
+   independently of later reporting. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/results.csv)
    supplies candidate numbers. Resident authorization, the actual reporting
    effects and their write footprint remain separate obligations.
    The [scoped rule proof](../../formal/Instances/EBPFOS/RuleSelection.lean)
