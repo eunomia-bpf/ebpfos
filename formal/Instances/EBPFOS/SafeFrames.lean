@@ -400,19 +400,21 @@ theorem follows_iff {step : Machine → Machine → Prop} :
       obtain ⟨_, t, step, tail⟩ := path
       exact .cons step (ih tail)
 
-/-- Only an explicit retain or release of this slot counts. Using the
-slot as a parent does not consume it. -/
-def refChange (p : Program) (token pc : Nat) : Option Bool :=
+/-- Track acquisitions, retains and releases by token. Interrupt save
+slots use separate stack operations and are excluded from replay. -/
+def tokenChange (p : Program) (token pc : Nat) : Option Bool :=
   match (p.nodes[pc]?).map Node.action with
-  | some (.primitive (.getRef t _) _) => if t = token then some true else none
+  | some (.primitive (.acquire t) _) | some (.primitive (.getRef t _) _) =>
+    if t = token then some true else none
   | some (.primitive (.release t) _) => if t = token then some false else none
   | _ => none
 
-private theorem ref_step (checked : check p = true) (balance : balanced p = true)
+private theorem token_step (checked : check p = true) (balance : balanced p = true)
     (effects : NativeSound native) (typed : Typed p m)
-    {object token} (ref : p.resources[token]? = some ⟨object, .reference⟩)
+    {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave)
     (step : ContextTyping.Step p native m u) :
-    owns u.state token = (refChange p token m.pc).getD (owns m.state token) := by
+    owns u.state token = (tokenChange p token m.pc).getD (owns m.state token) := by
   cases step with
   | primitive found action =>
     have allowed := checked_primitive_obligations checked typed found action
@@ -420,48 +422,49 @@ private theorem ref_step (checked : check p = true) (balance : balanced p = true
     have len := width (Bool.and_eq_true_iff.mp allowed).2
     rename_i n op next
     cases op with
-    | getRef t parent =>
+    | acquire t | getRef t _ =>
       by_cases eq : t = token
       · subst t
-        obtain ⟨bound, _⟩ := List.getElem?_eq_some_iff.mp ref
+        obtain ⟨bound, _⟩ := List.getElem?_eq_some_iff.mp resource
         simp [ContextTyping.execute] at len
         have h : token < m.state.held.length := by rwa [len]
-        simp [refChange, found, action, owns, ContextTyping.execute, List.getElem?_set_self', h]
-      · simp [refChange, found, action, eq, owns, ContextTyping.execute, List.getElem?_set_ne eq]
+        simp [tokenChange, found, action, owns, ContextTyping.execute, List.getElem?_set_self', h]
+      · simp [tokenChange, found, action, eq, owns, ContextTyping.execute, List.getElem?_set_ne eq]
     | release t =>
       by_cases eq : t = token
       · subst t
-        simp [refChange, found, action, release_clears]
-      · simp [refChange, found, action, eq, owns, ContextTyping.execute, List.getElem?_set_ne eq]
-    | acquire t | saveIRQ t | restoreIRQ t =>
+        simp [tokenChange, found, action, release_clears]
+      · simp [tokenChange, found, action, eq, owns, ContextTyping.execute, List.getElem?_set_ne eq]
+    | saveIRQ t | restoreIRQ t =>
       by_cases eq : t = token
       · subst t
-        simp [basicPermitted, resourceIs, ref] at basic
-      · simp [refChange, found, action, owns, ContextTyping.execute, List.getElem?_set_ne eq]
+        simp [basicPermitted, resourceIs, resource, ordinary] at basic
+      · simp [tokenChange, found, action, owns, ContextTyping.execute, List.getElem?_set_ne eq]
     | use | sleep | disableIRQ | enableIRQ | requireIRQ =>
-      simp [refChange, found, action, owns, ContextTyping.execute]
+      simp [tokenChange, found, action, owns, ContextTyping.execute]
   | nativeCall found action callee external executed =>
     obtain ⟨⟨n, lookup, state⟩, _⟩ := typed
     have same := Option.some.inj (lookup.symm.trans found)
     have entry := (call_facts (checked_node checked found) action callee).1
     have before := state.trans (same ▸ entry)
     have after := effects _ _ _ external before executed
-    simp [refChange, found, action, owns, before, after, same_tokens balance callee]
+    simp [tokenChange, found, action, owns, before, after, same_tokens balance callee]
   | call found action _ _ | branch found action _ | ret found action _ =>
-    simp [refChange, found, action]
+    simp [tokenChange, found, action]
 
 /-- Last ownership change, with its instruction address. A later retain
 can reuse the slot after an earlier release. -/
-def lastRef (p : Program) (token : Nat) : List Nat → Option (Nat × Bool)
+def lastChange (p : Program) (token : Nat) : List Nat → Option (Nat × Bool)
   | [] => none
-  | pc :: rest => (lastRef p token rest).orElse fun _ =>
-      (refChange p token pc).map fun bit => (pc, bit)
+  | pc :: rest => (lastChange p token rest).orElse fun _ =>
+      (tokenChange p token pc).map fun bit => (pc, bit)
 
-theorem reference_replay (checked : check p = true) (balance : balanced p = true)
+theorem token_replay (checked : check p = true) (balance : balanced p = true)
     (effects : NativeSound native) (typed : Typed p m)
-    {object token} (ref : p.resources[token]? = some ⟨object, .reference⟩)
+    {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave)
     {pcs} (path : Follows (ContextTyping.Step p native) m pcs u) :
-    owns u.state token = ((lastRef p token pcs).map Prod.snd).getD (owns m.state token) := by
+    owns u.state token = ((lastChange p token pcs).map Prod.snd).getD (owns m.state token) := by
   induction pcs generalizing m with
   | nil =>
     have eq : m = u := path
@@ -469,42 +472,79 @@ theorem reference_replay (checked : check p = true) (balance : balanced p = true
     rfl
   | cons pc rest ih =>
     obtain ⟨rfl, t, step, tail⟩ := path
-    rw [ih (checked_step checked effects typed step) tail, ref_step checked balance effects typed ref step]
-    cases h : lastRef p token rest <;> cases c : refChange p token m.pc <;>
-      simp [lastRef, h, c, Option.orElse]
+    rw [ih (checked_step checked effects typed step) tail, token_step checked balance effects typed resource ordinary step]
+    cases h : lastChange p token rest <;> cases c : tokenChange p token m.pc <;>
+      simp [lastChange, h, c, Option.orElse]
 
-theorem lastRef_split {token pc bit pcs} (last : lastRef p token pcs = some (pc, bit)) :
-    ∃ pre post, pcs = pre ++ pc :: post ∧ refChange p token pc = some bit ∧
-      ∀ j ∈ post, refChange p token j = none := by
-  have quiet (xs : List Nat) (h : lastRef p token xs = none) :
-      ∀ j ∈ xs, refChange p token j = none := by
+theorem lastChange_split {token pc bit pcs} (last : lastChange p token pcs = some (pc, bit)) :
+    ∃ pre post, pcs = pre ++ pc :: post ∧ tokenChange p token pc = some bit ∧
+      ∀ j ∈ post, tokenChange p token j = none := by
+  have quiet (xs : List Nat) (h : lastChange p token xs = none) :
+      ∀ j ∈ xs, tokenChange p token j = none := by
     induction xs with
     | nil => simp
     | cons i xs ih =>
-      cases tail : lastRef p token xs with
-      | some => simp [lastRef, tail, Option.orElse] at h
+      cases tail : lastChange p token xs with
+      | some => simp [lastChange, tail, Option.orElse] at h
       | none =>
-        simp [lastRef, tail, Option.orElse] at h
+        simp [lastChange, tail, Option.orElse] at h
         exact List.forall_mem_cons.mpr ⟨h, ih tail⟩
   induction pcs with
-  | nil => simp [lastRef] at last
+  | nil => simp [lastChange] at last
   | cons i xs ih =>
-    cases tail : lastRef p token xs with
+    cases tail : lastChange p token xs with
     | some pair =>
-      simp [lastRef, tail, Option.orElse] at last
+      simp [lastChange, tail, Option.orElse] at last
       subst pair
       obtain ⟨pre, post, eq, change, later⟩ := ih tail
       exact ⟨i :: pre, post, by rw [eq]; rfl, change, later⟩
     | none =>
-      cases c : refChange p token i with
-      | none => simp [lastRef, tail, c, Option.orElse] at last
+      cases c : tokenChange p token i with
+      | none => simp [lastChange, tail, c, Option.orElse] at last
       | some b =>
-        simp [lastRef, tail, c, Option.orElse] at last
+        simp [lastChange, tail, c, Option.orElse] at last
         obtain ⟨rfl, rfl⟩ := last
         exact ⟨[], xs, rfl, c, quiet xs tail⟩
 
-/-- If an initially empty slot is occupied, the witness is an actual
-retain on this path with no later release or reuse of that slot. -/
+/-- Starting with an empty slot, a live token must have a last
+acquisition on the actual path, without any intervening release. -/
+private theorem last_acquisition (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (empty : owns m.state token = false) (live : owns u.state token = true) :
+    ∃ pre pc post n op next, pcs = pre ++ pc :: post ∧ p.nodes[pc]? = some n ∧
+      n.action = .primitive op next ∧ basicPermitted p.resources n.before op = true ∧
+      (op = .acquire token ∨ ∃ parent, op = .getRef token parent) ∧
+      ∀ j ∈ post, tokenChange p token j = none := by
+  have eq := token_replay checked balance effects typed resource ordinary path
+  rw [live, empty] at eq
+  cases last : lastChange p token pcs with
+  | none => simp [last] at eq
+  | some pair =>
+    obtain ⟨pc, bit⟩ := pair
+    simp [last] at eq
+    subst bit
+    obtain ⟨pre, post, split, change, later⟩ := lastChange_split last
+    have hit : ∃ n op next, p.nodes[pc]? = some n ∧ n.action = .primitive op next ∧
+        (op = .acquire token ∨ ∃ parent, op = .getRef token parent) := by
+      cases lookup : p.nodes[pc]? with
+      | none => simp [tokenChange, lookup] at change
+      | some n =>
+        cases act : n.action with
+        | primitive op next =>
+          refine ⟨n, op, next, rfl, act, ?_⟩
+          cases op <;> simp [tokenChange, lookup, act] at change ⊢ <;> simp [change]
+        | _ => simp [tokenChange, lookup, act] at change
+    obtain ⟨n, op, next, found, action, kindOf⟩ := hit
+    obtain ⟨_, _, ok⟩ := node_action (checked_node checked found)
+    rw [action] at ok
+    exact ⟨pre, pc, post, n, op, next, split, found, action,
+      (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).1).1, kindOf, later⟩
+
+/-- The retain must be for this slot. Using it as a parent for another
+reference does not replace the original acquisition. -/
 theorem outstanding_retain (checked : check p = true) (balance : balanced p = true)
     (effects : NativeSound native) (typed : Typed p m)
     {object token} (ref : p.resources[token]? = some ⟨object, .reference⟩)
@@ -512,34 +552,41 @@ theorem outstanding_retain (checked : check p = true) (balance : balanced p = tr
     (empty : owns m.state token = false) (live : owns u.state token = true) :
     ∃ pre pc post n parent next, pcs = pre ++ pc :: post ∧ p.nodes[pc]? = some n ∧
       n.action = .primitive (.getRef token parent) next ∧
-      ∀ j ∈ post, refChange p token j = none := by
-  have eq := reference_replay checked balance effects typed ref path
-  rw [live, empty] at eq
-  cases last : lastRef p token pcs with
-  | none => simp [last] at eq
-  | some pair =>
-    obtain ⟨pc, bit⟩ := pair
-    simp [last] at eq
-    subst bit
-    obtain ⟨pre, post, split, change, later⟩ := lastRef_split last
-    unfold refChange at change
-    split at change
-    · rename_i t parent next act
-      have same : t = token := by simpa using change
-      subst t
-      cases lookup : p.nodes[pc]? with
-      | none => simp [lookup] at act
-      | some n =>
-        exact ⟨pre, pc, post, n, parent, next, split, lookup, by simpa [lookup] using act, later⟩
-    · split at change <;> contradiction
-    · contradiction
+      ∀ j ∈ post, tokenChange p token j = none := by
+  obtain ⟨pre, pc, post, n, op, next, split, found, action, allowed, kind, later⟩ :=
+    last_acquisition checked balance effects typed ref (by decide) path empty live
+  rcases kind with rfl | ⟨parent, rfl⟩
+  · simp [basicPermitted, resourceIs, ref] at allowed
+  · exact ⟨pre, pc, post, n, parent, next, split, found, action, later⟩
 
-/-- Any path from a locally held reference to a return whose entry
-lacked it must contain a release of that very slot. Returning the same
-number of references to the same object cannot stand in for it. -/
+/-- Start at any point where the mutex is absent, including immediately
+after its release. Before another unlock the same token must be acquired
+again, regardless of how many other mutexes the path acquires. -/
+theorem mutex_reacquired (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object token} (mutex : p.resources[token]? = some ⟨object, .mutex⟩)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (empty : owns m.state token = false)
+    {n next} (found : p.nodes[u.pc]? = some n) (release : n.action = .primitive (.release token) next) :
+    ∃ pre pc post node dest, pcs = pre ++ pc :: post ∧ p.nodes[pc]? = some node ∧
+      node.action = .primitive (.acquire token) dest ∧
+      ∀ j ∈ post, tokenChange p token j = none := by
+  have reached := checked_execution checked effects typed (follows_iff.mpr ⟨pcs, path⟩)
+  have ok := checked_primitive_obligations checked reached found release
+  have live := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).1).1
+  obtain ⟨pre, pc, post, node, op, dest, split, lookup, act, allowed, kind, later⟩ :=
+    last_acquisition checked balance effects typed mutex (by decide) path empty live
+  rcases kind with rfl | ⟨parent, rfl⟩
+  · exact ⟨pre, pc, post, node, dest, split, lookup, act, later⟩
+  · simp [basicPermitted, resourceIs, mutex] at allowed
+
+/-- Any path from a locally held token to a return whose entry
+lacked it must contain a release of that very slot. Matching the number
+of held tokens without releasing this one cannot suffice. -/
 theorem return_releases (checked : check p = true) (balance : balanced p = true)
     (effects : NativeSound native) (typed : Typed p m)
-    {object token} (ref : p.resources[token]? = some ⟨object, .reference⟩)
+    {object token kind} (resource : p.resources[token]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave)
     {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
     {n f} (found : p.nodes[u.pc]? = some n) (action : n.action = .ret)
     (fn : p.functions[n.owner]? = some f)
@@ -549,26 +596,39 @@ theorem return_releases (checked : check p = true) (balance : balanced p = true)
   have run := follows_iff.mpr ⟨pcs, path⟩
   have exit := (return_exact checked balance effects typed run found action fn).1
   have dropped : owns u.state token = false := by simpa [owns, exit] using empty
-  have eq := reference_replay checked balance effects typed ref path
+  have eq := token_replay checked balance effects typed resource ordinary path
   rw [dropped, live] at eq
-  cases last : lastRef p token pcs with
+  cases last : lastChange p token pcs with
   | none => simp [last] at eq
   | some pair =>
     obtain ⟨pc, bit⟩ := pair
     simp [last] at eq
     subst bit
-    obtain ⟨pre, post, split, change, _⟩ := lastRef_split last
+    obtain ⟨pre, post, split, change, _⟩ := lastChange_split last
     refine ⟨pc, by simp [split], ?_⟩
-    unfold refChange at change
-    split at change
-    · split at change <;> contradiction
-    · rename_i t next act
-      have same : t = token := by simpa using change
-      subst t
-      cases lookup : p.nodes[pc]? with
-      | none => simp [lookup] at act
-      | some node => exact ⟨node, next, rfl, by simpa [lookup] using act⟩
-    · contradiction
+    cases lookup : p.nodes[pc]? with
+    | none => simp [tokenChange, lookup] at change
+    | some node =>
+      cases act : node.action with
+      | primitive op next =>
+        refine ⟨node, next, rfl, ?_⟩
+        cases op <;> simp [tokenChange, lookup, act] at change ⊢ <;> simp [change]
+      | _ => simp [tokenChange, lookup, act] at change
+
+/- Both paths hold exactly one mutex at the last unlock. Only the
+identity of the unlock argument changes. -/
+private def switchLock (last : Nat) : Program :=
+  let start : ContextTyping.State := ⟨.task, true, false, [false, false], []⟩
+  let first := ContextTyping.execute start (.acquire 0)
+  let second := ContextTyping.execute start (.acquire 1)
+  ⟨[⟨"a", .mutex⟩, ⟨"b", .mutex⟩], [⟨start, start, 0, false, true⟩],
+    [⟨0, start, .primitive (.acquire 0) 1⟩, ⟨0, first, .primitive (.release 0) 2⟩,
+     ⟨0, start, .primitive (.acquire 1) 3⟩, ⟨0, second, .primitive (.release last) 4⟩,
+     ⟨0, start, .ret⟩]⟩
+
+example : check (switchLock 1) = true ∧ check (switchLock 0) = false ∧
+    lastChange (switchLock 1) 0 [0, 1, 2] = some (1, false) ∧
+    lastChange (switchLock 1) 1 [0, 1, 2] = some (2, true) := by decide
 
 /- Two retains of the same object. After either first release the depth
 is two, but the remaining local reference comes from a different PC. -/
@@ -587,8 +647,8 @@ private def aliases (first second : Nat) : Program :=
 
 example : check (aliases 1 2) = true ∧ check (aliases 2 1) = true ∧
     check (aliases 1 1) = false ∧ check (aliases 2 2) = false ∧
-    lastRef (aliases 1 2) 2 [0, 1, 2] = some (1, true) ∧
-    lastRef (aliases 2 1) 1 [0, 1, 2] = some (0, true) := by decide
+    lastChange (aliases 1 2) 2 [0, 1, 2] = some (1, true) ∧
+    lastChange (aliases 2 1) 1 [0, 1, 2] = some (0, true) := by decide
 
 /- Reusing the first slot makes the second retain its only live origin. -/
 private def reused : Program :=
@@ -599,7 +659,7 @@ private def reused : Program :=
     ⟨0, one, .primitive (.release 1) 2⟩, ⟨0, start, .primitive (.getRef 1 0) 3⟩,
     ⟨0, one, .primitive (.release 1) 4⟩, ⟨0, start, .ret⟩]}
 
-example : check reused = true ∧ lastRef reused 1 [0, 1, 2] = some (2, true) := by decide
+example : check reused = true ∧ lastChange reused 1 [0, 1, 2] = some (2, true) := by decide
 
 /- Two RCU tokens, two references to the same object, and a spin lock.
 The second frame can acquire and release its own tokens while borrowing
