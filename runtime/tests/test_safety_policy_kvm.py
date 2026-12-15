@@ -342,16 +342,18 @@ def test_safe_component_boundary(request, tmp_path):
             catalog.write_text(json.dumps(dict(id='boundary', members=members, entry_points=entries)))
             files[variant+'/component.json'] = catalog
     launch = 'set -e\n/boundary --native > /output/native-policy 2> /output/native-policy.err\n'
+    launch += '/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
     for name, args, variant in [('missing', 'safe 2', 'nested'), ('native', 'livepatch 3', 'unaudited'),
                                 ('compat', 'livepatch 2', 'nested'), ('closed', 'safe 3', 'nested'),
                                 ('helper', 'safe 3', 'helper'), ('helper_missing', 'safe 2', 'helper'),
-                                ('listed', 'safe 4', 'cross_entry'), ('mixed', 'safe 4', 'cross_entry'),
+                                ('listed', 'safe 4', 'cross_entry'),
+                                ('listed_compat', 'livepatch 4', 'cross_entry'),
+                                ('mixed', 'safe 4', 'cross_entry'),
                                 ('callback_missing', 'safe 3', 'cross_entry'),
                                 ('both', 'safe 3', 'cross_entry')]:
         trusted = ' __x64_sys_getsid' if name in ('mixed', 'both') else ''
         launch += f'/boundary {args} /output/{name}-logs /{variant}.o{trusted} > /output/{name} 2> /output/{name}.err\n'
-    launch += """/bin/busybox mount -t bpf bpf /sys/fs/bpf
-ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
+    launch += """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
 ids() { /usr/bin/python3.12 -c 'import os; print(os.getpgid(0), os.getsid(0))'; }
 ids > /output/before
 """
@@ -381,6 +383,7 @@ ids > /output/restored
     def read(name):
         return gzip.decompress((output/'calls'/(name+'.gz')).read_bytes()).decode()
 
+    assert read('launch.rc').strip() == '0'
     assert read('native-policy') == 'livepatch=native safe=-22\n', read('native-policy.err')
     for name in ('missing', 'helper_missing'):
         missing = read(name)
@@ -428,8 +431,13 @@ ids > /output/restored
         if name != 'mixed':
             expected.append('unlisted: nested -> check_sid')
         assert sorted(line.split('verified -> ')[1].split(' (')[0] for line in edges) == sorted(expected), report
-    for name in ('compat', 'closed', 'helper', 'listed', 'native'):
-        assert read(name) == 'load=0\npublished=63001 restored=1\nresult=0\n', (read(name), read(name+'.err'))
+    for name in ('compat', 'closed', 'helper', 'listed', 'listed_compat', 'native'):
+        assert read(name).splitlines() == [
+            'load=0',
+            'loaded published=63001,63002 restored=1,1',
+            'reopened published=63001,63002 restored=1,1',
+            'result=0',
+        ], (name, read(name), read(name+'.err'))
 
 
 @pytest.mark.guest
