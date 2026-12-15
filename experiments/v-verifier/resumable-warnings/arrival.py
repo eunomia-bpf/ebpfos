@@ -52,7 +52,7 @@ def check(raw, sections):
 def main(tree, source, out, *, replay):
     pelt_values(tree, source / 'fair', source, replay=True)
     kernel = ELF(tree / 'inputs/native.vmlinux', relocatable=False)
-    _, _, index, addr, size = (f for f in kernel.functions() if f[1] == SEGMENTS)
+    (_, _, index, addr, size), = (f for f in kernel.functions() if f[1] == SEGMENTS)
     section = kernel.sections[index]
     pos = addr - section.header[3]
     # The second instruction is past the redirected entry.
@@ -70,7 +70,8 @@ def main(tree, source, out, *, replay):
         lib = tree / 'inputs/workloads/userland-data/root/usr/lib'
         perf = lib / 'linux-tools-6.8.0-151/perf'
         files.update(runtime_dependencies({'perf': perf}, ()))
-        files.update({'perf': perf, 'lib/x86_64-linux-gnu/libslang.so.2': lib / 'x86_64-linux-gnu/libslang.so.2'})
+        files['lib/x86_64-linux-gnu/libpython3.12.so.1.0'] = lib / 'x86_64-linux-gnu/libpython3.12.so.1.0'
+        files.update({'perf': perf, 'lib/x86_64-linux-gnu/libslang.so.2': lib / 'x86_64-linux-gnu/libslang.so.2.3.3'})
         guest(out / 'work', out, tree / 'inputs/native.bzImage', files,
               Path(__file__).with_suffix('.sh').read_text(), 'guest', memory_mib=2048, retire_staging=True)
     check(out / 'guest', kernel.sections)
