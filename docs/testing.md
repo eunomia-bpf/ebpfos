@@ -33,10 +33,40 @@ of command arguments, in that precedence order. For example:
 
 ```json
 {
+  "runtime/tests/test_operations_entry_kvm.py": ["--methods-only"],
   "runtime/tests/test_image_source_kvm.py": ["--inputs", "/path/to/prepared", "--target", "seq_putc"],
   "runtime/tests/test_image_canary_kvm.py": ["--inputs", "/path/to/prepared", "--request-inputs", "/path/to/requests", "--request-baseline"]
 }
 ```
+
+With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
+case prepares its own inputs unless supplied explicitly. The
+`test_derived_state_families` case checks inode and socket summaries against
+the guest's BTF and records all nine peer decisions in `families.csv.gz`.
+It runs in guest userspace before publication.
+
+`test_shared_state_contracts` uses the same native build and the existing
+`inputs/workloads/e7/lower.img` ext4 fixture. It creates the shared file
+inside the guest. Before publication it checks lookup and key enumeration
+on each of nine operations maps when empty, populated, deleted and
+repopulated. It then exercises one verified selection rule and twelve
+native methods. It writes the seven check tables under
+`shared-state/run`. The guest kernel must support operations maps.
+
+Both module cases also accept prepared `--inputs`. Supply `--kernel-config`
+with prepared inputs if the matching kernel disables module unloading.
+In that configuration the tests require the unsupported-operation response.
+Otherwise the module must unload successfully.
+
+For `runtime/tests/test_operations_entry_kvm.py`, the `--methods-only`
+case checks lookup, replacement, deletion and reinsertion through the
+operations map API. With the matching `--runtime-tree` and image it builds
+the controller and module from source and writes results under
+`operations-methods/operations`. To reuse prepared inputs, supply `controller`
+and `module/operations_entry_fixture.ko` under `--inputs`. The same
+`--kernel-config` rule applies to those prepared inputs.
+The full transaction case still requires both `bpftool` and `versions.o`
+under `--inputs` and a kernel that supports unloading.
 
 For `runtime/tests/test_cli_kvm.py::test_installed_cli_cgroup`, supply
 `--inputs` with the directory produced by `prepare` in that file. The default
