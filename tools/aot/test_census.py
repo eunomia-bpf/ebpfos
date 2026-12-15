@@ -2445,12 +2445,24 @@ def qualify_stage_make(work):
     budget_python.chmod(0o755)
     ledger = work/'parallel-ledger'
     worker = work/'budget-worker.py'
-    worker.write_text('import fcntl, sys, time\n'
-        'for value in (1, -1):\n'
-        ' with open(sys.argv[1], "a") as stream:\n'
-        '  fcntl.flock(stream, fcntl.LOCK_EX)\n'
-        '  stream.write(str(value)+"\\n")\n'
-        ' if value == 1: time.sleep(0.1)\n')
+    # Wait for the first group of workers to start, independent of the
+    # expected budget. A fixed sleep can end before a slow child starts.
+    worker.write_text("""import fcntl, os, sys, time
+from pathlib import Path
+
+ledger = Path(sys.argv[1])
+slots, = (int(arg[2:]) for arg in os.environ['MAKEFLAGS'].split() if arg.startswith('-j'))
+for value in (1, -1):
+    with ledger.open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        print(value, file=stream)
+    if value == 1:
+        deadline = time.monotonic() + 30
+        while ledger.read_text().splitlines().count('1') < slots:
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f'waiting for {slots} workers in {ledger}')
+            time.sleep(0.01)
+""")
     probe = work/'budget.mk'
     probe.write_text('ifeq ($(_UNIT_MEMORY_LEVEL),$(MAKELEVEL))\n'
         'probe: '+ ' '.join('budget-'+str(n) for n in range(8))+'\n'
@@ -2494,9 +2506,10 @@ def qualify_stage_make(work):
         '-f',probe,'-o',work/'src/index.json','-j24','T='+str(work),'PYTHON='+str(budget_python),'JOBS=1000','probe'],
         check=True,stdout=subprocess.DEVNULL)
     active = peak = 0
-    for value in ledger.read_text().splitlines():
+    events = ledger.read_text().splitlines()
+    for value in events:
         active += int(value);peak = max(peak, active)
-    assert active == 0 and peak == cpus
+    assert len(events) == 32 and active == 0 and peak == cpus
     # Actual subprocesses obey heterogeneous previous costs, rather than a
     # single worst-case cost. New units receive the measured median.
     from concurrent.futures import ThreadPoolExecutor
