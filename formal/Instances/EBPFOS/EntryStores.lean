@@ -230,4 +230,113 @@ theorem shared_execution {v : SafeEntry.View}
   rw [arg, Nat.add_assoc] at run
   exact run
 
+variable {objects : List B3.Buffer} {arg : FieldWriter.Word}
+
+private def matchesArg (c : Context) (e : SafeEntry.Entry) (v : SafeEntry.View)
+    (arg : FieldWriter.Word) (obj : B3.Buffer) : Bool :=
+  decide (obj.base = arg - BitVec.ofNat 64 v.offset ∧ obj.writeType = c.objectType e ∧
+    obj.writable = true ∧ obj.base.toNat % 4 = 0 ∧ v.size ≤ obj.capacity)
+
+private theorem argument_eq {v : SafeEntry.View}
+    (addr : arg.toNat = a.base.toNat + v.offset) :
+    arg = a.base + BitVec.ofNat 64 v.offset := by
+  have small : v.offset < 2^64 := by omega
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt small]
+  omega
+
+/-- Resolve the enclosing base from the argument and resident offset.
+The caller supplies neither a candidate buffer nor its permissions.
+This is a relation to the resident table, not a call-path search. -/
+def lookup (c : Context) (e : SafeEntry.Entry) (objects : List B3.Buffer)
+    (arg : FieldWriter.Word) : Option B3.Buffer := do
+  let v ← c.bounds.resolve e
+  objects.find? (matchesArg c e v arg)
+
+/-- Subtraction uses word arithmetic. A matching live object contains
+the original argument at the prescribed offset without wraparound. -/
+theorem lookup_iff (checked : B3.Resident.checkObjects c.layout objects = true) :
+    lookup c e objects arg = some a ↔
+      a ∈ objects ∧ ∃ v, Binding c e v a ∧ arg.toNat = a.base.toNat + v.offset := by
+  cases view : c.bounds.resolve e with
+  | none =>
+    constructor
+    · simp [lookup, view]
+    · rintro ⟨_, v, bound, _⟩
+      have := bound.view
+      simp [view] at this
+  | some v =>
+    rw [lookup, view]
+    change objects.find? (matchesArg c e v arg) = some a ↔ _
+    have valid := (B3.Resident.checkObjects_iff.mp checked).1
+    constructor
+    · intro found
+      have seen := List.mem_of_find?_eq_some found
+      have matched := List.find?_some found
+      simp only [matchesArg, decide_eq_true_eq] at matched
+      obtain ⟨base, ty, rights, aligned, cap⟩ := matched
+      obtain ⟨nonnull, _, extent, _⟩ := valid a seen
+      refine ⟨seen, v, ⟨view, ty, rights, nonnull, aligned, cap, extent⟩, ?_⟩
+      have addr : arg = a.base + BitVec.ofNat 64 v.offset := by
+        rw [base, BitVec.sub_add_cancel]
+      exact (SafeEntry.recover_base view (by omega) addr).1
+    · rintro ⟨seen, u, bound, addr⟩
+      have eq := Option.some.inj (view.symm.trans bound.view)
+      subst u
+      have base : a.base = arg - BitVec.ofNat 64 v.offset := by
+        rw [argument_eq addr, BitVec.add_sub_cancel]
+      generalize hit : objects.find? (matchesArg c e v arg) = result
+      cases result with
+      | none =>
+        exfalso
+        apply List.find?_eq_none.mp hit a seen
+        simp only [matchesArg, decide_eq_true_eq]
+        exact ⟨base, bound.typed, bound.rights, bound.aligned, bound.capacity⟩
+      | some b =>
+        have member := List.mem_of_find?_eq_some hit
+        have matched := List.find?_some hit
+        simp only [matchesArg, decide_eq_true_eq] at matched
+        have same : b.base = a.base := matched.1.trans base.symm
+        have positive := (valid a seen).2.1
+        have other := (valid b member).2.1
+        exact congrArg some (B3.Resident.overlap_unique checked member seen
+          (by rw [same]; omega) (by rw [same]; omega))
+
+/-- From the actual argument register and a checked table, any issued
+store has one writable owner. Even a partial overlap with any other
+listed object is excluded independently of the stored value. -/
+theorem resident_instruction {s u : FieldWriter.Machine} {event : Option FieldWriter.Event}
+    (ok : publish c entries program policy requests owner off = true)
+    (member : e ∈ entries) (checked : B3.Resident.checkObjects c.layout objects = true)
+    (found : lookup c e objects s.argument = some a)
+    (valid : FieldWriter.Invariant s) (step : FieldWriter.tick program s = some (event, u)) :
+    let start := s.argument.toNat + off
+    a ∈ objects ∧ a.writable = true ∧
+    ((event = none ∧ u.bytes = s.bytes) ∨
+      ∃ id index, a.writeType = some id ∧ start = a.base.toNat + index ∧
+        index + 4 ≤ a.capacity ∧ B3.Resident.Selected c.layout policy id index ∧
+        (owner, ⟨id, index, 4⟩) ∈ requests ∧
+        event = some (start, FieldWriter.data s.value) ∧
+        Bytes.read u.bytes start = FieldWriter.data s.value ∧
+        ∀ b ∈ objects, b ≠ a →
+          (start + 4 ≤ b.base.toNat ∨ b.base.toNat + b.capacity ≤ start) ∧
+          ∀ i, i < b.capacity → u.bytes (b.base.toNat + i) = s.bytes (b.base.toNat + i)) := by
+  obtain ⟨seen, v, live, addr⟩ := (lookup_iff checked).mp found
+  obtain ⟨cert, _, all⟩ := publish_iff.mp ok
+  obtain ⟨_, aligned, accepted⟩ := all e member
+  refine ⟨seen, live.rights, ?_⟩
+  rcases instruction (relocate accepted aligned live) live.view (argument_eq addr)
+    cert valid step with exit | ⟨id, _, ty, _, grant, row, inside, _, issued, read, frame⟩
+  · exact .inl exit
+  have cap := live.capacity
+  rw [addr, Nat.add_assoc]
+  refine .inr ⟨id, v.offset + off, ty, rfl, by omega, grant, row, issued, read, ?_⟩
+  intro b hit different
+  have disjoint : a.base.toNat + (v.offset + off) + 4 ≤ b.base.toNat ∨
+      b.base.toNat + b.capacity ≤ a.base.toNat + (v.offset + off) := by
+    apply Classical.byContradiction
+    intro overlap
+    exact different (B3.Resident.overlap_unique checked hit seen (by omega) (by omega))
+  exact ⟨disjoint, fun i h => frame _ (by omega)⟩
+
 end Replacement.EBPFOS.EntryStores

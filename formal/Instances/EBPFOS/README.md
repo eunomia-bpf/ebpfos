@@ -232,6 +232,18 @@ the selected argument supplied in R1, `shared_execution` derives the
 single store event and final memory through exit. Changing the bindings
 or policy requires rechecking the affected registrations.
 
+Given a live object table accepted by `B3.Resident.checkObjects`,
+`lookup_iff` recovers the binding from R1 and the resident entry.
+Subtracting the member offset in 64-bit arithmetic finds a writable
+object exactly when the original argument is at that offset without
+wraparound and the type, size and alignment agree. The lookup describes
+the proof obligation for a concrete call. It adds no runtime search.
+For every step of the published writer, `resident_instruction` excludes
+even partial overlap with any other listed object and preserves every
+byte there. The table must accurately describe the live allocations
+and their permissions. An address alone cannot establish lifetime
+or distinguish reuse of the same storage.
+
 For straight-line callbacks, `checkPath` checks the context slot selected
 by the first load, any sequence of signed immediate additions to the
 same register, and the source register of the field load. It rejects
