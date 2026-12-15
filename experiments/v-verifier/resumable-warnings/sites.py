@@ -10,6 +10,7 @@ import sys
 from tools.aot.btf import record_sizes
 from tools.aot.elf import ELF, btf_dump
 from tools.aot.x86 import relative_branches
+from tools.eval.specialization.addressing import branch_targets
 
 
 def candidates(image, owners, *, elf=None):
@@ -93,29 +94,68 @@ def resident_sites(image, roots):
             yield root, root_id, kind, owner, owner_id, ordinal
 
 
-def warning_calls(obj):
-    """Read each fixture call and its constant within one function extent."""
+def warning_paths(obj, *, original=False):
+    """Compare local instruction shapes, allowing the backend to reassign registers."""
+    calls = set()
     for i, rel in enumerate(obj.sections):
         if rel.header[1] != 9:  # SHT_REL
             continue
         sec = rel.header[7]
-        code = obj.sections[sec]
-        if not code.header[2] & 4:
+        if not obj.sections[sec].header[2] & 4:
             continue
         for off, info in obj.relocation_entries(i):
             if obj.symbol_name(obj.symbols[info >> 32]) != 'bpf_ebpfos_warn_once':
                 continue
-            if info & 0xffffffff != 10 or off % 8 or code.data[off] != 0x85:
-                raise ValueError('expected a relocated call')
-            (owner, start), = ((name, base) for _, name, section, base, size in obj.functions()
-                               if section == sec and base <= off and off + 8 <= base + size)
-            # These fixtures can move unrelated registers before the call.
-            pos = off - 8
-            while pos >= start and code.data[pos] == 0xbf and code.data[pos + 1] & 15 != 1:
-                pos -= 8
-            if pos < start or code.data[pos:pos + 4] != b'\xb4\x01\0\0':
-                raise ValueError(f'expected a site constant in {owner}')
-            yield owner, int.from_bytes(code.data[pos + 4:pos + 8], 'little')
+            if original or info & 0xffffffff != 10 or off % 8 or (sec, off) in calls:
+                raise ValueError('unexpected warning relocation')
+            calls.add((sec, off))
+
+    for _, owner, sec, start, size in sorted(obj.functions(), key=lambda f: (f[2], f[3])):
+        code = obj.sections[sec].data[start:start + size]
+        insns = list(struct.iter_unpack('<BBhi', code))
+        for pc, (op, regs, off, imm) in enumerate(insns):
+            address = sec, start + pc * 8
+            if original:
+                if (op, regs) != (0x85, 0x50):  # native sequence
+                    continue
+            elif address not in calls:
+                continue
+            else:
+                calls.remove(address)
+                if (op, regs, off, imm) != (0x85, 0x10, 0, -1):
+                    raise ValueError(f'expected a relocated call in {owner}')
+            guard, resume = pc - 1, pc + 1
+            ordinal = None
+            if not original:
+                # The fair body saves a live register across two of its calls.
+                if guard >= 0 and insns[guard][0] == 0xbf:
+                    _, pair, _, _ = insns[guard]
+                    dst, src = pair & 15, pair >> 4
+                    if (dst not in range(6, 10) or src not in range(2, 6) or resume >= len(insns)
+                            or insns[resume] != (0xbf, dst << 4 | src, 0, 0)):
+                        raise ValueError(f'unpaired register copy in {owner}')
+                    guard -= 1
+                    resume += 1
+                if guard < 0 or insns[guard][:3] != (0xb4, 1, 0):
+                    raise ValueError(f'expected a site constant in {owner}')
+                ordinal = insns[guard][3]
+                guard -= 1
+            targets, _, indirect, _ = branch_targets(insns)
+            if guard < 0 or resume >= len(insns) or indirect or targets.intersection(range(guard + 1, resume)):
+                raise ValueError(f'expected a single fallthrough into the warning in {owner}')
+            jump, _, delta, limit = insns[guard]
+            target = guard + 1 + delta
+            if jump not in (0x15, 0x16, 0x26, 0x66, 0xa6) or not resume <= target < len(insns):
+                raise ValueError(f'expected a conditional branch over the warning in {owner}')
+            op, _, offset, value = insns[resume]
+            yield owner, ordinal, (jump, limit, target - resume, op, offset, value)
+    if calls:
+        raise ValueError(f'unmatched warning relocations {calls}')
+
+
+def warning_calls(obj):
+    for owner, ordinal, _ in warning_paths(obj):
+        yield owner, ordinal
 
 
 def checked_calls(obj, requests):
@@ -148,6 +188,11 @@ def report(image, out, stream):
     rows = []
     for label, root in roots.items():
         obj = ELF(out / label / 'lowered.o', machine=247)
+        original = ELF(out / label / 'original.o', machine=247)
+        before = [(owner, path) for owner, _, path in warning_paths(original, original=True)]
+        after = [(owner, path) for owner, _, path in warning_paths(obj)]
+        if before != after:
+            raise ValueError(f'{label} warning paths changed: {before} vs {after}')
         with (out / label / 'requests.tsv').open() as requests:
             rows.extend(compare([r for r in native if r[0] == root], obj,
                                 csv.reader(requests, delimiter='\t')))

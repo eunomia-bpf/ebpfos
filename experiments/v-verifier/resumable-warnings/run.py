@@ -143,12 +143,29 @@ def pairs(include_control):
         yield case, 'lowered'
 
 
+# Both sections come from the running guest. BTF alone does not identify
+# the linked text and relative warning table.
+CAPTURE = """set -e
+/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
+/bin/busybox cat /sys/kernel/notes > /output/kernel.notes
+"""
+
+
+def check_image(raw, native):
+    sections = ELF(native).sections
+    for name, section in [('kernel.btf', '.BTF'), ('kernel.notes', '.notes')]:
+        expected, = (s.data for s in sections if s.name == section)
+        with gzip.open(raw / (name + '.gz'), 'rb') as stream:
+            if not expected or stream.read() != expected:
+                raise ValueError(f'guest {name} differs from the selected native image')
+
+
 def compare(tree, out):
     native = tree / 'inputs/native.vmlinux'
     with (out / 'resident.csv').open('w') as stream:
         report(native, out, stream)
     files = component_files(out)
-    launch = ['set -e', '/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf',
+    launch = [CAPTURE,
               'export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1',
               '/bin/busybox mount -t bpf bpf /sys/fs/bpf',
               """ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }"""]
@@ -165,10 +182,7 @@ def compare(tree, out):
                    f'ebpfos list > {prefix}.list']
     guest(out / 'work', out, tree / 'inputs/native.bzImage', files, '\n'.join(launch), 'paired',
           memory_mib=1024, retire_staging=True)
-    btf, = (s.data for s in ELF(native).sections if s.name == '.BTF')
-    with gzip.open(out / 'paired/kernel.btf.gz', 'rb') as stream:
-        if not btf or btf != stream.read():
-            raise ValueError('guest BTF differs from the selected native image')
+    check_image(out / 'paired', native)
 
 
 def measurements(out, *, include_control=True):
@@ -242,8 +256,7 @@ def check_fields(raw, fields, native):
 
     log = read('fields.log')
     assert read('launch.rc') == '0', log[-1500:]
-    assert gzip.open(raw / 'kernel.btf.gz', 'rb').read() == next(
-        s.data for s in ELF(native).sections if s.name == '.BTF')
+    check_image(raw, native)
     assert [arg for arg in read('cmdline').split() if arg.startswith('ebpfos_safe_writes=')] == [
         'ebpfos_safe_writes=tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt']
     bindings = list(csv.reader(read('fields.csv').splitlines()))
@@ -278,12 +291,12 @@ def recovery(tree, out):
     # Inlining preserves the request order, with a single containing callback.
     calls = checked_calls(elf, ((n, 'grow_window', line, op) for n, _, line, op in requests))
     assert len(set(calls)) == len(calls) == 4
-    launch = """set -e
-/bin/busybox ip link set lo up
+    launch = CAPTURE + """/bin/busybox ip link set lo up
 /run recovery > /output/safe.csv 2> /output/safe.log
 """
     guest(out / 'work', out, tree / 'inputs/native.bzImage',
           {'reno.o': obj, 'run': out / 'tcp-recovery'}, launch, 'recovery', retire_staging=True)
+    check_image(out / 'recovery', tree / 'inputs/native.vmlinux')
     check_recovery(out / 'recovery')
 
     # After inlining the pointer comes from the callback context. Keep the
@@ -301,8 +314,7 @@ def recovery(tree, out):
             writer.writerow(['grow_window', *field])
     guest(out / 'work', out, tree / 'inputs/native.bzImage',
           {'reno.o': obj, 'run': out / 'tcp-recovery', 'fields.tsv': table},
-          'set -e\n/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf\n'
-          '/run fields > /output/fields.csv 2> /output/fields.log\n',
+          CAPTURE + '/run fields > /output/fields.csv 2> /output/fields.log\n',
           'fields', kernel_args='ebpfos_safe_writes=tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt',
           retire_staging=True)
     check_fields(out / 'fields', fields, native)
