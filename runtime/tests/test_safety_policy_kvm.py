@@ -52,7 +52,7 @@ REGRESSIONS = {
     'node_color': (22, '1', '1'),
     'parent_color': (23, '0', '1'),
     'parent_color_tagged': (24, '0', '1'),
-    'native_record': (2, '0', '1'),
+    'native_record': (2, '1', '1'),
 }
 
 
