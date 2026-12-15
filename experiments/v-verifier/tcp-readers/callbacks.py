@@ -77,11 +77,9 @@ def test_tcp_callbacks(request, tmp_path):
                 f'slot={slot}', f'body={name}', f'result={result}']
         if slot in SECOND:
             args.append(f'second={SECOND[slot]}')
-        if variant != 'reader':
-            args.append(f"undo={providers['tcp_reno_undo_cwnd'][0]}")
         if variant == 'reno':
-            growth = ('tcp_reno_cong_avoid', 'tcp_slow_start', 'tcp_cong_avoid_ai')
-            args.append('growth=' + ' '.join(providers[fn][0] for fn in growth))
+            bodies = ('tcp_reno_undo_cwnd', 'tcp_reno_cong_avoid', 'tcp_slow_start', 'tcp_cong_avoid_ai')
+            args.append('reno=' + ' '.join(providers[fn][0] for fn in bodies))
         subprocess.run(args, check=True)
         obj = out / f'tcp-{variant}.o'
         with obj.open('rb') as stream:
@@ -89,6 +87,12 @@ def test_tcp_callbacks(request, tmp_path):
             code = elf.get_section_by_name('struct_ops').data()
             payload = elf.get_section_by_name('.bpf.native')
             native_size = payload.data_size if payload else 0
+            if variant == 'reno':
+                symbols = elf.get_section_by_name('.symtab')
+                hold, = symbols.get_symbol_by_name('hold_window')
+                assert hold['st_size'] == 8
+                start = hold['st_value']
+                assert code[start:start + 8] == struct.pack('<BBhi', 0x95, 0, 0, 0)
         insns = list(struct.iter_unpack('<BBhi', code))
         # Both two-argument methods can return before reading the socket.
         op, regs, off, imm = insns[0]
@@ -106,16 +110,13 @@ def test_tcp_callbacks(request, tmp_path):
             assert not calls and not native_size, name
         return obj, code
 
-    with ThreadPoolExecutor(max_workers=len(CASES) + 2) as pool:
-        live = pool.submit(build, 'tcp_reno_ssthresh', 'recovery')
+    with ThreadPoolExecutor(max_workers=len(CASES) + 1) as pool:
         full = pool.submit(build, 'tcp_reno_ssthresh', 'reno')
         singles = dict(zip(CASES, pool.map(build, CASES), strict=True))
-        recovery, code = live.result()
         reno, full_code = full.result()
-    # Only the growth slot differs between the two tables.
+    # Both tables share the original readers within the same object.
     readers = singles['tcp_reno_ssthresh'][1] + singles['tcp_reno_undo_cwnd'][1]
     assert full_code.startswith(readers)
-    assert code == readers + struct.pack('<BBhi', 0x95, 0, 0, 0)
     objects = {f'{name}.o': obj for name, (obj, _) in singles.items()}
     cases = {}
     for name, case in CASES.items():
@@ -140,11 +141,9 @@ def test_tcp_callbacks(request, tmp_path):
                 if policy == 'livepatch':
                     assert '=untrusted_ptr_or_null_net(' in log
 
-    files = {'recovery.o': recovery, 'reno.o': reno,
-             'run': reno.with_name('tcp-recovery')}
+    files = {'reno.o': reno, 'run': reno.with_name('tcp-recovery')}
     launch = """set -e
 /bin/busybox ip link set lo up
-/run reject 2> /output/reject.log
 /run recovery > /output/safe.csv 2> /output/safe.log
 /run livepatch > /output/livepatch.csv 2> /output/livepatch.log
 """
@@ -154,13 +153,26 @@ def test_tcp_callbacks(request, tmp_path):
     if gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() != b'0':
         pytest.fail('\n'.join(gzip.decompress(log.read_bytes()).decode()[-1000:]
                               for log in raw.glob('*.log.gz')))
+    rejection = gzip.decompress((raw / 'safe.log.gz').read_bytes())
+    assert b"prog 'grow_window': failed to load" in rejection, rejection
     for policy in ('safe', 'livepatch'):
         with gzip.open(raw / f'{policy}.csv.gz', 'rt') as stream:
             stats = list(csv.DictReader(stream))
-        for name in ('read_socket', 'undo_window'):
-            counts = [(row['phase'], int(row['runs'])) for row in stats if row['name'] == name]
-            assert counts == [('attached', 0), ('native', 0), ('clean', 0),
-                              ('recovery', 1), ('recovery', 2), ('recovery', 3),
-                              ('detached', 3)], (policy, name, counts)
-        growth = {row['phase']: int(row['runs']) for row in stats if row['name'] == 'grow_window'}
+        method = 'hold_window' if policy == 'safe' else 'grow_window'
+        assert {row['name'] for row in stats} == {'read_socket', 'undo_window', method}
+        for name in ('read_socket', 'undo_window', method):
+            rows = [row for row in stats if row['name'] == name]
+            assert len({row['id'] for row in rows}) == 1, rows
+            if policy == 'safe':
+                before, after = rows[3:5]
+                assert before['phase'] == 'loss' and {**before, 'phase': 'refused'} == after, rows
+            if name == method:
+                continue
+            expected = [('attached', 0), ('native', 0), ('clean', 0)]
+            if policy == 'safe':
+                runs = 1 if name == 'read_socket' else 0
+                expected += [('loss', runs), ('refused', runs)]
+            expected += [('recovery', 1), ('recovery', 2), ('recovery', 3), ('detached', 3)]
+            assert [(row['phase'], int(row['runs'])) for row in rows] == expected, rows
+        growth = {row['phase']: int(row['runs']) for row in stats if row['name'] == method}
         assert growth['native'] == 0 < growth['clean'], policy

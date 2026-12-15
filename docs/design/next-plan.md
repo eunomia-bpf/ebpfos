@@ -32,12 +32,22 @@ with the kernel verifier serving as the sole safety trust anchor:
    mark from resolved edges even when all local tags are absent. Its
    [premises](../../formal/Instances/EBPFOS/README.md#static-premises-and-their-checks)
    include complete target resolution and correct resident blocking facts.
+   The closure also covers explicit sleep and mutex acquisition. With
+   balanced frames, a typed start and sound native effects, a blocking
+   operation requires zero spin-lock and RCU depths in the current state
+   and at each suspended return point. Interrupts may be off on return.
    The [guest cases](../../runtime/tests/test_b1_closure.py) exercise the
    kernel separately, including sibling calls inside an RCU read section.
 3. **Bidirectional modular contract verification (`nonnull`, `readonly`, `buf+len`).**
    Treat compiler-inferred argument and buffer-length contracts as untrusted
    hints: verify preconditions at every call site (direct calls and typed
    indirect operations tables) before allowing callees to rely on them.
+   The [return proof](../../formal/Instances/EBPFOS/SafeResults.lean)
+   bounds a forwarded read by the extent promised at each call. A stack
+   result must still point into a live outer frame at the declared signed
+   offset. A nullable typed result needs a null check before use. Each
+   physical return register supplies its own read-only bound. Decoding
+   and complete coverage of return sources remain assumptions.
 4. **Policy-owned B3 write allowlists.**
    Move shared-object field write allowlists from component-emitted decl tags
    to kernel/operator policy definitions (or statically verified private
@@ -57,7 +67,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    explicit ops-table / subsystem entry contracts rather than unconstrained
    compiler annotations.
    The [B2 proof](../../formal/Instances/EBPFOS/SafeFrames.lean) covers
-   non-transferring frames. The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
+   non-transferring frames. For each lock, reader or reference held on
+   local entry, `inherited_history` excludes both acquisition and release
+   of that token throughout every finite prefix, including nested calls.
+   This assumes consistent token identities across aliases.
+   The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.
 6. **Real-bug negative corpus and KVM regression matrix.**
@@ -78,6 +92,12 @@ path calls into a `trusted` callee (see issue #2).
    Track cross-tier call edges at component load/publication time and reject
    (or explicitly gate behind audited base-kernel primitives) escapes from a
    `safe` verified component into `trusted` code.
+   The [publication proof](../../formal/Instances/EBPFOS/SafeCalls.lean)
+   shows that rechecking changed requests against a clean snapshot gives
+   the same failing sites in the same order as a full scan. Each required
+   entry slot must keep a verified binding even if all its callers change
+   tier. The guarantee covers new executions in a fixed snapshot.
+   Migration of active stacks remains open.
 2. **Drive core hot-path subsystems to full-path `verified` execution.**
    Focus generic, upstreamable compiler and verifier failure-class fixes
    (never function-by-function workarounds) on high-value hot paths -- VFS /
