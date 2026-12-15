@@ -40,6 +40,7 @@ int main(int argc, char **argv){
     /* Match the sole local call to its separate runtime address. */
     if(info.nr_jited_ksyms!=2 || info.nr_jited_func_lens!=2 || !addr[1] ||
        lengths[0]!=336 || lengths[1]!=187 || code[146]!=0xe8 ||
+       memcmp(code+151,"\xbf\xff\xff\xff\xff",5) ||
        memcmp(code+lengths[0]+29,"\x81\xff\x00\x00\x01\x00",6))return 5;
     memcpy(&delta,code+147,sizeof(delta));
     if(addr[0]+151+delta!=addr[1])return 6;

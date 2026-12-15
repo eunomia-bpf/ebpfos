@@ -44,7 +44,7 @@ for phase in before live after; do
  ebpfos list > "/output/$phase.list"
  $b grep -E '(cubictcp_init|cubictcp_state|tcp_init_congestion_control|tcp_set_ca_state|tcp_enter_loss|retransmits_tim|tcp_rate_skb_sent)' /proc/kallsyms > "/output/$phase.syms"
  cases="aiiipp"
- if [ "$phase" = live ]; then cases="aiiipp1 biiipp1 aooopp aooipp aiiopp aiiipp2 biiipp2 aiiiss aiiipp3 biiipp3"; fi
+ if [ "$phase" = live ]; then cases="aiiipp1 biiipp1 aooopp aooipp aiiopp aiiipp2 biiipp2 aiiiss aiiipp3 biiipp3 ciiipp1 cooopp cooipp ciiopp ciiiss ciiipp2 ciiipp3"; fi
  for task in $cases; do
   rn=$($b awk '$3=="retransmits_timed_out" {print $1}' "/output/$phase.syms")
   cn=$($b awk '$3=="tcp_rate_skb_sent" {print $1}' "/output/$phase.syms")
@@ -54,24 +54,26 @@ for phase in before live after; do
   set -- -e "mem:0x$rn:x" -e "mem:0x$cn:x"
   rj= cj=
   if [ "$phase" = live ];then
-   rj=$($b awk '$2 ~ /^retransmits_tim/ {print $3}' /output/timer.info)
-   cj=$($b awk '$2=="tcp_rate_skb_se" {print $3}' /output/writer.info)
-   test -n "$rj" && test -n "$cj"
+   timer=$($b awk '$2=="retransmits_tim" {print $3}' /output/timer.info)
    scalar=$($b awk '$2=="retransmits_tim" {print $8}' /output/timer.info)
-   test -n "$scalar"
-   timer=$rj
-   rj=$scalar
-   rj=$($b printf '%x' "$((0x$rj + 29))")
-   cj=$($b printf '%x' "$((0x$cj + 343))")
-   cn=$($b awk '$2=="cubictcp_init" {print $3}' /output/live.info)
-   test -n "$cn"
-   cn=$($b printf '%x' "$((0x$cn + 12))")
+   test -n "$timer" && test -n "$scalar"
+   rj=$($b printf '%x' "$((0x$scalar + 29))")
    case "$task" in
-    b*) cn=$($b printf '%x' "$((0x$timer + 35))") ;;
+    c*) # Keep the native body probe alongside call, local body and return.
+     cn=$($b printf '%x' "$((0x$timer + 146))")
+     cj=$($b printf '%x' "$((0x$timer + 151))") ;;
+    *)
+     cj=$($b awk '$2=="tcp_rate_skb_se" {print $3}' /output/writer.info)
+     cn=$($b awk '$2=="cubictcp_init" {print $3}' /output/live.info)
+     rn=$($b awk '$2=="cubictcp_state" {print $3}' /output/live.info)
+     test -n "$cj" && test -n "$cn" && test -n "$rn"
+     cj=$($b printf '%x' "$((0x$cj + 343))")
+     cn=$($b printf '%x' "$((0x$cn + 12))")
+     rn=$($b printf '%x' "$((0x$rn + 119))")
+     case "$task" in
+      b*) cn=$($b printf '%x' "$((0x$timer + 35))") ;;
+     esac ;;
    esac
-   rn=$($b awk '$2=="cubictcp_state" {print $3}' /output/live.info)
-   test -n "$rn"
-   rn=$($b printf '%x' "$((0x$rn + 119))")
    set -- -e "mem:0x$rn:x" -e "mem:0x$cn:x" -e "mem:0x$rj:x"  -e "mem:0x$cj:x"
   fi
   echo "$rn $cn $rj $cj" > "/output/$phase-$task.sites"
