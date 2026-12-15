@@ -144,55 +144,82 @@ def test_boolean_results(request,tmp_path, *, candidate=None, baseline=None):
 
 
 @pytest.mark.guest
-def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline=None):
-    """Exercise nullable results and the verifier's remaining memory refusals."""
-    output=request.config.getoption('--guest-results')/'nullable-argument-results'
-    output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
-    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(library.parent),'-I'+str(ROOT/'kernel/tools/lib'),
-              '-I/usr/include/x86_64-linux-gnu']
+def test_nullable_argument_results(request, tmp_path, *, generator=None, baseline=None):
+    """Verify actual returns when argument identity, offset or nullability is disputed."""
+    image, output, run = profile_inputs(request, 'nullable-argument-results')
+    driver, includes = build_driver(tmp_path, run)
     if generator is None:
-        generator=toolchain.path('test-whole_kernel-bpf_codegen')
-    loader=tmp_path/'loader'
-    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
-    # NORULE removed the origin/annotation refusals exercised by cases 30-32.
-    # Keep the memory controls that the pinned verifier still rejects.
-    files={'loader':loader};positive={28:7,29:8};negative=range(33,37)
-    for case in [*positive,*negative]:
-        before=tmp_path/f'before-{case}.bc';bc=tmp_path/f'nullable-{case}.bc'
-        obj=tmp_path/f'nullable-{case}.o'
-        run_logged(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_result.bpf.c', '-o', before], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_logged(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_logged([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
-        assert any(t['kind']==17 and t['name'].startswith('ret:arg_or_null:')
-                   for t in btf_types(obj).values()),case
-    arms=([('baseline',Path(baseline),False)]if baseline else[])
-    arms.append(('candidate',request.config.getoption('--kernel-image'),True))
-    for label,image,accepted in arms:
-        launch='/loader '+('--execute 'if accepted else'')+' '.join(f'/nullable-{c}.o'for c in positive)+' > /output/positive.csv 2> /output/positive.log\n'
-        launch+='mkdir /output/positive-verifiers; mv /output/control-*.verifier /output/positive-verifiers/\n'
-        launch+='/loader '+' '.join(f'/nullable-{c}.o'for c in negative)+' > /output/negative.csv 2> /output/negative.log\n'
-        guest(tmp_path/label,output,image.resolve(),files,launch,label,
-              memory_mib=2048,timeout_seconds=240,retire_staging=True)
-        def rows(name):
-            return list(csv.DictReader(io.StringIO(gzip.decompress(
-                (output/label/(name+'.csv.gz')).read_bytes()).decode())))
-        positives=rows('positive');negatives=rows('negative')
-        assert len(positives)==2 and len(negatives)==len(negative),(positives,negatives)
-        assert all((r['loaded']=='1')==accepted for r in positives),positives
-        assert all(r['loaded']=='0'for r in negatives),negatives
-        if accepted:
-            assert [r['return_value']for r in positives]==list(map(str,positive.values())),positives
-            assert all(r['run_error']=='0'for r in positives),positives
-            expected={0:'invalid mem access',1:'write into map forbidden',
-                      2:'invalid access',3:'invalid mem access'}
-            for i,message in expected.items():
-                log=gzip.decompress((output/label/f'control-{i}.verifier.gz').read_bytes()).decode()
-                assert message in log,(i,log[-3000:])
+        generator = toolchain.path('test-whole_kernel-bpf_codegen')
+    files = {'driver': driver}
+    cases = {f'nullable-{i}': i for i in range(28, 38)}
+    for name, case in cases.items():
+        before = tmp_path/f'before-{case}.bc'
+        bc = tmp_path/f'{name}.bc'
+        obj = tmp_path/f'{name}.o'
+        run(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes',
+             '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c',
+             ROOT/'runtime/measure/readonly_result.bpf.c', '-o', before])
+        run(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc])
+        run([generator, bc, '-o', obj])
+        _check_result_tags(obj, 'nullable', case)
+        files[obj.name] = obj
+
+    if baseline:
+        # Keep the original default-loader comparison on the older image.
+        loader = tmp_path/'loader'
+        run(['cc', '-O2', '-static', *includes, ROOT/'runtime/measure/owned_scalar_load.c',
+             libbpf(), '-lelf', '-lz', '-lzstd', '-o', loader])
+        objects = [f'nullable-{i}.o' for i in (28, 29, 33, 34, 35, 36)]
+        args = ' '.join('/' + obj for obj in objects)
+        guest(tmp_path/'baseline', output, Path(baseline).resolve(),
+              {'loader': loader, **{obj: files[obj] for obj in objects}},
+              f'/loader {args} > /output/results.csv 2> /output/loader.log\n',
+              'baseline', memory_mib=2048, timeout_seconds=240, retire_staging=True)
+        with gzip.open(output/'baseline/results.csv.gz', 'rt') as stream:
+            rows = list(csv.DictReader(stream))
+        assert [row['case'] for row in rows] == ['/' + obj for obj in objects]
+        assert all(row['loaded'] == '0' for row in rows), rows
+
+    for mode in ('plain', 'component'):
+        profiles = load_objects(tmp_path, image, output, files, cases, mode,
+                                component=mode == 'component')
+        for policy, records in profiles.items():
+            for name, (row, log) in records.items():
+                case = cases[name]
+                detail = mode, policy, name, row, log[-1600:]
+                reason = {
+                    34: 'write into map forbidden, value_size=12 off=0 size=4',
+                    35: 'invalid access to map value, value_size=8 off=8 size=4',
+                }.get(case)
+                if policy == 'safe':
+                    assert "('nullable_result') in caller context: argument result" in log, detail
+                    assert "('nullable_result') is global and assumed valid" not in log, detail
+                    if case == 37:
+                        reason = "invalid mem access 'scalar'"
+                    if case in (30, 31, 36):
+                        returned = log.partition('returning from callee:')[2]
+                        assert any(line.startswith('from ') and ': R0=map_value(' in line and
+                                   'vs=8,imm=4)' in line.split(' R0=')[1].split()[0]
+                                   for line in returned.splitlines()), detail
+                elif case in (33, 37) or (case == 36 and mode == 'plain'):
+                    reason = "invalid mem access 'map_value_or_null'"
+                if reason is None:
+                    assert (row['loaded'], row['error']) == ('1', '0'), detail
+                else:
+                    assert row['loaded'] == '0' and int(row['error']) == -errno.EACCES, detail
+                    assert any(line.endswith(reason) for line in log.splitlines()), detail
+
+    check_readonly_execution(tmp_path, output, image, files,
+                             {'nullable-28': 7, 'nullable-29': 8})
 
 
 def _check_result_tags(obj, group, case):
     """Check the function and span of every emitted byte result before loading."""
-    if group == 'readonly_result':
+    if group == 'nullable':
+        expected = [('nullable_result', f'ret:arg_or_null:1:{4 if case == 36 else 0}')]
+        if case == 32:
+            expected.append(('nullable_result', 'ret:arg:1:0'))
+    elif group == 'readonly_result':
         sizes = {3: (64,), 7: (0,), 8: (4, 8), 9: (), 10: ()}.get(case, (4,))
         expected = [('get_bytes', f'ret:ro_mem:{size}') for size in sizes]
     elif group == 'readonly_native':
