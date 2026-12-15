@@ -513,3 +513,82 @@ def test_safety_policy_profiles(request, tmp_path):
     (output/'rejection-messages.json').write_text(
         json.dumps({name: safe_verdicts[name][-2000:] for name in names}, indent=2)+'\n')
     print(json.dumps(dict(policy_profiles=2, cases=len(CASES), rejections=len(checks))))
+
+
+@pytest.mark.guest
+def test_component_field_requests(request, tmp_path):
+    """A request follows its writing subprogram into both final entry programs."""
+    out = request.config.getoption('--guest-results') / 'component-field-requests'
+    out.mkdir(parents=True, exist_ok=True)
+    files = component_files(tmp_path)
+    obj = tmp_path / 'version.o'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-DFIELD',
+                    '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+                    '-I'+str(toolchain_path()), '-I/usr/include/x86_64-linux-gnu', '-c',
+                    ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
+    entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
+    manifest = tmp_path / 'component.json'
+    manifest.write_text(json.dumps(dict(id='writers', members=entries+['nested'], entry_points=entries)))
+    files.update({'writers/component.json': manifest, 'writers/version.o': obj})
+    # Resolve the test field in the running image, just as the compiler's
+    # write table uses the selected image's BTF. Both entries call nested.
+    launch = r"""set -eu
+export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
+b=/bin/busybox
+$b mount -t bpf bpf /sys/fs/bpf
+/usr/bin/python3.12 - <<'END'
+import ctypes as c
+import struct
+lib = c.CDLL('/libcomponent.so')
+def api(name, result, *args):
+    fn = getattr(lib, name)
+    fn.argtypes, fn.restype = args, result
+    return fn
+p, u, t = c.c_void_p, c.c_uint, c.c_char_p
+btf = api('btf__load_vmlinux_btf', p)()
+assert btf
+tid = api('btf__find_by_name_kind', c.c_int, p, t, u)(btf, b'task_struct', 4)
+assert tid > 0
+base = api('btf__type_by_id', p, p, u)(btf, tid)
+name = api('btf__name_by_offset', t, p, u)
+count = struct.unpack('III', c.string_at(base, 12))[1] & 65535
+members = struct.iter_unpack('III', c.string_at(base+12, count*12))
+bits, = (off for key, _, off in members if name(btf, key) == b'pid')
+assert bits < 1 << 24 and bits % 8 == 0
+for writer in ('nested', '__x64_sys_getpgid'):
+    with open('/output/'+writer+'.tsv', 'w') as f:
+        print('function\tbtf_id\toffset\tsize', file=f)
+        print(writer, tid, bits//8, 4, sep='\t', file=f)
+END
+ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
+for writer in __x64_sys_getpgid nested; do
+    prefix=/output/$writer
+    rc=0
+    ebpfos publish /writers --library /libcomponent.so --safe --scope pid --pid $$ \
+        --field-requests "$prefix.tsv" > "$prefix.out" 2> "$prefix.err" || rc=$?
+    echo "$rc" > "$prefix.rc"
+    if [ "$rc" = 0 ]; then ebpfos rollback > "$prefix.rollback"; fi
+    $b mv /writers/verifier "$prefix.logs"
+    ebpfos list > "$prefix.list"
+done
+"""
+    for phase, grant in [('default', ''), ('allowed', 'ebpfos_safe_writes=task_struct.pid')]:
+        guest(tmp_path / phase, out, request.config.getoption('--kernel-image').resolve(),
+              files, launch, phase, kernel_args=grant, retire_staging=True)
+        def read(path):
+            with gzip.open(out / phase / (path + '.gz'), 'rt') as f:
+                return f.read()
+        assert int(read('launch.rc')) == 0
+        for writer in (entries[0], 'nested'):
+            assert json.loads(read(writer+'.list')) == []
+            if grant and writer == 'nested':
+                assert int(read(writer+'.rc')) == 0, read(writer+'.err')
+                result = json.loads(read(writer+'.out'))
+                assert result['policy'] == 'safe'
+                assert result['entry_tiers'] == dict.fromkeys(entries, 'verified')
+                assert json.loads(read(writer+'.rollback'))['rolled_back'] == result['id']
+            else:
+                assert int(read(writer+'.rc')) == 1
+                logs = (out / phase / (writer+'.logs')).glob('*/*.gz')
+                assert any('write to non-allowlisted shared field' in gzip.open(f, 'rt').read()
+                           for f in logs), read(writer+'.err')
