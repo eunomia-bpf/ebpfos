@@ -521,6 +521,16 @@ and argument spans may vary while the layout and policy stay fixed.
 and recovers the original word. Every memory change must come from such
 a writer. Unrestricted environment writes are outside this guarantee.
 
+To attribute stores to individual functions, `Resident.Issued` fixes the
+request list and the writer body for each function across the trace.
+It records the final callee after any forwarding calls. If two callees
+store the same value at the same address, each needs its own request.
+For every store overlapping the observed object, `issued_trace` recovers
+that request, the resident grant and the exact body at the field offset.
+Erasing the callee identities recovers the same memory execution and
+the same sequence of stores. This assumes accurate call paths, argument
+facts and body bindings for the snapshot.
+
 For an aligned word inside the object, `Resident.writesAt` keeps the
 values stored at its address in execution order. Alignment rules out
 partial overlaps. If two writes to the word surround a write to its

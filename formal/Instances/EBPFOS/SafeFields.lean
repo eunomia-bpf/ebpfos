@@ -631,6 +631,69 @@ inductive WriteStep (layout : Nat → Option Record) (policy : List (String × S
       FieldWriter.tick program s = some (event, u) →
       WriteStep layout policy root s.bytes event u.bytes
 
+/-- Keep the final callee on each store event. All calls use the same
+request list and binding of subprograms to certified writer bodies.
+The span comes from a concrete call followed by zero or more relays. -/
+inductive Issued (p : Program) (demand : Nat → Option Demand) (args : Nat → Option Argument)
+    (layout : Nat → Option Record) (policy : List (String × String)) (root : Buffer)
+    (requests : List (Nat × Field)) (bodies : Nat → Option FieldWriter.Program) :
+    Bytes.Memory → Option (Nat × FieldWriter.Event) → Bytes.Memory → Prop where
+  | instruction {pc n first resume owner a lo hi count d offset program s u event} :
+      p.nodes[pc]? = some n → n.action = .call first resume → Relays p args first owner →
+      args pc = some (.span ⟨a, lo, hi⟩) → lo ≤ count → count ≤ hi →
+      demand owner = some d → bodies owner = some program →
+      Compatible root a → offset + 4 ≤ d.minimum → (a.base.toNat + offset) % 4 = 0 →
+      allows layout policy requests owner a d offset = true →
+      FieldWriter.Certificate program offset → FieldWriter.Invariant s → s.argument = a.base →
+      FieldWriter.tick program s = some (event, u) →
+      Issued p demand args layout policy root requests bodies s.bytes
+        (event.map (fun e => (owner, e))) u.bytes
+
+variable {bodies : Nat → Option FieldWriter.Program}
+
+/-- Erasing the callee preserves the entire memory execution. Every
+store overlapping the observed object has an exact request by that
+callee, even if several callees store the same value at the same address. -/
+theorem issued_trace (sites : checkCalls p demand args = true) {before after trace}
+    (run : Replacement.Execution (Issued p demand args layout policy root requests bodies)
+      before trace after) :
+    Replacement.Execution (WriteStep layout policy root) before (trace.map Prod.snd) after ∧
+    ∀ owner addr value, (owner, addr, value) ∈ trace →
+      root.base.toNat < addr + 4 → addr < root.base.toNat + root.capacity →
+      ∃ id off, root.writeType = some id ∧ addr = root.base.toNat + off ∧
+        Selected layout policy id off ∧ (owner, ⟨id, off, 4⟩) ∈ requests ∧
+        bodies owner = some (FieldWriter.code off) := by
+  induction run with
+  | nil => exact ⟨.nil _, by simp⟩
+  | @cons before mid after event tail step _ ih =>
+    cases step with
+    | @instruction pc n first resume owner a lo hi count d offset program s u event
+        found call path arg low high contract body alias inside aligned ok cert valid base actual =>
+      have meets := actual_meets sites found call path contract arg low high
+      have erased := Replacement.Execution.cons
+        (WriteStep.instruction alias meets inside aligned ok cert valid base actual) ih.1
+      constructor
+      · cases event <;> simpa using erased
+      intro who addr value member start stop
+      rcases List.mem_append.mp member with hit | later
+      · obtain ⟨_, extent, minimum, capacity, _⟩ := meets
+        have bound : s.argument.toNat + count ≤ 2^64 := by rw [base]; omega
+        rcases FieldWriter.instruction_effect cert valid count bound (by omega) actual with
+          ⟨rfl, _⟩ | ⟨rfl, _⟩
+        · simp at hit
+        rw [base] at hit
+        change (who, addr, value) ∈ [(owner, a.base.toNat + offset, FieldWriter.data s.value)] at hit
+        simp only [List.mem_singleton, Prod.mk.injEq] at hit
+        obtain ⟨rfl, rfl, rfl⟩ := hit
+        rcases alias with left | right | ⟨same, ty⟩
+        · omega
+        · omega
+        obtain ⟨_, id, typed, selected, request⟩ := allows_iff.mp ok
+        exact ⟨id, offset, ty.symm.trans typed, by rw [same], selected, request,
+          body.trans (congrArg some cert.1)⟩
+      · exact ih.2 who addr value later start stop
+
+
 private theorem written_byte (mem : Bytes.Memory) (addr i : Nat) (v : Bytes.Word)
     (small : i < 4) : Bytes.write mem addr v (addr + i) = Bytes.byte v i := by
   have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
