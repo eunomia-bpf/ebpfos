@@ -7,6 +7,7 @@
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <sched.h>
 
@@ -62,6 +63,29 @@ static int prepare_write_rows(struct bpf_object *obj, struct bpf_program *progra
    .size = leaf->size, .func_info_idx = owner};
  }
  return used ? bpf_program__set_ebpfos_field_accesses(program, rows, used) : 0;
+}
+
+static int check_loaded_profile(struct bpf_object *obj, int safe, int trusted)
+{
+ __u32 policy = safe ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH;
+ __u32 tier = trusted ? BPF_PROG_TIER_TRUSTED : BPF_PROG_TIER_VERIFIED;
+ struct bpf_program *prog;
+ int checked = 0;
+
+ bpf_object__for_each_program(prog, obj) {
+  struct bpf_prog_info info = {};
+  __u32 size = sizeof(info);
+  if (!bpf_program__autoload(prog)) continue;
+  int err = bpf_prog_get_info_by_fd(bpf_program__fd(prog), &info, &size);
+  if (err || size < offsetof(struct bpf_prog_info, safety_policy) + sizeof(info.safety_policy) ||
+      !info.id || info.safety_policy != policy || info.tier != tier) {
+   fprintf(stderr, "%s: info error=%d size=%u id=%u policy=%u tier=%u, expected policy=%u tier=%u\n",
+           bpf_program__name(prog), err, size, info.id, info.safety_policy, info.tier, policy, tier);
+   return -1;
+  }
+  checked++;
+ }
+ return checked ? 0 : -1;
 }
 
 int main(int argc, char **argv)
@@ -136,6 +160,8 @@ int main(int argc, char **argv)
   }
   if (!rc)
    rc = bpf_object__load(obj);
+  /* A readback failure must never count as a verifier rejection. */
+  if (!rc && check_loaded_profile(obj, safe, trusted)) return 9;
   if (!rc && execute) {
    struct bpf_map *map;
    /* The preparation loops leave their iterator at the end. */
