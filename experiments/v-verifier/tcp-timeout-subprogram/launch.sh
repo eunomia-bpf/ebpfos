@@ -22,7 +22,7 @@ echo 1 > /trace/events/timer/timer_expire_exit/enable
 echo "stacktrace if function == 0x$write_timer" > /trace/events/timer/timer_start/trigger
 echo stacktrace > /trace/events/tcp/tcp_retransmit_skb/trigger
 echo 1 > /trace/tracing_on
-ebpfos() { /usr/bin/python3.12 /ebpfos "$@"; }
+ebpfos() { /usr/bin/python3.12 -c "from runtime.cli import main; raise SystemExit(main())" "$@"; }
 /work > /output/worker.log 2>/output/worker.err &
 target=$!
 echo "$target" >/output/target
