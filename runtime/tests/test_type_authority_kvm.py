@@ -171,7 +171,7 @@ def test_cubic_array_writes(request, tmp_path):
     assert not any(op == 0x85 for op, *_ in insns)
     assert sum(op in (0x62, 0x63) for op, *_ in insns) == 3
 
-    # Reuse the TCP loopback exercise and its per-program policy readback.
+    # Reuse the TCP fixture’s policy and runtime counter readback.
     build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
           '-o', 'fields.o')
     build('clang++-18', '-std=c++17', '-O2', '-static', *includes, '-I'+str(ROOT),
@@ -181,6 +181,7 @@ def test_cubic_array_writes(request, tmp_path):
 #include "runtime/measure/type_authority_load.cpp"
 #undef main
 #include <cassert>
+#include <linux/filter.h>
 
 int main(int argc, char **argv)
 {
@@ -221,14 +222,49 @@ int main(int argc, char **argv)
         return -error;
     }
     bpf_object__for_each_program(p, object) profile(p);
-    exercise(bpf_object__find_program_by_name(object, "tx_start"));
+    auto *tx = bpf_object__find_program_by_name(object, "tx_start");
+    auto *loss = bpf_object__find_program_by_name(object, "threshold");
+    int stats = checked(bpf_enable_stats(BPF_STATS_RUN_TIME));
+    auto *link = bpf_map__attach_struct_ops(bpf_object__find_map_by_name(object, "field_ops"));
+    assert(link && !libbpf_get_error(link));
+    alarm(20);
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    socklen_t len = sizeof(addr);
+    int listener = checked(socket(AF_INET, SOCK_STREAM, 0));
+    int sender = checked(socket(AF_INET, SOCK_STREAM, 0));
+    checked(bind(listener, (sockaddr *)&addr, len));
+    checked(getsockname(listener, (sockaddr *)&addr, &len));
+    checked(listen(listener, 1));
+    checked(setsockopt(sender, IPPROTO_TCP, TCP_CONGESTION, "field_test", 10));
+    checked(connect(sender, (sockaddr *)&addr, len));
+    int peer = checked(accept(listener, nullptr, nullptr));
+    // Drop the first segment only on this peer. Let the retransmission through.
+    sock_filter drop = BPF_STMT(BPF_RET | BPF_K, 0);
+    sock_fprog filter = {1, &drop};
+    checked(setsockopt(peer, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
+    assert(send(sender, "x", 1, 0) == 1);
+    checked(setsockopt(peer, SOL_SOCKET, SO_DETACH_FILTER, &filter, sizeof(filter)));
+    char data;
+    assert(recv(peer, &data, 1, 0) == 1 && data == 'x');
+    auto info = sample(sender);
+    fprintf(stderr, "tx=%llu threshold=%llu retrans=%u ssthresh=%u\n",
+            profile(tx).run_cnt, profile(loss).run_cnt, info.tcpi_total_retrans,
+            info.tcpi_snd_ssthresh);
+    assert(profile(tx).run_cnt && profile(loss).run_cnt && info.tcpi_total_retrans);
+    close(peer);
+    close(sender);
+    close(listener);
+    checked(bpf_link__destroy(link));
+    close(stats);
     bpf_object__close(object);
     btf__free(types);
 }
 """)
     prefix = 'tcp_sock.inet_conn.icsk_ca_priv'
     image = request.config.getoption('--kernel-image')
-    for label, fields in [('default', ''), ('width', f'{prefix}+28/8,{prefix}+4/4'),
+    for label, fields in [('default', ''), ('width', f'{prefix}+28/2,{prefix}+4/4'),
                           ('exact', f'{prefix}+28/4,{prefix}+4/4')]:
         launch = 'set -e\n/bin/busybox ip link set lo up\n'
         cases = ['partial', 'full'] if label == 'exact' else ['full']
@@ -245,6 +281,4 @@ int main(int argc, char **argv)
                 assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
             else:
                 assert rc == 0, log[-1500:]
-                with gzip.open(out/label/'connections.csv.gz', 'rt') as stream:
-                    rows = list(csv.DictReader(stream))
-                assert len(rows) == 6 and all(int(row['runs']) > 0 for row in rows)
+                assert 'tx=' in log and 'threshold=' in log
