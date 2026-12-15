@@ -17,6 +17,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -49,6 +50,20 @@ static int program(struct btf *types, int btf, const char *name)
  int id=btf__find_by_name_kind(types,name,BTF_KIND_FUNC);check("source_function",id>0,1);
  int fd=rt_native_program_load(btf,id,name);check("native_program_loaded_before_state_check",fd>=0,1);return fd;
 }
+/* Key zero is the sole entry. Check the end directly so a repeated key cannot hang the guest. */
+static void check_table(int map,void *value,int present)
+{
+ uint32_t key=0,unknown=1,next=UINT32_MAX;
+ int expected=present?0:-ENOENT;
+
+ check("map_lookup",bpf_map_lookup_elem(map,&key,value),expected);
+ check("map_first",bpf_map_get_next_key(map,NULL,&next),expected);
+ if(present)check("map_first_key",next,0);
+ check("map_end",bpf_map_get_next_key(map,&key,&next),-ENOENT);
+ next=UINT32_MAX;
+ check("map_restart",bpf_map_get_next_key(map,&unknown,&next),expected);
+ if(present)check("map_restart_key",next,0);
+}
 static int table(struct btf *types,int btf,const char *record,const char *variable,
  const char **fields,const int *programs,int count)
 {
@@ -64,7 +79,17 @@ static int table(struct btf *types,int btf,const char *record,const char *variab
   check("table_field",found,1);
  }
  int map=rt_operations_map_create(btf,tid,vid,type->size,"f7_methods");check("map_create",map>=0,1);
- uint32_t key=0;check("map_populate",bpf_map_update_elem(map,&key,values,BPF_ANY),0);free(values);return map;
+ uint32_t key=0;
+ void *observed=calloc(1,type->size);
+ if(!observed){perror("map readback");exit(1);}
+ check_table(map,observed,0);
+ check("map_populate",bpf_map_update_elem(map,&key,values,BPF_ANY),0);
+ check_table(map,observed,1);
+ check("map_delete",bpf_map_delete_elem(map,&key),0);
+ check_table(map,observed,0);
+ check("map_reinsert",bpf_map_update_elem(map,&key,values,BPF_ANY),0);
+ check_table(map,observed,1);
+ free(observed);free(values);return map;
 }
 static struct f7_probe probe(int fd,int mode,unsigned int command)
 {
@@ -118,9 +143,62 @@ static void child(int selected,int mode,int commands,int results)
  if(mode==2)check("view_rollback",ioctl(control,F7_UNBIND),0);
  close(file);close(socketfd);fclose(checks);_exit(0);
 }
-int main(void)
+/* Compare the generated fields with the booted kernel before checking
+ * split families. No module, operations map or rule is installed here. */
+static void field_layout(struct btf *base, const char *record, const char *member,
+                         const struct rt_state_contract *contract)
+{
+ int id=btf__find_by_name_kind(base,record,BTF_KIND_STRUCT);
+ check("record_found",id>0,1);
+ const struct btf_type *type=btf__type_by_id(base,id);
+ check("field_count",contract->count,1);
+ const struct rt_state_field *field=contract->fields;
+ check("field_name",strcmp(field->name,member),0);
+ for(unsigned i=0;i<btf_vlen(type);i++) {
+  const struct btf_member *m=&btf_members(type)[i];
+  if(strcmp(btf__name_by_offset(base,m->name_off),member))continue;
+  check("field_bit_offset",btf_member_bit_offset(type,i),field->offset*8);
+  check("field_not_bitfield",btf_member_bitfield_size(type,i),0);
+  check("field_width",btf__resolve_size(base,m->type)*8,field->bits);
+  return;
+ }
+ check("field_found",0,1);
+}
+
+static void check_families(void)
+{
+ const struct rt_state_contract *inode[]={&inode_old,&inode_good,&inode_bad};
+ const struct rt_state_contract *sock[]={&sock_old,&sock_good,&sock_bad};
+ struct btf *base=btf__parse("/sys/kernel/btf/vmlinux",NULL);
+ check("base_btf",libbpf_get_error(base),0);
+ for(int i=0;i<3;i++) {
+  field_layout(base,"inode","i_generation",inode[i]);
+  field_layout(base,"sock","sk_priority",sock[i]);
+ }
+ btf__free(base);
+ const char *names[]={"old","good","bad"};
+ FILE *rows=fopen("/output/families.csv","w");
+ check("results_open",rows!=NULL,1);
+ fputs("inode,sock,result,errno,object,field,reason\n",rows);
+ for(int i=0;i<3;i++)for(int j=0;j<3;j++) {
+  struct rt_state_family families[]={{inode,1},{sock,1},{inode+i,1},{sock+j,1}};
+  struct rt_state_error error={};
+  errno=0;
+  int rc=rt_state_families(families,4,&error);
+  fprintf(rows,"%s,%s,%d,%d,%s,%s,%s\n",names[i],names[j],rc,errno,
+          error.object?:"",error.field?:"",error.reason?:"");
+ }
+ check("results_close",fclose(rows),0);
+}
+
+int main(int argc, char **argv)
 {
  checks=fopen("/output/checks.csv","w");fputs("check,actual,expected,passed\n",checks);
+ if(argc==2 && !strcmp(argv[1],"--families")) {
+  check_families();
+  return fclose(checks)!=0;
+ }
+ if(argc!=1)return 2;
  control=open("/dev/f7-state",O_RDWR);check("owner_open",control>=0,1);
  check("cgroup_mount",mount("none","/sys/fs/cgroup","cgroup2",0,NULL),0);
  check("scope_create",mkdir("/sys/fs/cgroup/selected",0755),0);
