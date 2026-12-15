@@ -521,17 +521,18 @@ def test_component_field_requests(request, tmp_path):
     out = request.config.getoption('--guest-results') / 'component-field-requests'
     out.mkdir(parents=True, exist_ok=True)
     files = component_files(tmp_path)
-    obj = tmp_path / 'version.o'
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-DFIELD_PAIR',
-                    '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
-                    '-I'+str(toolchain_path()), '-I/usr/include/x86_64-linux-gnu', '-c',
-                    ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
     entries = ['__x64_sys_getpgid', '__x64_sys_getsid']
     manifest = tmp_path / 'component.json'
     manifest.write_text(json.dumps(dict(id='writers', members=entries+['nested', 'second_writer'], entry_points=entries)))
-    files.update({'writers/component.json': manifest, 'writers/version.o': obj})
-    # Resolve the test field in the running image, just as the compiler's
-    # write table uses the selected image's BTF. The two entries write different fields.
+    for variant, flags in [('plain', []), ('tagged', ['-DTAGGED_WRITER'])]:
+        obj = tmp_path / (variant + '.o')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-DFIELD_PAIR', *flags,
+                        '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I'+str(ROOT/'kernel/tools/lib'),
+                        '-I'+str(toolchain_path()), '-I/usr/include/x86_64-linux-gnu', '-c',
+                        ROOT/'runtime/tests/component_cgroup_versions.bpf.c', '-o', obj], check=True)
+        files.update({variant+'/component.json': manifest, variant+'/version.o': obj})
+    # Resolve the field offsets against the running image. Both entries reach
+    # nested at different function indices. Only the second has another writer.
     launch = r"""set -eu
 export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 b=/bin/busybox
@@ -556,25 +557,36 @@ members = struct.iter_unpack('III', c.string_at(base+12, count*12))
 offsets = {name(btf, key): off for key, _, off in members}
 pid, tgid = offsets[b'pid'], offsets[b'tgid']
 assert all(bits < 1 << 24 and bits % 8 == 0 for bits in (pid, tgid))
-for case, first, second in [('caller', '__x64_sys_getpgid', 'second_writer'),
-                            ('partial', 'nested', None), ('both', 'nested', 'second_writer')]:
+shared = ('nested', pid)
+second = ('second_writer', tgid)
+peer = ('second_writer', pid)
+for case, rows in [('caller', [('__x64_sys_getpgid', pid), second, peer]),
+                   ('partial', [shared]), ('shared', [shared, second]),
+                   ('both', [shared, second, peer]), ('tagged', [second, shared]),
+                   ('tagged_peer', [second]), ('tagged_partial', [shared])]:
     with open('/output/'+case+'.tsv', 'w') as f:
         print('function\tbtf_id\toffset\tsize', file=f)
-        print(first, tid, pid//8, 4, sep='\t', file=f)
-        if second:
-            print(second, tid, tgid//8, 4, sep='\t', file=f)
+        for owner, offset in rows:
+            print(owner, tid, offset//8, 4, sep='\t', file=f)
 END
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
-for writer in caller partial both; do
+$b sleep 300 &
+target=$!
+for writer in caller partial shared both tagged tagged_peer tagged_partial; do
     prefix=/output/$writer
+    case "$writer" in tagged*) root=/tagged ;; *) root=/plain ;; esac
     rc=0
-    ebpfos publish /writers --library /libcomponent.so --safe --scope pid --pid $$ \
+    ebpfos publish "$root" --library /libcomponent.so --safe --scope pid --pid "$target" \
         --field-requests "$prefix.tsv" > "$prefix.out" 2> "$prefix.err" || rc=$?
     echo "$rc" > "$prefix.rc"
-    if [ "$rc" = 0 ]; then ebpfos rollback > "$prefix.rollback"; fi
-    $b mv /writers/verifier "$prefix.logs"
+    if [ "$rc" = 0 ]; then
+        ebpfos list > "$prefix.active"
+        ebpfos rollback > "$prefix.rollback"
+    fi
+    $b mv "$root/verifier" "$prefix.logs"
     ebpfos list > "$prefix.list"
 done
+kill "$target"
 """
     for phase, grant in [('default', ''), ('first', 'ebpfos_safe_writes=task_struct.pid'),
                          ('allowed', 'ebpfos_safe_writes=task_struct.pid,task_struct.tgid')]:
@@ -586,16 +598,26 @@ done
         assert int(read('launch.rc')) == 0
         grants = [v for v in read('cmdline').split() if v.startswith('ebpfos_safe_writes=')]
         assert grants == ([grant] if grant else [])
-        for writer in ('caller', 'partial', 'both'):
+        rows = read('both.tsv').splitlines()
+        pid, tgid = (int(row.split()[2]) for row in rows[1:3])
+        for writer in ('caller', 'partial', 'shared', 'both', 'tagged', 'tagged_peer', 'tagged_partial'):
             assert json.loads(read(writer+'.list')) == []
-            if phase == 'allowed' and writer == 'both':
+            if phase == 'allowed' and writer in ('both', 'tagged'):
                 assert int(read(writer+'.rc')) == 0, read(writer+'.err')
                 result = json.loads(read(writer+'.out'))
-                assert result['policy'] == 'safe'
+                assert result['policy'] == 'safe' and result['scope'] == 'pid'
                 assert result['entry_tiers'] == dict.fromkeys(entries, 'verified')
-                assert json.loads(read(writer+'.rollback'))['rolled_back'] == result['id']
+                active, = json.loads(read(writer+'.active'))
+                assert active['id'] == json.loads(read(writer+'.rollback'))['rolled_back'] == result['id']
+                assert active['kernel']['count'] == 2 and not active['kernel']['detached']
             else:
                 assert int(read(writer+'.rc')) == 1
-                logs = (out / phase / (writer+'.logs')).glob('*/*.gz')
-                assert any('write to non-allowlisted shared field' in gzip.open(f, 'rt').read()
-                           for f in logs), read(writer+'.err')
+                if phase == 'default' or writer in ('caller', 'tagged_peer'):
+                    index, offset = 0, pid
+                elif phase == 'first' or writer in ('partial', 'tagged_partial'):
+                    index, offset = 1, tgid
+                else:
+                    index, offset = 1, pid
+                log, = (out / phase / (writer+'.logs')).glob(f'*/{index}.gz')
+                reason = f'write to non-allowlisted shared field off={offset} size=4'
+                assert reason in gzip.open(log, 'rt').read(), read(writer+'.err')

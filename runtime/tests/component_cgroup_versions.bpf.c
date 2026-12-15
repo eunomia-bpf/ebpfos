@@ -67,11 +67,15 @@ static __attribute__((__noinline__,optnone)) long nested(long value) { return va
 #endif
 __attribute__((__noinline__,optnone)) long __x64_sys_getpgid(unsigned long frame) { return nested(FIRST); }
 #ifdef FIELD_PAIR
+#ifdef TAGGED_WRITER
+__attribute__((btf_decl_tag("component.write/init_task/pid")))
+#endif
 static __attribute__((__noinline__)) long second_writer(long value)
 {
  volatile struct task_struct *task = bpf_get_current_task_btf();
  task->tgid = task->tgid;
- return value;
+ task->pid = task->pid;
+ return nested(value);
 }
 __attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return second_writer(SECOND); }
 #elif !defined(CROSS_ENTRY)
