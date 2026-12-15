@@ -626,6 +626,71 @@ gives complete pairs for a slot absent both at the start of the path
 and in the returning function's entry contract. The sequence is per
 token, so two references to one object can be released in either order.
 
+`B2.Counted.conservation` groups slots by object and resource kind
+under a fixed mapping from names to identities. For any typed path,
+the initial count plus acquisitions equals the final count plus
+releases. A retain contributes only its new slot. The mapping may
+give two names the same identity and must reflect the resident objects
+for the counts to describe them. Interrupt save slots are excluded.
+
+`B2.Counted.frame_balance` combines this equation with inheritance.
+Starting at a verified local entry, acquisitions cover all releases
+in every finite prefix, even inside nested calls. At the outermost
+return, acquisitions and releases match for each group. These results
+assume checked, balanced functions and sound native effects.
+
+`B2.Counted.replay_eq` characterizes a bounded counter for a single
+object and kind. Replay starts with the actual number of held slots.
+It returns the final count exactly when every visited state fits the
+limit. This includes the starting state on an empty path and the state
+after the last change. For example, retaining twice from one reference
+and then dropping both needs capacity three even though it returns one.
+
+`B2.Counted.Capacity` summarizes one segment by three counts. It needs
+at least `need` holdings and `spare` free slots at entry. Starting at
+the minimum leaves `finish` holdings. Any additional entry holdings
+increase the final count by the same amount. A release followed by
+an acquisition needs one holding and no free slot. Reversing the two
+needs one free slot and no initial holding.
+
+`summarize_append` and `join_assoc` allow summaries to be combined in
+execution order with any grouping. `apply_eq` proves the same result
+as replay for every starting count and limit, including rejection.
+For a typed path, `path_iff` identifies the least sufficient limit
+as the initial count plus `spare`. This describes the given path only.
+
+`Capacity.relocated` preserves the order of changes across all slots
+of an object and kind under a checked translation. Individual token
+histories alone cannot distinguish releasing one reference before
+retaining another from performing the same operations in reverse.
+With a checked inverse on a closed region, `Capacity.rollback_iff`
+joins the original prefix summary with the replacement's continuation
+summary. The resulting capacity covers exactly the restored path,
+including the pause and the last state. Both snapshots use the same
+resource table and resident mapping. The result does not establish
+that the replacement's own state annotations are valid.
+
+`B2.Counted.replay_checked` gives a sufficient static check. It counts
+simultaneous holdings at every node, so slots used at disjoint times
+can share capacity. An unreachable node can make the check conservative.
+The bound covers tracked holdings only. Other owners and changes inside
+opaque calls are outside the count.
+
+`Counted.suffices_iff` relates replay of every finite prefix to the
+holdings at every reachable state. `Counted.checkRegion` restricts the
+capacity check to one entry or pause. The region must contain its
+current instruction and every saved return address. It must include
+all branch destinations, local callees and continuations. The whole
+program still needs to pass context typing and frame balance checks.
+
+For example, a caller holding one reference can reach a count of two
+during a nested call. A separate entry with three references does
+not raise the first caller's requirement. `region_suffices` proves
+the upper bound without requiring every node to be reachable.
+`region_minimum` also takes a path reaching the proposed count. This
+witness proves that the bound is exact across all finite prefixes
+from the given state, even if the peak occurs inside a callee.
+
 `B2.inherited_history` starts at a verified local entry and follows
 any finite prefix, including calls made while the entry is suspended.
 For each ordinary token already held on entry, the list of changes is
@@ -643,6 +708,25 @@ is absent, a path to its unlock must first acquire that same mutex. In
 the example, acquiring B after releasing A restores the depth to one
 but cannot justify a second unlock of A. The owner must map native
 arguments to tokens consistently, including aliases of the same lock.
+
+For exclusive locks, `B2.Locks.checkKeys` checks the token table
+against a resident mapping from names to lock identities. Each mutex,
+spin lock and IRQ-shared spin lock must resolve. Two slots cannot
+identify the same lock, even under different names or kinds. Nested
+RCU readers and references to one object keep separate tokens.
+
+`checkSites` compares the projected lock changes with an independent
+list in instruction order. Each entry gives an identity, kind and
+direction, or records no lock change. `site_binding` gives a unique
+token for each observed change. `change_eq` connects all sites for
+one identity to the token history, including repeated visits.
+`Locks.pairs` then gives alternating acquisitions and releases, and
+`Locks.inherited` excludes changes to inherited locks in nested calls.
+
+These checks require accurate resident identities and complete site
+facts for this snapshot. They do not resolve pointers or expose
+operations inside opaque native calls. Context typing still checks
+which primitive is legal for each resource kind.
 
 [`SafeCalls.lean`](SafeCalls.lean) uses the existing context machine for
 one fixed component and kernel. `Admitted` requires every call from a

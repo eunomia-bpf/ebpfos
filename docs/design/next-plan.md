@@ -140,6 +140,29 @@ with the kernel verifier serving as the sole safety trust anchor:
    local entry, `inherited_history` excludes both acquisition and release
    of that token throughout every finite prefix, including nested calls.
    This assumes consistent token identities across aliases.
+   For mutexes and spin locks, the frame proof checks that distinct
+   tokens name distinct locks and compares every acquisition and release
+   with independently resolved instruction facts. This transfers the
+   pairing and inheritance guarantees to lock identities. Extracting
+   those identities and site facts remains open.
+   Given a fixed mapping from names to objects, the frame proof also
+   counts references and readers separately for each object. No prefix
+   from a verified local entry releases more than it acquires, including
+   inside nested calls. The counts agree at the outermost return.
+   Checking each node's simultaneous holdings against a limit suffices
+   for bounded replay. Along a given path, replay succeeds exactly when
+   every visited state fits, including the state after the last step.
+   For a given typed path, the exact capacity is the entry count plus
+   the peak increase. Segment summaries compose in execution order and
+   give the same answer for every split of that path.
+   A checked relocation preserves the order of changes across slots
+   for each object and kind. With a checked inverse on a closed region,
+   joining the saved prefix and the work done in the replacement gives
+   the exact capacity needed along the restored path.
+   A closed region containing the current instruction and every saved
+   return address can bound all continuations from one entry or pause.
+   Unreachable nodes may inflate the bound. If one execution reaches
+   it, `region_minimum` proves that every smaller capacity fails.
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.
