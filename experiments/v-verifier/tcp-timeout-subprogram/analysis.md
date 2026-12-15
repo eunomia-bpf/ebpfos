@@ -64,6 +64,39 @@ The second retransmission stack contained `tcp_release_cb` in 31 windows
 without hits). Job 5699, partial rollback, port 45516 recovered without a
 breakpoint sample. Its execution path remains unknown.
 
+## Direct timer expiry
+
+Can the same local call run directly in the timer softirq? Four additional
+boots reused the two objects and the native image. Each boot ran native
+controls before and after publication and five cases on each side of CUBIC
+rollback. All 48 connections recovered, including the eight controls.
+The four entries again verified under `safe` in every boot.
+
+For these [40 windows](direct.csv), the worker slept while waiting for the
+first retransmission. For the second it either slept again (`ss`) or stayed
+runnable reading the clock without touching the socket (`sb`). The trace
+identifies the interrupted task independently of the requested activity.
+The first callback rearmed the same timer before returning. Its next
+expiry enclosed the second retransmission on the same socket. Both event
+streams used the monotonic clock. Each observed breakpoint had to fall
+within that second callback on CPU 1, with the same task ID and both
+`tcp_write_timer` and `run_timer_softirq` on its stack.
+
+| Publication | Interrupted task at second expiry | Windows | Compiled | Native only | No hits |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Global | Worker inside | 8 | 8 | 0 | 0 |
+| Global | Worker outside | 8 | 8 | 0 | 0 |
+| Global | Idle | 4 | 4 | 0 | 0 |
+| Inside cgroup | Worker inside | 8 | 0 | 0 | 8 |
+| Inside cgroup | Worker outside | 8 | 0 | 8 | 0 |
+| Inside cgroup | Idle | 4 | 0 | 4 | 0 |
+
+The global publication showed the complete call and return in all 20
+windows, including ten after CUBIC rollback. The cgroup publication gave
+no samples at any of the four addresses when the timer interrupted an
+inside worker. Those eight paths remain unknown. The interrupted task alone
+does not establish the selected implementation.
+
 ## Reproduction
 
 Run from the repository root with prepared inputs and the matching native
@@ -86,13 +119,27 @@ Build 5691 reproduced both earlier objects byte for byte. Jobs 5696, 5699
 and 5700 ran at `a9901ce138`, `3b1806a5fa` and `a7fd112039` respectively.
 The final report replayed all three sets of guest records in that order.
 
+To repeat the direct expiry comparison, append `--direct global` or
+`--direct cgroup` to the guest command above and use a separate output
+directory for each run and its report. Jobs 5716 and 5717 exercised the
+first version of the two modes. Jobs 5719 and 5720 repeated them at
+`176fd9ed34`. The same report checked all four boots. Nine changes to
+copies of the records tested rejection of early, late and reordered
+samples, changed task and CPU, missing stack frames, and mismatched timer
+rearm and exit events. Job 5723 repeated the default mode at the same
+revision. Its 24 connections recovered and its twelve windows showed eight
+compiled sequences and four native executions. It is separate from both
+tables above.
+
 ## Conclusion
 
 The verified timeout entry called its local computation and resumed in the
-caller in 20 windows. All six moves inside showed that sequence and all six
-moves outside showed only the native body. The surviving timeout program
+caller in 20 deferred cgroup windows. In the original cgroup runs, all six
+moves inside showed that sequence and all six moves outside showed only
+the native body. The surviving timeout program
 kept its identifier, addresses and all 523 bytes across CUBIC rollback in
 each boot. Both rollbacks matched their publication IDs and left the final
-list empty. The observations establish this local edge during deferred
-recovery. They leave direct timer execution of the compiled edge and other
-TCP call paths unproven.
+list empty. The global publication also ran the same edge directly
+in the timer softirq in 20 windows, including four with an idle CPU at
+expiry. Direct execution of that edge under cgroup publication remains
+unproven. These counts cover the timeout branch only.
