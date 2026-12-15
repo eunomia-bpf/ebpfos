@@ -35,6 +35,7 @@ def test_guest(guest_arguments):
     modes = {'defined': [], 'external': ['-DEXTERNAL_OFFSET'],
              'joined': ['-DJOINED_INDEX'], 'shifted': ['-DJOINED_INDEX', '-DSHIFTED_INDEX'],
              'integer': ['-DJOINED_INDEX', '-DINTEGER_GUARD'],
+             'inner_null': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DINNER_NULL'],
              'nested': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNESTED_CHOICE'],
              'optional': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNULL_ARM'],
              'optional_word': ['-DJOINED_INDEX', '-DJOINED_POINTER', '-DNULL_ARM', '-DINTEGER_GUARD'],
@@ -88,7 +89,11 @@ def test_guest(guest_arguments):
             continue
         indexed = '-DJOINED_INDEX' in flags
         assert {row['route'] for row in rows} == ({'joined'} if indexed else {'existing', 'selected', 'merged'})
-        comparisons, null_returns = ('256', '192' if '-DSHIFTED_INDEX' in flags or '-DNULL_ARM' in flags else '128') if indexed else ('128', '0')
+        comparisons, null_returns = ('256', '128') if indexed else ('128', '0')
+        if '-DSHIFTED_INDEX' in flags or '-DNULL_ARM' in flags:
+            null_returns = '192'
+        elif '-DINNER_NULL' in flags:
+            null_returns = '160'
         assert all(row['load_rc'] == '0' and row['comparisons'] == comparisons and
                    row['null_returns'] == null_returns and row['failures'] == '0' for row in rows), rows
         for row in rows:

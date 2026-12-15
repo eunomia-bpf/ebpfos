@@ -13,7 +13,8 @@ int main(int argc, char **argv)
  bool load_only = !std::strcmp(argv[3], "unchecked") || !std::strcmp(argv[3], "bounded");
  bool shifted = !std::strcmp(argv[3], "shifted") || !std::strcmp(argv[3], "extended");
  bool nested = !std::strcmp(argv[3], "nested");
- bool choice = nested || !std::strcmp(argv[3], "choice");
+ bool inner_null = !std::strcmp(argv[3], "inner_null");
+ bool choice = nested || inner_null || !std::strcmp(argv[3], "choice");
  bool optional = !std::strcmp(argv[3], "optional") || !std::strcmp(argv[3], "optional_word");
  bool checked = optional || choice || !std::strcmp(argv[3], "integer") || !std::strcmp(argv[3], "delayed") ||
                 !std::strcmp(argv[3], "pointer") || !std::strcmp(argv[3], "local");
@@ -73,6 +74,7 @@ int main(int argc, char **argv)
     unsigned slot = shifted && !(repeat & 1) ? 7 : requested;
     if (optional && !(repeat & 1)) slot = 7;
     if (choice && !(repeat & 1)) slot ^= 4;
+    if (inner_null && (repeat & 1) && (requested & 2)) slot = 7;
     if (nested && (repeat & 1) && (requested & 2)) slot ^= 1;
     unsigned expected = slot < 4 ? slot : ~0U;
     unsigned context[] = {indexed ? requested : repeat & 1, repeat & 1};

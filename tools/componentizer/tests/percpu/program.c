@@ -16,7 +16,11 @@ SEC("syscall") int joined(void *ctx)
 #ifdef JOINED_POINTER
 	volatile int *number;
 	if (request[1]) {
-#ifdef NESTED_CHOICE
+#ifdef INNER_NULL
+		if (cpu & 2)
+			number = 0;
+		else
+#elif defined(NESTED_CHOICE)
 		if (cpu & 2)
 			number = (void *)((unsigned long)&cpu_number + __per_cpu_offset[cpu ^ 1]);
 		else
