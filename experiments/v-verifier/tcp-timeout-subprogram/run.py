@@ -31,6 +31,17 @@ def run(tree, timers, cubic, perf, slang, out):
         calls = [(k, i // 8, data[i+1] >> 4) for k, data in code.items()
                  for i in range(0, len(data), 8) if data[i] == 0x85]
         assert calls == ([('component/retransmits_timed_out', 20, 1)] if name == 'rate' else [])
+        if name == 'rate':
+            target, = set(json.loads(cfg.read_text())['members']) - {
+                'tcp_rate_skb_sent', 'retransmits_timed_out'}
+            section, = [i for i, s in enumerate(image.sections)
+                        if s.name == '.relcomponent/retransmits_timed_out']
+            (offset, info), = image.relocation_entries(section)
+            assert offset == 20 * 8 and info & 0xffffffff == 10
+            symbol, = [(n, sec, start, size) for i, n, sec, start, size in image.functions()
+                       if i == info >> 32]
+            assert symbol[0] == target and image.sections[symbol[1]].name == '.text'
+            assert symbol[2:] == (0, len(code['.text']))
         files[name + '/component.json'] = cfg
         files[name + '/version.o'] = obj
     files.update(runtime_dependencies({'perf': perf}, ()))

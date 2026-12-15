@@ -80,10 +80,13 @@ def replay(directory):
                    for line in trace.split(second)[1].splitlines())
         assert not read(label + '.decode') and not read(label + '.err')
         samples = read(label + '.samples')
-        if not mode.startswith('c'):
+        if phase == 'live' and not mode.startswith('c'):
             continue
         native, = [int(r.split()[0], 16) for r in read(phase + '.syms').splitlines()
                    if r.split()[2] == 'retransmits_timed_out']
+        if phase in ('before', 'after'):
+            assert f'mem:0x{native + 7:x}:x:' in samples
+            continue
         sites = [native + 7, base + 146, local + 29, base + 151]
         assert [int(v, 16) for v in read(label + '.sites').split()] == sites
         hits = []
@@ -93,10 +96,11 @@ def replay(directory):
             assert int(frames[0].split()[0], 16) == ip
             if ip == local + 29:
                 assert int(frames[1].split()[0], 16) == base + 151
+            assert 'tcp_retransmit_timer+' in block
             hits.append(sites.index(ip))
         path = 'unobserved'
         if hits == [1, 2, 3]:
-            assert all(re.search(rf'^work\s+{worker} \[001\]', b) and 'tcp_retransmit_timer+' in b
+            assert all(re.search(rf'^work\s+{worker} \[001\]', b)
                        for b in samples.split('\n\n'))
             path = 'compiled'
         elif hits and set(hits) == {0}:
@@ -104,7 +108,11 @@ def replay(directory):
         elif hits:
             path = 'incomplete'
         stack = trace.split(second)[1].splitlines()[1:14]
-        context = 'release' if ' => tcp_release_cb' in stack else 'timer' if ' => tcp_write_timer' in stack else 'unknown'
+        context = 'unknown'
+        if ' => tcp_release_cb' in stack:
+            context = 'release'
+        elif ' => tcp_write_timer' in stack:
+            context = 'timer'
         yield phase, mode, port, context, path, *(hits.count(i) for i in range(4))
 
 
