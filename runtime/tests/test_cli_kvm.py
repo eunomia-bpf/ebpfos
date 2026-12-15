@@ -340,7 +340,11 @@ def test_incremental_hello(request, tmp_path, monkeypatch):
                  if row.get('request', {}).get('params', {}).get('name') == 'rollback']
     failed, = (out/'vm').glob('edit-63004-*/scopes.json.gz')
     mismatch = json.loads(gzip.decompress(failed.read_bytes()))
-    assert mismatch['observations'][1]['inside'] == 63001
+    original, published, restored = mismatch['observations']
+    assert [row['phase'] for row in mismatch['observations']] == ['original', 'published', 'rollback']
+    assert published['inside'] == 63001
+    assert restored['inside'] == original['inside']
+    assert restored['outside'] == published['outside'] == original['outside']
     assert mismatch['publications'] == mismatch['rollbacks'] == 1
     last = json.loads(failed_publish['stdout'])
     assert last['policy'] == 'safe' and last['tier'] == 'verified'
