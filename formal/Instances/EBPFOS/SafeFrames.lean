@@ -333,18 +333,21 @@ private theorem root_location (pc : Nat) (stack : List Frame) :
 
 /-- Every token borrowed at the outer entry survives while the root
 executes, including time spent in nested calls and after matched returns. -/
+private theorem root_after {id : Nat} (checked : check p = true)
+    (root : Root p id m.pc m.stack)
+    (run : ContextTyping.Execution (ContextTyping.Step p native) m u) :
+    Root p id u.pc u.stack := by
+  induction run with
+  | nil => exact root
+  | cons step _ ih => exact ih (root_step checked root step)
+
 private theorem root_kept (checked : check p = true) (balance : balanced p = true)
     (safe : Admitted p b) (effects : NativeSound native)
     (typed : Typed p m) (here : Located p b m.pc m.stack)
     (run : ContextTyping.Execution (ContextTyping.Step p native) m u)
     {id f} (fn : p.functions[id]? = some f) (root : Root p id m.pc m.stack) :
     Keeps f.before u.state := by
-  have final : Root p id u.pc u.stack := by
-    induction run with
-    | nil => exact root
-    | cons step _ ih =>
-      exact ih (checked_step checked effects typed step) (step_located checked safe here step)
-        (root_step checked root step)
+  have final := root_after checked root run
   obtain ⟨n, found, owner⟩ := final
   have fn' : p.functions[n.owner]? = some f := owner.symm ▸ fn
   have current := checked_execution checked effects typed run
@@ -725,6 +728,147 @@ theorem return_releases (checked : check p = true) (balance : balanced p = true)
         cases op <;> simp [tokenChange, lookup, act] at change ⊢ <;> simp [change]
       | _ => simp [tokenChange, lookup, act] at change
 
+namespace Counted
+
+/-- Group distinct tokens by both resident identity and kind. Two
+references to one object remain two slots, even under the same name. -/
+def slots (p : Program) (resolve : String → Nat) (key : Nat) (kind : ResourceKind) : List Nat :=
+  (List.range p.resources.length).filter fun i =>
+    (p.resources[i]?).any fun r => decide (resolve r.object = key ∧ r.kind = kind)
+
+def heldCount (s : ContextTyping.State) (ids : List Nat) : Nat :=
+  ids.countP (owns s)
+
+/-- Project the original instruction sequence in execution order.
+A retain adds only the new reference, never its parent. -/
+def change (p : Program) (ids : List Nat) (pc : Nat) : Option Bool :=
+  match (p.nodes[pc]?).map Node.action with
+  | some (.primitive (.acquire t) _) | some (.primitive (.getRef t _) _) =>
+    if t ∈ ids then some true else none
+  | some (.primitive (.release t) _) => if t ∈ ids then some false else none
+  | _ => none
+
+private theorem split_change {i : Nat} {ids : List Nat} (fresh : i ∉ ids) (pc : Nat) :
+    (change p (i :: ids) pc).toList =
+      (tokenChange p i pc).toList ++ (change p ids pc).toList := by
+  unfold change tokenChange
+  cases (p.nodes[pc]?).map Node.action with
+  | none => rfl
+  | some a =>
+    cases a with
+    | primitive op _ =>
+      cases op <;> simp [List.mem_cons] <;> split <;> split <;> simp_all
+    | _ => rfl
+
+private theorem split_count {i : Nat} {ids : List Nat} (fresh : i ∉ ids)
+    (pcs : List Nat) (bit : Bool) :
+    (pcs.filterMap (change p (i :: ids))).count bit =
+      (pcs.filterMap (tokenChange p i)).count bit + (pcs.filterMap (change p ids)).count bit := by
+  induction pcs with
+  | nil => rfl
+  | cons pc tail ih =>
+    have cons (f : Nat → Option Bool) :
+        (pc :: tail).filterMap f = (f pc).toList ++ tail.filterMap f := by
+      cases h : f pc <;> simp [h]
+    simp only [cons, split_change fresh, List.count_append, ih]
+    omega
+
+private theorem token_count (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m)
+    {object i kind} (resource : p.resources[i]? = some ⟨object, kind⟩)
+    (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u) :
+    (if owns m.state i then 1 else 0) + (pcs.filterMap (tokenChange p i)).count true =
+      (if owns u.state i then 1 else 0) + (pcs.filterMap (tokenChange p i)).count false := by
+  obtain ⟨n, paired⟩ := token_pairs checked balance effects typed resource ordinary path
+  have both (bit : Bool) : (List.replicate n [true, false]).flatten.count bit = n := by
+    clear paired
+    induction n with
+    | zero => rfl
+    | succ n ih => cases bit <;> simp [List.replicate_succ, List.count_cons, ih]
+  have takes := congrArg (List.count true) paired
+  have drops := congrArg (List.count false) paired
+  cases a : owns m.state i <;> cases b : owns u.state i <;>
+    simp [a, b, both] at takes drops ⊢ <;> omega
+
+variable {kind : ResourceKind}
+
+/-- Conservation for an arbitrary typed execution, even one that starts
+or stops inside a call. Each visit contributes at most one event. -/
+theorem conservation (checked : check p = true) (balance : balanced p = true)
+    (effects : NativeSound native) (typed : Typed p m) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) m pcs u)
+    (resolve : String → Nat) (key : Nat) :
+    let ids := slots p resolve key kind
+    let events := pcs.filterMap (change p ids)
+    heldCount m.state ids + events.count true = heldCount u.state ids + events.count false := by
+  have nodup : (slots p resolve key kind).Nodup :=
+    List.nodup_range.sublist List.filter_sublist
+  have member : ∀ i ∈ slots p resolve key kind, ∃ name, p.resources[i]? = some ⟨name, kind⟩ := by
+    intro i hit
+    have keep := (List.mem_filter.mp hit).2
+    cases found : p.resources[i]? with
+    | none => simp [found] at keep
+    | some r =>
+      obtain ⟨name, mode⟩ := r
+      simp [found] at keep
+      exact ⟨name, by rw [keep.2]⟩
+  dsimp only
+  generalize slots p resolve key kind = ids at *
+  induction ids with
+  | nil =>
+    have silent : change p [] = fun _ => none := by
+      funext pc
+      unfold change
+      split <;> simp
+    have empty : pcs.filterMap (change p []) = [] := by
+      clear path
+      induction pcs <;> simp_all only [List.filterMap_nil, List.filterMap_cons, silent]
+    simp [heldCount, empty]
+  | cons i ids ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.mp nodup
+    obtain ⟨⟨name, resource⟩, tail⟩ := List.forall_mem_cons.mp member
+    have one := token_count checked balance effects typed resource ordinary path
+    have others := ih rest tail
+    rw [split_count fresh, split_count fresh]
+    simp only [heldCount, List.countP_cons] at others ⊢
+    omega
+
+/-- In every finite prefix from a verified local entry, releases for
+one object never outnumber new acquisitions of that kind. At the
+outermost return the counts are equal, even for inherited objects. -/
+theorem frame_balance (checked : check p = true) (balance : balanced p = true)
+    (safe : Admitted p b) (effects : NativeSound native)
+    {id f entry} (fn : p.functions[id]? = some f) (found : p.nodes[f.entry]? = some entry)
+    (owner : entry.owner = id) (body : f.external = false)
+    (tier : b.member id = some .verified) (ordinary : kind ≠ .irqSave)
+    {pcs} (path : Follows (ContextTyping.Step p native) ⟨f.entry, f.before, []⟩ pcs u)
+    (resolve : String → Nat) (key : Nat) :
+    let events := pcs.filterMap (change p (slots p resolve key kind))
+    events.count false ≤ events.count true ∧
+      ∀ n, u.stack = [] → p.nodes[u.pc]? = some n → n.action = .ret →
+        events.count false = events.count true := by
+  obtain ⟨typed, here, root⟩ := local_start checked fn found owner body tier
+  have run := follows_iff.mpr ⟨_, path⟩
+  have kept := root_kept checked balance safe effects typed here run fn root
+  have counts := conservation checked balance effects typed ordinary path resolve key
+  have lower : heldCount f.before (slots p resolve key kind) ≤
+      heldCount u.state (slots p resolve key kind) :=
+    List.countP_mono_left fun i _ hit => kept i hit
+  dsimp only at counts ⊢
+  refine ⟨by omega, ?_⟩
+  intro n empty lookup ret
+  have final := root_after checked root run
+  simp [Root, rootPC, empty, lookup] at final
+  have exit := (return_exact checked balance effects typed run lookup ret (final.symm ▸ fn)).1
+  have same : heldCount u.state (slots p resolve key kind) =
+      heldCount f.before (slots p resolve key kind) := by
+    have eq : owns u.state = owns f.before := by funext i; simp [owns, exit]
+    rw [heldCount, heldCount, eq]
+  omega
+
+end Counted
+
 namespace Locks
 
 /-- The resident resolver maps aliases to one lock identity. Independent
@@ -1013,6 +1157,17 @@ private def paired : Program :=
 
 example : check paired = true ∧ balanced paired = true ∧
     depth paired locked .rcu = 2 ∧ depth paired locked .reference = 2 := by decide
+
+-- An inherited reader and reference are still held after the nested
+-- call. The local operations balance separately, even for the same key.
+example :
+    let pcs := [0, 2, 3, 4, 5, 6, 7, 8]
+    let readers := Counted.slots paired (fun _ => 7) 7 .rcu
+    let refs := Counted.slots paired (fun _ => 7) 7 .reference
+    Counted.heldCount base readers = 1 ∧ Counted.heldCount locked readers = 2 ∧
+    (pcs.take 3).filterMap (Counted.change paired refs) = [true] ∧
+    pcs.filterMap (Counted.change paired refs) = [true, false] ∧
+    pcs.filterMap (Counted.change paired readers) = [true, false] := by decide
 
 /- The call graph and entry/exit depths still match if the destination
 slot is assigned to a different object. The retain must then fail. -/

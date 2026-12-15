@@ -82,6 +82,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    with independently resolved instruction facts. This transfers the
    pairing and inheritance guarantees to lock identities. Extracting
    those identities and site facts remains open.
+   Given a fixed mapping from names to objects, the frame proof also
+   counts references and readers separately for each object. No prefix
+   from a verified local entry releases more than it acquires, including
+   inside nested calls. The counts agree at the outermost return.
    The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.

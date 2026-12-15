@@ -459,6 +459,19 @@ gives complete pairs for a slot absent both at the start of the path
 and in the returning function's entry contract. The sequence is per
 token, so two references to one object can be released in either order.
 
+`B2.Counted.conservation` groups slots by object and resource kind
+under a fixed mapping from names to identities. For any typed path,
+the initial count plus acquisitions equals the final count plus
+releases. A retain contributes only its new slot. The mapping may
+give two names the same identity and must reflect the resident objects
+for the counts to describe them. Interrupt save slots are excluded.
+
+`B2.Counted.frame_balance` combines this equation with inheritance.
+Starting at a verified local entry, acquisitions cover all releases
+in every finite prefix, even inside nested calls. At the outermost
+return, acquisitions and releases match for each group. These results
+assume checked, balanced functions and sound native effects.
+
 `B2.inherited_history` starts at a verified local entry and follows
 any finite prefix, including calls made while the entry is suspended.
 For each ordinary token already held on entry, the list of changes is
