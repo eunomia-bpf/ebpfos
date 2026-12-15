@@ -21,6 +21,7 @@
 #include "idioms/fixed_readonly_arguments.h"
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
+#include "idioms/pointer_predicates.h"
 #include "idioms/checked_pointer_reads.h"
 #include "idioms/finite_symbol_results.h"
 #include "idioms/global_read_address_cells.h"
@@ -1304,21 +1305,9 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
     return gep.getPointerOperand()==base && gep.accumulateConstantOffset(types.layout,bytes) &&
         bytes.isSignedIntN(64) && !__builtin_add_overflow(offset,bytes.getSExtValue(),&result);
   };
-  // Before pointer comparisons are canonicalized, the same null test can
-  // use the full address word. Accept only read descriptions and leave
-  // both the comparison and the verifier's null refinement unchanged.
+  // Keep the comparison unchanged and preserve only a read description.
   auto addressTest=[&](User *user) {
-    auto *word=dyn_cast<PtrToIntInst>(user);
-    if(followLoadedPointers || !word || word->use_empty() ||
-        types.layout.isNonIntegralPointerType(word->getSrcTy()) ||
-        !word->getType()->isIntegerTy(types.layout.getPointerTypeSizeInBits(word->getSrcTy())))
-      return false;
-    return all_of(word->uses(),[](Use &use) {
-      auto *cmp=dyn_cast<ICmpInst>(use.getUser());
-      if(!cmp || !cmp->isEquality())return false;
-      auto *other=dyn_cast<ConstantInt>(cmp->getOperand(1-use.getOperandNo()));
-      return other && other->isZero();
-    });
+    return !followLoadedPointers && ebpfos::addressWordNullTest(user);
   };
   auto forwarded=[](CallBase &call,Value *value) {
     return call.getCalledOperand()!=value && (call.getCalledFunction() ||

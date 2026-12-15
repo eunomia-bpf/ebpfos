@@ -8,6 +8,26 @@
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos {
+inline bool addressZeroComparison(llvm::Use &use) {
+  using namespace llvm;
+  auto *cmp=dyn_cast<ICmpInst>(use.getUser());
+  if(!cmp || !cmp->isEquality())return false;
+  auto *other=dyn_cast<Constant>(cmp->getOperand(1-use.getOperandNo()));
+  return other && other->isNullValue();
+}
+
+// A full-width integral address observed only by zero tests preserves
+// the pointer's null predicate. The test itself proves no dereference.
+inline bool addressWordNullTest(llvm::User *user) {
+  using namespace llvm;
+  auto *word=dyn_cast<PtrToIntInst>(user);
+  if(!word || word->use_empty())return false;
+  const auto &layout=word->getModule()->getDataLayout();
+  return !layout.isNonIntegralPointerType(word->getSrcTy()) &&
+      word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(word->getSrcTy())) &&
+      all_of(word->uses(),addressZeroComparison);
+}
+
 // Reuse an index's ordinary integer extension in its source range check.
 // Otherwise instruction selection can guard one masked 32-bit copy and index
 // with a separately masked 64-bit copy, losing the checked register's range.
