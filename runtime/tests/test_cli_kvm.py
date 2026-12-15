@@ -9,22 +9,10 @@ import sys
 
 import pytest
 
-from tools.kvm_guest import case_option
+from tools.kvm_guest import case_option, vm_overrides
 from tools.release.bundle import prepare_assets, rootfs, manifest
 
 ROOT = Path(__file__).resolve().parents[2]
-
-
-def vm_overrides(request):
-    """Resolve optional guest inputs before changing into the example directory."""
-    args = []
-    image = request.config.getoption('--kernel-image')
-    if image:
-        args.extend(['--kernel-image', str(image.resolve())])
-    library = case_option(request, '--library', type=Path)
-    if library:
-        args.extend(['--library', str(library.resolve())])
-    return args
 
 
 @pytest.mark.guest
@@ -261,9 +249,7 @@ def test_current_cli_in_release_guest(request, tmp_path, monkeypatch, capsys):
         pytest.skip('supply --bundle through --guest-config')
     out = request.config.getoption('--guest-results').resolve()
     args = ['--bundle', str(bundle.resolve()), 'vm', '--current-cli', '--out', str(out)]
-    image = request.config.getoption('--kernel-image')
-    if image:
-        args.extend(['--kernel-image', str(image.resolve())])
+    args.extend(vm_overrides(request))
     # This source needs the compiler's bundled stdbool.h even in the minimal guest.
     example = ROOT/'examples/pg-wakeup'
     (tmp_path/'component.c').symlink_to(example/'component.c')

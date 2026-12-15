@@ -75,6 +75,13 @@ and `module/operations_entry_fixture.ko` under `--inputs`. The same
 The full transaction case still requires both `bpftool` and `versions.o`
 under `--inputs` and a kernel that supports unloading.
 
+For `runtime/tests/test_examples.py`, set `--inputs`, `--bundle` and
+`--console` in the case configuration. By default, `hello` boots the
+bundled AOT image and the other examples boot the bundled native image.
+Use `--kernel-image` to select a different kernel and set `--library` in
+the case configuration to supply its component library. Each override is
+optional. The test checks the recorded kernel path for each guest.
+
 For `runtime/tests/test_cli_kvm.py::test_installed_cli_cgroup`, supply
 `--inputs` with the directory produced by `prepare` in that file. The default
 uses the bundled AOT image. To check both default and safe publication,
