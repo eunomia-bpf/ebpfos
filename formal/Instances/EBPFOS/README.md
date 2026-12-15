@@ -748,9 +748,17 @@ cannot authorize a store, and forwarding preserves the original base.
 Starting from `IssuedFor` with no alias restriction, `observe` recovers
 an `Issued` execution for any object in the table. `objects_quiet`
 therefore gives both an empty store history and an unchanged value
-for every protected word across all listed objects. The table must
-describe real, live objects throughout the trace. These checks do
-not establish the provenance of the supplied addresses.
+for every protected word across all listed objects.
+
+`table_trace` reconstructs final memory by replaying the stores in order.
+Each store fits inside a writable object and cannot overlap any other
+listed object. Its offset identifies the resident grant, the final
+callee's request and the certified body. For example, two objects may
+have the same type and a grant for the same field. If only one object
+is writable, `readonly_bytes` rules out even a temporary write to any
+byte of the other. `outside_writable` also covers gaps between objects.
+The table must describe real, live objects throughout the trace. These
+checks do not establish the provenance of the supplied addresses.
 
 For an aligned word inside the object, `Resident.writesAt` keeps the
 values stored at its address in execution order. Alignment rules out

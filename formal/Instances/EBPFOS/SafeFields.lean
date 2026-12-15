@@ -1367,6 +1367,16 @@ theorem protected_load (guard : Protected layout policy root off)
   simpa only [protected_quiet guard run, List.getLast?_nil, Option.getD_none,
     Bytes.read_toNat] using executed
 
+private theorem bound_of_call (views : checkViews p args objects = true)
+    {pc : Nat} {n : Node} {first resume lo hi id : Nat}
+    (found : p.nodes[pc]? = some n) (call : n.action = .call first resume)
+    (arg : args pc = some (.span ⟨a, lo, hi⟩))
+    (writable : a.writable = true) (typed : a.writeType = some id) :
+    binds objects a = true := by
+  have member : (n, pc) ∈ p.nodes.zipIdx := List.mem_zipIdx_iff_getElem?.mpr found
+  have site := List.all_eq_true.mp views _ member
+  simpa [call, arg, writable, typed] using site
+
 /-- Recover the alias premise for any resident object from two checks
 on one snapshot. The execution supplies no per-instruction alias proof. -/
 theorem observe {before after trace} (checked : checkObjects layout objects = true)
@@ -1385,9 +1395,7 @@ theorem observe {before after trace} (checked : checkObjects layout objects = tr
       have meets := actual_meets sites found call path contract arg low high
       obtain ⟨write, id, typed, _, _⟩ := allows_iff.mp ok
       have writable := meets.2.2.2.2.2 write
-      have member : (n, pc) ∈ p.nodes.zipIdx := List.mem_zipIdx_iff_getElem?.mpr found
-      have site := List.all_eq_true.mp views _ member
-      have bound : binds objects a = true := by simpa [call, arg, writable, typed] using site
+      have bound := bound_of_call views found call arg writable typed
       exact .cons (.instruction found call path arg low high contract body
         (binds_compatible checked seen bound) inside aligned ok cert valid base actual) ih
 
@@ -1403,6 +1411,102 @@ theorem objects_quiet {before after trace} (checked : checkObjects layout object
   intro obj seen offset guard
   have writes := (issued_trace sites (observe checked views sites run seen)).1
   exact ⟨protected_quiet guard writes, protected_read guard writes⟩
+
+/-- The complete store log reconstructs memory, and every entry belongs
+to one writable object. Even a partial overlap with a different listed
+object is impossible. This includes writes that leave the value intact. -/
+theorem table_trace {before after trace} (checked : checkObjects layout objects = true)
+    (views : checkViews p args objects = true) (sites : checkCalls p demand args = true)
+    (run : Replacement.Execution
+      (IssuedFor p demand args layout policy (fun _ => True) requests bodies) before trace after) :
+    after = trace.foldl (fun mem e => Bytes.write mem e.2.1 e.2.2) before ∧
+    ∀ owner addr value, (owner, addr, value) ∈ trace →
+      ∃ obj ∈ objects, obj.writable = true ∧
+        (∃ id off, obj.writeType = some id ∧ addr = obj.base.toNat + off ∧
+          off + 4 ≤ obj.capacity ∧ Selected layout policy id off ∧
+          (owner, ⟨id, off, 4⟩) ∈ requests ∧ bodies owner = some (FieldWriter.code off)) ∧
+        ∀ other ∈ objects, other.base.toNat < addr + 4 →
+          addr < other.base.toNat + other.capacity → other = obj := by
+  induction run with
+  | nil => exact ⟨rfl, by simp⟩
+  | @cons before mid after event tail step _ ih =>
+    cases step with
+    | @instruction pc n first resume owner a lo hi count d offset program s u event
+        found call path arg low high contract body _ inside aligned ok cert valid base actual =>
+      have meets := actual_meets sites found call path contract arg low high
+      obtain ⟨_, extent, minimum, capacity, _, permission⟩ := meets
+      have limit : s.argument.toNat + count ≤ 2^64 := by rw [base]; omega
+      rcases FieldWriter.instruction_effect cert valid count limit (by omega) actual with
+        ⟨rfl, same⟩ | ⟨rfl, stored⟩
+      · rw [same] at ih
+        exact ih
+      rw [stored] at ih
+      refine ⟨ih.1, ?_⟩
+      intro who addr value member
+      rcases List.mem_cons.mp member with hit | later
+      · simp only [Prod.mk.injEq] at hit
+        obtain ⟨rfl, rfl, rfl⟩ := hit
+        obtain ⟨write, id, typed, selected, row⟩ := allows_iff.mp ok
+        have bound := bound_of_call views found call arg (permission write) typed
+        obtain ⟨obj, seen, test⟩ := List.any_eq_true.mp bound
+        obtain ⟨origin, ty, cap, access⟩ := of_decide_eq_true test
+        rw [base, origin]
+        have fits : offset + 4 ≤ obj.capacity := by omega
+        refine ⟨obj, seen, access (permission write),
+          ⟨id, offset, ty.symm.trans typed, rfl, fits, selected, row,
+            body.trans (congrArg some cert.1)⟩, ?_⟩
+        intro other present start stop
+        rcases separate (checkObjects_iff.mp checked).2 present seen with left | right | same
+        · unfold beforeObject at left
+          omega
+        · unfold beforeObject at right
+          omega
+        · exact same
+      · exact ih.2 who addr value later
+
+private theorem replay_miss (trace : List (Nat × FieldWriter.Event)) (mem : Bytes.Memory)
+    (point : Nat) (miss : ∀ e ∈ trace, point < e.2.1 ∨ e.2.1 + 4 ≤ point) :
+    trace.foldl (fun m e => Bytes.write m e.2.1 e.2.2) mem point = mem point := by
+  induction trace generalizing mem with
+  | nil => rfl
+  | cons e tail ih =>
+    obtain ⟨first, rest⟩ := List.forall_mem_cons.mp miss
+    exact (ih _ rest).trans (Bytes.write_frame _ _ _ _ first)
+
+/-- A byte outside all writable objects has no covering store, even
+temporarily. This covers gaps and read-only objects with granted fields. -/
+theorem outside_writable {before after trace} (checked : checkObjects layout objects = true)
+    (views : checkViews p args objects = true) (sites : checkCalls p demand args = true)
+    (run : Replacement.Execution
+      (IssuedFor p demand args layout policy (fun _ => True) requests bodies) before trace after)
+    {point : Nat} (outside : ∀ obj ∈ objects, obj.writable = true →
+      point < obj.base.toNat ∨ obj.base.toNat + obj.capacity ≤ point) :
+    after point = before point ∧ ∀ e ∈ trace, point < e.2.1 ∨ e.2.1 + 4 ≤ point := by
+  obtain ⟨replay, stores⟩ := table_trace checked views sites run
+  suffices miss : ∀ e ∈ trace, point < e.2.1 ∨ e.2.1 + 4 ≤ point from
+    ⟨by rw [replay]; exact replay_miss _ _ _ miss, miss⟩
+  rintro ⟨owner, addr, value⟩ hit
+  obtain ⟨obj, seen, writable, ⟨_, _, _, eq, fits, _⟩, _⟩ := stores owner addr value hit
+  have := outside obj seen writable
+  change point < addr ∨ addr + 4 ≤ point
+  omega
+
+/-- A field grant on a type does not make every instance writable. -/
+theorem readonly_bytes {before after trace} (checked : checkObjects layout objects = true)
+    (views : checkViews p args objects = true) (sites : checkCalls p demand args = true)
+    (run : Replacement.Execution
+      (IssuedFor p demand args layout policy (fun _ => True) requests bodies) before trace after)
+    (seen : root ∈ objects) (readonly : root.writable = false) {point : Nat}
+    (low : root.base.toNat ≤ point) (high : point < root.base.toNat + root.capacity) :
+    after point = before point ∧ ∀ e ∈ trace, point < e.2.1 ∨ e.2.1 + 4 ≤ point := by
+  apply outside_writable checked views sites run
+  intro obj present writable
+  rcases separate (checkObjects_iff.mp checked).2 seen present with left | right | rfl
+  · unfold beforeObject at left
+    omega
+  · unfold beforeObject at right
+    omega
+  · simp [readonly] at writable
 
 end Resident
 

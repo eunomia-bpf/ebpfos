@@ -69,6 +69,8 @@ with the kernel verifier serving as the sole safety trust anchor:
    For a fixed table of live objects, the [resident checks](../../formal/Instances/EBPFOS/SafeFields.lean)
    derive alias consistency for all listed objects by checking adjacent
    extents and binding typed writable arguments to their original bases.
+   Replaying all stores reconstructs memory. Each store fits in one
+   writable object, so a type grant leaves read-only instances untouched.
    Extracting accurate object and argument facts remains open.
 5. **B2 lock, RCU, and refcount pairing plus loop/downcast boundaries.**
    Extend `safe`-mode pairing beyond basic locks to cover RCU read-side
