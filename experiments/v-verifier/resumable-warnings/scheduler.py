@@ -10,12 +10,17 @@ import run
 from tools.eval.composition.version import defined_functions
 
 
-def configurations():
+def configurations(fair_only=False):
+    plan = json.loads((run.HERE / 'scheduler.json').read_text())
+    if fair_only:
+        plan = {'fair': plan['fair']}
+    # Paired runs compare both roots at the same depths.
+    depth_limit = min(map(len, plan.values()))
     cases = {}
-    for root, groups in json.loads((run.HERE / 'scheduler.json').read_text()).items():
+    for root, groups in plan.items():
         parent = root
         cases[root] = run.CASES[root]
-        for depth, group in enumerate(groups, 1):
+        for depth, group in enumerate(groups[:depth_limit], 1):
             label = root + str(depth)
             cases[label] = dict(inputs=cases[parent]['inputs'] + group['inputs'],
                                 blocked=group['blocked'], parent=parent)
@@ -77,9 +82,13 @@ def boundaries(out, cases):
 
 
 if __name__ == '__main__':
-    cases = configurations()
-    if sys.argv[1] == '--report':
-        _, _, job, output = sys.argv
+    args = sys.argv[1:]
+    fair_only = args[0] == '--fair'
+    if fair_only:
+        args = args[1:]
+    cases = configurations(fair_only)
+    if args[0] == '--report':
+        _, job, output = args
         out = Path(output)
         bind_members(out, cases)
         counts = boundaries(out, cases)
@@ -91,7 +100,7 @@ if __name__ == '__main__':
         for row in rows:
             writer.writerow((*row, *counts[row[0]], int(job)))
     else:
-        tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
+        tree, out = (Path(arg).resolve() for arg in args)
         out.mkdir()
         providers = run.prepare(tree, out, cases)
         bind_members(out, cases)

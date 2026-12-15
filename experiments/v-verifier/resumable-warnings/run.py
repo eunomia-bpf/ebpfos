@@ -33,9 +33,6 @@ def prepare(tree, out, cases):
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
     names = sorted({n for group in cases.values() for n in group['inputs']})
-    with (out / 'sites.tsv').open('w') as stream:
-        run(sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
-            native, *names, stdout=stream)
     for name in names:
         ir = prepared / providers[name][0] / 'load.bc'
         rebound = out / (name + '.rebound.bc')
@@ -49,6 +46,11 @@ def prepare(tree, out, cases):
 
 def package(tree, out, packager, cases, providers):
     native = tree / 'inputs/native.vmlinux'
+    # Linked inputs can include private warning owners absent from the input list.
+    owners = sorted({name for case in cases.values() for name in case['members']})
+    with (out / 'sites.tsv').open('w') as stream:
+        run(sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
+            native, *owners, stdout=stream)
     for label, case in cases.items():
         root, *callees = case['inputs']
         work = out / label

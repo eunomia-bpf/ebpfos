@@ -12,6 +12,14 @@
     {"inputs": ["__accumulate_pelt_segments", "__do_trace_pelt_se_tp", "__rb_erase_color", "__resched_curr", "hrtick_start"],
      "blocked": ["__SCT__tp_func_pelt_se_tp", "__SCT__tp_func_pelt_cfs_tp", "__do_trace_sched_set_need_resched_tp",
                  "__do_trace_sched_wake_idle_without_ipi", "__SCT__tp_func_ipi_send_cpu",
-                 "hrtimer_start_range_ns", "smp_call_function_single_async"]}
+                 "hrtimer_start_range_ns", "smp_call_function_single_async"]},
+    {"inputs": ["__do_trace_sched_set_need_resched_tp", "__do_trace_sched_wake_idle_without_ipi",
+                "hrtimer_start_range_ns", "smp_call_function_single_async"],
+     "blocked": ["__SCT__tp_func_pelt_se_tp", "__SCT__tp_func_pelt_cfs_tp", "__SCT__tp_func_sched_set_need_resched_tp",
+                 "__SCT__tp_func_ipi_send_cpu", "__SCT__tp_func_sched_wake_idle_without_ipi",
+                 "lock_hrtimer_base", "__hrtimer_cb_get_time", "__do_trace_hrtimer_start", "rb_erase_linked",
+                 "__do_trace_hrtimer_start", "timerqueue_linked_add", "_raw_spin_unlock_irqrestore",
+                 "enqueue_hrtimer", "generic_exec_single", "hrtimer_update_next_event", "__do_trace_hrtimer_rearm",
+                 "tick_program_event", "__remove_hrtimer"]}
   ]
 }
