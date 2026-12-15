@@ -15,6 +15,27 @@ sites do not override compiler-private ABI or noinstr placement; the existing
 component planner attaches those bodies to their holders. This selection occurs
 after compilation and supplies no replacement/rollback evidence by itself.
 
+The proposed returning warning mode runs after packing and before object
+emission. From the repository root, select the owners of the returning,
+no-message once warnings in the matching image.
+
+```sh
+python3 -m tools.componentizer.component_link.warning_sites IMAGE OWNER [OWNER ...] > SITES_TSV
+native-component --warning-sites INPUT_BC SITES_TSV OUTPUT_BC
+```
+
+The [site reader](warning_sites.py) emits candidate ordinals and complete
+inline locations. Index zero is the first record at `__start___bug_table`. Count
+all records before filtering. Both instruction bytes must lie in
+`[_stext, _etext)` and the empty format string must begin in
+`[__start_rodata, __end_rodata)`. This excludes discarded initialization
+code without closing gaps in the table. The index is local to that image and must
+be regenerated after relinking. The packager emits a constant `u32` argument to
+`void bpf_ebpfos_warn_once(u32 site)` and retains the original continuation.
+It refuses ambiguous records and unsupported warning forms. Only the
+resident kernel can authorize a site. Without the resident function the
+load fails. Ordinary packaging remains unchanged.
+
 Before BPF emission, `ebpfos-component-elf` expresses a strong 32/64-bit
 cmpxchg success used only by branches as equality between the returned old
 value and the expected operand. It runs after scalar cleanup to avoid BPF's

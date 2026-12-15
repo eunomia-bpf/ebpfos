@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from runtime.tests.fixtures.safety_policy import component_files
+from tools import toolchain
 from tools.aot.elf import ELF
 from tools.kvm_guest import guest
 
@@ -22,16 +23,14 @@ def run(*args, **kwargs):
     subprocess.run(args, check=True, **kwargs)
 
 
-def build(tree, out):
+def build(tree, out, packager):
     native = tree / 'inputs/native.vmlinux'
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
-    flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
-                                     'core', 'irreader', 'bitwriter', '--system-libs'], text=True)
-    run('clang++-18', HERE / 'lower.cpp', *flags.split(), '-std=c++17', '-O1', '-o', out / 'lower')
     names = sorted({n for group in CASES.values() for n in group['inputs']})
     with (out / 'sites.tsv').open('w') as stream:
-        run(sys.executable, HERE / 'sites.py', native, *names, stdout=stream)
+        run(sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
+            native, *names, stdout=stream)
     for name in names:
         ir = prepared / providers[name][0] / 'load.bc'
         rebound = out / (name + '.rebound.bc')
@@ -55,9 +54,9 @@ def build(tree, out):
             run('llvm-link-18', ir, *['--override=' + str(out / (n + '.bc')) for n in callees],
                 '-o', work / 'join.bc')
             ir = work / 'packed.bc'
-            run(BIN / 'native-component', '--ir', manifest, work / 'join.bc', ir)
+            run(packager, '--ir', manifest, work / 'join.bc', ir)
         with (work / 'requests.tsv').open('w') as stream:
-            run(out / 'lower', ir, out / 'sites.tsv', work / 'lowered.bc', stdout=stream)
+            run(packager, '--warning-sites', ir, out / 'sites.tsv', work / 'lowered.bc', stdout=stream)
         for variant, source in [('original', ir), ('lowered', work / 'lowered.bc')]:
             obj = work / (variant + '.o')
             run(BIN / 'bpf-codegen', '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
@@ -67,7 +66,7 @@ def build(tree, out):
             (work / (variant + '.asm')).write_text(asm)
 
 
-def check_refusals(out):
+def check_refusals(out, packager):
     """Change one property of the single clock warning in each trial."""
     work = out / 'refusals'
     work.mkdir()
@@ -84,10 +83,14 @@ def check_refusals(out):
         target = path.with_suffix('.bc')
         path.with_suffix('.ll').write_text(source)
         path.with_suffix('.tsv').write_text(sites)
-        result = subprocess.run([out / 'lower', path.with_suffix('.ll'), path.with_suffix('.tsv'),
+        result = subprocess.run([packager, '--warning-sites',
+                                 path.with_suffix('.ll'), path.with_suffix('.tsv'),
                                  target], capture_output=True, text=True)
         if result.returncode != expected or target.exists() != (expected == 0):
             raise RuntimeError((name, result.returncode, result.stderr))
+        if expected == 0:
+            request, = result.stdout.splitlines()
+            assert request.split('\t', 1)[0] == fields[0]
         print(name, result.returncode)
 
     def change(index, value):
@@ -96,6 +99,11 @@ def check_refusals(out):
         return '\t'.join(edited) + '\n'
 
     trial('unchanged', 0)
+    # Retaining only one owner must not renumber its request to zero.
+    trial('only-clock', 0, sites=row)
+    trial('reordered', 0, sites=''.join(reversed(table.splitlines(keepends=True))))
+    trial('negative-site', 2, sites=change(0, '-1'))
+    trial('oversize-site', 2, sites=change(0, str(1 << 32)))
     trial('missing', 3, sites=table.replace(row, ''))
     new_id = 1 + max(int(r.split('\t')[0]) for r in table.splitlines())
     trial('duplicate-location', 2, sites=table + change(0, str(new_id)))
@@ -119,7 +127,7 @@ def object_counts(work, variant):
         if section.header[2] & 4:  # SHF_EXECINSTR includes local subprograms in .text
             assert len(section.data) % 8 == 0
             slots += len(section.data) // 8
-    calls = 0
+    sites = []
     for index, section in enumerate(elf.sections):
         if section.header[1] != 9:  # SHT_REL
             continue
@@ -129,11 +137,18 @@ def object_counts(work, variant):
         for offset, info in elf.relocation_entries(index):
             if elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once':
                 assert info & 0xffffffff == 10 and code.data[offset] == 0x85  # R_BPF_64_32, CALL
-                calls += 1
+                # In these fixtures, the only intervening instructions
+                # between the site constant and the call are register moves.
+                pos = offset - 8
+                while pos >= 0 and code.data[pos] == 0xbf and code.data[pos + 1] & 15 != 1:
+                    pos -= 8
+                assert pos >= 0 and code.data[pos:pos + 4] == b'\xb4\x01\0\0'
+                sites.append(int.from_bytes(code.data[pos + 4:pos + 8], 'little'))
     requests = (work / 'requests.tsv').read_text().splitlines()
     assert slots and requests and bool(native) == (variant == 'original')
-    assert calls == (len(requests) if variant == 'lowered' else 0)
-    return native, slots, calls
+    expected = [int(row.split('\t')[0]) for row in requests] if variant == 'lowered' else []
+    assert sites == expected
+    return native, slots, len(sites)
 
 
 def compare(tree, out):
@@ -228,8 +243,9 @@ if __name__ == '__main__':
     else:
         tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
         out.mkdir()
-        build(tree, out)
-        check_refusals(out)
+        packager = toolchain.path('native-component')
+        build(tree, out, packager)
+        check_refusals(out, packager)
         compare(tree, out)
         for row in measurements(out):
             print(*row)

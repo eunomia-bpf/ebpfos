@@ -4,6 +4,7 @@
 #include "../native_import_names.h"
 #include "../../../runtime/link/entry_bpf.h"
 #include "private_subprograms.h"
+#include "returning_warnings.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -328,8 +329,15 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   WriteBitcodeToFile(*module,file);return 0;
 }
 int main(int argc, char **argv) {
+  if (argc == 5 && StringRef(argv[1])=="--warning-sites")
+    return component_link::warnings::lower(argv[2],argv[3],argv[4]);
   if (argc == 5 && StringRef(argv[1])=="--ir") return packageIR(argv[2],argv[3],argv[4]);
-  if (argc != 4) {errs() << "native-component COMPONENT_JSON VERSIONS_JSON OUTPUT_BC\n";return 2;}
+  if (argc != 4 || StringRef(argv[1]).starts_with("--")) {
+    errs() << "native-component COMPONENT_JSON VERSIONS_JSON OUTPUT_BC\n"
+              "native-component --ir COMPONENT_JSON INPUT_BC OUTPUT_BC\n"
+              "native-component --warning-sites INPUT_BC SITES_TSV OUTPUT_BC\n";
+    return 2;
+  }
   auto componentValue = read(argv[1]), versionsValue = read(argv[2]);
   auto *component = componentValue.getAsObject(), *versions = versionsValue.getAsObject();
   if (!component || !versions) return 2;

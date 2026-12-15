@@ -1203,6 +1203,7 @@ def main():
         from tools.toolchain import HOME,_build
         work=HOME/'llvm-bpf'
         for path in (Path('tools/componentizer/component_link/native_component.cpp'),
+                     Path('tools/componentizer/component_link/returning_warnings.h'),
                      Path('tools/componentizer/native_import_names.h')):
             point(work/'source'/path,ROOT/path)
         binary=_build('native-component',work,jobs=os.cpu_count() or 1)

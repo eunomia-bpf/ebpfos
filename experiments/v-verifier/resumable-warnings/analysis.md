@@ -49,7 +49,8 @@ run=experiments/v-verifier/resumable-warnings/run.py
 The report reads the saved objects and guest logs without another boot.
 It sums the bytes in `.bpf.native` and counts eight-byte slots in every
 executable section, including `.text`. It checks each warning relocation
-against a call instruction and compares the count with the requests.
+against a call instruction and compares its constant argument with the
+request at the same position in the fixture.
 The publication column comes from the guest exit status after checking
 the diagnostic or the verified entry and rollback ID. To reconstruct
 the first eight rows, use `--report 5559` with the saved output directory
@@ -62,6 +63,31 @@ locations each returned 2. A missing site, changes to path, column or
 owner, a terminal trap, a repeatable warning, and changes to record size,
 line or format each returned 3. None of the eleven refusals emitted
 bitcode. The inputs remain in `refusals/` under the output directory.
+
+Run 5803 also checked the table boundaries against the linked start and
+stop symbols. The index counts every static record, starting at zero.
+Selecting the clock alone or reversing the input rows preserved index
+963 on this image. A negative index and an index of 2^32 both returned
+2 without output. All eight objects matched the previous run and the
+guest reported the same eight load failures.
+
+Run 5838 used the same image. Of 8,181 records, 2,499 matched the
+instruction, flags and empty format. Requiring both bytes in permanent
+text excluded 76 records. All 2,423 remaining records kept their original
+indices and pointed into read-only data. The four objects and their four
+replacements matched run 5832 byte for byte. Run 5839 also checked a
+two-byte trap crossing the text boundary and both format bounds.
+
+A separate boot (5840) tested two ext4 entries. Each replacement removed
+1,072 native bytes and retained its branch. `ext4_break_layouts` requested
+site 4719 and grew from 7 to 8 slots. `ext4_update_dx_flag` requested
+4877 and grew from 17 to 20. Both original loads returned `-EINVAL`.
+Both replacements stopped at the missing warning function.
+The private archive
+`results/verified-scopes/053cacab04-warning-ranges-574c81e469d6/raw.tar.gz`
+contains the comparison, both boots and the additional fixture selection.
+After extraction, replay the latter from the repository root with
+`python3 DIR/ext.py TREE DIR/ext report` and the root on the module path.
 
 The experiment reads the image's relative bug table and matches the full
 inline chain, including file, line, column and discriminator. It accepts
@@ -101,6 +127,34 @@ result determines which diagnostics the remaining pairs must match.
 Replaying 3811 preserved all four missing-function results. Replaying
 3897 and 3902 reproduced the same eight outcomes as 3915.
 
+Run 5887 repeated the eight direct entry attempts on revision
+`d46de410b0` and kernel `cf2b92bf6c1c`. It reproduced all the diagnostics
+and slot counts of 3915. The original objects contained 4,288, 4,288,
+4,288 and 1,072 native bytes respectively. Run 5900 used the experiment
+files from `aaba198f98` on the same prepared tree and image. The eight
+objects and four request files matched 5887 byte for byte.
+
+### Separate TCP callback comparison
+
+The [callback counters](reno.csv) are supplementary observations from
+two additional boots in run 5887 on kernel `cf2b92bf6c1c`. The run used
+the packager and site reader from `d46de410b0` and the [TCP fixture](https://github.com/eunomia-bpf/ebpfos/commit/72a78a76416bae65b49bbcd6fa4b72838153e8de)
+from `72a78a7641`. From the repository root, with the fixture extracted
+under `$d` and its `sites.py` linked to the site reader as in the
+[integration report](https://github.com/eunomia-bpf/ebpfos/pull/145), run
+
+```sh
+.venv/bin/python "$d/experiments/v-verifier/resumable-warnings/granted.py" "$tree" "$d/reno"
+```
+
+The fixture checks actual TCP callbacks, whose socket context differs from a
+direct function argument. Each column from attachment to detachment is
+a cumulative invocation count. The clean transfer grew the window from
+10 to 40 segments, matching native Reno. The two readers ran once each
+per loss trial. Growth ran four times on the clean connection and twice
+per loss trial. The counts stayed fixed after detachment. These observations
+do not count toward direct entry admission or establish warning delivery.
+
 ## Limits and conclusion
 
 The thirteen calls resolve to nine candidate records. Both TCP objects
@@ -111,7 +165,8 @@ call site, enforce context restrictions, share the original once state,
 and preserve reporting, taint, panic policy and normal continuation.
 Other call and store checks remain in force.
 
-The prototype removed the native payloads and preserved the continuations.
+The conversion removed the native payloads and preserved the continuations.
 The earlier image lacked the resident function. With it, argument,
-pointer and callee checks still prevent admission. No trusted or livepatch
-retry was used.
+pointer and callee checks still prevent direct entry admission.
+All three Reno callbacks ran through the TCP table with the field and
+site grants. No trusted or livepatch retry was used.
