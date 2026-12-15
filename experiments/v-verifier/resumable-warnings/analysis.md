@@ -253,3 +253,33 @@ and accepting the stores remain kernel checks.
 Run 3842 repeated the original two-policy test. The clean transfer
 held the window at 10 under the safe control and grew it from 10 to
 40 under livepatch. Only the latter executed the growth callback.
+
+## Do the emitted branches still return to the same operation?
+
+Runs 3846 and 3847 used revision `62053ba7b7` and the same native image
+as run 3827. The paired command and the recovery command above captured
+the running kernel's notes and BTF in all three boots. The 84 bytes of
+notes, including the build ID, and 4,997,796 bytes of type data matched
+the corresponding sections of the selected image. The build matters
+because the warning indices depend on the linked image.
+
+For each warning in these fixtures, the comparison checks the enclosing
+function, conditional opcode, comparison immediate, branch destination
+relative to the continuation, and the next operation's opcode, offset
+and immediate. Two fair sites save and restore a live register around
+the call. The check pairs those copies and requires a single fallthrough
+from the comparison through the site constant and call.
+
+| Object | Matched branches | First operation after returning |
+| --- | ---: | --- |
+| Reno | 4 | Four word stores |
+| CUBIC | 4 | Four word stores |
+| Fair | 4 | Two doubleword loads, one doubleword store and one wide immediate |
+| Clock | 1 | One word load |
+
+The four inlined Reno sites matched the ordinary Reno paths in order.
+The comparison allows different register assignments. It does not
+establish register value equivalence or authorize a warning effect.
+Run 3846 reproduced the eight objects and publication outcomes of run
+3822. Run 3847 reproduced the callback object of run 3841. Growth still
+stopped at the missing resident function before instruction verification.
