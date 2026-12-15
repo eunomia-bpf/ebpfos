@@ -224,6 +224,11 @@ struct item *exchange(struct box *p, struct item *v) {
     p->entries[1].right = v;
     return old;
 }
+void clear_slot(struct record *p) { p->left = 0; }
+void guarded_slot(struct record *p, struct item *v) {
+    if (v) p->right = v;
+}
+void raw_slot(struct record *p, unsigned long bits) { p->left = (struct item *)bits; }
 struct item *mixed(struct record *p, struct item *v) {
     struct item *old = p->one;
     p->one = v;
@@ -250,18 +255,25 @@ struct item *overlay(struct record *p, struct item *v) {
             return list(csv.DictReader(stream, delimiter='\t'))
 
     read, = rows('bounds.reads.tsv')
-    write, = rows('bounds.pointers.tsv')
-    for row in (read, write):
-        assert (row['function'], row['type'], row['field']) == ('exchange', 'record', '{left,right}'), row
+    writes = rows('bounds.pointers.tsv')
+    assert read['function'] == 'exchange' and read['unresolved_storage'] == '1'
+    for row in [read, *writes]:
+        assert (row['type'], row['field']) == ('record', '{left,right}'), row
         assert (row['offset'], row['bytes'], row['read_promotion']) == ('8', '8', '0'), row
-    assert read['unresolved_storage'] == '1' and write['value_obligation'] == 'unresolved_union_alias'
+    assert [(w['function'], w['value_obligation']) for w in writes] == [
+        ('exchange', 'unresolved_union_alias/maybe_null'),
+        ('clear_slot', 'unresolved_union_alias/null'),
+        ('guarded_slot', 'unresolved_union_alias/verify_nonnull_pointee'),
+        ('raw_slot', 'unresolved_union_alias/integer_address_not_pointee')]
     assert not rows('authority') and not rows('facts')
     # The representation writes already have load-time ranges, even for
     # the mixed unions whose active member cannot be determined.
     assert [(r['function'], r['offset'], r['size']) for r in rows('load')] == [
-        ('exchange', '48', '8'), ('mixed', '16', '8'), ('overlay', '24', '8')]
+        ('exchange', '48', '8'), ('clear_slot', '8', '8'), ('guarded_slot', '8', '8'),
+        ('raw_slot', '8', '8'), ('mixed', '16', '8'), ('overlay', '24', '8')]
     assert {r['function'] for r in rows('bounds.unknown.tsv')
-            if r['reason'] == 'unresolved_destination_span'} == {'exchange', 'mixed', 'overlay'}
+            if r['reason'] == 'unresolved_destination_span'} == {
+                'exchange', 'clear_slot', 'guarded_slot', 'raw_slot', 'mixed', 'overlay'}
 
 
 def main():

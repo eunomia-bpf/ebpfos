@@ -1616,6 +1616,31 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
           }
         }
       if (bindings.empty() || !bytes) {openWriter(false,function.getName(),std::to_string(site),"unbound_destination_or_extent");continue;}
+      // The value proof at this instruction is independent of the active
+      // member. Only a registered field may accumulate writer facts.
+      auto valueObligation=[&](PointerFact *counts) {
+        std::string obligation="maybe_null";
+        if (isa<ConstantPointerNull>(value) ||
+            (isa<ConstantInt>(value) && cast<ConstantInt>(value)->isZero())) {
+          if (counts) ++counts->nulls;
+          obligation="null";
+        } else {
+          SmallPtrSet<Value *,32> origins;
+          auto origin=pointerOrigin(value,origins,layout);
+          if (origin==PointerOrigin::IntegerAddress) {
+            if (counts) { ++counts->maybe;++counts->integerAddresses; }
+            obligation="integer_address_not_pointee";
+          } else if (origin==PointerOrigin::Source &&
+                     nonzeroAtStore(value,instruction,dominance,nonnullArguments,nonnullOptions)) {
+            if (counts) ++counts->candidates;
+            obligation="verify_nonnull_pointee";
+          } else {
+            if (counts) ++counts->maybe;
+            if (origin==PointerOrigin::Unknown) obligation="unproved_pointer_origin";
+          }
+        }
+        return obligation;
+      };
       // Array instances share a declaring field. Count each source store
       // once per field, while retaining every possible destination span in
       // the diagnostic writer table. Neither table promotes a pointer.
@@ -1634,7 +1659,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             if (slot && slot->aliases && counted.emplace(slot->root,slot->offset).second)
               pointerWrites<<function.getName()<<'\t'<<site<<'\t'<<slot->root<<'\t'
                   <<image.name(slot->root)<<'\t'<<slot->name<<'\t'<<slot->offset<<'\t'
-                  <<bytes<<"\tunresolved_union_alias\t"
+                  <<bytes<<"\tunresolved_union_alias/"<<valueObligation(nullptr)<<'\t'
                   <<unsigned(conditionalWrite || isa<AtomicCmpXchgInst>(instruction))<<"\t0\n";
           }
           // A scalar member cannot hold a pointer. Other regions, including
@@ -1759,26 +1784,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             }
           }
         }
-        std::string obligation="maybe_null";
-        if (isa<ConstantPointerNull>(value) ||
-            (isa<ConstantInt>(value) && cast<ConstantInt>(value)->isZero())) {
-          if (first) ++fact->nulls;
-          obligation="null";
-        } else {
-          SmallPtrSet<Value *,32> origins;
-          auto origin=pointerOrigin(value,origins,layout);
-          if (origin==PointerOrigin::IntegerAddress) {
-            if (first) { ++fact->maybe;++fact->integerAddresses; }
-            obligation="integer_address_not_pointee";
-          } else if (origin==PointerOrigin::Source &&
-                     nonzeroAtStore(value,instruction,dominance,nonnullArguments,nonnullOptions)) {
-            if (first) ++fact->candidates;
-            obligation="verify_nonnull_pointee";
-          } else {
-            if (first) ++fact->maybe;
-            if (origin==PointerOrigin::Unknown) obligation="unproved_pointer_origin";
-          }
-        }
+        auto obligation=valueObligation(first ? fact : nullptr);
         if(!stack)authority.emplace(binding.root,binding.offset,bytes,obligation);
         if(first)pointerWrites<<function.getName()<<'\t'<<site<<'\t'<<field->root<<'\t'
             <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t'

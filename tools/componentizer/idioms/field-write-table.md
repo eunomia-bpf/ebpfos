@@ -135,8 +135,11 @@ arrays or larger structures. When every named arm
 has the same pointer type ID at offset zero, one slot such as
 `{left,right}` names all alternatives in declaration order. Its offset
 is relative to the containing structure. The read keeps
-`unresolved_storage=1` and the write keeps an `unresolved_union_alias`
-obligation. Neither observation selects an active member, proves a
+`unresolved_storage=1`. Each write pairs `unresolved_union_alias/` with
+the same value obligation used for ordinary pointer stores. For example,
+`unresolved_union_alias/null` records an explicit clear, while
+`unresolved_union_alias/verify_nonnull_pointee` still requires a checked
+pointee. Neither observation selects an active member, proves a
 lifetime, or contributes to pointer authority or non-null candidates.
 
 Add `--pointer-table pointers.tsv --nullability facts.tsv` to analyze original
