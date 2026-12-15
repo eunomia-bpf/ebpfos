@@ -32,6 +32,10 @@ with the kernel verifier serving as the sole safety trust anchor:
    mark from resolved edges even when all local tags are absent. Its
    [premises](../../formal/Instances/EBPFOS/README.md#static-premises-and-their-checks)
    include complete target resolution and correct resident blocking facts.
+   The closure also covers explicit sleep and mutex acquisition. With
+   balanced frames, a typed start and sound native effects, a blocking
+   operation requires zero spin-lock and RCU depths in the current state
+   and at each suspended return point. Interrupts may be off on return.
    The [guest cases](../../runtime/tests/test_b1_closure.py) exercise the
    kernel separately, including sibling calls inside an RCU read section.
 3. **Bidirectional modular contract verification (`nonnull`, `readonly`, `buf+len`).**
@@ -52,7 +56,11 @@ with the kernel verifier serving as the sole safety trust anchor:
    explicit ops-table / subsystem entry contracts rather than unconstrained
    compiler annotations.
    The [B2 proof](../../formal/Instances/EBPFOS/SafeFrames.lean) covers
-   non-transferring frames. The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
+   non-transferring frames. For each lock, reader or reference held on
+   local entry, `inherited_history` excludes both acquisition and release
+   of that token throughout every finite prefix, including nested calls.
+   This assumes consistent token identities across aliases.
+   The [polling proof](../../formal/Instances/EBPFOS/SafePoll.lean)
    derives the instruction bound for a counted poll and isolates the
    producer progress assumption needed by an unbounded poll.
 6. **Real-bug negative corpus and KVM regression matrix.**
