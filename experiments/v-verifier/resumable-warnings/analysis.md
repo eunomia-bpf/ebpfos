@@ -154,3 +154,63 @@ python3 "$p/run.py" --replay-entries "$T" "$out/entries"
 python3 "$p/run.py" --clock-pair "$T" "$out/clock"
 python3 "$p/run.py" --replay-clock-pair "$T" "$out/clock"
 ```
+
+## Scheduler dependencies and load calculation
+
+Run 3896 used parent revision `9197937f0b` on compiler revision
+`9329534fe0` with kernel `81f3c1f685`. Two guests checked 25 publications
+against a sleeping PID. Each guest published and rolled back the control.
+The fair scheduler guest also published and rolled back
+`__accumulate_pelt_segments`. All three publications were verified under
+`safe`. Eleven original objects with native payloads failed with EINVAL.
+Their eleven lowered counterparts contained no native payload and failed
+with EACCES at the verified call boundary. No trusted fallback ran.
+
+Each step adds the next prepared source unit. The experiment checks
+the manifest against the supplied definitions and retains each earlier
+function's instruction bytes and relocation targets. It checks the
+definition of each local call and compares the full list of rejected
+calls, including repeats. A new definition can introduce more calls.
+
+| Entry | Added source unit | Unverified calls reported |
+| --- | --- | ---: |
+| update_rq_clock | entry alone | 2 |
+| | _update_idle_rq_clock_pelt | 1 |
+| | sched_clock_cpu | 3 |
+| | sched_clock | 1 |
+| set_next_task_fair | entry with update_cfs_rq_load_avg | 4 |
+| | __dequeue_entity | 4 |
+| | __rb_erase_color | 3 |
+| | __update_load_avg_se | 4 |
+| | __accumulate_pelt_segments | 3 |
+| | __update_load_avg_cfs_rq | 3 |
+| | hrtick_start_fair | 4 |
+
+Run 3887 omitted the co-located `native_sched_clock` definition from
+the manifest. The loader stopped before kernel verification. The final
+run takes the defined functions from each prepared unit. The last clock
+diagnostic names `bpf_ebpfos_x86_rdtsc`. Its service is registered for
+syscall programs. The component entry uses a tracing program. The final
+fair diagnostics name `__do_trace_pelt_se_tp`, `__SCT__tp_func_pelt_cfs_tp`,
+`__resched_curr` and `hrtick_start`. Neither scheduler root ran.
+
+A third guest executed a verified syscall test program with the same
+prepared segment calculation inlined. Its 18,198 results matched the
+fixed-point calculation using the kernel's 32 decay factors. Periods
+covered 1 through 2018, including the 2016 cutoff, and four large values
+around the 32-bit boundary and at the top of the 64-bit range. Each period
+used nine combinations of the leading and trailing contributions.
+The standalone and linked segment functions had identical 264-byte
+instruction bodies. Their read-only tables also matched the test program.
+This measures calculation results. It does not count scheduler invocations.
+
+All three guests matched the selected kernel notes and type data.
+All 25 publication objects matched run 3892 byte for byte. The separate
+test program, input records and return values matched run 3895.
+Use a fresh output directory for the first command. The second checks
+the retained files against the same prepared tree.
+
+```sh
+python3 "$p/run.py" --scheduler "$T" "$out/scheduler"
+python3 "$p/run.py" --replay-scheduler "$T" "$out/scheduler"
+```
