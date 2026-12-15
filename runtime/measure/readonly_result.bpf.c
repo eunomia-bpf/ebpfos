@@ -37,8 +37,9 @@ SEC("syscall") int control(void *ctx)
 #else
   const unsigned *input = values;
 #endif
-  const unsigned *p = nullable_result(CASE != 29, input, &values[1]);
-#if CASE == 33
+  /* Keep the constant non-null call as a control for the unknown choice. */
+  const unsigned *p = nullable_result(CASE == 37 ? choice : CASE != 29, input, &values[1]);
+#if CASE == 33 || CASE == 37
   return *p;
 #elif CASE == 34
   if (p) *(unsigned *)p = 11;
