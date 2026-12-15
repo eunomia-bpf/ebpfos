@@ -4,6 +4,9 @@ import errno
 import gzip
 import io
 import json
+import os
+import struct
+import subprocess
 from pathlib import Path
 
 from runtime.link.component_version import build_library
@@ -126,6 +129,65 @@ def check_publications(raw, cases):
                 assert pub['policy'] == policy and pub['entry_tiers'] == {name: 'verified'}
                 assert pub['tier'] == 'verified' and pub['scope'] == 'pid'
                 assert json.loads(read(prefix + '.rollback'))['rolled_back'] == pub['id']
+
+
+def check_prepared_entries(request, tmp_path, tree, label, cases, *, required_operation=None):
+    """Build ordinary entries and check both policies on the matching guest kernel."""
+    from tools import toolchain
+    from tools.aot.elf import ELF
+
+    native = tree / 'inputs/native.vmlinux'
+    prepared = tree / 'inputs/prepared'
+    providers = json.loads((prepared / 'source-providers.json').read_text())['units']
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results') / f'{label}-publication'
+    output.mkdir(parents=True, exist_ok=True)
+    census = toolchain.path('census-unit')
+    plugin = toolchain.path('btf-types.so')
+    codegen = toolchain.path('bpf-codegen')
+    entries = {}
+    for name in cases:
+        unit = providers[name][0]
+        work = tmp_path / name
+        work.mkdir()
+        typed, body = work / 'typed.bc', work / 'body.bc'
+        subprocess.run([census, '--type-btf', native, prepared / unit / 'load.bc', name, typed],
+                       check=True)
+        subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
+                        '-passes=ebpfos-btf-native-object-descriptions,verify', typed, '-o', body],
+                       env=dict(os.environ, EBPFOS_TYPE_BTF=str(native)), check=True)
+        subprocess.run([census, '--bindings', body, name, work / 'bindings.tsv'], check=True)
+        with (work / 'bindings.tsv').open() as src, (work / 'ids.csv').open('w') as dst:
+            subprocess.run([tree / 'compiler/koperation-ids', native], stdin=src, stdout=dst,
+                           check=True)
+        obj = work / 'version.o'
+        subprocess.run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
+                        '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
+                        '--source-invariants', body, '-o', obj], check=True)
+        sections = ELF(obj, machine=247).sections
+        assert not any(s.data for s in sections if s.name == '.bpf.native')
+        code, = (s.data for s in sections if s.name == 'component/' + name)
+        assert code and len(code) % 8 == 0, name
+        if required_operation is not None:
+            assert (0x85, 0x40, 0, required_operation) in struct.iter_unpack('<BBhi', code), name
+        entries[name] = obj
+
+    files = {}
+    launch = """set -e
+export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
+/bin/busybox cat /sys/kernel/notes > /output/kernel.notes
+/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
+""" + ordinary_entries(tmp_path, files, entries)
+    guest(tmp_path / 'guest', output, image.resolve(), files, launch, label,
+          memory_mib=1024, retire_staging=True)
+    raw = output / label
+    assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
+    sections = ELF(native).sections
+    for filename, section in [('kernel.notes', '.notes'), ('kernel.btf', '.BTF')]:
+        expected, = (s.data for s in sections if s.name == section)
+        with gzip.open(raw / (filename + '.gz')) as stream:
+            assert expected and stream.read() == expected
+    check_publications(raw, cases)
 
 
 def profile_inputs(request, directory):

@@ -52,6 +52,12 @@ It checks the clock operation in each emitted entry, publishes under
 both policies with PID scope and rolls back each version. This covers
 admission and publication only. It does not measure clock accuracy.
 
+With prepared ext4 bodies in `--runtime-tree` and the matching native image,
+`test_ext4_publication` checks eleven readers without extra boot grants.
+Five publish under both policies and five more under `livepatch` alone.
+The test checks the verifier diagnostic for each refusal and the rollback
+ID for each publication. It does not run filesystem workloads.
+
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
 case prepares its own inputs unless supplied explicitly. The
 `test_derived_state_families` case checks inode and socket summaries against
