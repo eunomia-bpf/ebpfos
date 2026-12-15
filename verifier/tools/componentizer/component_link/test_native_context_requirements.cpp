@@ -101,12 +101,16 @@ int main(int argc,char **argv) {
  assert(tail(pair,nullptr)=="variadic_tail_contract");
  assert(tail(nullptr,pair)=="variadic_tail_contract");
  unsigned checks=0;
- const char *contracts[]={"context_acquire:lock","context_release:lock",
-  "context_acquire_shared:lock","context_release_shared:lock","context_try_acquire_shared:1:lock",
-  "context_try_acquire:1:lock","context_require:lock",
-  "context_require:irq","context_require:rcu","context_require:reference",
-  "context_require_shared:lock","context_exclude:lock","context_future:unmodeled"};
- for(auto *contract:contracts)for(unsigned shape=0;shape<3;++shape)
+ // Keep the expected classifications independent of the decoder under test.
+ const struct { const char *name; bool precondition; } contracts[]={
+  {"context_acquire:lock",false},{"context_release:lock",false},
+  {"context_acquire_shared:lock",false},{"context_release_shared:lock",false},
+  {"context_try_acquire_shared:1:lock",false},{"context_try_acquire:1:lock",false},
+  {"context_require:lock",true},{"context_require:irq",true},
+  {"context_require:rcu",true},{"context_require:reference",true},
+  {"context_require_shared:lock",true},{"context_exclude:lock",true},
+  {"context_future:unmodeled",false}};
+ for(auto [contract,precondition]:contracts)for(unsigned shape=0;shape<3;++shape)
   for(unsigned mode=0;mode<9;++mode) {
    auto *n=btf__new_empty(),*c=btf__new_empty();
    auto make=[&](btf *types,bool native) {
@@ -134,8 +138,7 @@ int main(int argc,char **argv) {
    }
    // Non-context compiler metadata is not a calling requirement.
    assert(btf__add_decl_tag(c,"ebpfos.source.body:test",cf,-1)>0);
-   bool expected=mode==0 || ((mode==1||mode==3) &&
-                 ebpfos::component_link::entryContextPrecondition(contract));
+   bool expected=mode==0 || ((mode==1||mode==3) && precondition);
    assert(ebpfos::component_link::entryContextRequirements(n,nf,c,cf)==expected);
    assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
    btf__free(n);btf__free(c);++checks;
