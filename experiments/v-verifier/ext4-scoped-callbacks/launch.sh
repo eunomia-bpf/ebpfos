@@ -10,7 +10,7 @@ $b mkdir /sys/fs/cgroup/inside
 $b mount -t ext4 /dev/vda /mnt
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
 
-measure() {
+measure() (
     phase=$1
     prefix=/output/$phase
     ebpfos list > "$prefix.list"
@@ -32,7 +32,7 @@ measure() {
             esac
             if [ -n "$jit" ]; then
                 if [ "$name" = ext4_es_is_delayed ]; then
-                    jit=$($b printf '%x' "$((0x$jit + 12))")
+                    jit=$($b printf '%x' "$((0x$jit + 51))")
                 fi
                 set -- "$@" -e "mem:0x$jit:x"
             fi
@@ -41,27 +41,25 @@ measure() {
         /perf record -q -a -g -c 1 -o "$window.data" "$@" -- $b sh /exercise "$phase" > "$window.out" 2> "$window.err"
         /perf script -i "$window.data" > "$window.samples" 2> "$window.decode"
     done
-}
+)
 
-echo $$ > /output/pid
+echo $$ > /output/target
 measure before
-for scope in "$scope"; do
-    case "$scope" in
-        global) set -- ;;
-        pid) set -- --pid $$ ;;
-        cgroup) set -- --cgroup /sys/fs/cgroup/inside ;;
-    esac
-    prefix=/output/$scope
-    rc=0
-    ebpfos publish /readers --policy safe --library /libcomponent.so --scope "$scope" "$@" > "$prefix.json" 2> "$prefix.err" || rc=$?
-    echo "$rc" > "$prefix.rc"
-    if [ "$rc" = 0 ]; then
-        /info > /output/delayed.bin 2> /output/programs
-        measure "$scope"
-        if [ "$scope" = cgroup ]; then measure outside; fi
-        ebpfos rollback > "$prefix.rollback"
-    fi
-    ebpfos list > "$prefix.remaining"
-done
+case "$scope" in
+    global) set -- ;;
+    pid) set -- --pid $$ ;;
+    cgroup) set -- --cgroup /sys/fs/cgroup/inside ;;
+esac
+prefix=/output/$scope
+rc=0
+ebpfos publish /readers --policy safe --library /libcomponent.so --scope "$scope" "$@" > "$prefix.json" 2> "$prefix.err" || rc=$?
+echo "$rc" > "$prefix.rc"
+if [ "$rc" = 0 ]; then
+    /info > /output/delayed.bin 2> /output/programs
+    measure "$scope"
+    if [ "$scope" = cgroup ]; then measure outside; fi
+    ebpfos rollback > "$prefix.rollback"
+fi
+ebpfos list > "$prefix.remaining"
 measure after
 $b umount /mnt

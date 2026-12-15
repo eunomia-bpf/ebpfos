@@ -43,6 +43,10 @@ int main(void)
 		if (found++ || !info.verified_insns || info.jited_prog_len > sizeof(code) ||
 		    !address || !info.jited_prog_len)
 			return 1;
+		/* Check the status load and shift before sampling the load at +51. */
+		static const unsigned char load[] = { 0x48, 0x8b, 0x47, 0x20, 0x48, 0xc1, 0xe8, 0x3d };
+		if (info.jited_prog_len < 51 + sizeof(load) || memcmp(code + 51, load, sizeof(load)))
+			errx(1, "unexpected delayed reader body");
 		if (fwrite(code, 1, info.jited_prog_len, stdout) != info.jited_prog_len)
 			return 1;
 	}
