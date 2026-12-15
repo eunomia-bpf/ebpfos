@@ -105,6 +105,22 @@ def _record_commands(record):
     return run
 
 
+def result_declarations(obj):
+    """Keep the function identity and multiplicity of each return declaration."""
+    from tools.aot.elf import btf_types
+
+    types = btf_types(obj)
+    actual = []
+    for tag in types.values():
+        if tag['kind'] != 17 or not tag['name'].startswith('ret:'):
+            continue
+        target = types[tag['target']]
+        # A function declaration has component index -1. Keep duplicate tags.
+        assert target['kind'] == 12 and tag['payload'] == b'\xff' * 4, (obj.name, tag)
+        actual.append((target['name'], tag['name']))
+    return actual
+
+
 def loop_declarations(obj):
     """Keep every loop tag and require attachment to a whole function."""
     from tools.aot.elf import btf_types
