@@ -546,12 +546,34 @@ inserting any nonempty prefix, for the same grant and original identity.
 Extracting every slot and its immutable facts from the linked image
 remains a premise.
 
-`shared_once` uses a single bit per image ordinal across entries. A first
-report subject to panic has no continuation. On normal return,
-`returning_site` preserves the resolved root, resource state and caller
-stack. Given a complete list of writes to private scalar cells, the heap
-remains well typed for the same live objects and every protected cell
-retains its value.
+`shared_once` uses a single bit per image ordinal across entries. Panic on a
+first report stops the reporting context. A deferred request can already
+have returned to its caller. For the 16-bit flags in
+[`__report_bug` and `clear_once_table`](https://github.com/eunomia-bpf/ebpfos-linux/blob/574c81e469d66091ab24f5e82a54ad8b76166543/lib/bug.c#L197-L305),
+`Once.stable` proves that marking or clearing changes only bit 2.
+`Once.mark_delivery` relates the updated flags to the shared once state.
+After any serialized history, `Once.approved_delivery` gives the exact
+word for an approved site, assuming the initial flags agree with the
+linked records outside bit 2. A mark at the site suppresses later reports
+until a full clear. Without either event the initial bit decides.
+The word is `0x903` when fresh and `0x907` when suppressed. Both yield
+taint code 9. This covers serialized updates to one fixed image.
+
+For the [deferred reporting proposal](https://github.com/eunomia-bpf/ebpfos-linux/pull/23),
+`Deferred.pending_iff` identifies exactly when the bitmap contains a site.
+An enqueue that observed a clear DONE bit must follow the last take of
+that site, if any. Multiple requests may share one pending bit.
+`Deferred.authorized_take` traces a successful take to an authorized entry
+and eligible record, assuming those checks for each incoming request.
+That record supplies the eligibility premise for `Once.approved_delivery`.
+The worker uses the flags at report time, including intervening native
+reports and resets. The entry and ordinal grant in the proposal does
+not establish the stronger inline binding used by `scan`.
+
+On normal return from the request, `returning_site` preserves the
+resolved root, resource state and caller stack. Given a complete list
+of writes to private scalar cells, the heap remains well typed for the
+same live objects and every protected cell retains its value.
 
 The [candidate records](../../../experiments/v-verifier/resumable-warnings/analysis.md)
 provide no authority. The argument decoder, exact target and signature,
@@ -559,7 +581,8 @@ binding of the original inline chain and successor, resident context
 policy and immutable image facts must be accurate for this snapshot.
 The proof assumes sound native effects and serialized access to the
 original once state. It does not establish reporting, taint, panic policy,
-concurrent implementation behavior or successful kernel publication.
+worker scheduling, concurrent implementation behavior or successful
+kernel publication.
 
 `Publication.violations` lists every failing call index in program order.
 It checks each resolved target separately, including repeated calls to

@@ -279,6 +279,201 @@ theorem shared_once (seen : Nat → Bool) (i resume other : Nat) (panic later : 
   cases h : seen i <;> cases panic <;> simp [deliver, h, put]
   all_goals intro j ne; simp [ne]
 
+namespace Once
+
+/-- The shared 16-bit flags in a single resident image, indexed before
+filtering. Histories record completed updates in serialization order.
+A mark may originate from any entry using the same record. -/
+abbrev Flags := Nat → BitVec 16
+
+inductive Change where
+  | mark (index : Nat)
+  | clear
+  deriving DecidableEq
+
+def update (f : Flags) : Change → Flags
+  | .mark i => put f i (f i ||| 4)
+  | .clear => fun i => f i &&& ~~~4
+
+def seen (f : Flags) (i : Nat) : Bool := (f i).getLsbD 2
+
+private theorem mask_bit {j : Nat} (small : j < 16) :
+    (4 : BitVec 16).getLsbD j = decide (j = 2) := by
+  have all : ∀ k : Fin 16, (4 : BitVec 16).getLsbD k.val = decide (k.val = 2) := by decide
+  exact all ⟨j, small⟩
+
+private theorem recover (v : BitVec 16) :
+    v = if v.getLsbD 2 then (v &&& ~~~4) ||| 4 else v &&& ~~~4 := by
+  apply BitVec.eq_of_getLsbD_eq
+  intro j small
+  by_cases eq : j = 2
+  · subst j
+    cases bit : v.getLsbD 2 <;> simp [bit, BitVec.getLsbD_not, mask_bit small, small]
+  · split <;>
+      simp only [BitVec.getLsbD_or, BitVec.getLsbD_and, BitVec.getLsbD_not, mask_bit small] <;>
+      simp [eq, small]
+
+/-- Neither operation changes the warning kind, message flags, taint
+code or any other bit outside BUGFLAG_DONE, even at unrelated slots. -/
+theorem stable (f : Flags) (changes : List Change) (i : Nat) :
+    changes.foldl update f i &&& ~~~4 = f i &&& ~~~4 := by
+  induction changes generalizing f with
+  | nil => rfl
+  | cons c cs ih =>
+    rw [List.foldl_cons, ih]
+    cases c with
+    | clear => simp [update, BitVec.and_assoc]
+    | mark k =>
+      by_cases same : i = k
+      · subst k
+        simp only [update, put, if_pos rfl]
+        apply BitVec.eq_of_getLsbD_eq
+        intro j small
+        simp only [BitVec.getLsbD_and, BitVec.getLsbD_or, BitVec.getLsbD_not, mask_bit small]
+        have bit := mask_bit small
+        by_cases eq : j = 2 <;> simp [eq, small] at bit <;> simp [eq, small, bit]
+      · simp [update, put, same]
+
+/-- The newest mark of this record or global clear determines whether
+reporting is suppressed. Unrelated calls do not shadow an earlier mark. -/
+def latest (initial : Bool) (i : Nat) (changes : List Change) : Bool :=
+  match changes.reverse.find? (fun c => c == .clear || c == .mark i) with
+  | some (.mark _) => true
+  | some .clear => false
+  | none => initial
+
+theorem seen_history (f : Flags) (changes : List Change) (i : Nat) :
+    seen (changes.foldl update f) i = latest (seen f i) i changes := by
+  rw [← List.reverse_reverse changes]
+  generalize changes.reverse = xs
+  induction xs with
+  | nil => rfl
+  | cons c cs ih =>
+    rw [List.reverse_cons, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    cases c with
+    | clear => simp [latest, update, seen, List.find?_cons, BitVec.getLsbD_not]
+    | mark k =>
+      by_cases eq : i = k
+      · subst k
+        simp [latest, seen, update, put, List.find?_cons]
+      · have different : (Change.mark k == Change.mark i) = false := by
+          simp [Ne.symm eq]
+        simpa [update, put, seen, eq, latest, List.find?_cons, different] using ih
+
+/-- The mutable flag view after a report agrees with the abstract
+shared once state at every ordinal. A repeated request is idempotent. -/
+theorem mark_delivery (f : Flags) (i resume : Nat) (panic : Bool) :
+    seen (update f (.mark i)) = (deliver (seen f) i resume panic).seen := by
+  funext j
+  by_cases eq : j = i
+  · subst j
+    cases h : seen f i <;> simp [deliver, h, put] <;> simp [update, put, seen]
+  · simp [deliver, seen, update, put, eq]
+    split <;> simp [put, eq, seen]
+
+/-- Given an eligible linked record, a matching resident flag word
+may be fresh or already marked. A first report carries the original
+taint code. Panic prevents resumption only on an unsuppressed report. -/
+theorem approved_delivery {t : Linked.Table} {i : Nat} {f : Flags}
+    (eligible : ∃ o, t.rows[i]? = some (some ⟨o, 0x903, 12, true, false⟩))
+    (original : ∀ j r, t.rows[j]? = some (some r) → (f j &&& ~~~4).toNat = r.flags)
+    (changes : List Change) (workerNext : Nat) (panic : Bool) :
+    let now := changes.foldl update f
+    let prior := latest (seen f i) i changes
+    let d := deliver (seen now) i workerNext panic
+    now i = (if prior then 0x907 else 0x903) ∧
+    now i >>> 8 = 9 ∧ d.reported = !prior ∧
+    d.next = (if !prior && panic then none else some workerNext) := by
+  obtain ⟨o, found⟩ := eligible
+  have flags : f i &&& ~~~4 = 0x903 :=
+    BitVec.eq_of_toNat_eq (original i _ found)
+  have word := recover (changes.foldl update f i)
+  rw [stable, flags, ← seen, seen_history] at word
+  dsimp only
+  rw [word]
+  simp only [deliver, seen_history]
+  cases latest (seen f i) i changes <;> cases panic <;> simp
+
+end Once
+
+namespace Deferred
+
+/-- A request records the DONE value observed before the bitmap update.
+A take is a worker's test-and-clear, successful only on a set bit.
+Neither is a change to the resident once flags. -/
+inductive Event where
+  | request (entry site : Nat) (done : Bool)
+  | take (site : Nat)
+  deriving DecidableEq
+
+def step (bits : Nat → Bool) : Event → Nat → Bool
+  | .request _ i false => put bits i true
+  | .request _ _ true => bits
+  | .take i => put bits i false
+
+def pending (events : List Event) : Nat → Bool :=
+  events.foldl step (fun _ => false)
+
+private theorem bit_iff (events : List Event) (bits : Nat → Bool) (i : Nat) :
+    events.foldl step bits i = true ↔
+      (bits i = true ∧ Event.take i ∉ events) ∨
+      ∃ before entry after, events = before ++ .request entry i false :: after ∧
+        Event.take i ∉ after := by
+  induction events generalizing bits with
+  | nil => simp
+  | cons e es ih =>
+    rw [List.foldl_cons, ih]
+    have split : (∃ before entry after,
+        e :: es = before ++ .request entry i false :: after ∧ Event.take i ∉ after) ↔
+        ((∃ entry, e = .request entry i false) ∧ Event.take i ∉ es) ∨
+        ∃ before entry after, es = before ++ .request entry i false :: after ∧
+          Event.take i ∉ after := by
+      constructor
+      · rintro ⟨before, entry, after, eq, survives⟩
+        cases before with
+        | nil =>
+          obtain ⟨rfl, rfl⟩ := List.cons.inj eq
+          exact Or.inl ⟨⟨entry, rfl⟩, survives⟩
+        | cons a rest => exact Or.inr ⟨rest, entry, after, (List.cons.inj eq).2, survives⟩
+      · rintro (⟨⟨entry, rfl⟩, survives⟩ | ⟨before, entry, after, rfl, survives⟩)
+        · exact ⟨[], entry, es, rfl, survives⟩
+        · exact ⟨e :: before, entry, after, rfl, survives⟩
+    rw [split]
+    cases e with
+    | take j =>
+      by_cases eq : i = j <;> simp [step, put, eq]
+    | request entry j done =>
+      by_cases eq : i = j <;> cases done <;> simp [step, put, eq, or_assoc]
+      · exact fun _ survives => Or.inl survives
+      · simp [Ne.symm eq]
+
+/-- Requests for one site coalesce until the next take. An observation
+of DONE, a native report or a reset does not cancel a pending request. -/
+theorem pending_iff {events : List Event} {i : Nat} :
+    pending events i = true ↔
+      ∃ before entry after, events = before ++ .request entry i false :: after ∧
+        Event.take i ∉ after := by
+  simp [pending, bit_iff]
+
+/-- At a successful take, the worker can recover an authorized source
+in the history without retaining component memory in the bitmap. This
+uses an entry grant, independently of any stronger inline-site check. -/
+theorem authorized_take {events : List Event} {i : Nat} {t : Linked.Table}
+    {grant : Nat → Nat → Prop}
+    (admitted : ∀ entry j done, Event.request entry j done ∈ events →
+      grant entry j ∧ j < 2^32 ∧ ∃ o, t.rows[j]? = some (some ⟨o, 0x903, 12, true, false⟩))
+    (hit : pending events i = true) :
+    (∃ before entry after, events = before ++ .request entry i false :: after ∧
+      Event.take i ∉ after ∧ grant entry i) ∧
+    i < 2^32 ∧ (∃ o, t.rows[i]? = some (some ⟨o, 0x903, 12, true, false⟩)) ∧
+    pending (events ++ [.take i]) i = false := by
+  obtain ⟨before, entry, after, eq, survives⟩ := pending_iff.mp hit
+  obtain ⟨allowed, small, found⟩ := admitted entry i false (by rw [eq]; simp)
+  exact ⟨⟨before, entry, after, eq, survives, allowed⟩, small, found,
+    by simp [pending, List.foldl_append, step, put]⟩
+
+end Deferred
+
 /-- The resident report may update private scalar cells. The list must
 cover all writes, including any once and taint storage in the heap. -/
 def store (heap : Heap) (writes : List (Address × Nat)) : Heap :=
@@ -306,27 +501,28 @@ theorem report_frame {heap : Heap} {schema : Schema} {live : Nat → Nat → Pro
     have ne : a ≠ x.1 := fun eq => outside (eq ▸ inside)
     simp [put, ne]
 
-/-- Bind the checked slot to its resolved entry. The normal successor
-preserves the resource state, caller stack and root admission. The
+/-- Bind the checked slot to its resolved entry. The caller's return is
+independent of subsequent reporting. The normal successor preserves
+the resource state, caller stack and root admission. The
 memory conclusion uses the complete resident write footprint. -/
 theorem returning_site {resolve : Nat → Option Nat} {resources : List Resource}
     {required : List Root} {r : Root} {entry : ContextTyping.Function}
     {heap : Heap} {schema : TypedFields.Schema} {live : Nat → Nat → Prop}
     {protectedCell : Address → Prop} {writes : List (Address × Nat)}
-    {result : ContextTyping.State} {seen : Nat → Bool} {panic : Bool} {next : Nat} {i : Nat}
+    {result : ContextTyping.State} {i : Nat}
     (checked : check p = true) (safe : Admitted p b)
     (roots : checkRoots p b.member resolve resources required = true) (needed : r ∈ required)
     (binding : resolve r.slot = some root) (first : p.functions[root]? = some entry)
     (sites : scan p b w r.slot root arg = true) (sound : NativeSound native)
     (run : ContextTyping.Execution (ContextTyping.Step p native) ⟨entry.entry, r.before, []⟩ u)
     (found : p.nodes[u.pc]? = some n) (call : n.action = .call w.target resume)
-    (operand : arg u.pc = some i) (normal : (deliver seen i resume panic).next = some next)
+    (operand : arg u.pc = some i)
     (returned : ∃ g, p.functions[w.target]? = some g ∧ native g u.state result)
     (typed : TypedFields.HeapTyped schema live heap)
     (privateWrites : ∀ x ∈ writes, ¬ protectedCell x.1 ∧ schema x.1 = .scalar) :
     Approved w ⟨r.slot, root, n.owner, u.pc, resume, u.state⟩ (some i) ∧
-    next = resume ∧ result = u.state ∧ b.member w.target = none ∧
-    checkResume p b root ⟨next, result, u.stack⟩ = true ∧
+    result = u.state ∧ b.member w.target = none ∧
+    checkResume p b root ⟨resume, result, u.stack⟩ = true ∧
     TypedFields.HeapTyped schema live (store heap writes) ∧
     ∀ a, protectedCell a → store heap writes a = heap a := by
   obtain ⟨_, id, f, resolved, lookup, tier, _, _, _, _, initial⟩ :=
@@ -346,9 +542,6 @@ theorem returning_site {resolve : Nat → Option Nat} {resources : List Resource
       exact ⟨node, atEntry, owner.symm ▸ tier, trivial⟩
   obtain ⟨approved, _, external, _, fn, callee, ext, pre, post⟩ :=
     reached checked safe sites initial start sound run found call
-  have successor : next = resume := by
-    cases h : seen i <;> cases panic <;> simp [deliver, h] at normal <;> exact normal.symm
-  subst next
   have paused := resume_preserved checked safe initial sound run
   obtain ⟨g, lookup, executed⟩ := returned
   have eq := Option.some.inj (lookup.symm.trans callee)
@@ -356,7 +549,7 @@ theorem returning_site {resolve : Nat → Option Nat} {resources : List Resource
   have step : ContextTyping.Step p native u ⟨resume, result, u.stack⟩ :=
     .nativeCall found call callee ext executed
   rw [operand] at approved
-  exact ⟨approved, rfl, (sound _ _ _ ext pre.symm executed).trans post, external,
+  exact ⟨approved, (sound _ _ _ ext pre.symm executed).trans post, external,
     resume_preserved checked safe paused sound (.cons step (.nil _)),
     report_frame typed privateWrites⟩
 

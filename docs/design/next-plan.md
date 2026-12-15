@@ -160,8 +160,12 @@ path calls into a `trusted` callee (see issue #2).
    context and successor. The ordinal counts every 12-byte slot from the
    start of the linked table. With a fixed grant, inserting records at the
    front invalidates the old number even if it still lies in the table.
-   A normal return preserves the checked stack and
-   resource state. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/analysis.md)
+   Across serialized updates, a mark by any entry sharing the site
+   suppresses another report until the next full clear. Neither operation
+   changes the taint code. A successful worker take requires a request
+   that observed a clear once bit since the previous take of that site.
+   Caller return preserves the checked stack and resource state
+   independently of later reporting. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/analysis.md)
    supplies candidate numbers. Resident authorization, the actual reporting
    effects and their write footprint remain separate obligations.
    The [scoped rule proof](../../formal/Instances/EBPFOS/RuleSelection.lean)
