@@ -40,6 +40,14 @@ echo 'p:lifes/attached ext4_fill_super+0x82 sb=%bx:x64 sbi=+856(%bx):x64 object=
 echo 'p:lifes/fail_clear ext4_fill_super+0x832 sb=%bx:x64 sbi=+856(%bx):x64' >> kprobe_events
 echo 'p:lifes/fail_free ext4_fill_super+0x891 sb=%bx:x64 sbi=+856(%bx):x64 object=%di:x64' >> kprobe_events
 echo 'p:lifes/put_free ext4_put_super+0x329 sb=%r14:x64 sbi=+856(%r14):x64 object=%di:x64' >> kprobe_events
+echo 'p:lifes/alloc_size ext4_fill_super+0x33 sb=%bx:x64 bytes=%dx:u64' >> kprobe_events
+echo 'p:lifes/alloc_result ext4_fill_super+0x38 sb=%bx:x64 object=%ax:x64' >> kprobe_events
+for spec in block_bitmap:9:ax inode_bitmap:10:ax inode_table:10:ax free_group_clusters:13:dx free_inodes_count:13:dx itable_unused_count:13:dx; do
+    name=${spec%%:*}
+    rest=${spec#*:}
+    reg=${rest#*:}
+    echo "p:lifes/desc_$name ext4_$name+${rest%:*} sb=%di:x64 object=%$reg:x64 sbi=+856(%di):x64 width=+0(%$reg):u64" >> kprobe_events
+done
 echo 1 > events/lifes/enable
 ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExit(main())' "$@"; }
 

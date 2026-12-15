@@ -21,7 +21,9 @@ def check_sites(vmlinux):
     addresses = {}
     for _, name, index, addr, size in kernel.functions():
         if name in {"ext4_fill_super", "ext4_put_super", "__brelse", "ext4_has_journal_option",
-                    "__ext4_sb_bread_gfp", "kfree"}:
+                    "__ext4_sb_bread_gfp", "kfree", "__kmalloc_cache_noprof",
+                    "ext4_block_bitmap", "ext4_inode_bitmap", "ext4_inode_table",
+                    "ext4_free_group_clusters", "ext4_free_inodes_count", "ext4_itable_unused_count"}:
             section = kernel.sections[index]
             pos = addr - section.header[3]
             assert name not in bodies
@@ -36,6 +38,17 @@ def check_sites(vmlinux):
     # Store the accepted buffer in s_sbh, immediately before the installed probe.
     assert fill[0x524:0x528] == bytes.fromhex("4d896e60")
     assert put[0x2ef:0x2fa] == bytes.fromhex("49c786 58030000 00000000")
+    # First allocation size in edx, result in rax before the null test.
+    assert fill[0x29:0x33] == bytes.fromhex("bac0080000 bec00d0000")
+    assert fill[0x38:0x41] == bytes.fromhex("41bcf4ffffff 4885c0")
+    # Each probe observes the private base at the original 64-byte comparison.
+    for name, low in (("block_bitmap", "8b0e"), ("inode_bitmap", "8b4e04"),
+                      ("inode_table", "8b4e08")):
+        assert bodies["ext4_" + name].startswith(bytes.fromhex(low + "488b8758030000 48833840"))
+    for name, low in (("free_group_clusters", "0c"), ("free_inodes_count", "0e"),
+                      ("itable_unused_count", "1c")):
+        assert bodies["ext4_" + name].startswith(bytes.fromhex(
+            "0fb74e" + low + "488b9758030000 31c0 48833a40"))
     # The parent in rbx receives r15, then clears it on failed mounts.
     assert fill[0x7b:0x82] == bytes.fromhex("4c89bb 58030000")
     assert fill[0x832:0x83d] == bytes.fromhex("48c783 58030000 00000000")
@@ -49,7 +62,8 @@ def check_sites(vmlinux):
     # Capture the second return before checking for an error or storing s_es.
     assert fill[0x989:0x98c] == bytes.fromhex("4989c5")
     assert fill[0x993:0x999] == bytes.fromhex("483d00f0ffff")
-    for name, pos, target in (("ext4_fill_super", 0x984, "__ext4_sb_bread_gfp"),
+    for name, pos, target in (("ext4_fill_super", 0x33, "__kmalloc_cache_noprof"),
+                              ("ext4_fill_super", 0x984, "__ext4_sb_bread_gfp"),
                               ("ext4_fill_super", 0x1117, "ext4_has_journal_option"),
                               ("ext4_fill_super", 0x430, "__brelse"),
                               ("ext4_fill_super", 0x927, "__brelse"),

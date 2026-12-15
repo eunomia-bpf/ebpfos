@@ -29,24 +29,35 @@ def mounts(trace):
 
     def take(kind, pid=None, **expected):
         actual, task, values = next(rows)
+        while actual.startswith("desc_"):
+            # The first event after a clear must never be another reader.
+            assert live and (values["sb"], values["object"]) == live
+            assert values["sbi"] == values["object"] and values["width"] in (32, 64)
+            actual, task, values = next(rows)
         assert actual == kind and (pid is None or task == pid), (actual, kind)
         assert expected.items() <= values.items(), kind
         return task, values
 
     def failed(pid, sb, sbi, rc):
+        nonlocal live
         take("fail_clear", pid, sb=sb, sbi=sbi)
+        live = None
         take("fail_free", pid, sb=sb, sbi=0, object=sbi)
         take("finish", pid, rc=rc)
 
+    live = None
     reuse = 0
     tasks = []
     for attempt in ("bad_magic", "short", "bad_option", "ok"):
         pid, first = take("resize", size=2048 if attempt == "short" else 4096)
         sb = first["sb"]
         take("start", pid, sb=sb)
-        _, attached = take("attached", pid, sb=sb)
+        take("alloc_size", pid, sb=sb, bytes=2240)
+        _, allocation = take("alloc_result", pid, sb=sb)
+        _, attached = take("attached", pid, sb=sb, object=allocation["object"])
         sbi = attached["sbi"]
         assert sbi == attached["object"] != 0
+        live = (sb, sbi)
         take("resize", pid, sb=sb, size=1024)
         _, read = take("got", pid)
         _, initial = take("initial", pid, sbi=sbi, bh=read["bh"], held=0)
@@ -81,6 +92,7 @@ def mounts(trace):
             task, _ = take("put", sb=sb)
             take("unload", task, bh=second["bh"], sbi=sbi)
             take("clear_info", task, sbi=0)
+            live = None
             take("put_free", task, sb=sb, sbi=0, object=sbi)
             take("done", task)
     assert next(rows, None) is None
