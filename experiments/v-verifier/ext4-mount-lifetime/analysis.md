@@ -59,6 +59,14 @@ directories to `check.py 5827=first 5829=second` to reproduce
 [results.csv](results.csv). Keep the traces private because they contain
 guest addresses.
 
+Earlier jobs 5782 and 5784 ran the same three phases at `f5ac8e8ad8`,
+before the kernel notes and program ID checks existed. Their archive
+`results/verified-scopes/f5ac8e8ad8-ext4-mount-574c81e469d6/raw.tar.gz`
+holds them under `fifth` and `final`. Replayed with `check.py` from
+`18a075e78b`, each recorded the same rows: 2 reloads, 2 with the same
+address and a new buffer, and 2 hits per phase, native before and after,
+verified while active.
+
 These observations cover two mount failures and a successful unmount.
 They do not establish a bound on every filesystem's private object,
 cover a failed second read, or establish full-path verification.
