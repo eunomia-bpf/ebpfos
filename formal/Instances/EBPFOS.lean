@@ -15,6 +15,7 @@ import Instances.EBPFOS.TypedFields
 import Instances.EBPFOS.SafeFrames
 import Core
 import Instances.EBPFOS.Scalar
+import Instances.EBPFOS.SafePoll
 import Instances.EBPFOS.Leaf
 import Instances.EBPFOS.Entry
 import Instances.EBPFOS.CertifiedLeaves
@@ -31,6 +32,7 @@ import Instances.EBPFOS.Progress
 import Instances.EBPFOS.ImplementationProgress
 import Instances.EBPFOS.Queued
 import Instances.EBPFOS.FieldReader
+import Instances.EBPFOS.SafeEntry
 import Instances.EBPFOS.FieldWriter
 import Instances.EBPFOS.SafeFields
 import Instances.EBPFOS.FieldRecords

@@ -77,10 +77,18 @@ int native_refs(object_t *object __arg_trusted, __u64 skip)
 #elif defined(TWO)
 	struct dentry *second = dget_parent(object);
 
+#ifdef REVERSE
+	if (second)
+		dput(second);
+#ifndef PARTIAL
+	dput(parent);
+#endif
+#else
 	dput(parent);
 #ifndef PARTIAL
 	if (second)
 		dput(second);
+#endif
 #endif
 #elif !defined(LEAK)
 	typeof(&dput) put = dput;
