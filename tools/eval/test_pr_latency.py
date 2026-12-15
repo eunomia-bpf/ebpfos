@@ -217,9 +217,27 @@ def test_paired_summary_copied_export(tmp_path, monkeypatch, capsys, duplicate):
     assert '### Comparison 2' in capsys.readouterr().out
 
 
+def test_host_cpu_samples(tmp_path):
+    from tools.kvm_guest import _sample_vcpus
+
+    task = tmp_path/'task'
+    samples = []
+    for tid, name in enumerate(['CPU 0/KVM', 'CPU 1/KVM', 'worker', 'gone']):
+        thread = task/str(tid)
+        thread.mkdir(parents=True)
+        if name != 'gone':
+            (thread/'stat').write_text(f'{tid} ({name}) R ' + '0 ' * 35 + f'{tid+7} 0')
+    _sample_vcpus(tmp_path, samples)
+    assert sorted((s['vcpu'], s['host_cpu']) for s in samples) == [(0, 7), (1, 8)]
+
+
 def test_record_build_revisions(tmp_path, monkeypatch, capsys):
     def export(work, out, image, files, launch, label, **kwargs):
+        assert kwargs['record_placement']
         write_samples(out/label, [1] * (bench.WARMUP + bench.ROUNDS))
+        samples = [] if out == base else [dict(vcpu=0, host_cpu=9), dict(vcpu=1, host_cpu=2),
+                                          dict(vcpu=0, host_cpu=3), dict(vcpu=0, host_cpu=9)]
+        (out/'latency-placement.json.gz').write_bytes(gzip.compress(json.dumps(samples).encode()))
 
     def invoke(*args):
         monkeypatch.setattr(sys, 'argv', ['pr_latency', *map(str, args)])
@@ -236,6 +254,9 @@ def test_record_build_revisions(tmp_path, monkeypatch, capsys):
     for name in ('run.json', 'summary.json'):
         record = json.loads((current/name).read_text())
         assert record['input_revisions'] == {'kernel': 'kernel-a', 'library': 'lib-b'}
+    assert record['vcpu0_host_cpus'] == [9, 3, 9]
+    assert 'main host CPUs observed for vCPU 0 over the boot (0 samples) — unavailable' in report
+    assert 'this PR host CPUs observed for vCPU 0 over the boot (3 samples) — 3, 9' in report
     assert 'main uses kernel `kernel-a` and component library `lib-a`' in report
     assert 'this PR uses kernel `kernel-a` and component library `lib-b`' in report
     assert 'cpu, 4 vCPUs, 2048 MiB, cgroup scope' in report
