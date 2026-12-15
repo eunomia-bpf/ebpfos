@@ -1302,6 +1302,52 @@ static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
     unsigned root,uint64_t offset,unsigned bytes,std::set<unsigned> &active) {
   return storedField(image,root,offset,bytes,active,true);
 }
+// Link an unresolved pointer store to the two loads it actually uses.
+// The two records can have independent owners. Neither the loaded base nor
+// the byte displacement establishes a live allocation or a valid extent.
+static void recordLoadedSources(raw_ostream &out,StoreInst &store,unsigned site,
+    const ebpfos::Address &address,const ebpfos::BTF &image,
+    DenseMap<const Instruction *,unsigned> &indices) {
+  Value *value=store.getValueOperand();
+  if(!store.isSimple() || !value->getType()->isPointerTy() ||
+      value->getType()->getPointerAddressSpace())return;
+  const auto &layout=store.getModule()->getDataLayout();
+  int64_t offset=0;
+  auto *owner=dyn_cast<LoadInst>(GetPointerBaseWithConstantOffset(
+      store.getPointerOperand(),offset,layout));
+  if(!owner || !owner->isSimple() || offset!=address.offset)return;
+  auto *index=dyn_cast<GetElementPtrInst>(value);
+  if(index && (index->getNumIndices()!=1 || !index->getSourceElementType()->isIntegerTy(8)))return;
+  auto *source=dyn_cast<LoadInst>(index ? index->getPointerOperand():value);
+  if(!source || !source->isSimple())return;
+  unsigned bytes=layout.getPointerSize(0);
+  std::set<unsigned> path;
+  auto target=pointerField(image,address.object,offset,bytes,path);
+  if(!target || target->name.empty())return;
+  auto loadedField=[&](LoadInst *load)->std::optional<PointerField> {
+    auto cells=SourceAccesses->writes(load->getPointerOperand(),bytes);
+    if(cells.size()!=1)return {};
+    std::set<unsigned> active;
+    return pointerField(image,cells[0].object,cells[0].offset,bytes,active);
+  };
+  auto base=loadedField(owner),input=loadedField(source);
+  if(!base || base->name.empty() || !input || input->name.empty())return;
+  if(indices.empty()) {
+    unsigned n=0;
+    for(auto &inst:instructions(store.getFunction()))indices[&inst]=n++;
+  }
+  auto field=[&](const PointerField &f) {
+    out<<'\t'<<f.root<<'\t'<<image.name(f.root)<<'\t'<<f.name<<'\t'<<f.offset;
+  };
+  out<<store.getFunction()->getName()<<'\t'<<site;
+  field(*target);
+  out<<'\t'<<indices.lookup(owner);
+  field(*base);
+  out<<'\t'<<indices.lookup(source);
+  field(*input);
+  out<<'\t'<<(index ? "byte_gep" : "direct")<<"\t1\t0\n";
+}
+
 struct ScalarHintFact {
   uint64_t maximum=0,writes=0,guarded=0,initializers=0,byteMaximum=0;
   bool unproved=false,bytewise=false;
@@ -1382,6 +1428,12 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   raw_fd_ostream fieldReads(WriterBounds+".reads.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   fieldReads<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tbytes\tunresolved_storage\tread_promotion\n";
+  raw_fd_ostream sources(WriterBounds+".sources.tsv",ec);
+  if(ec){errs()<<ec.message()<<'\n';return 1;}
+  sources<<"function\tinstruction\tbtf_id\ttype\tfield\toffset"
+           "\tbase_load\tbase_btf_id\tbase_type\tbase_field\tbase_offset"
+           "\tvalue_load\tvalue_btf_id\tvalue_type\tvalue_field\tvalue_offset"
+           "\tadjustment\tphase_obligation\tread_promotion\n";
   raw_fd_ostream openWriters(WriterBounds+".unknown.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   openWriters<<"count_domain\tfunction\tinstruction\treason\tcallee\n";
@@ -1415,6 +1467,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
     DominatorTree dominance(function);
     std::set<std::tuple<unsigned,uint64_t,unsigned,std::string>> authority;
     std::set<std::tuple<Value *,unsigned,uint64_t>> summarized;
+    DenseMap<const Instruction *,unsigned> indices;
     unsigned instructionIndex=0;
     for (Instruction &instruction:instructions(function)) {
       unsigned site=instructionIndex++;
@@ -1606,6 +1659,8 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       // and the unknown writer; never mix it into a declaring field's values.
       if(bindings.empty() && SourceAccesses)
         for(auto address:SourceAccesses->writes(destination,bytes)) {
+          if(auto *store=dyn_cast<StoreInst>(&instruction))
+            recordLoadedSources(sources,*store,site,address,image,indices);
           bool guarded=guardedReturnLayout(destination,address.object,address.offset,instruction,dominance);
           effects<<function.getName()<<'\t'<<site<<'\t'
               <<(guarded ? "guarded_return_layout_candidate" : "source_aggregate_layout_candidate")<<'\t'
