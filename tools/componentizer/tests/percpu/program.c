@@ -13,6 +13,31 @@ SEC("syscall") int joined(void *ctx)
 {
 	volatile int *request = ctx;
 	int cpu = request[0];
+#ifdef JOINED_POINTER
+	volatile int *number;
+	if (request[1]) {
+#ifdef INNER_NULL
+		if (cpu & 2)
+			number = 0;
+		else
+#elif defined(NESTED_CHOICE)
+		if (cpu & 2)
+			number = (void *)((unsigned long)&cpu_number + __per_cpu_offset[cpu ^ 1]);
+		else
+#endif
+			number = (void *)((unsigned long)&cpu_number + __per_cpu_offset[cpu]);
+	} else
+#ifdef NULL_ARM
+		number = 0;
+#else
+		number = (void *)((unsigned long)&cpu_number + __per_cpu_offset[cpu ^ 4]);
+#endif
+#ifdef INTEGER_GUARD
+	return (unsigned long)number ? *number : -1;
+#else
+	return number ? *number : -1;
+#endif
+#else
 	long index;
 
 #ifdef BOUNDED_INDEX
@@ -72,6 +97,7 @@ SEC("syscall") int joined(void *ctx)
 	return *number;
 #else
 	return number ? *number : -1;
+#endif
 #endif
 }
 #else

@@ -215,6 +215,13 @@ def run_profiles(tmp_path, image, output, files, cases):
                   if 1 <= case <= 6 or 12 <= case <= 17 or case in (53, 56)]
     plains = [name for name in names if name not in sleepables]
     groups = [('-plain', '', plains), ('-sleep', ' --sleepable', sleepables)]
+    if 'native_record' in cases:
+        # Both paths use the same object. Only the explicit clone supplies
+        # the unused record to the kernel.
+        files = {**files, '2.records': tmp_path/'2.records',
+                 'native_explicit.o': files['native_record.o']}
+        cases = {**cases, 'native_explicit': (2, '0', '1')}
+        groups.append(('-explicit', ' --sleepable --explicit-record', ['native_explicit']))
     profiles = _load_profiles(tmp_path, image, output, files, groups, 'profiles',
                               trusted_control='b2_pair' in cases)
     for policy, records in profiles.items():
@@ -225,7 +232,7 @@ def run_profiles(tmp_path, image, output, files, cases):
             assert row['loaded'] == expected, (policy, name, row)
             if expected == '1':
                 assert row['error'] == '0', row
-            elif name == 'native_record':
+            elif name == 'native_explicit':
                 assert int(row['error']) == -errno.EINVAL, row
             else:
                 assert int(row['error']) < 0, row

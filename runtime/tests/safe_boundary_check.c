@@ -62,6 +62,40 @@ static void native_policy(void)
  printf("livepatch=native safe=%d\n",error);
 }
 
+/* Keep the predicate and verified entries fixed. A regular array cannot
+ * serve as an operations table, even for an inactive version. */
+static void check_rule_scope(struct bpf_kernel_rule_function entries[2])
+{
+ const char *path = "/sys/fs/cgroup/entry-pair";
+ assert(!mkdir(path,0755));
+ int scope = open(path,O_RDONLY|O_DIRECTORY);
+ int rule = rt_cgroup_rule_program(scope,0,NULL,0);
+ int array = bpf_map_create(BPF_MAP_TYPE_ARRAY,"ordinary",4,8,1,NULL);
+ assert(scope >= 0 && rule >= 0 && array >= 0);
+ struct bpf_kernel_rule_version version = {
+  .function_count=2, .function_btf_ids=(uintptr_t)entries,
+  .operations_count=1, .operations_fds=(uintptr_t)&array,
+ };
+ errno = 0;
+ assert(rt_kernel_rule_link(rule,&version,1,scope) < 0 && errno == EINVAL);
+ close(array);
+ version.operations_count = 0;
+ version.operations_fds = 0;
+ int link = rt_kernel_rule_link(rule,&version,1,scope);
+ uint64_t epoch;
+ uint32_t count, detached, program;
+ assert(link >= 0);
+ assert(!rt_component_rule_info(link,&epoch,&count,&detached,&program));
+ assert(count == 1 && program && !detached);
+ assert(!rmdir(path));
+ assert(!rt_component_rule_info(link,&epoch,&count,&detached,&program));
+ assert(detached);
+ close(link);
+ close(rule);
+ close(scope);
+ puts("array refused, scoped pair attached then detached on removal");
+}
+
 /* These entries have the same prototype. Check the kernel's actual target
  * and policy, including after closing the original object and reopening pins.
  */
@@ -69,6 +103,7 @@ static void check_entries(struct rt_component_version *v, const char **names,
                           enum bpf_safety_policy policy, struct btf *base,
                           uint32_t ids[2], int reopened)
 {
+ struct bpf_kernel_rule_function entries[2] = {};
  for (int i = 0; i < 2; ++i) {
   struct member *member = find_member(v,names[i]);
   struct bpf_prog_info info = {};
@@ -85,8 +120,11 @@ static void check_entries(struct rt_component_version *v, const char **names,
   assert(info.attach_btf_id == (uint32_t)target);
   assert(info.id && (!reopened || info.id == ids[i]));
   ids[i] = info.id;
+  entries[i].btf_id = target;
+  entries[i].prog_fd = member->fd;
  }
  assert(ids[0] != ids[1]);
+ if (!reopened) check_rule_scope(entries);
 }
 
 static int publish_pair(struct rt_component_version *v, const char *stage)

@@ -247,6 +247,71 @@ int main(int argc,char **argv) {
     auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
     expect(isa<CallInst>(base) && displacement==16 && (guard->getOperand(0)==base)==!bypass);
   }
+  // A choice may test the area only if both inputs select the same
+  // coordinate. An unrelated address or a different field stays intact.
+  // A null alternative may only contribute to a guarded field access.
+  // A full address word may carry the test. A truncated, observed or
+  // nonzero comparison must keep the original field pointer.
+  // A nested null arm must stay intact if another use observes it,
+  // the outer field differs or the final null edge exposes the value.
+  for(unsigned mode=0;mode<14;++mode) {
+    bool nested=mode>=10;
+    bool nullArm=mode>=4 && !nested;
+    auto *f=Function::Create(FunctionType::get(wide,{word,word},false),
+        GlobalValue::ExternalLinkage,"choice",module);
+    IRBuilder<> b(BasicBlock::Create(context,"entry",f));
+    auto instance=[&](Value *index,Value *symbol) {
+      auto *slot=b.CreateGEP(array,table,{b.getInt32(0),index});
+      auto *sum=b.CreateAdd(b.CreateLoad(wide,slot),b.CreatePtrToInt(symbol,wide));
+      return b.CreateIntToPtr(sum,b.getPtrTy());
+    };
+    auto *first=instance(f->getArg(0),counter);
+    Value *inner=nullptr;
+    if(nested) {
+      inner=b.CreateSelect(b.CreateIsNull(f->getArg(1)),first,Constant::getNullValue(b.getPtrTy()));
+      first=inner;
+    }
+    Value *second=nullArm ? Constant::getNullValue(b.getPtrTy()) :
+        mode==2 ? counter:instance(f->getArg(1),mode==1 || mode==11 ?
+        b.CreateGEP(b.getInt8Ty(),counter,b.getInt64(1)):counter);
+    auto *choice=b.CreateSelect(b.CreateIsNull(f->getArg(0)),first,second);
+    Value *bits=nullptr;
+    ICmpInst *test;
+    if(mode>=6 && !nested) {
+      bits=b.CreatePtrToInt(choice,mode==7 ? word:wide);
+      auto *constant=ConstantInt::get(bits->getType(),mode==9 ? 1:0);
+      test=cast<ICmpInst>(b.CreateICmpEQ(constant,bits));
+    } else {
+      // A second choice alone does not imply a null check.
+      test=cast<ICmpInst>(nullArm ? b.CreateIsNull(choice) :
+          mode==3 ? b.CreateICmpNE(choice,counter):b.CreateIsNotNull(choice));
+    }
+    auto *yes=BasicBlock::Create(context,"yes",f),*no=BasicBlock::Create(context,"no",f);
+    b.CreateCondBr(test,nullArm ? no:yes,nullArm ? yes:no);
+    b.SetInsertPoint(no);
+    b.CreateRet(mode==8 ? bits:mode==12 ? b.CreatePtrToInt(inner,wide):
+        mode==5 || mode==13 ? b.CreatePtrToInt(choice,wide):b.getInt64(0));
+    b.SetInsertPoint(yes);
+    auto *used=mode==3 ? b.CreateSelect(b.CreateIsNull(f->getArg(1)),choice,counter):choice;
+    auto *load=b.CreateLoad(b.getInt8Ty(),used);
+    b.CreateRet(b.CreateZExt(load,wide));
+    expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==(mode==2 || nullArm ? 1:2));
+    auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module.getDataLayout());
+    if(mode==3)base=cast<SelectInst>(base)->getTrueValue();
+    bool factored=mode==0 || mode==4 || mode==6 || mode==10;
+    expect(base==(bits ? cast<PtrToIntInst>(bits)->getPointerOperand():test->getOperand(0)));
+    expect(displacement==(factored ? 16:0));
+    auto *select=cast<SelectInst>(base);
+    auto *left=select->getTrueValue();
+    if(nested) {
+      auto *arm=cast<SelectInst>(left);
+      expect(isa<ConstantPointerNull>(arm->getFalseValue()));
+      left=arm->getTrueValue();
+    }
+    expect(isa<CallInst>(left)==factored);
+    if(nullArm)expect(isa<ConstantPointerNull>(select->getFalseValue()));
+    else expect(isa<CallInst>(select->getFalseValue())==factored);
+  }
   expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
 }

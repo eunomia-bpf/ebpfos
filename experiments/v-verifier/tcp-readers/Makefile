@@ -13,19 +13,14 @@ endif
 inputs := $(tree)/inputs/prepared/$(provider)/object-arguments.bc
 bodies := $(body)
 name := tcp-reader
-ifneq ($(undo),)
-name := tcp-recovery
-inputs += $(tree)/inputs/prepared/$(undo)/object-arguments.bc
-bodies += tcp_reno_undo_cwnd
-ifneq ($(growth),)
+ifneq ($(reno),)
 name := tcp-reno
-inputs += $(foreach id,$(growth),$(tree)/inputs/prepared/$(id)/object-arguments.bc)
-bodies += tcp_reno_cong_avoid tcp_slow_start tcp_cong_avoid_ai
-endif
+inputs += $(foreach id,$(reno),$(tree)/inputs/prepared/$(id)/object-arguments.bc)
+bodies += tcp_reno_undo_cwnd tcp_reno_cong_avoid tcp_slow_start tcp_cong_avoid_ai
 endif
 
 .PHONY: all
-all: $(out)/$(name).o $(if $(growth),$(out)/tcp-recovery) $(if $(undo),,$(out)/bound.tmp.o)
+all: $(out)/$(name).o $(if $(reno),$(out)/tcp-recovery,$(out)/bound.tmp.o)
 
 $(out):
 	mkdir -p $@
@@ -42,11 +37,11 @@ $(out)/bound.tmp.o: $(inputs) $(backend) $(image) $(out)/$(name).o
 $(out)/$(name).o: $(inputs) $(here)reader.bpf.c $(here)Makefile $(here)config.json $(backend) $(symbols) $(ids) $(image) | $(out)
 	clang-18 -target bpf -O2 -g -fshort-wchar $(includes) -DSLOT=$(slot) -DREADER=$(body) -DRESULT=$(result) \
 		$(if $(second),'-DSECOND=$(second)') \
-		$(if $(undo),-DRECOVERY) $(if $(growth),-DGROWTH) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
+		$(if $(reno),-DRECOVERY) -emit-llvm -c $(here)reader.bpf.c -o $(@D)/$(name)-slot.bc
 	llvm-link-18 --only-needed $(@D)/$(name)-slot.bc $(inputs) -o $(@D)/$(name).bc
 	opt-18 -passes=forceattrs,internalize,always-inline,globaldce,verify \
 		$(foreach fn,$(bodies),-force-remove-attribute=$(fn):noinline -force-attribute=$(fn):alwaysinline) \
-		-internalize-public-api-list=reader_ops,read_socket,undo_window,grow_window,LICENSE \
+		-internalize-public-api-list=reader_ops,read_socket,undo_window,grow_window,control_ops,hold_window,LICENSE \
 		$(@D)/$(name).bc -o $(@D)/$(name)-body.bc
 	$(symbols) --bindings $(@D)/$(name)-body.bc read_socket $(@D)/$(name)-symbols.tsv
 	# Linked units repeat the same operation metadata. Keep distinct ID/name pairs.
