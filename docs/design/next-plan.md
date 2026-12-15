@@ -154,6 +154,13 @@ path calls into a `trusted` callee (see issue #2).
    with the same per-token changes. The restored snapshot must pass
    its own admission checks. Moving live register values, pointers
    and stack bytes between native frames remains open.
+   For a returning warning, the [site proof](../../formal/Instances/EBPFOS/SafeWarnings.lean)
+   requires a direct, permitted call with one constant 32-bit site number.
+   It binds the original no-message record to the entry, owner, instruction,
+   context and successor. A normal return preserves the checked stack and
+   resource state. The [lowering experiment](../../experiments/v-verifier/resumable-warnings/analysis.md)
+   supplies candidate numbers. Resident authorization, the actual reporting
+   effects and their write footprint remain separate obligations.
    The [scoped rule proof](../../formal/Instances/EBPFOS/RuleSelection.lean)
    checks ownership across all prepared versions, including inactive
    ones. Replacing only the selector preserves the entry checks. An

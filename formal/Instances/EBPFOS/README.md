@@ -524,6 +524,30 @@ kernel contract. The latter follows the registered and primitive cases in
 A registered target needs permission for this program and, for an indirect
 call, the native ABI. A blocking contract requires a sleepable declaration.
 
+[`SafeWarnings.lean`](SafeWarnings.lean) specializes this boundary to
+`bpf_ebpfos_warn_once(u32 site)`. For one submitted entry, `scan` covers
+every resolved call to that function in the program, including unreachable
+nodes. The resident lookup must select one original site and ordinal
+before considering the operand. A missing or ambiguous binding fails.
+`reached` derives program permission and checks the actual calling context
+even if the warning never returns. The original flags are `0x903`, the
+record occupies 12 bytes and the warning returns without a message.
+
+`shared_once` uses a single bit per image ordinal across entries. A first
+report subject to panic has no continuation. On normal return,
+`returning_site` preserves the resolved root, resource state and caller
+stack. Given a complete list of writes to private scalar cells, the heap
+remains well typed for the same live objects and every protected cell
+retains its value.
+
+The [candidate records](../../../experiments/v-verifier/resumable-warnings/analysis.md)
+provide no authority. The argument decoder, exact target and signature,
+binding of the original inline chain and successor, resident context
+policy and immutable image facts must be accurate for this snapshot.
+The proof assumes sound native effects and serialized access to the
+original once state. It does not establish reporting, taint, panic policy,
+concurrent implementation behavior or successful kernel publication.
+
 `Publication.violations` lists every failing call index in program order.
 It checks each resolved target separately, including repeated calls to
 the same function. `violation_iff` characterizes each reported index.

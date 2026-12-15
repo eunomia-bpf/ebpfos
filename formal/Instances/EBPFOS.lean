@@ -11,6 +11,7 @@ import Instances.EBPFOS.InterleavedCalls
 import Instances.EBPFOS.TypedCalls
 import Instances.EBPFOS.SafeCalls
 import Instances.EBPFOS.SafeSleep
+import Instances.EBPFOS.SafeWarnings
 import Instances.EBPFOS.TypedFields
 import Instances.EBPFOS.SafeFrames
 import Core
