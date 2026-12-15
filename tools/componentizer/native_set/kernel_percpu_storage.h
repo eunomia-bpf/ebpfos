@@ -5,6 +5,7 @@
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
 #include "../idioms/percpu_pointer_type.h"
+#include "../idioms/pointer_predicates.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SetVector.h"
 #include "llvm/IR/Dominators.h"
@@ -56,25 +57,8 @@ inline void shareCpuAddressTest(llvm::IntToPtrInst *address) {
   }
 }
 
-inline bool cpuZeroComparison(llvm::Use &use) {
-  using namespace llvm;
-  auto *cmp=dyn_cast<ICmpInst>(use.getUser());
-  if(!cmp || !cmp->isEquality())return false;
-  auto *other=dyn_cast<Constant>(cmp->getOperand(1-use.getOperandNo()));
-  return other && other->isNullValue();
-}
-
 inline bool cpuNullTest(llvm::Use &use) {
-  using namespace llvm;
-  // Redirect the entire word only if every observer tests the full
-  // address for zero. A mixed use still needs the original field.
-  if(auto *word=dyn_cast<PtrToIntInst>(use.getUser())) {
-    auto &layout=word->getModule()->getDataLayout();
-    return !word->use_empty() && !layout.isNonIntegralPointerType(use->getType()) &&
-        word->getType()->isIntegerTy(layout.getPointerTypeSizeInBits(use->getType())) &&
-        all_of(word->uses(),cpuZeroComparison);
-  }
-  return cpuZeroComparison(use);
+  return addressZeroComparison(use) || addressWordNullTest(use.getUser());
 }
 
 // Adding a field displacement to an explicit null arm would change its
