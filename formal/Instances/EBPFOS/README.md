@@ -188,20 +188,27 @@ that all previous byte bounds remain valid exactly when the new range
 contains the first and last bytes of the old range. The argument slot
 still needs its own check.
 
-For a fixed context load and a limit on the number of additions,
-`checkReuse` checks the argument slot and considers only reachable
-loads. For each width it intersects the old legal start positions
-with the sums of signed 32-bit immediates and a signed 16-bit load
-displacement. If any starts remain, the new range must contain the
-first and last such loads in full. With no additions, the last start
-is at most 32767, so an eight-byte load can still touch byte 32774.
+For a context load that admits a direct read in the original
+registrations, `firstLoss` returns the least number of signed pointer
+additions needed to expose a lost read. A changed argument slot or an
+unresolved new registration loses the direct read immediately. If the
+slot still matches, only a shrinking edge of the shared range matters.
 
-Given one accepted direct load in the original registrations,
-`checkReuse_iff` proves that this test is equivalent to preserving every
-accepted path within the limit. The reverse direction constructs an
-encodable sequence for each reachable start. This concerns the context
-load, additions and field load checked by `checkSharedPath`. It assumes
-complete registration lists from the resident subsystem.
+With no additions, a byte load can start at −32768. An eight-byte
+load can start at 32767 and touch byte 32774. Each addition extends
+the negative reach by 2147483648 and the positive reach by 2147483647.
+Clipping these endpoints to the original range is exact because every
+resolved range contains the argument byte. Even if the range is less
+than eight bytes long, a byte load can reach its last byte.
+
+`firstLoss_minimal` proves that an encodable path loses its read at
+the reported count and all shorter paths retain theirs. For example,
+shrinking [0, 32776) to [0, 32775) preserves all direct reads. Adding
+one before the eight-byte load at 32767 reaches the excluded byte.
+`firstLoss_none_iff` characterizes reuse for every finite path length.
+`checkReuse_iff` specializes the result to a given addition limit.
+These guarantees concern the context load, additions and field load
+checked by `checkSharedPath` under complete resident registration lists.
 
 These results assume correct resident layouts, context words and entry
 binding. The subsystem must supply a live readable object and pass the

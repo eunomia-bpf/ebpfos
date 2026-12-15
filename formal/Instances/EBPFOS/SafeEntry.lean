@@ -473,37 +473,53 @@ private theorem supported {code : Nat} (ok : loadWidth code = some width) : code
   unfold loadWidth at ok
   split at ok <;> simp_all [loads]
 
-/-- For each width intersect the old legal start positions with the
-reachable displacements. An empty intersection imposes no obligation. -/
-def Window.reusable (old next : Window) (limit : Nat) : Bool :=
-  loads.all fun code => (loadWidth code).any fun (bytes : Nat) =>
-    let lo := max old.lo (-32768 - 2147483648 * (limit : Int))
-    let hi := min (old.hi - bytes) (32767 + 2147483647 * (limit : Int))
-    decide (lo ≤ hi → next.lo ≤ lo ∧ hi + bytes ≤ next.hi)
+/-- The first addition count at which either edge loses a readable
+byte. Only a shrinking edge can fail. The positive endpoint includes
+all eight bytes of a load starting at the largest displacement. -/
+def Window.firstLoss (old next : Window) : Option Nat :=
+  let left := (2147483648 - 32768 - next.lo).toNat / 2147483648
+  let right := (next.hi + 2147483647 - 32775).toNat / 2147483647
+  if old.lo < next.lo then
+    some (if next.hi < old.hi then min left right else left)
+  else if next.hi < old.hi then some right else none
 
-private theorem reusable_iff {old next : Window} {limit : Nat} :
-    old.reusable next limit = true ↔
+private def preserves (limit : Nat) : Option Nat → Bool
+  | none => true
+  | some n => decide (limit < n)
+
+private theorem endpoints {old next : Window} {limit : Nat} :
+    preserves limit (old.firstLoss next) = true ↔
+      (next.lo ≤ old.lo ∨ next.lo ≤ -32768 - 2147483648 * (limit : Int)) ∧
+        (old.hi ≤ next.hi ∨ 32775 + 2147483647 * (limit : Int) ≤ next.hi) := by
+  unfold Window.firstLoss
+  by_cases left : old.lo < next.lo <;> by_cases right : next.hi < old.hi <;>
+    simp only [left, right, if_true, if_false, preserves, decide_eq_true_eq, eq_self, true_iff] <;> omega
+
+/-- All resolved windows contain the argument byte. A byte load reaches
+the low endpoint. At the high endpoint use a byte load for a short
+window, or an eight-byte load ending exactly at the clipped bound. -/
+private theorem reusable_iff {old next : Window} {limit : Nat}
+    (valid : old.lo ≤ 0 ∧ 0 < old.hi) :
+    preserves limit (old.firstLoss next) = true ↔
     ∀ code bytes, loadWidth code = some bytes → ∀ x, reachable limit x →
       old.lo ≤ x → x + bytes ≤ old.hi → next.lo ≤ x ∧ x + bytes ≤ next.hi := by
-  rw [Window.reusable, List.all_eq_true]
+  rw [endpoints]
   constructor
-  · intro all code bytes load x reach lo hi
-    have test := all code (supported load)
-    simp only [load, Option.any_some, decide_eq_true_eq] at test
+  · intro bounds code bytes load x reach lo hi
+    have small : bytes ≤ 8 := by
+      unfold loadWidth at load
+      split at load <;> first | contradiction | (injection load; omega)
     unfold reachable at reach
-    have bounds := test (by omega)
     omega
-  · intro all code mem
-    cases load : loadWidth code with
-    | none =>
-      simp [loads] at mem
-      rcases mem with rfl | rfl | rfl | rfl <;> contradiction
-    | some bytes =>
-      simp only [Option.any_some, decide_eq_true_eq]
-      intro overlap
-      have first := all code bytes load (max old.lo (-32768 - 2147483648 * (limit : Int)))
+  · intro all
+    have left := all 0x71 1 rfl (max old.lo (-32768 - 2147483648 * (limit : Int)))
+      (by unfold reachable; omega) (by omega) (by omega)
+    refine ⟨by omega, ?_⟩
+    by_cases short : old.hi < 8
+    · have right := all 0x71 1 rfl (old.hi - 1)
         (by unfold reachable; omega) (by omega) (by omega)
-      have last := all code bytes load (min (old.hi - bytes) (32767 + 2147483647 * (limit : Int)))
+      omega
+    · have right := all 0x79 8 rfl (min old.hi (32775 + 2147483647 * (limit : Int)) - 8)
         (by unfold reachable; omega) (by omega) (by omega)
       omega
 
@@ -534,18 +550,23 @@ private theorem realize_path {arg seed : Instruction} {limit code : Nat} {x : In
   · exact (ops _ member).1
   · exact enc
 
-/-- Reuse of the same context load across a registration change.
-The limit counts additions between the context and field loads. -/
+/-- For an already usable context load, return the minimum number of
+additions needed to lose an accepted read, or none for unrestricted
+reuse. An unresolved registration or a slot change fails immediately. -/
+def firstLoss (kernel : Resident) (prior next : List Entry) (arg : Instruction) : Option Nat :=
+  match sharedWindow kernel prior, sharedWindow kernel next with
+  | some old, some w =>
+    if next.all (fun e => decide (arg.offset = 8 * (e.argument : Int))) then old.firstLoss w
+    else some 0
+  | _, _ => some 0
+
 def checkReuse (kernel : Resident) (prior next : List Entry) (arg : Instruction)
     (limit : Nat) : Bool :=
-  (sharedWindow kernel prior).any fun old =>
-    (sharedWindow kernel next).any fun w =>
-      next.all (fun e => decide (arg.offset = 8 * (e.argument : Int))) &&
-      old.reusable w limit
+  preserves limit (firstLoss kernel prior next arg)
 
 /-- One accepted direct load establishes a usable original context.
-Checking four pairs of endpoints then characterizes preservation of
-all accepted paths up to the addition limit, including the empty prefix. -/
+The first loss characterizes preservation of every accepted path up
+to the addition limit, including the empty prefix. -/
 theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat}
     (ready : checkSharedPath kernel entries arg [] seed = true) :
     checkReuse kernel entries next arg limit = true ↔
@@ -558,12 +579,22 @@ theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat
     cases after : sharedWindow kernel next with
     | none =>
       constructor
-      · simp [checkReuse, before, after]
+      · simp [checkReuse, firstLoss, before, after, preserves]
       · intro preserve
         have invalid := preserve [] seed (by simp) ready
         simp [checkSharedPath, after] at invalid
     | some w =>
-      simp only [checkReuse, before, after, Option.any_some, Bool.and_eq_true, reusable_iff]
+      have test : checkReuse kernel entries next arg limit = true ↔
+          (next.all fun e => decide (arg.offset = 8 * (e.argument : Int))) = true ∧
+          preserves limit (old.firstLoss w) = true := by
+        simp only [checkReuse, firstLoss, before, after]
+        split
+        · rename_i slots
+          rw [slots]
+          simp
+        · rename_i bad
+          exact iff_of_false (by simp [preserves]) (fun h => bad h.1)
+      rw [test, reusable_iff (argument_byte before)]
       constructor
       · rintro ⟨slots, bounds⟩ adds read short ok
         simp only [checkSharedPath, before, after, Option.any_some, Bool.and_eq_true] at ok ⊢
@@ -584,6 +615,52 @@ theorem checkReuse_iff {next : List Entry} {arg seed : Instruction} {limit : Nat
         simp only [checkSharedPath, before, after, Option.any_some, Bool.and_eq_true,
           Window.accepts, fetched, decide_eq_true_eq, pos] at ok
         exact (ok ⟨⟨shape, ready.1.2⟩, Int.le_refl _, lo, hi⟩).2.2
+
+/-- No finite sequence of additions can invalidate a previously
+accepted load exactly when there is no first loss. -/
+theorem firstLoss_none_iff {next : List Entry} {arg seed : Instruction}
+    (ready : checkSharedPath kernel entries arg [] seed = true) :
+    firstLoss kernel entries next arg = none ↔
+      ∀ (adds : Program) (read : Instruction),
+        checkSharedPath kernel entries arg adds read = true →
+        checkSharedPath kernel next arg adds read = true := by
+  constructor
+  · intro unchanged adds read ok
+    exact (checkReuse_iff (next := next) (limit := adds.length) ready).mp
+      (by simp [checkReuse, unchanged, preserves]) adds read (Nat.le_refl _) ok
+  · intro all
+    cases h : firstLoss kernel entries next arg with
+    | none => rfl
+    | some n =>
+      have valid := (checkReuse_iff (next := next) (limit := n) ready).mpr
+        (fun adds read _ => all adds read)
+      simp [checkReuse, h, preserves] at valid
+
+/-- A reported loss is attained by an encodable path with exactly
+that many additions. Every shorter path remains valid. -/
+theorem firstLoss_minimal {next : List Entry} {arg seed : Instruction} {n : Nat}
+    (ready : checkSharedPath kernel entries arg [] seed = true)
+    (loss : firstLoss kernel entries next arg = some n) :
+    (∃ adds read, List.length adds = n ∧
+      checkSharedPath kernel entries arg adds read = true ∧
+      checkSharedPath kernel next arg adds read = false) ∧
+    (∀ (adds : Program) (read : Instruction), adds.length < n →
+      checkSharedPath kernel entries arg adds read = true →
+      checkSharedPath kernel next arg adds read = true) := by
+  have earlier (adds : Program) (read : Instruction) (lt : adds.length < n) :=
+    (checkReuse_iff (next := next) (limit := adds.length) ready).mp
+      (by simp [checkReuse, loss, preserves, lt]) adds read (Nat.le_refl _)
+  refine ⟨?_, earlier⟩
+  apply Classical.byContradiction
+  intro missing
+  have valid := (checkReuse_iff (next := next) (limit := n) ready).mpr (by
+    intro adds read le ok
+    rcases Nat.eq_or_lt_of_le le with eq | lt
+    · cases result : checkSharedPath kernel next arg adds read with
+      | true => rfl
+      | false => exact (missing ⟨adds, read, eq, ok, result⟩).elim
+    · exact earlier adds read lt ok)
+  simp [checkReuse, loss, preserves] at valid
 
 /-- Register provenance from actual instruction fetches. The context
 contract supplies the words indexed by argument number. -/
@@ -769,6 +846,10 @@ example : checkSharedPath paired [callback, other] sample [] previous = true ∧
 private def large : Resident :=
   ⟨fun _ => some 0, fun e _ => some ⟨e.member, 0⟩,
     fun t => some (if t = 0 then 12 else 32778 - t)⟩
+
+example : firstLoss large [callback] [other] sample = some 1 ∧
+    firstLoss large [other] [callback] sample = none ∧
+    firstLoss large [callback] [{other with member := 4}] sample = some 0 := by decide
 
 example : checkReuse large [callback] [other] sample 0 = true ∧
     checkReuse large [callback] [other] sample 1 = false ∧
