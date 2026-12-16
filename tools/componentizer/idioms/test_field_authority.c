@@ -116,6 +116,30 @@ int main(void)
 	assert(btf__add_decl_tag(types, "bpf_kop_preserved_regs:2", kop, -1) > 0);
 	assert(COLLECT(2) == -EOPNOTSUPP && !count);
 	puts("callback_field_stores,1");
+	int add = btf__add_func(types, "bpf_ebpfos_kop_percpu_area_add32", BTF_FUNC_GLOBAL, proto);
+	code[2].imm = add;
+	code[1].dst_reg = 12;
+	code[1].imm = 2 << 4;
+#define AREA ebpfos_percpu_array_writes(types, root, "private.slots", "entry", code, 3, rows, 2, &count)
+	assert(!AREA && count == 1 && rows[0].offset == 12 && rows[0].size == 4);
+	code[3] = code[1];
+	code[4] = code[2];
+	assert(!ebpfos_percpu_array_writes(types, root, "private.slots", "entry",
+		code, 5, rows, 1, &count) && count == 1);
+	code[3].dst_reg = 0;
+	code[3].off = 1;
+	assert(ebpfos_percpu_array_writes(types, root, "private.slots", "entry",
+		code, 5, rows, 1, &count) == -ENOSPC && !count);
+	code[1].dst_reg = 14;
+	assert(AREA == -EINVAL && !count);
+	code[1].dst_reg = 12;
+	code[1].imm = 3 << 4;
+	assert(AREA == -EINVAL && !count);
+	code[1].imm = 0;
+	code[1].src_reg = 0;
+	assert(AREA == -EINVAL && !count);
+	code[2].imm = kop;
+	assert(!AREA && !count);
 	btf__free(types);
 	return 0;
 }
