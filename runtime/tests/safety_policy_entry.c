@@ -183,6 +183,21 @@ SEC("component/" ENTRY_TARGET) int entry_writer(struct task_struct *p __arg_trus
  *pid = *pid;
  return 0;
 }
+#elif CASE == 41
+/* The resident TCP state is unsigned. Keep the same word move in both bodies. */
+struct sock { } __attribute__((preserve_access_index));
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
+SEC("component/tcp_set_ca_state")
+int state_word(struct sock *sk __arg_trusted, INPUT_TYPE state)
+{
+ return state;
+}
+#elif CASE == 42
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
+SEC("component/sched_clock_cpu") __u64 clock_index(INPUT_TYPE cpu)
+{
+ return 0;
+}
 #elif CASE == 40
 /* Even an in-bounds read cannot justify an oversized entry window. */
 struct window { __u64 words[16]; };
