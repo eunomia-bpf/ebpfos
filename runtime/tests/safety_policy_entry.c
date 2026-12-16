@@ -172,6 +172,25 @@ SEC("kprobe/finish_task_switch") int policy_b3_owner(void *ctx)
 {
  return policy_b3_writer();
 }
+#elif CASE == 39
+/* Load only. The resident parameter varies, the requested self-store does not. */
+struct task_struct { int pid; } __attribute__((preserve_access_index));
+__attribute__((btf_decl_tag("component.write/init_task/pid")))
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
+SEC("component/" ENTRY_TARGET) int entry_writer(struct task_struct *p __arg_trusted)
+{
+ volatile int *pid = &p->pid;
+ *pid = *pid;
+ return 0;
+}
+#elif CASE == 40
+/* Even an in-bounds read cannot justify an oversized entry window. */
+struct window { __u64 words[16]; };
+__attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
+SEC("component/ext4_buffer_uptodate") int entry_window(struct window *p __arg_nonnull)
+{
+ return p->words[0] != 0;
+}
 #elif CASE == 7
 /* B3 negative: a shared vmlinux field write without an allowlist row. */
 SEC("kprobe/finish_task_switch") int policy_b3_write(void *ctx)

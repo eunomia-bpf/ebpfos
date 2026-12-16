@@ -1516,9 +1516,11 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
 // interface. Every caller must supply that object; generic scalar/byte buffers
 // keep their bounded-memory ABI. The verifier still checks each actual store.
 // These tags do not establish field non-nullness, ownership or live phase.
-static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool publicationOnly=false) {
+static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool publicationOnly=false,
+    const DenseSet<Argument *> *sharedWriters=nullptr) {
   unsigned count=0;
-  for(Function &function:module)count+=ebpfos::requireInferredObjectArguments(function);
+  if(!sharedWriters)
+    for(Function &function:module)count+=ebpfos::requireInferredObjectArguments(function);
   auto &context=module.getContext();
   std::map<std::string,unsigned> names;
   for (unsigned id=1;id<btf__type_cnt(types.image.data);++id)
@@ -1546,6 +1548,9 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       unsigned index=variable ? variable->getArg() : 0;
       if (!index || index>function.arg_size() || variable->getScope()!=scope) {retained.push_back(node);continue;}
       auto *argument=function.getArg(index-1);
+      if(sharedWriters && !sharedWriters->contains(argument)) {
+        retained.push_back(node);continue;
+      }
       // A changed neighbouring ABI slot cannot erase this unchanged pointer's
       // native requirement. Require the retained physical position; the exact
       // native pointee/layout and source declaration are checked below.
@@ -1591,10 +1596,15 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       if(ebpfos::recordRepresentationReader(*argument,nullptr,false)) {
         retained.push_back(node);continue;
       }
-      auto *scalarRecord=ebpfos::writableSourceRecordType(*argument,source);
-      if(scalarRecord && ebpfos::requiresIncomingMemoryObject(*argument,scalarRecord->getSizeInBits()/8) &&
-          ebpfos::writableSourceRecordArgument(*argument,source,true,{},true,true)) {
-        retained.push_back(node);continue;
+      // Requested shared fields must take the nominal entry path. The
+      // bounded-memory writer ABI has no field identity for the kernel to
+      // check. Keep all ordinary layout and caller obligations below.
+      if(!sharedWriters) {
+        auto *scalarRecord=ebpfos::writableSourceRecordType(*argument,source);
+        if(scalarRecord && ebpfos::requiresIncomingMemoryObject(*argument,scalarRecord->getSizeInBits()/8) &&
+            ebpfos::writableSourceRecordArgument(*argument,source,true,{},true,true)) {
+          retained.push_back(node);continue;
+        }
       }
       unsigned id=types.image.strip(proto ? btf_params(proto)[index-1].type :
           types.fromDebug(source),false);
@@ -2645,6 +2655,61 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 
 
 
+// A named resident object selects a layout for component.write requests.
+// Match the physical entry argument and each complete integer store. No
+// pointer facts, permissions or executable instructions come from the tag.
+struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
+  std::string object;
+  explicit FieldWriteRequests(StringRef name):object(name.str()) {}
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_TYPE_BTF");
+    if(!path)report_fatal_error("field requests require EBPFOS_TYPE_BTF");
+    ImageTypes types(path,module.getDataLayout());
+    auto &image=types.image;
+    DenseSet<Argument *> writers;
+    auto vars=image.storageVariables(object);
+    if(vars.size()!=1)report_fatal_error("missing or ambiguous field request object");
+    unsigned id=image.strip(image.type(vars.front())->type,false);
+    auto *record=image.type(id);
+    if(!id || !record || !btf_is_struct(record))report_fatal_error("expected a record object");
+    for(Function &function:module) {
+      if(function.isDeclaration() || !function.getSubprogram() || function.isVarArg())continue;
+      auto ids=image.find(BTF_KIND_FUNC,function.getName());
+      if(ids.size()!=1)continue;
+      auto *proto=image.type(image.type(ids.front())->type);
+      if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=function.arg_size())continue;
+      SmallVector<std::string,4> requests;
+      for(Instruction &inst:instructions(function)) {
+        auto *store=dyn_cast<StoreInst>(&inst);
+        if(!store || store->getPointerAddressSpace())continue;
+        int64_t offset=0;
+        auto *arg=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+            store->getPointerOperand(),offset,module.getDataLayout()));
+        if(!arg || arg->getType()->getPointerAddressSpace() || offset<0 || (uint64_t)offset>=record->size)continue;
+        auto *pointer=image.type(image.strip(btf_params(proto)[arg->getArgNo()].type,false));
+        if(!pointer || !btf_is_ptr(pointer) || image.strip(pointer->type,false)!=id)continue;
+        for(unsigned i=0;i<btf_vlen(record);++i) {
+          const auto &member=btf_members(record)[i];
+          if(!member.name_off || btf_member_bitfield_size(record,i) ||
+             btf_member_bit_offset(record,i)!=8*offset)continue;
+          auto *leaf=image.type(image.strip(member.type,false));
+          if(!leaf || !btf_is_int(leaf) || leaf->size>8 || btf_int_offset(leaf) ||
+             btf_int_bits(leaf)!=8*leaf->size ||
+             !store->getValueOperand()->getType()->isIntegerTy(8*leaf->size))continue;
+          writers.insert(arg);
+          requests.push_back("component.write/"+object+"/"+btf__name_by_offset(image.data,member.name_off));
+        }
+      }
+      if(!requests.empty())ebpfos::declareDebugTags(function,"btf_decl_tag",requests);
+    }
+    if(!writers.empty())typedObjectParameters(module,types,false,&writers);
+    for(auto *arg:writers)
+      if(!ebpfos::forwardedParameterTag(*arg->getParent(),arg->getArgNo(),"arg:trusted"))
+        module.getContext().emitError("shared field request lacks a nominal writer parameter");
+    return PreservedAnalyses::none();
+  }
+};
+
 // Infer source-required native object inputs while their establishing accesses
 // are still visible. This adds checked caller obligations, never pointer facts.
 struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
@@ -2777,6 +2842,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
         else if (name=="ebpfos-btf-native-object-arguments")passes.addPass(NativeObjectArguments());
         else if (name=="ebpfos-btf-native-object-descriptions")passes.addPass(NativeObjectArguments(true));
+        else if (name.starts_with("ebpfos-btf-write-requests<") && name.ends_with(">"))
+          passes.addPass(FieldWriteRequests(name.split('<').second.drop_back()));
         else if (name=="ebpfos-scalar-object-writers")passes.addPass(ScalarObjectWriters());
         else if (name=="ebpfos-btf-publication-arguments")passes.addPass(PublicationArguments());
         else if (name=="ebpfos-btf-bound-object-consumers")passes.addPass(BoundObjectConsumers());

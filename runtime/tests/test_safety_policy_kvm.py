@@ -156,6 +156,10 @@ LOOPS = {
 }
 
 
+WRITER_TARGETS = {'mutable': 'wake_up_process', 'const': 'task_prio',
+                  'different': 'ext4_buffer_uptodate'}
+
+
 def check_write_grants(tmp_path, image, output, files, includes, run):
     # Same image, same tagged object, with a boot-only grant in a load-only guest.
     controls = build_write_controls(tmp_path, includes, run)
@@ -173,7 +177,7 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
                 check_loop(name, policy, row, log, component=component)
 
     controls.update({name+'.o': path for name, path in writes.items()})
-    names = [*writes, 'other-owner', 'walked', 'atomic', *LOOPS]
+    names = [*writes, 'other-owner', 'walked', 'atomic', 'oversized', *WRITER_TARGETS, *LOOPS]
     objects = ' '.join(f'/{name}.o' for name in names)
     launch = 'set -e\n'
     for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
@@ -228,16 +232,22 @@ def check_operator_loads(directory, names, *, granted):
     safe_errors = {
         'b3_wrong_field': -13,
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
-        'atomic': 0 if granted else -13,
+        'atomic': 0 if granted else -13, 'mutable': 0 if granted else -13,
+        'const': -13, 'different': -13, 'oversized': -13,
         'other-owner': -13, 'walked': -13,
     }
     check_rows('safe')
     check_rows('livepatch')
     assert 'untrusted_ptr_' in read('safe-walked.verifier')
     assert 'atomic_cmpxchg' in read('safe-atomic.verifier')
+    assert 'safe policy: write through a read-only BTF pointer' in read('safe-const.verifier')
+    for name, reason in [('different', 'does not match resident record base'),
+                         ('oversized', 'exceeds resident record extent')]:
+        log = read(f'safe-{name}.verifier')
+        assert f'safe policy: arg#0 {reason}' in log and 'processed 0 insns' in log, log[-800:]
     denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
-        denied.extend(['b3_allowlisted_write', 'atomic'])
+        denied.extend(['b3_allowlisted_write', 'atomic', 'mutable'])
     for name in denied:
         log = read(f'safe-{name}.verifier')
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
@@ -253,9 +263,12 @@ def check_loop(name, policy, row, log, *, component):
 
 def build_write_controls(tmp_path, includes, run):
     files = {}
-    for name, case in [('other-owner', 20), ('walked', 21), ('atomic', 38)]:
+    cases = {'other-owner': 20, 'walked': 21, 'atomic': 38, 'oversized': 40,
+             **dict.fromkeys(WRITER_TARGETS, 39)}
+    for name, case in cases.items():
+        flags = ['-DENTRY_TARGET=' + json.dumps(WRITER_TARGETS[name])] if case == 39 else []
         obj = tmp_path/f'{name}.o'
-        run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *includes, f'-DCASE={case}', '-c',
+        run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *includes, *flags, f'-DCASE={case}', '-c',
              ROOT/'runtime/tests/safety_policy_entry.c', '-o', obj])
         files[obj.name] = obj
     for name, (kind, tag) in LOOPS.items():
@@ -278,6 +291,8 @@ def test_write_control_metadata(tmp_path):
     def sections(name):
         return {s.name: s.data for s in ELF(files[name+'.o'], machine=247).sections}
 
+    assert len({sections(name)['component/' + target]
+                for name, target in WRITER_TARGETS.items()}) == 1
     owner, walked = sections('other-owner'), sections('walked')
     assert walked['kprobe/finish_task_switch'] and b'real_parent\0' in walked['.BTF']
     assert b'component.write/init_task/pid\0' in walked['.BTF']

@@ -67,6 +67,8 @@ int main(void)
 	int storage = btf__add_struct(types, "storage", 16);
 	assert(!btf__add_field(types, "slots", array, 32, 0));
 	int root = btf__add_struct(types, "context", 24);
+	assert(!btf__add_field(types, "counter", integer, 0, 0));
+	assert(!btf__add_field(types, "flags", integer, 32, 3));
 	assert(!btf__add_field(types, "private", storage, 64, 0));
 #define SLICE(path, at, size) ebpfos_array_write_request(types, root, path, "entry", at, size, rows)
 	assert(!SLICE("private.slots", 10, 2));
@@ -78,6 +80,32 @@ int main(void)
 	assert(SLICE("private", 0, 4) == -EINVAL);
 	assert(SLICE("private.slot", 0, 4) == -ENOENT);
 	puts("nested_array_slice,1");
+	struct bpf_insn code[] = {
+		{ BPF_LDX | BPF_MEM | BPF_DW, 6, 1, 0, 0 },
+		{ BPF_ST | BPF_MEM | BPF_W, 6, 0, 12, 0 },
+		{ BPF_STX | BPF_MEM | BPF_W, 6, 2, 12, 0 },
+		{ BPF_ST | BPF_MEM | BPF_H, 6, 0, 22, 0 },
+		{ BPF_ST | BPF_MEM | BPF_B, 7, 0, 19, 0 },
+		{ BPF_ST | BPF_MEM | BPF_B, 6, 0, 24, 0 },
+		{ BPF_JMP | BPF_EXIT, 0, 0, 0, 0 },
+	};
+#define COLLECT(cap) ebpfos_callback_writes(types, root, "private.slots", "entry", \
+		code, sizeof(code) / sizeof(code[0]), rows, cap, &count)
+	assert(!COLLECT(2) && count == 2);
+	assert(rows[0].offset == 12 && rows[0].size == 4);
+	assert(rows[1].offset == 22 && rows[1].size == 2);
+	assert(COLLECT(1) == -ENOSPC && !count);
+	code[1].off = 0;
+	code[2].off = 4; /* bitfield */
+	code[3].off = 0; /* partial scalar */
+	assert(!COLLECT(2) && count == 1 && rows[0].offset == 0 && rows[0].size == 4);
+	code[2].off = 12;
+	assert(!COLLECT(2) && count == 2 && rows[1].offset == 12);
+	assert(!ebpfos_callback_writes(types, root, NULL, "entry", code,
+		sizeof(code) / sizeof(code[0]), rows, 2, &count) && count == 1);
+	code[2] = (struct bpf_insn){ BPF_ALU64 | BPF_ADD | BPF_K, 6, 0, 0, 4 };
+	assert(COLLECT(2) == -EOPNOTSUPP && !count);
+	puts("callback_field_stores,1");
 	btf__free(types);
 	return 0;
 }

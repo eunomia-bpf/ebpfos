@@ -85,7 +85,7 @@ def component_files(tmp_path):
     return files
 
 
-def ordinary_entries(tmp_path, files, entries, policies=('safe', 'livepatch')):
+def ordinary_entries(tmp_path, files, entries, policies=('safe', 'livepatch'), *, exercise=None):
     """Publish and roll back each ordinary entry under each requested policy."""
     files.update(component_files(tmp_path))
     setup = """/bin/busybox mount -t bpf bpf /sys/fs/bpf
@@ -101,7 +101,10 @@ ebpfos() { /usr/bin/python3.12 -c 'from runtime.cli import main; raise SystemExi
             setup += f"""rc=0
 ebpfos publish /{name} --policy {policy} --library /libcomponent.so --scope pid --pid $$ > {out}.out 2> {out}.err || rc=$?
 echo "$rc" > {out}.rc
-if [ "$rc" = 0 ]; then ebpfos rollback > {out}.rollback; fi
+if [ "$rc" = 0 ]; then
+    {(exercise or {}).get(name, '')}
+    ebpfos rollback > {out}.rollback
+fi
 /bin/busybox mv /{name}/verifier {out}-logs
 """
     return setup + 'ebpfos list > /output/remaining.json\n'

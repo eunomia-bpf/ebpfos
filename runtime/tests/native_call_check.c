@@ -154,6 +154,11 @@ int main(int argc, char **argv)
    bpf_object__for_each_program(program, obj) {
     if (component)
      bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT);
+    const char *section = bpf_program__section_name(program);
+    if (component && !strncmp(section, "component/", 10)) {
+     rc = bpf_program__set_attach_target(program, 0, section + 10);
+     if (rc) break;
+    }
     if (sleepable)
      bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_SLEEPABLE);
     if (trusted)

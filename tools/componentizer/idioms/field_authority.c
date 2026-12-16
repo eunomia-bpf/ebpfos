@@ -117,3 +117,107 @@ int ebpfos_array_write_request(const struct btf *image, __u32 root, const char *
 	*out = (struct ebpfos_named_field_access){function, root, offset + at, size};
 	return 0;
 }
+
+static int whole_integer_member(const struct btf *image, const struct btf_type *root,
+	__u32 offset, __u32 size)
+{
+	for (unsigned i = 0; i < btf_vlen(root); ++i) {
+		const struct btf_member *m = btf_members(root) + i;
+		const struct btf_type *leaf;
+
+		if (!m->name_off || btf_member_bit_offset(root, i) != offset * 8 ||
+		    btf_member_bitfield_size(root, i))
+			continue;
+		leaf = btf__type_by_id(image, btf__resolve_type(image, m->type));
+		return leaf && btf_is_int(leaf) && leaf->size == size &&
+		       !btf_int_offset(leaf) && btf_int_bits(leaf) == 8 * size;
+	}
+	return 0;
+}
+
+int ebpfos_callback_writes(const struct btf *image, __u32 root, const char *path,
+	const char *function, const struct bpf_insn *code, size_t count,
+	struct ebpfos_named_field_access *out, size_t capacity, __u32 *used)
+{
+	const struct btf_type *record = btf__type_by_id(image, root);
+	struct ebpfos_named_field_access first = {};
+	__u32 n = 0;
+	int base = -1;
+
+	*used = 0;
+	if (!record || !btf_is_struct(record))
+		return -EINVAL;
+	if (path) {
+		int err = ebpfos_array_write_request(image, root, path, function, 0, 1, &first);
+
+		if (err)
+			return err;
+	}
+
+	/* Require a single definition of the object register. Before the
+	 * context load a conditional may only skip directly to an exit.
+	 * The kernel checks the actual owner and destination independently.
+	 */
+	for (size_t i = 0; i < count; ++i) {
+		const struct bpf_insn *insn = code + i;
+		int cls = BPF_CLASS(insn->code);
+		int reg = base < 0 ? BPF_REG_1 : base;
+
+		if (base < 0 && insn->code == (BPF_LDX | BPF_MEM | BPF_DW) &&
+		    insn->src_reg == BPF_REG_1 && !insn->off) {
+			base = insn->dst_reg;
+			continue;
+		}
+		if (cls == BPF_JMP || cls == BPF_JMP32) {
+			int op = BPF_OP(insn->code);
+
+			if (op == BPF_CALL) {
+				if (reg <= BPF_REG_5 || insn->src_reg == BPF_PSEUDO_CALL)
+					return -EOPNOTSUPP;
+			} else if (op != BPF_EXIT) {
+				if (insn->off < 0 || (cls == BPF_JMP32 && op == BPF_JA))
+					return -EOPNOTSUPP;
+				if (base < 0 && (i + 1 + insn->off >= count ||
+				    code[i + 1 + insn->off].code != (BPF_JMP | BPF_EXIT)))
+					return -EOPNOTSUPP;
+			}
+			continue;
+		}
+		if (cls != BPF_ST && cls != BPF_STX) {
+			if (insn->dst_reg == reg)
+				return -EOPNOTSUPP;
+			if (insn->code == (BPF_LD | BPF_DW | BPF_IMM))
+				++i;
+			continue;
+		}
+		if (BPF_MODE(insn->code) != BPF_MEM)
+			return -EOPNOTSUPP;
+		if (insn->dst_reg != base || insn->off < 0)
+			continue;
+		__u32 size;
+		switch (BPF_SIZE(insn->code)) {
+		case BPF_B: size = 1; break;
+		case BPF_H: size = 2; break;
+		case BPF_W: size = 4; break;
+		default: size = 8; break;
+		}
+		__u32 off = insn->off;
+		struct ebpfos_named_field_access row = {function, root, off, size};
+
+		if (!whole_integer_member(image, record, off, size) &&
+		    (!path || off < first.offset || ebpfos_array_write_request(image, root,
+					path, function, off - first.offset, size, &row)))
+			continue;
+		__u32 j;
+		for (j = 0; j < n; ++j)
+			if (out[j].offset == row.offset && out[j].size == size)
+				break;
+		if (j != n)
+			continue;
+		if (n == capacity)
+			return -ENOSPC;
+		out[n++] = row;
+	}
+	*used = n;
+	return 0;
+}
