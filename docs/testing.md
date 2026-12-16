@@ -270,7 +270,10 @@ boot without the threshold callback's last request must fail with
 `EACCES`. In the second boot a single store to `snd_nxt` must also fail
 with `EACCES` despite its grant. The full exact boot must load, enter
 loss on a loopback connection, set the CUBIC threshold and grow the
-window during recovery.
+window during recovery. The test lowers `cubictcp_cong_avoid` again from
+the tree's `inputs/linked-ir.bc` with the checkout's table pass instead of
+using its prepared body. Both cube-root table loads must read one 64-byte
+`.rodata` pool.
 
 The `reno` parameter links `tcp_reno_ssthresh`, `tcp_reno_undo_cwnd` and
 `tcp_reno_cong_avoid` instead and boots once with the `snd_cwnd` and
