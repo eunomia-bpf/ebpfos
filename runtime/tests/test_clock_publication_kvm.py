@@ -44,19 +44,19 @@ def test_ext4_publication(request, tmp_path):
     check_readers(request, tmp_path, 'ext4', cases, ('safe',))
 
 
-def paired_cost(group, entries):
+def workload(group, entries):
     # Measure only the operation, with probes disabled, in the same task.
     setup = ('/bin/busybox losetup /dev/loop0 /journal\n/bin/busybox losetup /dev/loop1 /plain'
              if group == 'ext4' else '')
     return f"""
-echo 0 > /trace/events/kprobes/enable
 {setup}
-/usr/bin/python3.12 - {group} {' '.join(entries)} > /output/pairs <<'END'
+exercise() {{
+/usr/bin/python3.12 - "$1" {group} {' '.join(entries)} <<'END'
 import ctypes, json, os, sys, time
 from contextlib import ExitStack
 from pathlib import Path
 from runtime.link.component_version import ComponentVersion
-group = sys.argv[1]
+phase, group, *names = sys.argv[1:]
 # An idle runqueue wakeup requires an eligible second CPU.
 if group != "idle":
     os.sched_setaffinity(0, [min(os.sched_getaffinity(0))])
@@ -74,7 +74,9 @@ if group == "ext4":
 elif group == "runqueue":
     fd = os.open("/proc/stat", os.O_RDONLY)
     def operation():
-        assert b"procs_running " in os.pread(fd, 65536, 0)
+        data = os.pread(fd, 65536, 0)
+        assert b"procs_running " in data
+        return data
     count = 512
 else:
     def operation():
@@ -82,16 +84,31 @@ else:
             os._exit(0)
         assert os.wait()[1] == 0
     count = 32
+probe = Path("/trace/events/kprobes/enable")
+trace = Path("/trace/trace")
+def observe(label):
+    Path("/trace/set_event_pid").write_text(str(os.getpid()))
+    trace.write_text("")
+    probe.write_text("1")
+    for _ in range(16 if group == "idle" else 1):
+        data = operation()
+    probe.write_text("0")
+    with Path("/output/" + label + ".trace").open("a") as log:
+        log.write(trace.read_text())
+    if group == "runqueue" and phase != "pairs":
+        Path("/output/" + label + ".stat").write_bytes(data)
+
+if phase != "pairs":
+    observe(phase)
+    sys.exit(0)
 with ExitStack() as objects:
     versions = []
-    for name in sys.argv[2:]:
+    for name in names:
         component = json.load(open("/" + name + "/component.json"))
         v = objects.enter_context(ComponentVersion(component, "/" + name + "/version.o",
                                   library="/libcomponent.so", policy="safe")).load()
         assert [p["tier"] for p in v.programs()] == ["verified"]
         versions.append(v)
-    probe = Path("/trace/events/kprobes/enable")
-    trace = Path("/trace/trace")
     for pair in range(128):
         elapsed = [0, 0]
         for active in (pair % 2, 1 - pair % 2):
@@ -101,14 +118,7 @@ with ExitStack() as objects:
                         link = links.enter_context(v.bind(scope="pid", pid=os.getpid()))
                         links.callback(link.unlink)
                 if pair in (0, 127):
-                    Path("/trace/set_event_pid").write_text(str(os.getpid()))
-                    trace.write_text("")
-                    probe.write_text("1")
-                    for _ in range(16 if group == "idle" else 1):
-                        operation()
-                    probe.write_text("0")
-                    with Path("/output/timed-%d.trace" % active).open("a") as log:
-                        log.write(trace.read_text())
+                    observe("timed-%d" % active)
                 operation()
                 start = time.perf_counter_ns()
                 for _ in range(count):
@@ -116,6 +126,7 @@ with ExitStack() as objects:
                 elapsed[active] = time.perf_counter_ns() - start
         print(count, *elapsed, flush=True)
 END
+}}
 """
 
 
@@ -226,13 +237,6 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
     sites = {}
     if group == 'runqueue':
         sites = {name: ('show_stat', name) for name in entries if not cases[name]}
-        launch += '''
-exercise() {
-    echo > /trace/trace
-    /bin/busybox cat /proc/stat > /output/$1.stat
-    /bin/busybox cat /trace/trace > /output/$1.trace
-}
-'''
     if group == 'idle':
         sites['idle'] = ('update_rq_clock', '_update_idle_rq_clock_pelt')
     if group == 'ext4':
@@ -267,43 +271,10 @@ exercise() {
             subprocess.run(['mkfs.ext4', '-q', '-d', seed, '-O', feature, '-F', disk, '32M'],
                            check=True)
             files[label] = disk
-        launch += """
-/bin/busybox mkdir /lower
-exercise() {
-    echo > /trace/trace
-    for fs in plain journal; do
-        /bin/busybox losetup /dev/loop0 /$fs
-        /bin/busybox mount -t ext4 -o ro /dev/loop0 /lower
-        /bin/busybox cmp /expected /lower/payload
-        if [ "$fs" = journal ]; then
-            /bin/busybox mount -t ext4 -o remount,rw /dev/loop0 /lower
-        fi
-        /bin/busybox umount /lower
-        /bin/busybox losetup -d /dev/loop0
-    done
-    /bin/busybox cat /trace/trace > /output/$1.trace
-}
-"""
-    if group == 'idle':
-        launch += """
-exercise() {
-    /usr/bin/python3.12 -c '
-import os
-with open("/trace/set_event_pid", "w") as out:
-    print(os.getpid(), file=out)
-open("/trace/trace", "w").close()
-for _ in range(16):
-    if not os.fork():
-        os._exit(0)
-    assert os.wait()[1] == 0
-'
-    /bin/busybox cat /trace/trace > /output/$1.trace
-    echo > /trace/set_event_pid
-}
-"""
+        launch += '/bin/busybox mkdir /lower\n'
     exercise = {name: f'exercise {label}' for name, label in phases.items()}
     if sites:
-        launch += 'echo 1 > /trace/events/kprobes/enable\nexercise before\n'
+        launch += workload(group, phases) + 'exercise before\n'
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
     if group == 'ext4':
         # Reuse the real reader without adding any field requests.
@@ -312,7 +283,7 @@ for _ in range(16):
                    'ext4_buffer_uptodate ext4_has_journal_option > /output/binding\n')
     if sites:
         launch += 'exercise after\n'
-    timed = paired_cost(group, phases) if sites else ''
+    timed = 'exercise pairs > /output/pairs\n' if sites else ''
     guest(tmp_path / 'guest', output, image.resolve(), files, launch + timed, group,
           kernel_args=kernel_args, memory_mib=512, cpus=8 if group == 'runqueue' else 4, retire_staging=True)
     raw = output / group
