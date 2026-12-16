@@ -82,6 +82,10 @@ unstable branch and its exchange loops drop out, and withdraws the
 `sched_clock_data.clock` grant. The guest log must report
 `sched_clock: Marking stable` and no `Marking unstable`, and
 `update_rq_clock` must publish under `safe` with PID scope and roll back.
+Over 16 forks before, during and after publication, that boot probes the
+`update_rq_clock` call in `wake_up_new_task` and the instruction after
+it. All 16 calls must return, and the native body must run once inside
+each call before and after publication and never while it is published.
 The production retry paths are unchanged.
 
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
