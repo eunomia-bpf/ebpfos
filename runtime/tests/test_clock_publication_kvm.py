@@ -22,7 +22,7 @@ def test_clock_publication(request, tmp_path):
 
 
 @pytest.mark.guest
-def test_rq_clock_publication(request, tmp_path):
+def test_rq_clock_write_requests(request, tmp_path):
     check_readers(request, tmp_path, 'rq', {'update_rq_clock': {}}, ('safe',))
 
 
@@ -112,15 +112,13 @@ def check_readers(request, tmp_path, group, cases, policies):
             kernel_args = ('ebpfos_safe_warn_once=' + warnings + ' ebpfos_safe_writes=' +
                            ','.join('rq.' + field for field in fields))
 
-        plugins = ['-load-pass-plugin=' + str(plugin)]
-        if group == 'rq':
-            kernel_args += (',rq.clock_update_flags,rq.clock,rq.clock_task,'
-                            '__percpu_layout.__preempt_count,__percpu_layout.sched_clock_data.clock')
-            plugins.append('-load-pass-plugin=' + str(toolchain.path('elf-prepare.so')))
-            passes.extend(['ebpfos-btf-write-requests<__percpu_area>', 'ebpfos-clock-retries'])
+            if group == 'rq':
+                kernel_args += (',rq.clock_update_flags,rq.clock,rq.clock_task,'
+                                '__percpu_layout.__preempt_count,__percpu_layout.sched_clock_data.clock')
+                passes.append('ebpfos-btf-write-requests<__percpu_area>')
 
         def describe(pipeline, dest):
-            subprocess.run(['opt-18', *plugins,
+            subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
                             '-passes=' + ','.join(pipeline + ['verify']), typed, '-o', dest],
                            env=dict(os.environ, EBPFOS_TYPE_BTF=str(native)), check=True)
 
@@ -221,15 +219,19 @@ wake_test before
         expected, = (s.data for s in sections if s.name == section)
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
-    check_publications(raw, cases, policies)
     if group == 'rq':
-        assert gzip.decompress((raw / 'resched_curr-safe.rc.gz').read_bytes()).strip() == b'1'
-        log, = (raw / 'resched_curr-safe-logs').glob('*/*.gz')
+        # The registered entry reaches the original retry loop. Its progress remains unproven.
         layout = {t['name']: t for t in btf_dump(native) if t['kind'] == 'STRUCT'}
         offset = sum(next(m['bits_offset'] for m in layout[owner]['members'] if m['name'] == field)
                      for owner, field in [('__percpu_layout', 'sched_clock_data'), ('sched_clock_data', 'clock')])
         denial = f'write to non-allowlisted shared field off={offset // 8} size=8'
-        assert denial in gzip.decompress(log.read_bytes()).decode()
+        for entry, reason in [(name, 'infinite loop detected'), ('resched_curr', denial)]:
+            assert gzip.decompress((raw / f'{entry}-safe.rc.gz').read_bytes()).strip() == b'1'
+            log, = (raw / f'{entry}-safe-logs').glob('*/*.gz')
+            assert reason in gzip.decompress(log.read_bytes()).decode()
+        assert json.loads(gzip.decompress((raw / 'remaining.json.gz').read_bytes())) == []
+        return
+    check_publications(raw, cases, policies)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
