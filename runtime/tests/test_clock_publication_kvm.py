@@ -145,18 +145,32 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
     if group == 'idle':
         sites['idle'] = ('update_rq_clock', '_update_idle_rq_clock_pelt')
     if group == 'ext4':
+        sites['buffer'] = ('__ext4_get_inode_loc', 'ext4_buffer_uptodate')
+        sites['journal'] = ('ext4_fill_super', 'ext4_has_journal_option')
         sites['stripe'] = ('ext4_fill_super', 'ext4_get_stripe_size')
         sites['inode'] = ('__ext4_iget', 'ext4_inode_blocks')
+    phases = {name: label for label, (_, name) in sites.items()}
     if sites:
+        # Some readers have only inlined callers in this image. Exercise every
+        # publication, but require dispatch evidence at the surviving calls.
+        for name, denials in cases.items():
+            if 'safe' not in denials:
+                phases.setdefault(name, name.removeprefix('ext4_'))
         launch += '/bin/busybox mount -t tracefs tracefs /trace\n'
     for label, (caller, name) in sites.items():
         site, = (pc for pc, op, *args in instructions(native, caller)
                  if op in ('call', 'jmp') and args[-1] == f'<{name}>')
         launch += f"echo 'p:{label}_call {caller}+{site}' >> /trace/kprobe_events\n"
+    for name, label in phases.items():
         launch += f"echo 'p:{label}_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events\n"
     if group == 'ext4':
         disk = tmp_path / 'fs.img'
-        subprocess.run(['mkfs.ext4', '-q', '-O', '^has_journal', '-F', disk, '16M'], check=True)
+        seed = tmp_path / 'seed'
+        seed.mkdir()
+        (seed / 'payload').write_bytes(bytes(range(256)) * 64)
+        files['expected'] = seed / 'payload'
+        subprocess.run(['mkfs.ext4', '-q', '-d', seed, '-O', '^has_journal', '-F', disk, '16M'],
+                       check=True)
         files[disk.name] = disk
         launch += """
 /bin/busybox mkdir /lower
@@ -164,6 +178,7 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 exercise() {
     echo > /trace/trace
     /bin/busybox mount -t ext4 -o ro /dev/loop0 /lower
+    /bin/busybox cmp /expected /lower/payload
     /bin/busybox cat /trace/trace > /output/$1.trace
     /bin/busybox umount /lower
 }
@@ -185,7 +200,7 @@ for _ in range(16):
     echo > /trace/set_event_pid
 }
 """
-    exercise = {name: f'exercise {label}' for label, (_, name) in sites.items()}
+    exercise = {name: f'exercise {label}' for name, label in phases.items()}
     if sites:
         launch += 'echo 1 > /trace/events/kprobes/enable\nexercise before\n'
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
@@ -223,8 +238,12 @@ for _ in range(16):
         assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
         check_publications(denied, {name: {'safe': 'cannot write into'}}, policies)
     if sites:
-        for phase in ('before', *sites, 'after'):
+        for phase in ('before', *phases.values(), 'after'):
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
+            if phase in phases.values():
+                assert f'{phase}_native:' not in trace, trace
             for label in sites:
                 calls = trace.count(f'{label}_call:')
-                assert calls and trace.count(f'{label}_native:') == (0 if phase == label else calls), trace
+                assert calls, trace
+                if phase != label:
+                    assert trace.count(f'{label}_native:') == calls, trace
