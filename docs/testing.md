@@ -67,6 +67,23 @@ must not run while the entry is published. Two more boots must fail
 publication: one withholds the `clock_pelt_idle` grant, the other loads
 the same instructions without the field requests and writer ABI.
 
+`test_rq_clock_write_requests` in the same file links `update_rq_clock`
+with `_update_idle_rq_clock_pelt`, `sched_clock_cpu` and `sched_clock`,
+resumes their four returning warning sites and runs
+`ebpfos-btf-write-requests` for `runqueues` and `__percpu_area`. It
+requires exactly three per-CPU atomic requests: `__preempt_count` from
+`sched_clock` and `sched_clock_cpu`, and `sched_clock_data.clock` from
+`sched_clock_cpu`. Under the same grants, the guest must refuse
+`update_rq_clock` at the loop check and a copy of the body entered as
+`resched_curr` at the eight-byte `sched_clock_data.clock` write, and
+publish nothing. A second boot is a positive control for a reliable TSC
+only: the test folds the `__sched_clock_stable` load to true, so the
+unstable branch and its exchange loops drop out, and withdraws the
+`sched_clock_data.clock` grant. The guest log must report
+`sched_clock: Marking stable` and no `Marking unstable`, and
+`update_rq_clock` must publish under `safe` with PID scope and roll back.
+The production retry paths are unchanged.
+
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
 case prepares its own inputs unless supplied explicitly. The
 `test_derived_state_families` case checks inode and socket summaries against

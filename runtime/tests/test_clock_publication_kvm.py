@@ -11,7 +11,7 @@ import pytest
 
 from runtime.tests.fixtures.safety_policy import check_publications, ordinary_entries
 from tools import toolchain
-from tools.aot.elf import ELF, btf_dump
+from tools.aot.elf import ELF, btf_dump, btf_types
 from tools.kvm_guest import guest
 
 
@@ -19,6 +19,11 @@ from tools.kvm_guest import guest
 def test_clock_publication(request, tmp_path):
     check_readers(request, tmp_path, 'clock', dict(rdtsc={}, native_sched_clock={}),
                   ('safe', 'livepatch'))
+
+
+@pytest.mark.guest
+def test_rq_clock_write_requests(request, tmp_path):
+    check_readers(request, tmp_path, 'rq', {'update_rq_clock': {}}, ('safe',))
 
 
 @pytest.mark.guest
@@ -76,22 +81,41 @@ def check_readers(request, tmp_path, group, cases, policies):
         subprocess.run([census, '--type-btf', native, prepared / unit / 'load.bc', name, typed],
                        check=True)
         passes = ['ebpfos-btf-native-object-descriptions']
-        if group == 'idle':
+        owners = [name]
+        if group == 'rq':
+            owners.append('_update_idle_rq_clock_pelt')
+            members = owners + ['sched_clock_cpu', 'sched_clock', 'native_sched_clock']
+            manifest = work / 'component.json'
+            manifest.write_text(json.dumps(dict(id=name, members=members, entry_points=[name])))
+            inputs = [prepared / providers[n][0] / 'load.bc' for n in members[1:-1]]
+            subprocess.run(['llvm-link-18', typed, *('--override=' + str(p) for p in inputs),
+                            '-o', work / 'join.bc'], check=True)
+            subprocess.run([toolchain.path('native-component'), '--ir', manifest,
+                            work / 'join.bc', work / 'packed.bc'], check=True)
+            typed = work / 'packed.bc'
+        if group in ('idle', 'rq'):
             sites = work/'sites.tsv'
             with sites.open('w') as stream:
                 subprocess.run([sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
-                                native, name], stdout=stream, check=True)
+                                native, *owners], stdout=stream, check=True)
             rows = sites.read_text().splitlines()
-            assert len(rows) == 3, rows
+            assert len(rows) == (4 if group == 'rq' else 3), rows
             resumed = work/'resumed.bc'
             subprocess.run([toolchain.path('native-component'), '--warning-sites', typed,
                             sites, resumed], check=True)
             typed = resumed
             passes.append('ebpfos-btf-write-requests<runqueues>')
             warnings = ','.join(f'{name}:{row.split()[0]}' for row in rows)
+            if group == 'rq':
+                warnings += ',' + warnings.replace(name, 'resched_curr')
             fields = ('clock_pelt', 'clock_idle', 'clock_pelt_idle')
             kernel_args = ('ebpfos_safe_warn_once=' + warnings + ' ebpfos_safe_writes=' +
                            ','.join('rq.' + field for field in fields))
+
+            if group == 'rq':
+                kernel_args += (',rq.clock_update_flags,rq.clock,rq.clock_task,'
+                                '__percpu_layout.__preempt_count,__percpu_layout.sched_clock_data.clock')
+                passes.append('ebpfos-btf-write-requests<__percpu_area>')
 
         def describe(pipeline, dest):
             subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
@@ -104,12 +128,27 @@ def check_readers(request, tmp_path, group, cases, policies):
             subprocess.run([tree / 'compiler/koperation-ids', native], stdin=src, stdout=dst,
                            check=True)
         obj = work / 'version.o'
-        subprocess.run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
-                        '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
-                        '--source-invariants', body, '-o', obj], check=True)
+        emit = [codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
+                '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
+                '--source-invariants']
+        subprocess.run([*emit, body, '-o', obj], check=True)
         sections = ELF(obj, machine=247).sections
         assert not any(s.data for s in sections if s.name == '.bpf.native')
         code, = (s.data for s in sections if s.name == 'component/' + name)
+        if group == 'rq':
+            types = btf_types(obj)
+            prefix = 'component.write/__percpu_area/'
+            tags = sorted((types[t['target']]['name'], t['name'][len(prefix):])
+                          for t in types.values() if t['kind'] == 17 and t['name'].startswith(prefix)
+                          and t['payload'] == b'\xff' * 4)
+            assert tags == [('sched_clock', '__preempt_count'), ('sched_clock_cpu', '__preempt_count'),
+                            ('sched_clock_cpu', 'sched_clock_data.clock')]
+            # The same clock body under a different rq entry has no atomic authority.
+            ir = subprocess.check_output(['llvm-dis-18', body, '-o', '-'])
+            wrong = work / 'resched.o'
+            (work / 'resched.ll').write_bytes(ir.replace(b'update_rq_clock', b'resched_curr'))
+            subprocess.run([*emit, work / 'resched.ll', '-o', wrong], check=True)
+            entries['resched_curr'] = wrong
         # Require the checked operation itself, even if the source body changes.
         if group == 'clock':
             assert (0x85, 0x40, 0, descriptor) in struct.iter_unpack('<BBhi', code), name
@@ -120,9 +159,7 @@ def check_readers(request, tmp_path, group, cases, policies):
             # Keep the instructions, omit the shared field requests and nominal writer ABI.
             bounded = work / 'bounded.o'
             describe(passes[:-1], work / 'bounded.bc')
-            subprocess.run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
-                            '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
-                            '--source-invariants', work / 'bounded.bc', '-o', bounded], check=True)
+            subprocess.run([*emit, work / 'bounded.bc', '-o', bounded], check=True)
             alt = {s.name: s.data for s in ELF(bounded, machine=247).sections}
             assert alt['component/' + name] == code
             assert b'component.write/' not in alt['.BTF']
@@ -168,6 +205,9 @@ for _ in range(16):
 wake_test before
 """
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
+    if group == 'rq':
+        files[name + '/component.json'] = manifest
+        files['resched_curr/component.json'].write_text(manifest.read_text().replace(name, 'resched_curr'))
     if group == 'idle':
         launch += 'wake_test after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
@@ -179,6 +219,39 @@ wake_test before
         expected, = (s.data for s in sections if s.name == section)
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
+    if group == 'rq':
+        # The registered entry reaches the original retry loop. Its progress remains unproven.
+        layout = {t['name']: t for t in btf_dump(native) if t['kind'] == 'STRUCT'}
+        offset = sum(next(m['bits_offset'] for m in layout[owner]['members'] if m['name'] == field)
+                     for owner, field in [('__percpu_layout', 'sched_clock_data'), ('sched_clock_data', 'clock')])
+        denial = f'write to non-allowlisted shared field off={offset // 8} size=8'
+        for entry, reason in [(name, 'infinite loop detected'), ('resched_curr', denial)]:
+            assert gzip.decompress((raw / f'{entry}-safe.rc.gz').read_bytes()).strip() == b'1'
+            log, = (raw / f'{entry}-safe-logs').glob('*/*.gz')
+            assert reason in gzip.decompress(log.read_bytes()).decode()
+        assert json.loads(gzip.decompress((raw / 'remaining.json.gz').read_bytes())) == []
+        # Positive control for the reliable-TSC guest only. Fold the stable branch
+        # before requesting writes, without truncating any exchange loop.
+        stable = work / 'stable.bc'
+        source = subprocess.check_output(['llvm-dis-18', typed, '-o', '-'])
+        key = b'load volatile i32, ptr @__sched_clock_stable, align 4'
+        assert source.count(key) == 1
+        subprocess.run(['opt-18', '-passes=sccp,simplifycfg,verify', '-o', stable],
+                       input=source.replace(key, b'add i32 0, 1'), check=True)
+        typed = stable
+        describe(passes, work / 'stable-writes.bc')
+        bounded = work / 'stable.o'
+        subprocess.run([*emit, work / 'stable-writes.bc', '-o', bounded], check=True)
+        sections = ELF(bounded, machine=247).sections
+        assert not any(section.data for section in sections if section.name == '.bpf.native')
+        files[name + '/version.o'] = bounded
+        kernel_args = kernel_args.replace(',__percpu_layout.sched_clock_data.clock', '')
+        guest(tmp_path / 'stable', output, image.resolve(), files, launch, 'stable',
+              kernel_args=kernel_args, memory_mib=512, retire_staging=True)
+        raw = output / 'stable'
+        assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
+        log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
+        assert b'sched_clock: Marking stable' in log and b'sched_clock: Marking unstable' not in log
     check_publications(raw, cases, policies)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
