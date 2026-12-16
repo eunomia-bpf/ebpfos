@@ -313,19 +313,22 @@ int main(int argc, char **argv)
     };
     auto [sender, peer] = connection("field_test");
     auto initial = sample(sender);
-    // Lose data for CUBIC. For Reno lose the original ACK so the peer
-    // reports a duplicate on retransmission and TCP can undo the reduction.
-    int blocked = reno ? sender : peer;
-    sock_filter drop = BPF_STMT(BPF_RET | BPF_K, 0);
-    sock_fprog filter = {1, &drop};
-    checked(setsockopt(blocked, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
-    assert(send(sender, "x", 1, 0) == 1);
-    char data;
-    if (reno) assert(recv(peer, &data, 1, 0) == 1 && data == 'x');
-    else while (!runs("threshold")) usleep(1000);
-    checked(setsockopt(blocked, SOL_SOCKET, SO_DETACH_FILTER, &filter, sizeof(filter)));
-    if (reno) while (sample(sender).tcpi_unacked) usleep(1000);
-    else assert(recv(peer, &data, 1, 0) == 1 && data == 'x');
+    // Dropping data forces genuine loss. Dropping the first ACK instead
+    // lets the peer report a duplicate after retransmission and trigger undo.
+    auto loss = [&](int tx, int rx, bool drop_ack) {
+        int blocked = drop_ack ? tx : rx;
+        sock_filter drop = BPF_STMT(BPF_RET | BPF_K, 0);
+        sock_fprog filter = {1, &drop};
+        checked(setsockopt(blocked, SOL_SOCKET, SO_ATTACH_FILTER, &filter, sizeof(filter)));
+        assert(send(tx, "x", 1, 0) == 1);
+        char data;
+        if (drop_ack) assert(recv(rx, &data, 1, 0) == 1 && data == 'x');
+        else while (!runs("threshold")) usleep(1000);
+        checked(setsockopt(blocked, SOL_SOCKET, SO_DETACH_FILTER, &filter, sizeof(filter)));
+        if (drop_ack) while (sample(tx).tcpi_unacked) usleep(1000);
+        else assert(recv(rx, &data, 1, 0) == 1 && data == 'x');
+    };
+    loss(sender, peer, reno);
     auto info = sample(sender);
     fprintf(stderr, "threshold=%llu undo=%llu retrans=%u ssthresh=%u\n",
             runs("threshold"), runs("undo"), info.tcpi_total_retrans, info.tcpi_snd_ssthresh);
@@ -350,6 +353,14 @@ int main(int argc, char **argv)
     if (!reno) {
         fprintf(stderr, "acked=%llu\n", runs("acknowledge"));
         assert(runs("acknowledge"));
+        auto [tx, rx] = connection("field_test");
+        auto before = runs("undo");
+        loss(tx, rx, true);
+        auto after = runs("undo");
+        fprintf(stderr, "cubic undo=%llu\n", after - before);
+        assert(sample(tx).tcpi_total_retrans && after > before);
+        close(rx);
+        close(tx);
     }
     close(peer);
     close(sender);
@@ -397,9 +408,8 @@ int main(int argc, char **argv)
         ('exact', f'{prefix},tcp_sock.snd_ssthresh,{window},linux_mib.mibs')]
     for label, fields in grants:
         launch = 'set -e\n/bin/busybox ip link set lo up\n'
-        if reno:
-            # Let the retransmission timeout fire before any tail loss probe.
-            launch += 'echo 0 >/proc/sys/net/ipv4/tcp_early_retrans\n'
+        # Let the retransmission timeout fire before any tail loss probe.
+        launch += 'echo 0 >/proc/sys/net/ipv4/tcp_early_retrans\n'
         files = {'loader': tmp_path/'loader', 'callbacks.o': obj}
         if label == 'array':
             files['case-6.o'] = tmp_path/'case-6.o'
