@@ -10,6 +10,7 @@ import sys
 import pytest
 
 from runtime.tests.fixtures.safety_policy import check_publications, ordinary_entries
+from runtime.tests.test_safety_policy import boundary_driver
 from tools import toolchain
 from tools.aot.elf import ELF, btf_dump
 from tools.kvm_guest import guest
@@ -140,18 +141,61 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/notes > /output/kernel.notes
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
 """
-    exercise = {}
+    sites = {}
     if group == 'idle':
-        name, = entries
-        jump, = (pc for pc, op, *args in instructions(native, 'update_rq_clock')
-                 if op == 'jmp' and args[-1] == f'<{name}>')
-        exercise = {name: 'wake_test published'}
-        launch += f"""
-/bin/busybox mount -t tracefs tracefs /trace
-echo 'p:idle_call update_rq_clock+{jump}' > /trace/kprobe_events
-echo 'p:idle_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events
-echo 1 > /trace/events/kprobes/enable
-wake_test() {{
+        sites['idle'] = ('update_rq_clock', '_update_idle_rq_clock_pelt')
+    if group == 'ext4':
+        # An unrelated scheduler grant must not invalidate the immutable count.
+        kernel_args = 'ebpfos_safe_writes=rq.clock_pelt'
+        sites['buffer'] = ('__ext4_get_inode_loc', 'ext4_buffer_uptodate')
+        sites['journal'] = ('ext4_fill_super', 'ext4_has_journal_option')
+        sites['stripe'] = ('ext4_fill_super', 'ext4_get_stripe_size')
+        sites['inode'] = ('__ext4_iget', 'ext4_inode_blocks')
+        sites['orphan'] = ('ext4_reconfigure', 'ext4_orphan_file_empty')
+    phases = {name: label for label, (_, name) in sites.items()}
+    if sites:
+        # Some readers have only inlined callers in this image. Exercise every
+        # publication, but require dispatch evidence at the surviving calls.
+        for name, denials in cases.items():
+            if 'safe' not in denials:
+                phases.setdefault(name, name.removeprefix('ext4_'))
+        launch += '/bin/busybox mount -t tracefs tracefs /trace\n'
+    for label, (caller, name) in sites.items():
+        site, = (pc for pc, op, *args in instructions(native, caller)
+                 if op in ('call', 'jmp') and args[-1] == f'<{name}>')
+        launch += f"echo 'p:{label}_call {caller}+{site}' >> /trace/kprobe_events\n"
+    for name, label in phases.items():
+        launch += f"echo 'p:{label}_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events\n"
+    if group == 'ext4':
+        seed = tmp_path / 'seed'
+        seed.mkdir()
+        (seed / 'payload').write_bytes(bytes(range(256)) * 64)
+        files['expected'] = seed / 'payload'
+        for label, feature in [('plain', '^has_journal'), ('journal', 'orphan_file')]:
+            disk = tmp_path / label
+            subprocess.run(['mkfs.ext4', '-q', '-d', seed, '-O', feature, '-F', disk, '32M'],
+                           check=True)
+            files[label] = disk
+        launch += """
+/bin/busybox mkdir /lower
+exercise() {
+    echo > /trace/trace
+    for fs in plain journal; do
+        /bin/busybox losetup /dev/loop0 /$fs
+        /bin/busybox mount -t ext4 -o ro /dev/loop0 /lower
+        /bin/busybox cmp /expected /lower/payload
+        if [ "$fs" = journal ]; then
+            /bin/busybox mount -t ext4 -o remount,rw /dev/loop0 /lower
+        fi
+        /bin/busybox umount /lower
+        /bin/busybox losetup -d /dev/loop0
+    done
+    /bin/busybox cat /trace/trace > /output/$1.trace
+}
+"""
+    if group == 'idle':
+        launch += """
+exercise() {
     /usr/bin/python3.12 -c '
 import os
 with open("/trace/set_event_pid", "w") as out:
@@ -164,12 +208,19 @@ for _ in range(16):
 '
     /bin/busybox cat /trace/trace > /output/$1.trace
     echo > /trace/set_event_pid
-}}
-wake_test before
+}
 """
+    exercise = {name: f'exercise {label}' for name, label in phases.items()}
+    if sites:
+        launch += 'echo 1 > /trace/events/kprobes/enable\nexercise before\n'
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
-    if group == 'idle':
-        launch += 'wake_test after\n'
+    if group == 'ext4':
+        # Reuse the real reader without adding any field requests.
+        files['boundary'] = boundary_driver(tmp_path)
+        launch += ('/boundary --binding /ext4_buffer_uptodate/version.o '
+                   'ext4_buffer_uptodate ext4_has_journal_option > /output/binding\n')
+    if sites:
+        launch += 'exercise after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
           kernel_args=kernel_args, memory_mib=512, retire_staging=True)
     raw = output / group
@@ -180,6 +231,33 @@ wake_test before
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
     check_publications(raw, cases, policies)
+    if group == 'ext4':
+        assert gzip.decompress((raw / 'binding.gz').read_bytes()).strip() == (
+            b'inactive ext4_buffer_uptodate matched, ext4_has_journal_option refused')
+        # Keep the count and all type declarations, but hold the cursor
+        # still as the count drops. A positive count alone is insufficient.
+        reader = 'ext4_orphan_file_empty'
+        elf = ELF(entries[reader], machine=247)
+        section, = (s for s in elf.sections if s.name == 'component/' + reader)
+        step, = (i for i, (op, _, _, imm) in enumerate(struct.iter_unpack('<BBhi', section.data))
+                 if op == 0x07 and imm > 0)
+        section.data = bytearray(section.data)
+        struct.pack_into('<i', section.data, step * 8 + 4, 0)
+        altered = tmp_path / 'stationary.o'
+        elf.write(altered)
+        control = {}
+        command = ordinary_entries(tmp_path, control, {reader: entries[reader]}, policies)
+        init = 'set -e\nexport PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1\n'
+        for label, obj, grant in (
+                ('stride', altered, kernel_args),
+                ('count', entries[reader], 'ebpfos_safe_writes=ext4_orphan_info.of_blocks')):
+            control[f'{reader}/version.o'] = obj
+            guest(tmp_path / label, output, image.resolve(), control, init + command,
+                  label, kernel_args=grant, memory_mib=512, retire_staging=True)
+            denied = output / label
+            assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
+            check_publications(denied, {reader: {
+                'safe': "invalid mem access 'untrusted_ptr_or_null_'"}}, policies)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
@@ -193,7 +271,13 @@ wake_test before
         denied = output / 'bounded'
         assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
         check_publications(denied, {name: {'safe': 'cannot write into'}}, policies)
-        for phase in ('before', 'published', 'after'):
+    if sites:
+        for phase in ('before', *phases.values(), 'after'):
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
-            calls = trace.count('idle_call:')
-            assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
+            if phase in phases.values():
+                assert f'{phase}_native:' not in trace, trace
+            for label in sites:
+                calls = trace.count(f'{label}_call:')
+                assert calls, trace
+                if phase != label:
+                    assert trace.count(f'{label}_native:') == calls, trace

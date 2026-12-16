@@ -173,11 +173,13 @@ SEC("kprobe/finish_task_switch") int policy_b3_owner(void *ctx)
  return policy_b3_writer();
 }
 #elif CASE == 39
-/* Load only. The resident parameter varies, the requested self-store does not. */
+/* Never executed. The resident parameter varies, the requested self-store does not. */
+#define WRITER_SECTION(name) "component/" #name
+#define WRITER_SECTION_EXPAND(name) WRITER_SECTION(name)
 struct task_struct { int pid; } __attribute__((preserve_access_index));
 __attribute__((btf_decl_tag("component.write/init_task/pid")))
 __attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
-SEC("component/" ENTRY_TARGET) int entry_writer(struct task_struct *p __arg_trusted)
+SEC(WRITER_SECTION_EXPAND(ENTRY_TARGET)) int ENTRY_TARGET(struct task_struct *p __arg_trusted)
 {
  volatile int *pid = &p->pid;
  *pid = *pid;
