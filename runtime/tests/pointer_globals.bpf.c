@@ -3,8 +3,9 @@
 typedef __u16 __be16;
 typedef __u32 __be32;
 typedef __u32 __wsum;
-#include "native_types.h"
 #include <bpf/bpf_helpers.h>
+enum module_state { MODULE_STATE_LIVE };
+struct module { enum module_state state; } __attribute__((preserve_access_index));
 struct cell_record { unsigned long value; struct cell_record *next; };
 extern struct cell_record *cell_head __ksym;
 extern struct cell_record *cell_null __ksym;
