@@ -105,6 +105,16 @@ int main(void)
 		sizeof(code) / sizeof(code[0]), rows, 2, &count) && count == 1);
 	code[2] = (struct bpf_insn){ BPF_ALU64 | BPF_ADD | BPF_K, 6, 0, 0, 4 };
 	assert(COLLECT(2) == -EOPNOTSUPP && !count);
+	int kop = btf__add_func(types, "bpf_ebpfos_kop_example", BTF_FUNC_GLOBAL, proto);
+	code[0].dst_reg = code[3].dst_reg = 4;
+	code[1] = (struct bpf_insn){ BPF_ALU64 | BPF_MOV, 0, BPF_PSEUDO_KOP_SIDECAR, 0, 0 };
+	code[2] = (struct bpf_insn){ BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KOP_CALL, 0, kop };
+	code[3].off = 22;
+	assert(COLLECT(2) == -EOPNOTSUPP && !count);
+	assert(btf__add_decl_tag(types, "bpf_kop_preserved_regs:16", kop, -1) > 0);
+	assert(!COLLECT(2) && count == 1 && rows[0].offset == 22);
+	assert(btf__add_decl_tag(types, "bpf_kop_preserved_regs:2", kop, -1) > 0);
+	assert(COLLECT(2) == -EOPNOTSUPP && !count);
 	puts("callback_field_stores,1");
 	btf__free(types);
 	return 0;
