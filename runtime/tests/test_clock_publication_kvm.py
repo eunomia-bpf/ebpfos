@@ -22,6 +22,11 @@ def test_clock_publication(request, tmp_path):
 
 
 @pytest.mark.guest
+def test_rq_clock_publication(request, tmp_path):
+    check_readers(request, tmp_path, 'rq', {'update_rq_clock': {}}, ('safe',))
+
+
+@pytest.mark.guest
 def test_idle_clock_publication(request, tmp_path):
     check_readers(request, tmp_path, 'idle', {'_update_idle_rq_clock_pelt': {}}, ('safe',))
 
@@ -68,9 +73,7 @@ def check_readers(request, tmp_path, group, cases, policies):
     codegen = toolchain.path('bpf-codegen')
     entries = {}
     kernel_args = ""
-    # Check write requests on the actual writer bodies before publishing the readers.
-    writers = ('sched_clock_cpu', 'sched_clock') if group == 'clock' else ()
-    for name in (*writers, *cases):
+    for name in cases:
         unit = providers[name][0]
         work = tmp_path / name
         work.mkdir()
@@ -78,57 +81,76 @@ def check_readers(request, tmp_path, group, cases, policies):
         subprocess.run([census, '--type-btf', native, prepared / unit / 'load.bc', name, typed],
                        check=True)
         passes = ['ebpfos-btf-native-object-descriptions']
-        if group == 'idle':
+        owners = [name]
+        if group == 'rq':
+            owners.append('_update_idle_rq_clock_pelt')
+            members = owners + ['sched_clock_cpu', 'sched_clock', 'native_sched_clock']
+            manifest = work / 'component.json'
+            manifest.write_text(json.dumps(dict(id=name, members=members, entry_points=[name])))
+            inputs = [prepared / providers[n][0] / 'load.bc' for n in members[1:-1]]
+            subprocess.run(['llvm-link-18', typed, *('--override=' + str(p) for p in inputs),
+                            '-o', work / 'join.bc'], check=True)
+            subprocess.run([toolchain.path('native-component'), '--ir', manifest,
+                            work / 'join.bc', work / 'packed.bc'], check=True)
+            typed = work / 'packed.bc'
+        if group in ('idle', 'rq'):
             sites = work/'sites.tsv'
             with sites.open('w') as stream:
                 subprocess.run([sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
-                                native, name], stdout=stream, check=True)
+                                native, *owners], stdout=stream, check=True)
             rows = sites.read_text().splitlines()
-            assert len(rows) == 3, rows
+            assert len(rows) == (4 if group == 'rq' else 3), rows
             resumed = work/'resumed.bc'
             subprocess.run([toolchain.path('native-component'), '--warning-sites', typed,
                             sites, resumed], check=True)
             typed = resumed
             passes.append('ebpfos-btf-write-requests<runqueues>')
             warnings = ','.join(f'{name}:{row.split()[0]}' for row in rows)
+            if group == 'rq':
+                warnings += ',' + warnings.replace(name, 'resched_curr')
             fields = ('clock_pelt', 'clock_idle', 'clock_pelt_idle')
             kernel_args = ('ebpfos_safe_warn_once=' + warnings + ' ebpfos_safe_writes=' +
                            ','.join('rq.' + field for field in fields))
 
+        plugins = ['-load-pass-plugin=' + str(plugin)]
+        if group == 'rq':
+            kernel_args += (',rq.clock_update_flags,rq.clock,rq.clock_task,'
+                            '__percpu_layout.__preempt_count,__percpu_layout.sched_clock_data.clock')
+            plugins.append('-load-pass-plugin=' + str(toolchain.path('elf-prepare.so')))
+            passes.extend(['ebpfos-btf-write-requests<__percpu_area>', 'ebpfos-clock-retries'])
+
         def describe(pipeline, dest):
-            subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
+            subprocess.run(['opt-18', *plugins,
                             '-passes=' + ','.join(pipeline + ['verify']), typed, '-o', dest],
                            env=dict(os.environ, EBPFOS_TYPE_BTF=str(native)), check=True)
 
-        if name in writers:
-            passes.append('ebpfos-btf-write-requests<__percpu_area>')
         describe(passes, body)
-        if name == 'sched_clock_cpu':
-            bounded = work / 'bounded.bc'
-            subprocess.run(['opt-18', '-load-pass-plugin=' + str(toolchain.path('elf-prepare.so')),
-                            '-passes=ebpfos-clock-retries,verify', body, '-o', bounded], check=True)
-            body = bounded
         subprocess.run([census, '--bindings', body, name, work / 'bindings.tsv'], check=True)
         with (work / 'bindings.tsv').open() as src, (work / 'ids.csv').open('w') as dst:
             subprocess.run([tree / 'compiler/koperation-ids', native], stdin=src, stdout=dst,
                            check=True)
         obj = work / 'version.o'
-        subprocess.run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
-                        '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
-                        '--source-invariants', body, '-o', obj], check=True)
+        emit = [codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
+                '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
+                '--source-invariants']
+        subprocess.run([*emit, body, '-o', obj], check=True)
         sections = ELF(obj, machine=247).sections
         assert not any(s.data for s in sections if s.name == '.bpf.native')
         code, = (s.data for s in sections if s.name == 'component/' + name)
-        if name in writers:
+        if group == 'rq':
             types = btf_types(obj)
-            tags = sorted((types[t['target']]['name'], t['name'], t['payload']) for t in types.values()
-                          if t['kind'] == 17 and t['name'].startswith('component.write/'))
-            fields = ['__preempt_count']
-            if name == 'sched_clock_cpu':
-                fields.append('sched_clock_data.clock')
-            assert tags == [(name, 'component.write/__percpu_area/' + field, b'\xff' * 4)
-                            for field in fields]
-            continue
+            prefix = 'component.write/__percpu_area/'
+            tags = sorted((types[t['target']]['name'], t['name'][len(prefix):])
+                          for t in types.values() if t['kind'] == 17 and t['name'].startswith(prefix)
+                          and t['payload'] == b'\xff' * 4)
+            assert tags == [('sched_clock', '__preempt_count'), ('sched_clock_cpu', '__preempt_count'),
+                            ('sched_clock_cpu', 'sched_clock_data.clock')]
+            # The same clock body under a different rq entry has no atomic authority.
+            ir = subprocess.check_output(['llvm-dis-18', body, '-o', '-'])
+            wrong = work / 'resched.o'
+            (work / 'resched.ll').write_bytes(ir.replace(b'update_rq_clock', b'resched_curr'))
+            subprocess.run([*emit, work / 'resched.ll', '-o', wrong], check=True)
+            entries['resched_curr'] = wrong
         # Require the checked operation itself, even if the source body changes.
         if group == 'clock':
             assert (0x85, 0x40, 0, descriptor) in struct.iter_unpack('<BBhi', code), name
@@ -139,9 +161,7 @@ def check_readers(request, tmp_path, group, cases, policies):
             # Keep the instructions, omit the shared field requests and nominal writer ABI.
             bounded = work / 'bounded.o'
             describe(passes[:-1], work / 'bounded.bc')
-            subprocess.run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
-                            '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
-                            '--source-invariants', work / 'bounded.bc', '-o', bounded], check=True)
+            subprocess.run([*emit, work / 'bounded.bc', '-o', bounded], check=True)
             alt = {s.name: s.data for s in ELF(bounded, machine=247).sections}
             assert alt['component/' + name] == code
             assert b'component.write/' not in alt['.BTF']
@@ -187,6 +207,9 @@ for _ in range(16):
 wake_test before
 """
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
+    if group == 'rq':
+        files[name + '/component.json'] = manifest
+        files['resched_curr/component.json'].write_text(manifest.read_text().replace(name, 'resched_curr'))
     if group == 'idle':
         launch += 'wake_test after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
@@ -199,6 +222,14 @@ wake_test before
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
     check_publications(raw, cases, policies)
+    if group == 'rq':
+        assert gzip.decompress((raw / 'resched_curr-safe.rc.gz').read_bytes()).strip() == b'1'
+        log, = (raw / 'resched_curr-safe-logs').glob('*/*.gz')
+        layout = {t['name']: t for t in btf_dump(native) if t['kind'] == 'STRUCT'}
+        offset = sum(next(m['bits_offset'] for m in layout[owner]['members'] if m['name'] == field)
+                     for owner, field in [('__percpu_layout', 'sched_clock_data'), ('sched_clock_data', 'clock')])
+        denial = f'write to non-allowlisted shared field off={offset // 8} size=8'
+        assert denial in gzip.decompress(log.read_bytes()).decode()
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
