@@ -59,7 +59,8 @@ inline unsigned boundBitmapScans(llvm::Function &function) {
       auto *add=dyn_cast<BinaryOperator>(next);
       auto *one=add?dyn_cast<ConstantInt>(add->getOperand(1)):nullptr;
       auto *scan=add?dyn_cast<IntrinsicInst>(add->getOperand(0)):nullptr;
-      if (!one || !one->isOne() || !scan || scan->getIntrinsicID()!=Intrinsic::cttz ||
+      if (!one || !one->isOne() || add->getOpcode()!=Instruction::Add ||
+          !scan || scan->getIntrinsicID()!=Intrinsic::cttz ||
           scan->getType()!=cursor.getType())continue;
       unsigned bits=cursor.getType()->getIntegerBitWidth();
       if (bits>64 || !bound || bound>bits)continue;
