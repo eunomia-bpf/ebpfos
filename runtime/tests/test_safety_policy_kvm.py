@@ -8,11 +8,12 @@ import subprocess
 import pytest
 
 from runtime.tests.fixtures.safety_policy import (
-    build_fixtures, check_loop_progress, component_files, load_objects, load_profiles,
+    build_driver, build_fixtures, check_loop_progress, component_files, load_objects, load_profiles,
     loop_declarations, profile_inputs, run_profiles,
 )
 from tests.toolchain import ROOT
 from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
+from tools import toolchain
 from tools.aot.elf import ELF, btf_dump
 from tools.kvm_guest import guest
 
@@ -248,6 +249,77 @@ def check_operator_loads(profiles, *, granted):
     for name in denied:
         log = logs[name]
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
+
+
+@pytest.mark.guest
+def test_resident_call_contracts(request, tmp_path):
+    """Load only. Each entry uses the resident prototype and the same two policies."""
+    image, output, run = profile_inputs(request, 'resident-calls')
+    driver, _ = build_driver(tmp_path, run)
+    files, expected = {'driver': driver}, {}
+    codegen = toolchain.path('bpf-codegen')
+
+    def case(name, target, args, expr, reason=None, helper=''):
+        src = tmp_path/f'{name}.c'
+        src.write_text(f"""
+#define TAG(t) __attribute__((btf_decl_tag(t)))
+#define TRUST TAG("arg:trusted")
+struct task_struct {{ int pid; }} __attribute__((preserve_access_index));
+struct pair {{ unsigned id; struct task_struct *task; }};
+struct wrong {{ struct task_struct *task; unsigned id; }};
+struct window {{ volatile unsigned long v[6]; }};
+{helper}
+__attribute__((section("component/{target}"), used))
+int entry({args}) {{ return {expr}; }}
+char _license[] __attribute__((section("license"), used)) = "GPL";
+""")
+        bc, obj = src.with_suffix('.bc'), src.with_suffix('.o')
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks',
+             '-emit-llvm', '-c', src, '-o', bc])
+        run([codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', bc, '-o', obj])
+        files[obj.name], expected[name] = obj, reason
+
+    case('slot', 'sched_clock_cpu', 'struct window p', '0', 'slot 0 differs from resident frame')
+    case('plain', 'sched_clock_cpu', 'int cpu, ...', '0')
+    case('tail', 'sched_clock_cpu', 'int cpu, ...', '0', 'incompatible resident variadic inputs',
+         'TAG("native:variadic_scalar_tail:u64")')
+    window = 'struct window *p TAG("arg:nonnull")'
+    case('read', '__dequeue_entity', window, 'p->v[5]')
+    case('store', '__dequeue_entity', window, 'p->v[5] = 0', 'cannot write into rdonly_mem')
+    output_arg = 'void *sb, unsigned long block, '
+    case('word', 'ext4_get_group_no_and_offset', output_arg+'unsigned *p', 'p != 0')
+    case('wide', 'ext4_get_group_no_and_offset', output_arg+'unsigned long *p', 'p != 0',
+         'exceeds resident pointee extent')
+    task = 'struct task_struct *p TRUST'
+    case('opaque', '__traceiter_tcp_send_reset', task, 'p != 0', 'does not match resident record base')
+    case('checked', 'bpf_iter_task_new', 'void *it, '+task, 'p ? p->pid : 0')
+    case('unchecked', 'bpf_iter_task_new', 'void *it, '+task, 'p->pid', '_or_null')
+    case('misplaced', 'next_tgid', 'void *ns, struct wrong v', 'v.task != 0',
+         'requires a resident pointer parameter')
+    for name, params, values in [('register', '', ''),
+                                 ('stack', 'int a,int b,int c,int d,int e,int f,', '1,2,3,4,5,6,')]:
+        for label, read, reason in [('guard', 'v.task ? v.task->pid : 0', None),
+                                    ('plain', 'v.task->pid', '_or_null'),
+                                    ('store', 'v.task ? (v.task->pid = 7) : 0', 'read-only BTF pointer')]:
+            case(name+'-'+label, 'next_tgid', 'void *ns, struct pair v', f'get({values}v)', reason,
+                 f'__attribute__((noinline)) int get({params}struct pair v) {{ return {read}; }}')
+    for name, arg in [('base', task), ('offset', task+' TAG("arg:offset:8")'),
+                      ('space', 'struct task_struct __attribute__((btf_type_tag("user"))) *p TRUST')]:
+        reason = None if name == 'base' else 'unsatisfied argument contract for get arg#0'
+        case(name, 'wake_up_process', task, 'get(p)', reason,
+             f'__attribute__((noinline)) int get({arg}) {{ return p != 0; }}')
+
+    profiles = load_profiles(tmp_path, image, output, files, [('', '', list(expected))], 'calls',
+                             trusted_control=False)
+    for policy, rows in profiles.items():
+        for name, (row, log) in rows.items():
+            reason = expected[name] if policy == 'safe' else None
+            verdict = ('0', '-13') if reason else ('1', '0')
+            assert (row['loaded'], row['error']) == verdict, (name, log[-700:])
+            if policy == 'safe' and name.startswith(('register-', 'stack-')):
+                assert 'pointer in by-value argument' in log, name
+            if reason:
+                assert reason in log, (name, log[-700:])
 
 
 def check_loop(name, policy, row, log, *, component):
