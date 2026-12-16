@@ -47,14 +47,20 @@ inline std::string koperationAssembly(unsigned btfId, uint64_t payload, unsigned
   return body;
 }
 
-// A write request must describe the descriptor and sidecar that codegen
-// actually emits. Stale annotations cannot select another operation or field.
-inline std::optional<uint64_t> encodedPayload(CallInst &call, unsigned id) {
+// Check the original encoding before changing a descriptor or displacement.
+// Rebuilding from annotations alone would erase any disagreement.
+inline std::optional<uint64_t> encodedPayload(CallBase &call, unsigned id) {
   auto *assembly=dyn_cast<InlineAsm>(call.getCalledOperand());
   auto payload=ebpfos::koperationPayload(call);
-  if (!id || !assembly || !assembly->hasSideEffects() || !payload || (*payload>>52) ||
-      assembly->getAsmString()!=koperationAssembly(id,*payload,call.arg_size()))return {};
+  if (!id || !assembly || !payload || (*payload>>52) ||
+      assembly->getAsmString()!=koperationAssembly(id,*payload,call.arg_size(),isa<CallBrInst>(call)))return {};
   return payload;
+}
+
+inline std::optional<uint64_t> encodedEffectPayload(CallInst &call, unsigned id) {
+  auto *assembly=dyn_cast<InlineAsm>(call.getCalledOperand());
+  if (!assembly || !assembly->hasSideEffects())return {};
+  return encodedPayload(call,id);
 }
 
 // Emit the existing L1 proof-call ABI before BPF instruction selection.

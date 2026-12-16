@@ -11,9 +11,9 @@ namespace koperation_data {
 inline bool rebindKoperation(llvm::CallBase &call, unsigned target, uint64_t shifts) {
   using namespace llvm;
   unsigned old=ebpfos::koperationFunction(call);
-  auto payload=ebpfos::koperationPayload(call);
+  auto payload=encodedPayload(call,old);
   if (!target || !payload) {
-    errs()<<"KOperation has no target image binding or payload: "<<old<<'\n';return false;
+    errs()<<"KOperation lacks a target or matching source encoding: "<<old<<'\n';return false;
   }
   if (shifts) {
     std::optional<unsigned> selected;

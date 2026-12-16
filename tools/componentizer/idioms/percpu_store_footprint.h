@@ -55,7 +55,7 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
       }
     if (!matched)return {};
   } else if (image.name(function)!=std::string(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+(reg?"regstore":"store")+std::to_string(bits))return {};
-  auto payload=koperation_data::encodedPayload(*call,function);
+  auto payload=koperation_data::encodedEffectPayload(*call,function);
   unsigned shift=area ? (reg ? 24:20):16;
   if (!payload || (*payload & ((1ULL<<shift)-1))!=offset)return {};
   uint64_t high=*payload>>shift;

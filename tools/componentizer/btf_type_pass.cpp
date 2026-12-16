@@ -2708,7 +2708,7 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           auto name=image.name(op);
           bool dec=name=="bpf_ebpfos_kop_percpu_area_dec32";
           if(!dec && name!="bpf_ebpfos_kop_percpu_area_inc32")continue;
-          auto payload=koperation_data::encodedPayload(*call,op);
+          auto payload=koperation_data::encodedEffectPayload(*call,op);
           if(!payload || (*payload>>24)!=unsigned(dec))continue;
           offset=*payload & 0xffffff;
           bytes=4;

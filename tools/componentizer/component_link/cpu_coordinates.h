@@ -17,6 +17,17 @@ inline uint64_t bindCpuPayload(uint64_t data,unsigned offsetBits,
  return (data&~mask)|(displacement&mask);
 }
 
+// A symbolic operation already encodes its member-relative displacement.
+// Check it before adding the image base, including the pre-addition bound.
+inline std::optional<uint64_t> relocatedCpuPayload(llvm::CallInst &call,unsigned id,
+                                                   unsigned base,uint64_t addend) {
+ auto data=koperation_data::encodedEffectPayload(call,id);
+ unsigned bits=call.getMetadata("ebpfos.koperation.percpu-store") ? 20:24;
+ uint64_t mask=(uint64_t(1)<<bits)-1;
+ if (!data || (*data&mask)!=addend || base>mask-addend)return {};
+ return (*data&~mask)|(base+addend);
+}
+
 // Bind the retained source coordinate once, before source-unit code generation
 // or census packages roots/providers. A coordinate is only a linker fact: all
 // existing storage, verifier and machine-effect rules retain their own jobs.
@@ -87,12 +98,14 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
   if (!source || !isa<MDString>(source->getOperand(0)))continue;
   auto symbol=cast<MDString>(source->getOperand(0))->getString();
   unsigned base=offset(symbol);
-  uint64_t addend=mdconst::extract<ConstantInt>(source->getOperand(1))->getZExtValue();
+  auto *member=source->getNumOperands()==2 ?
+      mdconst::dyn_extract<ConstantInt>(source->getOperand(1)):nullptr;
+  if (!member || member->getBitWidth()!=64)report_fatal_error("invalid CPU source addend");
+  uint64_t addend=member->getZExtValue();
   unsigned id=ebpfos::koperationFunction(*call);
-  auto payload=*ebpfos::koperationPayload(*call);
-  unsigned offsetBits=call->getMetadata("ebpfos.koperation.percpu-store") ? 20:24;
-  uint64_t boundPayload=bindCpuPayload(payload,offsetBits,uint64_t(base)+addend,
-      [](const char *message){report_fatal_error(message);});
+  auto payload=relocatedCpuPayload(*call,id,base,addend);
+  if (!payload)report_fatal_error("CPU source disagrees with instruction or exceeds descriptor range");
+  uint64_t boundPayload=*payload;
   auto *assembly=cast<InlineAsm>(call->getCalledOperand());
   call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
       koperation_data::koperationAssembly(id,boundPayload,call->arg_size()),

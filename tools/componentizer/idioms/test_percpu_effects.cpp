@@ -6,6 +6,7 @@
 #include "llvm/Support/FileUtilities.h"
 #include "llvm/IR/Verifier.h"
 #include "../component_link/cpu_coordinates.h"
+#include "../plan/koperation_rebind.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Support/Signals.h"
 #include "llvm/Support/FileSystem.h"
@@ -450,6 +451,34 @@ int main() {
       }
     }
     expect(reads==1);expect(loads==(barrier?2U:1U));expect(!verifyModule(m,&errs()));
+  }
+  // Check both displacement formats before image binding can replace the bytes.
+  for (unsigned bits:{20U,24U}) {
+    LLVMContext c;Module m("CPU source binding",c);IRBuilder<> b(c);
+    auto *f=Function::Create(FunctionType::get(b.getVoidTy(),{b.getPtrTy()},false),
+        GlobalValue::ExternalLinkage,"bind",m);
+    b.SetInsertPoint(BasicBlock::Create(c,"entry",f));
+    uint64_t high=uint64_t(7)<<bits,limit=(uint64_t(1)<<bits)-1;
+    auto *call=ebpfos::koperationOperation(koperation_data::emitKoperation(
+        b,7,high|8,{f->getArg(0)},64));
+    if (bits==20)call->setMetadata("ebpfos.koperation.percpu-store",MDNode::get(c,{
+        ConstantAsMetadata::get(b.getInt32(32)),ConstantAsMetadata::get(b.getInt32(8)),
+        ConstantAsMetadata::get(b.getInt32(7))}));
+    b.CreateRetVoid();
+    using ebpfos::component_link::relocatedCpuPayload;
+    expect(relocatedCpuPayload(*call,7,limit-8,8)==(high|limit));
+    expect(!relocatedCpuPayload(*call,7,limit-7,8));
+    expect(!relocatedCpuPayload(*call,7,16,UINT64_MAX));
+    expect(!relocatedCpuPayload(*call,7,16,9));
+    expect(!relocatedCpuPayload(*call,6,16,8));
+    auto *original=call->getCalledOperand();
+    ebpfos::describeKoperation(*call,6);
+    expect(!koperation_data::rebindKoperation(*call,9,0));
+    expect(call->getCalledOperand()==original);
+    ebpfos::describeKoperation(*call,7);
+    expect(koperation_data::rebindKoperation(*call,9,bits==24 ? 1ULL<<24:0));
+    expect(relocatedCpuPayload(*call,9,16,8)==((bits==24 ? 9ULL<<24:high)|24));
+    expect(!verifyModule(m,&errs()));
   }
   // The existing image-link encoding path keeps high immediate/ID/flag bits.
   for (unsigned bits:{20U,24U}) {
