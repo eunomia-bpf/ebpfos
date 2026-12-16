@@ -141,18 +141,36 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/notes > /output/kernel.notes
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
 """
-    exercise = {}
+    sites = {}
     if group == 'idle':
-        name, = entries
-        jump, = (pc for pc, op, *args in instructions(native, 'update_rq_clock')
-                 if op == 'jmp' and args[-1] == f'<{name}>')
-        exercise = {name: 'wake_test published'}
-        launch += f"""
-/bin/busybox mount -t tracefs tracefs /trace
-echo 'p:idle_call update_rq_clock+{jump}' > /trace/kprobe_events
-echo 'p:idle_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events
-echo 1 > /trace/events/kprobes/enable
-wake_test() {{
+        sites['idle'] = ('update_rq_clock', '_update_idle_rq_clock_pelt')
+    if group == 'ext4':
+        sites['stripe'] = ('ext4_fill_super', 'ext4_get_stripe_size')
+        sites['inode'] = ('__ext4_iget', 'ext4_inode_blocks')
+    if sites:
+        launch += '/bin/busybox mount -t tracefs tracefs /trace\n'
+    for label, (caller, name) in sites.items():
+        site, = (pc for pc, op, *args in instructions(native, caller)
+                 if op in ('call', 'jmp') and args[-1] == f'<{name}>')
+        launch += f"echo 'p:{label}_call {caller}+{site}' >> /trace/kprobe_events\n"
+        launch += f"echo 'p:{label}_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events\n"
+    if group == 'ext4':
+        disk = tmp_path / 'fs.img'
+        subprocess.run(['mkfs.ext4', '-q', '-O', '^has_journal', '-F', disk, '16M'], check=True)
+        files[disk.name] = disk
+        launch += """
+/bin/busybox mkdir /lower
+/bin/busybox losetup /dev/loop0 /fs.img
+exercise() {
+    echo > /trace/trace
+    /bin/busybox mount -t ext4 -o ro /dev/loop0 /lower
+    /bin/busybox cat /trace/trace > /output/$1.trace
+    /bin/busybox umount /lower
+}
+"""
+    if group == 'idle':
+        launch += """
+exercise() {
     /usr/bin/python3.12 -c '
 import os
 with open("/trace/set_event_pid", "w") as out:
@@ -165,17 +183,19 @@ for _ in range(16):
 '
     /bin/busybox cat /trace/trace > /output/$1.trace
     echo > /trace/set_event_pid
-}}
-wake_test before
+}
 """
+    exercise = {name: f'exercise {label}' for label, (_, name) in sites.items()}
+    if sites:
+        launch += 'echo 1 > /trace/events/kprobes/enable\nexercise before\n'
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
     if group == 'ext4':
         # Reuse the real reader without adding any field requests.
         files['boundary'] = boundary_driver(tmp_path)
         launch += ('/boundary --binding /ext4_buffer_uptodate/version.o '
                    'ext4_buffer_uptodate ext4_has_journal_option > /output/binding\n')
-    if group == 'idle':
-        launch += 'wake_test after\n'
+    if sites:
+        launch += 'exercise after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
           kernel_args=kernel_args, memory_mib=512, retire_staging=True)
     raw = output / group
@@ -202,7 +222,9 @@ wake_test before
         denied = output / 'bounded'
         assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
         check_publications(denied, {name: {'safe': 'cannot write into'}}, policies)
-        for phase in ('before', 'published', 'after'):
+    if sites:
+        for phase in ('before', *sites, 'after'):
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
-            calls = trace.count('idle_call:')
-            assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
+            for label in sites:
+                calls = trace.count(f'{label}_call:')
+                assert calls and trace.count(f'{label}_native:') == (0 if phase == label else calls), trace
