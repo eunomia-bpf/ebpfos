@@ -21,6 +21,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include <map>
 #include <memory>
+#include <set>
 #include <vector>
 using namespace llvm;
 using namespace component_link::compiled_import;
@@ -89,17 +90,23 @@ static bool completeSourceArgumentRecords(const Function &declaration,
 }
 
 // Fast is an optimizer-selected transport for the retained ordinary C source
-// signature. Resolve it to a real C export before LLVM coalesces the symbols.
+// signature. Resolve direct calls before LLVM coalesces the symbols.
 // Nothing executes between the caller and provider; no ABI facts are invented.
 static bool directSourceCImport(Function &declaration,const Function &provider,
-                                bool sourceClosure) {
- if(declaration.getCallingConv()!=CallingConv::Fast ||
-    provider.getCallingConv()!=CallingConv::C || declaration.isVarArg() ||
+                                bool sourceClosure,bool replaceNative) {
+ // A direct C declaration can also meet a Fast definition when the
+ // provider becomes private in this very link. No address may escape.
+ bool privateFast=sourceClosure && replaceNative &&
+    declaration.getCallingConv()==CallingConv::C && provider.getCallingConv()==CallingConv::Fast &&
+    provider.isDSOLocal() && !provider.hasAddressTaken() && !provider.isInterposable() &&
+    provider.getSection()!=".ksyms" && Triple(provider.getParent()->getTargetTriple()).isBPF();
+ if((!privateFast && (declaration.getCallingConv()!=CallingConv::Fast ||
+    provider.getCallingConv()!=CallingConv::C)) || declaration.isVarArg() ||
     provider.isVarArg() || declaration.getFunctionType()!=provider.getFunctionType() ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
-    !sourceCRegisterABI(declaration,provider) ||
+    (!privateFast && !sourceCRegisterABI(declaration,provider)) ||
     !completeSourceArgumentRecords(declaration,provider,sourceClosure))return false;
- auto *projected=constantSourceCImport(declaration,provider);
+ auto *projected=privateFast?nullptr:constantSourceCImport(declaration,provider);
  for(const Function *function:{static_cast<const Function *>(&declaration),&provider}) {
   auto *record=function->getMetadata("ebpfos.source.value-abi");
   auto *signature=record&&record->getNumOperands()==1?
@@ -116,7 +123,7 @@ static bool directSourceCImport(Function &declaration,const Function &provider,
  for(auto &use:declaration.uses()) {
   auto *call=dyn_cast<CallInst>(use.getUser());
   if(!call || !call->isCallee(&use) || call->getFunctionType()!=declaration.getFunctionType() ||
-     call->getCallingConv()!=CallingConv::Fast || call->isMustTailCall() || call->hasOperandBundles())return false;
+     call->getCallingConv()!=declaration.getCallingConv() || call->isMustTailCall() || call->hasOperandBundles())return false;
   for(unsigned index=0;index<=declaration.arg_size();++index)
    for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg,Attribute::ByVal,Attribute::ByRef,
        Attribute::StructRet,Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,
@@ -128,11 +135,11 @@ static bool directSourceCImport(Function &declaration,const Function &provider,
  if(projected)declaration.setMetadata("ebpfos.source.value-abi",projected);
  // Do this only after all source and callsite proofs succeed. Retain the
  // actual caller's stronger extension attributes and its argument producers.
- if(!sameRegisterABI(declaration,provider) && !normalizeArgumentExtensions(declaration,provider)) {
+ if(!sameRegisterABI(declaration,provider) && !normalizeArgumentExtensions(declaration,provider,privateFast)) {
   declaration.setMetadata("ebpfos.source.value-abi",original);return false;
  }
- declaration.setCallingConv(CallingConv::C);
- for(auto *call:calls)call->setCallingConv(CallingConv::C);
+ declaration.setCallingConv(provider.getCallingConv());
+ for(auto *call:calls)call->setCallingConv(provider.getCallingConv());
  outs()<<"compiled_c_import "<<declaration.getName()<<" calls="<<calls.size()<<'\n';
  return true;
 }
@@ -161,42 +168,73 @@ int main(int argc,char **argv)
  auto caller=parseIRFile(argv[first],diagnostic,context);
  if(!caller){diagnostic.print(argv[0],errs());return 1;}
  std::set<std::string> needed;
- std::set<std::string> native;
- for(Function &function:*caller)
-  if(function.isDeclaration() && !function.use_empty()) {
-   if(!replaceNative && function.getSection()==".ksyms")native.insert(function.getName().str());
-   else needed.insert(function.getName().str());
-  }
+ std::vector<std::pair<Function *,Function *>> imports;
  std::vector<std::unique_ptr<Module>> providers;
- std::map<std::string,Function *> definitions;
  for(unsigned i=first+2;i<unsigned(argc);++i){
   auto provider=parseIRFile(argv[i],diagnostic,context);
   if(!provider){diagnostic.print(argv[0],errs());return 1;}
   if(provider->getDataLayout()!=caller->getDataLayout() || provider->getTargetTriple()!=caller->getTargetTriple()){
    errs()<<"incompatible compiled target\n";return 1;}
-  for(Function &function:*provider){
-   // LinkOnlyNeeded also resolves declarations omitted from our import plan.
-   // Never let an incidental provider definition replace an existing checked
-   // native call, including kfuncs with verifier-owned iterator/lifetime rules.
-   if(join && !function.isDeclaration() && !function.hasLocalLinkage() && native.count(function.getName().str())) {
-    errs()<<"compiled provider collides with checked native import: "<<function.getName()<<'\n';return 1;
-   }
-   if(function.isDeclaration() || function.hasLocalLinkage() || !needed.count(function.getName().str()))continue;
-   if(!definitions.emplace(function.getName().str(),&function).second){errs()<<"ambiguous compiled provider: "<<function.getName()<<'\n';return 1;}
-  }providers.push_back(std::move(provider));
+  providers.push_back(std::move(provider));
  }
- std::vector<std::pair<Function *,Function *>> imports;
+ // LinkOnlyNeeded consumes a module once. In a source closure each user
+ // must introduce its declarations before the corresponding body is linked.
+ // Check the intermediate imports with the same ABI rules as the root.
+ std::map<std::string,unsigned> owner;
+ const unsigned root=providers.size();
+ for(unsigned i=0;i<root;++i)
+  for(Function &fn:*providers[i])
+   if(!fn.isDeclaration() && !fn.hasLocalLinkage()){
+    auto [it,unique]=owner.emplace(fn.getName().str(),i);
+    if(!unique)it->second=root;
+   }
+ std::vector<unsigned> order{root},incoming(root);
+ std::vector<std::vector<unsigned>> edges(root+1);
+ for(unsigned pos=0;pos<order.size();++pos){
+  unsigned i=order[pos];
+  Module &unit=i==root?*caller:*providers[i];
+  for(Function &fn:unit){
+   if(!fn.isDeclaration() || fn.use_empty())continue;
+   std::string name=fn.getName().str();
+   auto found=owner.find(name);
+   if(!replaceNative && fn.getSection()==".ksyms"){
+    if(join && found!=owner.end()){
+     errs()<<"compiled provider collides with checked native import: "<<name<<'\n';return 1;
+    }
+    continue;
+   }
+   needed.insert(name);
+   if(found==owner.end())continue;
+   unsigned target=found->second;
+   if(target==root){errs()<<"ambiguous compiled provider: "<<name<<'\n';return 1;}
+   imports.emplace_back(&fn,providers[target]->getFunction(name));
+   if(sourceClosure){
+    edges[i].push_back(target);
+    if(!incoming[target]++)order.push_back(target);
+   }
+  }
+ }
+ if(sourceClosure){
+  const size_t reached=order.size();
+  order.resize(1);
+  for(unsigned pos=0;pos<order.size();++pos)
+   for(unsigned target:edges[order[pos]])
+    if(!--incoming[target])order.push_back(target);
+  if(order.size()!=reached){errs()<<"cyclic source provider dependencies\n";return 1;}
+  std::vector<std::unique_ptr<Module>> sorted;
+  for(unsigned i:order)if(i!=root)sorted.push_back(std::move(providers[i]));
+  // Keep data-only providers and ordinary symbol resolution intact.
+  for(auto &provider:providers)if(provider)sorted.push_back(std::move(provider));
+  providers=std::move(sorted);
+ }
  std::vector<bool> erased,unused;
- SmallVector<Function *,16> declarations;
- for(Function &function:*caller)
-  if(function.isDeclaration() && !function.use_empty() &&
-      (replaceNative || function.getSection()!=".ksyms"))
-   declarations.push_back(&function);
- for(Function *candidate:declarations){
-  auto found=definitions.find(candidate->getName().str());if(found==definitions.end())continue;
-  auto &provider=*found->second;
-  Function &function=*candidate;
-  if(function.getCallingConv()!=provider.getCallingConv())directSourceCImport(function,provider,sourceClosure);
+ std::set<std::string> privateImports;
+ for(auto [candidate,definition]:imports){
+  Function &function=*candidate,&provider=*definition;
+  if(function.getCallingConv()!=provider.getCallingConv() &&
+     directSourceCImport(function,provider,sourceClosure,replaceNative) &&
+     provider.getCallingConv()==CallingConv::Fast)
+   privateImports.insert(function.getName().str());
   // Ordinary C imports and equal private packets need the same one-way
   // narrow-input reconciliation. A real BPF definition normalizes its own
   // inputs; retain the caller's operands/promises and every result distinction.
@@ -216,7 +254,6 @@ int main(int argc,char **argv)
      !component_link::sameUnitSourceTypes(function,provider)){
    errs()<<"incompatible logical source prototype: "<<function.getName()<<" physical="<<(function.getFunctionType()==provider.getFunctionType())<<" discarded="<<discard<<" registers="<<sameRegisterABI(function,provider,discard)<<" complete="<<records<<" source="<<component_link::sameUnitSourceTypes(function,provider)<<'\n';return 1;
   }
-  imports.emplace_back(&function,&provider);
   erased.push_back(discard);
   unused.push_back(unobserved);
  }
@@ -284,12 +321,36 @@ int main(int argc,char **argv)
      function.setVisibility(GlobalValue::DefaultVisibility);
      function.setDLLStorageClass(GlobalValue::DefaultStorageClass);
      function.setComdat(nullptr);
+     // A private BPF callee is part of this program, even if several
+     // callers keep its body out of line. Only roots own entry sections.
+     if(Triple(caller->getTargetTriple()).isBPF() &&
+        function.getSection().starts_with("component/"))
+      function.setSection(".text");
     }
   // A newly joined source provider can expose an aggregate register result
   // after the caller's earlier preparation. Legalize these bound calls with
   // the existing compiler transformation, after checking every source ABI.
   // Complete bodies, effects and debug scopes still face normal BPF admission.
-  if(sourceClosure)component_link::inlineRegisterResults(*caller);
+  for(const auto &name:privateImports){
+   // A second input must not re-export the address or retain a C call.
+   auto *fn=caller->getFunction(name);
+   if(!fn)continue;
+   if(fn->isDeclaration() || !fn->hasLocalLinkage() || fn->hasAddressTaken() ||
+      fn->getCallingConv()!=CallingConv::Fast){
+    errs()<<"non-private source definition: "<<name<<'\n';return 1;
+   }
+   for(auto *user:fn->users()){
+    auto *call=dyn_cast<CallInst>(user);
+    if(!call || call->getCallingConv()!=fn->getCallingConv() ||
+       call->getFunctionType()!=fn->getFunctionType()){
+     errs()<<"incompatible private call: "<<name<<'\n';return 1;
+    }
+   }
+  }
+  if(sourceClosure){
+   component_link::inlineRegisterResults(*caller);
+   if(verifyModule(*caller,&errs()))return 1;
+  }
  }
  
  std::error_code error;raw_fd_ostream output(argv[first+1],error,sys::fs::OF_None);
