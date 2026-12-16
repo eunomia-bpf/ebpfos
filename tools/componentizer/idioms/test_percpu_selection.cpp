@@ -73,28 +73,33 @@ int main(int argc,char **argv) {
     expect(!module.getGlobalVariable("__ebpfos_percpu_state"));
     expect(!verifyModule(module,&errs()));
   }
-  // Only cttz + 1 advances past the selected CPU. Toggling the low
-  // bit can revisit the same CPU and must not introduce an exit.
-  for (bool toggle : {false,true}) {
+  // Only a stable CPU mask can carry the remaining bits across visits.
+  // XOR with one can move a cursor backwards and cannot justify a bound.
+  enum Case { Fixed, Reload, Toggle };
+  for (auto kind : {Fixed, Reload, Toggle}) {
     LLVMContext ctx;Module m("CPU mask",ctx);
     IRBuilder<> b(ctx);
-    auto *f=Function::Create(FunctionType::get(b.getVoidTy(),{b.getInt64Ty()},false),
+    auto *f=Function::Create(FunctionType::get(b.getVoidTy(),{b.getPtrTy()},false),
                              GlobalValue::ExternalLinkage,"visit",m);
     auto *entry=BasicBlock::Create(ctx,"entry",f),*head=BasicBlock::Create(ctx,"head",f);
     auto *step=BasicBlock::Create(ctx,"step",f),*exit=BasicBlock::Create(ctx,"exit",f);
-    b.SetInsertPoint(entry);b.CreateBr(head);
+    b.SetInsertPoint(entry);
+    Value *mask=b.CreateLoad(b.getInt64Ty(),f->getArg(0));
+    b.CreateBr(head);
     b.SetInsertPoint(head);
     auto *cpu=b.CreatePHI(b.getInt64Ty(),2);
-    cpu->addIncoming(b.getInt64(0),entry);
-    auto *bits=b.CreateAnd(b.CreateShl(b.getInt64(-1),cpu),f->getArg(0));
+    cpu->addIncoming(b.getInt64(2),entry);
+    if (kind==Reload)mask=b.CreateLoad(b.getInt64Ty(),f->getArg(0),true);
+    auto *bits=b.CreateAnd(b.CreateAnd(b.CreateShl(b.getInt64(-1),cpu),255),mask);
     b.CreateCondBr(b.CreateIsNull(bits),exit,step);
     b.SetInsertPoint(step);
     auto *bit=b.CreateBinaryIntrinsic(Intrinsic::cttz,bits,b.getFalse());
-    auto *next=toggle ? b.CreateXor(bit,1) : b.CreateAdd(bit,b.getInt64(1));
+    auto *next=kind==Toggle ? b.CreateXor(bit,1) : b.CreateAdd(bit,b.getInt64(1));
     cpu->addIncoming(next,step);
     b.CreateCondBr(b.CreateICmpULT(next,b.getInt64(8)),head,exit);
     b.SetInsertPoint(exit);b.CreateRetVoid();
-    expect(ebpfos::boundBitmapScans(*f)==unsigned(!toggle));
+    expect(ebpfos::boundBitmapScans(*f)==unsigned(kind!=Toggle));
+    expect(isa<PHINode>(bit->getArgOperand(0))==(kind==Fixed));
     expect(!verifyModule(m,&errs()));
   }
   // Separate predecessors extend the same signed index after code motion.
