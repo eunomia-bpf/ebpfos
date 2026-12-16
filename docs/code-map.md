@@ -767,7 +767,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise pointer core fixture controls; entry points `retained`. | [pointer_core_fixture.c](../runtime/tests/pointer_core_fixture.c) |
 | Exercise pointer core functions controls. | [pointer_core_functions.h](../runtime/tests/pointer_core_functions.h) |
 | Exercise pointer globals.bpf controls; entry points `need_trust`, `check`. | [pointer_globals.bpf.c](../runtime/tests/pointer_globals.bpf.c) |
-| All unsafe controls are load-only, even if a verifier regression admits one. | [pointer_globals_check.c](../runtime/tests/pointer_globals_check.c) |
+| Compare safe and livepatch admission; only safe positive controls execute, and a negative control never runs even if it loads. | [pointer_globals_check.c](../runtime/tests/pointer_globals_check.c) |
 | Exercise pointer globals fixture controls; entry points `callback`. | [pointer_globals_fixture.c](../runtime/tests/pointer_globals_fixture.c) |
 | Private source population with real live list, lock and reference fields. | [preserved_epoch_fixture.h](../runtime/tests/preserved_epoch_fixture.h) |
 | Exercise preserved epoch types controls. | [preserved_epoch_types.h](../runtime/tests/preserved_epoch_types.h) |
@@ -877,7 +877,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise the upstream owned-scalar rule and its unchanged typed accesses. | [test_owned_scalar_kvm.py](../runtime/tests/test_owned_scalar_kvm.py) |
 | Compile ownership from source, then verify and execute with its emitted tag. | [test_owned_type_compiler_kvm.py](../runtime/tests/test_owned_type_compiler_kvm.py) |
 | Relocated record arguments use the original native pointer interface. | [test_pointer_core_kvm.py](../runtime/tests/test_pointer_core_kvm.py) |
-| Typed native pointer cells retain only untrusted read permission. | [test_pointer_globals_kvm.py](../runtime/tests/test_pointer_globals_kvm.py) |
+| Under safe, typed native pointer cells retain only untrusted read permission; livepatch admission is compared load-only. | [test_pointer_globals_kvm.py](../runtime/tests/test_pointer_globals_kvm.py) |
 | Original scalar readers gain only upstream fault-safe read permission. | [test_primitive_readers_kvm.py](../runtime/tests/test_primitive_readers_kvm.py) |
 | Layout changes publish all private holders without patching the member. | [test_private_layout_users.py](../runtime/tests/test_private_layout_users.py) |
 | Matched individual and bundled loads use the same real kernel contexts. | [test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) |
