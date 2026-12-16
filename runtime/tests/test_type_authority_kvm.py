@@ -162,8 +162,27 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
 
     build('clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-D'+algorithm.upper(), '-fshort-wchar',
           '-emit-llvm', '-c', ROOT/'runtime/tests/entry_bounds.bpf.c', '-o', 'slots.bc')
-    build('llvm-link-18', '--only-needed', '--internalize', 'slots.bc',
-          *(prepared/providers[name][0]/'load.bc' for name in names), '-o', 'linked.bc')
+    inputs = {name: prepared/providers[name][0]/'load.bc' for name in names}
+    if not reno:
+        # Regenerate the lookup from linked IR. Prepared bodies have already
+        # folded the source table and cannot exercise the current pass.
+        from tools.aot.lower_stage import runner, stages
+        from tools.aot.lower_unit import lower
+        native = tree/'inputs/native.vmlinux'
+        compiler = tree/'compiler'
+        current = tmp_path/'current'
+        current.mkdir()
+        build(compiler/'units', '--input', tree/'inputs/linked-ir.bc', '--out', current,
+              '--native-pointer-results', '--select-function=cubictcp_cong_avoid')
+        source, = current.glob('*.bc')
+        plan = stages(runner(tmp_path, native), compiler)
+        tables = str(toolchain.path('tables.so').with_suffix(''))
+        plan = [(stage, [tables if p == 'tables' else p for p in plugins], passes)
+                for stage, plugins, passes in plan]
+        unit = source.with_suffix('')
+        lower(compiler, native, source, unit, planned=plan)
+        inputs['cubictcp_cong_avoid'] = unit/'lowered.bc'
+    build('llvm-link-18', '--only-needed', '--internalize', 'slots.bc', *inputs.values(), '-o', 'linked.bc')
     sites = tmp_path/'sites.tsv'
     with sites.open('w') as stream:
         subprocess.run([sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
@@ -195,6 +214,10 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
     calls = {8*i for i, (op, regs, *_) in enumerate(insns) if op == 0x85 and regs != 0x40}
     assert sum((op, regs) == (0x85, 0x40) for op, regs, *_ in insns) == (0 if reno else 4)
     rel, = (i for i, section in enumerate(elf.sections) if section.name == '.relstruct_ops')
+    if not reno:
+        pool, = (i for i, s in enumerate(elf.sections) if s.name == '.rodata')
+        assert len(elf.sections[pool].data) == 64
+        assert sum(elf.symbol_sections[info >> 32] == pool for _, info in elf.relocation_entries(rel)) == 2
     assert len(calls) == 4
     assert calls == {off for off, info in elf.relocation_entries(rel)
                      if elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once'}

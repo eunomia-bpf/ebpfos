@@ -42,6 +42,20 @@ struct Table {
   SmallVector<std::pair<WeakTrackingVH, uint64_t>, 4> terms;
   bool nested = false;
   uint64_t offset = 0;
+
+  // Expose the unsigned maximum to the verifier even when the cell feeds
+  // another index. The remainder is an identity on all initialized cells.
+  Value *boundCell(IRBuilder<> &builder, Value *cell) const {
+    APInt maximum(cell->getType()->getIntegerBitWidth(), 0);
+    for (Constant *value : values) {
+      const APInt &bits = cast<ConstantInt>(value)->getValue();
+      if (bits.ugt(maximum)) maximum = bits;
+    }
+    if (maximum.isZero()) return ConstantInt::get(cell->getType(), 0);
+    if (maximum.isAllOnes()) return cell;
+    return builder.CreateURem(cell, ConstantInt::get(builder.getContext(), maximum + 1),
+                              "table.cell.bounded");
+  }
 };
 // Project one exact data field, rather than flattening the other fields or
 // padding of a record. The shared matcher preserves defined modular addresses.
@@ -493,8 +507,6 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
         // instead of a long chain of scalar selects. These are compiler
         // constants, not a replacement allocation for the Linux variable:
         // other address users and the original allocation remain unchanged.
-        // Unproved indices keep the existing scalar folding, including its
-        // modular-address/undefined-input behavior. No bounds check is added.
         bool literalPool=false;
         if (!predicate && load->getType()->isIntegerTy() &&
             isPowerOf2_32(load->getType()->getIntegerBitWidth()) &&
@@ -516,8 +528,14 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
           if (!sourceBounded && signedIndex && !known.isNonNegative() &&
               !isUIntN(key->getType()->getIntegerBitWidth()-1,source->values.size()-1))
             bounded=false; // A narrow GEP index is sign-extended.
-          if (bounded) {
-            auto *type=ArrayType::get(load->getType(),source->values.size());
+          // The packed selector already uses just the low bits for a
+          // power-of-two table. Mask the normalized element index instead,
+          // so the verifier can bound the pool access from the instructions.
+          const auto count = source->values.size();
+          const bool masked = !bounded && count > 32 && isPowerOf2_64(count);
+          if (bounded || masked) {
+            if (masked) index = builder.CreateAnd(index, builder.getInt64(count - 1));
+            auto *type=ArrayType::get(load->getType(),count);
             auto *literal=ConstantArray::get(type,source->values);
             GlobalVariable *pool=nullptr;
             for (auto &candidate:module.globals())
@@ -534,6 +552,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
             }
             auto *address=builder.CreateGEP(type,pool,{builder.getInt64(0),index});
             result=builder.CreateAlignedLoad(load->getType(),address,pool->getAlign());
+            if (masked) result = source->boundCell(builder, result);
             literalPool=true;++integers;
           }
         }
@@ -579,19 +598,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
             // integer values, independent of the source target's byte order.
             result = builder.CreateTrunc(builder.CreateLShr(word, shift), resultType,
                 "table.cell");
-            // The verifier sees the packed word and shift, not the finite
-            // set of cell values. Expose the actual unsigned maximum with
-            // an identity remainder. Every lane (including fallback lanes)
-            // is at most this maximum, so no defined result changes.
-            APInt maximum(bits, 0);
-            for (Constant *value : source->values) {
-              const APInt &cell = cast<ConstantInt>(value)->getValue();
-              if (cell.ugt(maximum)) maximum = cell;
-            }
-            if (maximum.isZero()) result = ConstantInt::get(resultType, 0);
-            else if (!maximum.isAllOnes())
-              result = builder.CreateURem(result,
-                  ConstantInt::get(module.getContext(), maximum + 1), "table.cell.bounded");
+            result = source->boundCell(builder, result);
           } else {
             for (unsigned i = 0; i < source->values.size(); ++i) {
               if (!source->reachable[i]) continue;
