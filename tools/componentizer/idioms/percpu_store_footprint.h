@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../plan/koperation_result.h"
+#include "../plan/koperation_emitter.h"
 #include "../btf_image.h"
 #include "percpu_area_types.h"
 #include <memory>
@@ -44,14 +44,22 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
       (!reg && bits<32 && numbers[2]->getValue().getActiveBits()>bits))return {};
   auto *native=image.type(function);
   if (!native || !btf_is_func(native))return {};
+  bool flags=false;
   if (compare) {
     if (!area || image.name(function)!="bpf_ebpfos_kop_percpu_area_cmpxchg"+std::to_string(bits))return {};
   } else if (rmw) {
     bool matched=false;
     for (StringRef operation:{"add","sub","inc","dec","and","or","xor","xadd"})
-      matched |= image.name(function)==(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+operation.str()+std::to_string(bits);
+      if (image.name(function)==(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+operation.str()+std::to_string(bits)) {
+        matched=true;flags=operation!="xadd";break;
+      }
     if (!matched)return {};
   } else if (image.name(function)!=std::string(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+(reg?"regstore":"store")+std::to_string(bits))return {};
+  auto payload=koperation_data::encodedPayload(*call,function);
+  unsigned shift=area ? (reg ? 24:20):16;
+  if (!payload || (*payload & ((1ULL<<shift)-1))!=offset)return {};
+  uint64_t high=*payload>>shift;
+  if (reg ? high>(flags ? 2U:0U) : high!=numbers[2]->getZExtValue())return {};
   auto *root=dyn_cast<GlobalVariable>(call->getArgOperand(0));
   if (!root) {
     auto *base=call->getArgOperand(0);

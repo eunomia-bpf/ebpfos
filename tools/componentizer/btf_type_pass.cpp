@@ -52,7 +52,7 @@
 #include "idioms/pointer_exchange_values.h"
 #include "idioms/user_address_values.h"
 #include "plan/koperation_result.h"
-#include "plan/koperation_binding.h"
+#include "plan/koperation_emitter.h"
 #include "native_set/declarations.h"
 #include "native_set/source_abi_views.h"
 #include "native_set/call_declarations.h"
@@ -2664,8 +2664,6 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
     auto *cpu=area && area->variable==vars.front()?module.getNamedGlobal(object):nullptr;
     if(cpu && (!cpu->isDeclaration() || cpu->getSection()!=".ksyms" ||
                !cpu->getMetadata("ebpfos.percpu.area.root")))cpu=nullptr;
-    unsigned inc=cpu?koperation_data::descriptorId(module,"percpu_area_inc32"):0;
-    unsigned dec=cpu?koperation_data::descriptorId(module,"percpu_area_dec32"):0;
     for(Function &function:module) {
       if(function.isDeclaration() || !function.getSubprogram() || function.isVarArg())continue;
       auto ids=image.find(BTF_KIND_FUNC,function.getName());
@@ -2704,10 +2702,14 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           bytes=8;
         } else if(auto *call=dyn_cast<CallInst>(&inst)) {
           unsigned op=ebpfos::koperationFunction(inst);
-          if(!op || inc==dec || (op!=inc && op!=dec) || call->arg_size()!=2 ||
-             call->getArgOperand(0)!=cpu)continue;
-          auto payload=ebpfos::koperationPayload(*call);
-          if(!payload || (*payload>>24)!=unsigned(op==dec))continue;
+          if(!op || call->arg_size()!=2 || call->getArgOperand(0)!=cpu)continue;
+          auto *descriptor=image.type(op);
+          if(!descriptor || !btf_is_func(descriptor))continue;
+          auto name=image.name(op);
+          bool dec=name=="bpf_ebpfos_kop_percpu_area_dec32";
+          if(!dec && name!="bpf_ebpfos_kop_percpu_area_inc32")continue;
+          auto payload=koperation_data::encodedPayload(*call,op);
+          if(!payload || (*payload>>24)!=unsigned(dec))continue;
           offset=*payload & 0xffffff;
           bytes=4;
         } else continue;

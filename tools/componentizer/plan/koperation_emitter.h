@@ -47,6 +47,16 @@ inline std::string koperationAssembly(unsigned btfId, uint64_t payload, unsigned
   return body;
 }
 
+// A write request must describe the descriptor and sidecar that codegen
+// actually emits. Stale annotations cannot select another operation or field.
+inline std::optional<uint64_t> encodedPayload(CallInst &call, unsigned id) {
+  auto *assembly=dyn_cast<InlineAsm>(call.getCalledOperand());
+  auto payload=ebpfos::koperationPayload(call);
+  if (!id || !assembly || !assembly->hasSideEffects() || !payload || (*payload>>52) ||
+      assembly->getAsmString()!=koperationAssembly(id,*payload,call.arg_size()))return {};
+  return payload;
+}
+
 // Emit the existing L1 proof-call ABI before BPF instruction selection.
 inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
                              ArrayRef<Value *> arguments, unsigned bits,

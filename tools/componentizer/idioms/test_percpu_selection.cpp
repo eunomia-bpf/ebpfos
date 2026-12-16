@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "percpu_sources.h"
+#include "percpu_store_footprint.h"
 #include "../native_set/kernel_percpu_storage.h"
 #include "llvm/IR/Verifier.h"
 #include <cstdio>
@@ -134,9 +135,14 @@ int main(int argc,char **argv) {
   int layout=btf__add_struct(data,"__percpu_layout",64);
   expect(!btf__add_field(data,"counter",value,128,0));
   int area=btf__add_var(data,"__percpu_area",BTF_VAR_GLOBAL_ALLOCATED,layout);
+  expect(btf__add_datasec(data,".data..percpu",64)>0);
+  expect(!btf__add_datasec_var_info(data,area,0,64));
   int member=btf__add_var(data,"counter",BTF_VAR_GLOBAL_ALLOCATED,value);
   int perCpu=btf__add_type_tag(data,"percpu",value);
   expect(btf__add_var(data,"slot",BTF_VAR_GLOBAL_ALLOCATED,btf__add_ptr(data,perCpu))>0);
+  int proto=btf__add_func_proto(data,value);
+  int inc=btf__add_func(data,"bpf_ebpfos_kop_percpu_area_inc32",BTF_FUNC_GLOBAL,proto);
+  expect(inc>0);
   unsigned size=0;auto *bytes=btf__raw_data(data,&size);
   {std::ofstream out(argv[1],std::ios::binary);out.write(static_cast<const char *>(bytes),size);}
   btf__free(data);
@@ -151,6 +157,25 @@ int main(int argc,char **argv) {
   root->setMetadata("ebpfos.percpu.area.root",MDNode::get(context,id(64)));
   counter->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{id(member),id(value)}));
   counter->setMetadata("ebpfos.percpu.area",MDNode::get(context,{id(area),id(layout),id(16),id(64)}));
+  // Retain the emitted operation while changing only its write annotations.
+  {
+    auto *result=koperation_data::emitKoperation(builder,inc,16,{root,builder.getInt64(1)},64);
+    auto *call=ebpfos::koperationOperation(result);
+    root->setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{id(area),id(layout)}));
+    auto effect=[&](unsigned off) {
+      call->setMetadata("ebpfos.koperation.percpu-rmw",MDNode::get(context,{id(32),id(off)}));
+      return ebpfos::percpuStoreFootprint(*call,image);
+    };
+    expect(effect(16).has_value());
+    expect(!effect(20));
+    call->setMetadata("ebpfos.koperation.payload",MDNode::get(context,
+        ConstantAsMetadata::get(builder.getInt64(20))));
+    call->addFnAttr(Attribute::get(context,"ebpfos.koperation.payload","20"));
+    expect(!effect(20));
+    root->setMetadata("ebpfos.percpu.symbol",nullptr);
+    if (result!=call)cast<Instruction>(result)->eraseFromParent();
+    call->eraseFromParent();
+  }
   auto *sum=builder.CreateAdd(offset,builder.CreatePtrToInt(counter,wide));
   auto *address=builder.CreateIntToPtr(sum,builder.getPtrTy());
   auto *eq=cast<ICmpInst>(builder.CreateIsNull(address));
