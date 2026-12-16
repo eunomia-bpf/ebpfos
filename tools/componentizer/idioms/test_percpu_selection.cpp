@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "percpu_sources.h"
+#include "bitmap_scan_bounds.h"
 #include "../native_set/kernel_percpu_storage.h"
 #include "llvm/IR/Verifier.h"
 #include <cstdio>
@@ -71,6 +72,30 @@ int main(int argc,char **argv) {
     x86_effects::analyzeCpuStorage(module);
     expect(!module.getGlobalVariable("__ebpfos_percpu_state"));
     expect(!verifyModule(module,&errs()));
+  }
+  // Only cttz + 1 advances past the selected CPU. Toggling the low
+  // bit can revisit the same CPU and must not introduce an exit.
+  for (bool toggle : {false,true}) {
+    LLVMContext ctx;Module m("CPU mask",ctx);
+    IRBuilder<> b(ctx);
+    auto *f=Function::Create(FunctionType::get(b.getVoidTy(),{b.getInt64Ty()},false),
+                             GlobalValue::ExternalLinkage,"visit",m);
+    auto *entry=BasicBlock::Create(ctx,"entry",f),*head=BasicBlock::Create(ctx,"head",f);
+    auto *step=BasicBlock::Create(ctx,"step",f),*exit=BasicBlock::Create(ctx,"exit",f);
+    b.SetInsertPoint(entry);b.CreateBr(head);
+    b.SetInsertPoint(head);
+    auto *cpu=b.CreatePHI(b.getInt64Ty(),2);
+    cpu->addIncoming(b.getInt64(0),entry);
+    auto *bits=b.CreateAnd(b.CreateShl(b.getInt64(-1),cpu),f->getArg(0));
+    b.CreateCondBr(b.CreateIsNull(bits),exit,step);
+    b.SetInsertPoint(step);
+    auto *bit=b.CreateBinaryIntrinsic(Intrinsic::cttz,bits,b.getFalse());
+    auto *next=toggle ? b.CreateXor(bit,1) : b.CreateAdd(bit,b.getInt64(1));
+    cpu->addIncoming(next,step);
+    b.CreateCondBr(b.CreateICmpULT(next,b.getInt64(8)),head,exit);
+    b.SetInsertPoint(exit);b.CreateRetVoid();
+    expect(ebpfos::boundBitmapScans(*f)==unsigned(!toggle));
+    expect(!verifyModule(m,&errs()));
   }
   // Separate predecessors extend the same signed index after code motion.
   // A different index or an arbitrary wide value must retain its own edge.
