@@ -1,7 +1,5 @@
 """Safe-policy admission profiles: B1/B2/B3 static checks on a real guest."""
-import csv
 import gzip
-import io
 import json
 from pathlib import Path
 import struct
@@ -10,8 +8,8 @@ import subprocess
 import pytest
 
 from runtime.tests.fixtures.safety_policy import (
-    build_fixtures, check_loop_progress, component_files, load_objects, loop_declarations,
-    profile_inputs, run_profiles,
+    build_fixtures, check_loop_progress, component_files, load_objects, load_profiles,
+    loop_declarations, profile_inputs, run_profiles,
 )
 from tests.toolchain import ROOT
 from runtime.tests.test_safety_policy import boundary_driver, toolchain_path
@@ -156,7 +154,8 @@ LOOPS = {
 }
 
 
-SCALAR_INPUTS = {'state-u8': 41, 'state-s8': 42, 'cpu-u8': 43}
+SCALAR_INPUTS = {'state-u8': (41, '__u8'), 'state-s8': (41, '__s8'),
+                 'cpu-u8': (42, '__u8'), 'cpu-int': (42, 'int'), 'cpu-u64': (42, '__u64')}
 WRITER_TARGETS = {'mutable': 'wake_up_process', 'const': 'task_prio',
                   'different': 'ext4_buffer_uptodate',
                   'scalar': 'sched_clock_cpu', 'absent': 'rdtsc'}
@@ -180,12 +179,6 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
 
     controls.update({name+'.o': path for name, path in writes.items()})
     names = [*writes, 'other-owner', 'walked', 'atomic', 'oversized', *WRITER_TARGETS, *SCALAR_INPUTS, *LOOPS]
-    objects = ' '.join(f'/{name}.o' for name in names)
-    launch = 'set -e\n'
-    for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
-        launch += f'/driver {flag} {objects} > /output/{policy}.csv 2> /output/{policy}.log\n'
-        for index, name in enumerate(names):
-            launch += f'mv /output/control-{index}.verifier /output/{policy}-{name}.verifier\n'
     # The writer can bind only in the boot granting pid. Its rule always selects zero.
     controls['boundary'] = boundary_driver(tmp_path)
     capture = '/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf\n'
@@ -193,17 +186,18 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
                 '> /output/binding 2> /output/binding.err\n')
     for label, field in [('other-field', 'tgid'), ('operator', 'pid')]:
         grant = f'ebpfos_safe_writes=task_struct.{field}'
-        guest(tmp_path/'guest', output, Path(image).resolve(), controls,
-              launch + (capture if field == 'pid' else ''), label,
-              kernel_args=grant, timeout_seconds=120, retire_staging=True)
+        profiles = load_profiles(tmp_path, image, output, controls, [('', '', names)], label,
+                                 trusted_control=False, kernel_args=grant,
+                                 finish=capture if field == 'pid' else '')
+        check_operator_loads(profiles, granted=field == 'pid')
         with gzip.open(output/label/'cmdline.gz', 'rt') as stream:
             args = stream.read().split()
             assert [arg for arg in args if arg.startswith('ebpfos_safe_writes=')] == [grant]
     btf = tmp_path/'kernel.btf'
     btf.write_bytes(gzip.decompress((output/'operator/kernel.btf.gz').read_bytes()))
     check_pid_stores(btf, writes)
-    check_operator_loads(output/'operator', names, granted=True)
-    check_operator_loads(output/'other-field', names, granted=False)
+    with gzip.open(output/'operator/binding.gz', 'rt') as stream:
+        assert stream.read().strip() == 'inactive wake_up_process matched, task_prio refused'
 
 
 def check_pid_stores(btf, writes):
@@ -217,24 +211,7 @@ def check_pid_stores(btf, writes):
         assert len(stores) == 1 and stores[0] * 8 == pid['bits_offset'], (name, stores, pid)
 
 
-def check_operator_loads(directory, names, *, granted):
-    def read(name):
-        return gzip.decompress((directory/(name+'.gz')).read_bytes()).decode()
-
-    def check_rows(policy):
-        rows = list(csv.DictReader(io.StringIO(read(policy+'.csv'))))
-        assert [r['object'] for r in rows] == [f'/{name}.o' for name in names]
-        assert all(r['runs'] == '0' for r in rows)
-        for name, row in zip(names, rows, strict=True):
-            if name in LOOPS:
-                check_loop(name, policy, row, read(f'{policy}-{name}.verifier'), component=True)
-            else:
-                error = safe_errors[name] if policy == 'safe' else 0
-                assert (row['loaded'], row['error']) == ('0' if error else '1', str(error)), row
-
-    assert read('launch.rc').strip() == '0', read('safe.log')
-    if granted:
-        assert read('binding').strip() == 'inactive wake_up_process matched, task_prio refused'
+def check_operator_loads(profiles, *, granted):
     # A tgid request for a pid store fails even when the operator grants pid.
     safe_errors = {
         'b3_wrong_field': -13,
@@ -242,27 +219,34 @@ def check_operator_loads(directory, names, *, granted):
         'atomic': 0 if granted else -13, 'mutable': 0 if granted else -13,
         'const': -13, 'different': -13, 'oversized': -13, 'scalar': -13, 'absent': -13,
         'other-owner': -13, 'walked': -13,
-        'state-u8': 0, 'state-s8': -13, 'cpu-u8': -13,
+        'state-u8': 0, 'state-s8': -13, 'cpu-u8': -13, 'cpu-int': 0, 'cpu-u64': -13,
     }
-    check_rows('safe')
-    check_rows('livepatch')
-    assert 'untrusted_ptr_' in read('safe-walked.verifier')
-    assert 'atomic_cmpxchg' in read('safe-atomic.verifier')
-    assert 'safe policy: write through a read-only BTF pointer' in read('safe-const.verifier')
+    for policy, records in profiles.items():
+        for name, (row, log) in records.items():
+            if name in LOOPS:
+                check_loop(name, policy, row, log, component=True)
+            else:
+                error = safe_errors[name] if policy == 'safe' else 0
+                assert (row['loaded'], row['error']) == ('0' if error else '1', str(error)), row
+
+    logs = {name: log for name, (_, log) in profiles['safe'].items()}
+    assert 'untrusted_ptr_' in logs['walked']
+    assert 'atomic_cmpxchg' in logs['atomic']
+    assert 'safe policy: write through a read-only BTF pointer' in logs['const']
     for name, reason in [('different', 'does not match resident record base'),
                          ('oversized', 'exceeds resident record extent'),
                          ('scalar', 'requires a resident pointer parameter'),
                          ('absent', 'requires a resident pointer parameter')]:
-        log = read(f'safe-{name}.verifier')
+        log = logs[name]
         assert f'safe policy: arg#0 {reason}' in log and 'processed 0 insns' in log, log[-800:]
-    for name, index in [('state-s8', 1), ('cpu-u8', 0)]:
-        log = read(f'safe-{name}.verifier')
+    for name, index in [('state-s8', 1), ('cpu-u8', 0), ('cpu-u64', 0)]:
+        log = logs[name]
         assert f'arg#{index} does not match resident scalar range' in log and 'processed 0 insns' in log, log[-800:]
     denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
         denied.extend(['b3_allowlisted_write', 'atomic', 'mutable'])
     for name in denied:
-        log = read(f'safe-{name}.verifier')
+        log = logs[name]
         assert 'safe policy: write to non-allowlisted' in log, log[-800:]
 
 
@@ -277,11 +261,11 @@ def check_loop(name, policy, row, log, *, component):
 def build_write_controls(tmp_path, includes, run):
     files = {}
     cases = {'other-owner': 20, 'walked': 21, 'atomic': 38, 'oversized': 40,
-             **dict.fromkeys(WRITER_TARGETS, 39), **SCALAR_INPUTS}
+             **dict.fromkeys(WRITER_TARGETS, 39), **{n: case for n, (case, _) in SCALAR_INPUTS.items()}}
     for name, case in cases.items():
         flags = ['-DENTRY_TARGET=' + WRITER_TARGETS[name]] if case == 39 else []
-        if case in (41, 42):
-            flags.append('-DSTATE_TYPE=' + ('__u8' if case == 41 else '__s8'))
+        if name in SCALAR_INPUTS:
+            flags.append('-DINPUT_TYPE=' + SCALAR_INPUTS[name][1])
         obj = tmp_path/f'{name}.o'
         run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *includes, *flags, f'-DCASE={case}', '-c',
              ROOT/'runtime/tests/safety_policy_entry.c', '-o', obj])
@@ -296,8 +280,6 @@ def build_write_controls(tmp_path, includes, run):
 
 
 def test_write_control_metadata(tmp_path):
-    from runtime.tests.test_safety_policy import toolchain_path
-
     includes = ['-I'+str(toolchain_path()), '-I'+str(toolchain_path().parent/'uapi'),
                 '-I'+str(ROOT/'kernel/tools/lib'),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'), '-I/usr/include/x86_64-linux-gnu']
@@ -310,6 +292,7 @@ def test_write_control_metadata(tmp_path):
                 for name, target in WRITER_TARGETS.items()}) == 1
     tcp = 'component/tcp_set_ca_state'
     assert sections('state-u8')[tcp] == sections('state-s8')[tcp]
+    assert len({sections(n)['component/sched_clock_cpu'] for n in SCALAR_INPUTS if n.startswith('cpu-')}) == 1
     owner, walked = sections('other-owner'), sections('walked')
     assert walked['kprobe/finish_task_switch'] and b'real_parent\0' in walked['.BTF']
     assert b'component.write/init_task/pid\0' in walked['.BTF']
