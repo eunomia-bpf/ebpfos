@@ -321,6 +321,11 @@ int main(int argc,char **argv)
      function.setVisibility(GlobalValue::DefaultVisibility);
      function.setDLLStorageClass(GlobalValue::DefaultStorageClass);
      function.setComdat(nullptr);
+     // A private BPF callee is part of this program, even if several
+     // callers keep its body out of line. Only roots own entry sections.
+     if(Triple(caller->getTargetTriple()).isBPF() &&
+        function.getSection().starts_with("component/"))
+      function.setSection(".text");
     }
   // A newly joined source provider can expose an aggregate register result
   // after the caller's earlier preparation. Legalize these bound calls with
