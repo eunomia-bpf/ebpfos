@@ -39,8 +39,8 @@ def test_ext4_publication(request, tmp_path):
     cases = {'ext4_' + name: {} for name in (
         'buffer_uptodate', 'has_journal_option', 'block_bitmap', 'inode_bitmap',
         'inode_table', 'free_group_clusters', 'free_inodes_count', 'itable_unused_count',
-        'get_group_number', 'get_group_no_and_offset', 'get_stripe_size', 'inode_blocks')}
-    cases['ext4_orphan_file_empty'] = {'safe': "invalid mem access 'untrusted_ptr_or_null_'"}
+        'get_group_number', 'get_group_no_and_offset', 'get_stripe_size', 'inode_blocks',
+        'orphan_file_empty')}
     check_readers(request, tmp_path, 'ext4', cases, ('safe',))
 
 
@@ -165,6 +165,7 @@ exercise() {
         sites['journal'] = ('ext4_fill_super', 'ext4_has_journal_option')
         sites['stripe'] = ('ext4_fill_super', 'ext4_get_stripe_size')
         sites['inode'] = ('__ext4_iget', 'ext4_inode_blocks')
+        sites['orphan'] = ('ext4_reconfigure', 'ext4_orphan_file_empty')
     phases = {name: label for label, (_, name) in sites.items()}
     if sites:
         # Some readers have only inlined callers in this image. Exercise every
@@ -180,23 +181,30 @@ exercise() {
     for name, label in phases.items():
         launch += f"echo 'p:{label}_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events\n"
     if group == 'ext4':
-        disk = tmp_path / 'fs.img'
         seed = tmp_path / 'seed'
         seed.mkdir()
         (seed / 'payload').write_bytes(bytes(range(256)) * 64)
         files['expected'] = seed / 'payload'
-        subprocess.run(['mkfs.ext4', '-q', '-d', seed, '-O', '^has_journal', '-F', disk, '16M'],
-                       check=True)
-        files[disk.name] = disk
+        for label, feature in [('plain', '^has_journal'), ('journal', 'orphan_file')]:
+            disk = tmp_path / label
+            subprocess.run(['mkfs.ext4', '-q', '-d', seed, '-O', feature, '-F', disk, '32M'],
+                           check=True)
+            files[label] = disk
         launch += """
 /bin/busybox mkdir /lower
-/bin/busybox losetup /dev/loop0 /fs.img
 exercise() {
     echo > /trace/trace
-    /bin/busybox mount -t ext4 -o ro /dev/loop0 /lower
-    /bin/busybox cmp /expected /lower/payload
+    for fs in plain journal; do
+        /bin/busybox losetup /dev/loop0 /$fs
+        /bin/busybox mount -t ext4 -o ro /dev/loop0 /lower
+        /bin/busybox cmp /expected /lower/payload
+        if [ "$fs" = journal ]; then
+            /bin/busybox mount -t ext4 -o remount,rw /dev/loop0 /lower
+        fi
+        /bin/busybox umount /lower
+        /bin/busybox losetup -d /dev/loop0
+    done
     /bin/busybox cat /trace/trace > /output/$1.trace
-    /bin/busybox umount /lower
 }
 """
     if group == 'idle':
