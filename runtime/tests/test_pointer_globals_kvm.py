@@ -26,20 +26,28 @@ def test_pointer_globals(request,tmp_path, *, supplied=None):
     def read(name):return gzip.decompress((output/'candidate'/(name+'.gz')).read_bytes()).decode()
     assert read('module.rc').strip()=='0',read('module.log')
     assert read('launch.rc').strip()=='0',read('loader.log')
-    rows=list(csv.DictReader(io.StringIO(read('results.csv'))))
-    assert {r['case'] for r in rows}=={str(n) for n in range(20)}
-    for r in rows:
-        case=int(r['case']);positive=case<8 or case in (12,14,15,19)
-        assert (r['loaded']=='1')==positive,(r,read(f'case-{case}.verifier')[-3500:])
+    rows = list(csv.DictReader(io.StringIO(read('results.csv'))))
+    assert {(r['policy'], int(r['case'])) for r in rows} == {
+        (policy, n) for policy in ('safe', 'livepatch') for n in range(20)}
+    for row in rows:
+        policy, case = row['policy'], int(row['case'])
+        log = read(f'{policy}-{case}.verifier')
+        safe = policy == 'safe'
+        # Scalar and void cells do not supply an extent for a safe read.
+        positive = case in (0, 1, 2, 3, 6, 7, 12, 14, 15, 19) or (not safe and case in (4, 5))
+        assert (row['loaded'] == '1') == positive, (row, log[-1500:])
+        assert bool(row['return_value']) == (safe and positive), row
         if positive:
-            assert r['tier']=='0',r
-            if case<8 or case==19:assert 'verifier option A' in read(f'case-{case}.verifier')
-            if case in (14,15):assert 'btf_func' in read(f'case-{case}.verifier')
-    for case,why in [(8,'not writable'),(10,'scalar'),(11,'null'),(13,'unbounded'),(16,'user memory'),(17,'percpu memory'),(18,'trusted')]:
-        assert why in read(f'case-{case}.verifier').lower()
-    # The retained verifier returns EACCES for a write through the typed
-    # readonly cell without printing an additional reason string.
-    denied=next(r for r in rows if r['case']=='9')
-    assert denied['load_error']=='-13',denied
-    log=read('case-9.verifier')
-    assert 'rdonly_trusted_ptr_' in log and '(7b)' in log
+            assert row['tier'] == '0', row
+            if case < 8 or case == 19:
+                assert 'verifier option A' in log
+            if case in (14, 15):
+                assert 'btf_func' in log
+        elif case == 9:
+            assert row['load_error'] == '-13' and 'rdonly_trusted_ptr_' in log and '(7b)' in log
+        else:
+            reasons = {4: 'known memory extent', 5: 'known memory extent',
+                       8: 'non-allowlisted shared field' if safe else 'not writable',
+                       10: 'scalar', 11: 'null', 13: 'unbounded', 16: 'user memory',
+                       17: 'percpu memory', 18: 'trusted'}
+            assert reasons[case] in log.lower(), (row, log[-1500:])
