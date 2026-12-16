@@ -10,6 +10,7 @@ import sys
 import pytest
 
 from runtime.tests.fixtures.safety_policy import check_publications, ordinary_entries
+from runtime.tests.test_safety_policy import boundary_driver
 from tools import toolchain
 from tools.aot.elf import ELF, btf_dump
 from tools.kvm_guest import guest
@@ -172,6 +173,11 @@ for _ in range(16):
 wake_test before
 """
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
+    if group == 'ext4':
+        # Reuse the real reader without adding any field requests.
+        files['boundary'] = boundary_driver(tmp_path)
+        launch += ('/boundary --binding /ext4_buffer_uptodate/version.o '
+                   'ext4_buffer_uptodate ext4_has_journal_option > /output/binding\n')
     if group == 'idle':
         launch += 'wake_test after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
@@ -184,6 +190,9 @@ wake_test before
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
     check_publications(raw, cases, policies)
+    if group == 'ext4':
+        assert gzip.decompress((raw / 'binding.gz').read_bytes()).strip() == (
+            b'inactive ext4_buffer_uptodate matched, ext4_has_journal_option refused')
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
