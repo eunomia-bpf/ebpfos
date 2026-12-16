@@ -28,6 +28,13 @@ def test_idle_clock_publication(request, tmp_path):
 
 
 @pytest.mark.guest
+def test_runqueue_readers(request, tmp_path):
+    cases = dict(nr_running={}, nr_context_switches={},
+                 nr_context_switches_cpu={'safe': 'pointer arithmetic on ptr_or_null_'})
+    check_readers(request, tmp_path, 'runqueue', cases, ('safe',))
+
+
+@pytest.mark.guest
 def test_ext4_publication(request, tmp_path):
     cases = {'ext4_' + name: {} for name in (
         'buffer_uptodate', 'has_journal_option', 'block_bitmap', 'inode_bitmap',
@@ -142,6 +149,15 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
 """
     sites = {}
+    if group == 'runqueue':
+        sites = {name: ('show_stat', name) for name in entries if not cases[name]}
+        launch += '''
+exercise() {
+    echo > /trace/trace
+    /bin/busybox cat /proc/stat > /output/$1.stat
+    /bin/busybox cat /trace/trace > /output/$1.trace
+}
+'''
     if group == 'idle':
         sites['idle'] = ('update_rq_clock', '_update_idle_rq_clock_pelt')
     if group == 'ext4':
@@ -212,7 +228,7 @@ for _ in range(16):
     if sites:
         launch += 'exercise after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
-          kernel_args=kernel_args, memory_mib=512, retire_staging=True)
+          kernel_args=kernel_args, memory_mib=512, cpus=8 if group == 'runqueue' else 4, retire_staging=True)
     raw = output / group
     assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
     sections = ELF(native).sections
@@ -221,6 +237,21 @@ for _ in range(16):
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
     check_publications(raw, cases, policies)
+    if group == 'runqueue':
+        # Both bitmap walks bound the CPU to 0..7. On a smaller guest the
+        # same bound no longer proves that every selection is valid.
+        guest(tmp_path / 'small', output, image.resolve(), files, launch, 'small',
+              memory_mib=512, cpus=4, retire_staging=True)
+        small = output / 'small'
+        assert gzip.decompress((small / 'launch.rc.gz').read_bytes()).strip() == b'0'
+        check_publications(small, dict.fromkeys(entries, cases['nr_context_switches_cpu']), policies)
+        last = 1
+        for phase in ('before', *sites, 'after'):
+            rows = gzip.decompress((raw / f'{phase}.stat.gz').read_bytes()).decode().splitlines()
+            values = {row.split()[0]: int(row.split()[1]) for row in rows if row.startswith(('ctxt ', 'procs_running '))}
+            assert values['ctxt'] >= last
+            assert values['procs_running'] > 0
+            last = values['ctxt']
     if group == 'ext4':
         assert gzip.decompress((raw / 'binding.gz').read_bytes()).strip() == (
             b'inactive ext4_buffer_uptodate matched, ext4_has_journal_option refused')
