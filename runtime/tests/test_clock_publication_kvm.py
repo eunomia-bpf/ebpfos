@@ -22,15 +22,11 @@ def test_clock_publication(request, tmp_path):
 
 @pytest.mark.guest
 def test_ext4_publication(request, tmp_path):
-    extent = 'safe policy: untrusted read requires a known memory extent'
-    nullable = "invalid mem access 'untrusted_ptr_or_null_'"
-    cases = dict(ext4_buffer_uptodate={}, ext4_has_journal_option={})
-    for name in ('block_bitmap', 'inode_bitmap', 'inode_table', 'free_group_clusters',
-                 'free_inodes_count', 'itable_unused_count', 'get_group_number',
-                 'get_group_no_and_offset', 'orphan_file_empty'):
-        cases['ext4_' + name] = {'safe': extent}
-    for name in ('ext4_get_stripe_size', 'ext4_inode_blocks'):
-        cases[name] = {'safe': nullable}
+    cases = {'ext4_' + name: {} for name in (
+        'buffer_uptodate', 'has_journal_option', 'block_bitmap', 'inode_bitmap',
+        'inode_table', 'free_group_clusters', 'free_inodes_count', 'itable_unused_count',
+        'get_group_number', 'get_group_no_and_offset', 'get_stripe_size', 'inode_blocks')}
+    cases['ext4_orphan_file_empty'] = {'safe': "invalid mem access 'untrusted_ptr_or_null_'"}
     check_readers(request, tmp_path, 'ext4', cases, ('safe',))
 
 
