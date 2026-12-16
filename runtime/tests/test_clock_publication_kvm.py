@@ -34,6 +34,11 @@ def test_idle_clock_publication(request, tmp_path):
 
 
 @pytest.mark.guest
+def test_pelt_segment_publication(request, tmp_path):
+    check_readers(request, tmp_path, 'pelt', {'__accumulate_pelt_segments': {}}, ('safe',))
+
+
+@pytest.mark.guest
 def test_ext4_publication(request, tmp_path):
     cases = {'ext4_' + name: {} for name in (
         'buffer_uptodate', 'has_journal_option', 'block_bitmap', 'inode_bitmap',
@@ -199,20 +204,33 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
 """
     exercise = {}
-    if group in ('idle', 'rq'):
+    callers = {
+        'idle': {'idle': 'update_rq_clock'},
+        'rq': {'rq': 'wake_up_new_task'},
+        'pelt': {'se': '__update_load_avg_se', 'cfs': '__update_load_avg_cfs_rq'},
+    }.get(group)
+    if callers:
         name, = cases
-        caller, op = ('wake_up_new_task', 'call') if group == 'rq' else ('update_rq_clock', 'jmp')
-        code = instructions(native, caller)
-        site, = (i for i, (_, insn, *args) in enumerate(code)
-                 if insn == op and args[-1] == f'<{name}>')
         exercise = {name: 'wake_test published'}
         launch += f"""
 /bin/busybox mount -t tracefs tracefs /trace
-echo 'p:{group}_call {caller}+{code[site][0]}' > /trace/kprobe_events
-echo 'p:{group}_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events
+echo 'p:{group}_native {name}+{body_offset(native, name)}' > /trace/kprobe_events
 """
-        if group == 'rq':
-            launch += f"echo 'p:rq_done {caller}+{code[site + 1][0]}' >> /trace/kprobe_events\n"
+        for event, caller in callers.items():
+            code = instructions(native, caller)
+            op = 'jmp' if group == 'idle' else 'call'
+            site, = (i for i, (_, insn, *args) in enumerate(code)
+                     if insn == op and args[-1] == f'<{name}>')
+            # Global publication patches direct calls to unpadded entries.
+            # Keep the probe and its detour clear of the instruction being replaced.
+            start = site
+            if group == 'pelt':
+                while code[site][0] - code[start][0] < 5:
+                    start -= 1
+                    assert code[start][1].startswith('mov')
+            launch += f"echo 'p:{event}_call {caller}+{code[start][0]}' >> /trace/kprobe_events\n"
+            if op == 'call':
+                launch += f"echo 'p:{event}_done {caller}+{code[site + 1][0]}' >> /trace/kprobe_events\n"
         launch += """
 echo 1 > /trace/events/kprobes/enable
 wake_test() {
@@ -231,7 +249,8 @@ for _ in range(16):
 }
 wake_test before
 """
-    launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
+    scope = 'global' if group == 'pelt' else 'pid'
+    launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise, scope=scope)
     if group == 'rq':
         files[name + '/component.json'] = manifest
         files['resched_curr/component.json'].write_text(manifest.read_text().replace(name, 'resched_curr'))
@@ -279,7 +298,7 @@ wake_test before
         assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
         log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
         assert b'sched_clock: Marking stable' in log and b'sched_clock: Marking unstable' not in log
-    check_publications(raw, cases, policies)
+    check_publications(raw, cases, policies, scope=scope)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
@@ -296,13 +315,17 @@ wake_test before
     if exercise:
         for phase in ('before', 'published', 'after'):
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
-            if group == 'rq':
-                # Other scheduler paths also call this clock. Count only the wakeup itself.
-                calls = trace.split('rq_call:')[1:]
-                assert len(calls) == trace.count('rq_done:') == 16, trace
-                for call in calls:
-                    window, returned, _ = call.partition('rq_done:')
-                    assert returned and window.count('rq_native:') == (0 if phase == 'published' else 1), trace
-            else:
+            if group == 'idle':
                 calls = trace.count('idle_call:')
                 assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
+                continue
+            for event in callers:
+                # Ignore unrelated callers of the same body outside each call window.
+                calls = trace.split(f'{event}_call:')[1:]
+                assert calls and len(calls) == trace.count(f'{event}_done:'), trace
+                if group == 'rq':
+                    assert len(calls) == 16, trace
+                for call in calls:
+                    window, returned, _ = call.partition(f'{event}_done:')
+                    assert returned, trace
+                    assert window.count(f'{group}_native:') == (0 if phase == 'published' else 1), trace
