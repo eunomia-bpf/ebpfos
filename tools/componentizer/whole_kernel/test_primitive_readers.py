@@ -1,5 +1,7 @@
 """Original primitive reader contracts remain read-only and preserve source roles."""
 from tools import toolchain
+from tools.aot.elf import btf_types
+import os
 import subprocess
 
 SOURCE=r'''
@@ -30,11 +32,7 @@ def test_primitive_readers(tmp_path):
         'forward,1,arg:untrusted','nullable,1,arg:untrusted',
         'explicit_role,1,arg:nonnull'}
 
-
-def test_call_requirements_ignore_nonnull_hint(tmp_path):
-    import os
-    from tools.aot.elf import btf_types
-
+    # A call contract keeps only checked requirements, not LLVM nonnull hints.
     source = tmp_path / 'arguments.c'
     source.write_text(r"""
 struct bpf_subprog_arg_info { int mem_size_reg, user_address; } layout;
