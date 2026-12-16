@@ -11,7 +11,7 @@ import pytest
 
 from runtime.tests.fixtures.safety_policy import check_publications, ordinary_entries
 from tools import toolchain
-from tools.aot.elf import ELF, btf_dump
+from tools.aot.elf import ELF, btf_dump, btf_types
 from tools.kvm_guest import guest
 
 
@@ -68,7 +68,9 @@ def check_readers(request, tmp_path, group, cases, policies):
     codegen = toolchain.path('bpf-codegen')
     entries = {}
     kernel_args = ""
-    for name in cases:
+    # Check write requests on the actual writer bodies before publishing the readers.
+    writers = ('sched_clock_cpu', 'sched_clock') if group == 'clock' else ()
+    for name in (*writers, *cases):
         unit = providers[name][0]
         work = tmp_path / name
         work.mkdir()
@@ -98,7 +100,14 @@ def check_readers(request, tmp_path, group, cases, policies):
                             '-passes=' + ','.join(pipeline + ['verify']), typed, '-o', dest],
                            env=dict(os.environ, EBPFOS_TYPE_BTF=str(native)), check=True)
 
+        if name in writers:
+            passes.append('ebpfos-btf-write-requests<__percpu_area>')
         describe(passes, body)
+        if name == 'sched_clock_cpu':
+            bounded = work / 'bounded.bc'
+            subprocess.run(['opt-18', '-load-pass-plugin=' + str(toolchain.path('elf-prepare.so')),
+                            '-passes=ebpfos-clock-retries,verify', body, '-o', bounded], check=True)
+            body = bounded
         subprocess.run([census, '--bindings', body, name, work / 'bindings.tsv'], check=True)
         with (work / 'bindings.tsv').open() as src, (work / 'ids.csv').open('w') as dst:
             subprocess.run([tree / 'compiler/koperation-ids', native], stdin=src, stdout=dst,
@@ -110,6 +119,16 @@ def check_readers(request, tmp_path, group, cases, policies):
         sections = ELF(obj, machine=247).sections
         assert not any(s.data for s in sections if s.name == '.bpf.native')
         code, = (s.data for s in sections if s.name == 'component/' + name)
+        if name in writers:
+            types = btf_types(obj)
+            tags = sorted((types[t['target']]['name'], t['name'], t['payload']) for t in types.values()
+                          if t['kind'] == 17 and t['name'].startswith('component.write/'))
+            fields = ['__preempt_count']
+            if name == 'sched_clock_cpu':
+                fields.append('sched_clock_data.clock')
+            assert tags == [(name, 'component.write/__percpu_area/' + field, b'\xff' * 4)
+                            for field in fields]
+            continue
         # Require the checked operation itself, even if the source body changes.
         if group == 'clock':
             assert (0x85, 0x40, 0, descriptor) in struct.iter_unpack('<BBhi', code), name

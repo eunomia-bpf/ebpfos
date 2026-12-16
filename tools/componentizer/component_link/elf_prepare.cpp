@@ -12,6 +12,9 @@
 #include "llvm/Transforms/InstCombine/InstCombine.h"
 #include "llvm/Transforms/Scalar/SimplifyCFG.h"
 #include "llvm/IR/Module.h"
+#include "llvm/Analysis/LoopInfo.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "../plan/koperation_result.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/InstIterator.h"
@@ -147,6 +150,80 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
   return changed ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
  }
 };
+// The opt-in clock variant samples the requested CPU on contention. Preserve
+// the successful exchange and both paths through preempt_enable.
+struct ClockRetries : llvm::PassInfoMixin<ClockRetries> {
+ llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &analyses) {
+  using namespace llvm;
+  auto *clock=module.getFunction("sched_clock_cpu");
+  if(!clock || clock->isDeclaration() || !Triple(module.getTargetTriple()).isBPF() ||
+     clock->arg_size()!=1 || !clock->getReturnType()->isIntegerTy(64))report_fatal_error("missing scheduler clock body");
+  auto &functions=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+  auto &loops=functions.getResult<LoopAnalysis>(*clock);
+  constexpr unsigned attempts=8;
+  unsigned local=0,remote=0;
+  for(Loop *loop:loops) {
+   auto *latch=loop->getLoopLatch();
+   auto *branch=latch?dyn_cast<BranchInst>(latch->getTerminator()):nullptr;
+   if(!branch || !branch->isConditional() || branch->getSuccessor(1)!=loop->getHeader() ||
+      !loop->getLoopPreheader() || !loop->getHeader()->phis().empty())continue;
+   auto *exit=branch->getSuccessor(0);
+   IRBuilder<> before(branch);
+   Value *desired=nullptr,*observed=nullptr,*requested=nullptr;
+   if(auto *result=dyn_cast<ExtractValueInst>(branch->getCondition())) {
+    auto *cas=dyn_cast<AtomicCmpXchgInst>(result->getAggregateOperand());
+    if(!cas || cas->getParent()!=latch || cas->isWeak() || result->getIndices()!=ArrayRef<unsigned>(1u) ||
+       !cas->getNewValOperand()->getType()->isIntegerTy(64))continue;
+    desired=cas->getNewValOperand();
+    observed=before.CreateExtractValue(cas,0);
+    ++local;
+   } else if(auto *eq=dyn_cast<ICmpInst>(branch->getCondition())) {
+    auto *old=eq->getOperand(0);
+    auto *call=ebpfos::koperationOperation(old);
+    auto id=call?ebpfos::koperationFunction(*call):0;
+    if(!call || !id || call->getParent()!=latch || call->arg_size()!=3 ||
+       ebpfos::koperationPayload(*call)!=((uint64_t(id)<<8)|2) ||
+       eq->getPredicate()!=CmpInst::ICMP_EQ || eq->getOperand(1)!=call->getArgOperand(2) ||
+       !old->getType()->isIntegerTy(64))continue;
+    auto *address=dyn_cast<SelectInst>(call->getArgOperand(0));
+    if(!address || !address->getType()->isPointerTy())continue;
+    // The exchange may have targeted the local CPU. Only the pointer
+    // selected with the caller's CPU index can supply the remote result.
+    for(Value *ptr:{address->getTrueValue(),address->getFalseValue()}) {
+     auto *base=dyn_cast<CallInst>(getUnderlyingObject(ptr));
+     if(base && base->arg_size()==2 && base->getArgOperand(1)==clock->getArg(0)) {
+      if(requested)report_fatal_error("ambiguous remote clock");
+      requested=ptr;
+     }
+    }
+    if(!requested)continue;
+    desired=call->getArgOperand(1);
+    ++remote;
+   } else continue;
+   auto *retry=BasicBlock::Create(module.getContext(),"clock.retry",clock,exit);
+   auto *expired=BasicBlock::Create(module.getContext(),"clock.expired",clock,exit);
+   auto *remaining=PHINode::Create(before.getInt32Ty(),2,"clock.remaining",
+                                   &loop->getHeader()->front());
+   remaining->addIncoming(before.getInt32(attempts),loop->getLoopPreheader());
+   branch->setSuccessor(1,retry);
+   IRBuilder<> b(retry);
+   auto *next=b.CreateSub(remaining,b.getInt32(1));
+   remaining->addIncoming(next,retry);
+   b.CreateCondBr(b.CreateIsNull(next),expired,loop->getHeader());
+   b.SetInsertPoint(expired);
+   if(requested && exit->phis().empty())report_fatal_error("missing remote clock result");
+   for(auto &phi:exit->phis()) {
+    if(phi.getIncomingValueForBlock(latch)!=desired)
+     report_fatal_error("unexpected clock retry result");
+    if(requested)observed=b.CreateLoad(b.getInt64Ty(),requested,true);
+    phi.addIncoming(observed,expired);
+   }
+   b.CreateBr(exit);
+  }
+  if(local!=2 || remote!=1)report_fatal_error("incomplete scheduler clock retries");
+  return PreservedAnalyses::none();
+ }
+};
 struct AtomicSuccessBranches : llvm::PassInfoMixin<AtomicSuccessBranches> {
  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
   return ebpfos::lowerAtomicSuccessBranches(module)
@@ -165,6 +242,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo
   [](llvm::PassBuilder &builder) {
    builder.registerPipelineParsingCallback([](llvm::StringRef name, llvm::ModulePassManager &passes,
     llvm::ArrayRef<llvm::PassBuilder::PipelineElement>) {
+     if (name == "ebpfos-clock-retries") {
+      passes.addPass(ClockRetries()); return true;
+     }
      if (name == "ebpfos-strong-atomic-branches") {
       passes.addPass(AtomicSuccessBranches()); return true;
      }
