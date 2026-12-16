@@ -34,6 +34,11 @@ def test_idle_clock_publication(request, tmp_path):
 
 
 @pytest.mark.guest
+def test_pelt_segment_publication(request, tmp_path):
+    check_readers(request, tmp_path, 'pelt', {'__accumulate_pelt_segments': {}}, ('safe',))
+
+
+@pytest.mark.guest
 def test_ext4_publication(request, tmp_path):
     cases = {'ext4_' + name: {} for name in (
         'buffer_uptodate', 'has_journal_option', 'block_bitmap', 'inode_bitmap',
@@ -199,20 +204,26 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
 """
     exercise = {}
-    if group in ('idle', 'rq'):
+    callers = {
+        'idle': {'idle': 'update_rq_clock'},
+        'rq': {'rq': 'wake_up_new_task'},
+        'pelt': {'se': '__update_load_avg_se', 'cfs': '__update_load_avg_cfs_rq'},
+    }.get(group)
+    if callers:
         name, = cases
-        caller, op = ('wake_up_new_task', 'call') if group == 'rq' else ('update_rq_clock', 'jmp')
-        code = instructions(native, caller)
-        site, = (i for i, (_, insn, *args) in enumerate(code)
-                 if insn == op and args[-1] == f'<{name}>')
         exercise = {name: 'wake_test published'}
         launch += f"""
 /bin/busybox mount -t tracefs tracefs /trace
-echo 'p:{group}_call {caller}+{code[site][0]}' > /trace/kprobe_events
-echo 'p:{group}_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events
+echo 'p:{group}_native {name}+{body_offset(native, name)}' > /trace/kprobe_events
 """
-        if group == 'rq':
-            launch += f"echo 'p:rq_done {caller}+{code[site + 1][0]}' >> /trace/kprobe_events\n"
+        for event, caller in callers.items():
+            code = instructions(native, caller)
+            op = 'jmp' if group == 'idle' else 'call'
+            site, = (i for i, (_, insn, *args) in enumerate(code)
+                     if insn == op and args[-1] == f'<{name}>')
+            launch += f"echo 'p:{event}_call {caller}+{code[site][0]}' >> /trace/kprobe_events\n"
+            if op == 'call':
+                launch += f"echo 'p:{event}_done {caller}+{code[site + 1][0]}' >> /trace/kprobe_events\n"
         launch += """
 echo 1 > /trace/events/kprobes/enable
 wake_test() {
@@ -296,13 +307,24 @@ wake_test before
     if exercise:
         for phase in ('before', 'published', 'after'):
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
-            if group == 'rq':
-                # Other scheduler paths also call this clock. Count only the wakeup itself.
-                calls = trace.split('rq_call:')[1:]
-                assert len(calls) == trace.count('rq_done:') == 16, trace
-                for call in calls:
-                    window, returned, _ = call.partition('rq_done:')
-                    assert returned and window.count('rq_native:') == (0 if phase == 'published' else 1), trace
-            else:
+            if group == 'idle':
                 calls = trace.count('idle_call:')
                 assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
+                continue
+            for event in callers:
+                # Ignore unrelated callers of the same body outside each call window.
+                calls = trace.split(f'{event}_call:')[1:]
+                assert calls and len(calls) == trace.count(f'{event}_done:'), trace
+                if group == 'rq':
+                    assert len(calls) == 16, trace
+                task_calls = 0
+                for call in calls:
+                    window, returned, _ = call.partition(f'{event}_done:')
+                    assert returned, trace
+                    # PID views are suspended in IRQ context. Read the irq column
+                    # at return, since the call probe itself can report a trap.
+                    irq = group == 'pelt' and window.split()[-2][2] in 'hHsZz'
+                    task_calls += not irq
+                    expected = int(irq or phase != 'published')
+                    assert window.count(f'{group}_native:') == expected, trace
+                assert task_calls, trace
