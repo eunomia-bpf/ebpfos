@@ -53,6 +53,16 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
         // rather than introducing a memory/side-effect barrier around it.
         Value *count = koperation_data::emitSourceMemoryFreeKoperation(
             builder, tzcnt, tzcnt, {builder.CreateFreeze(input)}, 64, true, true, true);
+        // TZCNT64 returns 0 through 64. Before replacing the intrinsic
+        // with an opaque operation, make wide AND masks fit the signed
+        // immediate field while preserving all seven possible result bits.
+        for (User *user : call->users()) {
+          auto *mask = dyn_cast<BinaryOperator>(user);
+          if (!mask || mask->getOpcode() != Instruction::And) continue;
+          auto *bits = dyn_cast<ConstantInt>(mask->getOperand(1));
+          if (!bits || bits->getValue().isSignedIntN(32)) continue;
+          mask->setOperand(1, ConstantInt::get(type, bits->getValue().trunc(7).sext(64)));
+        }
         call->replaceAllUsesWith(count);
         call->eraseFromParent();
         continue;
