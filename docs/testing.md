@@ -52,6 +52,9 @@ It checks the clock operation in each emitted entry, publishes under
 both policies with PID scope and rolls back each version. This covers
 admission and publication only. It does not measure clock accuracy.
 
+`test_ext4_publication` requires 12 of 13 prepared ext4 readers to publish under
+`safe` with PID scope and roll back. `ext4_orphan_file_empty` must fail its null check.
+
 `test_idle_clock_publication` in the same file prepares
 `_update_idle_rq_clock_pelt`, resumes its three returning warning sites
 and runs `ebpfos-btf-write-requests<runqueues>`, which requests
