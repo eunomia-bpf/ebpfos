@@ -31,8 +31,8 @@ def test_ext4_publication(request, tmp_path):
     cases = {'ext4_' + name: {} for name in (
         'buffer_uptodate', 'has_journal_option', 'block_bitmap', 'inode_bitmap',
         'inode_table', 'free_group_clusters', 'free_inodes_count', 'itable_unused_count',
-        'get_group_number', 'get_group_no_and_offset', 'get_stripe_size', 'inode_blocks')}
-    cases['ext4_orphan_file_empty'] = {'safe': "invalid mem access 'untrusted_ptr_or_null_'"}
+        'get_group_number', 'get_group_no_and_offset', 'get_stripe_size', 'inode_blocks',
+        'orphan_file_empty')}
     check_readers(request, tmp_path, 'ext4', cases, ('safe',))
 
 
