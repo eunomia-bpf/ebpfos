@@ -234,9 +234,9 @@ per-socket state independently of the Reno growth implementation.
 
 `test_cubic_array_writes` in the same file links the prepared CUBIC
 callbacks into their `tcp_congestion_ops` slots with `--runtime-tree` and
-its `inputs/native.bzImage`. It requests each `icsk_ca_priv` slice that
-the direct stores of each final callback write
-(`ebpfos_callback_array_writes`) and boots three times: without grants,
+its `inputs/native.bzImage`. For each final callback, `ebpfos_callback_writes`
+uses its direct stores to request complete integer fields and slices of
+`icsk_ca_priv`. The guest boots three times, first without grants,
 with the array and `snd_nxt` grants, and with the array, `snd_ssthresh`,
 `snd_cwnd` and `snd_cwnd_cnt` grants. The first two boots and the exact
 boot without the threshold callback's last request must fail with
@@ -247,7 +247,8 @@ window during recovery.
 
 The `reno` parameter links `tcp_reno_ssthresh`, `tcp_reno_undo_cwnd` and
 `tcp_reno_cong_avoid` instead and boots once with the `snd_cwnd` and
-`snd_cwnd_cnt` grants. Dropping the first ACK forces a retransmission
+`snd_cwnd_cnt` grants. The same callback must fail with `EACCES` when
+one of its two derived growth requests is withheld. Dropping the first ACK forces a retransmission
 that must run the threshold and undo callbacks and then grow the window.
 The loader then prints 16 alternating pairs of 8192 4 KiB loopback
 transfers under native `reno` and the safe table, without execution

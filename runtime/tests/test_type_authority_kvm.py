@@ -223,7 +223,8 @@ int main(int argc, char **argv)
         btf__free(types);
         return 0;
     }
-    bool reno = argc == 2 && !strcmp(argv[1], "reno");
+    bool reno = argc > 1 && !strcmp(argv[1], "reno");
+    bool partial = !strcmp(argv[argc - 1], "partial");
     int root = btf__find_by_name_kind(types, "tcp_sock", BTF_KIND_STRUCT);
     assert(root > 0);
     object = bpf_object__open_file("/callbacks.o", nullptr);
@@ -240,22 +241,12 @@ int main(int argc, char **argv)
         const char *name = bpf_program__name(p);
         ebpfos_named_field_access writes[12];
         unsigned n = 0;
-        if (!reno && strcmp(name, "undo")) {
-            assert(bpf_program__func_info_cnt(p) == 1);
-            checked(ebpfos_callback_array_writes(types, root, "inet_conn.icsk_ca_priv", name,
-                    bpf_program__insns(p), bpf_program__insn_cnt(p), writes, 11, &n));
-            assert(n);
-            if (!strcmp(name, "threshold") && argc == 2)
-                --n; // Omit the last distinct store in the partial request.
-        }
-        auto scalar = [&](const char *field) {
-            assert(n < 12);
-            writes[n++] = {name, unsigned(root), offset(types, btf__type_by_id(types, root), field), 4};
-        };
-        if (!strcmp(name, "initialize")) scalar("snd_ssthresh");
-        if (!strcmp(name, "grow_window")) {
-            scalar("snd_cwnd");
-            scalar("snd_cwnd_cnt");
+        assert(bpf_program__func_info_cnt(p) == 1);
+        checked(ebpfos_callback_writes(types, root, reno ? nullptr : "inet_conn.icsk_ca_priv",
+                name, bpf_program__insns(p), bpf_program__insn_cnt(p), writes, 12, &n));
+        if (partial && !strcmp(name, reno ? "grow_window" : "threshold")) {
+            assert(n == 2);
+            --n;
         }
         if (!n) continue;
         __u32 count;
@@ -390,9 +381,10 @@ int main(int argc, char **argv)
         if label == 'array':
             files['case-6.o'] = tmp_path/'case-6.o'
             launch += '/loader control >/output/control.csv\n'
-        cases = ['reno'] if reno else (['partial', 'full'] if label == 'exact' else ['full'])
+        cases = (['partial'] if label == 'exact' else []) + ['reno' if reno else 'full']
         for case in cases:
-            launch += (f'rc=0; /loader {case if case != "full" else ""} '
+            args = ('reno' if reno else '') + (' partial' if case == 'partial' else '')
+            launch += (f'rc=0; /loader {args} '
                        f'2>/output/{case}.log || rc=$?; echo $rc >/output/{case}.rc\n')
         guest(tmp_path/label, out, image.resolve(), files,
               launch, label, kernel_args=(f'ebpfos_safe_writes={fields} ' if fields else '') +
@@ -408,7 +400,7 @@ int main(int argc, char **argv)
             log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
             if label != 'exact' or case == 'partial':
                 assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
-                owner = 'threshold' if case == 'partial' else 'initialize'
+                owner = 'grow_window' if reno else ('threshold' if case == 'partial' else 'initialize')
                 assert owner in log, log[-1500:]
             else:
                 assert rc == 0, log[-1500:]

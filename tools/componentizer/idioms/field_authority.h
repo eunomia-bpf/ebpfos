@@ -23,9 +23,10 @@ extern "C" {
 int ebpfos_array_write_request(const struct btf *image, __u32 root, const char *path,
 	const char *function, __u32 at, __u32 size, struct ebpfos_named_field_access *out);
 /* Direct stores through the first context slot of a single inlined callback.
- * The caller supplies the resident root and the only requested array path.
+ * Request whole integer members of the resident root and, if supplied,
+ * slices of one named array. The kernel checks each store independently.
  */
-int ebpfos_callback_array_writes(const struct btf *image, __u32 root, const char *path,
+int ebpfos_callback_writes(const struct btf *image, __u32 root, const char *path,
 	const char *function, const struct bpf_insn *code, size_t count,
 	struct ebpfos_named_field_access *out, size_t capacity, __u32 *used);
 int ebpfos_bind_field_authority(const struct btf *types,
