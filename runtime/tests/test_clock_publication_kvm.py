@@ -44,6 +44,81 @@ def test_ext4_publication(request, tmp_path):
     check_readers(request, tmp_path, 'ext4', cases, ('safe',))
 
 
+def paired_cost(group, entries):
+    # Measure only the operation, with probes disabled, in the same task.
+    setup = ('/bin/busybox losetup /dev/loop0 /journal\n/bin/busybox losetup /dev/loop1 /plain'
+             if group == 'ext4' else '')
+    return f"""
+echo 0 > /trace/events/kprobes/enable
+{setup}
+/usr/bin/python3.12 - {group} {' '.join(entries)} > /output/pairs <<'END'
+import ctypes, json, os, sys, time
+from contextlib import ExitStack
+from pathlib import Path
+from runtime.link.component_version import ComponentVersion
+group = sys.argv[1]
+# An idle runqueue wakeup requires an eligible second CPU.
+if group != "idle":
+    os.sched_setaffinity(0, [min(os.sched_getaffinity(0))])
+if group == "ext4":
+    libc = ctypes.CDLL(None, use_errno=True)
+    expected = open("/expected", "rb").read()
+    def operation():
+        for dev in (b"/dev/loop1", b"/dev/loop0"):
+            assert libc.mount(dev, b"/lower", b"ext4", 1, None) == 0, ctypes.get_errno()
+            assert open("/lower/payload", "rb").read() == expected
+            if dev == b"/dev/loop0":
+                assert libc.mount(None, b"/lower", None, 32, None) == 0, ctypes.get_errno()
+            assert libc.umount(b"/lower") == 0, ctypes.get_errno()
+    count = 1
+elif group == "runqueue":
+    fd = os.open("/proc/stat", os.O_RDONLY)
+    def operation():
+        assert b"procs_running " in os.pread(fd, 65536, 0)
+    count = 512
+else:
+    def operation():
+        if os.fork() == 0:
+            os._exit(0)
+        assert os.wait()[1] == 0
+    count = 32
+with ExitStack() as objects:
+    versions = []
+    for name in sys.argv[2:]:
+        component = json.load(open("/" + name + "/component.json"))
+        v = objects.enter_context(ComponentVersion(component, "/" + name + "/version.o",
+                                  library="/libcomponent.so", policy="safe")).load()
+        assert [p["tier"] for p in v.programs()] == ["verified"]
+        versions.append(v)
+    probe = Path("/trace/events/kprobes/enable")
+    trace = Path("/trace/trace")
+    for pair in range(128):
+        elapsed = [0, 0]
+        for active in (pair % 2, 1 - pair % 2):
+            with ExitStack() as links:
+                if active:
+                    for v in versions:
+                        link = links.enter_context(v.bind(scope="pid", pid=os.getpid()))
+                        links.callback(link.unlink)
+                if pair in (0, 127):
+                    Path("/trace/set_event_pid").write_text(str(os.getpid()))
+                    trace.write_text("")
+                    probe.write_text("1")
+                    for _ in range(16 if group == "idle" else 1):
+                        operation()
+                    probe.write_text("0")
+                    with Path("/output/timed-%d.trace" % active).open("a") as log:
+                        log.write(trace.read_text())
+                operation()
+                start = time.perf_counter_ns()
+                for _ in range(count):
+                    operation()
+                elapsed[active] = time.perf_counter_ns() - start
+        print(count, *elapsed, flush=True)
+END
+"""
+
+
 def instructions(native, function):
     code = subprocess.check_output(['objdump', '-d', '--no-show-raw-insn',
                                     f'--disassemble={function}', native], text=True)
@@ -237,7 +312,8 @@ for _ in range(16):
                    'ext4_buffer_uptodate ext4_has_journal_option > /output/binding\n')
     if sites:
         launch += 'exercise after\n'
-    guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
+    timed = paired_cost(group, phases) if sites else ''
+    guest(tmp_path / 'guest', output, image.resolve(), files, launch + timed, group,
           kernel_args=kernel_args, memory_mib=512, cpus=8 if group == 'runqueue' else 4, retire_staging=True)
     raw = output / group
     assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
@@ -247,6 +323,15 @@ for _ in range(16):
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
     check_publications(raw, cases, policies)
+    if sites:
+        pairs = gzip.decompress((raw / 'pairs.gz').read_bytes()).splitlines()
+        for active in (0, 1):
+            trace = gzip.decompress((raw / f'timed-{active}.trace.gz').read_bytes()).decode()
+            for label in sites:
+                calls = trace.count(f'{label}_call:')
+                assert calls and trace.count(f'{label}_native:') == (0 if active else calls), trace
+        assert len(pairs) == 128 and all(len(row.split()) == 3 and min(map(int, row.split())) > 0
+                                      for row in pairs)
     if group == 'runqueue':
         # Both bitmap walks bound the CPU to 0..7. On a smaller guest the
         # same bound no longer proves that every selection is valid.

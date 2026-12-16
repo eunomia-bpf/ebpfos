@@ -365,7 +365,8 @@ int main(int argc, char **argv)
     close(peer);
     close(sender);
     close(stats);
-    if (reno) {
+    {
+        const char *native = reno ? "reno" : "cubic";
         // Compare steady-state transfers without collecting execution counters.
         using namespace std::chrono;
         auto transfer = [&](const char *algorithm) {
@@ -387,8 +388,8 @@ int main(int argc, char **argv)
             return ns;
         };
         for (int trial = 0; trial < 16; ++trial) {
-            auto first = transfer(trial % 2 ? "field_test" : "reno");
-            auto second = transfer(trial % 2 ? "reno" : "field_test");
+            auto first = transfer(trial % 2 ? "field_test" : native);
+            auto second = transfer(trial % 2 ? native : "field_test");
             if (trial % 2) std::swap(first, second);
             fprintf(stderr, "pair %d native_ns %ld safe_ns %ld\n", trial, first, second);
         }
@@ -442,3 +443,4 @@ int main(int argc, char **argv)
             else:
                 assert rc == 0, log[-1500:]
                 assert 'growth=' in log and 'threshold=' in log
+                assert sum(line.startswith('pair ') for line in log.splitlines()) == 16
