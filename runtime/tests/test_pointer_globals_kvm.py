@@ -1,4 +1,6 @@
-"""Typed native pointer cells retain only untrusted read permission."""
+"""Under safe, typed native pointer cells retain only untrusted read permission.
+
+Livepatch admission of the same cases is compared load-only."""
 import csv
 import gzip
 import io
