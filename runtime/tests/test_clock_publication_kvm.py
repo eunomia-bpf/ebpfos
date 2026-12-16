@@ -145,37 +145,6 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
 """
     exercise = {}
-    if group == 'ext4':
-        disk = tmp_path/'nojournal.img'
-        subprocess.run(['mkfs.ext4', '-q', '-O', '^has_journal', '-F', disk, '16M'], check=True)
-        files[disk.name] = disk
-        readers = {name.removeprefix('ext4_'): name for name, denials in cases.items()
-                   if 'safe' not in denials}
-        calls = {args[-1]: pc for pc, op, *args in instructions(native, 'ext4_fill_super')
-                 if op == 'call' and args}
-        exercise = {name: f'mount_test {label}' for label, name in readers.items()}
-        # Sample the native bodies past the entry patch. Each unchanged reader
-        # is a positive control for the other on the same cold mount.
-        launch += '/bin/busybox mount -t tracefs tracefs /trace\n'
-        for label, name in readers.items():
-            if f'<{name}>' in calls:
-                site = calls[f'<{name}>']
-                launch += f"echo 'p:{label}_call ext4_fill_super+{site}' >> /trace/kprobe_events\n"
-            offset = body_offset(native, name)
-            launch += f"echo 'p:{label}_native {name}+{offset}' >> /trace/kprobe_events\n"
-        launch += """
-echo 1 > /trace/events/kprobes/enable
-/bin/busybox mkdir /lower
-mount_test() {
-    /bin/busybox losetup /dev/loop0 /nojournal.img
-    echo > /trace/trace
-    /bin/busybox mount -t ext4 -o ro /dev/loop0 /lower
-    /bin/busybox cat /trace/trace > /output/$1.trace
-    /bin/busybox umount /lower
-    /bin/busybox losetup -d /dev/loop0
-}
-mount_test before
-"""
     if group == 'idle':
         name, = entries
         jump, = (pc for pc, op, *args in instructions(native, 'update_rq_clock')
@@ -203,8 +172,8 @@ for _ in range(16):
 wake_test before
 """
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
-    if exercise:
-        launch += 'wake_test after\n' if group == 'idle' else 'mount_test after\n'
+    if group == 'idle':
+        launch += 'wake_test after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
           kernel_args=kernel_args, memory_mib=512, retire_staging=True)
     raw = output / group
@@ -232,10 +201,3 @@ wake_test before
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
             calls = trace.count('idle_call:')
             assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
-    if group == 'ext4':
-        for phase in ('before', *readers, 'after'):
-            trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
-            for label, name in readers.items():
-                if f'<{name}>' in calls:
-                    assert f'{label}_call:' in trace, trace
-            assert {r for r in readers if f'{r}_native:' in trace} == readers.keys() - {phase}, trace

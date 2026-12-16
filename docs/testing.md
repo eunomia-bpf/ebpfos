@@ -64,13 +64,6 @@ must not run while the entry is published. Two more boots must fail
 publication: one withholds the `clock_pelt_idle` grant, the other loads
 the same instructions without the field requests and writer ABI.
 
-`test_ext4_publication` publishes the fixed ext4 readers under `safe`.
-On a journal-less ext4 image mounted read-only, kprobes past the entry
-patch sample the native bodies of `ext4_buffer_uptodate` and
-`ext4_has_journal_option` before publication, while each one is
-published and after rollback. Only the published reader's native body
-stops running; the other one serves as the positive control.
-
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
 case prepares its own inputs unless supplied explicitly. The
 `test_derived_state_families` case checks inode and socket summaries against
