@@ -52,6 +52,7 @@
 #include "idioms/pointer_exchange_values.h"
 #include "idioms/user_address_values.h"
 #include "plan/koperation_result.h"
+#include "plan/koperation_binding.h"
 #include "native_set/declarations.h"
 #include "native_set/source_abi_views.h"
 #include "native_set/call_declarations.h"
@@ -2643,7 +2644,7 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 
 
 // A named resident object selects a layout for component.write requests.
-// Match the physical entry argument and each complete integer store. No
+// Match the argument or selected CPU and each complete integer write. No
 // pointer facts, permissions or executable instructions come from the tag.
 struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
   std::string object;
@@ -2659,6 +2660,12 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
     unsigned id=image.strip(image.type(vars.front())->type,false);
     auto *record=image.type(id);
     if(!id || !record || !btf_is_struct(record))report_fatal_error("expected a record object");
+    auto area=ebpfos::cpuAreaView(image);
+    auto *cpu=area && area->variable==vars.front()?module.getNamedGlobal(object):nullptr;
+    if(cpu && (!cpu->isDeclaration() || cpu->getSection()!=".ksyms" ||
+               !cpu->getMetadata("ebpfos.percpu.area.root")))cpu=nullptr;
+    unsigned inc=cpu?koperation_data::descriptorId(module,"percpu_area_inc32"):0;
+    unsigned dec=cpu?koperation_data::descriptorId(module,"percpu_area_dec32"):0;
     for(Function &function:module) {
       if(function.isDeclaration() || !function.getSubprogram() || function.isVarArg())continue;
       auto ids=image.find(BTF_KIND_FUNC,function.getName());
@@ -2667,24 +2674,69 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
       if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=function.arg_size())continue;
       SmallVector<std::string,4> requests;
       for(Instruction &inst:instructions(function)) {
-        auto *store=dyn_cast<StoreInst>(&inst);
-        if(!store || store->getPointerAddressSpace())continue;
         int64_t offset=0;
-        auto *arg=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
-            store->getPointerOperand(),offset,module.getDataLayout()));
-        if(!arg || arg->getType()->getPointerAddressSpace() || offset<0 || (uint64_t)offset>=record->size)continue;
-        auto *pointer=image.type(image.strip(btf_params(proto)[arg->getArgNo()].type,false));
-        if(!pointer || !btf_is_ptr(pointer) || image.strip(pointer->type,false)!=id)continue;
-        for(unsigned i=0;i<btf_vlen(record);++i) {
-          const auto &member=btf_members(record)[i];
-          if(!member.name_off || btf_member_bitfield_size(record,i) ||
-             btf_member_bit_offset(record,i)!=8*offset)continue;
-          auto *leaf=image.type(image.strip(member.type,false));
-          if(!leaf || !btf_is_int(leaf) || leaf->size>8 || btf_int_offset(leaf) ||
-             btf_int_bits(leaf)!=8*leaf->size ||
-             !store->getValueOperand()->getType()->isIntegerTy(8*leaf->size))continue;
-          writers.insert(arg);
-          requests.push_back("component.write/"+object+"/"+btf__name_by_offset(image.data,member.name_off));
+        Argument *arg=nullptr;
+        unsigned bytes=0;
+        if(auto *store=dyn_cast<StoreInst>(&inst)) {
+          if(store->getPointerAddressSpace() || !store->getValueOperand()->getType()->isIntegerTy())continue;
+          arg=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+              store->getPointerOperand(),offset,module.getDataLayout()));
+          if(!arg || arg->getType()->getPointerAddressSpace())continue;
+          auto *pointer=image.type(image.strip(btf_params(proto)[arg->getArgNo()].type,false));
+          if(!pointer || !btf_is_ptr(pointer) || image.strip(pointer->type,false)!=id)continue;
+          unsigned bits=store->getValueOperand()->getType()->getIntegerBitWidth();
+          if(bits%8)continue;
+          bytes=bits/8;
+        } else if(!cpu)continue;
+        else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&inst)) {
+          if(atomic->isWeak() || atomic->getPointerAddressSpace() ||
+             !atomic->getCompareOperand()->getType()->isIntegerTy(64))continue;
+          auto *call=dyn_cast<CallInst>(GetPointerBaseWithConstantOffset(
+              atomic->getPointerOperand(),offset,module.getDataLayout()));
+          auto *callee=call?dyn_cast<ConstantExpr>(call->getCalledOperand()):nullptr;
+          auto *number=callee && callee->getOpcode()==Instruction::IntToPtr?
+              dyn_cast<ConstantInt>(callee->getOperand(0)):nullptr;
+          if(!number || !number->getType()->isIntegerTy(64) ||
+             !((number->equalsInt(BPF_FUNC_per_cpu_ptr) && call->arg_size()==2 &&
+                call->getArgOperand(1)->getType()->isIntegerTy(32)) ||
+               (number->equalsInt(BPF_FUNC_this_cpu_ptr) && call->arg_size()==1)) ||
+             call->getArgOperand(0)!=cpu)continue;
+          bytes=8;
+        } else if(auto *call=dyn_cast<CallInst>(&inst)) {
+          unsigned op=ebpfos::koperationFunction(inst);
+          if(!op || inc==dec || (op!=inc && op!=dec) || call->arg_size()!=2 ||
+             call->getArgOperand(0)!=cpu)continue;
+          auto payload=ebpfos::koperationPayload(*call);
+          if(!payload || (*payload>>24)!=unsigned(op==dec))continue;
+          offset=*payload & 0xffffff;
+          bytes=4;
+        } else continue;
+        if(offset<0 || !bytes || bytes>8 || uint64_t(offset)+bytes>record->size)continue;
+
+        // Resolve inline storage only. The kernel checks the actual operation,
+        // caller, selected CPU and independent field grant.
+        const auto *type=record;
+        std::string tag="component.write/"+object+"/";
+        while(type && btf_is_struct(type)) {
+          unsigned i=0;
+          for(;i<btf_vlen(type);++i) {
+            unsigned bits=btf_member_bit_offset(type,i);
+            auto size=btf__resolve_size(image.data,btf_members(type)[i].type);
+            if(size>0 && bits/8<=offset && offset-bits/8<=size-bytes)break;
+          }
+          if(i==btf_vlen(type) || btf_member_bitfield_size(type,i) ||
+             btf_member_bit_offset(type,i)%8 || !btf_members(type)[i].name_off)break;
+          auto &member=btf_members(type)[i];
+          offset-=btf_member_bit_offset(type,i)/8;
+          tag+=btf__name_by_offset(image.data,member.name_off);
+          type=image.type(image.strip(member.type,false));
+          if(type && btf_is_int(type) && !offset && type->size==bytes &&
+             !btf_int_offset(type) && btf_int_bits(type)==8*bytes) {
+            if(arg)writers.insert(arg);
+            if(!llvm::is_contained(requests,tag))requests.push_back(tag);
+          }
+          if(arg)break;
+          tag+=".";
         }
       }
       if(!requests.empty())ebpfos::declareDebugTags(function,"btf_decl_tag",requests);
