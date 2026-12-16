@@ -273,6 +273,32 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     ObjectDecodePurpose purpose=ObjectDecodePurpose::Execution) {
   if (refusal) *refusal={};
   auto records=readLinuxSections(object);if (!records) return records.takeError();
+  // Linux prefetchw may replace a read hint with a write hint. Both
+  // permit the CPU to ignore the hint. Retain the baseline operation only
+  // for a single, unrelocated hint with exactly the same base register.
+  if (records->size()==1 && object.isRelocatableObject()) {
+    const auto &alt=records->front();
+    if (alt.kind==".altinstructions" && alt.original==start && !(alt.data>>16) &&
+        alt.originalLength && alt.originalLength<=length && alt.originalLength==alt.replacementLength) {
+      auto base=[&](SectionLocation site,StringRef opcode)->Expected<unsigned> {
+        auto body=decodeFunctionRange(object,site,alt.originalLength,0,start,length,decoder);
+        if (!body) return body.takeError();
+        const auto &inst=body->front().inst;
+        if (body->size()!=1 || body->front().hasRelocation || inst.getFlags() ||
+            decoder.opcodes->getName(inst.getOpcode())!=opcode || inst.getNumOperands()!=5 ||
+            !inst.getOperand(0).isReg() || inst.getOperand(1).getImm()!=1 ||
+            inst.getOperand(2).getReg() || inst.getOperand(3).getImm() ||
+            inst.getOperand(4).getReg()) return 0U;
+        return unsigned(inst.getOperand(0).getReg());
+      };
+      auto old=base(start,"PREFETCHT0");if (!old) return old.takeError();
+      auto hint=base(alt.replacement,"PREFETCHW");if (!hint) return hint.takeError();
+      if (*old && *old==*hint) {
+        auto patches=readRuntimePatchSites(object);if (!patches) return patches.takeError();
+        if (patches->empty()) records->clear();
+      }
+    }
+  }
   // A captured CPU vector cannot choose instructions for another boot.
   // Existing refusal retains inline NativeSequence or the original asm body.
   auto configured=decodeConfiguredExtent(object,start,length,decoder,*records,nullptr);
