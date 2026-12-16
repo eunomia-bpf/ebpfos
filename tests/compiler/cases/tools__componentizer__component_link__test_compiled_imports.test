@@ -1,0 +1,8 @@
+# REQUIRES: case-tools__componentizer__component_link__test_compiled_imports
+# RUN: %compiler_case 'tools/componentizer/component_link/test_compiled_imports.py' | %FileCheck %s
+# CHECK: transitive_order: b linked after a
+# CHECK: component_section: a moved to .text
+# CHECK: provider_cycle: rejected
+# CHECK: intermediate_ambiguity: rejected
+# CHECK: private_fastcc: accepted, rejected after escape
+# CHECK: PASS: tools/componentizer/component_link/test_compiled_imports.py
