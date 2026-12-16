@@ -199,10 +199,10 @@ SEC("component/sched_clock_cpu") __u64 clock_index(INPUT_TYPE cpu)
  return 0;
 }
 #elif CASE == 40
-/* Even an in-bounds read cannot justify an oversized entry window. */
-struct window { __u64 words[16]; };
+/* The same read needs both a valid extent and an ordinary kernel address. */
+struct window { __u64 words[WORDS]; };
 __attribute__((btf_decl_tag("bpf:stack-args:0:0:0:8")))
-SEC("component/ext4_buffer_uptodate") int entry_window(struct window *p __arg_nonnull)
+SEC("component/" ENTRY_TARGET) int entry_window(struct window *p __arg_nonnull)
 {
  return p->words[0] != 0;
 }
