@@ -161,6 +161,8 @@ exercise() {
     if group == 'idle':
         sites['idle'] = ('update_rq_clock', '_update_idle_rq_clock_pelt')
     if group == 'ext4':
+        # An unrelated scheduler grant must not invalidate the immutable count.
+        kernel_args = 'ebpfos_safe_writes=rq.clock_pelt'
         sites['buffer'] = ('__ext4_get_inode_loc', 'ext4_buffer_uptodate')
         sites['journal'] = ('ext4_fill_super', 'ext4_has_journal_option')
         sites['stripe'] = ('ext4_fill_super', 'ext4_get_stripe_size')
@@ -275,13 +277,18 @@ for _ in range(16):
         altered = tmp_path / 'stationary.o'
         elf.write(altered)
         control = {}
-        command = ordinary_entries(tmp_path, control, {reader: altered}, policies)
+        command = ordinary_entries(tmp_path, control, {reader: entries[reader]}, policies)
         init = 'set -e\nexport PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1\n'
-        guest(tmp_path / 'stride', output, image.resolve(), control, init + command,
-              'stride', memory_mib=512, retire_staging=True)
-        denied = output / 'stride'
-        assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
-        check_publications(denied, {reader: {'safe': 'unproven resident array step'}}, policies)
+        for label, obj, grant, reason in (
+                ('stride', altered, kernel_args, 'unproven resident array step'),
+                ('count', entries[reader], 'ebpfos_safe_writes=ext4_orphan_info.of_blocks',
+                 "invalid mem access 'untrusted_ptr_or_null_'")):
+            control[f'{reader}/version.o'] = obj
+            guest(tmp_path / label, output, image.resolve(), control, init + command,
+                  label, kernel_args=grant, memory_mib=512, retire_staging=True)
+            denied = output / label
+            assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
+            check_publications(denied, {reader: {'safe': reason}}, policies)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
