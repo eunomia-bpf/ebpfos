@@ -184,8 +184,11 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
         launch += f'/driver {flag} {objects} > /output/{policy}.csv 2> /output/{policy}.log\n'
         for index, name in enumerate(names):
             launch += f'mv /output/control-{index}.verifier /output/{policy}-{name}.verifier\n'
-    # Both boots use one image. Capture its field layout once.
+    # The writer can bind only in the boot granting pid. Its rule always selects zero.
+    controls['boundary'] = boundary_driver(tmp_path)
     capture = '/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf\n'
+    capture += ('/boundary --binding /mutable.o wake_up_process task_prio '
+                '> /output/binding 2> /output/binding.err\n')
     for label, field in [('other-field', 'tgid'), ('operator', 'pid')]:
         grant = f'ebpfos_safe_writes=task_struct.{field}'
         guest(tmp_path/'guest', output, Path(image).resolve(), controls,
@@ -228,6 +231,8 @@ def check_operator_loads(directory, names, *, granted):
                 assert (row['loaded'], row['error']) == ('0' if error else '1', str(error)), row
 
     assert read('launch.rc').strip() == '0', read('safe.log')
+    if granted:
+        assert read('binding').strip() == 'inactive wake_up_process matched, task_prio refused'
     # A tgid request for a pid store fails even when the operator grants pid.
     safe_errors = {
         'b3_wrong_field': -13,
@@ -266,7 +271,7 @@ def build_write_controls(tmp_path, includes, run):
     cases = {'other-owner': 20, 'walked': 21, 'atomic': 38, 'oversized': 40,
              **dict.fromkeys(WRITER_TARGETS, 39)}
     for name, case in cases.items():
-        flags = ['-DENTRY_TARGET=' + json.dumps(WRITER_TARGETS[name])] if case == 39 else []
+        flags = ['-DENTRY_TARGET=' + WRITER_TARGETS[name]] if case == 39 else []
         obj = tmp_path/f'{name}.o'
         run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *includes, *flags, f'-DCASE={case}', '-c',
              ROOT/'runtime/tests/safety_policy_entry.c', '-o', obj])

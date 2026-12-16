@@ -112,6 +112,40 @@ static uint32_t check_program(int fd, uint32_t target, enum bpf_safety_policy po
  return info.id;
 }
 
+/* Selection zero keeps the prepared entry inactive. Only the destination
+ * changes between the two binding attempts on this verified program.
+ */
+static void check_binding(const char *path, const char *name, const char *other_name)
+{
+ struct rt_component_version *v = NULL;
+ struct btf *base = btf__load_vmlinux_btf();
+ assert(base && !libbpf_get_error(base));
+ int target = btf__find_by_name_kind(base,name,BTF_KIND_FUNC);
+ int other = btf__find_by_name_kind(base,other_name,BTF_KIND_FUNC);
+ assert(target > 0 && other > 0 && target != other);
+ assert(!rt_component_version_open(path,&name,1,&name,1,&v));
+ assert(!rt_component_version_set_policy(v,BPF_POLICY_SAFE));
+ assert(!rt_component_version_load(v,NULL,NULL));
+ int fd = find_member(v,name)->fd;
+ check_program(fd,target,BPF_POLICY_SAFE,base);
+ struct bpf_kernel_rule_function entry = {.btf_id=target,.prog_fd=fd};
+ struct bpf_kernel_rule_version version = {
+  .function_count=1, .function_btf_ids=(uintptr_t)&entry,
+ };
+ int rule = rt_kernel_rule_query_program(NULL,0,0,NULL,0);
+ assert(rule >= 0);
+ int link = rt_kernel_rule_link(rule,&version,1,0);
+ assert(link >= 0);
+ close(link);
+ entry.btf_id = other;
+ errno = 0;
+ assert(rt_kernel_rule_link(rule,&version,1,0) < 0 && errno == EACCES);
+ close(rule);
+ rt_component_version_close(v);
+ btf__free(base);
+ printf("inactive %s matched, %s refused\n",name,other_name);
+}
+
 /* After the publisher exits, resolve the programs from the live link alone. */
 static void check_publication(const char *pin, enum bpf_safety_policy policy)
 {
@@ -179,6 +213,9 @@ static int publish_pair(struct rt_component_version *v, const char *stage)
 
 int main(int argc, char **argv)
 {
+ if (argc == 5 && !strcmp(argv[1],"--binding")) {
+  check_binding(argv[2],argv[3],argv[4]);return 0;
+ }
  if (argc == 4 && !strcmp(argv[1],"--published")) {
   assert(!strcmp(argv[2],"safe") || !strcmp(argv[2],"livepatch"));
   check_publication(argv[3],!strcmp(argv[2],"safe") ? BPF_POLICY_SAFE : BPF_POLICY_LIVEPATCH);
