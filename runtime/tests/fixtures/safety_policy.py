@@ -240,8 +240,8 @@ def run_contracts(request, tmp_path, directory, objects, cases, *, sleepable,
     image, output, run = profile_inputs(request, directory)
     driver, _ = build_driver(tmp_path, run)
     groups = [('', ' --sleepable' if sleepable else '', list(cases))]
-    profiles = _load_profiles(tmp_path, image, output, {**objects, 'driver': driver},
-                              groups, 'loads', trusted_control=False, setup=setup)
+    profiles = load_profiles(tmp_path, image, output, {**objects, 'driver': driver},
+                             groups, 'loads', trusted_control=False, setup=setup)
     for policy, records in profiles.items():
         for name, (row, log) in records.items():
             reason = cases[name][1] if policy == 'safe' else (livepatch_refusals or {}).get(name)
@@ -268,8 +268,8 @@ def run_profiles(tmp_path, image, output, files, cases):
                  'native_explicit.o': files['native_record.o']}
         cases = {**cases, 'native_explicit': (2, '0', '1')}
         groups.append(('-explicit', ' --sleepable --explicit-record', ['native_explicit']))
-    profiles = _load_profiles(tmp_path, image, output, files, groups, 'profiles',
-                              trusted_control='b2_pair' in cases)
+    profiles = load_profiles(tmp_path, image, output, files, groups, 'profiles',
+                             trusted_control='b2_pair' in cases)
     for policy, records in profiles.items():
         results = {}
         for name, (row, _) in records.items():
@@ -288,7 +288,8 @@ def run_profiles(tmp_path, image, output, files, cases):
             for policy, records in profiles.items()}
 
 
-def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_control, setup=''):
+def load_profiles(tmp_path, image, output, files, groups, label, *,
+                  trusted_control, setup='', kernel_args=''):
     launch = 'set -e\n' + setup
     for policy, flag in (('safe', '--safe'), ('livepatch', '')):
         for suffix, extra, group_names in groups:
@@ -305,7 +306,7 @@ def _load_profiles(tmp_path, image, output, files, groups, label, *, trusted_con
                    ' 2> /output/safe-trusted.log\n'
                    'echo $? > /output/safe-trusted.rc\n')
     guest(tmp_path/'guest', output, Path(image).resolve(), files, launch, label,
-          memory_mib=2048, timeout_seconds=240, retire_staging=True)
+          kernel_args=kernel_args, memory_mib=2048, timeout_seconds=240, retire_staging=True)
 
     def read(name):
         return gzip.decompress((output/label/(name+'.gz')).read_bytes()).decode()
@@ -338,8 +339,8 @@ def load_objects(tmp_path, image, output, files, names, label, *, component):
     selected = {f'{name}.o': files[f'{name}.o'] for name in names}
     selected['driver'] = files['driver']
     groups = [('', '' if component else ' --plain', list(names))]
-    return _load_profiles(tmp_path/label, image, output, selected, groups, label,
-                          trusted_control=False)
+    return load_profiles(tmp_path/label, image, output, selected, groups, label,
+                         trusted_control=False)
 
 
 def check_readonly_arguments(tmp_path, output, image, files, positive, refusals, *,

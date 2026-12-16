@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Check publication of prepared clocks and filesystem readers."""
+import csv
 import gzip
 import json
 import os
@@ -12,6 +13,7 @@ import pytest
 from runtime.tests.fixtures.safety_policy import check_publications, ordinary_entries
 from tools import toolchain
 from tools.aot.elf import ELF, btf_dump, btf_types
+from tools.aot.lower_unit import lower
 from tools.kvm_guest import guest
 
 
@@ -78,8 +80,6 @@ def check_readers(request, tmp_path, group, cases, policies):
         work = tmp_path / name
         work.mkdir()
         typed, body = work / 'typed.bc', work / 'body.bc'
-        subprocess.run([census, '--type-btf', native, prepared / unit / 'load.bc', name, typed],
-                       check=True)
         passes = ['ebpfos-btf-native-object-descriptions']
         owners = [name]
         if group == 'rq':
@@ -87,12 +87,33 @@ def check_readers(request, tmp_path, group, cases, policies):
             members = owners + ['sched_clock_cpu', 'sched_clock', 'native_sched_clock']
             manifest = work / 'component.json'
             manifest.write_text(json.dumps(dict(id=name, members=members, entry_points=[name])))
-            inputs = [prepared / providers[n][0] / 'load.bc' for n in members[1:-1]]
-            subprocess.run(['llvm-link-18', typed, *('--override=' + str(p) for p in inputs),
+            # Warning sites must match the linked image, including source coordinates.
+            current = work / 'current'
+            current.mkdir()
+            subprocess.run([tree/'compiler/units', '--input', tree/'inputs/linked-ir.bc',
+                            '--out', current, '--native-pointer-results',
+                            '--select-function=' + ','.join(members)], check=True)
+            units = {}
+            for table in current.glob('functions-*.tsv'):
+                with table.open() as stream:
+                    for row in csv.DictReader(stream, delimiter='\t'):
+                        units[row['function']] = current / row['id']
+            inputs = []
+            for member in members:
+                source = units[member]
+                lower(tree/'compiler', native, source.with_suffix('.bc'), source)
+                target = source / 'typed.bc'
+                subprocess.run([census, '--type-btf', native, source/'lowered.bc', member, target],
+                               check=True)
+                inputs.append(target)
+            subprocess.run(['llvm-link-18', inputs[0], *('--override=' + str(p) for p in inputs[1:]),
                             '-o', work / 'join.bc'], check=True)
             subprocess.run([toolchain.path('native-component'), '--ir', manifest,
                             work / 'join.bc', work / 'packed.bc'], check=True)
             typed = work / 'packed.bc'
+        else:
+            subprocess.run([census, '--type-btf', native, prepared / unit / 'load.bc', name, typed],
+                           check=True)
         if group in ('idle', 'rq'):
             sites = work/'sites.tsv'
             with sites.open('w') as stream:

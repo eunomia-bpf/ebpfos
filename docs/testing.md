@@ -71,6 +71,9 @@ the same instructions without the field requests and writer ABI.
 with `_update_idle_rq_clock_pelt`, `sched_clock_cpu` and `sched_clock`,
 resumes their four returning warning sites and runs
 `ebpfos-btf-write-requests` for `runqueues` and `__percpu_area`. It
+lowers these four and `native_sched_clock` from the runtime tree's
+`inputs/linked-ir.bc` with its `compiler/units`, so their warning sites
+match the linked image to the source line. It
 requires exactly three per-CPU atomic requests: `__preempt_count` from
 `sched_clock` and `sched_clock_cpu`, and `sched_clock_data.clock` from
 `sched_clock_cpu`. Under the same grants, the guest must refuse
