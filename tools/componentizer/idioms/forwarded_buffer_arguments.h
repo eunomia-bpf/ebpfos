@@ -204,8 +204,6 @@ inline unsigned describeForwardedBufferArguments(llvm::Module &module) {
         if(auto found=buffers.find(index);found!=buffers.end()) {
           if(auto *source=sources.lookup(index);source && source->getAnnotations().get())
             for(const MDOperand &operand:source->getAnnotations()->operands())tags.push_back(operand.get());
-          if(argument.hasNonNullAttr() && !forwardedParameterTag(function,index,"arg:nonnull"))
-            tags.push_back(tag("arg:nonnull"));
           tags.push_back(tag("arg:sz:"+std::to_string(found->second.count->getArgNo())));
           if(found->second.readonly)tags.push_back(tag("arg:readonly"));
         }

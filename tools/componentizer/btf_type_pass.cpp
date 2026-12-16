@@ -2531,10 +2531,6 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             representationReaders.contains(function.getArg(index-1)) && !requiredReader) {
           retained.push_back(node);continue;
         }
-        // LLVM nonnull is a producer contract, including the whole-image
-        // all-callsite inference for private interfaces. Carry it to stock
-        // generic memory arguments only when their source extent is complete.
-        // This grants no native BTF identity, trust or extra accessible bytes.
         auto unqualified=[](DIType *type) {
           while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
             unsigned tag=derived->getTag();
@@ -2548,15 +2544,6 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         auto *sourcePointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
         auto *extent=sourcePointer && sourcePointer->getTag()==dwarf::DW_TAG_pointer_type ?
             unqualified(sourcePointer->getBaseType()) : nullptr;
-        bool nonnull=function.getArg(index-1)->hasNonNullAttr() &&
-            function.getArg(index-1)->getType()->isPointerTy() &&
-            function.getArg(index-1)->getType()->getPointerAddressSpace()==0 &&
-            variable->getType()==source && sourcePointer &&
-            sourcePointer->getSizeInBits()==module.getDataLayout().getPointerSizeInBits(0) &&
-            extent && extent->getSizeInBits() && !(extent->getSizeInBits()%8) &&
-            variable->getAnnotations().empty();
-        if (auto *description=dyn_cast_or_null<DICompositeType>(extent))
-          nonnull &= !description->isForwardDecl();
         // This is a checked requirement of the existing bounded-memory ABI,
         // not all-caller inference. A matching native record layout does not
         // remove a mandatory bounded-memory precondition. Keep every original
@@ -2571,7 +2558,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
              (function.getAttributes().getParamAttr(index-1,ebpfos::RequiredMemoryAttribute).isStringAttribute() &&
               function.getAttributes().getParamAttr(index-1,ebpfos::RequiredMemoryAttribute).getValueAsString()==
                   std::to_string(extent->getSizeInBits()/8)));
-        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar && !writableRecord && !requiredReader && !requiredMemory) {retained.push_back(node);continue;}
+        if (!unobserved && !readonlyMemory && !nativeRecord && !writableScalar && !writableRecord && !requiredReader && !requiredMemory) {retained.push_back(node);continue;}
         SmallVector<Metadata *,4> annotations;
         bool existing=false;
         if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
@@ -2610,8 +2597,8 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           // Preparation may retain a writer profile after optimization removed
           // its stores. An erased, unused/read-only pointee has no writable
           // extent: use its actual access profile, preserving source.value-abi.
-          MDString::get(context,requiredReader || requiredMemory || (!unobserved && !readonlyMemory && (writableRecord || writableScalar ||
-              (!nativeRecord && nonnull))) ?
+          MDString::get(context,requiredReader || requiredMemory ||
+              (!unobserved && !readonlyMemory && (writableRecord || writableScalar)) ?
               "arg:nonnull" : "arg:untrusted")}));
         // This checked interface is emitted by this pass, not an explicit
         // source precondition. Keep that distinction across module order and
