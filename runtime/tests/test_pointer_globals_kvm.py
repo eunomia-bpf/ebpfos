@@ -29,25 +29,26 @@ def test_pointer_globals(request,tmp_path, *, supplied=None):
     rows = list(csv.DictReader(io.StringIO(read('results.csv'))))
     assert {(r['policy'], int(r['case'])) for r in rows} == {
         (policy, n) for policy in ('safe', 'livepatch') for n in range(20)}
+    denied = {10: 'scalar', 11: 'null', 13: 'unbounded', 16: 'user memory', 17: 'percpu memory'}
+    # The safe profile also requires a known extent and preserves read-only
+    # access and the distinction between untrusted and trusted operands.
+    safe_denied = {**denied, 4: 'known memory extent', 5: 'known memory extent',
+                   8: 'non-allowlisted shared field', 9: 'read-only BTF pointer',
+                   18: 'expected=ptr_, trusted_ptr_'}
     for row in rows:
         policy, case = row['policy'], int(row['case'])
         log = read(f'{policy}-{case}.verifier')
         safe = policy == 'safe'
-        # Scalar and void cells do not supply an extent for a safe read.
-        positive = case in (0, 1, 2, 3, 6, 7, 12, 14, 15, 19) or (not safe and case in (4, 5))
-        assert (row['loaded'] == '1') == positive, (row, log[-1500:])
-        assert bool(row['return_value']) == (safe and positive), row
-        if positive:
+        reason = (safe_denied if safe else denied).get(case)
+        assert (row['loaded'] == '1') == (reason is None), (row, log[-1500:])
+        assert bool(row['return_value']) == (safe and reason is None), row
+        if reason:
+            assert reason in log, (row, log[-1500:])
+            if case == 9:
+                assert row['load_error'] == '-13' and 'rdonly_trusted_ptr_' in log and '(7b)' in log
+        else:
             assert row['tier'] == '0', row
             if case < 8 or case == 19:
                 assert 'verifier option A' in log
             if case in (14, 15):
                 assert 'btf_func' in log
-        elif case == 9:
-            assert row['load_error'] == '-13' and 'rdonly_trusted_ptr_' in log and '(7b)' in log
-        else:
-            reasons = {4: 'known memory extent', 5: 'known memory extent',
-                       8: 'non-allowlisted shared field' if safe else 'not writable',
-                       10: 'scalar', 11: 'null', 13: 'unbounded', 16: 'user memory',
-                       17: 'percpu memory', 18: 'trusted'}
-            assert reasons[case] in log.lower(), (row, log[-1500:])
