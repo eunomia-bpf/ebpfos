@@ -3,6 +3,7 @@
 #include <bpf/btf.h>
 #include <errno.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 /* The load-test linker encodes the complete LLVM function name to avoid
@@ -135,6 +136,37 @@ static int whole_integer_member(const struct btf *image, const struct btf_type *
 	return 0;
 }
 
+/* A bound operation can preserve a caller-saved register. Only the
+ * running image supplies this contract. Ambiguous tags do not qualify.
+ */
+static int preserves_base(const struct btf *image, const struct bpf_insn *call, int reg)
+{
+	static const char prefix[] = "bpf_kop_preserved_regs:";
+	const struct btf_type *fn = btf__type_by_id(image, call->imm);
+	const char *mask = NULL;
+	char *end;
+
+	if (call->src_reg != BPF_PSEUDO_KOP_CALL || !fn || !btf_is_func(fn) ||
+	    strncmp(btf__name_by_offset(image, fn->name_off), "bpf_ebpfos_kop_", sizeof("bpf_ebpfos_kop_") - 1))
+		return 0;
+	for (__u32 i = 1; i < btf__type_cnt(image); ++i) {
+		const struct btf_type *tag = btf__type_by_id(image, i);
+		if (!btf_is_decl_tag(tag) || tag->type != (__u32)call->imm ||
+		    btf_decl_tag(tag)->component_idx != -1)
+			continue;
+		const char *name = btf__name_by_offset(image, tag->name_off);
+		if (strncmp(name, prefix, sizeof(prefix) - 1))
+			continue;
+		if (mask)
+			return 0;
+		mask = name + sizeof(prefix) - 1;
+	}
+	if (!mask || *mask < '0' || *mask > '9')
+		return 0;
+	unsigned long bits = strtoul(mask, &end, 10);
+	return !*end && !(bits & ~0x3eUL) && (bits & (1U << reg));
+}
+
 int ebpfos_callback_writes(const struct btf *image, __u32 root, const char *path,
 	const char *function, const struct bpf_insn *code, size_t count,
 	struct ebpfos_named_field_access *out, size_t capacity, __u32 *used)
@@ -172,7 +204,8 @@ int ebpfos_callback_writes(const struct btf *image, __u32 root, const char *path
 			int op = BPF_OP(insn->code);
 
 			if (op == BPF_CALL) {
-				if (reg <= BPF_REG_5 || insn->src_reg == BPF_PSEUDO_CALL)
+				if (insn->src_reg == BPF_PSEUDO_CALL ||
+				    (reg <= BPF_REG_5 && !preserves_base(image, insn, reg)))
 					return -EOPNOTSUPP;
 			} else if (op != BPF_EXIT) {
 				if (insn->off < 0 || (cls == BPF_JMP32 && op == BPF_JA))

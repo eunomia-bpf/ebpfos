@@ -36,6 +36,7 @@ extern __u32 tcp_reno_undo_cwnd(struct sock *);
 struct tcp_congestion_ops {
 #ifdef CUBIC
 	void (*init)(struct sock *);
+	void (*pkts_acked)(struct sock *, const struct ack_sample *);
 	void (*set_state)(struct sock *, __u8);
 	void (*cwnd_event_tx_start)(struct sock *);
 #endif
@@ -46,6 +47,7 @@ struct tcp_congestion_ops {
 };
 
 #ifdef CUBIC
+extern void cubictcp_acked(struct sock *, const struct ack_sample *);
 extern void cubictcp_init(struct sock *);
 extern void cubictcp_state(struct sock *, __u8);
 extern void cubictcp_cwnd_event_tx_start(struct sock *);
@@ -55,6 +57,12 @@ void BPF_PROG(initialize, struct sock *sk) { cubictcp_init(sk); }
 
 SEC("struct_ops")
 void BPF_PROG(state, struct sock *sk, __u8 next) { cubictcp_state(sk, next); }
+
+SEC("struct_ops")
+void BPF_PROG(acknowledge, struct sock *sk, const struct ack_sample *sample)
+{
+	cubictcp_acked(sk, sample);
+}
 
 SEC("struct_ops")
 void BPF_PROG(tx_start, struct sock *sk) { cubictcp_cwnd_event_tx_start(sk); }
@@ -76,6 +84,7 @@ SEC(".struct_ops")
 struct tcp_congestion_ops field_ops = {
 #ifdef CUBIC
 	.init = (void *)initialize,
+	.pkts_acked = (void *)acknowledge,
 	.set_state = (void *)state,
 	.cwnd_event_tx_start = (void *)tx_start,
 #endif
