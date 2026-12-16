@@ -425,16 +425,15 @@ static bool supported(StringRef opcode, const MCInst &instruction) {
   return false;
 }
 
-static Value *bitIndex(IRBuilder<> &builder, Value *input, bool first) {
+static Value *firstBitIndex(IRBuilder<> &builder, Value *input) {
   unsigned bits = input->getType()->getIntegerBitWidth();
   Value *work = input;
   Value *index = builder.getIntN(bits, 0);
   for (unsigned step = bits / 2; step; step /= 2) {
     Value *shifted = builder.CreateLShr(work, step);
-    Value *choose = first ? builder.CreateICmpEQ(
+    Value *choose = builder.CreateICmpEQ(
         builder.CreateAnd(work, ConstantInt::get(input->getType(),
-            APInt::getLowBitsSet(bits, step))), builder.getIntN(bits, 0)) :
-        builder.CreateICmpNE(shifted, builder.getIntN(bits, 0));
+            APInt::getLowBitsSet(bits, step))), builder.getIntN(bits, 0));
     work = builder.CreateSelect(choose, shifted, work);
     index = builder.CreateAdd(index, builder.CreateSelect(
         choose, builder.getIntN(bits, step), builder.getIntN(bits, 0)));
@@ -2334,7 +2333,10 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
       else if (opcode.starts_with("LZCNT"))
         result = leadingCount(builder, right);
       else {
-        Value *index = bitIndex(builder, right, opcode.starts_with("BSF"));
+        // Keep the reverse scan in one accumulator instead of keeping
+        // every search predicate live. The zero case still uses the tied input.
+        Value *index = opcode.starts_with("BSF") ? firstBitIndex(builder, right) :
+            builder.CreateSub(builder.getIntN(bits, bits - 1), leadingCount(builder, right));
         Value *old = read(instruction.getOperand(0), bits);
         result = builder.CreateSelect(builder.CreateICmpEQ(
             right, builder.getIntN(bits, 0)),

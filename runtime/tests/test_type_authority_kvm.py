@@ -164,8 +164,8 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
           '-emit-llvm', '-c', ROOT/'runtime/tests/entry_bounds.bpf.c', '-o', 'slots.bc')
     inputs = {name: prepared/providers[name][0]/'load.bc' for name in names}
     if not reno:
-        # Regenerate the lookup from linked IR. Prepared bodies have already
-        # folded the source table and cannot exercise the current pass.
+        # Rebuild the reverse scan and lookup from the original IR. Prepared
+        # bodies have already expanded both into integer operations.
         from tools.aot.lower_stage import runner, stages
         from tools.aot.lower_unit import lower
         native = tree/'inputs/native.vmlinux'
@@ -176,8 +176,9 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
               '--native-pointer-results', '--select-function=cubictcp_cong_avoid')
         source, = current.glob('*.bc')
         plan = stages(runner(tmp_path, native), compiler)
-        tables = str(toolchain.path('tables.so').with_suffix(''))
-        plan = [(stage, [tables if p == 'tables' else p for p in plugins], passes)
+        current_passes = {name: str(toolchain.path(name + '.so').with_suffix(''))
+                          for name in ('tables', 'assembly')}
+        plan = [(stage, [current_passes.get(p, p) for p in plugins], passes)
                 for stage, plugins, passes in plan]
         unit = source.with_suffix('')
         lower(compiler, native, source, unit, planned=plan)
@@ -215,6 +216,8 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
     assert sum((op, regs) == (0x85, 0x40) for op, regs, *_ in insns) == (0 if reno else 4)
     rel, = (i for i, section in enumerate(elf.sections) if section.name == '.relstruct_ops')
     if not reno:
+        # No stack stores through the BPF frame pointer after the reverse scan.
+        assert not any((op & 7) in (2, 3) and (regs & 15) == 10 for op, regs, *_ in insns)
         pool, = (i for i, s in enumerate(elf.sections) if s.name == '.rodata')
         assert len(elf.sections[pool].data) == 64
         assert sum(elf.symbol_sections[info >> 32] == pool for _, info in elf.relocation_entries(rel)) == 2
