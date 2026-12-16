@@ -221,7 +221,14 @@ echo 'p:{group}_native {name}+{body_offset(native, name)}' > /trace/kprobe_event
             op = 'jmp' if group == 'idle' else 'call'
             site, = (i for i, (_, insn, *args) in enumerate(code)
                      if insn == op and args[-1] == f'<{name}>')
-            launch += f"echo 'p:{event}_call {caller}+{code[site][0]}' >> /trace/kprobe_events\n"
+            # Global publication patches direct calls to unpadded entries.
+            # Keep the probe and its detour clear of the instruction being replaced.
+            start = site
+            if group == 'pelt':
+                while code[site][0] - code[start][0] < 5:
+                    start -= 1
+                    assert code[start][1].startswith('mov')
+            launch += f"echo 'p:{event}_call {caller}+{code[start][0]}' >> /trace/kprobe_events\n"
             if op == 'call':
                 launch += f"echo 'p:{event}_done {caller}+{code[site + 1][0]}' >> /trace/kprobe_events\n"
         launch += """
@@ -242,7 +249,8 @@ for _ in range(16):
 }
 wake_test before
 """
-    launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
+    scope = 'global' if group == 'pelt' else 'pid'
+    launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise, scope=scope)
     if group == 'rq':
         files[name + '/component.json'] = manifest
         files['resched_curr/component.json'].write_text(manifest.read_text().replace(name, 'resched_curr'))
@@ -290,7 +298,7 @@ wake_test before
         assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
         log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
         assert b'sched_clock: Marking stable' in log and b'sched_clock: Marking unstable' not in log
-    check_publications(raw, cases, policies)
+    check_publications(raw, cases, policies, scope=scope)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
@@ -317,14 +325,7 @@ wake_test before
                 assert calls and len(calls) == trace.count(f'{event}_done:'), trace
                 if group == 'rq':
                     assert len(calls) == 16, trace
-                task_calls = 0
                 for call in calls:
                     window, returned, _ = call.partition(f'{event}_done:')
                     assert returned, trace
-                    # PID views are suspended in IRQ context. Read the irq column
-                    # at return, since the call probe itself can report a trap.
-                    irq = group == 'pelt' and window.split()[-2][2] in 'hHsZz'
-                    task_calls += not irq
-                    expected = int(irq or phase != 'published')
-                    assert window.count(f'{group}_native:') == expected, trace
-                assert task_calls, trace
+                    assert window.count(f'{group}_native:') == (0 if phase == 'published' else 1), trace
