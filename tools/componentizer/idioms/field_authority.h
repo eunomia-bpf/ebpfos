@@ -22,6 +22,12 @@ extern "C" {
  */
 int ebpfos_array_write_request(const struct btf *image, __u32 root, const char *path,
 	const char *function, __u32 at, __u32 size, struct ebpfos_named_field_access *out);
+/* Request slices for per-CPU arithmetic through one resident array.
+ * The kernel must still establish the pointer owner and validate each access.
+ */
+int ebpfos_percpu_array_writes(const struct btf *image, __u32 root, const char *path,
+	const char *function, const struct bpf_insn *code, size_t count,
+	struct ebpfos_named_field_access *out, size_t capacity, __u32 *used);
 /* Direct stores through the first context slot of a single inlined callback.
  * Request whole integer members of the resident root and, if supplied,
  * slices of one named array. The kernel checks each store independently.

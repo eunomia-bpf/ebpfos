@@ -167,6 +167,18 @@ static int preserves_base(const struct btf *image, const struct bpf_insn *call, 
 	return !*end && !(bits & ~0x3eUL) && (bits & (1U << reg));
 }
 
+static int append_slice(struct ebpfos_named_field_access *out, size_t capacity,
+			__u32 *n, const struct ebpfos_named_field_access *row)
+{
+	for (__u32 j = 0; j < *n; ++j)
+		if (out[j].offset == row->offset && out[j].size == row->size)
+			return 0;
+	if (*n == capacity)
+		return -ENOSPC;
+	out[(*n)++] = *row;
+	return 0;
+}
+
 int ebpfos_callback_writes(const struct btf *image, __u32 root, const char *path,
 	const char *function, const struct bpf_insn *code, size_t count,
 	struct ebpfos_named_field_access *out, size_t capacity, __u32 *used)
@@ -241,15 +253,72 @@ int ebpfos_callback_writes(const struct btf *image, __u32 root, const char *path
 		    (!path || off < first.offset || ebpfos_array_write_request(image, root,
 					path, function, off - first.offset, size, &row)))
 			continue;
-		__u32 j;
-		for (j = 0; j < n; ++j)
-			if (out[j].offset == row.offset && out[j].size == size)
-				break;
-		if (j != n)
-			continue;
-		if (n == capacity)
+		if (append_slice(out, capacity, &n, &row))
 			return -ENOSPC;
-		out[n++] = row;
+	}
+	*used = n;
+	return 0;
+}
+
+/* The per-CPU arithmetic ABI packs a byte displacement followed by
+ * a flag selector. Only the image descriptor supplies the store width.
+ */
+static unsigned area_arithmetic_size(const char *name)
+{
+	static const char prefix[] = "bpf_ebpfos_kop_percpu_area_";
+	static const char *const ops[] = { "add", "sub", "inc", "dec", "and", "or", "xor" };
+
+	if (strncmp(name, prefix, sizeof(prefix) - 1))
+		return 0;
+	name += sizeof(prefix) - 1;
+	for (size_t i = 0; i < sizeof(ops) / sizeof(ops[0]); i++) {
+		size_t len = strlen(ops[i]);
+		if (strncmp(name, ops[i], len))
+			continue;
+		name += len;
+		return !strcmp(name, "8") ? 1 : !strcmp(name, "16") ? 2 :
+		       !strcmp(name, "32") ? 4 : !strcmp(name, "64") ? 8 : 0;
+	}
+	return 0;
+}
+
+int ebpfos_percpu_array_writes(const struct btf *image, __u32 root, const char *path,
+	const char *function, const struct bpf_insn *code, size_t count,
+	struct ebpfos_named_field_access *out, size_t capacity, __u32 *used)
+{
+	struct ebpfos_named_field_access first;
+	int err = ebpfos_array_write_request(image, root, path, function, 0, 1, &first);
+	__u32 n = 0;
+
+	*used = 0;
+	if (err)
+		return err;
+	for (size_t i = 0; i < count; ++i) {
+		const struct bpf_insn *call = code + i;
+		if (call->code != (BPF_JMP | BPF_CALL) || call->src_reg != BPF_PSEUDO_KOP_CALL)
+			continue;
+		const struct btf_type *fn = btf__type_by_id(image, call->imm);
+		if (!fn || !btf_is_func(fn))
+			return -EINVAL;
+		unsigned size = area_arithmetic_size(btf__name_by_offset(image, fn->name_off));
+		if (!size)
+			continue;
+		if (!i || call[-1].code != (BPF_ALU64 | BPF_MOV | BPF_K) ||
+		    call[-1].src_reg != BPF_PSEUDO_KOP_SIDECAR)
+			return -EINVAL;
+		const struct bpf_insn *side = call - 1;
+		uint64_t payload = side->dst_reg | ((uint64_t)(__u16)side->off << 4) |
+				   ((uint64_t)(__u32)side->imm << 20);
+		__u32 off = payload & 0xffffff;
+		if ((payload >> 24) > 2 || off < first.offset)
+			return -EINVAL;
+		struct ebpfos_named_field_access row;
+		err = ebpfos_array_write_request(image, root, path, function,
+						off - first.offset, size, &row);
+		if (err)
+			return err;
+		if (append_slice(out, capacity, &n, &row))
+			return -ENOSPC;
 	}
 	*used = n;
 	return 0;

@@ -221,7 +221,6 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
 #include <iterator>
 #include <utility>
 #include <linux/filter.h>
-#include <linux/snmp.h>
 
 int main(int argc, char **argv)
 {
@@ -254,13 +253,15 @@ int main(int argc, char **argv)
         assert(bpf_program__func_info_cnt(p) == 1);
         checked(ebpfos_callback_writes(types, root, reno ? nullptr : "inet_conn.icsk_ca_priv",
                 name, bpf_program__insns(p), bpf_program__insn_cnt(p), writes, 12, &n));
-        if (!strcmp(name, "acknowledge")) {
+        if (!reno) {
             int mib = btf__find_by_name_kind(types, "linux_mib", BTF_KIND_STRUCT);
-            assert(mib > 0 && n && n + 4 <= 12);
-            for (unsigned i : {LINUX_MIB_TCPHYSTARTTRAINDETECT, LINUX_MIB_TCPHYSTARTTRAINCWND,
-                               LINUX_MIB_TCPHYSTARTDELAYDETECT, LINUX_MIB_TCPHYSTARTDELAYCWND})
-                checked(ebpfos_array_write_request(types, mib, "mibs", name, i * 8, 8, &writes[n++]));
-            if (!strcmp(argv[argc - 1], "missing")) --n;
+            __u32 counters;
+            assert(mib > 0);
+            checked(ebpfos_percpu_array_writes(types, mib, "mibs", name, bpf_program__insns(p),
+                    bpf_program__insn_cnt(p), writes + n, std::size(writes) - n, &counters));
+            assert(counters == (!strcmp(name, "acknowledge") ? 4 : 0));
+            n += counters;
+            if (counters && !strcmp(argv[argc - 1], "missing")) --n;
         }
         if (partial && !strcmp(name, reno ? "grow_window" : "threshold")) {
             assert(n == 2);
@@ -365,7 +366,8 @@ int main(int argc, char **argv)
     close(peer);
     close(sender);
     close(stats);
-    if (reno) {
+    {
+        const char *native = reno ? "reno" : "cubic";
         // Compare steady-state transfers without collecting execution counters.
         using namespace std::chrono;
         auto transfer = [&](const char *algorithm) {
@@ -387,8 +389,8 @@ int main(int argc, char **argv)
             return ns;
         };
         for (int trial = 0; trial < 16; ++trial) {
-            auto first = transfer(trial % 2 ? "field_test" : "reno");
-            auto second = transfer(trial % 2 ? "reno" : "field_test");
+            auto first = transfer(trial % 2 ? "field_test" : native);
+            auto second = transfer(trial % 2 ? native : "field_test");
             if (trial % 2) std::swap(first, second);
             fprintf(stderr, "pair %d native_ns %ld safe_ns %ld\n", trial, first, second);
         }
@@ -442,3 +444,4 @@ int main(int argc, char **argv)
             else:
                 assert rc == 0, log[-1500:]
                 assert 'growth=' in log and 'threshold=' in log
+                assert sum(line.startswith('pair ') for line in log.splitlines()) == 16
