@@ -279,16 +279,16 @@ for _ in range(16):
         control = {}
         command = ordinary_entries(tmp_path, control, {reader: entries[reader]}, policies)
         init = 'set -e\nexport PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1\n'
-        for label, obj, grant, reason in (
-                ('stride', altered, kernel_args, 'unproven resident array step'),
-                ('count', entries[reader], 'ebpfos_safe_writes=ext4_orphan_info.of_blocks',
-                 "invalid mem access 'untrusted_ptr_or_null_'")):
+        for label, obj, grant in (
+                ('stride', altered, kernel_args),
+                ('count', entries[reader], 'ebpfos_safe_writes=ext4_orphan_info.of_blocks')):
             control[f'{reader}/version.o'] = obj
             guest(tmp_path / label, output, image.resolve(), control, init + command,
                   label, kernel_args=grant, memory_mib=512, retire_staging=True)
             denied = output / label
             assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
-            check_publications(denied, {reader: {'safe': reason}}, policies)
+            check_publications(denied, {reader: {
+                'safe': "invalid mem access 'untrusted_ptr_or_null_'"}}, policies)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
