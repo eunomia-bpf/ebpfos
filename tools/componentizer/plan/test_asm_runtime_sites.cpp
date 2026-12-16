@@ -74,7 +74,19 @@ int main(int argc,char **argv) {
       ".pushsection runtime_ptr_alpha,\"a\"\n.long .Lreplacement_end-8-.\n.popsection\n";
   MachineFeatures active{{42,true}},inactive{{42,false}};
   extentControl("active_replacement",alternative,"patched",false,ObjectDecodePurpose::Execution,&active);
-  extentControl("inactive_replacement",alternative,"patched",true,ObjectDecodePurpose::Execution,&inactive);
+  extentControl("inactive_replacement",alternative,"patched",false,ObjectDecodePurpose::Execution,&inactive);
+  auto hint=[](std::string replacement) {
+    return ".text\n.type hint,@function\nhint:\nprefetcht0 (%r8)\nretq\n.size hint,.-hint\n"
+           ".pushsection .altinstr_replacement,\"ax\"\n1:\n"+replacement+"\n2:\n.popsection\n"
+           ".pushsection .altinstructions,\"a\"\n.long hint-.\n.long 1b-.\n"
+           ".long 200\n.byte 4,2b-1b\n.popsection\n";
+  };
+  extentControl("same_base",hint("prefetchw (%r8)"),"hint",true);
+  extentControl("patched_hint",hint("prefetchw (%r8)")+
+                ".pushsection runtime_ptr_alpha,\"a\"\n.long hint-.\n.popsection\n","hint",false);
+  extentControl("other_base",hint("prefetchw (%r9)"),"hint",false);
+  extentControl("cache_flush",hint("clflush (%r8)"),"hint",false);
+  extentControl("extra_effect",hint("prefetchw (%r8)\nstc"),"hint",false);
   extentControl("unreachable_site",".text\n.type patched,@function\npatched:\n"
       "jmp .Lexit\nmovabsq $19,%rax\n1:\n.Lexit:retq\n.size patched,.-patched\n"
       ".pushsection runtime_ptr_alpha,\"a\"\n.long 1b-8-.\n.popsection\n","patched",true);
