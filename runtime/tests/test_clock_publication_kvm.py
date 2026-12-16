@@ -230,7 +230,28 @@ wake_test before
             log, = (raw / f'{entry}-safe-logs').glob('*/*.gz')
             assert reason in gzip.decompress(log.read_bytes()).decode()
         assert json.loads(gzip.decompress((raw / 'remaining.json.gz').read_bytes())) == []
-        return
+        # Positive control for the reliable-TSC guest only. Fold the stable branch
+        # before requesting writes, without truncating any exchange loop.
+        stable = work / 'stable.bc'
+        source = subprocess.check_output(['llvm-dis-18', typed, '-o', '-'])
+        key = b'load volatile i32, ptr @__sched_clock_stable, align 4'
+        assert source.count(key) == 1
+        subprocess.run(['opt-18', '-passes=sccp,simplifycfg,verify', '-o', stable],
+                       input=source.replace(key, b'add i32 0, 1'), check=True)
+        typed = stable
+        describe(passes, work / 'stable-writes.bc')
+        bounded = work / 'stable.o'
+        subprocess.run([*emit, work / 'stable-writes.bc', '-o', bounded], check=True)
+        sections = ELF(bounded, machine=247).sections
+        assert not any(section.data for section in sections if section.name == '.bpf.native')
+        files[name + '/version.o'] = bounded
+        kernel_args = kernel_args.replace(',__percpu_layout.sched_clock_data.clock', '')
+        guest(tmp_path / 'stable', output, image.resolve(), files, launch, 'stable',
+              kernel_args=kernel_args, memory_mib=512, retire_staging=True)
+        raw = output / 'stable'
+        assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
+        log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
+        assert b'sched_clock: Marking stable' in log and b'sched_clock: Marking unstable' not in log
     check_publications(raw, cases, policies)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
