@@ -150,7 +150,7 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
     reno = algorithm == 'reno'
     names = (('tcp_reno_cong_avoid', 'tcp_reno_ssthresh') if reno else
              ('cubictcp_cwnd_event_tx_start', 'cubictcp_recalc_ssthresh',
-              'cubictcp_init', 'cubictcp_state', 'cubictcp_cong_avoid'))
+              'cubictcp_init', 'cubictcp_state', 'cubictcp_cong_avoid', 'cubictcp_acked'))
     names += ('tcp_reno_undo_cwnd', 'tcp_slow_start', 'tcp_cong_avoid_ai')
     library = libbpf()
     includes = _fixture_includes(library)
@@ -175,22 +175,30 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
     helpers = () if reno else ('__ebpfos_scalar_computation.cubictcp_cong_avoid',
                '__ebpfos_scalar_computation.cubictcp_cong_avoid.1')
     build('opt-18', '-load-pass-plugin=' + str(toolchain.path('loop-counts.so')),
-          '-passes=forceattrs,always-inline,function(ebpfos-subtraction-loops,early-cse<memssa>),globaldce,verify',
+          '-passes=forceattrs,always-inline,function(ebpfos-subtraction-loops,early-cse<memssa>,gvn),globaldce,verify',
           '-force-remove-attribute=noinline', *(f'-force-attribute={n}:alwaysinline' for n in names + helpers),
           'lowered.bc', '-o', 'inline.bc')
+    options = []
+    if not reno:
+        build(toolchain.path('census-unit'), '--bindings', 'inline.bc', 'acknowledge', 'bindings.tsv')
+        with (tmp_path/'bindings.tsv').open() as src, (tmp_path/'ids.csv').open('w') as dst:
+            subprocess.run([tree/'compiler/koperation-ids', tree/'inputs/native.vmlinux'],
+                           stdin=src, stdout=dst, check=True)
+        options.append('--koperation-bindings=ids.csv')
     build(toolchain.path('bpf-codegen'), '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
-          '-stack-size-section', 'inline.bc', '-o', 'callbacks.o')
+          '-stack-size-section', *options, 'inline.bc', '-o', 'callbacks.o')
     obj = tmp_path/'callbacks.o'
     elf = ELF(obj, machine=247)
     sections = {s.name: s.data for s in elf.sections}
     assert not sections.get('.bpf.native')
     insns = list(struct.iter_unpack('<BBhi', sections['struct_ops']))
-    calls = {8*i for i, (op, *_) in enumerate(insns) if op == 0x85}
+    calls = {8*i for i, (op, regs, *_) in enumerate(insns) if op == 0x85 and regs != 0x40}
+    assert sum((op, regs) == (0x85, 0x40) for op, regs, *_ in insns) == (0 if reno else 4)
     rel, = (i for i, section in enumerate(elf.sections) if section.name == '.relstruct_ops')
     assert len(calls) == 4
     assert calls == {off for off, info in elf.relocation_entries(rel)
                      if elf.symbol_name(elf.symbols[info >> 32]) == 'bpf_ebpfos_warn_once'}
-    assert sum(op == 0x95 for op, *_ in insns) == (3 if reno else 6)
+    assert sum(op == 0x95 for op, *_ in insns) == (3 if reno else 7)
 
     # Reuse the single-field self-store on a TCP field outside the writable set.
     if not reno:
@@ -210,8 +218,10 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
 #undef main
 #include <cassert>
 #include <chrono>
+#include <iterator>
 #include <utility>
 #include <linux/filter.h>
+#include <linux/snmp.h>
 
 int main(int argc, char **argv)
 {
@@ -235,7 +245,7 @@ int main(int argc, char **argv)
         checked(bpf_program__set_safety_policy(p, BPF_POLICY_SAFE));
     }
     checked(bpf_object__prepare(object));
-    bpf_ebpfos_field_access rows[40];
+    bpf_ebpfos_field_access rows[7 * 12];
     unsigned used = 0;
     bpf_object__for_each_program(p, object) {
         const char *name = bpf_program__name(p);
@@ -244,16 +254,24 @@ int main(int argc, char **argv)
         assert(bpf_program__func_info_cnt(p) == 1);
         checked(ebpfos_callback_writes(types, root, reno ? nullptr : "inet_conn.icsk_ca_priv",
                 name, bpf_program__insns(p), bpf_program__insn_cnt(p), writes, 12, &n));
+        if (!strcmp(name, "acknowledge")) {
+            int mib = btf__find_by_name_kind(types, "linux_mib", BTF_KIND_STRUCT);
+            assert(mib > 0 && n && n + 4 <= 12);
+            for (unsigned i : {LINUX_MIB_TCPHYSTARTTRAINDETECT, LINUX_MIB_TCPHYSTARTTRAINCWND,
+                               LINUX_MIB_TCPHYSTARTDELAYDETECT, LINUX_MIB_TCPHYSTARTDELAYCWND})
+                checked(ebpfos_array_write_request(types, mib, "mibs", name, i * 8, 8, &writes[n++]));
+            if (!strcmp(argv[argc - 1], "missing")) --n;
+        }
         if (partial && !strcmp(name, reno ? "grow_window" : "threshold")) {
             assert(n == 2);
             --n;
         }
         if (!n) continue;
         __u32 count;
-        assert(used + n <= 40);
+        assert(used + n <= std::size(rows));
         checked(ebpfos_bind_field_authority(bpf_object__btf(object), bpf_program__func_info(p),
                 bpf_program__func_info_cnt(p), sizeof(bpf_func_info), writes, n,
-                rows + used, 40 - used, &count));
+                rows + used, std::size(rows) - used, &count));
         assert(count == n);
         checked(bpf_program__set_ebpfos_field_accesses(p, rows + used, count));
         used += count;
@@ -329,6 +347,10 @@ int main(int argc, char **argv)
     fprintf(stderr, "growth=%llu cwnd=%u->%u\n", runs("grow_window"),
             info.tcpi_snd_cwnd, recovered.tcpi_snd_cwnd);
     assert(runs("grow_window") && recovered.tcpi_snd_cwnd > info.tcpi_snd_cwnd);
+    if (!reno) {
+        fprintf(stderr, "acked=%llu\n", runs("acknowledge"));
+        assert(runs("acknowledge"));
+    }
     close(peer);
     close(sender);
     close(stats);
@@ -371,7 +393,8 @@ int main(int argc, char **argv)
     window = 'tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt'
     grants = [('exact', window)] if reno else [
         ('default', ''), ('array', f'{prefix},tcp_sock.snd_nxt'),
-        ('exact', f'{prefix},tcp_sock.snd_ssthresh,{window}')]
+        ('socket', f'{prefix},tcp_sock.snd_ssthresh,{window}'),
+        ('exact', f'{prefix},tcp_sock.snd_ssthresh,{window},linux_mib.mibs')]
     for label, fields in grants:
         launch = 'set -e\n/bin/busybox ip link set lo up\n'
         if reno:
@@ -382,8 +405,10 @@ int main(int argc, char **argv)
             files['case-6.o'] = tmp_path/'case-6.o'
             launch += '/loader control >/output/control.csv\n'
         cases = (['partial'] if label == 'exact' else []) + ['reno' if reno else 'full']
+        if not reno and label == 'exact':
+            cases.append('missing')
         for case in cases:
-            args = ('reno' if reno else '') + (' partial' if case == 'partial' else '')
+            args = ('reno' if reno else '') + (f' {case}' if case in ('partial', 'missing') else '')
             launch += (f'rc=0; /loader {args} '
                        f'2>/output/{case}.log || rc=$?; echo $rc >/output/{case}.rc\n')
         guest(tmp_path/label, out, image.resolve(), files,
@@ -398,9 +423,11 @@ int main(int argc, char **argv)
         for case in cases:
             rc = int(gzip.decompress((out/label/f'{case}.rc.gz').read_bytes()))
             log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
-            if label != 'exact' or case == 'partial':
+            if label != 'exact' or case in ('partial', 'missing'):
                 assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
                 owner = 'grow_window' if reno else ('threshold' if case == 'partial' else 'initialize')
+                if label == 'socket' or case == 'missing':
+                    owner = 'acknowledge'
                 assert owner in log, log[-1500:]
             else:
                 assert rc == 0, log[-1500:]
