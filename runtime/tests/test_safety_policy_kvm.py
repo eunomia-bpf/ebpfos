@@ -157,7 +157,8 @@ LOOPS = {
 
 
 WRITER_TARGETS = {'mutable': 'wake_up_process', 'const': 'task_prio',
-                  'different': 'ext4_buffer_uptodate'}
+                  'different': 'ext4_buffer_uptodate',
+                  'scalar': 'sched_clock_cpu', 'absent': 'rdtsc'}
 
 
 def check_write_grants(tmp_path, image, output, files, includes, run):
@@ -238,7 +239,7 @@ def check_operator_loads(directory, names, *, granted):
         'b3_wrong_field': -13,
         'b3_allowlisted_write': 0 if granted else -13, 'b3_plain_write': -13,
         'atomic': 0 if granted else -13, 'mutable': 0 if granted else -13,
-        'const': -13, 'different': -13, 'oversized': -13,
+        'const': -13, 'different': -13, 'oversized': -13, 'scalar': -13, 'absent': -13,
         'other-owner': -13, 'walked': -13,
     }
     check_rows('safe')
@@ -247,7 +248,9 @@ def check_operator_loads(directory, names, *, granted):
     assert 'atomic_cmpxchg' in read('safe-atomic.verifier')
     assert 'safe policy: write through a read-only BTF pointer' in read('safe-const.verifier')
     for name, reason in [('different', 'does not match resident record base'),
-                         ('oversized', 'exceeds resident record extent')]:
+                         ('oversized', 'exceeds resident record extent'),
+                         ('scalar', 'requires a resident pointer parameter'),
+                         ('absent', 'requires a resident pointer parameter')]:
         log = read(f'safe-{name}.verifier')
         assert f'safe policy: arg#0 {reason}' in log and 'processed 0 insns' in log, log[-800:]
     denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
