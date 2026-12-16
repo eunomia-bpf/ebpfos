@@ -1,4 +1,5 @@
 """Read-only record arguments retain layout and never gain write authority."""
+import os
 from tools import toolchain
 import subprocess
 from runtime.link.image import compile_trusted
@@ -26,8 +27,6 @@ GLOBAL unsigned user_role(const struct object __attribute__((btf_type_tag("user"
 '''
 
 def _check_read_descriptions(ir, image, bound, expected):
-    import os
-
     plugin = toolchain.path('test-btf_type_pass-plugin')
     subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin),
                     '-passes=ebpfos-btf-native-object-descriptions,verify', ir, '-S', '-o', bound],
@@ -40,6 +39,36 @@ def _check_read_descriptions(ir, image, bound, expected):
     assert 'arg:untrusted' in emitted and 'arg:trusted' not in emitted
     subprocess.run(['llvm-diff-18', ir, bound], check=True)
     return emitted
+
+
+def test_record_write_requests(tmp_path):
+    source = tmp_path / 'requests.c'
+    source.write_text(r"""
+struct owner { unsigned value, part, other; unsigned *pointer; } storage;
+struct unrelated { unsigned value, part, other; unsigned *pointer; };
+void update(struct owner *p, unsigned *q) {
+    p->value = 3;
+    *(unsigned char *)&p->part = 4;
+    p->pointer = q;
+}
+void foreign(struct unrelated *p) { p->other = 5; }
+void variable(struct owner *p, unsigned i) { p[i].other = 6; }
+""")
+    ir, image, bound = (tmp_path / name for name in ('requests.bc', 'requests.o', 'bound.ll'))
+    common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', source]
+    subprocess.run([*common, '-emit-llvm', '-o', ir], check=True)
+    subprocess.run([*common, '-o', image], check=True)
+    plugin = toolchain.path('btf-types.so')
+    passes = 'ebpfos-btf-write-requests<storage>'
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin), f'-passes={passes},{passes},verify',
+                    ir, '-S', '-o', bound], env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
+    emitted = bound.read_text()
+    typed = [line for line in emitted.splitlines()
+             if line.startswith('define ') and '"ebpfos.typed.object"' in line]
+    assert len(typed) == 1 and '@update(' in typed[0]
+    assert emitted.count('component.write/') == 1
+    assert 'component.write/storage/value"' in emitted
+    subprocess.run(['llvm-diff-18', ir, bound], check=True)
 
 
 def test_record_field_after_choice(tmp_path):
