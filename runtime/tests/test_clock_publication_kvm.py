@@ -199,17 +199,23 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
 """
     exercise = {}
-    if group == 'idle':
-        name, = entries
-        jump, = (pc for pc, op, *args in instructions(native, 'update_rq_clock')
-                 if op == 'jmp' and args[-1] == f'<{name}>')
+    if group in ('idle', 'rq'):
+        name, = cases
+        caller, op = ('wake_up_new_task', 'call') if group == 'rq' else ('update_rq_clock', 'jmp')
+        code = instructions(native, caller)
+        site, = (i for i, (_, insn, *args) in enumerate(code)
+                 if insn == op and args[-1] == f'<{name}>')
         exercise = {name: 'wake_test published'}
         launch += f"""
 /bin/busybox mount -t tracefs tracefs /trace
-echo 'p:idle_call update_rq_clock+{jump}' > /trace/kprobe_events
-echo 'p:idle_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events
+echo 'p:{group}_call {caller}+{code[site][0]}' > /trace/kprobe_events
+echo 'p:{group}_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events
+"""
+        if group == 'rq':
+            launch += f"echo 'p:rq_done {caller}+{code[site + 1][0]}' >> /trace/kprobe_events\n"
+        launch += """
 echo 1 > /trace/events/kprobes/enable
-wake_test() {{
+wake_test() {
     /usr/bin/python3.12 -c '
 import os
 with open("/trace/set_event_pid", "w") as out:
@@ -222,14 +228,14 @@ for _ in range(16):
 '
     /bin/busybox cat /trace/trace > /output/$1.trace
     echo > /trace/set_event_pid
-}}
+}
 wake_test before
 """
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
     if group == 'rq':
         files[name + '/component.json'] = manifest
         files['resched_curr/component.json'].write_text(manifest.read_text().replace(name, 'resched_curr'))
-    if group == 'idle':
+    if exercise:
         launch += 'wake_test after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
           kernel_args=kernel_args, memory_mib=512, retire_staging=True)
@@ -287,7 +293,16 @@ wake_test before
         denied = output / 'bounded'
         assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
         check_publications(denied, {name: {'safe': 'cannot write into'}}, policies)
+    if exercise:
         for phase in ('before', 'published', 'after'):
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
-            calls = trace.count('idle_call:')
-            assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
+            if group == 'rq':
+                # Other scheduler paths also call this clock. Count only the wakeup itself.
+                calls = trace.split('rq_call:')[1:]
+                assert len(calls) == trace.count('rq_done:') == 16, trace
+                for call in calls:
+                    window, returned, _ = call.partition('rq_done:')
+                    assert returned and window.count('rq_native:') == (0 if phase == 'published' else 1), trace
+            else:
+                calls = trace.count('idle_call:')
+                assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
