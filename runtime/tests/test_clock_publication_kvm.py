@@ -263,6 +263,25 @@ for _ in range(16):
     if group == 'ext4':
         assert gzip.decompress((raw / 'binding.gz').read_bytes()).strip() == (
             b'inactive ext4_buffer_uptodate matched, ext4_has_journal_option refused')
+        # Keep the count and all type declarations, but hold the cursor
+        # still as the count drops. A positive count alone is insufficient.
+        reader = 'ext4_orphan_file_empty'
+        elf = ELF(entries[reader], machine=247)
+        section, = (s for s in elf.sections if s.name == 'component/' + reader)
+        step, = (i for i, (op, _, _, imm) in enumerate(struct.iter_unpack('<BBhi', section.data))
+                 if op == 0x07 and imm > 0)
+        section.data = bytearray(section.data)
+        struct.pack_into('<i', section.data, step * 8 + 4, 0)
+        altered = tmp_path / 'stationary.o'
+        elf.write(altered)
+        control = {}
+        command = ordinary_entries(tmp_path, control, {reader: altered}, policies)
+        init = 'set -e\nexport PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1\n'
+        guest(tmp_path / 'stride', output, image.resolve(), control, init + command,
+              'stride', memory_mib=512, retire_staging=True)
+        denied = output / 'stride'
+        assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
+        check_publications(denied, {reader: {'safe': 'unproven resident array step'}}, policies)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
