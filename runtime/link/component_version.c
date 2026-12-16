@@ -350,6 +350,42 @@ static size_t target_count(const struct rt_component_version *v)
   count+=v->members[i].binding_count?v->members[i].binding_count:1;
  return count;
 }
+/* Resolve named inline members only. Retain the root type for the kernel
+ * check, even when the requested integer belongs to an embedded record.
+ */
+static int resolve_write_path(const struct btf *btf,int root,const char *path,
+                              struct bpf_ebpfos_field_access *row)
+{
+ const struct btf_type *type=root>0?btf__type_by_id(btf,root):NULL;
+ uint64_t offset=0;
+ for(;;) {
+  size_t length=strcspn(path,".");
+  if(!length||!type||!btf_is_struct(type))return -EINVAL;
+  unsigned field=btf_vlen(type);
+  for(unsigned j=0;j<btf_vlen(type);++j) {
+   const char *name=btf__name_by_offset(btf,btf_members(type)[j].name_off);
+   if(!name||strlen(name)!=length||memcmp(path,name,length))continue;
+   if(field!=btf_vlen(type))return -EINVAL;
+   field=j;
+  }
+  if(field==btf_vlen(type))return -ENOENT;
+  unsigned bits=btf_member_bit_offset(type,field);
+  if(bits%8||btf_member_bitfield_size(type,field))return -EINVAL;
+  int id=btf__resolve_type(btf,btf_members(type)[field].type);
+  const struct btf_type *child=id>0?btf__type_by_id(btf,id):NULL;
+  if(!child||(!btf_is_struct(child)&&!btf_is_int(child))||
+     bits/8+(uint64_t)child->size>type->size)return -EINVAL;
+  offset+=bits/8;
+  type=child;
+  if(!path[length])break;
+  path+=length+1;
+ }
+ if(!btf_is_int(type)||!type->size||type->size>8||btf_int_offset(type)||
+    btf_int_bits(type)!=8*type->size||offset>UINT32_MAX)return -EINVAL;
+ row->btf_id=root;row->offset=offset;row->size=type->size;
+ return 0;
+}
+
 /* Compiler tags carry the original source writes. Resolve their actual
  * kernel object/field before verification and bind the final func_info owner.
  */
@@ -388,21 +424,12 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
    if(variable<0){error=variable;break;}
    const struct btf_type *var=btf__type_by_id(native,variable);
    int record_id=btf__resolve_type(native,var->type);
-   const struct btf_type *record=record_id>0?btf__type_by_id(native,record_id):NULL;
-   if(!record||!btf_is_struct(record)){error=-EINVAL;break;}
-   unsigned field=btf_vlen(record);
-   for(unsigned j=0;j<btf_vlen(record);++j)
-    if(!strcmp(split+1,btf__name_by_offset(native,btf_members(record)[j].name_off)))field=j;
-   if(field==btf_vlen(record)){error=-ENOENT;break;}
-   struct btf_member cell=btf_members(record)[field];
-   int leaf_id=btf__resolve_type(native,cell.type);
-   const struct btf_type *leaf=leaf_id>0?btf__type_by_id(native,leaf_id):NULL;
-   if(!leaf||!btf_is_int(leaf)||!leaf->size||leaf->size>8||btf_member_bitfield_size(record,field)||
-      btf_member_bit_offset(record,field)%8){error=-EINVAL;break;}
+   struct bpf_ebpfos_field_access row={.func_info_idx=owner};
+   error=resolve_write_path(native,record_id,split+1,&row);
+   if(error)break;
    struct bpf_ebpfos_field_access *grown=realloc(member->writes,(member->write_count+1)*sizeof(*grown));
    if(!grown){error=-ENOMEM;break;}member->writes=grown;
-   member->writes[member->write_count++]=(struct bpf_ebpfos_field_access){
-    .btf_id=record_id,.offset=btf_member_bit_offset(record,field)/8,.size=leaf->size,.func_info_idx=owner};
+   member->writes[member->write_count++]=row;
   }
   if(!error&&member->write_count)error=bpf_program__set_ebpfos_field_accesses(member->program,member->writes,member->write_count);
  }
