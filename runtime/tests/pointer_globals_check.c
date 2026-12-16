@@ -14,7 +14,9 @@ int main(int argc,char **argv)
   struct bpf_prog_info info={};unsigned bytes=sizeof(info),answer=0;int number=atoi(argv[i]+6);
   if(!rc) {
    struct bpf_program *p=bpf_object__next_program(obj,NULL);
-   bpf_program__set_flags(p,bpf_program__flags(p)|BPF_F_EBPFOS_COMPONENT);
+   /* Option A reads need the safe policy's fault handling. */
+   if(bpf_program__set_flags(p,bpf_program__flags(p)|BPF_F_EBPFOS_COMPONENT|BPF_F_SAFETY_POLICY))
+    return 2;
    rc=bpf_object__load(obj);
    if(!rc){fd=bpf_program__fd(p);if(bpf_prog_get_info_by_fd(fd,&info,&bytes))return 2;}
   }
@@ -22,7 +24,8 @@ int main(int argc,char **argv)
   if(!file)return 3;fputs(log,file);fclose(file);
   /* All unsafe controls are load-only, even if a verifier regression admits one. */
   if(fd>=0 && (number<8 || number==12 || number==14 || number==15 || number==19)) {
-   if(info.tier!=BPF_PROG_TIER_VERIFIED || !info.verified_insns)return 4;
+   if(info.safety_policy!=BPF_POLICY_SAFE || info.tier!=BPF_PROG_TIER_VERIFIED ||
+      !info.verified_insns)return 4;
    for(unsigned long input=0;input<4;input++) {
     struct bpf_test_run_opts run={.sz=sizeof(run),.ctx_in=&input,.ctx_size_in=sizeof(input)};
     if(bpf_prog_test_run_opts(fd,&run))return 5;answer=run.retval;

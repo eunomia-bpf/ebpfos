@@ -13,13 +13,9 @@ def test_pointer_globals(request,tmp_path, *, supplied=None):
     supplied = supplied or case_option(request, '--module', type=Path)
     if not supplied:pytest.skip('add the matched fixture --module to --guest-config for this test')
     module=Path(supplied)
-    btf=Path(case_option(request, '--btf', type=Path))
     output=request.config.getoption('--guest-results')/'pointer-globals'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
-    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
-    header=tmp_path/'header'
-    run_logged(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
-    (tmp_path/'native_types.h').write_text(run_logged([header, btf, 'try_module_get'], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True).stdout)
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     loader=tmp_path/'check';run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/pointer_globals_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'check':loader,'fixture.ko':module}
     for case in range(20):
