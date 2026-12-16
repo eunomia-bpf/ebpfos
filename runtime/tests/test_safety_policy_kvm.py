@@ -156,6 +156,7 @@ LOOPS = {
 }
 
 
+SCALAR_INPUTS = {'state-u8': 41, 'state-s8': 42, 'cpu-u8': 43}
 WRITER_TARGETS = {'mutable': 'wake_up_process', 'const': 'task_prio',
                   'different': 'ext4_buffer_uptodate',
                   'scalar': 'sched_clock_cpu', 'absent': 'rdtsc'}
@@ -178,7 +179,7 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
                 check_loop(name, policy, row, log, component=component)
 
     controls.update({name+'.o': path for name, path in writes.items()})
-    names = [*writes, 'other-owner', 'walked', 'atomic', 'oversized', *WRITER_TARGETS, *LOOPS]
+    names = [*writes, 'other-owner', 'walked', 'atomic', 'oversized', *WRITER_TARGETS, *SCALAR_INPUTS, *LOOPS]
     objects = ' '.join(f'/{name}.o' for name in names)
     launch = 'set -e\n'
     for policy, flag in [('safe', '--safe'), ('livepatch', '')]:
@@ -241,6 +242,7 @@ def check_operator_loads(directory, names, *, granted):
         'atomic': 0 if granted else -13, 'mutable': 0 if granted else -13,
         'const': -13, 'different': -13, 'oversized': -13, 'scalar': -13, 'absent': -13,
         'other-owner': -13, 'walked': -13,
+        'state-u8': 0, 'state-s8': -13, 'cpu-u8': -13,
     }
     check_rows('safe')
     check_rows('livepatch')
@@ -253,6 +255,9 @@ def check_operator_loads(directory, names, *, granted):
                          ('absent', 'requires a resident pointer parameter')]:
         log = read(f'safe-{name}.verifier')
         assert f'safe policy: arg#0 {reason}' in log and 'processed 0 insns' in log, log[-800:]
+    for name, index in [('state-s8', 1), ('cpu-u8', 0)]:
+        log = read(f'safe-{name}.verifier')
+        assert f'arg#{index} does not match resident scalar range' in log and 'processed 0 insns' in log, log[-800:]
     denied = ['b3_wrong_field', 'b3_plain_write', 'other-owner', 'walked']
     if not granted:
         denied.extend(['b3_allowlisted_write', 'atomic', 'mutable'])
@@ -272,9 +277,11 @@ def check_loop(name, policy, row, log, *, component):
 def build_write_controls(tmp_path, includes, run):
     files = {}
     cases = {'other-owner': 20, 'walked': 21, 'atomic': 38, 'oversized': 40,
-             **dict.fromkeys(WRITER_TARGETS, 39)}
+             **dict.fromkeys(WRITER_TARGETS, 39), **SCALAR_INPUTS}
     for name, case in cases.items():
         flags = ['-DENTRY_TARGET=' + WRITER_TARGETS[name]] if case == 39 else []
+        if case in (41, 42):
+            flags.append('-DSTATE_TYPE=' + ('__u8' if case == 41 else '__s8'))
         obj = tmp_path/f'{name}.o'
         run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', *includes, *flags, f'-DCASE={case}', '-c',
              ROOT/'runtime/tests/safety_policy_entry.c', '-o', obj])
@@ -301,6 +308,8 @@ def test_write_control_metadata(tmp_path):
 
     assert len({sections(name)['component/' + target]
                 for name, target in WRITER_TARGETS.items()}) == 1
+    tcp = 'component/tcp_set_ca_state'
+    assert sections('state-u8')[tcp] == sections('state-s8')[tcp]
     owner, walked = sections('other-owner'), sections('walked')
     assert walked['kprobe/finish_task_switch'] and b'real_parent\0' in walked['.BTF']
     assert b'component.write/init_task/pid\0' in walked['.BTF']
