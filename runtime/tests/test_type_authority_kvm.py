@@ -175,7 +175,7 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
     helpers = () if reno else ('__ebpfos_scalar_computation.cubictcp_cong_avoid',
                '__ebpfos_scalar_computation.cubictcp_cong_avoid.1')
     build('opt-18', '-load-pass-plugin=' + str(toolchain.path('loop-counts.so')),
-          '-passes=forceattrs,always-inline,function(ebpfos-subtraction-loops),globaldce,verify',
+          '-passes=forceattrs,always-inline,function(ebpfos-subtraction-loops,early-cse<memssa>),globaldce,verify',
           '-force-remove-attribute=noinline', *(f'-force-attribute={n}:alwaysinline' for n in names + helpers),
           'lowered.bc', '-o', 'inline.bc')
     build(toolchain.path('bpf-codegen'), '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
