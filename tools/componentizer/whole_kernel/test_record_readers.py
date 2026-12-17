@@ -116,7 +116,7 @@ def test_selected_cpu_reset_requests(tmp_path):
     # a reset or a computed, non-atomic scalar update.
     source = tmp_path / 'reset.c'
     source.write_text(r"""
-struct counters { unsigned long hits, misses, drops, waits, sum, avg, shared; };
+struct counters { unsigned long hits, misses, drops, waits, sum, avg, shared; struct counters *first, *last; };
 struct owner { unsigned long pad; struct counters stat; };
 struct __percpu_layout { unsigned long pad; struct counters stat; struct counters *active, *wrong; };
 #ifdef IMAGE
@@ -145,13 +145,24 @@ GLOBAL void reset_twice(struct counters *c) { c->drops = 0; }
 GLOBAL void reset_other(struct counters *c) { c->waits = 0; }
 static GLOBAL void child(struct counters *c) { c->sum += c->hits; }
 static GLOBAL void shifted(struct counters *c) { c->drops += c->hits; }
+static GLOBAL void advance(struct counters *c) { c->first = c->last; }
+static GLOBAL void replace(struct counters *c) {
+    struct counters **slot = c->first ? &c->first->last : &c->last;
+    *(struct counters *volatile *)slot = c;
+}
+static GLOBAL void misplaced(struct counters *c) { c->first = c; }
 static GLOBAL void forward(struct counters *c) {
     child(c);
     shifted((struct counters *)((char *)c + sizeof(long)));
 }
 GLOBAL void clear(unsigned cpu) {
     struct __percpu_layout *area = bpf_per_cpu_ptr(&__percpu_area, cpu);
-    if (area) { forward(&area->stat); reset(&area->stat); count(&area->stat); reset_twice(&area->stat); }
+    if (area) {
+        advance(&area->stat);
+        replace(&area->stat);
+        misplaced((struct counters *)((char *)&area->stat + sizeof(long)));
+        forward(&area->stat); reset(&area->stat); count(&area->stat); reset_twice(&area->stat);
+    }
 }
 GLOBAL void again(unsigned cpu) {
     struct __percpu_layout *area = bpf_per_cpu_ptr(&__percpu_area, cpu);
@@ -173,16 +184,16 @@ GLOBAL void foreign(unsigned cpu) {
     declaration = next(line for line in text.splitlines() if line.startswith('@__percpu_area = '))
     assert 'section ".ksyms"' in declaration
     rooted.write_text(text.replace(declaration, declaration + ', !ebpfos.percpu.area.root !9999') +
-                      '!9999 = !{i32 80}\n')
+                      '!9999 = !{i32 96}\n')
     plugin = toolchain.path('btf-types.so')
     passes = 'ebpfos-btf-write-requests<__percpu_area>'
     subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin), f'-passes={passes},{passes},verify',
                     rooted, '-S', '-o', bound], env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
     emitted = bound.read_text()
     # No atomic, nonzero immediate, multiple callers or foreign area.
-    assert emitted.count('component.write/') == 4
+    assert emitted.count('component.write/') == 6
     assert '"component.write/__percpu_area/active"' in emitted
-    for field in ('misses', 'sum', 'avg'):
+    for field in ('misses', 'sum', 'avg', 'first', 'last'):
         assert f'"component.write/__percpu_area/stat.{field}"' in emitted
     assert '"ebpfos.typed.object"' not in emitted
     assert emitted.count('arg:trusted') == rooted.read_text().count('arg:trusted')
