@@ -2678,8 +2678,21 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
         Argument *arg=nullptr;
         unsigned bytes=0;
         auto *store=dyn_cast<StoreInst>(&inst);
-        bool clear=store && isa<ConstantPointerNull>(store->getValueOperand());
-        if(store && !clear) {
+        bool slot=store && store->getValueOperand()->getType()->isPointerTy();
+        unsigned embedded=0;
+        if(slot && !cpu) {
+          // A direct link store describes one endpoint, never its neighbors.
+          if(store->isAtomic() || store->getPointerAddressSpace() ||
+             store->getValueOperand()->getType()->getPointerAddressSpace() ||
+             isa<Constant>(store->getValueOperand()) || function.hasLocalLinkage() ||
+             !function.getSection().starts_with("component/"))continue;
+          auto *owner=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+              store->getPointerOperand(),offset,module.getDataLayout()));
+          if(!owner || !ebpfos::forwardedParameterTag(function,owner->getArgNo(),"arg:trusted"))continue;
+          auto *ptr=image.type(image.strip(btf_params(proto)[owner->getArgNo()].type,false));
+          if(!ptr || !btf_is_ptr(ptr) || image.strip(ptr->type,false)!=id)continue;
+          bytes=module.getDataLayout().getPointerSize();
+        } else if(store && !slot) {
           if(store->getPointerAddressSpace() || !store->getValueOperand()->getType()->isIntegerTy())continue;
           arg=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
               store->getPointerOperand(),offset,module.getDataLayout()));
@@ -2713,12 +2726,27 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           if(bits%8)continue;
           bytes=bits/8;
         } else if(!cpu)continue;
-        else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&inst);clear || atomic) {
+        else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&inst);slot || atomic) {
           Value *address;
-          if(clear) {
+          if(slot) {
             if(!store->isSimple() || store->getPointerAddressSpace() ||
                store->getValueOperand()->getType()->getPointerAddressSpace() ||
                module.getDataLayout().getPointerSize()!=8)continue;
+            if(!isa<ConstantPointerNull>(store->getValueOperand())) {
+              // Only describe an embedded member of a typed entry argument.
+              int64_t base=0;
+              auto *owner=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+                  store->getValueOperand(),base,module.getDataLayout()));
+              if(!owner || base<=0 || function.hasLocalLinkage() ||
+                 !function.getSection().starts_with("component/") ||
+                 !ebpfos::forwardedParameterTag(function,owner->getArgNo(),"arg:trusted"))continue;
+              auto *ptr=image.type(image.strip(btf_params(proto)[owner->getArgNo()].type,false));
+              if(!ptr || !btf_is_ptr(ptr))continue;
+              auto member=types.field(image.strip(ptr->type,false),base,0);
+              if(!member)continue;
+              embedded=image.strip(*member,false);
+              if(!embedded || !btf_is_struct(image.type(embedded)))continue;
+            }
             address=store->getPointerOperand();
           } else {
             if(atomic->isWeak() || atomic->getPointerAddressSpace() ||
@@ -2733,7 +2761,7 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           if(!number || !number->getType()->isIntegerTy(64) ||
              !((number->equalsInt(BPF_FUNC_per_cpu_ptr) && call->arg_size()==2 &&
                 call->getArgOperand(1)->getType()->isIntegerTy(32)) ||
-               (!clear && number->equalsInt(BPF_FUNC_this_cpu_ptr) && call->arg_size()==1)) ||
+               (!slot && number->equalsInt(BPF_FUNC_this_cpu_ptr) && call->arg_size()==1)) ||
              call->getArgOperand(0)!=cpu)continue;
           bytes=8;
         } else if(auto *call=dyn_cast<CallInst>(&inst)) {
@@ -2763,13 +2791,21 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           auto &member=btf_members(type)[i];
           offset-=btf_member_bit_offset(type,i)/8;
           tag+=btf__name_by_offset(image.data,member.name_off);
+          auto *parent=type;
           type=image.type(image.strip(member.type,false));
-          if(type && !offset && (clear ? btf_is_ptr(type) && bytes==btf__pointer_size(image.data) :
+          if(slot && !cpu && type && btf_is_ptr(type) &&
+             (image.type(image.strip(type->type,false))!=parent ||
+              image.name(image.strip(type->type,false))!="list_head"))break;
+          if(type && !offset && (slot ? btf_is_ptr(type) && bytes==btf__pointer_size(image.data) &&
+             (!embedded || image.strip(type->type,false)==embedded) :
              btf_is_int(type) && type->size==bytes && !btf_int_offset(type) && btf_int_bits(type)==8*bytes)) {
             if(arg)writers.insert(arg);
             if(!llvm::is_contained(requests,tag))requests.push_back(tag);
           }
-          if(arg)break;
+          // Follow inline fields of a direct entry argument only for ordinary stores.
+          if(arg && (!store->isSimple() || function.hasLocalLinkage() ||
+                     !function.getSection().starts_with("component/") ||
+                     !ebpfos::forwardedParameterTag(function,arg->getArgNo(),"arg:trusted")))break;
           tag+=".";
         }
       }
