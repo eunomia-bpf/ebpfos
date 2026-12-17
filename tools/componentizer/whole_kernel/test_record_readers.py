@@ -106,7 +106,8 @@ def test_selected_cpu_reset_requests(tmp_path):
     source = tmp_path / 'reset.c'
     source.write_text(r"""
 struct counters { unsigned long hits, misses, drops, waits, sum, avg, shared; };
-struct __percpu_layout { unsigned long pad; struct counters stat; };
+struct owner { unsigned long pad; struct counters stat; };
+struct __percpu_layout { unsigned long pad; struct counters stat; struct counters *active, *wrong; };
 #ifdef IMAGE
 struct __percpu_layout __percpu_area __attribute__((section(".data..percpu")));
 #else
@@ -115,6 +116,14 @@ extern struct __percpu_layout __percpu_area __attribute__((section(".ksyms")));
 extern struct __percpu_layout other_area __attribute__((section(".ksyms")));
 static void *(*bpf_per_cpu_ptr)(const void *, unsigned) = (void *)153;
 #define GLOBAL __attribute__((noinline))
+__attribute__((section("component/choose"))) void choose(
+        struct owner *p __attribute__((btf_decl_tag("arg:trusted"))), unsigned cpu) {
+    struct __percpu_layout *area = bpf_per_cpu_ptr(&__percpu_area, cpu);
+    if (area) {
+        area->active = &p->stat;
+        area->wrong = (struct counters *)p;
+    }
+}
 GLOBAL void reset(struct counters *c) {
     c->misses = 0;
     c->sum += c->hits;
@@ -148,17 +157,19 @@ GLOBAL void foreign(unsigned cpu) {
     declaration = next(line for line in text.splitlines() if line.startswith('@__percpu_area = '))
     assert 'section ".ksyms"' in declaration
     rooted.write_text(text.replace(declaration, declaration + ', !ebpfos.percpu.area.root !9999') +
-                      '!9999 = !{i32 64}\n')
+                      '!9999 = !{i32 80}\n')
     plugin = toolchain.path('btf-types.so')
     passes = 'ebpfos-btf-write-requests<__percpu_area>'
     subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin), f'-passes={passes},{passes},verify',
                     rooted, '-S', '-o', bound], env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
     emitted = bound.read_text()
     # No atomic, nonzero immediate, multiple callers or foreign area.
-    assert emitted.count('component.write/') == 3
+    assert emitted.count('component.write/') == 4
+    assert '"component.write/__percpu_area/active"' in emitted
     for field in ('misses', 'sum', 'avg'):
         assert f'"component.write/__percpu_area/stat.{field}"' in emitted
-    assert '"ebpfos.typed.object"' not in emitted and 'arg:trusted' not in emitted
+    assert '"ebpfos.typed.object"' not in emitted
+    assert emitted.count('arg:trusted') == rooted.read_text().count('arg:trusted')
     subprocess.run(['llvm-diff-18', rooted, bound], check=True)
 
 
