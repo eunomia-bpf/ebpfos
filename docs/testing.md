@@ -81,15 +81,16 @@ requires exactly three per-CPU atomic requests: `__preempt_count` from
 `resched_curr` at the eight-byte `sched_clock_data.clock` write, and
 publish nothing.
 
-The live case links only `update_rq_clock` and `_update_idle_rq_clock_pelt`.
-With `rq.clock.read`, the scheduler reads the clock for the entry
-runqueue's CPU and retains both exchange loops. The same object must
-publish under `safe` with PID scope on reliable and forced unstable TSC
-boots. Withholding the grant must prevent publication. For each successful
-boot, all 16 calls from `wake_up_new_task` must return in each phase.
-Each call must pass the observed `rq.cpu` to `sched_clock_cpu` exactly once.
-The native body must run once per call before publication and after
-rollback, and never during publication.
+`test_fair_publication` keeps `set_next_task_fair` and `update_rq_clock`
+active together for PID 1 on stable and forced unstable TSC boots.
+The scheduler retains both clock retry loops. Before publication, while
+both entries are active and after rollback, each of 16 wakeups must read
+the selected runqueue's CPU exactly once. Each of 16 policy switches
+must dequeue one entity. With five competing tasks, each phase must
+include a remote wakeup. Both native bodies must run once per call
+outside publication and never during it. The guest checks both rollback
+IDs and repeats the denials for missing clock or dequeue permission and
+a writable membership flag.
 
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
 case prepares its own inputs unless supplied explicitly. The
