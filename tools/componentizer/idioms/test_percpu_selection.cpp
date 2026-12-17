@@ -75,26 +75,46 @@ int main(int argc,char **argv) {
   }
   // Only cttz + 1 advances past the selected CPU. Toggling the low
   // bit can revisit the same CPU and must not introduce an exit.
-  for (bool toggle : {false,true}) {
+  // Reloaded masks, higher bits and a visible cursor keep their scan.
+  for (unsigned mode=0;mode<5;++mode) {
+    bool toggle=mode==1;
     LLVMContext ctx;Module m("CPU mask",ctx);
     IRBuilder<> b(ctx);
-    auto *f=Function::Create(FunctionType::get(b.getVoidTy(),{b.getInt64Ty()},false),
+    auto *f=Function::Create(FunctionType::get(b.getInt64Ty(),{b.getInt64Ty()},false),
                              GlobalValue::ExternalLinkage,"visit",m);
     auto *entry=BasicBlock::Create(ctx,"entry",f),*head=BasicBlock::Create(ctx,"head",f);
     auto *step=BasicBlock::Create(ctx,"step",f),*exit=BasicBlock::Create(ctx,"exit",f);
     b.SetInsertPoint(entry);b.CreateBr(head);
     b.SetInsertPoint(head);
     auto *cpu=b.CreatePHI(b.getInt64Ty(),2);
+    auto *sum=b.CreatePHI(b.getInt64Ty(),2);
     cpu->addIncoming(b.getInt64(0),entry);
-    auto *bits=b.CreateAnd(b.CreateShl(b.getInt64(-1),cpu),f->getArg(0));
+    sum->addIncoming(b.getInt64(0),entry);
+    Value *word=f->getArg(0);
+    if (mode==2) {
+      auto *slot=new GlobalVariable(m,b.getInt64Ty(),false,GlobalValue::ExternalLinkage,nullptr,"mask");
+      word=b.CreateLoad(b.getInt64Ty(),slot,true);
+    }
+    auto *bits=b.CreateAnd(b.CreateShl(b.getInt64(-1),cpu),word);
+    if (mode!=3)bits=b.CreateAnd(bits,255);
     b.CreateCondBr(b.CreateIsNull(bits),exit,step);
     b.SetInsertPoint(step);
-    auto *bit=b.CreateBinaryIntrinsic(Intrinsic::cttz,bits,b.getFalse());
+    Value *bit=b.CreateBinaryIntrinsic(Intrinsic::cttz,bits,b.getFalse());
     auto *next=toggle ? b.CreateXor(bit,1) : b.CreateAdd(bit,b.getInt64(1));
+    auto *total=b.CreateAdd(sum,mode==4?cpu:bit);
+    sum->addIncoming(total,step);
     cpu->addIncoming(next,step);
     b.CreateCondBr(b.CreateICmpULT(next,b.getInt64(8)),head,exit);
-    b.SetInsertPoint(exit);b.CreateRetVoid();
+    b.SetInsertPoint(exit);
+    auto *result=b.CreatePHI(b.getInt64Ty(),2);
+    result->addIncoming(sum,head);result->addIncoming(total,step);
+    b.CreateRet(result);
     expect(ebpfos::boundBitmapScans(*f)==unsigned(!toggle));
+    expect((cpu->getIncomingBlock(1)!=step)==(mode==0));
+    if (mode==0) {
+      auto *carry=cast<PHINode>(sum->getIncomingValue(1));
+      expect(carry->getIncomingValueForBlock(head)==sum && carry->getIncomingValueForBlock(step)==total);
+    }
     expect(!verifyModule(m,&errs()));
   }
   // Separate predecessors extend the same signed index after code motion.
