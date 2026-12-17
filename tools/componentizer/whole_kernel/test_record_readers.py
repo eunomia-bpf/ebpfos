@@ -71,6 +71,35 @@ void variable(struct owner *p, unsigned i) { p[i].other = 6; }
     subprocess.run(['llvm-diff-18', ir, bound], check=True)
 
 
+def test_entry_record_writes(tmp_path):
+    source = tmp_path / 'entry.c'
+    source.write_text(r"""
+struct times { unsigned long start, partial, published, other; };
+struct task { unsigned long pad; struct times times; } current;
+__attribute__((section("component/select"))) void select(
+        struct task *p __attribute__((btf_decl_tag("arg:trusted"))), unsigned long now) {
+    p->times.start = now;
+    *(unsigned *)&p->times.partial = now;
+    *(volatile unsigned long *)&p->times.published = now;
+}
+__attribute__((section("component/helper"))) void helper(struct task *p, unsigned long now) {
+    p->times.other = now;
+}
+""")
+    ir, image, bound = (tmp_path / name for name in ('entry.bc', 'entry.o', 'bound.ll'))
+    flags = ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', source]
+    subprocess.run([*flags, '-emit-llvm', '-o', ir], check=True)
+    subprocess.run([*flags, '-o', image], check=True)
+    plugin = toolchain.path('btf-types.so')
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin),
+                    '-passes=ebpfos-btf-write-requests<current>,verify', ir, '-S', '-o', bound],
+                   env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
+    emitted = bound.read_text()
+    assert emitted.count('component.write/') == 1
+    assert '"component.write/current/times.start"' in emitted
+    subprocess.run(['llvm-diff-18', ir, bound], check=True)
+
+
 def test_selected_cpu_reset_requests(tmp_path):
     # A unique caller selects the area. Only the actual writer requests
     # a reset or a computed, non-atomic scalar update.

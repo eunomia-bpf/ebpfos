@@ -2769,7 +2769,10 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
             if(arg)writers.insert(arg);
             if(!llvm::is_contained(requests,tag))requests.push_back(tag);
           }
-          if(arg)break;
+          // Follow inline fields of a direct entry argument only for ordinary stores.
+          if(arg && (!store->isSimple() || function.hasLocalLinkage() ||
+                     !function.getSection().starts_with("component/") ||
+                     !ebpfos::forwardedParameterTag(function,arg->getArgNo(),"arg:trusted")))break;
           tag+=".";
         }
       }
