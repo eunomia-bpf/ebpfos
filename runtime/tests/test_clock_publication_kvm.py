@@ -29,6 +29,13 @@ def test_rq_clock_write_requests(request, tmp_path):
 
 
 @pytest.mark.guest
+def test_fair_clear_request(request, tmp_path):
+    # Callees still block publication. The request must reach the kernel.
+    check_readers(request, tmp_path, 'fair',
+                  {'set_next_task_fair': {'safe': 'verified -> unverified:'}}, ('safe',))
+
+
+@pytest.mark.guest
 def test_idle_clock_publication(request, tmp_path):
     check_readers(request, tmp_path, 'idle', {'_update_idle_rq_clock_pelt': {}}, ('safe',))
 
@@ -114,28 +121,33 @@ def check_readers(request, tmp_path, group, cases, policies):
         else:
             subprocess.run([census, '--type-btf', native, prepared / unit / 'load.bc', name, typed],
                            check=True)
-        if group in ('idle', 'rq'):
+        if group == 'fair':
+            owners.append('update_cfs_rq_load_avg')
+        if group in ('idle', 'rq', 'fair'):
             sites = work/'sites.tsv'
             with sites.open('w') as stream:
                 subprocess.run([sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
                                 native, *owners], stdout=stream, check=True)
             rows = sites.read_text().splitlines()
-            assert len(rows) == (4 if group == 'rq' else 3), rows
+            assert len(rows) == (3 if group == 'idle' else 4), rows
             resumed = work/'resumed.bc'
             subprocess.run([toolchain.path('native-component'), '--warning-sites', typed,
                             sites, resumed], check=True)
             typed = resumed
-            passes.append('ebpfos-btf-write-requests<runqueues>')
+            if group != 'fair':
+                passes.append('ebpfos-btf-write-requests<runqueues>')
             warnings = ','.join(f'{name}:{row.split()[0]}' for row in rows)
             if group == 'rq':
                 warnings += ',' + warnings.replace(name, 'resched_curr')
             fields = ('clock_pelt', 'clock_idle', 'clock_pelt_idle')
-            kernel_args = ('ebpfos_safe_warn_once=' + warnings + ' ebpfos_safe_writes=' +
-                           ','.join('rq.' + field for field in fields))
+            grants = ('__percpu_layout.runqueues.cfs.next' if group == 'fair' else
+                      ','.join('rq.' + field for field in fields))
+            kernel_args = 'ebpfos_safe_warn_once=' + warnings + ' ebpfos_safe_writes=' + grants
 
             if group == 'rq':
                 kernel_args += (',rq.clock_update_flags,rq.clock,rq.clock_task,'
                                 '__percpu_layout.__preempt_count,__percpu_layout.sched_clock_data.clock')
+            if group in ('rq', 'fair'):
                 passes.append('ebpfos-btf-write-requests<__percpu_area>')
 
         def describe(pipeline, dest):
@@ -156,12 +168,15 @@ def check_readers(request, tmp_path, group, cases, policies):
         sections = ELF(obj, machine=247).sections
         assert not any(s.data for s in sections if s.name == '.bpf.native')
         code, = (s.data for s in sections if s.name == 'component/' + name)
-        if group == 'rq':
+        if group in ('rq', 'fair'):
             types = btf_types(obj)
             prefix = 'component.write/__percpu_area/'
             tags = sorted((types[t['target']]['name'], t['name'][len(prefix):])
                           for t in types.values() if t['kind'] == 17 and t['name'].startswith(prefix)
                           and t['payload'] == b'\xff' * 4)
+        if group == 'fair':
+            assert tags == [(name, 'runqueues.cfs.next')]
+        if group == 'rq':
             assert tags == [('sched_clock', '__preempt_count'), ('sched_clock_cpu', '__preempt_count'),
                             ('sched_clock_cpu', 'sched_clock_data.clock')]
             # The same clock body under a different rq entry has no atomic authority.
@@ -232,6 +247,8 @@ for _ in range(16):
 wake_test before
 """
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
+    if group == 'fair':
+        files[name + '/component.json'].write_text(json.dumps(dict(id=name, members=owners, entry_points=[name])))
     if group == 'rq':
         files[name + '/component.json'] = manifest
         files['resched_curr/component.json'].write_text(manifest.read_text().replace(name, 'resched_curr'))

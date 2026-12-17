@@ -351,9 +351,9 @@ static size_t target_count(const struct rt_component_version *v)
  return count;
 }
 /* Resolve named inline members only. Retain the root type for the kernel
- * check, even when the requested integer belongs to an embedded record.
+ * check, even when the requested field belongs to an embedded record.
  */
-static int resolve_write_path(const struct btf *btf,int root,const char *path,
+static int resolve_write_path(const struct btf *btf,int root,const char *path,bool cpu,
                               struct bpf_ebpfos_field_access *row)
 {
  const struct btf_type *type=root>0?btf__type_by_id(btf,root):NULL;
@@ -373,6 +373,15 @@ static int resolve_write_path(const struct btf *btf,int root,const char *path,
   if(bits%8||btf_member_bitfield_size(type,field))return -EINVAL;
   int id=btf__resolve_type(btf,btf_members(type)[field].type);
   const struct btf_type *child=id>0?btf__type_by_id(btf,id):NULL;
+  /* Only the kernel can authorize a clear. A pointer is a leaf, never
+   * a path to a second object. Its BTF type field is not a byte size.
+   */
+  if(cpu&&child&&btf_is_ptr(child)&&!path[length]) {
+   size_t bytes=btf__pointer_size(btf);
+   if(bytes!=8||bits/8+bytes>type->size||offset+bits/8>UINT32_MAX)return -EINVAL;
+   row->btf_id=root;row->offset=offset+bits/8;row->size=bytes;
+   return 0;
+  }
   if(!child||(!btf_is_struct(child)&&!btf_is_int(child))||
      bits/8+(uint64_t)child->size>type->size)return -EINVAL;
   offset+=bits/8;
@@ -420,12 +429,13 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
    const char *split=strchr(text+16,'/');
    if(!split||split==text+16||!split[1]||strchr(split+1,'/')){error=-EINVAL;break;}
    char *object=strndup(text+16,split-text-16);if(!object){error=-ENOMEM;break;}
+   bool cpu=v->policy==BPF_POLICY_SAFE&&!module&&!strcmp(object,"__percpu_area");
    int variable=btf__find_by_name_kind(native,object,BTF_KIND_VAR);free(object);
    if(variable<0){error=variable;break;}
    const struct btf_type *var=btf__type_by_id(native,variable);
    int record_id=btf__resolve_type(native,var->type);
    struct bpf_ebpfos_field_access row={.func_info_idx=owner};
-   error=resolve_write_path(native,record_id,split+1,&row);
+   error=resolve_write_path(native,record_id,split+1,cpu,&row);
    if(error)break;
    struct bpf_ebpfos_field_access *grown=realloc(member->writes,(member->write_count+1)*sizeof(*grown));
    if(!grown){error=-ENOMEM;break;}member->writes=grown;

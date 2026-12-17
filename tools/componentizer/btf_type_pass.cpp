@@ -2644,7 +2644,7 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 
 
 // A named resident object selects a layout for component.write requests.
-// Match the argument or selected CPU and each complete integer write. No
+// Match whole integers and direct per-CPU pointer clears. No
 // pointer facts, permissions or executable instructions come from the tag.
 struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
   std::string object;
@@ -2677,7 +2677,9 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
         int64_t offset=0;
         Argument *arg=nullptr;
         unsigned bytes=0;
-        if(auto *store=dyn_cast<StoreInst>(&inst)) {
+        auto *store=dyn_cast<StoreInst>(&inst);
+        bool clear=store && isa<ConstantPointerNull>(store->getValueOperand());
+        if(store && !clear) {
           if(store->getPointerAddressSpace() || !store->getValueOperand()->getType()->isIntegerTy())continue;
           arg=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
               store->getPointerOperand(),offset,module.getDataLayout()));
@@ -2688,18 +2690,27 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           if(bits%8)continue;
           bytes=bits/8;
         } else if(!cpu)continue;
-        else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&inst)) {
-          if(atomic->isWeak() || atomic->getPointerAddressSpace() ||
-             !atomic->getCompareOperand()->getType()->isIntegerTy(64))continue;
+        else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&inst);clear || atomic) {
+          Value *address;
+          if(clear) {
+            if(!store->isSimple() || store->getPointerAddressSpace() ||
+               store->getValueOperand()->getType()->getPointerAddressSpace() ||
+               module.getDataLayout().getPointerSize()!=8)continue;
+            address=store->getPointerOperand();
+          } else {
+            if(atomic->isWeak() || atomic->getPointerAddressSpace() ||
+               !atomic->getCompareOperand()->getType()->isIntegerTy(64))continue;
+            address=atomic->getPointerOperand();
+          }
           auto *call=dyn_cast<CallInst>(GetPointerBaseWithConstantOffset(
-              atomic->getPointerOperand(),offset,module.getDataLayout()));
+              address,offset,module.getDataLayout()));
           auto *callee=call?dyn_cast<ConstantExpr>(call->getCalledOperand()):nullptr;
           auto *number=callee && callee->getOpcode()==Instruction::IntToPtr?
               dyn_cast<ConstantInt>(callee->getOperand(0)):nullptr;
           if(!number || !number->getType()->isIntegerTy(64) ||
              !((number->equalsInt(BPF_FUNC_per_cpu_ptr) && call->arg_size()==2 &&
                 call->getArgOperand(1)->getType()->isIntegerTy(32)) ||
-               (number->equalsInt(BPF_FUNC_this_cpu_ptr) && call->arg_size()==1)) ||
+               (!clear && number->equalsInt(BPF_FUNC_this_cpu_ptr) && call->arg_size()==1)) ||
              call->getArgOperand(0)!=cpu)continue;
           bytes=8;
         } else if(auto *call=dyn_cast<CallInst>(&inst)) {
@@ -2730,8 +2741,8 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           offset-=btf_member_bit_offset(type,i)/8;
           tag+=btf__name_by_offset(image.data,member.name_off);
           type=image.type(image.strip(member.type,false));
-          if(type && btf_is_int(type) && !offset && type->size==bytes &&
-             !btf_int_offset(type) && btf_int_bits(type)==8*bytes) {
+          if(type && !offset && (clear ? btf_is_ptr(type) && bytes==btf__pointer_size(image.data) :
+             btf_is_int(type) && type->size==bytes && !btf_int_offset(type) && btf_int_bits(type)==8*bytes)) {
             if(arg)writers.insert(arg);
             if(!llvm::is_contained(requests,tag))requests.push_back(tag);
           }
