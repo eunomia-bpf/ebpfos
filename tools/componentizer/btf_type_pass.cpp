@@ -2685,10 +2685,12 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           auto *pointer=image.type(image.strip(btf_params(proto)[arg->getArgNo()].type,false));
           if(!pointer || !btf_is_ptr(pointer))continue;
           if(image.strip(pointer->type,false)!=id) {
-            // Follow one direct call for a reset within a selected CPU record.
+            // Follow one direct call for a selected CPU record store.
             // The actual writer requests the field, without a trusted argument.
             auto *value=dyn_cast<ConstantInt>(store->getValueOperand());
-            if(!cpu || !store->isSimple() || !value || !value->isZero() || !function.hasOneUse())continue;
+            if(!cpu || store->isAtomic() || !function.hasOneUse())continue;
+            if(isa<Constant>(store->getValueOperand()) &&
+               (!value || !value->isZero() || store->isVolatile()))continue;
             auto *caller=dyn_cast<CallInst>(*function.user_begin());
             if(!caller || caller->getCalledFunction()!=&function || caller->getFunction()==&function ||
                arg->getArgNo()>=caller->arg_size())continue;

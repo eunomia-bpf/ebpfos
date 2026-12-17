@@ -72,12 +72,11 @@ void variable(struct owner *p, unsigned i) { p[i].other = 6; }
 
 
 def test_selected_cpu_reset_requests(tmp_path):
-    # A direct callee clears one field of the record selected by
-    # bpf_per_cpu_ptr(area, cpu). Only a zero store whose single caller
-    # selects the per-CPU area itself becomes a request on the writer.
+    # A unique caller selects the area. Only the actual writer requests
+    # a reset or a computed, non-atomic scalar update.
     source = tmp_path / 'reset.c'
     source.write_text(r"""
-struct counters { unsigned long hits, misses, drops, waits; };
+struct counters { unsigned long hits, misses, drops, waits, sum, avg, shared; };
 struct __percpu_layout { unsigned long pad; struct counters stat; };
 #ifdef IMAGE
 struct __percpu_layout __percpu_area __attribute__((section(".data..percpu")));
@@ -87,7 +86,12 @@ extern struct __percpu_layout __percpu_area __attribute__((section(".ksyms")));
 extern struct __percpu_layout other_area __attribute__((section(".ksyms")));
 static void *(*bpf_per_cpu_ptr)(const void *, unsigned) = (void *)153;
 #define GLOBAL __attribute__((noinline))
-GLOBAL void reset(struct counters *c) { c->misses = 0; }
+GLOBAL void reset(struct counters *c) {
+    c->misses = 0;
+    c->sum += c->hits;
+    *(volatile unsigned long *)&c->avg = c->sum >> 1;
+    __atomic_store_n(&c->shared, c->sum, __ATOMIC_RELAXED);
+}
 GLOBAL void count(struct counters *c) { c->hits = 1; }
 GLOBAL void reset_twice(struct counters *c) { c->drops = 0; }
 GLOBAL void reset_other(struct counters *c) { c->waits = 0; }
@@ -115,15 +119,16 @@ GLOBAL void foreign(unsigned cpu) {
     declaration = next(line for line in text.splitlines() if line.startswith('@__percpu_area = '))
     assert 'section ".ksyms"' in declaration
     rooted.write_text(text.replace(declaration, declaration + ', !ebpfos.percpu.area.root !9999') +
-                      '!9999 = !{i32 40}\n')
+                      '!9999 = !{i32 64}\n')
     plugin = toolchain.path('btf-types.so')
     passes = 'ebpfos-btf-write-requests<__percpu_area>'
     subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin), f'-passes={passes},{passes},verify',
                     rooted, '-S', '-o', bound], env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
     emitted = bound.read_text()
-    # Rejected: a nonzero value, a callee with two callers, another object.
-    assert emitted.count('component.write/') == 1
-    assert '"component.write/__percpu_area/stat.misses"' in emitted
+    # No atomic, nonzero immediate, multiple callers or foreign area.
+    assert emitted.count('component.write/') == 3
+    for field in ('misses', 'sum', 'avg'):
+        assert f'"component.write/__percpu_area/stat.{field}"' in emitted
     assert '"ebpfos.typed.object"' not in emitted and 'arg:trusted' not in emitted
     subprocess.run(['llvm-diff-18', rooted, bound], check=True)
 
