@@ -175,7 +175,7 @@ def check_readers(request, tmp_path, group, cases, policies):
                           for t in types.values() if t['kind'] == 17 and t['name'].startswith(prefix)
                           and t['payload'] == b'\xff' * 4)
         if group == 'fair':
-            expected = [(name, 'runqueues.cfs.next')]
+            expected = [(name, 'runqueues.cfs.curr'), (name, 'runqueues.cfs.next')]
             for group_name, fields in [('removed', ('nr', 'load_avg', 'util_avg', 'runnable_avg')),
                                        ('avg', ('load_avg', 'load_sum', 'util_avg', 'util_sum',
                                                 'runnable_avg', 'runnable_sum'))]:
