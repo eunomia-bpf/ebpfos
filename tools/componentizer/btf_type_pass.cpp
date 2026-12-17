@@ -2687,25 +2687,60 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           auto *pointer=image.type(image.strip(btf_params(proto)[arg->getArgNo()].type,false));
           if(!pointer || !btf_is_ptr(pointer))continue;
           if(image.strip(pointer->type,false)!=id) {
-            // Follow one direct call for a selected CPU record store.
-            // The actual writer requests the field, without a trusted argument.
-            auto *value=dyn_cast<ConstantInt>(store->getValueOperand());
-            if(!cpu || store->isAtomic() || !function.hasOneUse())continue;
-            if(isa<Constant>(store->getValueOperand()) &&
-               (!value || !value->isZero() || store->isVolatile()))continue;
+            // Attribute the request to the actual writer. Recover only
+            // a single direct call with an unambiguous enclosing record.
+            if(store->isAtomic() || !function.hasOneUse())continue;
             auto *caller=dyn_cast<CallInst>(*function.user_begin());
             if(!caller || caller->getCalledFunction()!=&function || caller->getFunction()==&function ||
                arg->getArgNo()>=caller->arg_size())continue;
             int64_t base=0;
-            auto *selection=dyn_cast<CallInst>(GetPointerBaseWithConstantOffset(
-                caller->getArgOperand(arg->getArgNo()),base,module.getDataLayout()));
-            auto *callee=selection?dyn_cast<ConstantExpr>(selection->getCalledOperand()):nullptr;
-            auto *number=callee && callee->getOpcode()==Instruction::IntToPtr?
-                dyn_cast<ConstantInt>(callee->getOperand(0)):nullptr;
-            if(!number || !number->getType()->isIntegerTy(64) || !number->equalsInt(BPF_FUNC_per_cpu_ptr) ||
-               selection->arg_size()!=2 || selection->getArgOperand(0)!=cpu ||
-               !selection->getArgOperand(1)->getType()->isIntegerTy(32) ||
-               base<0 || base>record->size || offset<0 || offset>record->size-base)continue;
+            auto *origin=GetPointerBaseWithConstantOffset(
+                caller->getArgOperand(arg->getArgNo()),base,module.getDataLayout());
+            if(base<0 || base>record->size || offset<0 || offset>record->size-base)continue;
+            if(cpu) {
+              auto *value=dyn_cast<ConstantInt>(store->getValueOperand());
+              if(isa<Constant>(store->getValueOperand()) &&
+                 (!value || !value->isZero() || store->isVolatile()))continue;
+              // A private callee can forward its selected record unchanged.
+              // Neither the forwarding frame nor its prototype grants access.
+              if(auto *forward=dyn_cast<Argument>(origin)) {
+                auto *parent=forward->getParent();
+                if(base || !function.hasLocalLinkage() || !parent->hasLocalLinkage() ||
+                   !parent->hasOneUse() || forward->getType()->getPointerAddressSpace())continue;
+                auto *outer=dyn_cast<CallInst>(*parent->user_begin());
+                auto *sig=prototype(types,*parent);
+                if(!outer || outer->getCalledFunction()!=parent || outer->getFunction()->hasLocalLinkage() ||
+                   forward->getArgNo()>=outer->arg_size() || !sig || btf_vlen(sig)!=parent->arg_size() ||
+                   image.strip(btf_params(sig)[forward->getArgNo()].type,false)!=
+                   image.strip(btf_params(proto)[arg->getArgNo()].type,false))continue;
+                origin=GetPointerBaseWithConstantOffset(
+                    outer->getArgOperand(forward->getArgNo()),base,module.getDataLayout());
+                auto member=base>=0 && base<=record->size?types.field(id,base,0):std::nullopt;
+                if(!member || image.strip(*member,false)!=image.strip(pointer->type,false) ||
+                   offset>record->size-base)continue;
+              }
+              auto *selection=dyn_cast<CallInst>(origin);
+              auto *callee=selection?dyn_cast<ConstantExpr>(selection->getCalledOperand()):nullptr;
+              auto *number=callee && callee->getOpcode()==Instruction::IntToPtr?
+                  dyn_cast<ConstantInt>(callee->getOperand(0)):nullptr;
+              if(!number || !number->getType()->isIntegerTy(64) || !number->equalsInt(BPF_FUNC_per_cpu_ptr) ||
+                 selection->arg_size()!=2 || selection->getArgOperand(0)!=cpu ||
+                 !selection->getArgOperand(1)->getType()->isIntegerTy(32))continue;
+            } else {
+              auto *source=dyn_cast<Argument>(origin);
+              if(!source || source->getType()->getPointerAddressSpace() ||
+                 !function.hasLocalLinkage() || caller->getFunction()->hasLocalLinkage())continue;
+              auto *outer=prototype(types,*caller->getFunction());
+              if(!outer || btf_vlen(outer)!=caller->getFunction()->arg_size())continue;
+              auto *owner=image.type(image.strip(btf_params(outer)[source->getArgNo()].type,false));
+              auto member=types.field(id,base,0);
+              unsigned child=image.strip(pointer->type,false);
+              auto *inner=image.type(child);
+              unsigned width=store->getValueOperand()->getType()->getIntegerBitWidth();
+              if(!owner || !btf_is_ptr(owner) || image.strip(owner->type,false)!=id ||
+                 !member || image.strip(*member,false)!=child || !inner || !btf_is_struct(inner) ||
+                 offset>=inner->size || width>8ULL*(inner->size-offset))continue;
+            }
             offset+=base;
             arg=nullptr;
           }

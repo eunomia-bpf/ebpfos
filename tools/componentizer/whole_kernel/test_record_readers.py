@@ -44,7 +44,12 @@ def _check_read_descriptions(ir, image, bound, expected):
 def test_record_write_requests(tmp_path):
     source = tmp_path / 'requests.c'
     source.write_text(r"""
-struct owner { unsigned value, part, other; unsigned *pointer; } storage;
+struct inner { unsigned count; };
+struct owner { unsigned value, part, other; unsigned *pointer; struct inner item; unsigned end; } storage;
+static __attribute__((noinline)) void add(struct inner *p) { p->count++; }
+void nested(struct owner *p) { add(&p->item); }
+static __attribute__((noinline)) void wrong(struct inner *p) { p->count++; }
+void mismatch(struct owner *p) { wrong((struct inner *)&p->end); }
 struct unrelated { unsigned value, part, other; unsigned *pointer; };
 void update(struct owner *p, unsigned *q) {
     p->value = 3;
@@ -66,7 +71,8 @@ void variable(struct owner *p, unsigned i) { p[i].other = 6; }
     typed = [line for line in emitted.splitlines()
              if line.startswith('define ') and '"ebpfos.typed.object"' in line]
     assert len(typed) == 1 and '@update(' in typed[0]
-    assert emitted.count('component.write/') == 1
+    assert emitted.count('component.write/') == 2
+    assert 'component.write/storage/item.count"' in emitted
     assert 'component.write/storage/value"' in emitted
     subprocess.run(['llvm-diff-18', ir, bound], check=True)
 
@@ -88,16 +94,21 @@ static void *(*bpf_per_cpu_ptr)(const void *, unsigned) = (void *)153;
 #define GLOBAL __attribute__((noinline))
 GLOBAL void reset(struct counters *c) {
     c->misses = 0;
-    c->sum += c->hits;
     *(volatile unsigned long *)&c->avg = c->sum >> 1;
     __atomic_store_n(&c->shared, c->sum, __ATOMIC_RELAXED);
 }
 GLOBAL void count(struct counters *c) { c->hits = 1; }
 GLOBAL void reset_twice(struct counters *c) { c->drops = 0; }
 GLOBAL void reset_other(struct counters *c) { c->waits = 0; }
+static GLOBAL void child(struct counters *c) { c->sum += c->hits; }
+static GLOBAL void shifted(struct counters *c) { c->drops += c->hits; }
+static GLOBAL void forward(struct counters *c) {
+    child(c);
+    shifted((struct counters *)((char *)c + sizeof(long)));
+}
 GLOBAL void clear(unsigned cpu) {
     struct __percpu_layout *area = bpf_per_cpu_ptr(&__percpu_area, cpu);
-    if (area) { reset(&area->stat); count(&area->stat); reset_twice(&area->stat); }
+    if (area) { forward(&area->stat); reset(&area->stat); count(&area->stat); reset_twice(&area->stat); }
 }
 GLOBAL void again(unsigned cpu) {
     struct __percpu_layout *area = bpf_per_cpu_ptr(&__percpu_area, cpu);
