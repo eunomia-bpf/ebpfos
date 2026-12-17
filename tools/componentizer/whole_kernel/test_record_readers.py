@@ -71,6 +71,63 @@ void variable(struct owner *p, unsigned i) { p[i].other = 6; }
     subprocess.run(['llvm-diff-18', ir, bound], check=True)
 
 
+def test_selected_cpu_reset_requests(tmp_path):
+    # A direct callee clears one field of the record selected by
+    # bpf_per_cpu_ptr(area, cpu). Only a zero store whose single caller
+    # selects the per-CPU area itself becomes a request on the writer.
+    source = tmp_path / 'reset.c'
+    source.write_text(r"""
+struct counters { unsigned long hits, misses, drops, waits; };
+struct __percpu_layout { unsigned long pad; struct counters stat; };
+#ifdef IMAGE
+struct __percpu_layout __percpu_area __attribute__((section(".data..percpu")));
+#else
+extern struct __percpu_layout __percpu_area __attribute__((section(".ksyms")));
+#endif
+extern struct __percpu_layout other_area __attribute__((section(".ksyms")));
+static void *(*bpf_per_cpu_ptr)(const void *, unsigned) = (void *)153;
+#define GLOBAL __attribute__((noinline))
+GLOBAL void reset(struct counters *c) { c->misses = 0; }
+GLOBAL void count(struct counters *c) { c->hits = 1; }
+GLOBAL void reset_twice(struct counters *c) { c->drops = 0; }
+GLOBAL void reset_other(struct counters *c) { c->waits = 0; }
+GLOBAL void clear(unsigned cpu) {
+    struct __percpu_layout *area = bpf_per_cpu_ptr(&__percpu_area, cpu);
+    if (area) { reset(&area->stat); count(&area->stat); reset_twice(&area->stat); }
+}
+GLOBAL void again(unsigned cpu) {
+    struct __percpu_layout *area = bpf_per_cpu_ptr(&__percpu_area, cpu);
+    if (area) reset_twice(&area->stat);
+}
+GLOBAL void foreign(unsigned cpu) {
+    struct __percpu_layout *area = bpf_per_cpu_ptr(&other_area, cpu);
+    if (area) reset_other(&area->stat);
+}
+""")
+    ir, rooted, native, image, bound = (tmp_path / name for name in
+                                        ('reset.ll', 'rooted.ll', 'native.o', 'native.btf', 'bound.ll'))
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-S', '-emit-llvm', source, '-o', ir], check=True)
+    # pahole sizes the per-CPU DATASEC as the kernel image does.
+    subprocess.run(['clang-18', '-O1', '-g', '-c', '-DIMAGE', source, '-o', native], check=True)
+    subprocess.run(['pahole', '--btf_encode_detached=' + str(image), native], check=True)
+    # Mark the declaration as the area root, as image linking does.
+    text = ir.read_text()
+    declaration = next(line for line in text.splitlines() if line.startswith('@__percpu_area = '))
+    assert 'section ".ksyms"' in declaration
+    rooted.write_text(text.replace(declaration, declaration + ', !ebpfos.percpu.area.root !9999') +
+                      '!9999 = !{i32 40}\n')
+    plugin = toolchain.path('btf-types.so')
+    passes = 'ebpfos-btf-write-requests<__percpu_area>'
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin), f'-passes={passes},{passes},verify',
+                    rooted, '-S', '-o', bound], env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
+    emitted = bound.read_text()
+    # Rejected: a nonzero value, a callee with two callers, another object.
+    assert emitted.count('component.write/') == 1
+    assert '"component.write/__percpu_area/stat.misses"' in emitted
+    assert '"ebpfos.typed.object"' not in emitted and 'arg:trusted' not in emitted
+    subprocess.run(['llvm-diff-18', rooted, bound], check=True)
+
+
 def test_record_field_after_choice(tmp_path):
     source = tmp_path / 'choice.c'
     source.write_text(r'''
