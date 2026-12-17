@@ -3,6 +3,8 @@ import argparse
 from pathlib import Path
 import subprocess
 
+from tools.aot.elf import btf_types
+
 SOURCES = {
     'root': 'extern long a(long);\n'
             '__attribute__((section("component/root"))) long root(long x){return a(x);}\n',
@@ -47,6 +49,10 @@ def main():
     assert any(line.startswith('define internal i64 @a(') and 'section ".text"' in line
                for line in linked.splitlines()), linked
     assert 'section "component/root"' in linked, linked
+    obj = work/'order.o'
+    subprocess.run(['llc-18', '-filetype=obj', work/'order-linked.bc', '-o', obj], check=True)
+    linkage = {t['name']: t['count'] for t in btf_types(obj).values() if t['kind'] == 12}
+    assert linkage == {'root': 1, 'a': 0, 'b': 0}, linkage
     print('component_section: a moved to .text')
     assert 'cyclic source provider dependencies' in link('cycle', 'root', 'a', 'cycle', accepted=False)
     print('provider_cycle: rejected')

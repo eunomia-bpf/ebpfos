@@ -2,6 +2,7 @@
 // Describe compiled imports with their provider's physical BPF prototype,
 // after checking the original source ABI. An erased implementation result may
 // be bound only when every direct caller discards the original C result.
+#include "../debug_linkage.h"
 #include "import_abi.h"
 #include "constant_imports.h"
 #include "opaque_source_identity.h"
@@ -321,11 +322,12 @@ int main(int argc,char **argv)
      function.setVisibility(GlobalValue::DefaultVisibility);
      function.setDLLStorageClass(GlobalValue::DefaultStorageClass);
      function.setComdat(nullptr);
-     // A private BPF callee is part of this program, even if several
-     // callers keep its body out of line. Only roots own entry sections.
-     if(Triple(caller->getTargetTriple()).isBPF() &&
-        function.getSection().starts_with("component/"))
-      function.setSection(".text");
+     // BTF takes its linkage from the debug scope. Check each private
+     // body with its callers' arguments and keep only roots in entry sections.
+     if(Triple(caller->getTargetTriple()).isBPF()) {
+      ebpfos::normalizeDebugLinkage(function);
+      if(function.getSection().starts_with("component/"))function.setSection(".text");
+     }
     }
   // A newly joined source provider can expose an aggregate register result
   // after the caller's earlier preparation. Legalize these bound calls with
