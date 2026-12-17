@@ -185,7 +185,9 @@ def check_write_grants(tmp_path, image, output, files, includes, run):
              *WRITER_TARGETS, *SCALAR_INPUTS, *LOOPS]
     capture = '/bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf\n'
     for label, field in [('other-field', 'tgid'), ('operator', 'pid')]:
-        grant = f'ebpfos_safe_writes=task_struct.{field}'
+        # Keep the decisive grant past the old 1024-byte limit without granting other fields.
+        prefix = 'task_struct.tgid,' * 61
+        grant = f'ebpfos_safe_writes={prefix}task_struct.{field}'
         profiles = load_profiles(tmp_path, image, output, controls, [('', '', names)], label,
                                  trusted_control=False, kernel_args=grant,
                                  setup=capture if field == 'pid' else '')
