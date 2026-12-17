@@ -349,6 +349,19 @@ exercise before
         # Keep the first publication active until the clock has rolled back.
         files['update_rq_clock/version.o'] = entries.pop('update_rq_clock')
         exercise = {'set_next_task_fair': """
+    # Keep the first view refilling translations on the same CPU as the probes.
+    /usr/bin/python3.12 - <<'PY' &
+import os, time
+os.sched_setaffinity(0, [min(os.sched_getaffinity(0))])
+while not os.path.exists('/output/stop'):
+    for policy in (os.SCHED_BATCH, os.SCHED_OTHER) * 16:
+        os.sched_setscheduler(0, policy, os.sched_param(0))
+    if not os.path.exists('/output/ready'):
+        open('/output/ready', 'w').close()
+    time.sleep(0.0001)
+PY
+    worker=$!
+    while [ ! -f /output/ready ]; do kill -0 "$worker"; /bin/busybox sleep 0.01; done
     out=/output/update_rq_clock-safe
     rc=0
     ebpfos publish /update_rq_clock --policy safe --library /libcomponent.so --scope pid --pid $$ > $out.out 2> $out.err || rc=$?
@@ -357,7 +370,10 @@ exercise before
         ebpfos list > /output/current.json
         exercise published
         ebpfos rollback > $out.rollback
+        exercise fair_only
     fi
+    /bin/busybox touch /output/stop
+    wait "$worker"
     /bin/busybox mv /update_rq_clock/verifier $out-logs
 """}
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
@@ -432,9 +448,12 @@ def check_execution(raw, group):
         for name in ('set_next_task_fair', 'update_rq_clock'):
             pub = json.loads(gzip.decompress((raw / f'{name}-safe.out.gz').read_bytes()))
             assert (name, pub['id']) in [(p['component'], p['id']) for p in active]
-    for phase in ('before', 'published', 'after'):
-        expected = 0 if phase == 'published' else 1
+    phases = ['before', 'published', 'after']
+    if group == 'fair':
+        phases.insert(2, 'fair_only')
+    for phase in phases:
         if group == 'idle':
+            expected = int(phase != 'published')
             trace = gzip.decompress((raw / f'{phase}.trace.gz').read_bytes()).decode()
             calls = trace.count('idle_call:')
             assert calls and trace.count('idle_native:') == expected * calls, trace
@@ -445,6 +464,7 @@ def check_execution(raw, group):
                 cpus = re.findall(r'\[(\d+)\].*rq_call:.*owner=(\d+)', trace)
                 assert len(cpus) == 16 and any(int(cpu) != int(owner) for cpu, owner in cpus), trace
             for tag in ('rq', 'fair'):
+                expected = int(phase in ('before', 'after') or (phase == 'fair_only' and tag == 'rq'))
                 calls = trace.split(tag + '_call:')[1:]
                 assert len(calls) == trace.count(tag + '_done:') == 16, trace
                 for call in calls:
