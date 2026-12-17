@@ -264,13 +264,17 @@ def test_resident_call_contracts(request, tmp_path):
         src.write_text(f"""
 #define TAG(t) __attribute__((btf_decl_tag(t)))
 #define TRUST TAG("arg:trusted")
-struct task_struct {{ int pid; }} __attribute__((preserve_access_index));
+#define CORE __attribute__((preserve_access_index))
+struct thread_info {{ unsigned cpu; }} CORE;
+struct sched_entity {{ unsigned on_rq; }} CORE;
+struct task_struct {{ int pid; struct thread_info thread_info; struct sched_entity se; }} CORE;
+struct tracepoint {{ void *name; struct {{ int enabled; }} key; }} CORE;
 struct pair {{ unsigned id; struct task_struct *task; }};
 struct wrong {{ struct task_struct *task; unsigned id; }};
 struct window {{ volatile unsigned long v[6]; }};
 {helper}
 __attribute__((section("component/{target}"), used))
-int entry({args}) {{ return {expr}; }}
+int {target}({args}) {{ return {expr}; }}
 char _license[] __attribute__((section("license"), used)) = "GPL";
 """)
         bc, obj = src.with_suffix('.bc'), src.with_suffix('.o')
@@ -291,6 +295,82 @@ char _license[] __attribute__((section("license"), used)) = "GPL";
     case('wide', 'ext4_get_group_no_and_offset', output_arg+'unsigned long *p', 'p != 0',
          'exceeds resident pointee extent')
     task = 'struct task_struct *p TRUST'
+    lookup = '''
+struct rq { int cpu; } CORE;
+struct __percpu_layout { struct rq runqueues; } CORE;
+extern struct __percpu_layout __percpu_area __attribute__((section(".ksyms")));
+static struct __percpu_layout *(*per_cpu_ptr)(void *, unsigned) = (void *)153;
+static inline int rq_cpu(unsigned cpu) {
+    struct rq *rq = &per_cpu_ptr(&__percpu_area, cpu)->runqueues;
+    asm volatile("" : "+r"(rq));
+    return rq->cpu;
+}
+'''
+    selected = 'struct rq *rq TRUST TAG("arg:nullable"), '+task+' TAG("arg:nullable")'
+    cpu = 'rq_cpu(p->thread_info.cpu)'
+    case('selected', 'set_next_task_fair', selected+', _Bool first', cpu, helper=lookup)
+    case('other-task', 'enqueue_task_fair', selected+', int flags', 'p ? '+cpu+' : 0', 'ptr_or_null', lookup)
+    event = '''
+extern struct tracepoint __tracepoint_sched_wake_idle_without_ipi __attribute__((section(".ksyms")));
+extern void __do_trace_sched_wake_idle_without_ipi(int) __attribute__((section(".ksyms")));
+static inline int report(int cpu) {
+    if (*(volatile int *)&__tracepoint_sched_wake_idle_without_ipi.key > 0)
+        __do_trace_sched_wake_idle_without_ipi(cpu);
+    return 0;
+}
+'''
+    for label, target, value, reason in [
+            ('event', 'set_next_task_fair', 'report(p->thread_info.cpu)', None),
+            ('wrong-event', 'set_next_task_rt', 'report(p->thread_info.cpu)', 'verified -> unverified'),
+            ('raw-event', 'set_next_task_fair', 'report(p->pid)', 'unproven trace CPU'),
+            ('plain-event', 'set_next_task_fair', '(__do_trace_sched_wake_idle_without_ipi(0), 0)', 'missing resident trace guard')]:
+        case(label, target, 'void *rq, '+task+', _Bool first', value, reason, event)
+    resched = '''
+struct rq { struct task_struct *curr; int cpu; } CORE;
+extern struct tracepoint __tracepoint_sched_set_need_resched_tp __attribute__((section(".ksyms")));
+extern void __do_trace_sched_set_need_resched_tp(struct task_struct *, int, int) __attribute__((section(".ksyms")));
+static inline int notify(struct task_struct *curr, int cpu, int flag) {
+    asm volatile("" : "+r"(flag) : "r"(curr), "r"(cpu) : "r1", "r2", "r3", "memory");
+    if (*(volatile int *)&__tracepoint_sched_set_need_resched_tp.key > 0)
+        __do_trace_sched_set_need_resched_tp(curr, cpu, flag);
+    return 0;
+}
+'''
+    for label, params, reason in [
+            ('resched', 'rq->curr, rq->cpu, 4', None),
+            ('lazy-resched', 'rq->curr, rq->cpu, 5', None),
+            ('other-owner', 'p, rq->cpu, 4', 'unproven trace borrow'),
+            ('bad-flag', 'rq->curr, rq->cpu, 31', 'unproven trace flag'),
+            ('bad-cpu', 'rq->curr, p->pid, 4', 'unproven trace CPU')]:
+        case(label, 'set_next_task_fair', 'struct rq *rq TRUST, '+task+', _Bool first',
+             'notify('+params+')', reason, resched)
+    case('nested-resched', 'set_next_task_fair', 'struct rq *rq TRUST, '+task+', _Bool first',
+         'nested(rq)', helper=resched+'''
+__attribute__((noinline)) static int nested(struct rq *rq) {
+    return notify(rq->curr, rq->cpu, 4);
+}
+''')
+    case('wrong-key', 'set_next_task_fair', 'struct rq *rq TRUST, '+task+', _Bool first',
+         'notify(rq->curr, rq->cpu, 4)', 'missing resident trace guard',
+         resched.replace('__tracepoint_sched_set_need_resched_tp', '__tracepoint_sched_wake_idle_without_ipi'))
+    pelt = '''
+extern struct tracepoint __tracepoint_pelt_se_tp __attribute__((section(".ksyms")));
+extern void __do_trace_pelt_se_tp(struct sched_entity *) __attribute__((section(".ksyms")));
+__attribute__((noinline)) static int sample(struct sched_entity *se) {
+    asm volatile("" :: "r"(se) : "r1", "memory");
+    if (*(volatile int *)&__tracepoint_pelt_se_tp.key > 0)
+        __do_trace_pelt_se_tp(se);
+    return 0;
+}
+'''
+    for label, value, reason in [
+            ('pelt', '&p->se', None),
+            ('pelt-base', '(struct sched_entity *)p', 'unproven trace member'),
+            ('pelt-offset', '(struct sched_entity *)((char *)&p->se + 8)', 'unproven trace member')]:
+        case(label, 'set_next_task_fair', 'void *rq, '+task+', _Bool first',
+             'sample('+value+')', reason, pelt)
+    case('opaque-read', 'update_rq_clock', 'void *p TAG("arg:nonnull")',
+         '*(volatile unsigned *)p', 'invalid access to memory, mem_size=0')
     case('opaque', '__traceiter_tcp_send_reset', task, 'p != 0', 'does not match resident record base')
     case('checked', 'bpf_iter_task_new', 'void *it, '+task, 'p ? p->pid : 0')
     case('unchecked', 'bpf_iter_task_new', 'void *it, '+task, 'p->pid', '_or_null')
@@ -314,6 +394,8 @@ char _license[] __attribute__((section("license"), used)) = "GPL";
     for policy, rows in profiles.items():
         for name, (row, log) in rows.items():
             reason = expected[name] if policy == 'safe' else None
+            if policy == 'livepatch' and name in ('selected', 'other-task'):
+                reason = 'ptr_or_null'
             verdict = ('0', '-13') if reason else ('1', '0')
             assert (row['loaded'], row['error']) == verdict, (name, log[-700:])
             if policy == 'safe' and name.startswith(('register-', 'stack-')):
