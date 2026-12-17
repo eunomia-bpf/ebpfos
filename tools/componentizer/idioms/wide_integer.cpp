@@ -40,6 +40,25 @@ struct WideIntegers : PassInfoMixin<WideIntegers> {
         Value *c = stable(operation->getOperand(1));
         Value *al = b.CreateTrunc(a, b.getInt64Ty());
         Value *cl = b.CreateTrunc(c, b.getInt64Ty());
+        unsigned az = computeKnownBits(a, module.getDataLayout()).countMinLeadingZeros();
+        unsigned cz = computeKnownBits(c, module.getDataLayout()).countMinLeadingZeros();
+        bool words = az >= 64 && cz >= 64;
+        // For (u64 * u32) >> 32, the upper limb contributes its entire
+        // product and the lower limb contributes only the carry. Both
+        // partial products and their sum fit in 64 bits.
+        auto *shift = operation->hasOneUse() ? dyn_cast<BinaryOperator>(*operation->user_begin()) : nullptr;
+        auto *count = shift ? dyn_cast<ConstantInt>(shift->getOperand(1)) : nullptr;
+        if (words && (az >= 96 || cz >= 96) && shift &&
+            shift->getOpcode() == Instruction::LShr && count && count->equalsInt(32)) {
+          if (cz < 96) std::swap(al, cl);
+          Value *carry = b.CreateLShr(b.CreateMul(b.CreateAnd(al, b.getInt64(0xffffffff)), cl), 32);
+          Value *upper = b.CreateMul(b.CreateLShr(al, 32), cl);
+          shift->replaceAllUsesWith(b.CreateZExt(b.CreateAdd(upper, carry), shift->getType()));
+          shift->eraseFromParent();
+          operation->eraseFromParent();
+          ++products;
+          continue;
+        }
         Value *ah = b.CreateTrunc(b.CreateLShr(a, 64), b.getInt64Ty());
         Value *ch = b.CreateTrunc(b.CreateLShr(c, 64), b.getInt64Ty());
         Value *low = b.CreateMul(al, cl);
@@ -49,8 +68,7 @@ struct WideIntegers : PassInfoMixin<WideIntegers> {
         // other values. This is an arithmetic identity, not a source range
         // assumption, and the frozen operands are shared by both paths.
         BasicBlock *narrow = nullptr, *wide = nullptr, *join = nullptr;
-        if (computeKnownBits(a, module.getDataLayout()).countMinLeadingZeros() >= 64 &&
-            computeKnownBits(c, module.getDataLayout()).countMinLeadingZeros() >= 64) {
+        if (words) {
           BasicBlock *before = operation->getParent();
           join = before->splitBasicBlock(operation, "product.join");
           wide = BasicBlock::Create(module.getContext(), "product.wide", &function, join);
