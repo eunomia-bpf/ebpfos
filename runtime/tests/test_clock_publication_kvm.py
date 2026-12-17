@@ -175,7 +175,13 @@ def check_readers(request, tmp_path, group, cases, policies):
                           for t in types.values() if t['kind'] == 17 and t['name'].startswith(prefix)
                           and t['payload'] == b'\xff' * 4)
         if group == 'fair':
-            assert tags == [(name, 'runqueues.cfs.next')]
+            expected = [(name, 'runqueues.cfs.next')]
+            for group_name, fields in [('removed', ('nr', 'load_avg', 'util_avg', 'runnable_avg')),
+                                       ('avg', ('load_avg', 'load_sum', 'util_avg', 'util_sum',
+                                                'runnable_avg', 'runnable_sum'))]:
+                expected.extend(('update_cfs_rq_load_avg', f'runqueues.cfs.{group_name}.{field}')
+                                for field in fields)
+            assert tags == sorted(expected)
         if group == 'rq':
             assert tags == [('sched_clock', '__preempt_count'), ('sched_clock_cpu', '__preempt_count'),
                             ('sched_clock_cpu', 'sched_clock_data.clock')]
