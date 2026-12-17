@@ -2685,7 +2685,30 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
               store->getPointerOperand(),offset,module.getDataLayout()));
           if(!arg || arg->getType()->getPointerAddressSpace())continue;
           auto *pointer=image.type(image.strip(btf_params(proto)[arg->getArgNo()].type,false));
-          if(!pointer || !btf_is_ptr(pointer) || image.strip(pointer->type,false)!=id)continue;
+          if(!pointer || !btf_is_ptr(pointer))continue;
+          if(image.strip(pointer->type,false)!=id) {
+            // Follow one direct call for a selected CPU record store.
+            // The actual writer requests the field, without a trusted argument.
+            auto *value=dyn_cast<ConstantInt>(store->getValueOperand());
+            if(!cpu || store->isAtomic() || !function.hasOneUse())continue;
+            if(isa<Constant>(store->getValueOperand()) &&
+               (!value || !value->isZero() || store->isVolatile()))continue;
+            auto *caller=dyn_cast<CallInst>(*function.user_begin());
+            if(!caller || caller->getCalledFunction()!=&function || caller->getFunction()==&function ||
+               arg->getArgNo()>=caller->arg_size())continue;
+            int64_t base=0;
+            auto *selection=dyn_cast<CallInst>(GetPointerBaseWithConstantOffset(
+                caller->getArgOperand(arg->getArgNo()),base,module.getDataLayout()));
+            auto *callee=selection?dyn_cast<ConstantExpr>(selection->getCalledOperand()):nullptr;
+            auto *number=callee && callee->getOpcode()==Instruction::IntToPtr?
+                dyn_cast<ConstantInt>(callee->getOperand(0)):nullptr;
+            if(!number || !number->getType()->isIntegerTy(64) || !number->equalsInt(BPF_FUNC_per_cpu_ptr) ||
+               selection->arg_size()!=2 || selection->getArgOperand(0)!=cpu ||
+               !selection->getArgOperand(1)->getType()->isIntegerTy(32) ||
+               base<0 || base>record->size || offset<0 || offset>record->size-base)continue;
+            offset+=base;
+            arg=nullptr;
+          }
           unsigned bits=store->getValueOperand()->getType()->getIntegerBitWidth();
           if(bits%8)continue;
           bytes=bits/8;
