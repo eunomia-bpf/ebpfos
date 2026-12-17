@@ -75,10 +75,14 @@ def test_entry_record_writes(tmp_path):
     source = tmp_path / 'entry.c'
     source.write_text(r"""
 struct times { unsigned long start, partial, published, other; };
-struct task { unsigned long pad; struct times times; } current;
+struct list_head { struct list_head *next, *prev; };
+struct task { unsigned long pad; struct times times; struct list_head node; void *foreign; } current;
 __attribute__((section("component/select"))) void select(
         struct task *p __attribute__((btf_decl_tag("arg:trusted"))), unsigned long now) {
     p->times.start = now;
+    p->node.prev = p->node.next;
+    *(struct list_head *volatile *)&p->node.next = &p->node;
+    p->foreign = &p->node;
     *(unsigned *)&p->times.partial = now;
     *(volatile unsigned long *)&p->times.published = now;
 }
@@ -95,8 +99,9 @@ __attribute__((section("component/helper"))) void helper(struct task *p, unsigne
                     '-passes=ebpfos-btf-write-requests<current>,verify', ir, '-S', '-o', bound],
                    env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, check=True)
     emitted = bound.read_text()
-    assert emitted.count('component.write/') == 1
-    assert '"component.write/current/times.start"' in emitted
+    assert emitted.count('component.write/') == 3
+    for path in ('times.start', 'node.next', 'node.prev'):
+        assert f'"component.write/current/{path}"' in emitted
     subprocess.run(['llvm-diff-18', ir, bound], check=True)
 
 

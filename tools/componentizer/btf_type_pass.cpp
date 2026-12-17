@@ -2680,7 +2680,19 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
         auto *store=dyn_cast<StoreInst>(&inst);
         bool slot=store && store->getValueOperand()->getType()->isPointerTy();
         unsigned embedded=0;
-        if(store && !slot) {
+        if(slot && !cpu) {
+          // A direct link store describes one endpoint, never its neighbors.
+          if(store->isAtomic() || store->getPointerAddressSpace() ||
+             store->getValueOperand()->getType()->getPointerAddressSpace() ||
+             isa<Constant>(store->getValueOperand()) || function.hasLocalLinkage() ||
+             !function.getSection().starts_with("component/"))continue;
+          auto *owner=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+              store->getPointerOperand(),offset,module.getDataLayout()));
+          if(!owner || !ebpfos::forwardedParameterTag(function,owner->getArgNo(),"arg:trusted"))continue;
+          auto *ptr=image.type(image.strip(btf_params(proto)[owner->getArgNo()].type,false));
+          if(!ptr || !btf_is_ptr(ptr) || image.strip(ptr->type,false)!=id)continue;
+          bytes=module.getDataLayout().getPointerSize();
+        } else if(store && !slot) {
           if(store->getPointerAddressSpace() || !store->getValueOperand()->getType()->isIntegerTy())continue;
           arg=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
               store->getPointerOperand(),offset,module.getDataLayout()));
@@ -2779,7 +2791,11 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           auto &member=btf_members(type)[i];
           offset-=btf_member_bit_offset(type,i)/8;
           tag+=btf__name_by_offset(image.data,member.name_off);
+          auto *parent=type;
           type=image.type(image.strip(member.type,false));
+          if(slot && !cpu && type && btf_is_ptr(type) &&
+             (image.type(image.strip(type->type,false))!=parent ||
+              image.name(image.strip(type->type,false))!="list_head"))break;
           if(type && !offset && (slot ? btf_is_ptr(type) && bytes==btf__pointer_size(image.data) &&
              (!embedded || image.strip(type->type,false)==embedded) :
              btf_is_int(type) && type->size==bytes && !btf_int_offset(type) && btf_int_bits(type)==8*bytes)) {
