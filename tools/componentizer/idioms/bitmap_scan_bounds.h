@@ -9,9 +9,70 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Support/KnownBits.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include "bitmap_word_progress.h"
 
 namespace ebpfos {
+// For a fixed byte of bits, a counted loop can test one position at a
+// time. A hole skips the body and carries the accumulator unchanged.
+inline bool countBitmapBits(llvm::Loop &loop,llvm::LoopInfo &loops,llvm::DominatorTree &dt,
+                            llvm::PHINode &cursor,llvm::BinaryOperator *shift,
+                            llvm::BinaryOperator *filtered,llvm::IntrinsicInst *scan,
+                            llvm::BranchInst *branch,unsigned continuation,unsigned bound) {
+  using namespace llvm;
+  auto *head=loop.getHeader(),*latch=branch->getParent(),*exit=loop.getUniqueExitBlock();
+  auto *test=dyn_cast<BranchInst>(head->getTerminator());
+  // The verified nonzero path starts at the header. Require the
+  // comparison and the count to be the only users of the filtered word.
+  auto *cmp=test && test->isConditional()?dyn_cast<ICmpInst>(test->getCondition()):nullptr;
+  auto *zero=cmp?dyn_cast<ConstantInt>(cmp->getOperand(1)):nullptr;
+  if (!exit || head==latch || !zero || !zero->isZero() || !cmp->isEquality() ||
+      cmp->getOperand(0)!=filtered || !cmp->hasOneUse() || !cursor.hasOneUse() ||
+      !filtered->hasNUses(2) || !loop.isLCSSAForm(dt))return false;
+  unsigned empty=cmp->getPredicate()==ICmpInst::ICMP_EQ?0:1;
+  if (test->getSuccessor(empty)!=exit)return false;
+  // Only the mask computation may be repeated for absent bits. In
+  // particular a fresh load in the header must retain sparse traversal.
+  Value *part=shift;
+  while (part!=filtered) {
+    if (!part->hasOneUse())return false;
+    auto *mask=dyn_cast<BinaryOperator>(*part->user_begin());
+    if (!mask || mask->getOpcode()!=Instruction::And)return false;
+    Value *factor=mask->getOperand(0)==part?mask->getOperand(1):mask->getOperand(0);
+    if (!loop.isLoopInvariant(factor))return false;
+    part=mask;
+  }
+  for (auto &inst:*head)
+    if (!isa<PHINode,DbgInfoIntrinsic>(inst) && &inst!=test && &inst!=cmp &&
+        &inst!=shift && inst.getOpcode()!=Instruction::And)return false;
+
+  // The old empty edge and the body now meet at a common increment.
+  // Merge both the next iteration's state and the final exit values.
+  auto *step=SplitBlock(latch,branch,&dt,&loops,nullptr,"bitmap.step");
+  test->setSuccessor(empty,step);
+  IRBuilder<> ir(branch);
+  auto *next=ir.CreateAdd(&cursor,ConstantInt::get(cursor.getType(),1));
+  auto merge=[&](PHINode &phi,Value *skip) {
+    auto *result=PHINode::Create(phi.getType(),2,"bitmap.value",&step->front());
+    result->addIncoming(skip,head);
+    result->addIncoming(phi.getIncomingValueForBlock(step),latch);
+    phi.setIncomingValueForBlock(step,result);
+  };
+  for (auto &phi:head->phis())
+    if (&phi!=&cursor)merge(phi,&phi);
+  for (auto &phi:exit->phis())
+    merge(phi,phi.removeIncomingValue(head,false));
+  cursor.setIncomingValueForBlock(step,next);
+  shift->dropPoisonGeneratingFlags();
+  shift->setOperand(0,ConstantInt::get(cursor.getType(),1));
+  scan->replaceAllUsesWith(&cursor);
+  scan->eraseFromParent();
+  branch->setCondition(ir.CreateICmp(continuation?ICmpInst::ICMP_UGE:ICmpInst::ICMP_ULT,
+                                    next,ConstantInt::get(cursor.getType(),bound)));
+  dt.recalculate(*head->getParent());
+  return true;
+}
+
 inline unsigned boundBitmapScans(llvm::Function &function) {
   using namespace llvm;
   unsigned changed=boundClearedBitmapWords(function);
@@ -105,6 +166,11 @@ inline unsigned boundBitmapScans(llvm::Function &function) {
                   dominance.dominates(test->getSuccessor(1-path),join->getIncomingBlock(1-progressing));
       }
       if (!scanNonzero || !latchNonzero || !joined)continue;
+      if (!join && bound<=8 && maximumNext<=bound &&
+          countBitmapBits(*loop,loops,dominance,cursor,shift,filtered,scan,branch,continuation,bound)) {
+        ++changed;
+        break;
+      }
       // Filtering clears every bit below cursor. A nonzero word's first bit
       // is therefore >= cursor and < bits; adding one strictly advances it.
       // The source backedge requires next < bound. Starting at a constant
