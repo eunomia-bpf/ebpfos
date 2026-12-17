@@ -25,8 +25,9 @@ def test_clock_publication(request, tmp_path):
 
 
 @pytest.mark.guest
-def test_rq_clock_write_requests(request, tmp_path):
-    check_readers(request, tmp_path, 'rq', {'update_rq_clock': {}}, ('safe',))
+@pytest.mark.parametrize('tsc', ['reliable', 'unstable'])
+def test_rq_clock_write_requests(request, tmp_path, tsc):
+    check_readers(request, tmp_path, 'rq', {'update_rq_clock': {}}, ('safe',), tsc=tsc)
 
 
 @pytest.mark.guest
@@ -110,7 +111,7 @@ exercise before
 """
 
 
-def check_readers(request, tmp_path, group, cases, policies):
+def check_readers(request, tmp_path, group, cases, policies, *, tsc=None):
     tree = request.config.getoption('--runtime-tree')
     if not tree:
         pytest.skip(f'provide --runtime-tree with prepared {group} bodies')
@@ -118,7 +119,7 @@ def check_readers(request, tmp_path, group, cases, policies):
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
     image = request.config.getoption('--kernel-image')
-    output = request.config.getoption('--guest-results') / f'{group}-publication'
+    output = request.config.getoption('--guest-results') / f'{tsc or group}-publication'
     output.mkdir(parents=True, exist_ok=True)
     if group == 'clock':
         descriptor, = (t['id'] for t in btf_dump(native)
@@ -141,7 +142,7 @@ def check_readers(request, tmp_path, group, cases, policies):
                            '__update_load_avg_cfs_rq', '__accumulate_pelt_segments']
             else:
                 owners.append('_update_idle_rq_clock_pelt')
-                members = owners + ['sched_clock_cpu', 'sched_clock', 'native_sched_clock']
+                members = owners
             manifest = work / 'component.json'
             manifest.write_text(json.dumps(dict(id=name, members=members, entry_points=[name])))
             # Warning sites must match the linked image, including source coordinates.
@@ -200,8 +201,7 @@ def check_readers(request, tmp_path, group, cases, policies):
                 kernel_args += ','.join('rq.' + field for field in fields)
 
             if group == 'rq':
-                kernel_args += (',rq.clock_update_flags,rq.clock,rq.clock_task,'
-                                '__percpu_layout.__preempt_count,__percpu_layout.sched_clock_data.clock')
+                kernel_args += ',rq.clock_update_flags,rq.clock,rq.clock_task,rq.clock.read'
             if group in ('rq', 'fair'):
                 passes.append('ebpfos-btf-write-requests<__percpu_area>')
             if group == 'fair':
@@ -251,9 +251,8 @@ def check_readers(request, tmp_path, group, cases, policies):
             grants += ['rq.cfs_tasks.next', 'rq.cfs_tasks.move', 'rq.misfit_task_load', 'rq.cfs.dequeue']
             kernel_args += ','.join(grants)
         if group == 'rq':
-            assert tags == [('sched_clock', '__preempt_count'), ('sched_clock_cpu', '__preempt_count'),
-                            ('sched_clock_cpu', 'sched_clock_data.clock')]
-            # The same clock body under a different rq entry has no atomic authority.
+            assert not tags, tags
+            # The same body under a different entry cannot read the runqueue clock.
             ir = subprocess.check_output(['llvm-dis-18', body, '-o', '-'])
             wrong = work / 'resched.o'
             (work / 'resched.ll').write_bytes(ir.replace(b'update_rq_clock', b'resched_curr'))
@@ -331,7 +330,8 @@ exercise before
     if exercise:
         launch += 'exercise after\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
-          kernel_args=kernel_args, memory_mib=512, retire_staging=True)
+          kernel_args=kernel_args + (' tsc=unstable' if tsc == 'unstable' else ''),
+          require_tsc=tsc != 'unstable', memory_mib=512, retire_staging=True)
     raw = output / group
     assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
     sections = ELF(native).sections
@@ -340,50 +340,32 @@ exercise before
         with gzip.open(raw / (filename + '.gz')) as stream:
             assert expected and stream.read() == expected
     if group == 'rq':
-        # The registered entry reaches the original retry loop. Its progress remains unproven.
-        layout = {t['name']: t for t in btf_dump(native) if t['kind'] == 'STRUCT'}
-        offset = sum(next(m['bits_offset'] for m in layout[owner]['members'] if m['name'] == field)
-                     for owner, field in [('__percpu_layout', 'sched_clock_data'), ('sched_clock_data', 'clock')])
-        denial = f'write to non-allowlisted shared field off={offset // 8} size=8'
-        for entry, reason in [(name, 'infinite loop detected'), ('resched_curr', denial)]:
-            assert gzip.decompress((raw / f'{entry}-safe.rc.gz').read_bytes()).strip() == b'1'
-            log, = (raw / f'{entry}-safe-logs').glob('*/*.gz')
-            assert reason in gzip.decompress(log.read_bytes()).decode()
-        assert json.loads(gzip.decompress((raw / 'remaining.json.gz').read_bytes())) == []
-        # Positive control for the reliable-TSC guest only. Fold the stable branch
-        # before requesting writes, without truncating any exchange loop.
-        stable = work / 'stable.bc'
-        source = subprocess.check_output(['llvm-dis-18', typed, '-o', '-'])
-        key = b'load volatile i32, ptr @__sched_clock_stable, align 4'
-        assert source.count(key) == 1
-        subprocess.run(['opt-18', '-passes=sccp,simplifycfg,verify', '-o', stable],
-                       input=source.replace(key, b'add i32 0, 1'), check=True)
-        typed = stable
-        describe(passes, work / 'stable-writes.bc')
-        bounded = work / 'stable.o'
-        subprocess.run([*emit, work / 'stable-writes.bc', '-o', bounded], check=True)
-        sections = ELF(bounded, machine=247).sections
-        assert not any(section.data for section in sections if section.name == '.bpf.native')
-        files[name + '/version.o'] = bounded
-        kernel_args = kernel_args.replace(',__percpu_layout.sched_clock_data.clock', '')
-        guest(tmp_path / 'stable', output, image.resolve(), files, launch, 'stable',
-              kernel_args=kernel_args, memory_mib=512, retire_staging=True)
-        raw = output / 'stable'
-        assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
-        log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
-        assert b'sched_clock: Marking stable' in log and b'sched_clock: Marking unstable' not in log
+        assert gzip.decompress((raw / 'resched_curr-safe.rc.gz').read_bytes()).strip() == b'1'
+        log, = (raw / 'resched_curr-safe-logs').glob('*/*.gz')
+        assert b'verified -> unverified: sched_clock_cpu' in gzip.decompress(log.read_bytes())
+        boot = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
+        if tsc == 'unstable':
+            assert b'Marking TSC unstable due to boot parameter' in boot
+            assert b'Unstable clock detected' in boot
+            for phase in ('before', 'after'):
+                assert gzip.decompress((raw / f'clock-{phase}.gz').read_bytes()).strip() != b'tsc'
+        else:
+            assert b'sched_clock: Marking stable' in boot and b'sched_clock: Marking unstable' not in boot
     check_publications(raw, cases, policies)
-    if group == 'fair':
-        # Repeat with identical instructions and change only the boot grants.
-        for label, args in [('missing', kernel_args.removesuffix(',rq.cfs.dequeue')),
-                            ('writable', kernel_args + ',task_struct.se.on_rq')]:
+    # Repeat with identical instructions and change only the boot grants.
+    if group == 'fair' or tsc == 'reliable':
+        field, reason = ('rq.cfs.dequeue', b'pair') if group == 'fair' else ('rq.clock.read', b'CPU')
+        denied_args = [('missing', kernel_args.removesuffix(',' + field))]
+        if group == 'fair':
+            denied_args.append(('writable', kernel_args + ',task_struct.se.on_rq'))
+        for label, args in denied_args:
             guest(tmp_path / label, output, image.resolve(), files, launch, label,
                   kernel_args=args, memory_mib=512, retire_staging=True)
             denied = output / label
             assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
             assert int(gzip.decompress((denied / f'{name}-safe.rc.gz').read_bytes())) == 1
             log, = (denied / f'{name}-safe-logs').glob('*/*.gz')
-            assert b'unproven guarded entry pair' in gzip.decompress(log.read_bytes())
+            assert b'unproven guarded entry ' + reason in gzip.decompress(log.read_bytes())
             assert json.loads(gzip.decompress((denied / 'remaining.json.gz').read_bytes())) == []
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
