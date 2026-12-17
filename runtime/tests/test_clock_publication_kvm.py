@@ -26,7 +26,10 @@ def test_clock_publication(request, tmp_path):
 
 @pytest.mark.guest
 def test_rq_clock_write_requests(request, tmp_path):
-    check_readers(request, tmp_path, 'rq', {'update_rq_clock': {}}, ('safe',))
+    for retry in (True, False):
+        work = tmp_path / ('retry' if retry else 'resident')
+        work.mkdir()
+        check_readers(request, work, 'rq', {'update_rq_clock': {}}, ('safe',), retry=retry)
 
 
 @pytest.mark.guest
@@ -63,9 +66,13 @@ def body_offset(native, function):
     return next(offset for offset, *_ in code if offset >= end)
 
 
+def member_offset(native, record, field):
+    t = next(t for t in btf_dump(native) if t['kind'] == 'STRUCT' and t['name'] == record)
+    return next(m['bits_offset'] // 8 for m in t['members'] if m['name'] == field)
+
+
 def fair_exercise(native, name):
-    cfs = next(t for t in btf_dump(native) if t['kind'] == 'STRUCT' and t['name'] == 'cfs_rq')
-    queued = next(m['bits_offset'] // 8 for m in cfs['members'] if m['name'] == 'nr_queued')
+    queued = member_offset(native, 'cfs_rq', 'nr_queued')
     return f"""
 /bin/busybox mount -t tracefs tracefs /trace
 echo 'p:fair_native {name}+{body_offset(native, name)}' > /trace/kprobe_events
@@ -110,7 +117,7 @@ exercise before
 """
 
 
-def check_readers(request, tmp_path, group, cases, policies):
+def check_readers(request, tmp_path, group, cases, policies, *, retry=False):
     tree = request.config.getoption('--runtime-tree')
     if not tree:
         pytest.skip(f'provide --runtime-tree with prepared {group} bodies')
@@ -141,7 +148,9 @@ def check_readers(request, tmp_path, group, cases, policies):
                            '__update_load_avg_cfs_rq', '__accumulate_pelt_segments']
             else:
                 owners.append('_update_idle_rq_clock_pelt')
-                members = owners + ['sched_clock_cpu', 'sched_clock', 'native_sched_clock']
+                members = owners.copy()
+                if retry:
+                    members += ['sched_clock_cpu', 'sched_clock', 'native_sched_clock']
             manifest = work / 'component.json'
             manifest.write_text(json.dumps(dict(id=name, members=members, entry_points=[name])))
             # Warning sites must match the linked image, including source coordinates.
@@ -192,7 +201,7 @@ def check_readers(request, tmp_path, group, cases, policies):
             typed = resumed
             passes.append('ebpfos-btf-write-requests<runqueues>')
             warnings = ','.join(f'{name}:{row.split()[0]}' for row in rows)
-            if group == 'rq':
+            if retry:
                 warnings += ',' + warnings.replace(name, 'resched_curr')
             fields = ('clock_pelt', 'clock_idle', 'clock_pelt_idle')
             kernel_args = 'ebpfos_safe_warn_once=' + warnings + ' ebpfos_safe_writes='
@@ -200,8 +209,9 @@ def check_readers(request, tmp_path, group, cases, policies):
                 kernel_args += ','.join('rq.' + field for field in fields)
 
             if group == 'rq':
-                kernel_args += (',rq.clock_update_flags,rq.clock,rq.clock_task,'
-                                '__percpu_layout.__preempt_count,__percpu_layout.sched_clock_data.clock')
+                kernel_args += ',rq.clock_update_flags,rq.clock,rq.clock_task,'
+                kernel_args += ('__percpu_layout.__preempt_count,__percpu_layout.sched_clock_data.clock'
+                                if retry else 'rq.clock.read')
             if group in ('rq', 'fair'):
                 passes.append('ebpfos-btf-write-requests<__percpu_area>')
             if group == 'fair':
@@ -250,7 +260,7 @@ def check_readers(request, tmp_path, group, cases, policies):
                        ('vprot', 'exec_start', 'prev_sum_exec_runtime', 'group_node.next', 'group_node.prev')]
             grants += ['rq.cfs_tasks.next', 'rq.cfs_tasks.move', 'rq.misfit_task_load', 'rq.cfs.dequeue']
             kernel_args += ','.join(grants)
-        if group == 'rq':
+        if retry:
             assert tags == [('sched_clock', '__preempt_count'), ('sched_clock_cpu', '__preempt_count'),
                             ('sched_clock_cpu', 'sched_clock_data.clock')]
             # The same clock body under a different rq entry has no atomic authority.
@@ -259,6 +269,8 @@ def check_readers(request, tmp_path, group, cases, policies):
             (work / 'resched.ll').write_bytes(ir.replace(b'update_rq_clock', b'resched_curr'))
             subprocess.run([*emit, work / 'resched.ll', '-o', wrong], check=True)
             entries['resched_curr'] = wrong
+        elif group == 'rq':
+            assert not tags, tags
         # Require the checked operation itself, even if the source body changes.
         if group == 'clock':
             assert (0x85, 0x40, 0, descriptor) in struct.iter_unpack('<BBhi', code), name
@@ -288,19 +300,24 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
 /bin/busybox cat /sys/kernel/btf/vmlinux > /output/kernel.btf
 """
     exercise = {}
-    if group in ('idle', 'rq'):
+    if group in ('idle', 'rq') and not retry:
         name, = cases
         caller, op = ('wake_up_new_task', 'call') if group == 'rq' else ('update_rq_clock', 'jmp')
         code = instructions(native, caller)
         site, = (i for i, (_, insn, *args) in enumerate(code)
                  if insn == op and args[-1] == f'<{name}>')
         exercise = {name: 'exercise published'}
+        owner = ''
+        if group == 'rq':
+            cpu = member_offset(native, 'rq', 'cpu')
+            owner = f' owner=+{cpu}(%di):u32'
         launch += f"""
 /bin/busybox mount -t tracefs tracefs /trace
-echo 'p:{group}_call {caller}+{code[site][0]}' > /trace/kprobe_events
+echo 'p:{group}_call {caller}+{code[site][0]}{owner}' > /trace/kprobe_events
 echo 'p:{group}_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events
 """
         if group == 'rq':
+            launch += "echo 'p:rq_read sched_clock_cpu observed=$arg1:u32' >> /trace/kprobe_events\n"
             launch += f"echo 'p:rq_done {caller}+{code[site + 1][0]}' >> /trace/kprobe_events\n"
         launch += """
 echo 1 > /trace/events/kprobes/enable
@@ -326,80 +343,69 @@ exercise before
     launch += ordinary_entries(tmp_path, files, entries, policies, exercise=exercise)
     if group in ('fair', 'rq'):
         files[name + '/component.json'] = manifest
-    if group == 'rq':
+    if retry:
         files['resched_curr/component.json'].write_text(manifest.read_text().replace(name, 'resched_curr'))
     if exercise:
         launch += 'exercise after\n'
-    guest(tmp_path / 'guest', output, image.resolve(), files, launch, group,
-          kernel_args=kernel_args, memory_mib=512, retire_staging=True)
-    raw = output / group
-    assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
-    sections = ELF(native).sections
-    for filename, section in [('kernel.notes', '.notes'), ('kernel.btf', '.BTF')]:
-        expected, = (s.data for s in sections if s.name == section)
-        with gzip.open(raw / (filename + '.gz')) as stream:
-            assert expected and stream.read() == expected
-    if group == 'rq':
+
+    def boot(label, args, *, unstable=False):
+        guest(tmp_path / label, output, image.resolve(), files, launch, label,
+              kernel_args=args, require_tsc=not unstable, memory_mib=512, retire_staging=True)
+        raw = output / label
+        assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
+        sections = ELF(native).sections
+        for filename, section in [('kernel.notes', '.notes'), ('kernel.btf', '.BTF')]:
+            expected, = (s.data for s in sections if s.name == section)
+            with gzip.open(raw / (filename + '.gz')) as stream:
+                assert expected and stream.read() == expected
+        return raw
+
+    def check_denial(raw, entry, reason):
+        assert int(gzip.decompress((raw / f'{entry}-safe.rc.gz').read_bytes())) == 1
+        log, = (raw / f'{entry}-safe-logs').glob('*/*.gz')
+        assert reason in gzip.decompress(log.read_bytes()).decode()
+        assert json.loads(gzip.decompress((raw / 'remaining.json.gz').read_bytes())) == []
+
+    if retry:
         # The registered entry reaches the original retry loop. Its progress remains unproven.
         layout = {t['name']: t for t in btf_dump(native) if t['kind'] == 'STRUCT'}
         offset = sum(next(m['bits_offset'] for m in layout[owner]['members'] if m['name'] == field)
                      for owner, field in [('__percpu_layout', 'sched_clock_data'), ('sched_clock_data', 'clock')])
         denial = f'write to non-allowlisted shared field off={offset // 8} size=8'
-        for entry, reason in [(name, 'infinite loop detected'), ('resched_curr', denial)]:
-            assert gzip.decompress((raw / f'{entry}-safe.rc.gz').read_bytes()).strip() == b'1'
-            log, = (raw / f'{entry}-safe-logs').glob('*/*.gz')
-            assert reason in gzip.decompress(log.read_bytes()).decode()
-        assert json.loads(gzip.decompress((raw / 'remaining.json.gz').read_bytes())) == []
-        # Positive control for the reliable-TSC guest only. Fold the stable branch
-        # before requesting writes, without truncating any exchange loop.
-        stable = work / 'stable.bc'
-        source = subprocess.check_output(['llvm-dis-18', typed, '-o', '-'])
-        key = b'load volatile i32, ptr @__sched_clock_stable, align 4'
-        assert source.count(key) == 1
-        subprocess.run(['opt-18', '-passes=sccp,simplifycfg,verify', '-o', stable],
-                       input=source.replace(key, b'add i32 0, 1'), check=True)
-        typed = stable
-        describe(passes, work / 'stable-writes.bc')
-        bounded = work / 'stable.o'
-        subprocess.run([*emit, work / 'stable-writes.bc', '-o', bounded], check=True)
-        sections = ELF(bounded, machine=247).sections
-        assert not any(section.data for section in sections if section.name == '.bpf.native')
-        files[name + '/version.o'] = bounded
-        kernel_args = kernel_args.replace(',__percpu_layout.sched_clock_data.clock', '')
-        guest(tmp_path / 'stable', output, image.resolve(), files, launch, 'stable',
-              kernel_args=kernel_args, memory_mib=512, retire_staging=True)
-        raw = output / 'stable'
-        assert gzip.decompress((raw / 'launch.rc.gz').read_bytes()).strip() == b'0'
+        raw = boot('retry', kernel_args)
+        check_denial(raw, name, 'infinite loop detected')
+        check_denial(raw, 'resched_curr', denial)
+        return
+
+    raw = boot(group, kernel_args)
+    check_publications(raw, cases, policies)
+    if group == 'rq':
         log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
         assert b'sched_clock: Marking stable' in log and b'sched_clock: Marking unstable' not in log
-    check_publications(raw, cases, policies)
+        check_execution(raw, group)
+        denied = boot('missing', kernel_args.removesuffix(',rq.clock.read'))
+        check_denial(denied, name, 'unproven guarded entry CPU')
+        raw = boot('unstable', kernel_args + ' tsc=unstable', unstable=True)
+        log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
+        assert b'Marking TSC unstable' in log and b'sched_clock: Marking stable' not in log
+        check_publications(raw, cases, policies)
     if group == 'fair':
         # Repeat with identical instructions and change only the boot grants.
         for label, args in [('missing', kernel_args.removesuffix(',rq.cfs.dequeue')),
                             ('writable', kernel_args + ',task_struct.se.on_rq')]:
-            guest(tmp_path / label, output, image.resolve(), files, launch, label,
-                  kernel_args=args, memory_mib=512, retire_staging=True)
-            denied = output / label
-            assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
-            assert int(gzip.decompress((denied / f'{name}-safe.rc.gz').read_bytes())) == 1
-            log, = (denied / f'{name}-safe-logs').glob('*/*.gz')
-            assert b'unproven guarded entry pair' in gzip.decompress(log.read_bytes())
-            assert json.loads(gzip.decompress((denied / 'remaining.json.gz').read_bytes())) == []
+            check_denial(boot(label, args), name, 'unproven guarded entry pair')
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
-        guest(tmp_path / 'partial', output, image.resolve(), files, launch, 'partial',
-              kernel_args=kernel_args.rsplit(',', 1)[0], memory_mib=512, retire_staging=True)
-        partial = output / 'partial'
-        assert gzip.decompress((partial / 'launch.rc.gz').read_bytes()).strip() == b'0'
+        partial = boot('partial', kernel_args.rsplit(',', 1)[0])
         check_publications(partial, {name: {'safe': 'write to non-allowlisted shared field'}}, policies)
         files[f'{name}/version.o'] = bounded
-        guest(tmp_path / 'bounded', output, image.resolve(), files, launch, 'bounded',
-              kernel_args=kernel_args, memory_mib=512, retire_staging=True)
-        denied = output / 'bounded'
-        assert gzip.decompress((denied / 'launch.rc.gz').read_bytes()).strip() == b'0'
+        denied = boot('bounded', kernel_args)
         check_publications(denied, {name: {'safe': 'cannot write into'}}, policies)
-    if not exercise:
-        return
+    if exercise:
+        check_execution(raw, group)
+
+
+def check_execution(raw, group):
     peers_per_phase = (0, 5) if group == 'fair' else (None,)
     for phase in ('before', 'published', 'after'):
         for peers in peers_per_phase:
@@ -415,6 +421,9 @@ exercise before
                     if group == 'fair':
                         queued, = re.findall(r'fair_erase:.*queued=(\d+)', window)
                         assert int(queued) > peers, window
+                    else:
+                        owner, = re.findall(r'owner=(\d+)', window)
+                        assert re.findall(r'rq_read:.*observed=(\d+)', window) == [owner], window
             else:
                 calls = trace.count('idle_call:')
                 assert calls and trace.count('idle_native:') == (0 if phase == 'published' else calls), trace
