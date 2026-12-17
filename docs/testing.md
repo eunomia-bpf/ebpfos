@@ -79,17 +79,18 @@ requires exactly three per-CPU atomic requests: `__preempt_count` from
 `sched_clock_cpu`. Under the same grants, the guest must refuse
 `update_rq_clock` at the loop check and a copy of the body entered as
 `resched_curr` at the eight-byte `sched_clock_data.clock` write, and
-publish nothing. A second boot is a positive control for a reliable TSC
-only: the test folds the `__sched_clock_stable` load to true, so the
-unstable branch and its exchange loops drop out, and withdraws the
-`sched_clock_data.clock` grant. The guest log must report
-`sched_clock: Marking stable` and no `Marking unstable`, and
-`update_rq_clock` must publish under `safe` with PID scope and roll back.
-Over 16 forks before, during and after publication, that boot probes the
-`update_rq_clock` call in `wake_up_new_task` and the instruction after
-it. All 16 calls must return, and the native body must run once inside
-each call before and after publication and never while it is published.
-The production retry paths are unchanged.
+publish nothing.
+
+`test_fair_publication` keeps `set_next_task_fair` and `update_rq_clock`
+active together for PID 1 on stable and forced unstable TSC boots.
+The scheduler retains both clock retry loops. Before publication, while
+both entries are active and after rollback, each of 16 wakeups must read
+the selected runqueue's CPU exactly once. Each of 16 policy switches
+must dequeue one entity. With five competing tasks, each phase must
+include a remote wakeup. Both native bodies must run once per call
+outside publication and never during it. The guest checks both rollback
+IDs and repeats the denials for missing clock or dequeue permission and
+a writable membership flag.
 
 With `--runtime-tree` and its `inputs/native.bzImage`, the execution-context
 case prepares its own inputs unless supplied explicitly. The
