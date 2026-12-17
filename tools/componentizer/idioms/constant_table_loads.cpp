@@ -528,11 +528,11 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
           if (!sourceBounded && signedIndex && !known.isNonNegative() &&
               !isUIntN(key->getType()->getIntegerBitWidth()-1,source->values.size()-1))
             bounded=false; // A narrow GEP index is sign-extended.
-          // The packed selector already uses just the low bits for a
-          // power-of-two table. Mask the normalized element index instead,
-          // so the verifier can bound the pool access from the instructions.
+          // Every valid index into a power-of-two pool is unchanged by
+          // this mask, including indices normalized after GEP wraparound.
+          // Avoid a linear select chain for the smaller dense tables too.
           const auto count = source->values.size();
-          const bool masked = !bounded && count > 32 && isPowerOf2_64(count);
+          const bool masked = !bounded && isPowerOf2_64(count);
           if (bounded || masked) {
             if (masked) index = builder.CreateAnd(index, builder.getInt64(count - 1));
             auto *type=ArrayType::get(load->getType(),count);
