@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Recover constant byte offsets in integral pointer round trips.
 #include "fixed_global_array_indices.h"
-#include "../btf_image.h"
+#include "../btf_image_types.h"
+#include "source_initializer_witnesses.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -13,6 +14,9 @@
 #include <functional>
 #include <memory>
 #include <optional>
+namespace ebpfos {
+#include "../btf/btf_storage_types.h"
+}
 using namespace llvm;
 namespace {
 struct BaseOffset { Value *base; APInt offset; };
@@ -42,29 +46,31 @@ std::optional<BaseOffset> recover(Value *value,const DataLayout &layout,
   return result;
 }
 struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
-  std::unique_ptr<ebpfos::BTF> image;
-  // Binding drops the initializer. Recover an integer table's extent only
-  // from the allocated native VAR, never from an external declaration alone.
+  std::unique_ptr<ebpfos::ImageTypes> types;
+  // Binding drops the initializer. Match the allocated table and each
+  // row's storage before refining the index. Field accesses stay intact.
   bool nativeArray(GlobalVariable &global) {
     auto *array = dyn_cast<ArrayType>(global.getValueType());
-    if (!array || !array->getElementType()->isIntegerTy() || !global.isDeclaration() ||
+    if (!array || !global.isDeclaration() ||
         global.getSection() != ".ksyms" || global.getAddressSpace() || global.isThreadLocal())
       return false;
-    if (!image) {
-      const char *path = std::getenv("EBPFOS_TYPE_BTF");
-      if (!path || !*path) return false;
-      image = std::make_unique<ebpfos::BTF>(path);
-    }
-    if (!image->data) return false;
-    auto ids = image->storageVariables(global.getName());
+    const char *path = std::getenv("EBPFOS_TYPE_BTF");
+    if (!path || !*path) return false;
+    if (!types)
+      types = std::make_unique<ebpfos::ImageTypes>(path, global.getParent()->getDataLayout(), false);
+    if (!types->valid()) return false;
+    auto &image = types->image;
+    auto ids = image.storageVariables(global.getName());
     if (ids.size() != 1) return false;
-    auto *var = image->type(ids.front());
-    if (btf_var(var)->linkage != BTF_VAR_GLOBAL_ALLOCATED) return false;
-    auto *type = image->type(image->strip(var->type));
-    if (!type || !btf_is_array(type) || btf_array(type)->nelems != array->getNumElements())
+    auto *var = image.type(ids.front());
+    auto *type = image.type(image.strip(var->type));
+    if (!type || !btf_is_array(type) || btf_array(type)->nelems != array->getNumElements() ||
+        !ebpfos::matchesStorage(*types, array, var->type))
       return false;
-    auto *cell = image->type(image->strip(btf_array(type)->type));
-    return cell && btf_is_int(cell) && array->getElementType()->isIntegerTy(cell->size * 8);
+    auto linkage = btf_var(var)->linkage;
+    return linkage == BTF_VAR_GLOBAL_ALLOCATED ||
+           (linkage == BTF_VAR_STATIC && types->storageIdentities(path).contains(
+               global.getName(), types->layout.getTypeAllocSize(array).getFixedValue()));
   }
 
   PreservedAnalyses run(Function &function,FunctionAnalysisManager &analyses) {

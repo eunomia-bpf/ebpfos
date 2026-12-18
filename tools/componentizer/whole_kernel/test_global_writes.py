@@ -14,6 +14,9 @@ int reader(void) { return scalar+bytes[7]+local+readonly; }
 void variable(unsigned offset) { bytes[offset&15]=1; }
 int indexed(int offset) { return bytes[offset]; }
 unsigned char *address(int offset) { return &bytes[offset]; }
+struct row { unsigned key, value; };
+extern struct row rows[8] __attribute__((section(".ksyms")));
+unsigned field(int offset) { return rows[offset].value; }
 void forwarded(int *pointer) { *pointer=1; }
 void caller(void) { forwarded(&scalar); }
 '''
@@ -33,7 +36,9 @@ def test_global_writes(tmp_path):
     plugin = toolchain.path('offsets.so')
     image = tmp_path/'image.o'
     for storage, expected in [('unsigned char bytes[16]', 1), ('unsigned char bytes[32]', 0),
-                              ('unsigned short bytes[16]', 0), ('unsigned char other[16]', 0)]:
+                              ('unsigned short bytes[16]', 0), ('unsigned char other[16]', 0),
+                              ('struct row {unsigned key, value;} rows[8]', 1),
+                              ('struct row {unsigned long key;} rows[8]', 0)]:
         subprocess.run(['clang-18', '-target', 'bpf', '-g', '-c', '-x', 'c', '-', '-o', image],
                        input=storage+';', text=True, check=True)
         ir = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
