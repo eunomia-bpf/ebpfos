@@ -5,6 +5,8 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/PatternMatch.h"
+#include "llvm/IR/ProfDataUtils.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
@@ -68,6 +70,46 @@ static bool resumeSite(CallInst &c) {
       format->getInitializer()->isNullValue() && flags && flags->getBitWidth()==32 &&
       flags->equalsInt(0x903) && size && size->getBitWidth()==64 && size->equalsInt(12);
 }
+// A clear bit bypasses both the secondary flag load and the cold call.
+// Keep the second test out of line so BPF can branch directly on a set bit.
+static void splitFlagTest(BasicBlock *arm) {
+  auto *pred=arm->getSinglePredecessor();
+  auto *br=cast<BranchInst>(pred->getTerminator());
+  auto *either=dyn_cast<BinaryOperator>(br->getCondition());
+  if(br->getSuccessor(1)!=arm || !either || either->getOpcode()!=Instruction::Or ||
+     !either->hasOneUse() || either->getParent()!=pred)return;
+  auto maskTest=[&](Value *value) -> BinaryOperator* {
+    auto *cmp=dyn_cast<ICmpInst>(value);
+    if(!cmp || cmp->getPredicate()!=ICmpInst::ICMP_EQ || cmp->getParent()!=pred ||
+       !PatternMatch::match(cmp->getOperand(1),PatternMatch::m_Zero()))return nullptr;
+    auto *mask=dyn_cast<BinaryOperator>(cmp->getOperand(0));
+    return mask && mask->getParent()==pred && mask->getOpcode()==Instruction::And &&
+           isa<ConstantInt>(mask->getOperand(1)) ? mask : nullptr;
+  };
+  auto *first=either->getOperand(0), *second=either->getOperand(1);
+  auto *mask=maskTest(second);
+  if(!mask || !maskTest(first) || !second->hasOneUse() || !mask->hasOneUse())return;
+  auto *load=dyn_cast<LoadInst>(mask->getOperand(0));
+  if(!load || load->getParent()!=pred || !load->isSimple() || !load->hasOneUse() ||
+     !isa<GlobalVariable>(load->getPointerOperand()))return;
+  for(auto *i=load->getNextNode();i!=br;i=i->getNextNode())
+    if(i->mayHaveSideEffects() || i->mayReadFromMemory())return;
+
+  auto *join=br->getSuccessor(0);
+  auto *check=BasicBlock::Create(pred->getContext(),"check.flag",pred->getParent(),arm);
+  auto *test=BranchInst::Create(join,arm,second,check);
+  test->setDebugLoc(br->getDebugLoc());
+  for(auto &phi:join->phis())phi.addIncoming(phi.getIncomingValueForBlock(pred),check);
+  arm->replacePhiUsesWith(pred,check);
+  br->setCondition(first);
+  br->setSuccessor(1,check);
+  br->setMetadata(LLVMContext::MD_prof,nullptr);
+  either->eraseFromParent();
+  load->moveBefore(test);
+  mask->moveBefore(test);
+  cast<Instruction>(second)->moveBefore(test);
+}
+
 inline int lower(const char *input, const char *sitesFile, const char *output) {
   std::ifstream records(sitesFile);
   std::map<std::string,uint32_t> table;
@@ -119,6 +161,52 @@ inline int lower(const char *input, const char *sitesFile, const char *output) {
     site->eraseFromParent();
     if(call->getNextNode()!=next || !next)return 5;
     outs()<<next->getOpcodeName()<<"\n";
+  }
+  // Move complete cold call arms, including post-warning reloads.
+  // Keep address computations in their original forward control flow.
+  for(auto &entry:*mod) {
+    if(entry.hasLocalLinkage() || !entry.getSection().starts_with("component/"))continue;
+    // BPF can branch on a set bit directly, but has no jump-if-clear.
+    // Put the join first for unprofiled optional work gated by an i1 argument.
+    SmallVector<BranchInst*,4> flags;
+    for(auto &block:entry) {
+      auto *br=dyn_cast<BranchInst>(block.getTerminator());
+      if(br && br->isConditional() && isa<Argument>(br->getCondition()) &&
+         !br->getMetadata(LLVMContext::MD_prof))
+        flags.push_back(br);
+    }
+    for(auto *br:flags) {
+      auto *arm=br->getSuccessor(0), *join=br->getSuccessor(1);
+      if(arm!=br->getParent()->getNextNode() || !arm->getSinglePredecessor() ||
+         !join->getPrevNode() || join->getPrevNode()->getSingleSuccessor()!=join)
+        continue;
+      auto *end=arm;
+      while(end && end!=join)end=end->getNextNode();
+      if(end)entry.splice(entry.end(),&entry,arm->getIterator(),join->getIterator());
+    }
+    SmallVector<BasicBlock*,8> cold;
+    for(auto &pred:entry) {
+      auto *guard=dyn_cast<BranchInst>(pred.getTerminator());
+      uint64_t taken,other;
+      if(!guard || !guard->isConditional() ||
+         !extractBranchWeights(*guard,taken,other) || taken==other)continue;
+      unsigned unlikely=taken>other ? 1 : 0;
+      auto *arm=guard->getSuccessor(unlikely);
+      if(pred.getNextNode()!=arm || arm->getSinglePredecessor()!=&pred ||
+         !arm->getSingleSuccessor() || arm->getNextNode()!=guard->getSuccessor(1-unlikely))
+        continue;
+      for(auto &inst:*arm) {
+        auto *call=dyn_cast<CallInst>(&inst);
+        if(call && call->getCalledFunction() && !call->getCalledFunction()->isIntrinsic()) {
+          cold.push_back(arm);
+          break;
+        }
+      }
+    }
+    for(auto *arm:cold) {
+      arm->moveAfter(&entry.back());
+      splitFlagTest(arm);
+    }
   }
   if(verifyModule(*mod,&errs()))return 6;
   std::error_code ec;raw_fd_ostream out(output,ec,sys::fs::OF_None);
