@@ -320,6 +320,34 @@ def cause_rows(config):
     return causes
 
 
+def verified_census(argv):
+    """Verify a prepared image in parallel guests with one active proof per guest."""
+    parser = argparse.ArgumentParser(prog='python3 -m tools.eval verified-census',
+                                     description=verified_census.__doc__)
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--jobs', type=int, default=0, help='guest limit, zero sizes from available memory')
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args(argv)
+    tree, out = args.tree.resolve(), args.out.resolve()
+    inputs = tree/'inputs'
+    # Concurrent proofs compete for unreclaimable slab. Keep the supervisor
+    # on a second vCPU and reclaim all guest state at each batch boundary.
+    # The normal 60 CPU seconds per load still apply, including on retries.
+    invocation = command('tools.aot.census_export', dict(
+        verify_only=True, files=inputs/'prepared/export/files.json',
+        constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
+        kernel_image=inputs/'native.bzImage', run=out/'guests', output=out,
+        jobs=args.jobs, cpus=2, batch_size=128, memory_mib=6144, load_jobs=1,
+        load_cpu_seconds=60, native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
+        config=tree/'kernel.config', source_config=tree/'kernel.config',
+        baseline_manifest=inputs/'export/manifest.json', timeout_seconds=3600))
+    if args.dry_run:
+        print(json.dumps(invocation))
+        return 0
+    return subprocess.call(invocation)
+
+
 def verification_rows(config):
     """Read normal admission separately from successful trusted export/boot."""
     census = config.get('verification_census')

@@ -262,6 +262,16 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
         # renamed copy and report it unknown.
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory)
+            from tools.eval.cli import main
+            with patch.object(subprocess, 'call', return_value=7) as launch:
+                self.assertEqual(main(['verified-census', '--tree', directory,
+                                       '--out', str(p/'results'), '--jobs', '3']), 7)
+            argv, = launch.call_args.args
+            self.assertEqual(argv[:4], [sys.executable, '-m', 'tools.aot.census_export', '--verify-only'])
+            for option, value in {'--jobs': '3', '--load-jobs': '1', '--load-cpu-seconds': '60',
+                                  '--batch-size': '128', '--files': str(p/'inputs/prepared/export/files.json'),
+                                  '--output': str(p/'results')}.items():
+                self.assertEqual(argv[argv.index(option)+1], value)
             batch=p/'batch-000';batch.mkdir()
             (batch/'image.tsv').write_text(
                 'object-0.o\taudit_cb.23343\taudit_cb.23343\tauto\tframes-0.tsv\n'
