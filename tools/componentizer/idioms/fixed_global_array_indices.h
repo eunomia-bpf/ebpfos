@@ -389,7 +389,8 @@ inline unsigned boundGlobalRecordFieldAccesses(llvm::Function &function,
 // Pointer escapes/further arithmetic and possibly wrapping GEPs do not supply
 // this access-domain argument. No memory or pointer contract is introduced.
 inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
-                                            llvm::ScalarEvolution &evolution) {
+                                            llvm::ScalarEvolution &evolution,
+                                            llvm::function_ref<bool(llvm::GlobalVariable &)> nativeArray) {
   using namespace llvm;
   if (!Triple(function.getParent()->getTargetTriple()).isBPF()) return 0;
   const auto &layout = function.getParent()->getDataLayout();
@@ -401,15 +402,20 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
   struct CountPlan { llvm::ICmpInst *comparison; unsigned side; uint64_t count; };
   SmallVector<CountPlan, 4> countPlans;
   for (GetElementPtrInst *gep : geps) {
-    auto *global = fixedGlobalAllocation(gep->getPointerOperand());
     auto *array = dyn_cast<ArrayType>(gep->getSourceElementType());
-    if (!global || global->getValueType() != array || !array ||
-        !array->getNumElements() || gep->getNumIndices() < 2) continue;
+    if (!array || !array->getNumElements() || gep->getNumIndices() < 2 ||
+        isa<Constant>(gep->getOperand(2))) continue;
+    auto *global = fixedGlobalAllocation(gep->getPointerOperand());
+    if (!global) {
+      global = dyn_cast<GlobalVariable>(gep->getPointerOperand());
+      if (!global || global->getValueType() != array || !nativeArray(*global)) continue;
+    }
+    if (global->getValueType() != array) continue;
     auto *zero = dyn_cast<ConstantInt>(gep->getOperand(1));
     Value *index = gep->getOperand(2);
     auto *integer = dyn_cast<IntegerType>(index->getType());
     Type *element = array->getElementType();
-    if (!zero || !zero->isZero() || !integer || isa<Constant>(index) ||
+    if (!zero || !zero->isZero() || !integer ||
         !element->isSized() || layout.getTypeAllocSize(element).isScalable()) continue;
     uint64_t stride = layout.getTypeAllocSize(element).getFixedValue();
     // A whole scalar cell keeps the existing access graph. An exact scalar
