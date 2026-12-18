@@ -774,7 +774,8 @@ public:
     if(!variable->isDefinition() || variable->getLinkageName()!=global.getName())return {};
     std::optional<StaticAllocation> storage;
     auto name=find(global,/*matchExtent=*/false,&storage);
-    if(!name || !storage || storage->bytes!=array->getNumElements() ||
+    if(!name || !storage || storage->section!=".rodata" ||
+        storage->bytes!=array->getNumElements() ||
         !allocations.contains(*name,storage->bytes))return {};
     return name;
   }

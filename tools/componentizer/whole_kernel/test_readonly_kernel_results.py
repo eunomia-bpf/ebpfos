@@ -116,10 +116,15 @@ def test_readonly_kernel_results(tmp_path):
     ir = subprocess.check_output([*flags, '-S', '-emit-llvm', '-o', '-'], text=True)
     ir = ir.replace('internal constant [4 x i8] c"abc\\00"', 'external constant [4 x i8], section ".ksyms"')
     plugin = toolchain.path('kernel-globals.so')
-    for candidate, name in [(ir, 'label.2'), (ir.replace('[4 x i8]', '[5 x i8]'), 'label.1'),
-                            (ir.replace('isLocal: true', 'isLocal: false'), 'label.1'),
-                            (ir.replace('external constant', 'external global'), 'label.1')]:
+    def check(candidate, name):
         out = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
             '-passes=ebpfos-native-kernel-globals,verify', '-S', '-o', '-', '-'],
             input=candidate, text=True, env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(image)})
         assert '@'+name+' = external ' in out and 'ret ptr @'+name in out
+
+    check(ir, 'label.2')
+    check(ir.replace('[4 x i8]', '[5 x i8]'), 'label.1')
+    check(ir.replace('isLocal: true', 'isLocal: false'), 'label.1')
+    check(ir.replace('external constant', 'external global'), 'label.1')
+    subprocess.run(['llvm-objcopy-18', '--rename-section', '.rodata=.init.rodata', image], check=True)
+    check(ir, 'label.1')
