@@ -16,6 +16,7 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/IPO/AlwaysInliner.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
@@ -35,6 +36,65 @@ static std::string text(const json::Object &object, StringRef key) {
   if (!value || value->empty()) report_fatal_error("missing native component name");
   return value->str();
 }
+// A private wrapper may guard some work and then forward its arguments.
+// Keep the writes in their original owner, but let the caller skip that
+// frame entirely on the direct path. Move the test, never repeat its load.
+static void splitGuardedForwarder(Function &wrapper) {
+  if (!wrapper.hasLocalLinkage() || !wrapper.hasOneUse() || wrapper.size()!=3 ||
+      !wrapper.getReturnType()->isVoidTy() || wrapper.isVarArg()) return;
+  auto *call=dyn_cast<CallInst>(*wrapper.user_begin());
+  if (!call || call->getCalledFunction()!=&wrapper || call->isMustTailCall() ||
+      call->hasOperandBundles() || call->isConvergent() ||
+      !call->getFunction()->getSection().starts_with("component/"))
+    return;
+  auto &entry=wrapper.getEntryBlock();
+  auto *guard=dyn_cast<BranchInst>(entry.getTerminator());
+  if (!guard || !guard->isConditional()) return;
+  auto *join=guard->getSuccessor(0), *work=guard->getSuccessor(1);
+  if (!isa<ReturnInst>(join->getTerminator())) std::swap(join,work);
+  auto *ret=dyn_cast<ReturnInst>(join->getTerminator());
+  auto *forward=dyn_cast<CallInst>(join->getFirstNonPHIOrDbg());
+  if (!ret || !forward || join->sizeWithoutDebug()!=2 || !forward->use_empty() ||
+      !forward->isTailCall() || forward->isMustTailCall() || forward->hasOperandBundles() ||
+      forward->isConvergent() || forward->isUsedByMetadata() ||
+      !forward->getCalledFunction() || !forward->getCalledFunction()->hasLocalLinkage() ||
+      forward->arg_size()!=wrapper.arg_size() || work->getSingleSuccessor()!=join ||
+      work->getSinglePredecessor()!=&entry) return;
+  for (auto &arg:wrapper.args())
+    if (forward->getArgOperand(arg.getArgNo())!=&arg || !arg.hasAttribute(Attribute::NoUndef) ||
+        arg.hasPointeeInMemoryValueAttr() || call->isPassPointeeByValueArgument(arg.getArgNo())) return;
+
+  auto *cmp=dyn_cast<ICmpInst>(guard->getCondition());
+  if (!cmp || !cmp->hasOneUse() || cmp->isUsedByMetadata() || !isa<ConstantInt>(cmp->getOperand(1))) return;
+  auto *load=dyn_cast<LoadInst>(cmp->getOperand(0));
+  if (!load || !load->isSimple() || !load->hasOneUse() || load->isUsedByMetadata()) return;
+  auto *field=dyn_cast<GetElementPtrInst>(load->getPointerOperand());
+  if (!field || !field->hasAllConstantIndices() || !isa<Argument>(field->getPointerOperand()) ||
+      field->getParent()!=&entry || load->getParent()!=&entry || cmp->getParent()!=&entry ||
+      entry.sizeWithoutDebug()!=4 || isa<PHINode>(work->front())) return;
+
+  auto *base=cast<Argument>(field->getPointerOperand());
+  auto *address=field->clone();
+  address->setOperand(0,call->getArgOperand(base->getArgNo()));
+  address->setDebugLoc(call->getDebugLoc());
+  address->insertBefore(call);
+  load->setOperand(0,address);
+  auto moveToCaller=[&](Instruction *inst) {
+    inst->setDebugLoc(call->getDebugLoc());
+    inst->moveBefore(call);
+  };
+  moveToCaller(load);
+  moveToCaller(cmp);
+  if (guard->getSuccessor(0)==join) cmp->setPredicate(cmp->getInversePredicate());
+  BranchInst::Create(work,guard);
+  guard->eraseFromParent();
+  for (unsigned i=0;i<call->arg_size();++i) forward->setArgOperand(i,call->getArgOperand(i));
+  forward->setTailCall(false);
+  moveToCaller(forward);
+  call->setTailCall(false);
+  call->moveBefore(SplitBlockAndInsertIfThen(cmp,forward,false));
+}
+
 // Each C varargs call already supplies a complete physical operand list.
 // Keep that list in its native import's BTF instead of asking a fixed BPF
 // call descriptor to represent an ellipsis. The native relocation target,
@@ -261,6 +321,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     function.deleteBody();function.setSection("");
     function.setLinkage(GlobalValue::ExternalLinkage);
   }
+  for (auto &function : *module) splitGuardedForwarder(function);
   specializeVariadicImports(*module);
   // Retained lowered units can still carry ordinary native declarations.
   // Describe their existing boundary just as Source extraction does, so
