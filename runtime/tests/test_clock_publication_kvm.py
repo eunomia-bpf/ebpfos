@@ -219,8 +219,9 @@ def check_readers(request, tmp_path, group, cases, policies):
                            check=True)
         if group in ('idle', 'rq', 'fair'):
             if group == 'idle':
-                with pytest.raises(ValueError, match='linked warnings differ from resident sites'):
+                with pytest.raises(subprocess.CalledProcessError) as rejected:
                     warning_sites.lower(native, [name, 'update_rq_clock'], typed, work/'extra.bc')
+                assert rejected.value.returncode == 3 and not (work/'extra.bc').exists()
             resumed = work/'resumed.bc'
             ids = warning_sites.lower(native, owners, typed, resumed)
             assert len(ids) == (3 if group == 'idle' else 4)
@@ -251,11 +252,13 @@ def check_readers(request, tmp_path, group, cases, policies):
         bind(body, name, work)
         obj = work / 'version.o'
         emit = [codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
-                '--koperation-bindings=' + str(work / 'koperation-bindings.csv'), '--aot-pool-namespace=' + unit,
-                '--source-invariants']
+                '--koperation-bindings=' + str(work / 'koperation-bindings.csv'), '--aot-pool-namespace=' + unit]
         subprocess.run([*emit, body, '-o', obj], check=True)
-        sections = ELF(obj, machine=247).sections
+        elf = ELF(obj, machine=247)
+        sections = elf.sections
         assert not any(s.data for s in sections if s.name == '.bpf.native')
+        btf, = (s.data for s in sections if s.name == '.BTF')
+        assert b'source:unchecked:' not in btf, name
         code, = (s.data for s in sections if s.name == 'component/' + name)
         if group in ('rq', 'fair'):
             types = btf_types(obj)
@@ -322,7 +325,6 @@ def check_readers(request, tmp_path, group, cases, policies):
         if group == 'clock':
             assert (0x85, 0x40, 0, descriptor) in struct.iter_unpack('<BBhi', code), name
         if group == 'idle':
-            btf, = (s.data for s in sections if s.name == '.BTF')
             assert btf.count(b'component.write/') == len(fields)
             assert all(f'component.write/runqueues/{field}\0'.encode() in btf for field in fields)
             # Keep the instructions, omit the shared field requests and nominal writer ABI.
@@ -333,7 +335,6 @@ def check_readers(request, tmp_path, group, cases, policies):
             assert alt['component/' + name] == code
             assert b'component.write/' not in alt['.BTF']
             calls = {i * 8 for i, (op, *_) in enumerate(struct.iter_unpack('<BBhi', code)) if op == 0x85}
-            elf = ELF(obj, machine=247)
             rel, = (i for i, s in enumerate(sections) if s.name == '.relcomponent/' + name)
             assert len(calls) == 3
             assert calls == {off for off, info in elf.relocation_entries(rel)
@@ -398,7 +399,7 @@ PY
     if exercise:
         launch += 'exercise after\n'
 
-    def boot(label, args, *, unstable=False):
+    def boot(label, args, verdicts=cases, *, unstable=False):
         guest(tmp_path / label, output, image.resolve(), files, launch, label,
               kernel_args=args, require_tsc=not unstable, memory_mib=512, retire_staging=True)
         raw = output / label
@@ -408,13 +409,8 @@ PY
             expected, = (s.data for s in sections if s.name == section)
             with gzip.open(raw / (filename + '.gz')) as stream:
                 assert expected and stream.read() == expected
+        check_publications(raw, verdicts, policies)
         return raw
-
-    def check_denial(raw, entry, reason):
-        assert int(gzip.decompress((raw / f'{entry}-safe.rc.gz').read_bytes())) == 1
-        log, = (raw / f'{entry}-safe-logs').glob('*/*.gz')
-        assert reason in gzip.decompress(log.read_bytes()).decode()
-        assert json.loads(gzip.decompress((raw / 'remaining.json.gz').read_bytes())) == []
 
     if retry:
         # The registered entry reaches the original retry loop. Its progress remains unproven.
@@ -422,48 +418,39 @@ PY
         offset = sum(next(m['bits_offset'] for m in layout[owner]['members'] if m['name'] == field)
                      for owner, field in [('__percpu_layout', 'sched_clock_data'), ('sched_clock_data', 'clock')])
         denial = f'write to non-allowlisted shared field off={offset // 8} size=8'
-        raw = boot('retry', kernel_args)
-        check_denial(raw, name, 'infinite loop detected')
-        check_denial(raw, 'resched_curr', denial)
+        boot('retry', kernel_args, {name: {'safe': 'infinite loop detected'}, 'resched_curr': {'safe': denial}})
         return
 
     raw = boot(group, kernel_args)
-    check_publications(raw, cases, policies)
     if group == 'fair':
         log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
         assert b'sched_clock: Marking stable' in log and b'sched_clock: Marking unstable' not in log
         check_execution(raw, group)
         for label, args in [('missing', kernel_args.replace(',rq.cfs.dequeue', '')),
                             ('writable', kernel_args + ',task_struct.se.on_rq')]:
-            check_denial(boot(label, args), 'set_next_task_fair', 'unproven guarded entry pair')
+            boot(label, args, {'set_next_task_fair': {'safe': 'unproven guarded entry pair'}})
         site = next(w for w in warnings if w.startswith('update_rq_clock:'))
         for label, args, reason in [
                 ('missing-clock', kernel_args.replace(',rq.clock.read', ''), 'unproven guarded entry CPU'),
                 ('missing-warning', kernel_args.replace(',' + site + ',', ','),
                  'warning site not granted for ' + site)]:
-            denied = boot(label, args)
-            check_denial(denied, 'update_rq_clock', reason)
-            check_publications(denied, {'set_next_task_fair': {}}, policies)
+            boot(label, args, {'set_next_task_fair': {}, 'update_rq_clock': {'safe': reason}})
         raw = boot('unstable', kernel_args + ' tsc=unstable', unstable=True)
         log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
         assert b'Marking TSC unstable' in log and b'sched_clock: Marking stable' not in log
-        check_publications(raw, cases, policies)
         files['update_rq_clock/version.o'] = repeated
-        denied = boot('repeated', kernel_args)
-        check_denial(denied, 'update_rq_clock', 'unproven guarded entry CPU')
-        check_publications(denied, {'set_next_task_fair': {}}, policies)
+        boot('repeated', kernel_args, {'set_next_task_fair': {},
+                                       'update_rq_clock': {'safe': 'unproven guarded entry CPU'}})
         without_sum = kernel_args.replace(',__percpu_layout.runqueues.cfs.avg.runnable_sum', '')
-        refusal = 'write to non-allowlisted shared field'
-        check_denial(boot('missing-sum', without_sum), 'set_next_task_fair', refusal)
+        refusal = {'set_next_task_fair': {'safe': 'write to non-allowlisted shared field'}}
+        boot('missing-sum', without_sum, refusal)
         files['set_next_task_fair/version.o'] = no_lock
-        check_denial(boot('unlocked', kernel_args), 'set_next_task_fair', refusal)
+        boot('unlocked', kernel_args, refusal)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
-        partial = boot('partial', kernel_args.rsplit(',', 1)[0])
-        check_publications(partial, {name: {'safe': 'write to non-allowlisted shared field'}}, policies)
+        boot('partial', kernel_args.rsplit(',', 1)[0], {name: {'safe': 'write to non-allowlisted shared field'}})
         files[f'{name}/version.o'] = bounded
-        denied = boot('bounded', kernel_args)
-        check_publications(denied, {name: {'safe': 'cannot write into'}}, policies)
+        boot('bounded', kernel_args, {name: {'safe': 'cannot write into'}})
     if exercise:
         check_execution(raw, group)
 
