@@ -320,6 +320,15 @@ def cause_rows(config):
     return causes
 
 
+def recovered_loads(original, retries):
+    """A retry answers a missing load, never a rejection or a budget stop."""
+    def key(row):
+        return row['object'], row['program'], row['function']
+    answers = {key(row): row for row in retries}
+    return [answers.get(key(row), row) if row['status'] in ('incomplete', 'load_infrastructure')
+            else row for row in original]
+
+
 def verified_census(argv):
     """Verify a prepared image in parallel guests with one active proof per guest."""
     parser = argparse.ArgumentParser(prog='python3 -m tools.eval verified-census',
@@ -327,9 +336,12 @@ def verified_census(argv):
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=0, help='guest limit, zero sizes from available memory')
+    parser.add_argument('--retry', action='store_true',
+                        help='retry unanswered loads in --out on the same image, report in --out/combined')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     tree, out = args.tree.resolve(), args.out.resolve()
+    run = out/'retry' if args.retry else out
     inputs = tree/'inputs'
     # Concurrent proofs compete for unreclaimable slab. Keep the supervisor
     # on a second vCPU and reclaim all guest state at each batch boundary.
@@ -337,15 +349,32 @@ def verified_census(argv):
     invocation = command('tools.aot.census_export', dict(
         verify_only=True, files=inputs/'prepared/export/files.json',
         constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
-        kernel_image=inputs/'native.bzImage', run=out/'guests', output=out,
-        jobs=args.jobs, cpus=2, batch_size=128, memory_mib=6144, load_jobs=1,
+        kernel_image=inputs/'native.bzImage', run=run/'guests', output=run,
+        jobs=args.jobs, cpus=2, batch_size=128, memory_mib=12288 if args.retry else 6144,
+        retry_census=out if args.retry else None, load_jobs=1,
         load_cpu_seconds=60, native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
         config=tree/'kernel.config', source_config=tree/'kernel.config',
-        baseline_manifest=inputs/'export/manifest.json', timeout_seconds=3600))
+        baseline_manifest=None if args.retry else inputs/'export/manifest.json', timeout_seconds=3600))
     if args.dry_run:
         print(json.dumps(invocation))
         return 0
-    return subprocess.call(invocation)
+    rc = subprocess.call(invocation)
+    if rc or not args.retry:
+        return rc
+    from tools.aot.census_export import summarize_verification
+    from tools.common import census_diagnostics
+    # Keep both raw runs intact. The denominator still comes from the entire
+    # original plan, including any entries the retry could not load.
+    rows = recovered_loads(census_diagnostics(out), census_diagnostics(run))
+    combined = out/'combined'
+    combined.mkdir(exist_ok=True)
+    for plan in out.glob('batch-*/image.tsv'):
+        folder = combined/plan.parent.name
+        folder.mkdir(exist_ok=True)
+        shutil.copyfile(plan, folder/plan.name)
+    shutil.copyfile(run/'kernel.config', combined/'kernel.config')
+    summarize_verification(combined, rows, baseline_manifest=inputs/'export/manifest.json')
+    return 0
 
 
 def verification_rows(config):

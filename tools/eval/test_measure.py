@@ -277,6 +277,28 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 'object-0.o\taudit_cb.23343\taudit_cb.23343\tauto\tframes-0.tsv\n'
                 'object-1.o\tgone\tgone\tauto\tframes-1.tsv\n'
                 + 'object-2.o\twide\twide\tauto\tframes-2.tsv\t0\ttable\n')
+            original = [dict(object=f'object-{i}.o', program=name, function=name,
+                             status=status, first_error_class=status, native_sequence=False,
+                             batch='batch-000', bodies=1)
+                        for i, (name, status) in enumerate([('audit_cb.23343', 'incomplete'),
+                                                            ('gone', 'rejected'), ('wide', 'budget_exceeded')])]
+            (p/'diagnostics.json').write_text(json.dumps(original))
+            retry = p/'retry'
+            retry.mkdir()
+            (p/'inputs/export').mkdir(parents=True)
+            (p/'inputs/export/manifest.json').write_text('[]')
+            (retry/'kernel.config').write_text('')
+            (retry/'diagnostics.json').write_text(json.dumps([
+                dict(r, status='verified', first_error_class='verified') for r in original]))
+            with patch.object(subprocess, 'call', return_value=0) as launch:
+                self.assertEqual(main(['verified-census', '--tree', directory, '--out', directory, '--retry']), 0)
+            argv, = launch.call_args.args
+            self.assertEqual(argv[argv.index('--retry-census')+1], directory)
+            self.assertEqual(argv[argv.index('--memory-mib')+1], '12288')
+            self.assertEqual(measure.census_definitions(p/'combined'), measure.census_definitions(p))
+            self.assertEqual([r['status'] for r in measure.table(p/'combined/entries.csv')],
+                             ['verified', 'rejected', 'budget_exceeded'])
+            self.assertEqual(json.loads((p/'diagnostics.json').read_text()), original)
             with (p/'entries.csv').open('w') as stream:
                 writer=csv.DictWriter(stream,['function','status','first_error_class','first_diagnostic'])
                 writer.writeheader()
