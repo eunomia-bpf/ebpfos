@@ -54,7 +54,7 @@ inline llvm::GlobalVariable *fixedGlobalAllocation(llvm::Value *base) {
 // Scalarized record accesses retain one row address and constant field offsets.
 // Check the complete use graph before refining that row's existing index.
 inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
-                                           llvm::ScalarEvolution &evolution) {
+    llvm::ScalarEvolution &evolution, llvm::function_ref<bool(llvm::GlobalVariable &)> nativeArray) {
   using namespace llvm;
   const auto &layout = function.getParent()->getDataLayout();
   if (!Triple(function.getParent()->getTargetTriple()).isBPF() ||
@@ -103,10 +103,14 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     auto *row = dyn_cast<GetElementPtrInst>(&instruction);
     if (!row) continue;
     auto *global = fixedGlobalAllocation(row->getPointerOperand());
-    auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
-    if (!global || !global->hasDefinitiveInitializer() ||
-        global->isThreadLocal() || global->getAddressSpace() ||
-        global->getSection().contains("percpu")) continue;
+    bool resident = !global;
+    if (resident) global = dyn_cast<GlobalVariable>(row->getPointerOperand());
+    if (!global) continue;
+    auto *array = dyn_cast<ArrayType>(global->getValueType());
+    // Binding removes the initializer. Only recover a whole row of an
+    // exact resident array, never a scalar reinterpretation of its storage.
+    if (resident && (!array || row->getResultElementType() != array->getElementType() ||
+                     !nativeArray(*global))) continue;
     bool scalarView = row->getNumIndices() == 1 &&
         row->getSourceElementType()->isIntegerTy() &&
         (!array || row->getSourceElementType() != array->getElementType());
@@ -207,7 +211,7 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     }
     SmallVector<std::pair<Value *, uint64_t>, 8> pending{{row, offset}};
     SmallPtrSet<Value *, 16> seen;
-    bool accessed = false, supported = true;
+    bool accessed = false, supported = true, written = false;
     SmallVector<LoadInst *, 8> witnesses;
     SmallVector<CallBase *, 4> calls;
     while (!pending.empty() && supported) {
@@ -267,6 +271,7 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
             value->getIntegerBitWidth() > 64 || !isPowerOf2_32(value->getIntegerBitWidth()) ||
             layout.getTypeStoreSize(value) > stride - offset ||
             (!record && (offset || layout.getTypeStoreSize(value) != stride))) { supported = false; break; }
+        if (isa<StoreInst, AtomicRMWInst>(user)) written = true;
         if (auto *load = dyn_cast<LoadInst>(user)) witnesses.push_back(load);
         accessed = true;
       }
@@ -275,6 +280,10 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
       supported &= llvm::any_of(witnesses, [&](LoadInst *load) {
         return dominance.dominates(load, call);
       });
+    // A resident update can be one word RMW, one packed store, or a
+    // scalarized write through several field addresses. Ordinary reads and
+    // escaping addresses keep their existing lowering.
+    if (resident && (!written || !calls.empty())) continue;
     if (supported && accessed) plans.push_back({row, operand, count});
   }
   for (auto [row, operand, count] : plans) {

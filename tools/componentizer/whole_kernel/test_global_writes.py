@@ -21,6 +21,11 @@ unsigned field(int offset) { return rows[offset].value; }
 unsigned first(int offset) { return rows[offset].key; }
 unsigned char partial(int offset) { return *(unsigned char *)&rows[offset]; }
 struct row *escaped(int offset) { return rows + offset; }
+void replace(int offset, unsigned long bits) {
+    __builtin_memcpy(&rows[offset], &bits, sizeof bits);
+}
+extern unsigned long words[4] __attribute__((section(".ksyms")));
+void mark(unsigned index) { __atomic_fetch_or(&words[index], 1, __ATOMIC_SEQ_CST); }
 struct group { unsigned id; struct row entry; };
 extern struct group groups[8] __attribute__((section(".ksyms")));
 unsigned nested(int offset) { return groups[offset].entry.key; }
@@ -46,7 +51,8 @@ def test_global_writes(tmp_path):
     image = tmp_path/'image.o'
     for storage, expected in [('unsigned char bytes[16]', 1), ('unsigned char bytes[32]', 0),
                               ('unsigned short bytes[16]', 0), ('unsigned char other[16]', 0),
-                              ('struct row {unsigned key, value;} rows[8]', 2),
+                              ('struct row {unsigned key, value;} rows[8]', 3),
+                              ('unsigned long words[4]', 1), ('unsigned long words[8]', 0),
                               ('struct group {unsigned id; struct row {unsigned key, value;} entry;} groups[8]', 1),
                               ('struct row {unsigned long key;} rows[8]', 0)]:
         subprocess.run(['clang-18', '-target', 'bpf', '-g', '-c', '-x', 'c', '-', '-o', image],
