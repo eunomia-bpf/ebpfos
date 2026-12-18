@@ -758,6 +758,26 @@ public:
   SourceStaticVariables(const char *image,const StaticDataIdentities &objects):path(image),allocations(objects) {}
   // Read the native DWARF now (otherwise the first find does), so a caller can time it apart.
   void prepare(llvm::Module &module) {if(!loaded)load(module);}
+  // A retained constant may already be a relocation when a new native link
+  // renumbers file-local objects. Recover only the spelling of a missing
+  // symbol. The original declaration, type and access permissions stay intact.
+  std::optional<std::string> retainedConstant(llvm::GlobalVariable &global) {
+    using namespace llvm;
+    auto *array=dyn_cast<ArrayType>(global.getValueType());
+    if(!array || !array->getElementType()->isIntegerTy(8) || !global.isConstant() ||
+        !global.isDeclaration() || !global.hasExternalLinkage() || global.isThreadLocal() ||
+        global.getAddressSpace() || !allocations.absent(global.getName()))return {};
+    SmallVector<DIGlobalVariableExpression *,2> source;
+    global.getDebugInfo(source);
+    if(source.size()!=1 || !sourceKey(source,false,{},true))return {};
+    auto *variable=source.front()->getVariable();
+    if(!variable->isDefinition() || variable->getLinkageName()!=global.getName())return {};
+    std::optional<StaticAllocation> storage;
+    auto name=find(global,/*matchExtent=*/false,&storage);
+    if(!name || !storage || storage->bytes!=array->getNumElements() ||
+        !allocations.contains(*name,storage->bytes))return {};
+    return name;
+  }
   template<class Eligible>
   llvm::DenseMap<llvm::GlobalVariable *,std::string> bindNames(llvm::Module &module,
       Eligible eligible) {
@@ -768,7 +788,8 @@ public:
       // Extraction can promote C statics to weak/ODR linkage. The source
       // declaration and unique native allocation, not LLVM linkage, bind them.
       if(eligible(global))
-        if(auto native=find(global,/*matchExtent=*/false);native && *native!=global.getName()) {
+        if(auto native=global.getSection()==".ksyms" ? retainedConstant(global) :
+            find(global,/*matchExtent=*/false);native && *native!=global.getName()) {
           targets[&global]=*native;++claims[*native];
         }
     // Resolve the entire naming permutation before changing LLVM's symbol
