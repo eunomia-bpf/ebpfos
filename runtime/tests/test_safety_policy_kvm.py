@@ -262,6 +262,10 @@ def test_resident_call_contracts(request, tmp_path):
     codegen = toolchain.path('bpf-codegen')
 
     def case(name, target, args, expr, reason=None, helper=''):
+        # Match the resident result registers. Keep the task word of next_tgid null.
+        result = {'sched_clock_cpu': 'unsigned long', 'next_tgid': 'unsigned __int128'}.get(target, 'int')
+        if target == 'next_tgid':
+            expr = f'(unsigned)({expr})'
         src = tmp_path/f'{name}.c'
         src.write_text(f"""
 #define TAG(t) __attribute__((btf_decl_tag(t)))
@@ -276,7 +280,7 @@ struct wrong {{ struct task_struct *task; unsigned id; }};
 struct window {{ volatile unsigned long v[6]; }};
 {helper}
 __attribute__((section("component/{target}"), used))
-int {target}({args}) {{ return {expr}; }}
+{result} {target}({args}) {{ return {expr}; }}
 char _license[] __attribute__((section("license"), used)) = "GPL";
 """)
         bc, obj = src.with_suffix('.bc'), src.with_suffix('.o')
