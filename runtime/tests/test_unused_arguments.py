@@ -18,7 +18,6 @@ def test_native_named_word_width(tmp_path):
     text=(ROOT/'kernel/kernel/bpf/verifier.c').read_text()
     header=(ROOT/'kernel/include/linux/bpf_native_abi.h').read_text()
     arg=header[header.index('struct bpf_native_arg {'):header.index('struct bpf_native_abi {')]
-    scalar=definition((ROOT/'kernel/include/linux/btf.h').read_text(),'static inline bool btf_type_is_scalar(')
     helper=definition(text,'static u32 native_scalar_bits(')+definition(text,'static u32 native_named_input_bytes(')+definition(text,'static u32 native_scalar_result_bytes(')
     source=tmp_path/'named.c'
     source.write_text(r'''
@@ -26,14 +25,14 @@ def test_native_named_word_width(tmp_path):
 #include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
-typedef uint32_t u32;typedef uint8_t u8;typedef int8_t s8;
+typedef uint64_t u64;typedef uint32_t u32;typedef uint8_t u8;typedef int8_t s8;
+#define BITS_PER_BYTE __CHAR_BIT__
 #define btf_type_is_int btf_is_int
-#define btf_type_is_enum btf_is_any_enum
 #define btf_type_kflag btf_kflag
 static const struct btf_type *btf_type_skip_modifiers(const struct btf *b,u32 id,void *unused) {
  int resolved=btf__resolve_type(b,id);return resolved>0?btf__type_by_id(b,resolved):0;
 }
-'''+arg+scalar+helper+r'''
+'''+arg+helper+r'''
 int main(void) {
  struct btf *b=btf__new_empty();assert(b);
  int word=btf__add_int(b,"unsigned long",8,0);
