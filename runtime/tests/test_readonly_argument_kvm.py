@@ -139,8 +139,7 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
             before=tmp_path/f'before-{case}.bc';before_obj=tmp_path/f'before-{case}.o'
             run(['opt-18', '-load-pass-plugin=' + baseline, passes, original, '-o', before], record=output / 'commands.json', env=env, expected=0).stdout
             run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', before, '-o', before_obj], record=output / 'commands.json', env=None, expected=0).stdout;files[before_obj.name]=before_obj
-    # The conflicting tags cannot justify an independent summary. Check
-    # that the actual argument survives the fallback, without executing it.
+    # Only livepatch falls back to the caller with conflicting tags.
     def check_caller(log):
         before, marker, body = log.partition("('leaf') in caller context: no matching argument summary")
         assert marker and 'arg#0 has invalid combination of tags' in before, log[-1600:]
@@ -158,6 +157,7 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
         5: (-errno.EACCES, contract + 'sink arg#0'),
         6: (-errno.EACCES, 'value_size=2 off=0 size=4', outer),
         7: (-errno.EACCES, 'R1=rdonly_untrusted_mem(sz=0) R10=fp0', leaf),
+        10: (-errno.EACCES, 'arg#0 has conflicting argument contracts'),
         11: (-errno.EACCES, 'R1=rdonly_mem(sz=4) R10=fp0', leaf),
         12: (-errno.EACCES, 'bpf_spin_lock cannot be accessed directly by load/store', leaf),
         13: (-errno.EACCES, contract + 'oversized arg#0'),
@@ -166,7 +166,7 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
         17: (-errno.EACCES, 'R1=rdonly_mem(sz=4) R10=fp0', leaf),
     }
     check_readonly_arguments(tmp_path, output, image, files, positive, refusals,
-                             livepatch=(1, 16), plain_only=(4,), load_only={10: check_caller})
+                             livepatch=(1, 16), plain_only=(4,), livepatch_checks={10: check_caller})
 
     if baseline or previous:
         loader=tmp_path/'loader'
