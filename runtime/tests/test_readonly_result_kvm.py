@@ -9,53 +9,14 @@ from pathlib import Path
 import pytest
 from runtime.tests.fixtures.safety_policy import (
     build_driver, check_readonly_execution, load_objects, profile_inputs, result_declarations,
-    check_default_results, readonly_result_cases,
+    readonly_result_cases,
 )
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
-from tools.aot.elf import ELF, btf_types
+from tools.aot.elf import ELF
 from tools.common import run_logged
 
 ROOT=Path(__file__).resolve().parents[2]
-
-@pytest.mark.guest
-def test_readonly_result(request,tmp_path, *, baseline=None):
-    image=request.config.getoption('--kernel-image')
-    output=request.config.getoption('--guest-results')
-    if image is None or output is None:
-        pytest.fail('provide --kernel-image and --guest-results')
-    output=output/'readonly-result';output.mkdir(parents=True,exist_ok=True)
-    library=libbpf();commands=[]
-    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
-    loader=tmp_path/'loader'
-    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
-    files={'loader':loader}
-    source=output/'source.c'
-    source.write_bytes((ROOT/'runtime/measure/readonly_result.bpf.c').read_bytes())
-    generator=toolchain.path('test-whole_kernel-bpf_codegen')
-    for case in range(13):
-        bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
-        run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_logged([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
-        tags=[t['name'] for t in btf_types(obj).values() if t['kind']==17 and t['name'].startswith('ret:ro_mem:')]
-        assert (not tags) if case in (9,10) else tags and (case>2 or tags==['ret:ro_mem:4']),tags
-    arms=[('baseline',Path(baseline),False)] if baseline else []
-    arms.append(('candidate',image,True))
-    for label,kernel,accepted in arms:
-        launch='/loader '+('--execute ' if accepted else '')+'/case-0.o > /output/results.csv 2> /output/loader.log\n'
-        if accepted:
-            launch+='mv /output/control-0.verifier /output/positive.verifier\n'
-            launch+='/loader '+' '.join(f'/case-{case}.o' for case in range(1,13))+' > /output/negative.csv 2> /output/negative.log\n'
-
-        guest(tmp_path/label,output,kernel.resolve(),files,launch,label,memory_mib=2048,timeout_seconds=240,retire_staging=True)
-        rows=list(csv.DictReader(io.StringIO(gzip.decompress((output/label/'results.csv.gz').read_bytes()).decode())))
-        positive, = rows
-        assert positive['case'] == '/case-0.o'
-        assert positive['loaded'] == ('1' if accepted else '0'), positive
-        if accepted:
-            assert positive['run_error'] == '0' and positive['return_value'] == '21', positive
-            check_default_results(output / label, 'readonly_result', range(1, 13))
-
 
 def _argument_objects(request, tmp_path, directory, group, cases, generator, baseline):
     image, output, run = profile_inputs(request, directory)
@@ -261,7 +222,7 @@ def _check_result_tags(obj, group, case):
 
 @pytest.mark.guest
 def test_readonly_admission(request, tmp_path):
-    """Compare both policies on identical objects without executing a program."""
+    """Check both policies on the same objects and execute only the six selected cases."""
     cases = readonly_result_cases()
     image, output, run = profile_inputs(request, 'readonly-admission')
     driver, includes = build_driver(tmp_path, run)
