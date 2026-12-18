@@ -344,12 +344,12 @@ def load_objects(tmp_path, image, output, files, names, label, *, component):
 
 
 def check_readonly_arguments(tmp_path, output, image, files, positive, refusals, *,
-                             livepatch=(), plain_only=(), load_only=None):
+                             livepatch=(), plain_only=(), livepatch_checks=None):
     """Check each compiled case under both policies before running the native controls."""
-    load_only = load_only or {}
+    livepatch_checks = livepatch_checks or {}
     assert positive.keys().isdisjoint(refusals)
-    assert load_only.keys().isdisjoint(positive.keys() | refusals.keys())
-    cases = {f'case-{i}': i for i in [*positive, *refusals, *load_only]}
+    assert livepatch_checks.keys() <= refusals.keys()
+    cases = {f'case-{i}': i for i in [*positive, *refusals]}
     assert set(cases) == {name[:-2] for name in files if name.startswith('case-')}
     driver, _ = build_driver(tmp_path, _record_commands(output/'driver.json'))
     inputs = dict(files, driver=driver)
@@ -364,8 +364,8 @@ def check_readonly_arguments(tmp_path, output, image, files, positive, refusals,
                 detail = (mode, policy, name, row, log[-1200:])
                 if not reject:
                     assert row['loaded'] == '1' and row['error'] == '0', detail
-                    if case in load_only:
-                        load_only[case](log)
+                    if case in livepatch_checks:
+                        livepatch_checks[case](log)
                     continue
                 code, *messages = refusals[case]
                 assert row['loaded'] == '0' and int(row['error']) == code, detail
