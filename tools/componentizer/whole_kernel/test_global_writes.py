@@ -13,6 +13,7 @@ void writer(int value) { scalar=value; bytes[7]=value; local=value; }
 int reader(void) { return scalar+bytes[7]+local+readonly; }
 void variable(unsigned offset) { bytes[offset&15]=1; }
 int indexed(int offset) { return bytes[offset]; }
+int loaded(const int *offset) { return bytes[*offset]; }
 unsigned char *address(int offset) { return &bytes[offset]; }
 struct row { unsigned key, value; };
 extern struct row rows[8] __attribute__((section(".ksyms")));
@@ -45,4 +46,5 @@ def test_global_writes(tmp_path):
             '-passes=function(ebpfos-constant-pointer-offsets),verify', bc, '-S', '-o', '-'],
             env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, text=True)
         assert ir.count('urem i64') == expected
-        assert 'urem' not in ir.split('@address(', 1)[1].split('}', 1)[0]
+        for name in ('address', 'loaded'):
+            assert 'urem' not in ir.split('@'+name+'(', 1)[1].split('}', 1)[0]

@@ -403,16 +403,20 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
   SmallVector<CountPlan, 4> countPlans;
   for (GetElementPtrInst *gep : geps) {
     auto *array = dyn_cast<ArrayType>(gep->getSourceElementType());
-    if (!array || !array->getNumElements() || gep->getNumIndices() < 2 ||
-        isa<Constant>(gep->getOperand(2))) continue;
+    if (!array || !array->getNumElements() || gep->getNumIndices() < 2) continue;
+    Value *index = gep->getOperand(2);
+    if (isa<Constant>(index)) continue;
     auto *global = fixedGlobalAllocation(gep->getPointerOperand());
     if (!global) {
+      // A signed BPF load already extends the index in one instruction.
+      // Replacing its extension with a mask costs an extra instruction and
+      // splits the value from other uses of the original loaded field.
+      if (auto *extend = dyn_cast<SExtInst>(index);
+          extend && isa<LoadInst>(extend->getOperand(0))) continue;
       global = dyn_cast<GlobalVariable>(gep->getPointerOperand());
       if (!global || global->getValueType() != array || !nativeArray(*global)) continue;
-    }
-    if (global->getValueType() != array) continue;
+    } else if (global->getValueType() != array) continue;
     auto *zero = dyn_cast<ConstantInt>(gep->getOperand(1));
-    Value *index = gep->getOperand(2);
     auto *integer = dyn_cast<IntegerType>(index->getType());
     Type *element = array->getElementType();
     if (!zero || !zero->isZero() || !integer ||
