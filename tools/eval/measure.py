@@ -374,12 +374,17 @@ def verified_census(argv):
     rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run)))
     combined = out/'combined'
     combined.mkdir(exist_ok=True)
-    for plan in out.glob('batch-*/image.tsv'):
-        folder = combined/plan.parent.name
+    progress = json.loads((out/'progress.json').read_text())
+    for batch in progress['completed_batches']:
+        folder = combined/batch
         folder.mkdir(exist_ok=True)
-        shutil.copyfile(plan, folder/plan.name)
+        shutil.copyfile(out/batch/'image.tsv', folder/'image.tsv')
     shutil.copyfile(run/'kernel.config', combined/'kernel.config')
     summarize_verification(combined, rows, baseline_manifest=inputs/'export/manifest.json')
+    # Report the original batch count, retaining transport failures in either run.
+    retry_progress = json.loads((run/'progress.json').read_text())
+    progress['complete'] = progress['complete'] and retry_progress['complete']
+    (combined/'progress.json').write_text(json.dumps(progress, indent=2)+'\n')
     return 0
 
 

@@ -283,8 +283,11 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                         for i, (name, status) in enumerate([('audit_cb.23343', 'incomplete'),
                                                             ('gone', 'rejected'), ('wide', 'budget_exceeded')])]
             (p/'diagnostics.json').write_text(json.dumps(original))
+            (p/'progress.json').write_text(json.dumps(dict(complete=True, planned_batches=1,
+                                                          completed_batches=['batch-000'], rows=3)))
             retry = p/'retry'
             retry.mkdir()
+            (retry/'progress.json').write_text(json.dumps(dict(complete=False)))
             (p/'inputs/export').mkdir(parents=True)
             (p/'inputs/export/manifest.json').write_text('[]')
             (retry/'kernel.config').write_text('')
@@ -300,6 +303,10 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual([(r['batch'], r['status']) for r in measure.table(p/'combined/entries.csv')],
                              [('batch-000', s) for s in ('verified', 'rejected', 'budget_exceeded')])
             self.assertEqual(json.loads((p/'diagnostics.json').read_text()), original)
+            from tools.eval.whole_image.tiers import project_census_remainder
+            summary = project_census_remainder('sample', p/'combined', p/'report')
+            self.assertEqual(summary['batches'], dict(complete=False, planned=1, collected=1))
+            self.assertEqual(summary['remaining_entries'], 1)
             with (p/'entries.csv').open('w') as stream:
                 writer=csv.DictWriter(stream,['function','status','first_error_class','first_diagnostic'])
                 writer.writeheader()
