@@ -145,3 +145,10 @@ def test_readonly_kernel_results(tmp_path):
     check(ir.replace('DW_ATE_unsigned', 'DW_ATE_signed'), 'counter.1')
     subprocess.run(['llvm-objcopy-18', '--rename-section', '.data=.init.data', image], check=True)
     check(ir, 'counter.1')
+    subprocess.run(['llvm-objcopy-18', '--rename-section', '.init.data=.rodata', image], check=True)
+    check(ir, 'counter.1')
+    symbols = subprocess.check_output(['llvm-nm-18', image], text=True)
+    address = next(int(row.split()[0], 16) for row in symbols.splitlines() if row.endswith(' counter.2'))
+    subprocess.run(['llvm-objcopy-18', '--add-symbol', f'__start_ro_after_init={address:#x}',
+                    '--add-symbol', f'__end_ro_after_init={address+4:#x}', image], check=True)
+    check(ir, 'counter.2')

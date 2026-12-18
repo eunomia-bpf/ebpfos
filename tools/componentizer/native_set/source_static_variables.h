@@ -783,7 +783,10 @@ public:
     if(!name || !storage || storage->bytes!=global.getParent()->getDataLayout().getTypeAllocSize(type) ||
         !allocations.contains(*name,storage->bytes))return {};
     if(scalar) {
-      if((storage->section!=".data" && storage->section!=".bss") ||
+      // The linker places some boot-initialized slots inside .rodata.
+      // Keep the original declaration even for those slots.
+      if((storage->section!=".data" && storage->section!=".bss" &&
+          !(storage->section==".rodata" && allocations.readonlyAfterInit(*name,storage->bytes))) ||
           !variable->getAnnotations().empty() || !scalar(type,*name,variable->getType()))return {};
     } else if(storage->section!=".rodata")return {};
     return name;
