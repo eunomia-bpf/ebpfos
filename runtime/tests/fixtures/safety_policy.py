@@ -121,7 +121,7 @@ def check_publications(raw, cases, policies=('safe', 'livepatch')):
             rc = int(read(prefix + '.rc'))
             if policy in case:
                 assert rc == 1, (prefix, rc)
-                log, = (raw / (prefix + '-logs')).glob('*/0.gz')
+                log, = (raw / (prefix + '-logs')).glob('*/*.gz')
                 assert case[policy] in gzip.decompress(log.read_bytes()).decode(), prefix
             else:
                 assert rc == 0, (prefix, read(prefix + '.err'))

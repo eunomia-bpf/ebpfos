@@ -140,6 +140,10 @@ inline int lower(const char *input, const char *sitesFile, const char *output) {
       sites.emplace_back(c,found->second);
       table.erase(found);
     }
+  if(!table.empty()) {
+    errs()<<"Unmatched resident warning site "<<table.begin()->second<<"\n";
+    return 3;
+  }
   StringRef name="bpf_ebpfos_warn_once";
   if(sites.empty() || mod->getNamedValue(name))return 3;
   DIBuilder db(*mod,true);
