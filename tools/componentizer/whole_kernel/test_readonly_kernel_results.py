@@ -128,3 +128,20 @@ def test_readonly_kernel_results(tmp_path):
     check(ir.replace('external constant', 'external global'), 'label.1')
     subprocess.run(['llvm-objcopy-18', '--rename-section', '.rodata=.init.rodata', image], check=True)
     check(ir, 'label.1')
+
+    source.write_text('static unsigned counter asm("counter.2") = 7;\n'
+                      'unsigned *address(void) { return &counter; }\nint main(void) { return 0; }\n')
+    subprocess.run([*flags, '-no-pie', '-o', image], check=True)
+    ir = subprocess.check_output([*flags, '-S', '-emit-llvm', '-o', '-'], text=True)
+    ir = ir.replace('counter.2', 'counter.1').replace(
+        'internal global i32 7', 'external global i32, section ".ksyms"')
+    check(ir, 'counter.1')
+    transport, btf = tmp_path/'storage.o', tmp_path/'storage.btf'
+    subprocess.run([*flags, '-target', 'bpf', '-c', '-o', transport], check=True)
+    subprocess.run(['llvm-objcopy-18', '--dump-section', '.BTF='+str(btf), transport], check=True)
+    subprocess.run(['llvm-objcopy-18', '--add-section', '.BTF='+str(btf), image], check=True)
+    check(ir, 'counter.2')
+    check(ir.replace('external global i32', 'external global i64'), 'counter.1')
+    check(ir.replace('DW_ATE_unsigned', 'DW_ATE_signed'), 'counter.1')
+    subprocess.run(['llvm-objcopy-18', '--rename-section', '.data=.init.data', image], check=True)
+    check(ir, 'counter.1')

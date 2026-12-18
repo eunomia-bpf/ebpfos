@@ -265,9 +265,18 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   if(linkerArrays)rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linkerArrays}});
   auto storageUses=kernelStorageUses(module);
   auto sourceSpellings=sourceStatics.bindNames(module,[&](GlobalVariable &global) {
-    return (!global.use_empty() || storageUses.opaque) && global.getSection()!=".ksyms" &&
+    return (!global.use_empty() || storageUses.opaque) &&
         !global.getSection().contains("percpu") && global.getSection()!=".maps" &&
         !ebpfos::isSideStorage(global);
+  },[&](Type *type,StringRef name,DIType *source) {
+    // A retained typed scalar keeps its loader description. Match both
+    // representations before changing the spelling of the relocation.
+    auto ids=types.image.storageVariables(name);
+    if(ids.size()!=1 || types.declarationTags.count(ids.front()))return false;
+    auto *var=types.image.type(ids.front());
+    return allocated.count(var) && btf_var(var)->linkage==BTF_VAR_STATIC &&
+        storageMatches(type,var->type) &&
+        objectParameterLayout(types,var->type,source,type->isPointerTy());
   });
   for(auto &row:importKernelSymbolAddresses(module,types.image,imagePath,
       storageUses.opaque))rows.push_back(std::move(row));
