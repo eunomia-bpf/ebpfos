@@ -541,7 +541,8 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
                 (fieldAccess ? layout.getTypeStoreSize(field) : stride)) {
           accessed = true; continue;
         }
-        if (fieldAccess) { supported = false; break; }
+        // A pointer join selects the address without changing its offset.
+        // Check all uses of the result at the original field width as well.
         if (auto *select = dyn_cast<SelectInst>(user); select && select->getType()->isPointerTy()) {
           pending.push_back(select); continue;
         }
