@@ -325,8 +325,13 @@ def recovered_loads(original, retries):
     def key(row):
         return row['object'], row['program'], row['function']
     answers = {key(row): row for row in retries}
-    return [answers.get(key(row), row) if row['status'] in ('incomplete', 'load_infrastructure')
-            else row for row in original]
+    for row in original:
+        answer = answers.get(key(row))
+        if answer and row['status'] in ('incomplete', 'load_infrastructure'):
+            # Combined rows refer to the original plan even for a one-unit retry.
+            yield dict(answer, batch=row['batch'])
+        else:
+            yield row
 
 
 def verified_census(argv):
@@ -350,7 +355,8 @@ def verified_census(argv):
         verify_only=True, files=inputs/'prepared/export/files.json',
         constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
         kernel_image=inputs/'native.bzImage', run=run/'guests', output=run,
-        jobs=args.jobs, cpus=2, batch_size=128, memory_mib=12288 if args.retry else 6144,
+        jobs=args.jobs, cpus=2, batch_size=1 if args.retry else 16,
+        memory_mib=12288 if args.retry else 6144,
         retry_census=out if args.retry else None, load_jobs=1,
         load_cpu_seconds=60, native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
         config=tree/'kernel.config', source_config=tree/'kernel.config',
@@ -365,7 +371,7 @@ def verified_census(argv):
     from tools.common import census_diagnostics
     # Keep both raw runs intact. The denominator still comes from the entire
     # original plan, including any entries the retry could not load.
-    rows = recovered_loads(census_diagnostics(out), census_diagnostics(run))
+    rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run)))
     combined = out/'combined'
     combined.mkdir(exist_ok=True)
     for plan in out.glob('batch-*/image.tsv'):

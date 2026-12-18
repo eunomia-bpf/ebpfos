@@ -269,7 +269,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             argv, = launch.call_args.args
             self.assertEqual(argv[:4], [sys.executable, '-m', 'tools.aot.census_export', '--verify-only'])
             for option, value in {'--jobs': '3', '--load-jobs': '1', '--load-cpu-seconds': '60',
-                                  '--batch-size': '128', '--files': str(p/'inputs/prepared/export/files.json'),
+                                  '--batch-size': '16', '--files': str(p/'inputs/prepared/export/files.json'),
                                   '--output': str(p/'results')}.items():
                 self.assertEqual(argv[argv.index(option)+1], value)
             batch=p/'batch-000';batch.mkdir()
@@ -289,15 +289,16 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             (p/'inputs/export/manifest.json').write_text('[]')
             (retry/'kernel.config').write_text('')
             (retry/'diagnostics.json').write_text(json.dumps([
-                dict(r, status='verified', first_error_class='verified') for r in original]))
+                dict(r, status='verified', first_error_class='verified', batch='batch-123') for r in original]))
             with patch.object(subprocess, 'call', return_value=0) as launch:
                 self.assertEqual(main(['verified-census', '--tree', directory, '--out', directory, '--retry']), 0)
             argv, = launch.call_args.args
             self.assertEqual(argv[argv.index('--retry-census')+1], directory)
+            self.assertEqual(argv[argv.index('--batch-size')+1], '1')
             self.assertEqual(argv[argv.index('--memory-mib')+1], '12288')
             self.assertEqual(measure.census_definitions(p/'combined'), measure.census_definitions(p))
-            self.assertEqual([r['status'] for r in measure.table(p/'combined/entries.csv')],
-                             ['verified', 'rejected', 'budget_exceeded'])
+            self.assertEqual([(r['batch'], r['status']) for r in measure.table(p/'combined/entries.csv')],
+                             [('batch-000', s) for s in ('verified', 'rejected', 'budget_exceeded')])
             self.assertEqual(json.loads((p/'diagnostics.json').read_text()), original)
             with (p/'entries.csv').open('w') as stream:
                 writer=csv.DictWriter(stream,['function','status','first_error_class','first_diagnostic'])
