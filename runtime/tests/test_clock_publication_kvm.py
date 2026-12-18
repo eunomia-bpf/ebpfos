@@ -73,6 +73,10 @@ def fair_exercise(native):
     code = instructions(native, 'wake_up_new_task')
     site, = (i for i, (_, op, *args) in enumerate(code)
              if op == 'call' and args[-1] == '<update_rq_clock>')
+    # Limit the window to the locked class update, before preemption resumes.
+    sched = instructions(native, '__sched_setscheduler')
+    change, = (i for i, (_, op, *args) in enumerate(sched)
+               if op == 'call' and args[-1] == '<sched_change_end>')
     cpu = member_offset(native, 'rq', 'cpu')
     queued = member_offset(native, 'cfs_rq', 'nr_queued')
     return f"""
@@ -83,8 +87,8 @@ echo 'p:rq_read sched_clock_cpu observed=$arg1:u32' >> /trace/kprobe_events
 echo 'p:rq_native update_rq_clock+{body_offset(native, "update_rq_clock")}' >> /trace/kprobe_events
 echo 'p:fair_native set_next_task_fair+{body_offset(native, "set_next_task_fair")}' >> /trace/kprobe_events
 echo 'p:fair_erase __dequeue_entity queued=+{queued}($arg1):u32' >> /trace/kprobe_events
-echo 'p:fair_call __sched_setscheduler' >> /trace/kprobe_events
-echo 'r:fair_done __sched_setscheduler' >> /trace/kprobe_events
+echo 'p:fair_call __sched_setscheduler+{sched[change][0]}' >> /trace/kprobe_events
+echo 'p:fair_done __sched_setscheduler+{sched[change + 1][0]}' >> /trace/kprobe_events
 echo 1 > /trace/events/kprobes/enable
 exercise() {{
     for peers in 0 5; do
@@ -257,6 +261,15 @@ def check_readers(request, tmp_path, group, cases, policies):
                           for t in types.values() if t['kind'] == 17 and t['name'].startswith(prefix)
                           and t['payload'] == b'\xff' * 4)
         if fair:
+            # The normal path calls the updater directly. Its sibling still
+            # needs the inner lock to clear the removed counters.
+            ir = subprocess.check_output(['llvm-dis-18', body, '-o', '-'], text=True)
+            assert 'call i32 @__update_load_avg_cfs_rq(' in ir.split('\n}', 1)[0]
+            unlocked, count = re.subn(r'(?m)^.*call void @_raw_spin_(?:un)?lock\(.*$', '', ir)
+            assert count == 2
+            (work / 'unlocked.ll').write_text(unlocked)
+            no_lock = work / 'unlocked.o'
+            subprocess.run([*emit, work / 'unlocked.ll', '-o', no_lock], check=True)
             # Grants are independent of the generated requests.
             sums = 'load_avg load_sum util_avg util_sum runnable_avg runnable_sum'.split()
             avg = sums + ['last_update_time', 'period_contrib']
@@ -286,6 +299,20 @@ def check_readers(request, tmp_path, group, cases, policies):
             entries['resched_curr'] = wrong
         elif name == 'update_rq_clock':
             assert not tags, tags
+            # A single guarded call site inside a two-trip loop is still a repeated effect.
+            lines = subprocess.check_output(['opt-18', '-passes=instnamer', '-S', body, '-o', '-'],
+                                            text=True).splitlines()
+            site, = (i for i, line in enumerate(lines) if 'call i64 @sched_clock_cpu(' in line)
+            assert ' = load i32,' in lines[site-1]
+            pred = next(line.split(':')[0] for line in reversed(lines[:site]) if re.match(r'^[-.\w]+:', line))
+            lines[site-1:site+1] = ['  br label %twice', 'twice:',
+                f'  %trip = phi i32 [0, %{pred}], [%nextTrip, %twice]',
+                lines[site-1].replace('load i32', 'load volatile i32'), lines[site],
+                '  %nextTrip = add i32 %trip, 1', '  %again = icmp ult i32 %nextTrip, 2',
+                '  br i1 %again, label %twice, label %doneReading', 'doneReading:']
+            (work / 'twice.ll').write_text('\n'.join(lines) + '\n')
+            repeated = work / 'twice.o'
+            subprocess.run([*emit, work / 'twice.ll', '-o', repeated], check=True)
         # Require the checked operation itself, even if the source body changes.
         if group == 'clock':
             assert (0x85, 0x40, 0, descriptor) in struct.iter_unpack('<BBhi', code), name
@@ -430,6 +457,15 @@ PY
         log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
         assert b'Marking TSC unstable' in log and b'sched_clock: Marking stable' not in log
         check_publications(raw, cases, policies)
+        files['update_rq_clock/version.o'] = repeated
+        denied = boot('repeated', kernel_args)
+        check_denial(denied, 'update_rq_clock', 'unproven guarded entry CPU')
+        check_publications(denied, {'set_next_task_fair': {}}, policies)
+        without_sum = kernel_args.replace(',__percpu_layout.runqueues.cfs.avg.runnable_sum', '')
+        refusal = 'write to non-allowlisted shared field'
+        check_denial(boot('missing-sum', without_sum), 'set_next_task_fair', refusal)
+        files['set_next_task_fair/version.o'] = no_lock
+        check_denial(boot('unlocked', kernel_args), 'set_next_task_fair', refusal)
     if group == 'idle':
         # Keep the exact same object and warning sites, withhold only the last grant.
         partial = boot('partial', kernel_args.rsplit(',', 1)[0])

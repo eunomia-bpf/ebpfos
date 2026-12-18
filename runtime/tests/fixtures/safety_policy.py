@@ -409,22 +409,6 @@ def readonly_result_cases():
     }
 
 
-def check_default_results(directory, group, cases):
-    """Match load-only controls against the plain livepatch column."""
-    expected = readonly_result_cases()[group]
-    with gzip.open(directory / 'negative.csv.gz', 'rt') as stream:
-        rows = list(csv.DictReader(stream))
-    for index, (case, row) in enumerate(zip(cases, rows, strict=True)):
-        assert row['case'] == f'/case-{case}.o' and 'run_error' not in row, row
-        _, plain, _ = expected[case]
-        if plain is None:
-            assert row['loaded'] == '1' and row['error'] == '0', row
-        else:
-            log = gzip.decompress((directory / f'control-{index}.verifier.gz').read_bytes()).decode()
-            assert row['loaded'] == '0' and int(row['error']) == -errno.EACCES, row
-            assert any(line.endswith(plain) for line in log.splitlines()), (row, log[-1200:])
-
-
 def check_readonly_execution(tmp_path, output, image, files, results):
     # An accepted load alone must never select a program for execution.
     objects = [f'{name}.o' for name in results]

@@ -807,7 +807,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | L9: shared real objects, automatic selection, deferred origin and rollback. | [test_autobind_kvm.py](../runtime/tests/test_autobind_kvm.py) |
 | Binding discovery follows types rather than a list of Linux interfaces. | [test_binding_points.py](../runtime/tests/test_binding_points.py) |
 | Discover the real guest's binding shapes through its own BTF. | [test_binding_points_kvm.py](../runtime/tests/test_binding_points_kvm.py) |
-| Finite source offsets keep original indexed reads within checked regions. | [test_bounded_readonly_kvm.py](../runtime/tests/test_bounded_readonly_kvm.py) |
+| Check mandatory reads and bounded offsets against the original source. | [test_bounded_readonly_kvm.py](../runtime/tests/test_bounded_readonly_kvm.py) |
 | BusyBox pipeline and file access in the selected real guest kernel. | [test_busybox_guest.py](../runtime/tests/test_busybox_guest.py) |
 | Direct caller switching of unpadded module entries, in real KVM. | [test_call_site_kvm.py](../runtime/tests/test_call_site_kvm.py) |
 | The component library and single command select complete cgroup versions. | [test_component_cgroup_kvm.py](../runtime/tests/test_component_cgroup_kvm.py) |
@@ -854,7 +854,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Distinct source-user component objects publish through one layout epoch. | [test_layout_users_kvm.py](../runtime/tests/test_layout_users_kvm.py) |
 | A deep verifier walk must preserve ancestor stack bounds checks. | [test_liveness_depth_kvm.py](../runtime/tests/test_liveness_depth_kvm.py) |
 | Focused execution and bounds checks for heap-backed liveness masks. | [test_liveness_masks_kvm.py](../runtime/tests/test_liveness_masks_kvm.py) |
-| Unannotated mandatory source reads impose checked read-only entry regions. | [test_mandatory_readonly_kvm.py](../runtime/tests/test_mandatory_readonly_kvm.py) |
 | Compare the shared constant/dynamic overlap lowering with native memmove. | [test_memory_move_kvm.py](../runtime/tests/test_memory_move_kvm.py) |
 | A discovered component replaces its unpatchable internal chain together. | [test_minimal_components_kvm.py](../runtime/tests/test_minimal_components_kvm.py) |
 | Global publication of direct entries and operations tables in real KVM. | [test_mixed_entry_kvm.py](../runtime/tests/test_mixed_entry_kvm.py) |
@@ -883,9 +882,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Matched individual and bundled loads use the same real kernel contexts. | [test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) |
 | L8: actual mm mappings, ext4/overlay sharing, inherited work and rollback; explicit per-file guest config. | [test_ptview_kvm.py](../runtime/tests/test_ptview_kvm.py) |
 | Fixed read-only global contracts retain bounds and caller provenance. | [test_readonly_argument_kvm.py](../runtime/tests/test_readonly_argument_kvm.py) |
-| Preserve checked result lifetimes without promoting borrowed arguments. | [test_readonly_chain_kvm.py](../runtime/tests/test_readonly_chain_kvm.py) |
 | Permanent read-only results cross real native entries without map lifetimes. | [test_readonly_entry_kvm.py](../runtime/tests/test_readonly_entry_kvm.py) |
-| Checked results retain in-place permanent kernel data, never init storage. | [test_readonly_native_kvm.py](../runtime/tests/test_readonly_native_kvm.py) |
 | A single production emission checks read-only scalar byte profiles. | [test_readonly_profile_kvm.py](../runtime/tests/test_readonly_profile_kvm.py) |
 | Checked buffer results retain bounds, read-only rights and stable storage. | [test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py) |
 | Read-only record interfaces keep typed fields and reject write/trust escalation. | [test_record_readers_kvm.py](../runtime/tests/test_record_readers_kvm.py) |
