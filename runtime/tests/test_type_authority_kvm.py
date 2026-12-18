@@ -12,6 +12,8 @@ from tools.aot.elf import ELF, btf_extensions
 from runtime.tests.fixtures.safety_policy import build_contract_objects
 from tests.toolchain import libbpf
 from tools import toolchain
+from tools.aot.bind_koperations import TargetBindings
+from tools.componentizer.component_link import warning_sites
 from tools.kvm_guest import guest
 from tools.common import run_logged
 
@@ -145,6 +147,7 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
     tree = request.config.getoption('--runtime-tree')
     if not tree:
         pytest.skip('provide --runtime-tree with prepared TCP callbacks')
+    native = tree/'inputs/native.vmlinux'
     prepared = tree / 'inputs/prepared'
     providers = json.loads((prepared / 'source-providers.json').read_text())['units']
     reno = algorithm == 'reno'
@@ -168,7 +171,6 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
         # bodies have already expanded both into integer operations.
         from tools.aot.lower_stage import runner, stages
         from tools.aot.lower_unit import lower
-        native = tree/'inputs/native.vmlinux'
         compiler = tree/'compiler'
         current = tmp_path/'current'
         current.mkdir()
@@ -184,14 +186,9 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
         lower(compiler, native, source, unit, planned=plan)
         inputs['cubictcp_cong_avoid'] = unit/'lowered.bc'
     build('llvm-link-18', '--only-needed', '--internalize', 'slots.bc', *inputs.values(), '-o', 'linked.bc')
-    sites = tmp_path/'sites.tsv'
-    with sites.open('w') as stream:
-        subprocess.run([sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
-                        tree/'inputs/native.vmlinux', *names[-2:]], stdout=stream, check=True)
-    warnings = [f'tcp_congestion_ops.cong_avoid:{row.split()[0]}'
-                for row in sites.read_text().splitlines()]
+    ids = warning_sites.lower(native, names[-2:], tmp_path/'linked.bc', tmp_path/'lowered.bc')
+    warnings = [f'tcp_congestion_ops.cong_avoid:{site}' for site in ids]
     assert len(warnings) == 4
-    build(toolchain.path('native-component'), '--warning-sites', 'linked.bc', sites, 'lowered.bc')
     helpers = () if reno else ('__ebpfos_scalar_computation.cubictcp_cong_avoid',
                '__ebpfos_scalar_computation.cubictcp_cong_avoid.1')
     build('opt-18', '-load-pass-plugin=' + str(toolchain.path('loop-counts.so')),
@@ -200,11 +197,9 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
           'lowered.bc', '-o', 'inline.bc')
     options = []
     if not reno:
-        build(toolchain.path('census-unit'), '--bindings', 'inline.bc', 'acknowledge', 'bindings.tsv')
-        with (tmp_path/'bindings.tsv').open() as src, (tmp_path/'ids.csv').open('w') as dst:
-            subprocess.run([tree/'compiler/koperation-ids', tree/'inputs/native.vmlinux'],
-                           stdin=src, stdout=dst, check=True)
-        options.append('--koperation-bindings=ids.csv')
+        bind = TargetBindings(native, ids=compiler/'koperation-ids')
+        bind(tmp_path/'inline.bc', 'acknowledge', tmp_path)
+        options.append('--koperation-bindings=koperation-bindings.csv')
     build(toolchain.path('bpf-codegen'), '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
           '-stack-size-section', *options, 'inline.bc', '-o', 'callbacks.o')
     obj = tmp_path/'callbacks.o'

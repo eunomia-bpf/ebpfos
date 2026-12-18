@@ -63,7 +63,7 @@ def candidates(image, owners):
             yield index, pc, owner
 
 
-def main(image, owners):
+def main(image, owners, stream=None):
     sites = list(candidates(image, owners))
     if not sites:
         raise ValueError('no matching warning records')
@@ -75,7 +75,22 @@ def main(image, owners):
             raise ValueError('warning owner mismatch')
         fields = [(f['FunctionName'], f['FileName'], f['Line'], f['Column'], f['Discriminator'])
                   for f in frames]
-        print(index, *(item for frame in fields for item in frame), sep='\t')
+        print(index, *(item for frame in fields for item in frame), sep='\t', file=stream)
+    return [index for index, _, _ in sites]
+
+
+def lower(image, owners, source, output):
+    """Return resident ordinals only for an exact match with the linked warnings."""
+    from tools import toolchain
+
+    sites = output.with_suffix('.sites.tsv')
+    with sites.open('w') as stream:
+        ids = main(image, set(owners), stream)
+    emitted = subprocess.check_output([toolchain.path('native-component'), '--warning-sites',
+                                       source, sites, output], text=True)
+    if sorted(int(row.partition('\t')[0]) for row in emitted.splitlines()) != ids:
+        raise ValueError('linked warnings differ from resident sites')
+    return ids
 
 
 if __name__ == '__main__':

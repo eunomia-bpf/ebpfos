@@ -7,14 +7,15 @@ import os
 import re
 import struct
 import subprocess
-import sys
 
 import pytest
 
 from runtime.tests.fixtures.safety_policy import check_publications, ordinary_entries
 from tools import toolchain
+from tools.aot.bind_koperations import TargetBindings
 from tools.aot.elf import ELF, btf_dump, btf_types
 from tools.aot.lower_unit import lower
+from tools.componentizer.component_link import warning_sites
 from tools.kvm_guest import guest
 
 
@@ -149,6 +150,7 @@ def check_readers(request, tmp_path, group, cases, policies):
         descriptor, = (t['id'] for t in btf_dump(native)
                        if t['kind'] == 'FUNC' and t['name'] == 'bpf_ebpfos_kop_rdtsc')
     census = toolchain.path('census-unit')
+    bind = TargetBindings(native, census=census, ids=tree/'compiler/koperation-ids')
     plugin = toolchain.path('btf-types.so')
     codegen = toolchain.path('bpf-codegen')
     entries = {}
@@ -209,25 +211,22 @@ def check_readers(request, tmp_path, group, cases, policies):
             subprocess.run([census, '--type-btf', native, prepared / unit / 'load.bc', name, typed],
                            check=True)
         if group in ('idle', 'rq', 'fair'):
-            sites = work/'sites.tsv'
-            with sites.open('w') as stream:
-                subprocess.run([sys.executable, '-m', 'tools.componentizer.component_link.warning_sites',
-                                native, *owners], stdout=stream, check=True)
-            rows = sites.read_text().splitlines()
-            assert len(rows) == (3 if group == 'idle' else 4), rows
+            if group == 'idle':
+                with pytest.raises(ValueError, match='linked warnings differ from resident sites'):
+                    warning_sites.lower(native, [name, 'update_rq_clock'], typed, work/'extra.bc')
             resumed = work/'resumed.bc'
-            subprocess.run([toolchain.path('native-component'), '--warning-sites', typed,
-                            sites, resumed], check=True)
+            ids = warning_sites.lower(native, owners, typed, resumed)
+            assert len(ids) == (3 if group == 'idle' else 4)
             typed = resumed
             passes.append('ebpfos-btf-write-requests<runqueues>')
-            warnings.extend(f'{name}:{row.split()[0]}' for row in rows)
+            warnings.extend(f'{name}:{site}' for site in ids)
             fields = ('clock_pelt', 'clock_idle', 'clock_pelt_idle')
             if not fair:
                 writes.extend('rq.' + field for field in fields)
             if name == 'update_rq_clock':
                 writes.extend(['rq.clock_update_flags', 'rq.clock', 'rq.clock_task'])
                 if retry:
-                    warnings.extend(f'resched_curr:{row.split()[0]}' for row in rows)
+                    warnings.extend(f'resched_curr:{site}' for site in ids)
                     writes.extend(['__percpu_layout.__preempt_count', '__percpu_layout.sched_clock_data.clock'])
                 else:
                     writes.append('rq.clock.read')
@@ -242,13 +241,10 @@ def check_readers(request, tmp_path, group, cases, policies):
                            env=dict(os.environ, EBPFOS_TYPE_BTF=str(native)), check=True)
 
         describe(passes, body)
-        subprocess.run([census, '--bindings', body, name, work / 'bindings.tsv'], check=True)
-        with (work / 'bindings.tsv').open() as src, (work / 'ids.csv').open('w') as dst:
-            subprocess.run([tree / 'compiler/koperation-ids', native], stdin=src, stdout=dst,
-                           check=True)
+        bind(body, name, work)
         obj = work / 'version.o'
         emit = [codegen, '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', '-stack-size-section',
-                '--koperation-bindings=' + str(work / 'ids.csv'), '--aot-pool-namespace=' + unit,
+                '--koperation-bindings=' + str(work / 'koperation-bindings.csv'), '--aot-pool-namespace=' + unit,
                 '--source-invariants']
         subprocess.run([*emit, body, '-o', obj], check=True)
         sections = ELF(obj, machine=247).sections
@@ -450,9 +446,14 @@ PY
         for label, args in [('missing', kernel_args.replace(',rq.cfs.dequeue', '')),
                             ('writable', kernel_args + ',task_struct.se.on_rq')]:
             check_denial(boot(label, args), 'set_next_task_fair', 'unproven guarded entry pair')
-        denied = boot('missing-clock', kernel_args.replace(',rq.clock.read', ''))
-        check_denial(denied, 'update_rq_clock', 'unproven guarded entry CPU')
-        check_publications(denied, {'set_next_task_fair': {}}, policies)
+        site = next(w for w in warnings if w.startswith('update_rq_clock:'))
+        for label, args, reason in [
+                ('missing-clock', kernel_args.replace(',rq.clock.read', ''), 'unproven guarded entry CPU'),
+                ('missing-warning', kernel_args.replace(',' + site + ',', ','),
+                 'warning site not granted for ' + site)]:
+            denied = boot(label, args)
+            check_denial(denied, 'update_rq_clock', reason)
+            check_publications(denied, {'set_next_task_fair': {}}, policies)
         raw = boot('unstable', kernel_args + ' tsc=unstable', unstable=True)
         log = gzip.decompress((raw / 'kernel.log.gz').read_bytes())
         assert b'Marking TSC unstable' in log and b'sched_clock: Marking stable' not in log
