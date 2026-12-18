@@ -4,7 +4,6 @@ import errno
 import gzip
 from pathlib import Path
 import struct
-import sys
 
 import pytest
 
@@ -52,19 +51,12 @@ def test_type_authority_default(request, tmp_path, writers):
         pytest.fail('provide --kernel-image and --guest-results')
     output = output / 'type-authority'
     output.mkdir(parents=True, exist_ok=True)
-    library = libbpf()
-    commands = []
-
-    def build(arguments):
-        run_logged(arguments, commands=commands, record=output/'build.json',
-                   record_output=True, text=True)
-
-    binder = tmp_path / 'field-authority.o'
-    build([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-host-plain.o', '--output', binder])
     loader = tmp_path / 'loader'
-    build(['clang++-18', '-std=c++17', '-O2', '-static',
-           toolchain.path('guest-runtime-measure-type_authority_load.o'), binder, library,
-           '-lelf', '-lz', '-lzstd', '-o', loader])
+    run_logged(['clang++-18', '-std=c++17', '-O2', '-static',
+                toolchain.path('guest-runtime-measure-type_authority_load.o'),
+                toolchain.path('field-authority-host-plain.o'), libbpf(),
+                '-lelf', '-lz', '-lzstd', '-o', loader],
+               commands=[], record=output/'build.json', record_output=True, text=True)
     files = {'loader': loader, **writers}
     fields = {'default': '', 'flags': 'task_struct.flags', 'pid': 'task_struct.pid',
               'window': 'tcp_sock.snd_cwnd', 'counter': 'tcp_sock.snd_cwnd_cnt',
@@ -206,6 +198,7 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
     elf = ELF(obj, machine=247)
     sections = {s.name: s.data for s in elf.sections}
     assert not sections.get('.bpf.native')
+    assert b'source:unchecked:' not in sections['.BTF']
     insns = list(struct.iter_unpack('<BBhi', sections['struct_ops']))
     calls = {8*i for i, (op, regs, *_) in enumerate(insns) if op == 0x85 and regs != 0x40}
     assert sum((op, regs) == (0x85, 0x40) for op, regs, *_ in insns) == (0 if reno else 4)
@@ -229,11 +222,9 @@ def test_cubic_array_writes(request, tmp_path, algorithm):
 #define snd_cwnd snd_nxt
 #include "runtime/measure/type_authority.bpf.c"
 """)
-    build('cc', '-O2', *includes, '-c', ROOT/'tools/componentizer/idioms/field_authority.c',
-          '-o', 'fields.o')
     build('clang++-18', '-std=c++17', '-O2', '-static', *includes, '-I'+str(ROOT),
-          '-x', 'c++', '-', '-x', 'none', 'fields.o', library, '-lelf', '-lz', '-lzstd',
-          '-o', 'loader', source=r"""
+          '-x', 'c++', '-', '-x', 'none', toolchain.path('field-authority-host-plain.o'),
+          library, '-lelf', '-lz', '-lzstd', '-o', 'loader', source=r"""
 #define main field_controls
 #include "runtime/measure/type_authority_load.cpp"
 #undef main
@@ -256,7 +247,8 @@ int main(int argc, char **argv)
     bool reno = argc > 1 && !strcmp(argv[1], "reno");
     bool partial = !strcmp(argv[argc - 1], "partial");
     int root = btf__find_by_name_kind(types, "tcp_sock", BTF_KIND_STRUCT);
-    assert(root > 0);
+    int mib = reno ? 0 : btf__find_by_name_kind(types, "linux_mib", BTF_KIND_STRUCT);
+    assert(root > 0 && (reno || mib > 0));
     object = bpf_object__open_file("/callbacks.o", nullptr);
     assert(!libbpf_get_error(object));
     bpf_program *p;
@@ -275,9 +267,7 @@ int main(int argc, char **argv)
         checked(ebpfos_callback_writes(types, root, reno ? nullptr : "inet_conn.icsk_ca_priv",
                 name, bpf_program__insns(p), bpf_program__insn_cnt(p), writes, 12, &n));
         if (!reno) {
-            int mib = btf__find_by_name_kind(types, "linux_mib", BTF_KIND_STRUCT);
             __u32 counters;
-            assert(mib > 0);
             checked(ebpfos_percpu_array_writes(types, mib, "mibs", name, bpf_program__insns(p),
                     bpf_program__insn_cnt(p), writes + n, std::size(writes) - n, &counters));
             assert(counters == (!strcmp(name, "acknowledge") ? 4 : 0));
@@ -425,10 +415,17 @@ int main(int argc, char **argv)
     prefix = 'tcp_sock.inet_conn.icsk_ca_priv'
     image = request.config.getoption('--kernel-image')
     window = 'tcp_sock.snd_cwnd,tcp_sock.snd_cwnd_cnt'
-    grants = [('exact', window)] if reno else [
-        ('default', ''), ('array', f'{prefix},tcp_sock.snd_nxt'),
-        ('socket', f'{prefix},tcp_sock.snd_ssthresh,{window}'),
-        ('exact', f'{prefix},tcp_sock.snd_ssthresh,{window},linux_mib.mibs')]
+    socket = f'{prefix},tcp_sock.snd_ssthresh,{window}'
+    exact = window if reno else f'{socket},linux_mib.mibs'
+    grants = [] if reno else [('default', ''), ('array', f'{prefix},tcp_sock.snd_nxt'), ('socket', socket)]
+    grants.extend([('warning', exact), ('exact', exact)])
+    full = 'reno' if reno else 'full'
+    denied = {'default': 'initialize', 'array': 'initialize', 'socket': 'acknowledge',
+              'missing': 'acknowledge', 'partial': 'grow_window' if reno else 'threshold'}
+
+    def read(directory, name):
+        return gzip.decompress((directory/f'{name}.gz').read_bytes()).decode()
+
     for label, fields in grants:
         launch = 'set -e\n/bin/busybox ip link set lo up\n'
         # Let the retransmission timeout fire before any tail loss probe.
@@ -437,30 +434,25 @@ int main(int argc, char **argv)
         if label == 'array':
             files['case-6.o'] = tmp_path/'case-6.o'
             launch += '/loader control >/output/control.csv\n'
-        cases = (['partial'] if label == 'exact' else []) + ['reno' if reno else 'full']
-        if not reno and label == 'exact':
-            cases.append('missing')
+        cases = [full] if label != 'exact' else ['partial', full] + ([] if reno else ['missing'])
         for case in cases:
-            args = ('reno' if reno else '') + (f' {case}' if case in ('partial', 'missing') else '')
+            args = ('reno' if reno else '') + ('' if case == full else f' {case}')
             launch += (f'rc=0; /loader {args} '
                        f'2>/output/{case}.log || rc=$?; echo $rc >/output/{case}.rc\n')
         guest(tmp_path/label, out, image.resolve(), files,
               launch, label, kernel_args=(f'ebpfos_safe_writes={fields} ' if fields else '') +
-              'ebpfos_safe_warn_once=' + ','.join(warnings),
+              'ebpfos_safe_warn_once=' + ','.join(warnings[1:] if label == 'warning' else warnings),
               memory_mib=512, retire_staging=True)
         if label == 'array':
-            with gzip.open(out/label/'control.csv.gz', 'rt') as stream:
-                assert stream.read().strip() == f'control,0,{-errno.EACCES}'
-            with gzip.open(out/label/'safe-control.verifier.gz', 'rt') as stream:
-                assert 'no write support to tcp_sock' in stream.read()
+            assert read(out/label, 'control.csv').strip() == f'control,0,{-errno.EACCES}'
+            assert 'no write support to tcp_sock' in read(out/label, 'safe-control.verifier')
         for case in cases:
-            rc = int(gzip.decompress((out/label/f'{case}.rc.gz').read_bytes()))
-            log = gzip.decompress((out/label/f'{case}.log.gz').read_bytes()).decode()
-            if label != 'exact' or case in ('partial', 'missing'):
+            rc, log = int(read(out/label, f'{case}.rc')), read(out/label, f'{case}.log')
+            if label == 'warning':
+                assert rc == errno.EACCES and 'warning site not granted for ' + warnings[0] in log, log[-1500:]
+            elif label != 'exact' or case != full:
+                owner = denied[label if case == full else case]
                 assert rc == errno.EACCES and 'write to non-allowlisted shared field' in log, log[-1500:]
-                owner = 'grow_window' if reno else ('threshold' if case == 'partial' else 'initialize')
-                if label == 'socket' or case == 'missing':
-                    owner = 'acknowledge'
                 assert owner in log, log[-1500:]
             else:
                 assert rc == 0, log[-1500:]
