@@ -21,6 +21,11 @@ unsigned field(int offset) { return rows[offset].value; }
 unsigned first(int offset) { return rows[offset].key; }
 unsigned char partial(int offset) { return *(unsigned char *)&rows[offset]; }
 struct row *escaped(int offset) { return rows + offset; }
+struct group { unsigned id; struct row entry; };
+extern struct group groups[8] __attribute__((section(".ksyms")));
+unsigned nested(int offset) { return groups[offset].entry.key; }
+unsigned short narrow(int offset) { return *(unsigned short *)&groups[offset].entry; }
+struct row *member(int offset) { return &groups[offset].entry; }
 void forwarded(int *pointer) { *pointer=1; }
 void caller(void) { forwarded(&scalar); }
 '''
@@ -42,6 +47,7 @@ def test_global_writes(tmp_path):
     for storage, expected in [('unsigned char bytes[16]', 1), ('unsigned char bytes[32]', 0),
                               ('unsigned short bytes[16]', 0), ('unsigned char other[16]', 0),
                               ('struct row {unsigned key, value;} rows[8]', 2),
+                              ('struct group {unsigned id; struct row {unsigned key, value;} entry;} groups[8]', 1),
                               ('struct row {unsigned long key;} rows[8]', 0)]:
         subprocess.run(['clang-18', '-target', 'bpf', '-g', '-c', '-x', 'c', '-', '-o', image],
                        input=storage+';', text=True, check=True)
@@ -49,5 +55,5 @@ def test_global_writes(tmp_path):
             '-passes=function(ebpfos-constant-pointer-offsets),verify', bc, '-S', '-o', '-'],
             env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, text=True)
         assert ir.count('urem i64') == expected
-        for name in ('address', 'loaded', 'partial', 'escaped'):
+        for name in ('address', 'loaded', 'partial', 'escaped', 'narrow', 'member'):
             assert 'urem' not in ir.split('@'+name+'(', 1)[1].split('}', 1)[0]

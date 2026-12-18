@@ -440,10 +440,11 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
     // Bounding that address changes no loaded/stored pointer capability.
     bool fieldAccess = gep->getNumIndices() > operand;
     Type *field = gep->getResultElementType();
-    // An access to the first member can use the row address itself. Require
-    // the same direct, full-width scalar uses as for an explicit field GEP.
-    if (auto *record = dyn_cast<StructType>(element);
-        record && !fieldAccess && record->getNumElements() > 1) {
+    // LLVM can fold trailing zero indices at any record depth. The first
+    // member is at offset zero, so the displacement below is unchanged.
+    // Leave single-cell rows to the existing whole-cell access graph.
+    while (auto *record = dyn_cast<StructType>(field)) {
+      if (!record->getNumElements() || (!fieldAccess && record->getNumElements() == 1)) break;
       field = record->getElementType(0);
       fieldAccess = true;
     }
