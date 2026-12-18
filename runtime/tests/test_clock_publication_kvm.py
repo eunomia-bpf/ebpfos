@@ -70,7 +70,7 @@ def member_offset(native, record, field):
     return next(m['bits_offset'] // 8 for m in t['members'] if m['name'] == field)
 
 
-def fair_exercise(native):
+def fair_probes(native):
     code = instructions(native, 'wake_up_new_task')
     site, = (i for i, (_, op, *args) in enumerate(code)
              if op == 'call' and args[-1] == '<update_rq_clock>')
@@ -81,7 +81,6 @@ def fair_exercise(native):
     cpu = member_offset(native, 'rq', 'cpu')
     queued = member_offset(native, 'cfs_rq', 'nr_queued')
     return f"""
-/bin/busybox mount -t tracefs tracefs /trace
 echo 'p:rq_call wake_up_new_task+{code[site][0]} owner=+{cpu}(%di):u32' > /trace/kprobe_events
 echo 'p:rq_done wake_up_new_task+{code[site + 1][0]}' >> /trace/kprobe_events
 echo 'p:rq_read sched_clock_cpu observed=$arg1:u32' >> /trace/kprobe_events
@@ -90,15 +89,25 @@ echo 'p:fair_native set_next_task_fair+{body_offset(native, "set_next_task_fair"
 echo 'p:fair_erase __dequeue_entity queued=+{queued}($arg1):u32' >> /trace/kprobe_events
 echo 'p:fair_call __sched_setscheduler+{sched[change][0]}' >> /trace/kprobe_events
 echo 'p:fair_done __sched_setscheduler+{sched[change + 1][0]}' >> /trace/kprobe_events
+"""
+
+
+def scheduler_exercise(probes, *, fair):
+    return f"""
+/bin/busybox mount -t tracefs tracefs /trace
+{probes}
 echo 1 > /trace/events/kprobes/enable
 exercise() {{
-    for peers in 0 5; do
+    for peers in {"0 5" if fair else "0"}; do
         /usr/bin/python3.12 - "$peers" <<'PY'
 import os
 import signal
 import sys
+from pathlib import Path
 allowed = os.sched_getaffinity(0)
-os.sched_setaffinity(0, [min(allowed)])
+fair = {fair}
+if fair:
+    os.sched_setaffinity(0, [min(allowed)])
 workers = []
 for _ in range(int(sys.argv[1])):
     pid = os.fork()
@@ -107,28 +116,26 @@ for _ in range(int(sys.argv[1])):
         while True:
             pass
     workers.append(pid)
-with open("/trace/set_event_pid", "w") as out:
-    print(os.getpid(), file=out)
-open("/trace/trace", "w").close()
-with open("/trace/tracing_on", "w") as out:
-    print(1, file=out)
+Path("/trace/set_event_pid").write_text(str(os.getpid()))
+Path("/trace/trace").write_text("")
+Path("/trace/tracing_on").write_text("1")
 if workers:
     os.sched_setaffinity(0, allowed)
 for _ in range(16):
     if not os.fork():
         os._exit(0)
     assert os.wait()[1] == 0
-os.sched_setaffinity(0, [min(allowed)])
-for policy in [os.SCHED_BATCH, os.SCHED_OTHER] * 8:
-    os.sched_setscheduler(0, policy, os.sched_param(0))
-    assert os.sched_getscheduler(0) == policy
-with open("/trace/tracing_on", "w") as out:
-    print(0, file=out)
+if fair:
+    os.sched_setaffinity(0, [min(allowed)])
+    for policy in [os.SCHED_BATCH, os.SCHED_OTHER] * 8:
+        os.sched_setscheduler(0, policy, os.sched_param(0))
+        assert os.sched_getscheduler(0) == policy
+Path("/trace/tracing_on").write_text("0")
 for pid in workers:
     os.kill(pid, signal.SIGTERM)
     assert os.waitpid(pid, 0)[1] == signal.SIGTERM
 PY
-        /bin/busybox cat /trace/trace > /output/$1-$peers.trace
+        /bin/busybox cat /trace/trace > /output/$1{"-$peers" if fair else ""}.trace
         echo > /trace/set_event_pid
     done
 }}
@@ -257,10 +264,12 @@ def check_readers(request, tmp_path, group, cases, policies):
                           for t in types.values() if t['kind'] == 17 and t['name'].startswith(prefix)
                           and t['payload'] == b'\xff' * 4)
         if fair:
-            # The normal path calls the updater directly. Its sibling still
-            # needs the inner lock to clear the removed counters.
+            # A negative delta must still reach the private writer. Its
+            # sibling still needs the inner lock to clear removed counters.
             ir = subprocess.check_output(['llvm-dis-18', body, '-o', '-'], text=True)
-            assert 'call i32 @__update_load_avg_cfs_rq(' in ir.split('\n}', 1)[0]
+            entry = ir.split('\n}', 1)[0]
+            guard, call, _ = entry.partition('call i32 @__update_load_avg_cfs_rq(')
+            assert call and re.search(r'icmp uge i64 [^,]+, 1024\b', guard)
             unlocked, count = re.subn(r'(?m)^.*call void @_raw_spin_(?:un)?lock\(.*$', '', ir)
             assert count == 2
             (work / 'unlocked.ll').write_text(unlocked)
@@ -344,31 +353,12 @@ export PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1
         site, = (pc for pc, op, *args in instructions(native, 'update_rq_clock')
                  if op == 'jmp' and args[-1] == f'<{name}>')
         exercise = {name: 'exercise published'}
-        launch += f"""
-/bin/busybox mount -t tracefs tracefs /trace
+        launch += scheduler_exercise(f"""
 echo 'p:idle_call update_rq_clock+{site}' > /trace/kprobe_events
 echo 'p:idle_native {name}+{body_offset(native, name)}' >> /trace/kprobe_events
-"""
-        launch += """
-echo 1 > /trace/events/kprobes/enable
-exercise() {
-    /usr/bin/python3.12 -c '
-import os
-with open("/trace/set_event_pid", "w") as out:
-    print(os.getpid(), file=out)
-open("/trace/trace", "w").close()
-for _ in range(16):
-    if not os.fork():
-        os._exit(0)
-    assert os.wait()[1] == 0
-'
-    /bin/busybox cat /trace/trace > /output/$1.trace
-    echo > /trace/set_event_pid
-}
-exercise before
-"""
+""", fair=False)
     if group == 'fair':
-        launch += fair_exercise(native)
+        launch += scheduler_exercise(fair_probes(native), fair=True)
         # Keep the first publication active until the clock has rolled back.
         files['update_rq_clock/version.o'] = entries.pop('update_rq_clock')
         exercise = {'set_next_task_fair': """

@@ -7,6 +7,7 @@
 #include "returning_warnings.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -37,8 +38,8 @@ static std::string text(const json::Object &object, StringRef key) {
   if (!value || value->empty()) report_fatal_error("missing native component name");
   return value->str();
 }
-// The caller already tests this field. Skip a private frame when the same
-// value makes it return without effects. The unsigned bound excludes
+// Skip a private frame when its first two comparisons prove the call
+// returns without effects. The unsigned comparison excludes
 // negative differences, which may require a corrective write.
 static void guardPrivateReturn(Function &f) {
   using namespace PatternMatch;
@@ -48,22 +49,7 @@ static void guardPrivateReturn(Function &f) {
       call->getFunctionType()!=f.getFunctionType() ||
       call->hasOperandBundles() || call->isConvergent() || call->isMustTailCall() ||
       !call->getFunction()->getSection().starts_with("component/")) return;
-  auto *block=call->getParent(), *pred=block->getSinglePredecessor();
-  BasicBlock *join;
-  if (!pred || block->sizeWithoutDebug()!=2 ||
-      !match(block->getTerminator(),m_UnconditionalBr(join)) || !join->phis().empty()) return;
-  auto *guard=dyn_cast<BranchInst>(pred->getTerminator());
-  if (!guard || !guard->isConditional() || guard->getSuccessor(1)!=block ||
-      guard->getSuccessor(0)!=join) return;
   ICmpInst::Predicate op;
-  Value *value;
-  if (!match(guard->getCondition(),m_ICmp(op,m_Value(value),m_Zero())) ||
-      op!=ICmpInst::ICMP_EQ) return;
-  auto *seen=dyn_cast<LoadInst>(value);
-  if (!seen || !seen->isSimple() || seen->getParent()!=pred ||
-      seen->getNextNonDebugInstruction()!=guard->getCondition() ||
-      guard->getPrevNonDebugInstruction()!=guard->getCondition()) return;
-
   auto &entry=f.getEntryBlock();
   auto *sign=dyn_cast<BranchInst>(entry.getTerminator());
   Value *delta;
@@ -81,15 +67,17 @@ static void guardPrivateReturn(Function &f) {
   if (!isa<ReturnInst>(exit->getFirstNonPHIOrDbg())) return;
   for (auto &i:entry.instructionsWithoutDebug()) {
     if (&i==delta || &i==sign || isa<GetElementPtrInst,ICmpInst>(i)) continue;
-    if (!isa<LoadInst>(i) || !cast<LoadInst>(i).isSimple()) return;
+    if (auto *read=dyn_cast<LoadInst>(&i)) {
+      if (!read->isSimple()) return;
+    } else if (i.mayHaveSideEffects() || i.mayReadOrWriteMemory() ||
+               !isSafeToSpeculativelyExecute(&i)) return;
   }
 
   Value *lhs,*rhs;
   if (!match(delta,m_Sub(m_Value(lhs),m_Value(rhs)))) return;
   auto *now=dyn_cast<Argument>(lhs);
   auto *load=dyn_cast<LoadInst>(rhs);
-  if (!now || !load || load->getType()!=seen->getType() || load->getParent()!=&entry ||
-      load->getPointerOperandType()!=seen->getPointerOperandType() ||
+  if (!now || !load || load->getParent()!=&entry ||
       !now->hasAttribute(Attribute::NoUndef)) return;
   const auto &dl=f.getParent()->getDataLayout();
   unsigned bits=dl.getIndexTypeSizeInBits(load->getPointerOperandType());
@@ -98,7 +86,43 @@ static void guardPrivateReturn(Function &f) {
       load->getPointerOperand()->stripAndAccumulateInBoundsConstantOffsets(dl,inner));
   if (!arg || !arg->hasAttribute(Attribute::NoUndef) || arg->hasPointeeInMemoryValueAttr() ||
       call->isPassPointeeByValueArgument(arg->getArgNo()) ||
-      arg->getType()!=seen->getPointerOperandType()) return;
+      arg->getType()!=load->getPointerOperandType()) return;
+  auto *block=call->getParent(), *pred=block->getSinglePredecessor();
+  // At a join there is no dominating field test to reuse. Read only the
+  // direct constant-offset field at the original call, after either arm.
+  // The callee retains its own checks and all of its writes.
+  if (block->hasNPredecessorsOrMore(2) && block->getFirstNonPHIOrDbg()==call) {
+    auto *field=dyn_cast<GetElementPtrInst>(load->getPointerOperand());
+    if (!field || !field->hasAllConstantIndices() || field->getPointerOperand()!=arg) return;
+    IRBuilder<> b(call);
+    auto *address=field->clone();
+    address->setOperand(0,call->getArgOperand(arg->getArgNo()));
+    b.Insert(address);
+    auto *prior=b.CreateAlignedLoad(load->getType(),address,load->getAlign());
+    auto *diff=b.CreateSub(call->getArgOperand(now->getArgNo()),prior);
+    auto *run=b.CreateICmpUGE(diff,limit);
+    call->setTailCall(false);
+    call->moveBefore(SplitBlockAndInsertIfThen(run,call,false));
+    return;
+  }
+
+  // When the caller already checks for zero, extend its guard instead.
+  BasicBlock *join;
+  if (!pred || block->sizeWithoutDebug()!=2 ||
+      !match(block->getTerminator(),m_UnconditionalBr(join)) || !join->phis().empty()) return;
+  auto *guard=dyn_cast<BranchInst>(pred->getTerminator());
+  if (!guard || !guard->isConditional() || guard->getSuccessor(1)!=block ||
+      guard->getSuccessor(0)!=join) return;
+  Value *value;
+  if (!match(guard->getCondition(),m_ICmp(op,m_Value(value),m_Zero())) ||
+      op!=ICmpInst::ICMP_EQ) return;
+  auto *seen=dyn_cast<LoadInst>(value);
+  if (!seen || !seen->isSimple() || seen->getParent()!=pred ||
+      seen->getNextNonDebugInstruction()!=guard->getCondition() ||
+      guard->getPrevNonDebugInstruction()!=guard->getCondition()) return;
+
+  if (load->getType()!=seen->getType() ||
+      load->getPointerOperandType()!=seen->getPointerOperandType()) return;
   auto *base=call->getArgOperand(arg->getArgNo())
                  ->stripAndAccumulateInBoundsConstantOffsets(dl,inner);
   if (seen->getPointerOperand()->stripAndAccumulateInBoundsConstantOffsets(dl,outer)!=base ||
