@@ -350,6 +350,11 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             private = Path(argv[argv.index('--output')+1])/'combined'
             self.assertEqual(json.loads((private/'accepted.json').read_text()), [])
             self.assertFalse(json.loads((private/'receipt.json').read_text())['accepted_set_published'])
+            again = measure.replay_inputs(private, progress['completed_batches'], p/'again')
+            self.assertTrue(again['private_prototypes'])
+            self.assertEqual(json.loads(again['files'].read_text())['next.o'], 'another.o')
+            self.assertEqual(json.loads(again['constant_pools'].read_text()),
+                             {'entry-0': batch.name, 'entry-3': extra.name})
 
     def test_runtime_path_counts_publication_only_after_shared_workload_comparison(self):
         with tempfile.TemporaryDirectory() as directory:
