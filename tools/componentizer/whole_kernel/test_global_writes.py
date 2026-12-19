@@ -18,6 +18,25 @@ unsigned char *address(int offset) { return &bytes[offset]; }
 struct row { unsigned key, value; };
 extern struct row rows[8] __attribute__((section(".ksyms")));
 unsigned field(int offset) { return rows[offset].value; }
+unsigned first(int offset) { return rows[offset].key; }
+unsigned selected(int a, int b, int pick) {
+    return *(pick ? &rows[a].key : &rows[b].value);
+}
+unsigned *selected_address(int a, int b, int pick) {
+    return pick ? &rows[a].key : &rows[b].value;
+}
+unsigned char partial(int offset) { return *(unsigned char *)&rows[offset]; }
+struct row *escaped(int offset) { return rows + offset; }
+void replace(int offset, unsigned long bits) {
+    __builtin_memcpy(&rows[offset], &bits, sizeof bits);
+}
+extern unsigned long words[4] __attribute__((section(".ksyms")));
+void mark(unsigned index) { __atomic_fetch_or(&words[index], 1, __ATOMIC_SEQ_CST); }
+struct group { unsigned id; struct row entry; };
+extern struct group groups[8] __attribute__((section(".ksyms")));
+unsigned nested(int offset) { return groups[offset].entry.key; }
+unsigned short narrow(int offset) { return *(unsigned short *)&groups[offset].entry; }
+struct row *member(int offset) { return &groups[offset].entry; }
 void forwarded(int *pointer) { *pointer=1; }
 void caller(void) { forwarded(&scalar); }
 unsigned short distance(char *base, char *start, unsigned tail) {
@@ -48,6 +67,28 @@ def test_global_writes(tmp_path):
     span = ir.split('@span(', 1)[1].split('}', 1)[0]
     assert 'add i64 %base.distance,' in span and 'sub i64 %indexed.distance,' in span
     assert 'base.distance' not in ir.split('@scaled(', 1)[1].split('}', 1)[0]
+    # Retained integer expressions can have either association after optimization.
+    for inner, outer, expected in [
+        ('add i64 %i, %q', 'sub nsw i64 %p, %t', 'sub'),
+        ('sub i64 %i, %q', 'add nuw i64 %t, %p', 'add'),
+        ('sub i64 %q, %i', 'add i64 %t, %p', None),
+    ]:
+        fragment = f'''define i32 @delta(ptr %a, ptr %b, i32 %n) {{
+          %p = ptrtoint ptr %a to i64
+          %q = ptrtoint ptr %b to i64
+          %i = zext i32 %n to i64
+          %t = {inner}
+          %v = {outer}
+          %d = trunc i64 %v to i32
+          ret i32 %d
+        }}'''
+        result = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(toolchain.path('offsets.so')),
+            '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-'],
+            text=True, input=fragment)
+        if expected:
+            assert f'%v = {expected} i64 %base.distance, %i' in result
+        else:
+            assert 'base.distance' not in result
     run=subprocess.run([toolchain.path('test-whole_kernel-test_global_writes'),bc],
                        check=True,capture_output=True,text=True)
     assert set(run.stdout.splitlines()) == {
@@ -58,7 +99,9 @@ def test_global_writes(tmp_path):
     image = tmp_path/'image.o'
     for storage, expected in [('unsigned char bytes[16]', 1), ('unsigned char bytes[32]', 0),
                               ('unsigned short bytes[16]', 0), ('unsigned char other[16]', 0),
-                              ('struct row {unsigned key, value;} rows[8]', 1),
+                              ('struct row {unsigned key, value;} rows[8]', 5),
+                              ('unsigned long words[4]', 1), ('unsigned long words[8]', 0),
+                              ('struct group {unsigned id; struct row {unsigned key, value;} entry;} groups[8]', 1),
                               ('struct row {unsigned long key;} rows[8]', 0)]:
         subprocess.run(['clang-18', '-target', 'bpf', '-g', '-c', '-x', 'c', '-', '-o', image],
                        input=storage+';', text=True, check=True)
@@ -66,5 +109,5 @@ def test_global_writes(tmp_path):
             '-passes=function(ebpfos-constant-pointer-offsets),verify', bc, '-S', '-o', '-'],
             env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, text=True)
         assert ir.count('urem i64') == expected
-        for name in ('address', 'loaded'):
+        for name in ('address', 'loaded', 'partial', 'escaped', 'narrow', 'member', 'selected_address'):
             assert 'urem' not in ir.split('@'+name+'(', 1)[1].split('}', 1)[0]
