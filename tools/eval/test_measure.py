@@ -112,7 +112,17 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual({row['class']: row['definitions'] for row in classes},
                              {'other': 1, 'pointer_provenance': 1})
 
-        from tools.eval.refusals import assembly_template_rows, assembly_family_ranking
+        from tools.eval.refusals import assembly_template_rows, assembly_family_ranking, native_call_site
+        log = ('Validating first() func#0...\n0: R1=scalar()\n'
+               'Validating second() func#1...\n80: R1=scalar()\n83: (85) call unknown#976\n')
+        symbols = [(1, 'first', 1, 0, 64), (2, 'second', 2, 16, 32)]
+        self.assertEqual(native_call_site(log, '83', 976, symbols, {(2, 40)}),
+                         dict(logged_function='second', relative_pc=3, same_relative_pc=True))
+        self.assertIs(native_call_site(log, '83', 976, symbols, {(1, 40), (2, 32)})['same_relative_pc'], False)
+        self.assertEqual(native_call_site(log, '83', 0, symbols, {(2, 40)})['same_relative_pc'], '')
+        self.assertEqual(native_call_site('', '83', 976, symbols, {(2, 40)})['same_relative_pc'], '')
+        self.assertIs(native_call_site('Validating first() func#0...\n0: (85) call unknown#0',
+                                       '0', 0, symbols, {(1, 0)})['same_relative_pc'], True)
         document = dict(templates=[
             dict(asm='', constraints='~{memory}', opcodes=[], status='decoded',
                  function_names=['first'], function_sites=dict(first=2)),

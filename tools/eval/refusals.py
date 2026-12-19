@@ -598,6 +598,32 @@ def assembly_family_ranking(templates, definitions, entries):
     return forms, rank(opcode_incidence, opcode_candidates, opcode_unspec, 'opcode')
 
 
+def native_call_site(log, pc, offset, functions, markers):
+    """Compare function-relative instruction positions before and after loading."""
+    from tools.eval.whole_image.subprograms import START, source_name
+
+    missing = dict(logged_function='', relative_pc='', same_relative_pc='')
+    starts = list(START.finditer(log))
+    if not starts or not pc.isdecimal():
+        return missing
+    start = starts[-1]
+    name = source_name(start[1])
+    body = log[start.end():]
+    entry = re.match(r'\n(\d+):', body)
+    if not name or not entry or not re.search(
+            rf'^{pc}: \(85\) call (?:unknown|bpf_unspec)#{offset}\b', body, re.M):
+        return missing
+    relative = int(pc) - int(entry[1])
+    if relative < 0:
+        return missing
+    symbols = [(section, at, size) for _, symbol, section, at, size in functions if symbol == name]
+    same = ''
+    if len(symbols) == 1:
+        section, at, size = symbols[0]
+        same = relative * 8 < size and (section, at + relative * 8) in markers
+    return dict(logged_function=name, relative_pc=relative, same_relative_pc=same)
+
+
 def native_record_report(census, prepared, output):
     """Rank actual retained native records named by first load diagnostics.
 
@@ -605,9 +631,23 @@ def native_record_report(census, prepared, output):
     number is attributed only when it addresses a complete retained record.
     """
     from concurrent.futures import ThreadPoolExecutor
+    from functools import lru_cache
     import struct
     import subprocess
     from tools.aot.elf import ELF
+    from tools.common import retained_json
+
+    def identity(row):
+        return row['object'], row['program'], row['function'], row['first_diagnostic']
+
+    @lru_cache(maxsize=1)
+    def logs(batch):
+        try:
+            rows = retained_json(census/batch/'objects', 'verifications.json')
+        except FileNotFoundError:
+            return {}
+        return {identity(row): row['diagnostic'] for row in rows
+                if row.get('diagnostic') and not row.get('log_truncated')}
 
     output.mkdir(parents=True, exist_ok=True)
     entries = list(csv.DictReader((census/'entries.csv').open()))
@@ -626,7 +666,10 @@ def native_record_report(census, prepared, output):
         try:
             path = Path(files[row['object']])
             newer_objects += path.stat().st_mtime > census_time
-            program = ELF(path, machine=247, load_symbols=False)
+            try:
+                program = ELF(path, machine=247)
+            except StopIteration:
+                program = ELF(path, machine=247, load_symbols=False)
             blob = next(section.data for section in program.sections if section.name == '.bpf.native')
             size = struct.unpack_from('<I', blob, offset+4)[0]
             first, length = struct.unpack_from('<II', blob, offset+16)
@@ -637,13 +680,16 @@ def native_record_report(census, prepared, output):
             masks = struct.unpack_from('<HHHH', blob, offset+40)
             metadata = tuple(section.name for section in native.sections
                              if section.header[2] & 2 and section.name != '.text')
+            markers = {(index, at) for index, section in enumerate(program.sections) if section.header[2] & 4
+                       for at in range(0, len(section.data)-7, 8)
+                       if section.data[at] == 0x85 and section.data[at+1] >> 4 == 5 and
+                       struct.unpack_from('<i', section.data, at+4)[0] == offset}
+            log = logs(row['batch']).get(identity(row), '') if row.get('batch') else ''
+            functions = program.functions() if hasattr(program, 'symbols') else ()
+            site = native_call_site(log, row.get('instruction', ''), offset, functions, markers)
             records.append((text, masks, metadata))
-            markers = sum(section.data[at] == 0x85 and section.data[at+1] >> 4 == 5 and
-                          struct.unpack_from('<i', section.data, at+4)[0] == offset
-                          for section in program.sections if section.header[2] & 4
-                          for at in range(0, len(section.data)-7, 8))
             definitions.append(dict(function=row['function'], object=str(path), offset=offset,
-                                    current_native_markers=markers, text=text,
+                                    current_native_markers=len(markers), text=text, **site,
                                     read_mask=masks[0], write_mask=masks[1],
                                     clobber_mask=masks[2], scratch_mask=masks[3],
                                     allocated_metadata='; '.join(metadata)))
@@ -671,18 +717,19 @@ def native_record_report(census, prepared, output):
     with (output/'native-record-definitions.csv').open('w', newline='') as stream:
         fields = ['function', 'object', 'offset', 'current_native_markers', 'mc_opcodes',
                   'assembly', 'read_mask', 'write_mask', 'clobber_mask', 'scratch_mask',
-                  'allocated_metadata']
+                  'allocated_metadata', 'logged_function', 'relative_pc', 'same_relative_pc']
         writer = csv.DictWriter(stream, fields, lineterminator='\n')
         writer.writeheader()
         for row in definitions:
             operations, assembly = decoded[row.pop('text')]
             writer.writerow(dict(row, mc_opcodes=operations, assembly=assembly))
     receipt = dict(census=str(census), prepared=str(prepared), matching_record_candidates=len(records),
+                   same_relative_pc=sum(row['same_relative_pc'] is True for row in definitions),
                    referenced_objects_newer_than_census=newer_objects,
                    unmatched_diagnostics=dict(unmatched), operation_classes=len(groups),
-                   scope='printed offsets and current referenced native ELF; offset matching alone does not '
-                         'establish the native instruction flag or unchanged loaded bytes; no admission '
-                         'or whole-tree extrapolation')
+                   scope='Positions compare the logged call with the marker in the current function. '
+                         'Loading can shift instructions. Blank comparisons lack usable evidence. '
+                         'Coincidence establishes neither loaded bytes nor admission.')
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt), flush=True)
 
