@@ -356,6 +356,32 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual(json.loads(again['constant_pools'].read_text()),
                              {'entry-0': batch.name, 'entry-3': extra.name})
 
+            # An active run may still have the previous run's diagnostics.
+            # Only the checkpointed batch supplies the current verdicts.
+            progress.update(complete=False, completed_batches=[batch.name])
+            (p/'progress.json').write_text(json.dumps(progress))
+            (batch/'objects').mkdir()
+            landed = [dict(original[0], first_diagnostic='load worker ended during this load (signal 9)'),
+                      dict(original[1], status='load_infrastructure'), original[2]]
+            (batch/'objects/verifications.json').write_text(json.dumps(landed))
+            def isolated(argv):
+                selection = Path(argv[argv.index('--retry-census')+1])
+                self.assertEqual(json.loads((selection/'diagnostics.json').read_text()), landed[:1])
+                retry = Path(argv[argv.index('--output')+1])
+                (p/'progress.json').write_text(json.dumps(dict(progress, complete=True,
+                                                              completed_batches=[batch.name, extra.name])))
+                (retry/'progress.json').write_text(json.dumps(dict(complete=True)))
+                (retry/'kernel.config').write_text('')
+                (retry/'diagnostics.json').write_text(json.dumps([dict(original[0], status='budget_exceeded')]))
+                return 0
+            with patch.object(subprocess, 'call', side_effect=isolated) as launch:
+                self.assertEqual(measure.measurement_main(['--retry-killed', directory]), 0)
+            argv, = launch.call_args.args
+            checkpoint = Path(argv[argv.index('--output')+1])/'combined'
+            self.assertEqual(json.loads((checkpoint/'progress.json').read_text()), progress)
+            self.assertEqual([row['status'] for row in measure.table(checkpoint/'entries.csv')],
+                             ['budget_exceeded', 'load_infrastructure', 'budget_exceeded'])
+
     def test_runtime_path_counts_publication_only_after_shared_workload_comparison(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);(p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
