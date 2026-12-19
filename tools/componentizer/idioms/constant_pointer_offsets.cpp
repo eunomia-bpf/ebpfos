@@ -64,9 +64,16 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
     if (ids.size() != 1) return false;
     auto *var = image.type(ids.front());
     auto *type = image.type(image.strip(var->type));
-    if (!type || !btf_is_array(type) || btf_array(type)->nelems != array->getNumElements() ||
-        !ebpfos::matchesStorage(*types, array, var->type))
-      return false;
+    if (!type || !btf_is_array(type)) return false;
+    // BTF can flatten the two dimensions into one sequence of cells.
+    // The existing storage match still checks the full extent and leaf type.
+    if (btf_array(type)->nelems != array->getNumElements()) {
+      auto *inner = dyn_cast<ArrayType>(array->getElementType());
+      uint64_t cells;
+      if (!inner || __builtin_mul_overflow(array->getNumElements(), inner->getNumElements(), &cells) ||
+          cells != btf_array(type)->nelems) return false;
+    }
+    if (!ebpfos::matchesStorage(*types, array, var->type)) return false;
     auto linkage = btf_var(var)->linkage;
     return linkage == BTF_VAR_GLOBAL_ALLOCATED ||
            (linkage == BTF_VAR_STATIC && types->storageIdentities(path).contains(
