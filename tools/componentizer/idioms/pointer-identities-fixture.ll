@@ -56,6 +56,29 @@ join:
   %value = load volatile i32, ptr %base
   ret i32 %value
 }
+; CHECK-LABEL: define void @walk(
+; CHECK: %[[FIRST:[^ ]+]] = load ptr, ptr %head
+; CHECK-NEXT: br label %loop
+; CHECK: loop:
+; CHECK-NEXT: %[[NEXT:[^ ]+]] = phi ptr [ %[[FIRST]], %entry ], [ %[[MORE:[^ ]+]], %[[LATCH:[^ ]+]] ]
+; CHECK-NEXT: %done = icmp eq ptr %[[NEXT]], null
+; CHECK-NEXT: br i1 %done, label %exit, label %[[LATCH]]
+; CHECK: [[LATCH]]:
+; CHECK-NEXT: %[[MORE]] = load ptr, ptr %[[NEXT]]
+; CHECK-NEXT: br label %loop
+; CHECK: exit:
+; CHECK-NEXT: ret void
+define void @walk(ptr %head) {
+entry:
+  br label %loop
+loop:
+  %node = phi ptr [ %head, %entry ], [ %next, %loop ]
+  %next = load ptr, ptr %node
+  %done = icmp eq ptr %next, null
+  br i1 %done, label %exit, label %loop
+exit:
+  ret void
+}
 ; CHECK-LABEL: define void @selected_write(
 ; CHECK: freeze i1 %pick
 ; CHECK: br i1
