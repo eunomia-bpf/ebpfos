@@ -8,8 +8,57 @@
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 using namespace llvm;
 namespace {
+// Keep the first access through a joined pointer on its incoming edges.
+// The two addresses can have different verifier types even when the field
+// offset agrees. Execute exactly one access after the original branch.
+bool separateAccess(BasicBlock &block) {
+  Instruction *access = block.getFirstNonPHIOrDbg();
+  auto *field = dyn_cast<GetElementPtrInst>(access);
+  if (field) {
+    if (!field->hasOneUse() || !field->hasAllConstantIndices()) return false;
+    access = field->getNextNonDebugInstruction();
+  }
+  auto *load = dyn_cast<LoadInst>(access);
+  auto *store = dyn_cast<StoreInst>(access);
+  if (!(load && load->isSimple()) && !(store && store->isSimple())) return false;
+  Value *address = load ? load->getPointerOperand() : store->getPointerOperand();
+  if (field && address != field) return false;
+  auto *phi = dyn_cast<PHINode>(field ? field->getPointerOperand() : address);
+  if (!phi || phi->getParent() != &block || phi->getNumIncomingValues() != 2 ||
+      phi->getIncomingBlock(0) == phi->getIncomingBlock(1) || phi->hasConstantValue()) return false;
+  if (store)
+    if (auto *source = dyn_cast<Instruction>(store->getValueOperand());
+        source && source->getParent() == &block) return false;
+  BasicBlock *edges[] = {phi->getIncomingBlock(0), phi->getIncomingBlock(1)};
+  for (auto *edge : edges)
+    if (edge == &block || !isa<BranchInst>(edge->getTerminator())) return false;
+
+  for (auto *&edge : edges)
+    if (!edge->getSingleSuccessor()) edge = SplitEdge(edge, &block);
+  PHINode *result = load ? PHINode::Create(load->getType(), 2, "field.value", &block.front()) : nullptr;
+  for (auto *edge : edges) {
+    Value *base = phi->getIncomingValueForBlock(edge);
+    if (field) {
+      auto *copy = field->clone();
+      copy->setOperand(0, base);
+      copy->insertBefore(edge->getTerminator());
+      base = copy;
+    }
+    auto *copy = access->clone();
+    copy->setOperand(load ? LoadInst::getPointerOperandIndex() : StoreInst::getPointerOperandIndex(), base);
+    copy->insertBefore(edge->getTerminator());
+    if (result) result->addIncoming(copy, edge);
+  }
+  if (load) load->replaceAllUsesWith(result);
+  access->eraseFromParent();
+  if (field) field->eraseFromParent();
+  if (phi->use_empty()) phi->eraseFromParent();
+  return true;
+}
+
 struct PointerIdentities : PassInfoMixin<PointerIdentities> {
   PreservedAnalyses run(Function &function, FunctionAnalysisManager &analyses) {
     auto &evolution = analyses.getResult<ScalarEvolutionAnalysis>(function);
@@ -34,7 +83,10 @@ struct PointerIdentities : PassInfoMixin<PointerIdentities> {
       plan.gep->replaceAllUsesWith(plan.origin); plan.gep->eraseFromParent();
       errs() << "pointer_identity " << function.getName() << '\n';
     }
-    return plans.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    bool changed = !plans.empty();
+    for (BasicBlock &block : function)
+      if (!block.phis().empty() && separateAccess(block)) changed = true;
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }
