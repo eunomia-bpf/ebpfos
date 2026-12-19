@@ -346,7 +346,7 @@ def replay_inputs(out, batches, run):
             # The primary run uses one loader and proof budget across all batches.
             options = dict(syscall_loader='--syscall-loader' in argv,
                            private_prototypes='--private-prototypes' in argv)
-            for flag in ('--load-cpu-seconds', '--verifier-log-level', '--timeout-seconds'):
+            for flag in ('--load-cpu-seconds', '--verifier-log-level', '--timeout-seconds', '--memory-mib'):
                 if flag in argv:
                     options[flag[2:].replace('-', '_')] = argv[argv.index(flag)+1]
         files.update(json.loads((folder/'files.json').read_text()))
@@ -375,8 +375,11 @@ def retry_census(out, *, log_space=False):
     from tools.common import census_diagnostics
     if log_space:
         truncated = [r for r in census_diagnostics(out) if r['status'] == 'incomplete'
-                     and r.get('diagnostic_scope') == 'normal'
-                     and r.get('load_error') == -errno.ENOSPC]
+                     and r.get('load_error') == -errno.ENOSPC
+                     and (r.get('diagnostic_scope') == 'normal' or
+                          (r.get('diagnostic_scope') == 'normal_userspace_syscall'
+                           and r.get('syscall_executed') and r.get('log_level')
+                           and r.get('direct_load_ambiguous') is False))]
         if not truncated:
             print('No incomplete normal loads with ENOSPC')
             return 0
@@ -388,16 +391,18 @@ def retry_census(out, *, log_space=False):
     options = replay_inputs(out, progress['completed_batches'], run)
     selection = out
     if log_space:
-        # The exporter records the level of its diagnostic retry. The original
-        # normal proof uses statistics only. Replay that load with the larger
-        # syscall log buffer and retain the exporter's result as the control.
+        # Even a statistics-only log can exhaust the larger syscall buffer.
+        # Keep the original guest size and exporter control, and request the
+        # same normal proof without a log buffer on the independent load.
         selection = run/'plan'
         (selection/'diagnostics.json').write_text(json.dumps(truncated))
-        options['verifier_log_level'] = 4
+        options['verifier_log_level'] = 0
+    else:
+        options['memory_mib'] = 12288
     rc = subprocess.call(command('tools.aot.census_export', dict(
         verify_only=True, retry_census=selection, driver=inputs/'exporter/image_export',
         kernel_image=kernel, run=run/'guests', output=run,
-        cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, **options,
+        cpus=2, batch_size=1, load_jobs=1, **options,
         native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
         config=tree/'kernel.config', source_config=tree/'kernel.config')))
     if rc:
@@ -1496,7 +1501,7 @@ def measurement_main(argv=None):
                         help='retry unanswered loads of a retained make verified-census on its original '
                              'prepared image in fresh guests and write retry-*/combined')
     retry.add_argument('--retry-log-space', type=Path,
-                       help='retry only normal census loads interrupted by ENOSPC with a larger verifier log')
+                       help='retry normal census loads interrupted by ENOSPC without a verifier log buffer')
     parser.add_argument('--verification-census', type=Path,
                         help='publish retained normal-load results as the build-time verification stage')
     parser.add_argument('--verdicts', type=Path,

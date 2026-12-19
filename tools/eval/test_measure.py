@@ -269,7 +269,8 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 + 'object-2.o\twide\twide\tauto\tframes-2.tsv\t0\ttable\n')
             (batch/'files.json').write_text(json.dumps({'object-0.o': 'custom.o'}))
             (batch/'command.json').write_text(json.dumps([
-                '--syscall-loader', '--load-cpu-seconds', '60', '--verifier-log-level', '2']))
+                '--syscall-loader', '--load-cpu-seconds', '60', '--verifier-log-level', '2',
+                '--memory-mib', '6144']))
             original = [dict(object=f'object-{i}.o', program=name, function=name,
                              status=status, first_error_class=status, native_sequence=False,
                              batch='batch-000', bodies=1)
@@ -333,14 +334,27 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 cases = [dict(r, diagnostic_scope='normal', load_error=-28) for r in original]
                 cases[1].update(status='incomplete', diagnostic_scope='private_prototypes')
                 cases[2].update(status='incomplete', load_error=-13)
-                (batch/'command.json').write_text(json.dumps(['--verify-only', '--load-cpu-seconds', '60']))
+                (batch/'command.json').write_text(json.dumps([
+                    '--verify-only', '--load-cpu-seconds', '60', '--memory-mib', '6144']))
                 (p/'diagnostics.json').write_text(json.dumps(cases))
                 self.assertEqual(measure.measurement_main(['--retry-log-space', directory]), 0)
                 argv, = launch.call_args.args
                 selection = Path(argv[argv.index('--retry-census')+1])
                 self.assertEqual(json.loads((selection/'diagnostics.json').read_text()), [cases[0]])
-                self.assertEqual(argv[argv.index('--verifier-log-level')+1], '4')
+                self.assertEqual(argv[argv.index('--verifier-log-level')+1], '0')
                 self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '60')
+                self.assertEqual(argv[argv.index('--memory-mib')+1], '6144')
+                for case in cases:
+                    case.update(diagnostic_scope='normal_userspace_syscall', syscall_executed=True,
+                                load_error=-28, log_level=4, direct_load_ambiguous=False)
+                cases[1].update(direct_load_ambiguous=True)
+                cases[2].update(log_level=0)
+                (p/'diagnostics.json').write_text(json.dumps(cases))
+                self.assertEqual(measure.retry_census(p, log_space=True), 0)
+                argv, = launch.call_args.args
+                selection = Path(argv[argv.index('--retry-census')+1])
+                self.assertEqual(json.loads((selection/'diagnostics.json').read_text()), [cases[0]])
+                self.assertEqual(argv[argv.index('--verifier-log-level')+1], '0')
                 (p/'diagnostics.json').write_text(json.dumps(original))
 
             # A private prototype run stays diagnostic. Pool numbering starts
