@@ -2,6 +2,19 @@
 target datalayout = "e-m:e-p:64:64-p1:64:64-p2:64:64:64:32-i64:64-n8:16:32:64-S128-ni:1"
 target triple = "x86_64-unknown-linux-gnu"
 ; Only the taken edge may read the field, including the critical entry edge.
+; CHECK-LABEL: define i32 @joined_read(
+; CHECK: br i1 %pick, label %[[A:[^,]+]], label %other
+; CHECK: [[A]]:
+; CHECK: getelementptr i8, ptr %a, i64 8
+; CHECK-NEXT: {{.*}}load i32
+; CHECK: br i1 %skip, label %exit, label %[[B:[^ ]+]]
+; CHECK: [[B]]:
+; CHECK: getelementptr i8, ptr %b, i64 8
+; CHECK-NEXT: {{.*}}load i32
+; CHECK: phi i32
+; CHECK-NEXT: ret i32
+; CHECK: exit:
+; CHECK-NEXT: ret i32 0
 define i32 @joined_read(ptr %a, ptr %b, i1 %pick, i1 %skip) {
 entry:
   br i1 %pick, label %join, label %other
@@ -15,6 +28,11 @@ join:
 exit:
   ret i32 0
 }
+; CHECK-LABEL: define void @joined_write(
+; CHECK: store i32 7, ptr %a
+; CHECK: store i32 7, ptr %b
+; CHECK-NOT: store
+; CHECK: ret void
 define void @joined_write(ptr %a, ptr %b, i1 %pick) {
 entry:
   br i1 %pick, label %join, label %other
@@ -25,6 +43,9 @@ join:
   store i32 7, ptr %base
   ret void
 }
+; CHECK-LABEL: define i32 @ordered_read(
+; CHECK: %base = phi ptr
+; CHECK-NEXT: %value = load volatile i32, ptr %base
 define i32 @ordered_read(ptr %a, ptr %b, i1 %pick) {
 entry:
   br i1 %pick, label %join, label %other
