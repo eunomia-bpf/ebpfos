@@ -51,8 +51,12 @@ bool separateAccess(Instruction *access, SelectInst *choice = nullptr) {
     if (auto *source = dyn_cast<Instruction>(store->getValueOperand());
         source && source->getParent() == &block) return false;
   BasicBlock *edges[] = {phi->getIncomingBlock(0), phi->getIncomingBlock(1)};
-  for (auto *edge : edges)
-    if (edge == &block || !isa<BranchInst>(edge->getTerminator())) return false;
+  for (auto *edge : edges) {
+    auto *branch = dyn_cast<BranchInst>(edge->getTerminator());
+    // A conditional backedge gets its own block below. Never issue the
+    // next iteration's access on the exit path.
+    if (!branch || (edge == &block && branch->isUnconditional())) return false;
+  }
 
   for (auto *&edge : edges)
     if (!edge->getSingleSuccessor()) edge = SplitEdge(edge, &block);
