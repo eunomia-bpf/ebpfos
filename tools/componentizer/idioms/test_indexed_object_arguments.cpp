@@ -79,6 +79,15 @@ static void check(StringRef name,StringRef body,bool accepted,bool local=true,
     };
     if(specialize())std::exit(7);
     call->setArgOperand(0,ConstantPointerNull::get(PointerType::getUnqual(context)));
+    // The same null guard must leave an indirect call target unspecialized
+    // regardless of whether the comparison or the call is visited first.
+    auto *base=function->getArg(0);
+    IRBuilder<> builder(function->getEntryBlock().getTerminator()->getSuccessor(0)->getTerminator());
+    auto *invoke=builder.CreateCall(FunctionType::get(builder.getVoidTy(),false),base);
+    if(specialize())std::exit(10);
+    base->reverseUseList();
+    if(specialize())std::exit(11);
+    invoke->eraseFromParent();
     if(specialize()!=1 || verifyModule(*module,&errs()))std::exit(8);
     auto *bound=cast<CallInst>(&root->getEntryBlock().front());
     auto *copy=bound->getCalledFunction();

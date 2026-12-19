@@ -147,12 +147,16 @@ enum class ConstantArgumentMode { RegisterPressure, IndexTable, RecordTable, Ent
 
 inline bool isEntrySelector(llvm::Argument &argument) {
   using namespace llvm;
-  bool indexed = false, maskedBranch = false;
+  bool indexed = false, maskedBranch = false, nullBranch = false;
   for (User *user : argument.users()) {
+    // A null callback can select a different indirect call inside a loop.
+    // Binding it does not resolve that call or its memory accesses.
+    if (auto *call = dyn_cast<CallBase>(user); call && call->getCalledOperand() == &argument)
+      return false;
     if (auto *cmp = dyn_cast<ICmpInst>(user); cmp && cmp->isEquality() &&
         (isa<ConstantPointerNull>(cmp->getOperand(0)) || isa<ConstantPointerNull>(cmp->getOperand(1))) &&
         llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); }))
-      return true;
+      nullBranch = true;
     if (auto *choice = dyn_cast<SwitchInst>(user); choice && choice->getCondition() == &argument)
       return true;
     if (isa<GetElementPtrInst>(user) && argument.getType()->isIntegerTy())
@@ -167,7 +171,7 @@ inline bool isEntrySelector(llvm::Argument &argument) {
   }
   // A masked offset can guard its own alignment. Binding unrelated flags
   // duplicates the dispatch body without resolving the variable address.
-  return indexed && maskedBranch;
+  return nullBranch || (indexed && maskedBranch);
 }
 inline unsigned specializeConstantPointerArguments(llvm::Module &module,
     ConstantArgumentMode mode = ConstantArgumentMode::RegisterPressure) {
