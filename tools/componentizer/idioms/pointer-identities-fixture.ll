@@ -56,6 +56,27 @@ join:
   %value = load volatile i32, ptr %base
   ret i32 %value
 }
+; CHECK-LABEL: define void @selected_write(
+; CHECK: freeze i1 %pick
+; CHECK: br i1
+; CHECK: store i32 9, ptr %a
+; CHECK: store i32 9, ptr %b
+; CHECK-NOT: select i1
+; CHECK: ret void
+define void @selected_write(ptr %a, ptr %b, i1 %pick) {
+  %base = select i1 %pick, ptr %a, ptr %b
+  store i32 9, ptr %base
+  ret void
+}
+; CHECK-LABEL: define ptr @shared_choice(
+; CHECK: %base = select i1
+; CHECK: store i32 9, ptr %base
+; CHECK: ret ptr %base
+define ptr @shared_choice(ptr %a, ptr %b, i1 %pick) {
+  %base = select i1 %pick, ptr %a, ptr %b
+  store i32 9, ptr %base
+  ret ptr %base
+}
 define ptr @reverse_cursor(ptr %base, i64 %steps, i8 %byte) {
 entry:
   %empty = icmp eq i64 %steps, 0
