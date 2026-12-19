@@ -143,8 +143,42 @@ inline bool fixedIndexTableArgument(llvm::Argument &argument, llvm::Constant *va
 // The record-table mode binds complete immutable scalar-record arrays to closed
 // leaf bodies, within the existing field-table lowering's work scope. It leaves
 // dynamic calls, interposable storage, pointer fields and ordinary callees alone.
-inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool indexTablesOnly=false, bool recordTablesOnly=false) {
+enum class ConstantArgumentMode { RegisterPressure, IndexTable, RecordTable, EntrySelector };
+
+inline bool isEntrySelector(llvm::Argument &argument) {
   using namespace llvm;
+  bool indexed = false, maskedBranch = false, nullBranch = false;
+  for (User *user : argument.users()) {
+    // A null callback can select a different indirect call inside a loop.
+    // Binding it does not resolve that call or its memory accesses.
+    if (auto *call = dyn_cast<CallBase>(user); call && call->getCalledOperand() == &argument)
+      return false;
+    if (auto *cmp = dyn_cast<ICmpInst>(user); cmp && cmp->isEquality() &&
+        (isa<ConstantPointerNull>(cmp->getOperand(0)) || isa<ConstantPointerNull>(cmp->getOperand(1))) &&
+        llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); }))
+      nullBranch = true;
+    if (auto *choice = dyn_cast<SwitchInst>(user); choice && choice->getCondition() == &argument)
+      return true;
+    if (isa<GetElementPtrInst>(user) && argument.getType()->isIntegerTy())
+      indexed = true;
+    auto *mask = dyn_cast<BinaryOperator>(user);
+    if (!mask || mask->getOpcode() != Instruction::And || !isa<ConstantInt>(mask->getOperand(1)))
+      continue;
+    for (User *use : mask->users())
+      if (auto *cmp = dyn_cast<ICmpInst>(use); cmp && isa<ConstantInt>(cmp->getOperand(1)) &&
+          llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); }))
+        maskedBranch = true;
+  }
+  // A masked offset can guard its own alignment. Binding unrelated flags
+  // duplicates the dispatch body without resolving the variable address.
+  return nullBranch || (indexed && maskedBranch);
+}
+inline unsigned specializeConstantPointerArguments(llvm::Module &module,
+    ConstantArgumentMode mode = ConstantArgumentMode::RegisterPressure) {
+  using namespace llvm;
+  bool indexTablesOnly = mode == ConstantArgumentMode::IndexTable;
+  bool recordTablesOnly = mode == ConstantArgumentMode::RecordTable;
+  bool entrySelector = mode == ConstantArgumentMode::EntrySelector;
   native_set::SourceCallBoundaries native;
   SmallVector<CallInst *, 64> pending;
   for (Function &function : module) for (Instruction &instruction : instructions(function))
@@ -154,6 +188,16 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
   while (!pending.empty()) {
     CallInst *call = pending.pop_back_val();
     Function *original = call->getCalledFunction();
+    // A retained entry can supply a literal selector to a shared dispatch
+    // body. Keep the independent definition intact. Specialize only the
+    // entry's direct call, leaving all dynamic pointers untouched.
+    if (entrySelector) {
+      auto section = call->getFunction()->getSection();
+      if ((!section.starts_with("component/") && !section.starts_with("component.s/")) ||
+          !original || original->getSection() != ".text" || !original->hasOneUse() ||
+          !original->hasExactDefinition() || original->getCallingConv() != CallingConv::Fast ||
+          call->getCallingConv() != CallingConv::Fast) continue;
+    }
     if (recordTablesOnly && original && !original->isDeclaration() &&
         llvm::any_of(instructions(*original),[](Instruction &instruction) {
           auto *site=dyn_cast<CallBase>(&instruction);
@@ -163,15 +207,25 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
         original->isInterposable() || original->isVarArg() ||
         (indexTablesOnly ? (original->arg_size()>5 || !original->hasLocalLinkage() ||
                             original->getCallingConv()!=CallingConv::Fast) :
-         recordTablesOnly ? original->arg_size()>5 : original->arg_size()<=5) ||
+         recordTablesOnly ? original->arg_size()>5 : !entrySelector && original->arg_size()<=5) ||
         call->getFunctionType() != original->getFunctionType() || call->isMustTailCall() ||
         call->hasOperandBundles() || original->hasFnAttribute(Attribute::Naked) ||
         original->hasFnAttribute(Attribute::AllocSize)) continue;
     unsigned pointers = 0;
+    bool bindsSelector = false;
     std::vector<unsigned> bound;
     std::vector<std::pair<unsigned, Constant *>> constants;
     for (Argument &argument : original->args()) {
       unsigned index = argument.getArgNo();
+      if (entrySelector && argument.getType()->isPointerTy()) {
+        // A literal null can disable an optional output. Use the usual
+        // pointer binding rules before treating it as a fixed selector.
+        if (!isa<ConstantPointerNull>(call->getArgOperand(index)) || !isEntrySelector(argument)) continue;
+      } else if (entrySelector) {
+        if (!isa<ConstantInt>(call->getArgOperand(index))) continue;
+        if (isEntrySelector(argument)) bindsSelector = true;
+        else if (original->arg_size() <= 5) continue;
+      }
       if (!indexTablesOnly && !recordTablesOnly && argument.getType()->isIntegerTy() &&
           isa<ConstantInt>(call->getArgOperand(index))) {
         bound.push_back(index);
@@ -202,27 +256,31 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
       if (!argument.getType()->getPointerAddressSpace() && fixed &&
           !argument.hasByValAttr() && !argument.hasStructRetAttr() &&
           !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr()) {
+        if (entrySelector) bindsSelector = true;
         bound.push_back(index);
         constants.emplace_back(index, value);
       }
     }
+    // Wide calls also bind their other integer literals to fit the register ABI.
+    if (entrySelector && (!bindsSelector || original->arg_size() - bound.size() > 5)) continue;
     unsigned boundPointers = llvm::count_if(bound, [&](unsigned index) {
       return original->getArg(index)->getType()->isPointerTy();
     });
     // A five-register body needs no scalar packet. Reserve its register only
     // when remaining inputs still require the existing packet ABI.
-    if ((!indexTablesOnly && !recordTablesOnly && pointers <= 4) || bound.empty() ||
+    if ((mode == ConstantArgumentMode::RegisterPressure && pointers <= 4) || bound.empty() ||
         (original->arg_size() - bound.size() > 5 && pointers - boundPointers > 4)) continue;
-    if (llvm::any_of(instructions(*original), [](Instruction &instruction) {
+    if (llvm::any_of(instructions(*original), [entrySelector](Instruction &instruction) {
           auto *site = dyn_cast<CallBase>(&instruction);
-          return site && site->isMustTailCall();
+          return site && (site->isMustTailCall() ||
+                          (entrySelector && (site->cannotDuplicate() || site->isConvergent())));
         })) continue;
     auto *scope = original->getSubprogram();
     if (!scope || !scope->getType() || scope->getType()->getTypeArray().size() != original->arg_size() + 1) continue;
     auto signature = scope->getType()->getTypeArray();
     bool described = true;
     for (Argument &argument : original->args())
-      described &= component_link::parameterTypeMatches(signature[argument.getArgNo()+1],
+      described &= ::component_link::parameterTypeMatches(signature[argument.getArgNo()+1],
           argument.getType(), module.getDataLayout());
     if (!described) continue;
     // Equal bound positions with different globals or offsets need different
@@ -308,6 +366,13 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
             branch && branch->isConditional()) condition = branch->getCondition();
         else if (auto *choice = dyn_cast<SwitchInst>(block.getTerminator()))
           condition = choice->getCondition();
+        if (entrySelector)
+          if (auto *cmp = dyn_cast_or_null<ICmpInst>(condition))
+            if (auto *mask = dyn_cast<BinaryOperator>(cmp->getOperand(0));
+                mask && mask->getOpcode() == Instruction::And)
+              if (auto *bits = dyn_cast_or_null<ConstantInt>(
+                      ConstantFoldInstruction(mask, module.getDataLayout())))
+                cmp->setOperand(0, bits);
         if (auto *instruction = dyn_cast_or_null<Instruction>(condition))
           if (auto *constant = dyn_cast_or_null<ConstantInt>(
                   ConstantFoldInstruction(instruction, module.getDataLayout())))
