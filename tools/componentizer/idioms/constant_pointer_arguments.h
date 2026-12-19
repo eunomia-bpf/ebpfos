@@ -147,23 +147,30 @@ enum class ConstantArgumentMode { RegisterPressure, IndexTable, RecordTable, Ent
 
 inline bool isEntrySelector(llvm::Argument &argument) {
   using namespace llvm;
-  auto controlsBranch = [](User *user) {
+  auto controlsChoice = [](Value *condition) {
+    return llvm::any_of(condition->users(), [condition](User *user) {
+      if (auto *select = dyn_cast<SelectInst>(user)) return select->getCondition() == condition;
+      return isa<BranchInst>(user);
+    });
+  };
+  if (controlsChoice(&argument)) return true;
+  auto compared = [&](User *user) {
     auto *cmp = dyn_cast<ICmpInst>(user);
     if (!cmp) return false;
     auto literal = [cmp](Value *value) {
       return isa<ConstantInt>(value) || (cmp->isEquality() && isa<ConstantPointerNull>(value));
     };
     return (literal(cmp->getOperand(0)) || literal(cmp->getOperand(1))) &&
-           llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); });
+           controlsChoice(cmp);
   };
   for (User *user : argument.users()) {
-    if (isa<BranchInst>(user) || controlsBranch(user)) return true;
+    if (compared(user)) return true;
     if (auto *choice = dyn_cast<SwitchInst>(user); choice && choice->getCondition() == &argument)
       return true;
     auto *mask = dyn_cast<BinaryOperator>(user);
     if (!mask || mask->getOpcode() != Instruction::And || !isa<ConstantInt>(mask->getOperand(1)))
       continue;
-    if (llvm::any_of(mask->users(), controlsBranch)) return true;
+    if (llvm::any_of(mask->users(), compared)) return true;
   }
   return false;
 }
@@ -354,12 +361,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
       // output store must not invalidate the surviving scalar argument graph.
       // Fold only a constant integer condition; dynamic/poison conditions and
       // all reachable memory operations keep their ordinary obligations.
-      for (BasicBlock &block : *copy) {
-        Value *condition = nullptr;
-        if (auto *branch = dyn_cast<BranchInst>(block.getTerminator());
-            branch && branch->isConditional()) condition = branch->getCondition();
-        else if (auto *choice = dyn_cast<SwitchInst>(block.getTerminator()))
-          condition = choice->getCondition();
+      auto fixedCondition = [&](Value *condition) -> ConstantInt * {
         if (entrySelector)
           if (auto *cmp = dyn_cast_or_null<ICmpInst>(condition))
             if (auto *mask = dyn_cast<BinaryOperator>(cmp->getOperand(0));
@@ -367,10 +369,24 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
               if (auto *bits = dyn_cast_or_null<ConstantInt>(
                       ConstantFoldInstruction(mask, module.getDataLayout())))
                 cmp->setOperand(0, bits);
-        if (auto *instruction = dyn_cast_or_null<Instruction>(condition))
-          if (auto *constant = dyn_cast_or_null<ConstantInt>(
-                  ConstantFoldInstruction(instruction, module.getDataLayout())))
-            block.getTerminator()->setOperand(0, constant);
+        if (auto *instruction = dyn_cast<Instruction>(condition))
+          return dyn_cast_or_null<ConstantInt>(ConstantFoldInstruction(instruction, module.getDataLayout()));
+        return dyn_cast<ConstantInt>(condition);
+      };
+      for (BasicBlock &block : *copy) {
+        // A select can join a literal field index with a dynamic one. Keep
+        // both operand computations and forward only the selected value.
+        if (entrySelector)
+          for (Instruction &inst : make_early_inc_range(block))
+            if (auto *select = dyn_cast<SelectInst>(&inst))
+              if (auto *bit = fixedCondition(select->getCondition())) {
+                select->replaceAllUsesWith(bit->isZero() ? select->getFalseValue() : select->getTrueValue());
+                select->eraseFromParent();
+              }
+        auto *term = block.getTerminator();
+        if (isa<SwitchInst>(term) || (isa<BranchInst>(term) && cast<BranchInst>(term)->isConditional()))
+          if (auto *constant = fixedCondition(term->getOperand(0)))
+            term->setOperand(0, constant);
         ConstantFoldTerminator(&block, true);
       }
       removeUnreachableBlocks(*copy);

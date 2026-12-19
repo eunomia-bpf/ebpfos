@@ -423,6 +423,17 @@ unsigned entry(struct record *p, unsigned i, unsigned flags) {
             assert 'if ' not in code and code.count('*(u32 *)') == (2 if value == enabled else 1)
             assert ('<<=' in code) == (value == enabled)
 
+    # Only a fixed condition chooses the address. A fixed arm is insufficient.
+    select_source = flag_source.replace('FLAG_TYPE', 'unsigned').replace(
+        'if (CONDITION) p->value[i] = 42;', 'p->value[INDEX] = 42;')
+    selector.write_text(select_source.replace('INDEX', 'flags > 4 ? i : 3'))
+    assert selector_code('flags') is None
+    fixed, indexed = selector_code('4'), selector_code('6')
+    assert ' + 12)' in fixed and '<<=' not in fixed and 'if ' not in fixed
+    assert '<<=' in indexed and 'if ' not in indexed
+    selector.write_text(select_source.replace('INDEX', 'i > 4 ? flags : 3'))
+    assert selector_code('4') is None
+
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.
     cast_source=tmp_path/'cast.c'
