@@ -363,6 +363,8 @@ def prepare_census(argv):
                         help='re-emit with this backend and its sibling binding programs')
     parser.add_argument('--rebind-globals', action='store_true',
                         help='refresh retained global relocations against the resident image')
+    parser.add_argument('--lower-offsets', action='store_true',
+                        help='apply current pointer offset lowering to retained modules')
     parser.add_argument('--jobs', type=int, default=8)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
@@ -370,6 +372,13 @@ def prepare_census(argv):
     entries = json.loads((args.entries or tree/'inputs/prepared/entries.json').read_text())
     codegen = args.codegen.resolve() if args.codegen else tree/'compiler/bpf-codegen'
     compiler = codegen.parent
+    # Resolve locals from an earlier native link before recovering bounds.
+    # Retained inputs have already run the general optimization pipeline.
+    passes = {}
+    if args.rebind_globals:
+        passes['kernel-globals.so'] = 'ebpfos-native-kernel-globals'
+    if args.lower_offsets:
+        passes['offsets.so'] = 'function(ebpfos-constant-pointer-offsets)'
     resolver = TargetBindings(tree/'inputs/native.vmlinux', census=compiler/'census-unit',
                               ids=compiler/'koperation-ids')
     # Roots sharing a load module share globals. A subset can also name
@@ -380,7 +389,7 @@ def prepare_census(argv):
         units[Path(ir)].append(entry)
     if args.dry_run:
         print(json.dumps(dict(entries=len(entries), units=len(units), codegen=str(codegen),
-                              rebind_globals=args.rebind_globals,
+                              rebind_globals=args.rebind_globals, lower_offsets=args.lower_offsets,
                               export=str(out/'export'))))
         return 0
 
@@ -392,14 +401,12 @@ def prepare_census(argv):
         ir, name = item
         group = units[ir]
         folder = out/name
-        if args.rebind_globals:
-            # A retained module may still name locals from an earlier native link.
-            # Resolve them before deriving operation bindings and constant pools.
+        if passes:
             folder.mkdir(parents=True, exist_ok=True)
             source, ir = ir, folder/'load.bc'
-            run_logged(['opt-18', '-load-pass-plugin='+str(compiler/'kernel-globals.so'),
-                        '-passes=ebpfos-native-kernel-globals,verify', source, '-o', ir],
-                       folder/'globals.log.gz', env={**os.environ,
+            run_logged(['opt-18', *('-load-pass-plugin='+str(compiler/plugin) for plugin in passes),
+                        '-passes='+','.join([*passes.values(), 'verify']), source, '-o', ir],
+                       folder/'lowering.log.gz', env={**os.environ,
                            'EBPFOS_NATIVE_IMAGE': str(resolver.image),
                            'EBPFOS_TYPE_BTF': str(resolver.image)})
         emitted = emit_retained_object(group[0], folder, resolver, ir=ir,
@@ -407,7 +414,7 @@ def prepare_census(argv):
                                        native_image=resolver.image)
         for entry in group:
             entry.pop('constant_pool', None)
-            if args.rebind_globals:
+            if passes:
                 entry['load_ir'] = str(ir)
             entry.update(emitted)
         return group

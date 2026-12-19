@@ -358,13 +358,17 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 (p/'subset.json').write_text(json.dumps(entries))
                 def rebind(argv, log, *, env):
                     self.assertEqual(argv[1], '-load-pass-plugin='+str(p/'current/kernel-globals.so'))
+                    self.assertEqual(argv[2], '-load-pass-plugin='+str(p/'current/offsets.so'))
+                    self.assertEqual(argv[3], '-passes=ebpfos-native-kernel-globals,'
+                                              'function(ebpfos-constant-pointer-offsets),verify')
                     self.assertEqual(env['EBPFOS_NATIVE_IMAGE'], str(p/'inputs/native.vmlinux'))
+                    self.assertEqual(env['EBPFOS_TYPE_BTF'], env['EBPFOS_NATIVE_IMAGE'])
                     argv[-1].write_text(str(argv[-3]))
                 with patch.object(measure, 'emit_retained_object', side_effect=emit) as build, \
                         patch('tools.common.run_logged', side_effect=rebind) as refresh:
                     self.assertEqual(measure.prepare_census(['--tree', directory, '--out', str(p/'flat'),
                         '--entries', str(p/'subset.json'), '--codegen', str(p/'current/bpf-codegen'),
-                        '--rebind-globals']), 0)
+                        '--rebind-globals', '--lower-offsets']), 0)
                 self.assertEqual(refresh.call_count, 2)
                 self.assertEqual(build.call_count, 2)
                 self.assertEqual({call.kwargs['pool_namespace'] for call in build.call_args_list}, {'0', '1'})
