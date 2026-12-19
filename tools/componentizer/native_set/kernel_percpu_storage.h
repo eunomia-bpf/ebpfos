@@ -197,6 +197,24 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
       unsigned storage=image.type(ids.front())->type;
       unsigned value=globalStorageValue(image.data,storage);
       if(!kernelCpuPointer(image,value ? value : storage))continue;
+      // A positive key can guard a single word in a resident CPU slot.
+      // Keep the original offset table and slot load together so the kernel
+      // can match both addresses against the subsystem's registered borrow.
+      auto *block=address->getParent();
+      auto *pred=block->getSinglePredecessor();
+      auto *branch=pred ? dyn_cast<BranchInst>(pred->getTerminator()) : nullptr;
+      auto *read=address->hasOneUse() ? dyn_cast<LoadInst>(*address->user_begin()) : nullptr;
+      if(read && read->getParent()==block && read->isVolatile() && !read->isAtomic() &&
+         read->getType()->isIntegerTy(64) && loaded->getParent()==block &&
+         branch && branch->isConditional() && branch->getSuccessor(0)==block) {
+        auto *test=dyn_cast<ICmpInst>(branch->getCondition());
+        auto *key=test ? dyn_cast<LoadInst>(test->getOperand(0)) : nullptr;
+        if(key && key->isVolatile() && key->getType()->isIntegerTy(32) &&
+           test->getPredicate()==ICmpInst::ICMP_SGT && isa<ConstantInt>(test->getOperand(1)) &&
+           cast<ConstantInt>(test->getOperand(1))->isZero() &&
+           boundGlobals.contains(dyn_cast<GlobalVariable>(key->getPointerOperand())))
+          continue;
+      }
       // Retain this exact load (including volatile/atomic ordering). The
       // common helper-argument rule checks NULL before selection; ordinary
       // pointer provenance and per-CPU lifetime remain verifier obligations.
