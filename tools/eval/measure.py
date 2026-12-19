@@ -320,6 +320,62 @@ def cause_rows(config):
     return causes
 
 
+def recovered_loads(original, retries):
+    """A retry answers a missing load, never a rejection or a budget stop."""
+    def key(row):
+        return row['object'], row['program'], row['function']
+    answers = {key(row): row for row in retries}
+    for row in original:
+        answer = answers.get(key(row))
+        if answer and row['status'] in ('incomplete', 'load_infrastructure'):
+            # Combined rows refer to the original plan even for a one-unit retry.
+            yield dict(answer, batch=row['batch'])
+        else:
+            yield row
+
+
+def retry_census(out):
+    """Recover unanswered loads from the existing verified-census make target.
+
+    For memory-heavy proofs use CENSUS_LOAD_JOBS=1 CENSUS_BATCH_SIZE=16 on
+    that target. Keep the same CPU budget and reclaim the entire guest after
+    each isolated retry. Parallelism is bounded by available guest memory.
+    """
+    progress = json.loads((out/'progress.json').read_text())
+    kernel = Path(progress['kernel_image']['path'])
+    inputs = kernel.parent
+    tree = inputs.parent
+    run = out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
+    rc = subprocess.call(command('tools.aot.census_export', dict(
+        verify_only=True, retry_census=out, files=inputs/'prepared/export/files.json',
+        constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
+        kernel_image=kernel, run=run/'guests', output=run,
+        cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, load_cpu_seconds=60,
+        native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
+        config=tree/'kernel.config', source_config=tree/'kernel.config')))
+    if rc:
+        return rc
+    from tools.aot.census_export import summarize_verification
+    from tools.common import census_diagnostics
+    # Keep both raw runs intact. The denominator still comes from the entire
+    # original plan, including any entries the retry could not load.
+    rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run)))
+    combined = run/'combined'
+    combined.mkdir()
+    for batch in progress['completed_batches']:
+        folder = combined/batch
+        folder.mkdir(exist_ok=True)
+        shutil.copyfile(out/batch/'image.tsv', folder/'image.tsv')
+    shutil.copyfile(run/'kernel.config', combined/'kernel.config')
+    summarize_verification(combined, rows, baseline_manifest=inputs/'export/manifest.json')
+    # Report the original batch count, retaining transport failures in either run.
+    retry_progress = json.loads((run/'progress.json').read_text())
+    progress['complete'] = progress['complete'] and retry_progress['complete']
+    (combined/'progress.json').write_text(json.dumps(progress, indent=2)+'\n')
+    print('census', combined)
+    return 0
+
+
 def verification_rows(config):
     """Read normal admission separately from successful trusted export/boot."""
     census = config.get('verification_census')
@@ -1383,6 +1439,9 @@ def measurement_main(argv=None):
     parser.add_argument('--republish', type=Path, action='extend', nargs='+', default=[],
                         help='publish a retained report under its tree configuration; rerun no stages')
     parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
+    parser.add_argument('--retry-census', type=Path,
+                        help='retry unanswered loads of a retained make verified-census on its original '
+                             'prepared image in fresh guests and write retry-*/combined')
     parser.add_argument('--verification-census', type=Path,
                         help='publish retained normal-load results as the build-time verification stage')
     parser.add_argument('--verdicts', type=Path,
@@ -1397,6 +1456,8 @@ def measurement_main(argv=None):
     parser.add_argument('--ladder', type=Path,
                         help='measure every available rung recipe, retaining each daily schedule')
     args = parser.parse_args(argv)
+    if args.retry_census:
+        return retry_census(args.retry_census.resolve())
     if args.republish:
         for report in args.republish:
             republish_measurement(report, args.out, rung=args.rung)
