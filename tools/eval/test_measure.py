@@ -295,10 +295,12 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 entries = [dict(object=str(p/'prepared/0_7/bound.o'), target=name, program=name,
                                 tier='verified', constant_pool='old') for name in ('left', 'right')]
                 entries.insert(1, dict(object=str(p/'prepared/0_8/bound.o'), target='other',
-                                       program='other', tier='verified'))
+                                       program='other', tier='verified', load_ir=str(p/'retained.bc')))
                 (p/'subset.json').write_text(json.dumps(entries))
                 def emit(entry, folder, resolver, **options):
                     self.assertFalse(options.get('source_invariants'))
+                    self.assertEqual(options['ir'], p/('retained.bc' if entry['program'] == 'other'
+                                                       else 'prepared/0_7/load.bc'))
                     folder.mkdir(parents=True)
                     (folder/'program.o').touch()
                     result = dict(object=str(folder/'program.o'))
