@@ -350,10 +350,13 @@ def emit_retained_object(original, folder, resolver, *, ir, **options):
 
 def prepare_census(argv):
     """Re-emit prepared units for normal verification without publishing live targets."""
+    from contextlib import nullcontext
+    import fcntl
     from runtime.link.image import prepare as prepare_image
+    from tools import toolchain
     from tools.aot.bind_koperations import TargetBindings
     from tools.aot.prepare import prepare as prepare_export
-    from tools.common import run_logged, thread_map
+    from tools.common import file_lock, run_logged, thread_map
     parser = argparse.ArgumentParser(prog='python3 -m tools.eval prepare-census',
                                      description=prepare_census.__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -420,7 +423,12 @@ def prepare_census(argv):
         return group
 
     # The image plan groups roots by object. Keep pool ordinals in that order.
-    with thread_map(build, list(zip(units, names)), jobs=args.jobs) as built:
+    # An in-place relink can replace a binding executable between units.
+    # Share the build lock across readers until the last worker exits.
+    work = toolchain.HOME/'llvm-bpf'
+    guard = (file_lock(work/'build.lock', fcntl.LOCK_SH)
+             if compiler.resolve() == (work/'bin').resolve() else nullcontext())
+    with guard, thread_map(build, list(zip(units, names)), jobs=args.jobs) as built:
         entries = [entry for group in built for entry in group]
     # A verify-only load also covers inlined definitions with no live patch site.
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
