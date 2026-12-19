@@ -553,6 +553,20 @@ def prepare_census(argv):
                               export=str(out/'export'))))
         return 0
 
+    # A packaged function address has lost its subprogram debug record.
+    # Recover it from the defining entry in the same prepared image.
+    prepared = tree/'inputs/prepared'
+    definitions = {}
+    if args.rebind_globals and (prepared/'entries.json').is_file():
+        catalog = json.loads((prepared/'entries.json').read_text()) if args.entries else entries
+        for entry in catalog:
+            target = entry['target']
+            scope = entry.get('scope_records', {}).get(target, {})
+            origin = scope.get('source_origins', {}).get(target, {})
+            if origin.get('definition') and not origin.get('compiler_generated'):
+                symbol = '__ebpfos_native_address_' + target.encode().hex().upper()
+                definitions[symbol] = None if symbol in definitions else origin['definition']
+
     names = [Path(group[0]['object']).parent.name for group in units.values()]
     if len(set(names)) != len(names) or not all(names):
         names = list(map(str, range(len(units))))
@@ -564,9 +578,15 @@ def prepare_census(argv):
         if passes:
             folder.mkdir(parents=True, exist_ok=True)
             source, ir = ir, folder/'load.bc'
+            origins = {}
+            inputs = source.parent/'inputs.json'
+            if definitions and source.parent.parent == prepared and inputs.is_file():
+                bindings = json.loads(inputs.read_text())['bindings']
+                origins = {key: definitions[key] for key in bindings if definitions.get(key)}
             run_logged(['opt-18', *('-load-pass-plugin='+str(compiler/plugin) for plugin in passes),
                         '-passes='+','.join([*passes.values(), 'verify']), source, '-o', ir],
                        folder/'lowering.log.gz', env={**os.environ,
+                           'EBPFOS_RETAINED_ADDRESSES': json.dumps(origins),
                            'EBPFOS_NATIVE_IMAGE': str(resolver.image),
                            'EBPFOS_TYPE_BTF': str(resolver.image)})
         emitted = emit_retained_object(group[0], folder, resolver, ir=ir,

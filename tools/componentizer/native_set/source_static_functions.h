@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../native_import_names.h"
+#include "kernel_symbol_addresses.h"
 #include "native_dwarf_image.h"
 #include "llvm/DebugInfo/DWARF/DWARFContext.h"
 #include "llvm/DebugInfo/DWARF/DWARFDebugLine.h"
@@ -19,18 +20,38 @@ namespace ebpfos::native_set {
 // this lookup never rejects a body or changes its prototype or instructions.
 inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image) {
   using namespace llvm;
-  using Key=std::tuple<std::string,unsigned,std::string>;
+  using Key=std::tuple<std::string,unsigned,std::string,std::string>;
   auto key=[](const DISubprogram *scope)->std::optional<Key> {
     auto *file=scope?scope->getFile():nullptr;
     auto checksum=file?file->getChecksum():std::nullopt;
     if(!scope || scope->getName().empty() || !scope->getLine() || !checksum ||
         checksum->Kind!=DIFile::CSK_MD5)return {};
-    return Key{checksum->Value.str(),scope->getLine(),scope->getName().str()};
+    return Key{checksum->Value.str(),scope->getLine(),scope->getName().str(),""};
   };
   std::set<Key> requested;
   for(Function &function:module)
     if(function.isDeclaration() && !function.isIntrinsic())
       if(auto source=key(function.getSubprogram()))requested.insert(*source);
+  // A scalar address has no callable prototype. Only its original defining
+  // unit, file, line and C name can identify it in a DWARF 4 image.
+  std::map<GlobalVariable *,Key> retained;
+  std::set<std::string> units;
+  if(const char *input=std::getenv("EBPFOS_RETAINED_ADDRESSES")) {
+    auto parsed=json::parse(input);
+    if(!parsed)consumeError(parsed.takeError());
+    else if(auto *records=parsed->getAsObject())for(auto &entry:*records) {
+      auto *global=module.getNamedGlobal(entry.first);
+      auto *record=entry.second.getAsObject();
+      if(!global || !record || !global->isDeclaration() || !global->getValueType()->isIntegerTy(8) ||
+         global->getSection()!=".ksyms" || global->getName()!=nativeFunctionAddressName(nativeImportTarget(*global)))continue;
+      auto unit=record->getString("unit"),file=record->getString("file"),name=record->getString("name");
+      auto line=record->getInteger("line");
+      if(!unit || !file || !name || name->empty() || !line || *line<=0 || *line>UINT32_MAX ||
+         !sys::path::is_absolute(*file) || !sys::path::is_absolute(*unit))continue;
+      Key source{file->str(),unsigned(*line),name->str(),unit->str()};
+      retained.emplace(global,source);requested.insert(source);units.insert(unit->str());
+    }
+  }
   if(requested.empty() || !image || !*image)return 0;
   std::set<std::string> requestedFiles;
   for(const auto &source:requested)requestedFiles.insert(std::get<0>(source));
@@ -39,11 +60,17 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   auto *object=&native->file;
   std::map<std::string,uint64_t> symbols;
   std::map<uint64_t,std::set<std::string>> addresses;
+  std::set<std::string> local,occupied;
   bool symbolsRead=false;
   auto readSymbols=[&] {
     if(symbolsRead)return;
     symbolsRead=true;
     for(auto symbol:object->getBinary()->symbols()) {
+      if(!retained.empty()) {
+        auto name=symbol.getName();
+        if(!name)consumeError(name.takeError());
+        else occupied.insert(name->str());
+      }
       auto type=symbol.getType();
       if(!type){consumeError(type.takeError());continue;}
       if(*type!=object::SymbolRef::ST_Function)continue;
@@ -55,6 +82,12 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
       }
       symbols.emplace(name->str(),*address);
       addresses[*address].insert(name->str());
+      if(!retained.empty()) {
+        auto flags=symbol.getFlags();
+        if(!flags)consumeError(flags.takeError());
+        else if(!(*flags & (object::SymbolRef::SF_Global | object::SymbolRef::SF_Undefined)))
+          local.insert(name->str());
+      }
     }
   };
   std::set<std::array<uint8_t,16>> requestedDigests;
@@ -64,10 +97,17 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   std::set<Key> unresolved;
   for(auto &unit:context->compile_units()) {
     auto *line=native->prologue(unit.get());
-    if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
+    if(!line)continue;
+    std::string origin;
+    if(!line->Prologue.ContentTypes.HasMD5) {
+      if(units.empty())continue;
+      auto *file=unit->getUnitDIE().getName(DINameKind::ShortName);
+      auto *dir=unit->getCompilationDir();
+      if(!file || !dir || !units.count(origin=sourceFilePath(dir,file)))continue;
+    }
     // No declaration key can match a file absent from this line table.
     // Leave unrelated compilation units' DIE trees lazy in LLVM.
-    if(std::none_of(line->Prologue.FileNames.begin(),line->Prologue.FileNames.end(),
+    if(origin.empty() && std::none_of(line->Prologue.FileNames.begin(),line->Prologue.FileNames.end(),
         [&](const auto &file) {
           return requestedDigests.count(file.Checksum);
         }))continue;
@@ -79,15 +119,21 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
         auto *name=die.getName(DINameKind::ShortName);
         if(file && number && *number<=UINT32_MAX && name &&
             line->Prologue.hasFileAtIndex(*file)) {
-          Key source{line->Prologue.getFileNameEntry(*file).Checksum.digest().str().str(),
-              unsigned(*number),name};
+          std::string identity;
+          if(origin.empty())identity=line->Prologue.getFileNameEntry(*file).Checksum.digest().str().str();
+          else line->getFileNameByIndex(*file,unit->getCompilationDir(),
+              DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath,identity);
+          Key source{identity,unsigned(*number),name,origin};
           if(requested.count(source)) {
             readSymbols();
             uint64_t low,high,section;
             auto *linkage=die.getName(DINameKind::LinkageName);
             auto found=linkage?symbols.find(linkage):symbols.end();
             if(die.getLowAndHighPC(low,high,section)) {
-              if(found!=symbols.end() && found->second==low)
+              if(!origin.empty() && (found==symbols.end() || found->second!=low ||
+                  !local.count(found->first) || addresses[low].size()!=1))
+                unresolved.insert(source);
+              else if(found!=symbols.end() && found->second==low)
                 matches[source].insert(found->first);
               else if(auto at=addresses.find(low);at!=addresses.end() && at->second.size()==1)
                 matches[source].insert(*at->second.begin());
@@ -101,6 +147,25 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
     visit(unit->getUnitDIE(false));
   }
   unsigned changed=0;
+  for(auto &[global,source]:retained) {
+    auto found=matches.find(source);
+    if(found==matches.end() || found->second.size()!=1 || unresolved.count(source) ||
+       occupied.count(nativeImportTarget(*global).str()))continue;
+    const auto &actual=*found->second.begin();
+    auto name=nativeFunctionAddressName(actual);
+    SmallVector<DIGlobalVariableExpression *,1> descriptions;
+    global->getDebugInfo(descriptions);
+    if(module.getNamedValue(name) || descriptions.size()!=1)continue;
+    auto *old=descriptions.front()->getVariable();
+    if(old->getAnnotations().size()!=1 || !nativeImportAnnotation(old->getRawAnnotations()))continue;
+    auto &ctx=module.getContext();
+    auto *tag=MDTuple::get(ctx,{MDString::get(ctx,"btf_decl_tag"),MDString::get(ctx,"ksym:name:"+actual)});
+    auto *revised=DIGlobalVariable::getDistinct(ctx,old->getScope(),name,name,old->getFile(),
+        old->getLine(),old->getType(),old->isLocalToUnit(),old->isDefinition(),
+        old->getStaticDataMemberDeclaration(),old->getTemplateParams(),old->getAlignInBits(),MDTuple::get(ctx,{tag}));
+    descriptions.front()->replaceOperandWith(0,revised);
+    global->setName(name);++changed;
+  }
   for(Function &function:module) {
     if(!function.isDeclaration() || function.isIntrinsic())continue;
     auto source=key(function.getSubprogram());if(!source)continue;
