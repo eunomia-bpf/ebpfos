@@ -302,9 +302,13 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                     self.assertEqual(options['codegen'], p/'current/bpf-codegen')
                     self.assertEqual(resolver.inputs, (p/'inputs/native.vmlinux',
                                       p/'current/census-unit', p/'current/koperation-ids'))
-                    self.assertEqual(options['ir'], p/('retained.bc' if entry['program'] == 'other'
-                                                       else 'prepared/0_7/load.bc'))
-                    folder.mkdir(parents=True)
+                    source = p/('retained.bc' if entry['program'] == 'other' else 'prepared/0_7/load.bc')
+                    if folder.parent == p/'flat/inputs':
+                        self.assertEqual(options['ir'], folder/'load.bc')
+                        self.assertEqual(options['ir'].read_text(), str(source))
+                    else:
+                        self.assertEqual(options['ir'], source)
+                    folder.mkdir(parents=True, exist_ok=True)
                     (folder/'program.o').touch()
                     result = dict(object=str(folder/'program.o'))
                     if entry['program'] == 'other':
@@ -320,9 +324,16 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                                  [['object-0_7.o', 'left'], ['object-0_7.o', 'right'], ['object-0_8.o', 'other']])
                 entries[1]['object'] = str(p/'prepared/0_7/other.o')
                 (p/'subset.json').write_text(json.dumps(entries))
-                with patch.object(measure, 'emit_retained_object', side_effect=emit) as build:
+                def rebind(argv, log, *, env):
+                    self.assertEqual(argv[1], '-load-pass-plugin='+str(p/'current/kernel-globals.so'))
+                    self.assertEqual(env['EBPFOS_NATIVE_IMAGE'], str(p/'inputs/native.vmlinux'))
+                    argv[-1].write_text(str(argv[-3]))
+                with patch.object(measure, 'emit_retained_object', side_effect=emit) as build, \
+                        patch('tools.common.run_logged', side_effect=rebind) as refresh:
                     self.assertEqual(measure.prepare_census(['--tree', directory, '--out', str(p/'flat'),
-                        '--entries', str(p/'subset.json'), '--codegen', str(p/'current/bpf-codegen')]), 0)
+                        '--entries', str(p/'subset.json'), '--codegen', str(p/'current/bpf-codegen'),
+                        '--rebind-globals']), 0)
+                self.assertEqual(refresh.call_count, 2)
                 self.assertEqual(build.call_count, 2)
                 self.assertEqual({call.kwargs['pool_namespace'] for call in build.call_args_list}, {'0', '1'})
                 self.assertEqual(json.loads((p/'flat/inputs/export/pools.json').read_text()), {'entry-2': 'new'})
