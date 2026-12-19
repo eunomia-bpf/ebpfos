@@ -359,12 +359,15 @@ def prepare_census(argv):
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True, help='census output root')
     parser.add_argument('--entries', type=Path, help='subset of the prepared entries')
+    parser.add_argument('--codegen', type=Path,
+                        help='re-emit with this backend and its sibling binding programs')
     parser.add_argument('--jobs', type=int, default=8)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     tree, out = args.tree.resolve(), args.out.resolve()/'inputs'
     entries = json.loads((args.entries or tree/'inputs/prepared/entries.json').read_text())
-    compiler = tree/'compiler'
+    codegen = args.codegen.resolve() if args.codegen else tree/'compiler/bpf-codegen'
+    compiler = codegen.parent
     resolver = TargetBindings(tree/'inputs/native.vmlinux', census=compiler/'census-unit',
                               ids=compiler/'koperation-ids')
     # All roots in one prepared unit share its globals and pool namespace.
@@ -372,14 +375,15 @@ def prepare_census(argv):
     for entry in entries:
         units[Path(entry['object']).parent].append(entry)
     if args.dry_run:
-        print(json.dumps(dict(entries=len(entries), units=len(units), export=str(out/'export'))))
+        print(json.dumps(dict(entries=len(entries), units=len(units), codegen=str(codegen),
+                              export=str(out/'export'))))
         return 0
 
     def build(unit):
         root = units[unit][0]
         ir = Path(root.get('load_ir') or root.get('ir') or unit/'load.bc')
         emitted = emit_retained_object(root, out/unit.name, resolver, ir=ir,
-                                       codegen=compiler/'bpf-codegen', pool_namespace=unit.name,
+                                       codegen=codegen, pool_namespace=unit.name,
                                        native_image=resolver.image)
         for entry in units[unit]:
             entry.pop('constant_pool', None)

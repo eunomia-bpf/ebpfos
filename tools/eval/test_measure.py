@@ -331,6 +331,9 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 (p/'subset.json').write_text(json.dumps(entries))
                 def emit(entry, folder, resolver, **options):
                     self.assertFalse(options.get('source_invariants'))
+                    self.assertEqual(options['codegen'], p/'current/bpf-codegen')
+                    self.assertEqual(resolver.inputs, (p/'inputs/native.vmlinux',
+                                      p/'current/census-unit', p/'current/koperation-ids'))
                     self.assertEqual(options['ir'], p/('retained.bc' if entry['program'] == 'other'
                                                        else 'prepared/0_7/load.bc'))
                     folder.mkdir(parents=True)
@@ -341,7 +344,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                     return result
                 with patch.object(measure, 'emit_retained_object', side_effect=emit) as build:
                     self.assertEqual(measure.prepare_census(['--tree', directory, '--out', directory,
-                        '--entries', str(p/'subset.json')]), 0)
+                        '--entries', str(p/'subset.json'), '--codegen', str(p/'current/bpf-codegen')]), 0)
                 self.assertEqual(build.call_count, 2)
                 export = p/'inputs/export'
                 self.assertEqual(json.loads((export/'pools.json').read_text()), {'entry-2': 'new'})
