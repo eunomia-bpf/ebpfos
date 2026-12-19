@@ -1,5 +1,6 @@
 """Counts use original definitions and failed evidence stays unknown."""
 import csv
+from collections import Counter
 import gzip
 import io
 import json
@@ -328,6 +329,21 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 self.assertEqual(Path(argv[argv.index('--files')+1]), p/'inputs/export/files.json')
                 self.assertEqual(Path(argv[argv.index('--constant-pools')+1]), p/'inputs/export/pools.json')
                 self.assertNotIn('--baseline-manifest', argv)
+                self.assertEqual(argv[argv.index('--batch-size')+1], '16')
+                plan = p/'inputs/export/image.tsv'
+                numbers = list(range(320, 0, -10)) + [1000]
+                plan.write_text(''.join(f'object-0_{n}.o\tf{n}\tf{n}\tauto\t-\n' for n in numbers))
+                self.assertEqual(measure.verified_census([*common, '--prepared', directory]), 0)
+                argv, = launch.call_args.args
+                span = int(argv[argv.index('--batch-size')+1])
+                self.assertEqual(span, 160)
+                self.assertEqual(sorted(Counter(n//span for n in numbers).values()), [1, 1, 15, 16])
+                plan.write_text('object-0_19.o\tf\tf\nobject-0_910.o\tg\tg\n')
+                self.assertEqual(measure.prepared_batch_span(plan), 911)
+                plan.write_text(''.join(f'object-0_{n}.o\tf\tf\n' for n in range(17)))
+                self.assertEqual(measure.prepared_batch_span(plan), 16)
+                plan.write_text((batch/'image.tsv').read_text())
+                self.assertEqual(measure.prepared_batch_span(plan), 16)
             (batch/'command.json').write_text(json.dumps([
                 '--verify-only', '--constant-pools', 'pools.json', '--load-cpu-seconds', '42']))
             (batch/'pools.json').write_text(json.dumps({'entry-2': 'table.o'}))

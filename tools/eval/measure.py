@@ -594,6 +594,28 @@ def prepare_census(argv):
     return 0
 
 
+def prepared_batch_span(plan):
+    """Pack sparse selections without raising the guest's load count."""
+    # Numbered batches cover half-open unit ranges. The shortest distance
+    # from a unit to its 16th successor excludes that successor even when
+    # the range starts at the first unit. Keep dense and ordinal plans as is.
+    limit = 16
+    if not plan.is_file():
+        return limit  # A preview can precede preparation.
+    numbers = []
+    for line in plan.read_text().splitlines():
+        match = re.fullmatch(r'object-\d+_(\d+)\.o', line.split('\t', 1)[0])
+        if not match:
+            return limit
+        numbers.append(int(match[1]))
+    numbers.sort()
+    if not numbers or len(set(numbers)) != len(numbers):
+        return limit
+    if len(numbers) <= limit:
+        return max(limit, numbers[-1]+1)
+    return min(b-a for a, b in zip(numbers, numbers[limit:]))
+
+
 def verified_census(argv):
     """Verify a prepared image in parallel guests with one active proof per guest."""
     parser = argparse.ArgumentParser(prog='python3 -m tools.eval verified-census',
@@ -612,6 +634,7 @@ def verified_census(argv):
         return retry_census(out, checkpoint=True, jobs=args.jobs, dry_run=args.dry_run)
     inputs = tree/'inputs'
     export = args.prepared.resolve()/'inputs/export' if args.prepared else inputs/'prepared/export'
+    span = prepared_batch_span(export/'image.tsv') if args.prepared else 16
     # Concurrent proofs compete for unreclaimable slab. Keep the supervisor
     # on a second vCPU and reclaim all guest state at each batch boundary.
     # The normal 60 CPU seconds per load still apply, including on retries.
@@ -620,7 +643,7 @@ def verified_census(argv):
         constant_pools=export/'pools.json' if args.prepared else inputs/'prepared/pools.json',
         driver=inputs/'exporter/image_export',
         kernel_image=inputs/'native.bzImage', run=out/'guests', output=out,
-        jobs=args.jobs, cpus=2, batch_size=16, memory_mib=6144, load_jobs=1,
+        jobs=args.jobs, cpus=2, batch_size=span, memory_mib=6144, load_jobs=1,
         load_cpu_seconds=60, native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
         config=tree/'kernel.config', source_config=tree/'kernel.config',
         baseline_manifest=None if args.prepared else inputs/'export/manifest.json', timeout_seconds=3600))
