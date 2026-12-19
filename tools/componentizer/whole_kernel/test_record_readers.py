@@ -412,10 +412,24 @@ unsigned entry(struct record *p, unsigned i, unsigned flags) {
 }
 """)
     assert selector_code('flags') is None
+    assert selector_code('6') is None
+
+    # A masked subscript resolves both the guard and the field address.
+    selector.write_text("""
+struct record { volatile unsigned value[16]; };
+__attribute__((section(".text"), noinline))
+unsigned choose(struct record *p, unsigned long i) {
+    if (i & 2) p->value[i] = 42;
+    return p->value[0];
+}
+__attribute__((section("component/entry")))
+unsigned entry(struct record *p, unsigned long i) { return choose(p, SELECTOR); }
+""")
+    assert selector_code('i') is None
     for value in ('4', '6'):
         code = selector_code(value)
         assert 'if ' not in code and code.count('*(u32 *)') == (2 if value == '6' else 1)
-        assert ('<<=' in code) == (value == '6')
+        assert (' + 24)' in code) == (value == '6')
 
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.

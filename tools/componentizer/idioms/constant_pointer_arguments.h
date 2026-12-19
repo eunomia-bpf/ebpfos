@@ -147,6 +147,7 @@ enum class ConstantArgumentMode { RegisterPressure, IndexTable, RecordTable, Ent
 
 inline bool isEntrySelector(llvm::Argument &argument) {
   using namespace llvm;
+  bool indexed = false, maskedBranch = false;
   for (User *user : argument.users()) {
     if (auto *cmp = dyn_cast<ICmpInst>(user); cmp && cmp->isEquality() &&
         (isa<ConstantPointerNull>(cmp->getOperand(0)) || isa<ConstantPointerNull>(cmp->getOperand(1))) &&
@@ -154,15 +155,19 @@ inline bool isEntrySelector(llvm::Argument &argument) {
       return true;
     if (auto *choice = dyn_cast<SwitchInst>(user); choice && choice->getCondition() == &argument)
       return true;
+    if (isa<GetElementPtrInst>(user) && argument.getType()->isIntegerTy())
+      indexed = true;
     auto *mask = dyn_cast<BinaryOperator>(user);
     if (!mask || mask->getOpcode() != Instruction::And || !isa<ConstantInt>(mask->getOperand(1)))
       continue;
     for (User *use : mask->users())
       if (auto *cmp = dyn_cast<ICmpInst>(use); cmp && isa<ConstantInt>(cmp->getOperand(1)) &&
           llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); }))
-        return true;
+        maskedBranch = true;
   }
-  return false;
+  // A masked offset can guard its own alignment. Binding unrelated flags
+  // duplicates the dispatch body without resolving the variable address.
+  return indexed && maskedBranch;
 }
 inline unsigned specializeConstantPointerArguments(llvm::Module &module,
     ConstantArgumentMode mode = ConstantArgumentMode::RegisterPressure) {
