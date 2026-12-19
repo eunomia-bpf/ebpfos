@@ -282,6 +282,11 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                                                           kernel_image=dict(path=str(p/'inputs/native.bzImage')))))
             (p/'inputs/export').mkdir(parents=True)
             (p/'inputs/export/manifest.json').write_text('[]')
+            (p/'reference.json').write_text('[]')
+            (p/'previous').mkdir()
+            (p/'previous/accepted.json').write_text('[]')
+            (p/'receipt.json').write_text(json.dumps(dict(
+                target_export_manifest=str(p/'reference.json'), previous_census=str(p/'previous'))))
             def replay(argv):
                 retry = Path(argv[argv.index('--output')+1])
                 self.assertEqual(json.loads(Path(argv[argv.index('--files')+1]).read_text())['object-0.o'],
@@ -296,6 +301,9 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                     self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
             argv, = launch.call_args.args
             combined, _ = p.glob('retry-*/combined')
+            receipt = json.loads((combined/'receipt.json').read_text())
+            self.assertEqual(receipt['target_export_manifest'], str(p/'reference.json'))
+            self.assertEqual(receipt['previous_census'], str(p/'previous'))
             self.assertEqual(argv[argv.index('--load-jobs')+1], '1')
             self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '60')
             self.assertEqual(argv[argv.index('--retry-census')+1], directory)
@@ -334,6 +342,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 cases = [dict(r, diagnostic_scope='normal', load_error=-28) for r in original]
                 cases[1].update(status='incomplete', diagnostic_scope='private_prototypes')
                 cases[2].update(status='incomplete', load_error=-13)
+                (p/'receipt.json').write_text(json.dumps(dict(target_export_manifest=None)))
                 (batch/'command.json').write_text(json.dumps([
                     '--verify-only', '--load-cpu-seconds', '60', '--memory-mib', '6144']))
                 (p/'diagnostics.json').write_text(json.dumps(cases))
@@ -341,6 +350,9 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 argv, = launch.call_args.args
                 selection = Path(argv[argv.index('--retry-census')+1])
                 self.assertEqual(json.loads((selection/'diagnostics.json').read_text()), [cases[0]])
+                result = selection.parent/'combined'
+                self.assertIsNone(json.loads((result/'receipt.json').read_text())['code_bytes'])
+                self.assertEqual(json.loads((result/'diagnostics.json').read_text())[1:], cases[1:])
                 self.assertEqual(argv[argv.index('--verifier-log-level')+1], '0')
                 self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '60')
                 self.assertEqual(argv[argv.index('--memory-mib')+1], '6144')
@@ -370,6 +382,8 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             progress = json.loads((p/'progress.json').read_text())
             progress.update(planned_batches=2, completed_batches=[batch.name, extra.name])
             (p/'progress.json').write_text(json.dumps(progress))
+            (p/'previous/diagnostics.json').write_text(json.dumps(original))
+            (p/'receipt.json').write_text(json.dumps(dict(control_census=str(p/'previous'))))
             with patch.object(subprocess, 'call', side_effect=replay) as launch:
                 self.assertEqual(measure.retry_census(p), 0)
             argv, = launch.call_args.args
@@ -380,6 +394,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             private = Path(argv[argv.index('--output')+1])/'combined'
             self.assertEqual(json.loads((private/'accepted.json').read_text()), [])
             self.assertFalse(json.loads((private/'receipt.json').read_text())['accepted_set_published'])
+            self.assertEqual(json.loads((private/'receipt.json').read_text())['control_census'], str(p/'previous'))
             again = measure.replay_inputs(private, progress['completed_batches'], p/'again')
             self.assertTrue(again['private_prototypes'])
             self.assertEqual(json.loads(again['files'].read_text())['next.o'], 'another.o')

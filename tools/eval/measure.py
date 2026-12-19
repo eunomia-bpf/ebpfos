@@ -321,11 +321,13 @@ def cause_rows(config):
     return causes
 
 
-def recovered_loads(original, retries):
+def recovered_loads(original, retries, *, selected=None):
     """A retry answers a missing load, never a rejection or a budget stop."""
     def key(row):
         return row['object'], row['program'], row['function']
-    answers = {key(row): row for row in retries}
+    # A load unit may contain other programs besides the requested one.
+    wanted = {key(row) for row in selected} if selected is not None else None
+    answers = {key(row): row for row in retries if wanted is None or key(row) in wanted}
     for row in original:
         answer = answers.get(key(row))
         if answer and row['status'] in ('incomplete', 'load_infrastructure'):
@@ -373,8 +375,10 @@ def retry_census(out, *, log_space=False):
     each isolated retry. Parallelism is bounded by available guest memory.
     """
     from tools.common import census_diagnostics
+    original = census_diagnostics(out)
+    truncated = None
     if log_space:
-        truncated = [r for r in census_diagnostics(out) if r['status'] == 'incomplete'
+        truncated = [r for r in original if r['status'] == 'incomplete'
                      and r.get('load_error') == -errno.ENOSPC
                      and (r.get('diagnostic_scope') == 'normal' or
                           (r.get('diagnostic_scope') == 'normal_userspace_syscall'
@@ -410,7 +414,7 @@ def retry_census(out, *, log_space=False):
     from tools.aot.census_export import summarize_private_prototypes, summarize_verification
     # Keep both raw runs intact. The denominator still comes from the entire
     # original plan, including any entries the retry could not load.
-    rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run)))
+    rows = list(recovered_loads(original, census_diagnostics(run), selected=truncated))
     combined = run/'combined'
     combined.mkdir()
     for batch in progress['completed_batches']:
@@ -421,10 +425,17 @@ def retry_census(out, *, log_space=False):
             if (out/batch/name).is_file():
                 shutil.copyfile(out/batch/name, folder/name)
     shutil.copyfile(run/'kernel.config', combined/'kernel.config')
+    # A focused census can share the kernel image without using the whole
+    # image's exports. Retain only the comparisons made by the original run.
+    receipt = out/'receipt.json'
+    prior = json.loads(receipt.read_text()) if receipt.is_file() else {}
+    def comparison(name):
+        return Path(prior[name]) if prior.get(name) else None
     if options.get('private_prototypes'):
-        summarize_private_prototypes(combined, rows)
+        summarize_private_prototypes(combined, rows, comparison('control_census'))
     else:
-        summarize_verification(combined, rows, baseline_manifest=inputs/'export/manifest.json')
+        summarize_verification(combined, rows, previous=comparison('previous_census'),
+                               baseline_manifest=comparison('target_export_manifest'))
     # Report the original batch count, retaining transport failures in either run.
     retry_progress = json.loads((run/'progress.json').read_text())
     progress['complete'] = progress['complete'] and retry_progress['complete']
