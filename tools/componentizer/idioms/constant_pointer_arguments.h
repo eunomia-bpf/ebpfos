@@ -165,6 +165,14 @@ inline bool isEntrySelector(llvm::Argument &argument) {
   };
   for (User *user : argument.users()) {
     if (compared(user)) return true;
+    // A literal subscript selects a fixed address even without a branch.
+    // Bind the original integer and leave its signedness and the GEP's
+    // element stride intact. A pointer base is never an index.
+    if (argument.getType()->isIntegerTy() &&
+        (isa<GetElementPtrInst>(user) ||
+         (isa<SExtInst, ZExtInst>(user) && llvm::any_of(user->users(), [](User *use) {
+           return isa<GetElementPtrInst>(use);
+         })))) return true;
     if (auto *choice = dyn_cast<SwitchInst>(user); choice && choice->getCondition() == &argument)
       return true;
     auto *mask = dyn_cast<BinaryOperator>(user);

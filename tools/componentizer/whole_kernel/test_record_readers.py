@@ -434,6 +434,17 @@ unsigned entry(struct record *p, unsigned i, unsigned flags) {
     selector.write_text(select_source.replace('INDEX', 'i > 4 ? flags : 3'))
     assert selector_code('4') is None
 
+    # Direct and extended literal indices retain the field stride. A
+    # dynamic index or a literal used only as data keeps the original call.
+    for index_type in ('unsigned', 'int', 'unsigned long'):
+        selector.write_text(select_source.replace('INDEX', 'flags').replace(
+            'unsigned flags', index_type+' flags'))
+        assert selector_code('flags') is None
+        code = selector_code('3')
+        assert ' + 12)' in code and '<<=' not in code
+    selector.write_text(select_source.replace('INDEX', 'i').replace('= 42;', '= flags;'))
+    assert selector_code('3') is None
+
     repeated = flag_source.replace('FLAG_TYPE', 'unsigned').replace('CONDITION', 'flags & 2').replace(
         'return choose(p, i, SELECTOR);', 'return choose(p, i, SELECTOR) + choose(p, i + 1, 4);')
     selector.write_text(repeated)
