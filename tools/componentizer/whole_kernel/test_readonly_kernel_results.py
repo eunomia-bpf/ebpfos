@@ -2,6 +2,7 @@
 from tools import toolchain
 import csv
 import io
+import os
 import subprocess
 
 SOURCE=r'''
@@ -102,3 +103,28 @@ def test_readonly_kernel_results(tmp_path):
     assert phases[0]['late_forward']=='ret:ro_mem:6'
     assert phases[1]['late_result']=='ret:ro_kernel_mem:8'
     assert phases[1]['late_forward']=='ret:ro_kernel_mem:6'
+
+    # A retained reference can outlive its local ELF spelling. The native
+    # declaration must still identify the same complete constant.
+    source = tmp_path/'literal.c'
+    source.write_text('static const char label[] asm("label.1") = "abc";\n'
+                      'const char *read_label(void) { return label; }\nint main(void) { return 0; }\n')
+    flags = ['clang-18', '-g', '-gdwarf-4', str(source)]
+    image = tmp_path/'image'
+    subprocess.run([*flags, '-no-pie', '-o', image], check=True)
+    subprocess.run(['llvm-objcopy-18', '--redefine-sym', 'label.1=label.2', image], check=True)
+    ir = subprocess.check_output([*flags, '-S', '-emit-llvm', '-o', '-'], text=True)
+    ir = ir.replace('internal constant [4 x i8] c"abc\\00"', 'external constant [4 x i8], section ".ksyms"')
+    plugin = toolchain.path('kernel-globals.so')
+    def check(candidate, name):
+        out = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
+            '-passes=ebpfos-native-kernel-globals,verify', '-S', '-o', '-', '-'],
+            input=candidate, text=True, env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(image)})
+        assert '@'+name+' = external ' in out and 'ret ptr @'+name in out
+
+    check(ir, 'label.2')
+    check(ir.replace('[4 x i8]', '[5 x i8]'), 'label.1')
+    check(ir.replace('isLocal: true', 'isLocal: false'), 'label.1')
+    check(ir.replace('external constant', 'external global'), 'label.1')
+    subprocess.run(['llvm-objcopy-18', '--rename-section', '.rodata=.init.rodata', image], check=True)
+    check(ir, 'label.1')
