@@ -353,7 +353,7 @@ def prepare_census(argv):
     from runtime.link.image import prepare as prepare_image
     from tools.aot.bind_koperations import TargetBindings
     from tools.aot.prepare import prepare as prepare_export
-    from tools.common import thread_map
+    from tools.common import run_logged, thread_map
     parser = argparse.ArgumentParser(prog='python3 -m tools.eval prepare-census',
                                      description=prepare_census.__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -361,6 +361,8 @@ def prepare_census(argv):
     parser.add_argument('--entries', type=Path, help='subset of the prepared entries')
     parser.add_argument('--codegen', type=Path,
                         help='re-emit with this backend and its sibling binding programs')
+    parser.add_argument('--rebind-globals', action='store_true',
+                        help='refresh retained global relocations against the resident image')
     parser.add_argument('--jobs', type=int, default=8)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
@@ -378,6 +380,7 @@ def prepare_census(argv):
         units[Path(ir)].append(entry)
     if args.dry_run:
         print(json.dumps(dict(entries=len(entries), units=len(units), codegen=str(codegen),
+                              rebind_globals=args.rebind_globals,
                               export=str(out/'export'))))
         return 0
 
@@ -388,11 +391,24 @@ def prepare_census(argv):
     def build(item):
         ir, name = item
         group = units[ir]
-        emitted = emit_retained_object(group[0], out/name, resolver, ir=ir,
+        folder = out/name
+        if args.rebind_globals:
+            # A retained module may still name locals from an earlier native link.
+            # Resolve them before deriving operation bindings and constant pools.
+            folder.mkdir(parents=True, exist_ok=True)
+            source, ir = ir, folder/'load.bc'
+            run_logged(['opt-18', '-load-pass-plugin='+str(compiler/'kernel-globals.so'),
+                        '-passes=ebpfos-native-kernel-globals,verify', source, '-o', ir],
+                       folder/'globals.log.gz', env={**os.environ,
+                           'EBPFOS_NATIVE_IMAGE': str(resolver.image),
+                           'EBPFOS_TYPE_BTF': str(resolver.image)})
+        emitted = emit_retained_object(group[0], folder, resolver, ir=ir,
                                        codegen=codegen, pool_namespace=name,
                                        native_image=resolver.image)
         for entry in group:
             entry.pop('constant_pool', None)
+            if args.rebind_globals:
+                entry['load_ir'] = str(ir)
             entry.update(emitted)
         return group
 
