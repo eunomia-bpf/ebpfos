@@ -291,8 +291,15 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                     dict(r, status='verified', first_error_class='verified', batch='batch-123') for r in original]))
                 return 0
             with patch.object(subprocess, 'call', side_effect=replay) as launch:
-                for _ in range(2):
+                for manifest in (None, str(p/'retained.json')):
+                    if manifest:
+                        Path(manifest).write_text('[]')
+                    (p/'receipt.json').write_text(json.dumps(dict(target_export_manifest=manifest)))
                     self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
+                    args, = launch.call_args.args
+                    report = Path(args[args.index('--output')+1])/'combined/receipt.json'
+                    self.assertEqual(json.loads(report.read_text())['target_export_manifest'], manifest)
+            (p/'receipt.json').rename(p/'finished.json')
             argv, = launch.call_args.args
             combined, _ = p.glob('retry-*/combined')
             self.assertEqual(argv[argv.index('--load-jobs')+1], '1')

@@ -373,7 +373,11 @@ def retry_census(out, *, killed_only=False):
     each isolated retry. Parallelism is bounded by available guest memory.
     """
     from tools.common import census_diagnostics, retained_json
-    finalized = (out/'receipt.json').is_file()
+    receipt = out/'receipt.json'
+    finalized = receipt.is_file()
+    # A selected census may have no export baseline. Joining the current
+    # tree's manifest would report unrelated entries as absent on replay.
+    manifest = json.loads(receipt.read_text()).get('target_export_manifest') if finalized else None
     progress = json.loads((out/'progress.json').read_text())
     kernel = Path(progress['kernel_image']['path'])
     inputs = kernel.parent
@@ -424,7 +428,7 @@ def retry_census(out, *, killed_only=False):
     if options.get('private_prototypes'):
         summarize_private_prototypes(combined, rows)
     else:
-        summarize_verification(combined, rows, baseline_manifest=inputs/'export/manifest.json')
+        summarize_verification(combined, rows, baseline_manifest=Path(manifest) if manifest else None)
     # Report the original batch count, retaining transport failures in either run.
     retry_progress = json.loads((run/'progress.json').read_text())
     progress['complete'] = progress['complete'] and retry_progress['complete']
