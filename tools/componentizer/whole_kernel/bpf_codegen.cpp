@@ -48,6 +48,28 @@
 #include <optional>
 
 namespace ebpfos {
+// Retained AOT entries can predate the resident calling context. Only the
+// whole function's own native declaration can request a sleepable section.
+// Calls and component annotations never supply that permission. The kernel
+// still checks the program and each call in its actual lock and RCU state.
+static void selectResidentEntryContext(llvm::Module &module, const BTF &image) {
+  for (auto &function : module) {
+    auto section = function.getSection();
+    if (function.isDeclaration() || !section.consume_front("component/") ||
+        section != function.getName()) continue;
+    auto ids = image.find(BTF_KIND_FUNC, section);
+    if (ids.size() != 1 || btf_vlen(image.type(ids.front())) == BTF_FUNC_EXTERN) continue;
+    auto tags = image.declTagIds.find(ids.front());
+    if (tags == image.declTagIds.end()) continue;
+    for (auto tag : tags->second)
+      if (btf_decl_tag(image.type(tag))->component_idx == -1 &&
+          image.name(tag) == "fn:sleepable") {
+        function.setSection(("component.s/" + section).str());
+        break;
+      }
+  }
+}
+
 // Option B is a source precondition, not an unconditional pointer proof.
 // Transport actual unchecked memory-use coordinates, preserving executable IR.
 // Only source branch edges establish a prior NULL test; optimizer attributes
@@ -446,6 +468,7 @@ int main(int argc,char **argv) {
  if(typeBtf.empty()) if(const char *path=std::getenv("EBPFOS_TYPE_BTF"))typeBtf=path;
  if(!typeBtf.empty()) {
   ebpfos::BTF image(typeBtf.str().c_str());
+  if(!poolNamespace.empty()) ebpfos::selectResidentEntryContext(*module,image);
   ebpfos::component_link::bindCpuCoordinates(*module,image);
   koperation_data::bindPreservedRegisters(*module,image);
  }
