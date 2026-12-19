@@ -758,15 +758,16 @@ public:
   SourceStaticVariables(const char *image,const StaticDataIdentities &objects):path(image),allocations(objects) {}
   // Read the native DWARF now (otherwise the first find does), so a caller can time it apart.
   void prepare(llvm::Module &module) {if(!loaded)load(module);}
-  using ScalarMatch=llvm::function_ref<bool(llvm::Type *,llvm::StringRef,llvm::DIType *)>;
+  using LayoutMatch=llvm::function_ref<bool(llvm::Type *,llvm::StringRef,llvm::DIType *)>;
   // A retained object may already be a relocation when a new native link
   // renumbers file-local objects. Recover only the spelling of a missing
   // symbol. The original declaration, type and access permissions stay intact.
-  std::optional<std::string> retainedSymbol(llvm::GlobalVariable &global,ScalarMatch scalar) {
+  std::optional<std::string> retainedSymbol(llvm::GlobalVariable &global,LayoutMatch matches) {
     using namespace llvm;
     auto *type=global.getValueType();
-    if(scalar) {
-      if(global.isConstant() || (!type->isIntegerTy() && !type->isPointerTy()))return {};
+    if(matches) {
+      if(!type->isSized() || (!type->isIntegerTy() && !type->isPointerTy() &&
+          !type->isStructTy() && !type->isArrayTy()))return {};
     } else {
       auto *array=dyn_cast<ArrayType>(type);
       if(!array || !array->getElementType()->isIntegerTy(8) || !global.isConstant())return {};
@@ -780,20 +781,20 @@ public:
     if(!variable->isDefinition() || variable->getLinkageName()!=global.getName())return {};
     std::optional<StaticAllocation> storage;
     auto name=find(global,/*matchExtent=*/false,&storage);
-    if(!name || !storage || storage->bytes!=global.getParent()->getDataLayout().getTypeAllocSize(type) ||
+    auto size=global.getParent()->getDataLayout().getTypeAllocSize(type);
+    if(!name || !storage || size.isScalable() || storage->bytes!=size.getFixedValue() ||
         !allocations.contains(*name,storage->bytes))return {};
-    if(scalar) {
-      // The linker places some boot-initialized slots inside .rodata.
-      // Keep the original declaration even for those slots.
-      if((storage->section!=".data" && storage->section!=".bss" &&
-          !(storage->section==".rodata" && allocations.readonlyAfterInit(*name,storage->bytes))) ||
-          !variable->getAnnotations().empty() || !scalar(type,*name,variable->getType()))return {};
-    } else if(storage->section!=".rodata")return {};
+    if(global.isConstant()) {
+      if(storage->section!=".rodata")return {};
+    } else if(storage->section!=".data" && storage->section!=".bss" &&
+        !(storage->section==".rodata" && allocations.readonlyAfterInit(*name,storage->bytes)))return {};
+    if(matches && (!variable->getAnnotations().empty() ||
+        !matches(type,*name,variable->getType())))return {};
     return name;
   }
   template<class Eligible>
   llvm::DenseMap<llvm::GlobalVariable *,std::string> bindNames(llvm::Module &module,
-      Eligible eligible,ScalarMatch scalar=nullptr) {
+      Eligible eligible,LayoutMatch matches=nullptr) {
     using namespace llvm;
     DenseMap<GlobalVariable *,std::string> targets,originals;
     std::map<std::string,unsigned> claims;
@@ -801,7 +802,7 @@ public:
       // Extraction can promote C statics to weak/ODR linkage. The source
       // declaration and unique native allocation, not LLVM linkage, bind them.
       if(eligible(global))
-        if(auto native=global.getSection()==".ksyms" ? retainedSymbol(global,scalar) :
+        if(auto native=global.getSection()==".ksyms" ? retainedSymbol(global,matches) :
             find(global,/*matchExtent=*/false);native && *native!=global.getName()) {
           targets[&global]=*native;++claims[*native];
         }

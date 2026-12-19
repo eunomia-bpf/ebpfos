@@ -269,7 +269,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         !global.getSection().contains("percpu") && global.getSection()!=".maps" &&
         !ebpfos::isSideStorage(global);
   },[&](Type *type,StringRef name,DIType *source) {
-    // A retained typed scalar keeps its loader description. Match both
+    // A retained object keeps its loader description. Match both
     // representations before changing the spelling of the relocation.
     auto ids=types.image.storageVariables(name);
     if(ids.size()!=1 || types.declarationTags.count(ids.front()))return false;
