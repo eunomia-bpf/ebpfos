@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "indexed_object_arguments.h"
+#include "constant_pointer_arguments.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Verifier.h"
@@ -9,7 +10,7 @@ using namespace llvm;
 static unsigned cases;
 
 static void check(StringRef name,StringRef body,bool accepted,bool local=true,
-                  StringRef extra="",unsigned alignment=0) {
+                  StringRef extra="",unsigned alignment=0,bool optionalOutput=false) {
   LLVMContext context;SMDiagnostic error;
   auto module=parseAssemblyString(
       "%R=type {i64,i64}\n@g=global i64 0\n"
@@ -66,6 +67,34 @@ static void check(StringRef name,StringRef body,bool accepted,bool local=true,
         address->getOperand(1)!=root->getArg(1))std::exit(5);
     if(ebpfos::selectIndexedObjectArguments(*module))std::exit(6);
   }
+  if (optionalOutput) {
+    auto *root=module->getFunction("root");
+    auto *call=cast<CallInst>(&root->getEntryBlock().front());
+    root->setSection("component/root");
+    function->setSection(".text");
+    function->setCallingConv(CallingConv::Fast);
+    call->setCallingConv(CallingConv::Fast);
+    auto specialize=[&] {
+      return ebpfos::specializeConstantPointerArguments(*module,ebpfos::ConstantArgumentMode::EntrySelector);
+    };
+    if(specialize())std::exit(7);
+    call->setArgOperand(0,ConstantPointerNull::get(PointerType::getUnqual(context)));
+    // The same null guard must leave an indirect call target unspecialized
+    // regardless of whether the comparison or the call is visited first.
+    auto *base=function->getArg(0);
+    IRBuilder<> builder(function->getEntryBlock().getTerminator()->getSuccessor(0)->getTerminator());
+    auto *invoke=builder.CreateCall(FunctionType::get(builder.getVoidTy(),false),base);
+    if(specialize())std::exit(10);
+    base->reverseUseList();
+    if(specialize())std::exit(11);
+    invoke->eraseFromParent();
+    if(specialize()!=1 || verifyModule(*module,&errs()))std::exit(8);
+    auto *bound=cast<CallInst>(&root->getEntryBlock().front());
+    auto *copy=bound->getCalledFunction();
+    if(copy==function || bound->arg_size()!=2 || bound->getArgOperand(0)!=root->getArg(1) ||
+       bound->getArgOperand(1)!=root->getArg(2) || function->size()!=3 ||
+       llvm::any_of(instructions(*copy),[](Instruction &i){return isa<StoreInst>(i);}))std::exit(9);
+  }
   ++cases;
 }
 
@@ -84,6 +113,8 @@ int main() {
   check("conditional store","br i1 true,label %write,label %done\nwrite:\n"+
       write.str()+"\ndone: ret void",false);
   check("NULL observation","%z=icmp eq ptr %base,null\n"+write.str(),false);
+  check("optional output","%z=icmp ne ptr %base,null\nbr i1 %z,label %write,label %done\nwrite:\n"+
+      write.str()+"\ndone: ret void",false,true,"",0,true);
   check("alignment",write,false,true,"",64);
   check("constant element",R"(
     %q=getelementptr %R,ptr %base,i64 1,i32 1
