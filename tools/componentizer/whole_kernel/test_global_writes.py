@@ -23,6 +23,12 @@ void caller(void) { forwarded(&scalar); }
 unsigned short distance(char *base, char *start, unsigned tail) {
     return (base + tail) - start;
 }
+unsigned short remaining(char *end, char *base, unsigned used) {
+    return end - (base + used);
+}
+unsigned short span(char *end, unsigned tail, char *base, unsigned used) {
+    return (end + tail) - (base + used);
+}
 unsigned short scaled(int *base, int *start, unsigned tail) {
     return (char *)(base + tail) - (char *)start;
 }
@@ -38,6 +44,9 @@ def test_global_writes(tmp_path):
         '-passes=function(ebpfos-constant-pointer-offsets),verify', bc, '-S', '-o', '-'], text=True)
     body = ir.split('@distance(', 1)[1].split('}', 1)[0]
     assert 'base.distance = sub i64' in body and 'add i64 %base.distance,' in body
+    assert 'sub i64 %base.distance,' in ir.split('@remaining(', 1)[1].split('}', 1)[0]
+    span = ir.split('@span(', 1)[1].split('}', 1)[0]
+    assert 'add i64 %base.distance,' in span and 'sub i64 %indexed.distance,' in span
     assert 'base.distance' not in ir.split('@scaled(', 1)[1].split('}', 1)[0]
     run=subprocess.run([toolchain.path('test-whole_kernel-test_global_writes'),bc],
                        check=True,capture_output=True,text=True)
