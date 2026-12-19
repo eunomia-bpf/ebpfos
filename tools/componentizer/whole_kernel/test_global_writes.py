@@ -42,6 +42,11 @@ extern const struct cell grid[2][5] __attribute__((section(".ksyms")));
 void fetch(struct cell *out, unsigned char row, int column) { *out = grid[row][column]; }
 void wide_copy(struct cell *out, long row, long column) { *out = grid[row][column]; }
 const struct cell *cell_address(int row, int column) { return &grid[row][column]; }
+struct bucket { unsigned id, slots[4]; };
+extern struct bucket buckets[8] __attribute__((section(".ksyms")));
+unsigned head(int offset) { return buckets[offset].slots[0]; }
+unsigned short half(int offset) { return *(unsigned short *)buckets[offset].slots; }
+unsigned *slots(int offset) { return buckets[offset].slots; }
 void forwarded(int *pointer) { *pointer=1; }
 void caller(void) { forwarded(&scalar); }
 unsigned short distance(char *base, char *start, unsigned tail) {
@@ -144,6 +149,8 @@ def test_global_writes(tmp_path):
                               ('const struct cell {unsigned long a,b,c;} grid[10]', 1),
                               ('const struct cell {unsigned long a,b,c;} grid[9]', 0),
                               ('const struct cell {unsigned long a,b;} grid[10]', 0),
+                              ('struct bucket {unsigned id, slots[4];} buckets[8]', 1),
+                              ('struct bucket {unsigned id, slots[3];} buckets[8]', 0),
                               ('struct row {unsigned long key;} rows[8]', 0)]:
         subprocess.run(['clang-18', '-target', 'bpf', '-g', '-c', '-x', 'c', '-', '-o', image],
                        input=storage+';', text=True, check=True)
@@ -153,6 +160,6 @@ def test_global_writes(tmp_path):
         if 'grid' in storage and expected:
             body = ir.split('@fetch(', 1)[1].split('}', 1)[0]
             assert 'urem i64 %array.cell.index, 10' in body and 'i64 0, i64 0, i64 %array.access.index' in body
-        for name in ('address', 'loaded', 'partial', 'escaped', 'narrow', 'member', 'selected_address',
-                     'wide_copy', 'cell_address'):
+        for name in ('address', 'loaded', 'partial', 'escaped', 'narrow', 'member',
+                     'selected_address', 'wide_copy', 'cell_address', 'half', 'slots'):
             assert 'urem' not in ir.split('@'+name+'(', 1)[1].split('}', 1)[0]
