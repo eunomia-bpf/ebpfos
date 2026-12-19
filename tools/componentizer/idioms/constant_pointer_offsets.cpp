@@ -7,6 +7,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/IR/PatternMatch.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/KnownBits.h"
@@ -44,6 +45,30 @@ std::optional<BaseOffset> recover(Value *value,const DataLayout &layout,
   auto result=recover(left,layout,addressSpace,depth+1);if (!result) return std::nullopt;
   result->offset+=op->getOpcode()==Instruction::Sub?-constant->getValue():constant->getValue();
   return result;
+}
+// Integer reassociation can leave p - (i + q) or (i - q) + p before a
+// narrowing use. Keep the difference wide so only scalars see the index.
+bool separateIntegerIndex(Instruction &inst, const DataLayout &layout) {
+  using namespace PatternMatch;
+  if (!inst.getType()->isIntegerTy(64) || inst.use_empty() ||
+      layout.isNonIntegralAddressSpace(0) || layout.getPointerSizeInBits(0) != 64)
+    return false;
+  Value *p, *q, *index;
+  auto extended = m_CombineAnd(m_Value(index), m_ZExt(m_Value()));
+  auto left = m_PtrToInt(m_Value(p)), right = m_PtrToInt(m_Value(q));
+  if (!match(&inst, m_Sub(left, m_OneUse(m_c_Add(extended, right)))) &&
+      !match(&inst, m_c_Add(m_OneUse(m_Sub(extended, right)), left)))
+    return false;
+  if (p->getType()->getPointerAddressSpace() || q->getType()->getPointerAddressSpace())
+    return false;
+  IRBuilder<> builder(&inst);
+  Value *distance = builder.CreateSub(builder.CreatePtrToInt(p, inst.getType()),
+                                      builder.CreatePtrToInt(q, inst.getType()), "base.distance");
+  // Reassociation preserves the modular result, not intermediate no-wrap facts.
+  inst.dropPoisonGeneratingFlags();
+  inst.setOperand(0, distance);
+  inst.setOperand(1, index);
+  return true;
 }
 // A narrow distance (p + i) - (q + j) can select a 32-bit add on a pointer.
 // Subtract the bases first so only the scalar distance is indexed. Integral
@@ -120,6 +145,8 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
     SmallVector<Instruction *> instructions, differences;
     for (auto &inst:llvm::instructions(function)) {
+      if (inst.getOpcode() == Instruction::Sub || inst.getOpcode() == Instruction::Add)
+        changed |= separateIntegerIndex(inst, layout);
       instructions.push_back(&inst);
       if (inst.getOpcode() == Instruction::Sub) differences.push_back(&inst);
     }
