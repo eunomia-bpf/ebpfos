@@ -334,6 +334,36 @@ def recovered_loads(original, retries):
             yield row
 
 
+def replay_inputs(out, batches, run):
+    """Reassemble the selected plan, including batch-local constant pool indices."""
+    files, pools, lines = {}, {}, []
+    options = {}
+    for batch in batches:
+        folder = out/batch
+        argv = json.loads((folder/'command.json').read_text())
+        if not options:
+            # The primary run uses one loader and proof budget across all batches.
+            options = dict(syscall_loader='--syscall-loader' in argv,
+                           private_prototypes='--private-prototypes' in argv)
+            for flag in ('--load-cpu-seconds', '--verifier-log-level', '--timeout-seconds'):
+                if flag in argv:
+                    options[flag[2:].replace('-', '_')] = argv[argv.index(flag)+1]
+        files.update(json.loads((folder/'files.json').read_text()))
+        if '--constant-pools' in argv:
+            for label, path in json.loads((folder/'pools.json').read_text()).items():
+                pools[f'entry-{len(lines) + int(label.removeprefix("entry-"))}'] = path
+        lines.extend((folder/'image.tsv').read_text().splitlines(keepends=True))
+    plan = run/'plan'
+    plan.mkdir(parents=True)
+    (plan/'image.tsv').write_text(''.join(lines))
+    files['image.tsv'] = str(plan/'image.tsv')
+    (plan/'files.json').write_text(json.dumps(files))
+    if pools:
+        (plan/'pools.json').write_text(json.dumps(pools))
+        options['constant_pools'] = plan/'pools.json'
+    return dict(files=plan/'files.json', **options)
+
+
 def retry_census(out):
     """Recover unanswered loads from the existing verified-census make target.
 
@@ -346,16 +376,16 @@ def retry_census(out):
     inputs = kernel.parent
     tree = inputs.parent
     run = out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
+    options = replay_inputs(out, progress['completed_batches'], run)
     rc = subprocess.call(command('tools.aot.census_export', dict(
-        verify_only=True, retry_census=out, files=inputs/'prepared/export/files.json',
-        constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
+        verify_only=True, retry_census=out, driver=inputs/'exporter/image_export',
         kernel_image=kernel, run=run/'guests', output=run,
-        cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, load_cpu_seconds=60,
+        cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, **options,
         native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
         config=tree/'kernel.config', source_config=tree/'kernel.config')))
     if rc:
         return rc
-    from tools.aot.census_export import summarize_verification
+    from tools.aot.census_export import summarize_private_prototypes, summarize_verification
     from tools.common import census_diagnostics
     # Keep both raw runs intact. The denominator still comes from the entire
     # original plan, including any entries the retry could not load.
@@ -367,7 +397,10 @@ def retry_census(out):
         folder.mkdir(exist_ok=True)
         shutil.copyfile(out/batch/'image.tsv', folder/'image.tsv')
     shutil.copyfile(run/'kernel.config', combined/'kernel.config')
-    summarize_verification(combined, rows, baseline_manifest=inputs/'export/manifest.json')
+    if options.get('private_prototypes'):
+        summarize_private_prototypes(combined, rows)
+    else:
+        summarize_verification(combined, rows, baseline_manifest=inputs/'export/manifest.json')
     # Report the original batch count, retaining transport failures in either run.
     retry_progress = json.loads((run/'progress.json').read_text())
     progress['complete'] = progress['complete'] and retry_progress['complete']
