@@ -100,6 +100,26 @@ inline unsigned widenIndexPredicates(llvm::Function &function) {
   }
   return changed;
 }
+// Preserve both outgoing PHI edges. The short-circuit destination is
+// reachable from either test, the other destination only from the second.
+inline void splitPredicateBranch(llvm::BranchInst *branch,llvm::Value *left,
+                                 llvm::Value *right,bool disjunction) {
+  using namespace llvm;
+  auto *head=branch->getParent(),*yes=branch->getSuccessor(0),*no=branch->getSuccessor(1);
+  auto *rhs=BasicBlock::Create(branch->getContext(),"scalar.predicate.rhs",head->getParent(),head->getNextNode());
+  IRBuilder<> next(rhs);next.SetCurrentDebugLocation(branch->getDebugLoc());
+  next.CreateCondBr(right,yes,no);
+  for(BasicBlock *target:{yes,no})for(PHINode &phi:target->phis()) {
+    int index=phi.getBasicBlockIndex(head);
+    if(index<0)continue;
+    if(target==(disjunction ? yes : no))phi.addIncoming(phi.getIncomingValue(index),rhs);
+    else phi.setIncomingBlock(index,rhs);
+  }
+  IRBuilder<> first(branch);first.SetCurrentDebugLocation(branch->getDebugLoc());
+  first.CreateCondBr(left,disjunction ? yes : rhs,disjunction ? rhs : no);
+  branch->eraseFromParent();
+}
+
 inline void splitPointerPredicate(llvm::Instruction &result, llvm::Value *left,
                                   llvm::Value *right, bool disjunction) {
   using namespace llvm;
@@ -138,7 +158,11 @@ inline bool splitPointerSelect(llvm::SelectInst &select) {
         isa<ConstantPointerNull>(cmp->getOperand(1));
   };
   if (!zeroTest(left) || !zeroTest(right)) return false;
-  splitPointerPredicate(select,left,right,either);
+  auto *branch=select.hasOneUse() ? dyn_cast<BranchInst>(*select.user_begin()) : nullptr;
+  if (branch && branch->getSuccessor(0)!=branch->getSuccessor(1)) {
+    splitPredicateBranch(branch,left,right,either);
+    select.eraseFromParent();
+  } else splitPointerPredicate(select,left,right,either);
   return true;
 }
 // SelectionDAG can fold (p != NULL) | (q != NULL), or the corresponding
@@ -192,20 +216,9 @@ inline unsigned lowerPointerPredicates(llvm::Module &module) {
     }
     for(BranchInst *branch:ranges) {
       auto *binary=cast<BinaryOperator>(branch->getCondition());
-      auto *head=branch->getParent(),*yes=branch->getSuccessor(0),*no=branch->getSuccessor(1);
-      bool disjunction=binary->getOpcode()==Instruction::Or;
-      auto *rhs=BasicBlock::Create(module.getContext(),"scalar.predicate.rhs",&function,head->getNextNode());
-      IRBuilder<> next(rhs);next.SetCurrentDebugLocation(branch->getDebugLoc());
-      next.CreateCondBr(binary->getOperand(1),yes,no);
-      for(BasicBlock *target:{yes,no})for(PHINode &phi:target->phis()) {
-        int index=phi.getBasicBlockIndex(head);
-        if(index<0)continue;
-        if(target==(disjunction ? yes : no))phi.addIncoming(phi.getIncomingValue(index),rhs);
-        else phi.setIncomingBlock(index,rhs);
-      }
-      IRBuilder<> first(branch);first.SetCurrentDebugLocation(branch->getDebugLoc());
-      first.CreateCondBr(binary->getOperand(0),disjunction ? yes : rhs,disjunction ? rhs : no);
-      branch->eraseFromParent();binary->eraseFromParent();++count;
+      splitPredicateBranch(branch,binary->getOperand(0),binary->getOperand(1),
+                           binary->getOpcode()==Instruction::Or);
+      binary->eraseFromParent();++count;
       errs()<<"SCALAR_PREDICATE_CFG "<<function.getName()<<'\n';
     }
     // The input may already combine the two addresses. Recover the Boolean

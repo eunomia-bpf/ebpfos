@@ -165,7 +165,9 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
     changed |= ebpfos::boundGlobalRecordFieldAccesses(function,
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
     SmallVector<Instruction *> instructions, differences;
+    SmallVector<SelectInst *> choices;
     for (auto &inst:llvm::instructions(function)) {
+      if (auto *select = dyn_cast<SelectInst>(&inst)) choices.push_back(select);
       changed |= alignStackSlot(inst, layout);
       if (inst.getOpcode() == Instruction::Sub || inst.getOpcode() == Instruction::Add)
         changed |= separateIntegerIndex(inst, layout);
@@ -213,9 +215,7 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         if (result!=constant) {operand.set(result);changed=true;}
       }
     if (Triple(function.getParent()->getTargetTriple()).isBPF())
-      for (auto *inst : instructions)
-        if (auto *select = dyn_cast<SelectInst>(inst))
-          changed |= ebpfos::splitPointerSelect(*select);
+      for (auto *select : choices) changed |= ebpfos::splitPointerSelect(*select);
     for (auto *inst : differences) changed |= separateByteIndex(inst, layout);
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
   }

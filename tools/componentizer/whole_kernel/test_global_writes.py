@@ -111,6 +111,19 @@ def test_global_writes(tmp_path):
         assert ('freeze i1 %a' in out) == split
         assert ('select i1 %a' in out) != split
         assert out.count('icmp ') == 2
+        if split:
+            branch = fragment.replace('ret i1 %v', '''br i1 %v, label %yes, label %no
+            yes:
+              %y = phi i1 [ %flag, %0 ]
+              ret i1 %y
+            no:
+              %n = phi i1 [ %flag, %0 ]
+              ret i1 %n''')
+            out = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
+                '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-'],
+                text=True, input=branch)
+            assert 'br i1 %a,' in out and 'br i1 %b,' in out
+            assert out.count('[ %flag,') == 3
     slots = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
         '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-'],
         text=True, input='''define i64 @slots(i64 %value) {
