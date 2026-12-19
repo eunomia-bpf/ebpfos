@@ -58,8 +58,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
   for(GlobalVariable &global:module.globals())
     if(global.getMetadata("ebpfos.side.storage"))pending.push_back(&global);
   auto sourceSpellings=statics.bindNames(module,[&](GlobalVariable &global) {
-    return global.getSection()!=".ksyms" && !privateStorage(global) &&
-        (uses.live.contains(&global) || uses.opaque);
+    return !privateStorage(global) && (uses.live.contains(&global) || uses.opaque);
   });
   for(GlobalVariable *candidate:pending) {
     GlobalVariable &global=*candidate;
