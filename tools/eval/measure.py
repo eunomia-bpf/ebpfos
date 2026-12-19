@@ -334,12 +334,11 @@ def recovered_loads(original, retries):
             yield row
 
 
-def emit_retained_object(original, folder, resolver, **options):
+def emit_retained_object(original, folder, resolver, *, ir, **options):
     """Rebind a retained module and take its constants only from the new emission."""
     from tools.aot.bind_koperations import relocate
     from tools.aot.constant_pools import pool
     folder.mkdir(parents=True, exist_ok=True)
-    ir = Path(original['object']).parent/'load.bc'
     bindings = resolver(ir, original['program'], folder/'target-bindings')
     bound, obj, constants = (folder/name for name in ('bound.o', 'program.o', 'constants.o'))
     relocate(original['object'], bound, bindings, ir=ir, **options)
@@ -369,22 +368,25 @@ def prepare_census(argv):
     resolver = TargetBindings(tree/'inputs/native.vmlinux', census=compiler/'census-unit',
                               ids=compiler/'koperation-ids')
     # All roots in one prepared unit share its globals and pool namespace.
-    units = {Path(entry['object']).parent: entry for entry in entries}
+    units = defaultdict(list)
+    for entry in entries:
+        units[Path(entry['object']).parent].append(entry)
     if args.dry_run:
         print(json.dumps(dict(entries=len(entries), units=len(units), export=str(out/'export'))))
         return 0
 
     def build(unit):
-        return emit_retained_object(units[unit], out/unit.name, resolver,
-                                    codegen=compiler/'bpf-codegen', pool_namespace=unit.name,
-                                    native_image=resolver.image)
+        emitted = emit_retained_object(units[unit][0], out/unit.name, resolver, ir=unit/'load.bc',
+                                       codegen=compiler/'bpf-codegen', pool_namespace=unit.name,
+                                       native_image=resolver.image)
+        for entry in units[unit]:
+            entry.pop('constant_pool', None)
+            entry.update(emitted)
+        return units[unit]
 
+    # The image plan groups roots by object. Keep pool ordinals in that order.
     with thread_map(build, units, jobs=args.jobs) as built:
-        objects = dict(zip(units, built))
-    for entry in entries:
-        emitted = objects[Path(entry['object']).parent]
-        entry.pop('constant_pool', None)
-        entry.update(emitted)
+        entries = [entry for group in built for entry in group]
     # A verify-only load also covers inlined definitions with no live patch site.
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     prepare_image(entries, out)
