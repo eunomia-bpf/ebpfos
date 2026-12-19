@@ -389,7 +389,8 @@ inline unsigned boundGlobalRecordFieldAccesses(llvm::Function &function,
 // Pointer escapes/further arithmetic and possibly wrapping GEPs do not supply
 // this access-domain argument. No memory or pointer contract is introduced.
 inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
-                                            llvm::ScalarEvolution &evolution) {
+                                            llvm::ScalarEvolution &evolution,
+                                            llvm::function_ref<bool(llvm::GlobalVariable &)> nativeArray) {
   using namespace llvm;
   if (!Triple(function.getParent()->getTargetTriple()).isBPF()) return 0;
   const auto &layout = function.getParent()->getDataLayout();
@@ -401,15 +402,24 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
   struct CountPlan { llvm::ICmpInst *comparison; unsigned side; uint64_t count; };
   SmallVector<CountPlan, 4> countPlans;
   for (GetElementPtrInst *gep : geps) {
-    auto *global = fixedGlobalAllocation(gep->getPointerOperand());
     auto *array = dyn_cast<ArrayType>(gep->getSourceElementType());
-    if (!global || global->getValueType() != array || !array ||
-        !array->getNumElements() || gep->getNumIndices() < 2) continue;
-    auto *zero = dyn_cast<ConstantInt>(gep->getOperand(1));
+    if (!array || !array->getNumElements() || gep->getNumIndices() < 2) continue;
     Value *index = gep->getOperand(2);
+    if (isa<Constant>(index)) continue;
+    auto *global = fixedGlobalAllocation(gep->getPointerOperand());
+    if (!global) {
+      // A signed BPF load already extends the index in one instruction.
+      // Replacing its extension with a mask costs an extra instruction and
+      // splits the value from other uses of the original loaded field.
+      if (auto *extend = dyn_cast<SExtInst>(index);
+          extend && isa<LoadInst>(extend->getOperand(0))) continue;
+      global = dyn_cast<GlobalVariable>(gep->getPointerOperand());
+      if (!global || global->getValueType() != array || !nativeArray(*global)) continue;
+    } else if (global->getValueType() != array) continue;
+    auto *zero = dyn_cast<ConstantInt>(gep->getOperand(1));
     auto *integer = dyn_cast<IntegerType>(index->getType());
     Type *element = array->getElementType();
-    if (!zero || !zero->isZero() || !integer || isa<Constant>(index) ||
+    if (!zero || !zero->isZero() || !integer ||
         !element->isSized() || layout.getTypeAllocSize(element).isScalable()) continue;
     uint64_t stride = layout.getTypeAllocSize(element).getFixedValue();
     // A whole scalar cell keeps the existing access graph. An exact scalar
