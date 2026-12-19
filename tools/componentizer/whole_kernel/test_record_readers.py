@@ -92,9 +92,11 @@ __attribute__((section("component/select"))) void select(
     *(unsigned *)&p->times.partial = now;
     *(volatile unsigned long *)&p->times.published = now;
 }
-__attribute__((section("component/helper"))) void helper(struct task *p, unsigned long now) {
+__attribute__((section("component/helper"), btf_decl_tag("fn:sleepable")))
+void helper(struct task *p, unsigned long now) {
     p->times.other = now;
 }
+__attribute__((section("component/claim"))) void different(void) {}
 """)
     ir, image, bound = (tmp_path / name for name in ('entry.bc', 'entry.o', 'bound.ll'))
     flags = ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', source]
@@ -110,19 +112,25 @@ __attribute__((section("component/helper"))) void helper(struct task *p, unsigne
         assert f'"component.write/current/{path}"' in emitted
     subprocess.run(['llvm-diff-18', ir, bound], check=True)
 
-    # Give only the native select entry a sleepable context. The helper's
-    # parameter and the component's own declaration cannot select a section.
+    # Only select matches a whole resident declaration. The component's own
+    # tag, a resident parameter tag and a borrowed section name are insufficient.
+    assert b'fn:sleepable\0' in image.read_bytes()
     native = tmp_path/'resident.o'
     subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-c', '-x', 'c', '-', '-o', native],
-                   input=source.read_text().replace('void select(', '__attribute__((btf_decl_tag("fn:sleepable"))) void select(')
-                       .replace('helper(struct task *p,', 'helper(struct task *p __attribute__((btf_decl_tag("fn:sleepable"))),'),
-                   text=True, check=True)
+                   text=True, check=True, input=r"""
+struct task;
+#define SLEEPABLE __attribute__((btf_decl_tag("fn:sleepable")))
+SLEEPABLE void select(struct task *p, unsigned long now) {}
+void helper(struct task *p SLEEPABLE, unsigned long now) {}
+SLEEPABLE void claim(void) {}
+""")
     for options, expected in [([], 'component/select'), (['--aot-pool-namespace=0'], 'component.s/select')]:
         obj = tmp_path/'selected.o'
         subprocess.run([toolchain.path('bpf-codegen'), '--type-btf='+str(native), *options,
                         ir, '-o', obj], check=True)
         sections = subprocess.check_output(['llvm-readelf-18', '-SW', obj], text=True)
-        assert expected in sections and 'component/helper' in sections
+        assert expected in sections
+        assert 'component/helper' in sections and 'component/claim' in sections
 
 
 def test_selected_cpu_reset_requests(tmp_path):
