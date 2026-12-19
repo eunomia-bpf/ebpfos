@@ -148,6 +148,10 @@ enum class ConstantArgumentMode { RegisterPressure, IndexTable, RecordTable, Ent
 inline bool isEntrySelector(llvm::Argument &argument) {
   using namespace llvm;
   for (User *user : argument.users()) {
+    if (auto *cmp = dyn_cast<ICmpInst>(user); cmp && cmp->isEquality() &&
+        (isa<ConstantPointerNull>(cmp->getOperand(0)) || isa<ConstantPointerNull>(cmp->getOperand(1))) &&
+        llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); }))
+      return true;
     if (auto *choice = dyn_cast<SwitchInst>(user); choice && choice->getCondition() == &argument)
       return true;
     auto *mask = dyn_cast<BinaryOperator>(user);
@@ -177,7 +181,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
     Function *original = call->getCalledFunction();
     // A retained entry can supply a literal selector to a shared dispatch
     // body. Keep the independent definition intact. Specialize only the
-    // entry's direct call, without changing any of its pointer inputs.
+    // entry's direct call, leaving all dynamic pointers untouched.
     if (entrySelector) {
       auto section = call->getFunction()->getSection();
       if ((!section.starts_with("component/") && !section.starts_with("component.s/")) ||
@@ -204,7 +208,11 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
     std::vector<std::pair<unsigned, Constant *>> constants;
     for (Argument &argument : original->args()) {
       unsigned index = argument.getArgNo();
-      if (entrySelector) {
+      if (entrySelector && argument.getType()->isPointerTy()) {
+        // A literal null can disable an optional output. Use the usual
+        // pointer binding rules before treating it as a fixed selector.
+        if (!isa<ConstantPointerNull>(call->getArgOperand(index)) || !isEntrySelector(argument)) continue;
+      } else if (entrySelector) {
         if (!isa<ConstantInt>(call->getArgOperand(index))) continue;
         if (isEntrySelector(argument)) bindsSelector = true;
         else if (original->arg_size() <= 5) continue;
@@ -239,6 +247,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
       if (!argument.getType()->getPointerAddressSpace() && fixed &&
           !argument.hasByValAttr() && !argument.hasStructRetAttr() &&
           !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr()) {
+        if (entrySelector) bindsSelector = true;
         bound.push_back(index);
         constants.emplace_back(index, value);
       }
