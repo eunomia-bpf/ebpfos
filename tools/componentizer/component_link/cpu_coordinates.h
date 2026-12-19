@@ -33,16 +33,36 @@ inline bool selectIndexedCpuObjects(llvm::CallInst &read,llvm::GlobalVariable &r
      cast<InlineAsm>(read.getCalledOperand())->getAsmString()!=
          koperation_data::koperationAssembly(id,payload,1))return false;
  struct UseSite { IntToPtrInst *address; BinaryOperator *sum;
-                  GetElementPtrInst *field; int64_t base; };
+                  GetElementPtrInst *field; int64_t base;
+                  SelectInst *choice=nullptr; int64_t other=0; };
+ auto fixedOffset=[&](Value *value,int64_t &base) {
+  auto *bits=dyn_cast<PtrToIntOperator>(value);
+  return bits && !bits->getPointerAddressSpace() &&
+      GetPointerBaseWithConstantOffset(bits->getPointerOperand(),base,layout)==&root;
+ };
  SmallVector<UseSite,4> sites;
  for (auto *user:read.users()) {
   auto *sum=dyn_cast<BinaryOperator>(user);
   if (!sum || sum->getOpcode()!=Instruction::Add || !sum->hasOneUse())continue;
   auto *address=dyn_cast<IntToPtrInst>(*sum->user_begin());
-  auto *bits=dyn_cast<PtrToIntInst>(sum->getOperand(sum->getOperand(0)==&read ? 1:0));
+  if (!address || address->getAddressSpace())continue;
+  auto *value=sum->getOperand(sum->getOperand(0)==&read ? 1:0);
+  int64_t base,other;
+  if (auto *choice=dyn_cast<SelectInst>(value)) {
+   // Both alternatives must be offsets in this same template. Keep the
+   // source condition and move only the common base outside the choice.
+   if (choice->hasOneUse() && fixedOffset(choice->getTrueValue(),base) &&
+       fixedOffset(choice->getFalseValue(),other))
+    sites.push_back({address,sum,nullptr,base,choice,other});
+   continue;
+  }
+  if (fixedOffset(value,base)) {
+   sites.push_back({address,sum,nullptr,base});
+   continue;
+  }
+  auto *bits=dyn_cast<PtrToIntInst>(value);
   auto *field=bits ? dyn_cast<GetElementPtrInst>(bits->getPointerOperand()):nullptr;
-  int64_t base;
-  if (!address || address->getAddressSpace() || !field || field->getAddressSpace() ||
+  if (!field || field->getAddressSpace() ||
       field->hasAllConstantIndices() ||
       GetPointerBaseWithConstantOffset(field->getPointerOperand(),base,layout)!=&root)continue;
   sites.push_back({address,sum,field,base});
@@ -52,14 +72,20 @@ inline bool selectIndexedCpuObjects(llvm::CallInst &read,llvm::GlobalVariable &r
  auto *helper=ConstantExpr::getIntToPtr(capture.getInt64(154),capture.getPtrTy());
  auto *type=FunctionType::get(capture.getPtrTy(),{capture.getPtrTy()},false);
  auto *cpu=capture.CreateCall(type,helper,{&root},"selected.cpu");
- for (auto [address,sum,field,base]:sites) {
+ for (auto [address,sum,field,base,choice,other]:sites) {
   IRBuilder<> at(address);
-  auto *start=at.CreateGEP(at.getInt8Ty(),cpu,at.getInt64(base));
-  SmallVector<Value *,4> indices(field->idx_begin(),field->idx_end());
-  auto *selected=at.CreateGEP(field->getSourceElementType(),start,indices,"selected.field");
+  Value *displacement=at.getInt64(base);
+  if (choice)
+   displacement=at.CreateSelect(choice->getCondition(),displacement,at.getInt64(other));
+  auto *selected=at.CreateGEP(at.getInt8Ty(),cpu,displacement);
+  if (field) {
+   SmallVector<Value *,4> indices(field->idx_begin(),field->idx_end());
+   selected=at.CreateGEP(field->getSourceElementType(),selected,indices,"selected.field");
+  }
   address->replaceAllUsesWith(selected);
   address->eraseFromParent();
   sum->eraseFromParent();
+  if (choice)choice->eraseFromParent();
  }
  if (!read.use_empty()) {
   auto *slot=capture.CreateGEP(capture.getInt8Ty(),cpu,capture.getInt64(offset));
