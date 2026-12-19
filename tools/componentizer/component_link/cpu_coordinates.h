@@ -17,6 +17,58 @@ inline uint64_t bindCpuPayload(uint64_t data,unsigned offsetBits,
  return (data&~mask)|(displacement&mask);
 }
 
+// A shared this_cpu_off read can feed both an indexed template address
+// and a dynamically loaded per-CPU pointer. Capture the instance once at
+// the original read, even if the index becomes available after a call.
+inline bool selectIndexedCpuObjects(llvm::CallInst &read,llvm::GlobalVariable &root,
+                                    unsigned id,unsigned offset) {
+ using namespace llvm;
+ auto &layout=read.getModule()->getDataLayout();
+ uint64_t payload=(uint64_t(id)<<24)|offset;
+ if (!id || offset>0xffffff || read.arg_size()!=1 || read.getArgOperand(0)!=&root ||
+     !read.getType()->isIntegerTy(64) || root.getAddressSpace() ||
+     layout.getIndexSizeInBits(0)!=64 || layout.getPointerSizeInBits(0)!=64 ||
+     layout.isNonIntegralPointerType(root.getType()) ||
+     koperationFunction(read)!=id || koperationPayload(read)!=payload ||
+     cast<InlineAsm>(read.getCalledOperand())->getAsmString()!=
+         koperation_data::koperationAssembly(id,payload,1))return false;
+ struct UseSite { IntToPtrInst *address; BinaryOperator *sum;
+                  GetElementPtrInst *field; int64_t base; };
+ SmallVector<UseSite,4> sites;
+ for (auto *user:read.users()) {
+  auto *sum=dyn_cast<BinaryOperator>(user);
+  if (!sum || sum->getOpcode()!=Instruction::Add || !sum->hasOneUse())continue;
+  auto *address=dyn_cast<IntToPtrInst>(*sum->user_begin());
+  auto *bits=dyn_cast<PtrToIntInst>(sum->getOperand(sum->getOperand(0)==&read ? 1:0));
+  auto *field=bits ? dyn_cast<GetElementPtrInst>(bits->getPointerOperand()):nullptr;
+  int64_t base;
+  if (!address || address->getAddressSpace() || !field || field->getAddressSpace() ||
+      field->hasAllConstantIndices() ||
+      GetPointerBaseWithConstantOffset(field->getPointerOperand(),base,layout)!=&root)continue;
+  sites.push_back({address,sum,field,base});
+ }
+ if (sites.empty())return false;
+ IRBuilder<> capture(&read);
+ auto *helper=ConstantExpr::getIntToPtr(capture.getInt64(154),capture.getPtrTy());
+ auto *type=FunctionType::get(capture.getPtrTy(),{capture.getPtrTy()},false);
+ auto *cpu=capture.CreateCall(type,helper,{&root},"selected.cpu");
+ for (auto [address,sum,field,base]:sites) {
+  IRBuilder<> at(address);
+  auto *start=at.CreateGEP(at.getInt8Ty(),cpu,at.getInt64(base));
+  SmallVector<Value *,4> indices(field->idx_begin(),field->idx_end());
+  auto *selected=at.CreateGEP(field->getSourceElementType(),start,indices,"selected.field");
+  address->replaceAllUsesWith(selected);
+  address->eraseFromParent();
+  sum->eraseFromParent();
+ }
+ if (!read.use_empty()) {
+  auto *slot=capture.CreateGEP(capture.getInt8Ty(),cpu,capture.getInt64(offset));
+  read.replaceAllUsesWith(capture.CreateAlignedLoad(read.getType(),slot,Align(1),true));
+ }
+ read.eraseFromParent();
+ return true;
+}
+
 // Bind the retained source coordinate once, before source-unit code generation
 // or census packages roots/providers. A coordinate is only a linker fact: all
 // existing storage, verifier and machine-effect rules retain their own jobs.
@@ -112,6 +164,22 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
   call->setMetadata("ebpfos.koperation.percpu-source",MDNode::get(context,{
       metadata(32,base),metadata(64,addend),MDString::get(context,symbol)}));
   changed=true;
+ }
+ auto *root=module.getGlobalVariable("__percpu_area",true);
+ if (root && area && root->getMetadata("ebpfos.percpu.area.root")) {
+  auto vars=image.find(BTF_KIND_VAR,"this_cpu_off");
+  auto id=koperation_data::descriptorId(module,"percpu_area_read64");
+  // Retained calls still use source IDs until target rebinding.
+  if (id && vars.size()==1 && module.getNamedMetadata("ebpfos.koperation.bindings") &&
+      image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_percpu_area_read64").size()==1)
+   if (auto off=cpuAreaOffset(image,*area,"this_cpu_off",image.type(vars[0])->type))
+    {
+     SmallVector<CallInst *,8> reads;
+     for (auto *user:root->users())
+      if (auto *call=dyn_cast<CallInst>(user);call && call->arg_size()==1)
+       reads.push_back(call);
+     for (auto *read:reads)changed|=selectIndexedCpuObjects(*read,*root,id,*off);
+    }
  }
  if (!changed)return false;
  // Replacing link constants can leave an instruction whose two operands have
