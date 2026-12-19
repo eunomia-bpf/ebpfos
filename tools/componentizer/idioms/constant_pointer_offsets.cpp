@@ -109,13 +109,13 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
 
   PreservedAnalyses run(Function &function,FunctionAnalysisManager &analyses) {
     const auto &layout=function.getParent()->getDataLayout();
+    auto resident = [&](GlobalVariable &global) { return nativeArray(global); };
     unsigned arrays = ebpfos::boundFixedGlobalArrayIndices(function,
-        analyses.getResult<ScalarEvolutionAnalysis>(function),
-        [&](GlobalVariable &global) { return nativeArray(global); });
+        analyses.getResult<ScalarEvolutionAnalysis>(function), resident);
     // The first rule can change loop expressions queried by ScalarEvolution.
     if (arrays) analyses.getResult<ScalarEvolutionAnalysis>(function).forgetAllLoops();
     bool changed = ebpfos::boundFixedIntegerArrayRows(function,
-        analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0 || arrays != 0;
+        analyses.getResult<ScalarEvolutionAnalysis>(function), resident) != 0 || arrays != 0;
     changed |= ebpfos::boundGlobalRecordFieldAccesses(function,
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
     SmallVector<Instruction *> instructions, differences;
