@@ -33,8 +33,15 @@ def main(argv=None):
         selected = parser.parse_args(args[:2])
         with journal_events(selected.function_events):
             return main(args[2:])
-    name, args = _select(args, {**CENSUS, 'baseline': None, 'measure': None, 'function-table': None},
+    name, args = _select(args, {**CENSUS, 'baseline': None, 'measure': None,
+                               'verified-census': None, 'prepare-census': None, 'function-table': None},
                          'python3 -m tools.eval', __doc__)
+    if name == 'prepare-census':
+        from tools.eval.measure import prepare_census
+        return prepare_census(args)
+    if name == 'verified-census':
+        from tools.eval.measure import verified_census
+        return verified_census(args)
     if name == 'function-table':
         from tools.eval.function_table import main as function_table
         return function_table(args)
