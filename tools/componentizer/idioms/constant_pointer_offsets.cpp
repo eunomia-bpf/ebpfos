@@ -104,6 +104,26 @@ bool separateByteIndex(Instruction *inst, const DataLayout &layout) {
   if (rhs) { right->eraseFromParent(); rhs->eraseFromParent(); }
   return true;
 }
+// The stack verifier needs natural alignment even for a packed source type.
+// Move the private slot, leaving field offsets and access semantics intact.
+bool alignStackSlot(Instruction &inst, const DataLayout &layout) {
+  auto *load = dyn_cast<LoadInst>(&inst);
+  auto *store = dyn_cast<StoreInst>(&inst);
+  if (!load && !store) return false;
+  Type *type = load ? load->getType() : store->getValueOperand()->getType();
+  if (!type->isIntegerTy() && !type->isPointerTy()) return false;
+  uint64_t width = layout.getTypeStoreSize(type).getFixedValue();
+  if (width != 2 && width != 4 && width != 8) return false;
+  Value *ptr = load ? load->getPointerOperand() : store->getPointerOperand();
+  int64_t offset;
+  auto *slot = dyn_cast<AllocaInst>(GetPointerBaseWithConstantOffset(ptr, offset, layout));
+  if (!slot || !slot->isStaticAlloca() || slot->isSwiftError() || slot->isUsedWithInAlloca() ||
+      slot->getAlign() >= Align(width) || offset % int64_t(width) != 0)
+    return false;
+  slot->setAlignment(Align(width));
+  return true;
+}
+
 struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
   std::unique_ptr<ebpfos::ImageTypes> types;
   // Binding drops the initializer. Match the allocated table and each
@@ -145,6 +165,7 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
     SmallVector<Instruction *> instructions, differences;
     for (auto &inst:llvm::instructions(function)) {
+      changed |= alignStackSlot(inst, layout);
       if (inst.getOpcode() == Instruction::Sub || inst.getOpcode() == Instruction::Add)
         changed |= separateIntegerIndex(inst, layout);
       instructions.push_back(&inst);

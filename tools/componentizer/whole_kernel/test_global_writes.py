@@ -96,6 +96,20 @@ def test_global_writes(tmp_path):
         'writer,write:kernel_global:bytes:7:1'}
 
     plugin = toolchain.path('offsets.so')
+    slots = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
+        '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-'],
+        text=True, input='''define i64 @slots(i64 %value) {
+          %base = alloca [20 x i8], align 4
+          %packed = alloca [20 x i8], align 4
+          %field = getelementptr i8, ptr %base, i64 8
+          %odd = getelementptr i8, ptr %packed, i64 4
+          store volatile i64 %value, ptr %field, align 4
+          %v = load volatile i64, ptr %odd, align 4
+          ret i64 %v
+        }''')
+    assert '%base = alloca [20 x i8], align 8' in slots
+    assert '%packed = alloca [20 x i8], align 4' in slots
+    assert 'store volatile i64 %value, ptr %field, align 4' in slots
     image = tmp_path/'image.o'
     for storage, expected in [('unsigned char bytes[16]', 1), ('unsigned char bytes[32]', 0),
                               ('unsigned short bytes[16]', 0), ('unsigned char other[16]', 0),
