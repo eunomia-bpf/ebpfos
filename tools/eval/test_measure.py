@@ -262,16 +262,6 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
         # renamed copy and report it unknown.
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory)
-            from tools.eval.cli import main
-            with patch.object(subprocess, 'call', return_value=7) as launch:
-                self.assertEqual(main(['verified-census', '--tree', directory,
-                                       '--out', str(p/'results'), '--jobs', '3']), 7)
-            argv, = launch.call_args.args
-            self.assertEqual(argv[:4], [sys.executable, '-m', 'tools.aot.census_export', '--verify-only'])
-            for option, value in {'--jobs': '3', '--load-jobs': '1', '--load-cpu-seconds': '60',
-                                  '--batch-size': '16', '--files': str(p/'inputs/prepared/export/files.json'),
-                                  '--output': str(p/'results')}.items():
-                self.assertEqual(argv[argv.index(option)+1], value)
             batch=p/'batch-000';batch.mkdir()
             (batch/'image.tsv').write_text(
                 'object-0.o\taudit_cb.23343\taudit_cb.23343\tauto\tframes-0.tsv\n'
@@ -284,27 +274,34 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                                                             ('gone', 'rejected'), ('wide', 'budget_exceeded')])]
             (p/'diagnostics.json').write_text(json.dumps(original))
             (p/'progress.json').write_text(json.dumps(dict(complete=True, planned_batches=1,
-                                                          completed_batches=['batch-000'], rows=3)))
-            retry = p/'retry'
-            retry.mkdir()
-            (retry/'progress.json').write_text(json.dumps(dict(complete=False)))
+                                                          completed_batches=['batch-000'], rows=3,
+                                                          kernel_image=dict(path=str(p/'inputs/native.bzImage')))))
             (p/'inputs/export').mkdir(parents=True)
             (p/'inputs/export/manifest.json').write_text('[]')
-            (retry/'kernel.config').write_text('')
-            (retry/'diagnostics.json').write_text(json.dumps([
-                dict(r, status='verified', first_error_class='verified', batch='batch-123') for r in original]))
-            with patch.object(subprocess, 'call', return_value=0) as launch:
-                self.assertEqual(main(['verified-census', '--tree', directory, '--out', directory, '--retry']), 0)
+            def replay(argv):
+                retry = Path(argv[argv.index('--output')+1])
+                retry.mkdir()
+                (retry/'progress.json').write_text(json.dumps(dict(complete=False)))
+                (retry/'kernel.config').write_text('')
+                (retry/'diagnostics.json').write_text(json.dumps([
+                    dict(r, status='verified', first_error_class='verified', batch='batch-123') for r in original]))
+                return 0
+            with patch.object(subprocess, 'call', side_effect=replay) as launch:
+                for _ in range(2):
+                    self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
             argv, = launch.call_args.args
+            combined, _ = p.glob('retry-*/combined')
+            self.assertEqual(argv[argv.index('--load-jobs')+1], '1')
+            self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '60')
             self.assertEqual(argv[argv.index('--retry-census')+1], directory)
             self.assertEqual(argv[argv.index('--batch-size')+1], '1')
             self.assertEqual(argv[argv.index('--memory-mib')+1], '12288')
-            self.assertEqual(measure.census_definitions(p/'combined'), measure.census_definitions(p))
-            self.assertEqual([(r['batch'], r['status']) for r in measure.table(p/'combined/entries.csv')],
+            self.assertEqual(measure.census_definitions(combined), measure.census_definitions(p))
+            self.assertEqual([(r['batch'], r['status']) for r in measure.table(combined/'entries.csv')],
                              [('batch-000', s) for s in ('verified', 'rejected', 'budget_exceeded')])
             self.assertEqual(json.loads((p/'diagnostics.json').read_text()), original)
             from tools.eval.whole_image.tiers import project_census_remainder
-            summary = project_census_remainder('sample', p/'combined', p/'report')
+            summary = project_census_remainder('sample', combined, p/'report')
             self.assertEqual(summary['batches'], dict(complete=False, planned=1, collected=1))
             self.assertEqual(summary['remaining_entries'], 1)
             with (p/'entries.csv').open('w') as stream:

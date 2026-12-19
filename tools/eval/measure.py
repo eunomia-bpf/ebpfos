@@ -334,47 +334,34 @@ def recovered_loads(original, retries):
             yield row
 
 
-def verified_census(argv):
-    """Verify a prepared image in parallel guests with one active proof per guest."""
-    parser = argparse.ArgumentParser(prog='python3 -m tools.eval verified-census',
-                                     description=verified_census.__doc__)
-    parser.add_argument('--tree', type=Path, required=True)
-    parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--jobs', type=int, default=0, help='guest limit, zero sizes from available memory')
-    parser.add_argument('--retry', action='store_true',
-                        help='retry unanswered loads in --out on the same image, report in --out/combined')
-    parser.add_argument('--dry-run', action='store_true')
-    args = parser.parse_args(argv)
-    tree, out = args.tree.resolve(), args.out.resolve()
-    run = out/'retry' if args.retry else out
-    inputs = tree/'inputs'
-    # Concurrent proofs compete for unreclaimable slab. Keep the supervisor
-    # on a second vCPU and reclaim all guest state at each batch boundary.
-    # The normal 60 CPU seconds per load still apply, including on retries.
-    invocation = command('tools.aot.census_export', dict(
-        verify_only=True, files=inputs/'prepared/export/files.json',
+def retry_census(out):
+    """Recover unanswered loads from the existing verified-census make target.
+
+    For memory-heavy proofs use CENSUS_LOAD_JOBS=1 CENSUS_BATCH_SIZE=16 on
+    that target. Keep the same CPU budget and reclaim the entire guest after
+    each isolated retry. Parallelism is bounded by available guest memory.
+    """
+    progress = json.loads((out/'progress.json').read_text())
+    kernel = Path(progress['kernel_image']['path'])
+    inputs = kernel.parent
+    tree = inputs.parent
+    run = out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
+    rc = subprocess.call(command('tools.aot.census_export', dict(
+        verify_only=True, retry_census=out, files=inputs/'prepared/export/files.json',
         constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
-        kernel_image=inputs/'native.bzImage', run=run/'guests', output=run,
-        jobs=args.jobs, cpus=2, batch_size=1 if args.retry else 16,
-        memory_mib=12288 if args.retry else 6144,
-        retry_census=out if args.retry else None, load_jobs=1,
-        load_cpu_seconds=60, native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
-        config=tree/'kernel.config', source_config=tree/'kernel.config',
-        baseline_manifest=None if args.retry else inputs/'export/manifest.json', timeout_seconds=3600))
-    if args.dry_run:
-        print(json.dumps(invocation))
-        return 0
-    rc = subprocess.call(invocation)
-    if rc or not args.retry:
+        kernel_image=kernel, run=run/'guests', output=run,
+        cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, load_cpu_seconds=60,
+        native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
+        config=tree/'kernel.config', source_config=tree/'kernel.config')))
+    if rc:
         return rc
     from tools.aot.census_export import summarize_verification
     from tools.common import census_diagnostics
     # Keep both raw runs intact. The denominator still comes from the entire
     # original plan, including any entries the retry could not load.
     rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run)))
-    combined = out/'combined'
-    combined.mkdir(exist_ok=True)
-    progress = json.loads((out/'progress.json').read_text())
+    combined = run/'combined'
+    combined.mkdir()
     for batch in progress['completed_batches']:
         folder = combined/batch
         folder.mkdir(exist_ok=True)
@@ -385,6 +372,7 @@ def verified_census(argv):
     retry_progress = json.loads((run/'progress.json').read_text())
     progress['complete'] = progress['complete'] and retry_progress['complete']
     (combined/'progress.json').write_text(json.dumps(progress, indent=2)+'\n')
+    print('census', combined)
     return 0
 
 
@@ -1451,6 +1439,9 @@ def measurement_main(argv=None):
     parser.add_argument('--republish', type=Path, action='extend', nargs='+', default=[],
                         help='publish a retained report under its tree configuration; rerun no stages')
     parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
+    parser.add_argument('--retry-census', type=Path,
+                        help='retry unanswered loads of a retained make verified-census on its original '
+                             'prepared image in fresh guests and write retry-*/combined')
     parser.add_argument('--verification-census', type=Path,
                         help='publish retained normal-load results as the build-time verification stage')
     parser.add_argument('--verdicts', type=Path,
@@ -1465,6 +1456,8 @@ def measurement_main(argv=None):
     parser.add_argument('--ladder', type=Path,
                         help='measure every available rung recipe, retaining each daily schedule')
     args = parser.parse_args(argv)
+    if args.retry_census:
+        return retry_census(args.retry_census.resolve())
     if args.republish:
         for report in args.republish:
             republish_measurement(report, args.out, rung=args.rung)
