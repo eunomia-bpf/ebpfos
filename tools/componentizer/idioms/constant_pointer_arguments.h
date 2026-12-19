@@ -185,6 +185,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
   for (Function &function : module) for (Instruction &instruction : instructions(function))
     if (auto *call = dyn_cast<CallInst>(&instruction)) pending.push_back(call);
   std::map<std::pair<Function *, std::vector<std::pair<unsigned, Constant *>>>, Function *> copies;
+  DenseMap<Function *, bool> uniformCalls;
   unsigned changed = 0;
   while (!pending.empty()) {
     CallInst *call = pending.pop_back_val();
@@ -195,7 +196,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
     if (entrySelector) {
       auto section = call->getFunction()->getSection();
       if ((!section.starts_with("component/") && !section.starts_with("component.s/")) ||
-          !original || original->getSection() != ".text" || !original->hasOneUse() ||
+          !original || original->getSection() != ".text" ||
           !original->hasExactDefinition() || original->getCallingConv() != CallingConv::Fast ||
           call->getCallingConv() != CallingConv::Fast) continue;
     }
@@ -264,6 +265,24 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
     }
     // Wide calls also bind their other integer literals to fit the register ABI.
     if (entrySelector && (!bindsSelector || original->arg_size() - bound.size() > 5)) continue;
+    if (entrySelector && !original->hasOneUse()) {
+      // Repeated direct calls from one entry can share a single copy. Check
+      // the entire use list before replacing any call, including uses as data.
+      auto [it, first] = uniformCalls.try_emplace(original, false);
+      if (first) it->second = llvm::all_of(original->uses(), [&](Use &use) {
+        auto *site = dyn_cast<CallInst>(use.getUser());
+        if (!site || !site->isCallee(&use) || site->getFunction() != call->getFunction() ||
+            site->getFunctionType() != call->getFunctionType() || site->isMustTailCall() ||
+            site->hasOperandBundles() || site->getCallingConv() != CallingConv::Fast) return false;
+        for (unsigned i = 0; i < site->arg_size(); ++i) {
+          Value *a = call->getArgOperand(i), *b = site->getArgOperand(i);
+          if (a != b && (isa<ConstantInt, ConstantPointerNull>(a) ||
+                         isa<ConstantInt, ConstantPointerNull>(b))) return false;
+        }
+        return true;
+      });
+      if (!it->second) continue;
+    }
     unsigned boundPointers = llvm::count_if(bound, [&](unsigned index) {
       return original->getArg(index)->getType()->isPointerTy();
     });

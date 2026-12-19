@@ -434,6 +434,14 @@ unsigned entry(struct record *p, unsigned i, unsigned flags) {
     selector.write_text(select_source.replace('INDEX', 'i > 4 ? flags : 3'))
     assert selector_code('4') is None
 
+    repeated = flag_source.replace('FLAG_TYPE', 'unsigned').replace('CONDITION', 'flags & 2').replace(
+        'return choose(p, i, SELECTOR);', 'return choose(p, i, SELECTOR) + choose(p, i + 1, 4);')
+    selector.write_text(repeated)
+    assert selector_code('flags') is None
+    assert selector_code('6') is None
+    code = selector_code('4')
+    assert 'if ' not in code and code.count('*(u32 *)') == 1
+
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.
     cast_source=tmp_path/'cast.c'
