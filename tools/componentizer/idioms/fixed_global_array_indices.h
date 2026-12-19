@@ -449,12 +449,18 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
     // Bounding that address changes no loaded/stored pointer capability.
     bool fieldAccess = gep->getNumIndices() > operand;
     Type *field = gep->getResultElementType();
-    // LLVM can fold trailing zero indices at any record depth. The first
-    // member is at offset zero, so the displacement below is unchanged.
+    // LLVM can fold trailing zero indices through nested records and
+    // arrays. Their first element has the same displacement.
     // Leave single-cell rows to the existing whole-cell access graph.
-    while (auto *record = dyn_cast<StructType>(field)) {
-      if (!record->getNumElements() || (!fieldAccess && record->getNumElements() == 1)) break;
-      field = record->getElementType(0);
+    while (field->isAggregateType()) {
+      if (auto *record = dyn_cast<StructType>(field)) {
+        if (!record->getNumElements() || (!fieldAccess && record->getNumElements() == 1)) break;
+        field = record->getElementType(0);
+      } else {
+        auto *nested = cast<ArrayType>(field);
+        if (!nested->getNumElements()) break;
+        field = nested->getElementType();
+      }
       fieldAccess = true;
     }
     APInt displacement(layout.getIndexSizeInBits(0), 0);

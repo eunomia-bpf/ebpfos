@@ -37,6 +37,11 @@ extern struct group groups[8] __attribute__((section(".ksyms")));
 unsigned nested(int offset) { return groups[offset].entry.key; }
 unsigned short narrow(int offset) { return *(unsigned short *)&groups[offset].entry; }
 struct row *member(int offset) { return &groups[offset].entry; }
+struct bucket { unsigned id, slots[4]; };
+extern struct bucket buckets[8] __attribute__((section(".ksyms")));
+unsigned head(int offset) { return buckets[offset].slots[0]; }
+unsigned short half(int offset) { return *(unsigned short *)buckets[offset].slots; }
+unsigned *slots(int offset) { return buckets[offset].slots; }
 void forwarded(int *pointer) { *pointer=1; }
 void caller(void) { forwarded(&scalar); }
 '''
@@ -60,6 +65,8 @@ def test_global_writes(tmp_path):
                               ('struct row {unsigned key, value;} rows[8]', 5),
                               ('unsigned long words[4]', 1), ('unsigned long words[8]', 0),
                               ('struct group {unsigned id; struct row {unsigned key, value;} entry;} groups[8]', 1),
+                              ('struct bucket {unsigned id, slots[4];} buckets[8]', 1),
+                              ('struct bucket {unsigned id, slots[3];} buckets[8]', 0),
                               ('struct row {unsigned long key;} rows[8]', 0)]:
         subprocess.run(['clang-18', '-target', 'bpf', '-g', '-c', '-x', 'c', '-', '-o', image],
                        input=storage+';', text=True, check=True)
@@ -67,5 +74,6 @@ def test_global_writes(tmp_path):
             '-passes=function(ebpfos-constant-pointer-offsets),verify', bc, '-S', '-o', '-'],
             env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, text=True)
         assert ir.count('urem i64') == expected
-        for name in ('address', 'loaded', 'partial', 'escaped', 'narrow', 'member', 'selected_address'):
+        for name in ('address', 'loaded', 'partial', 'escaped', 'narrow', 'member',
+                     'selected_address', 'half', 'slots'):
             assert 'urem' not in ir.split('@'+name+'(', 1)[1].split('}', 1)[0]
