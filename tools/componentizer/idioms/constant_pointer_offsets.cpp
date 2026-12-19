@@ -45,6 +45,40 @@ std::optional<BaseOffset> recover(Value *value,const DataLayout &layout,
   result->offset+=op->getOpcode()==Instruction::Sub?-constant->getValue():constant->getValue();
   return result;
 }
+// A narrow distance (p + i) - (q + j) can select a 32-bit add on a pointer.
+// Subtract the bases first so only the scalar distance is indexed. Integral
+// byte GEP and subtraction wrap at the same width here. No common object,
+// ordering or no-wrap property is needed for this identity.
+bool separateByteIndex(Instruction *inst, const DataLayout &layout) {
+  if (!inst->getType()->isIntegerTy(64) ||
+      !inst->hasOneUse() || !isa<TruncInst>(*inst->user_begin())) return false;
+  auto *left = dyn_cast<PtrToIntInst>(inst->getOperand(0));
+  auto *right = dyn_cast<PtrToIntInst>(inst->getOperand(1));
+  if (!left || !right || left->getPointerAddressSpace() || right->getPointerAddressSpace() ||
+      layout.isNonIntegralAddressSpace(0) ||
+      layout.getPointerSizeInBits(0) != 64 || layout.getIndexSizeInBits(0) != 64)
+    return false;
+  auto byteGEP = [](PtrToIntInst *bits) -> GetElementPtrInst * {
+    auto *gep = dyn_cast<GetElementPtrInst>(bits->getPointerOperand());
+    if (!bits->hasOneUse() || !gep || !gep->hasOneUse() || gep->getNumIndices() != 1 ||
+        !gep->getSourceElementType()->isIntegerTy(8) || isa<Constant>(gep->getOperand(1)) ||
+        !gep->getOperand(1)->getType()->isIntegerTy(64)) return nullptr;
+    return gep;
+  };
+  auto *lhs = byteGEP(left), *rhs = byteGEP(right);
+  if (!lhs && !rhs) return false;
+  IRBuilder<> builder(inst);
+  Value *a = lhs ? builder.CreatePtrToInt(lhs->getPointerOperand(), inst->getType()) : left;
+  Value *b = rhs ? builder.CreatePtrToInt(rhs->getPointerOperand(), inst->getType()) : right;
+  Value *distance = builder.CreateSub(a, b, "base.distance");
+  if (lhs) distance = builder.CreateAdd(distance, lhs->getOperand(1), "indexed.distance");
+  if (rhs) distance = builder.CreateSub(distance, rhs->getOperand(1), "remaining.distance");
+  inst->replaceAllUsesWith(distance);
+  inst->eraseFromParent();
+  if (lhs) { left->eraseFromParent(); lhs->eraseFromParent(); }
+  if (rhs) { right->eraseFromParent(); rhs->eraseFromParent(); }
+  return true;
+}
 struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
   std::unique_ptr<ebpfos::ImageTypes> types;
   // Binding drops the initializer. Match the allocated table and each
@@ -84,8 +118,11 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0 || arrays != 0;
     changed |= ebpfos::boundGlobalRecordFieldAccesses(function,
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
-    SmallVector<Instruction *> instructions;
-    for (auto &inst:llvm::instructions(function)) instructions.push_back(&inst);
+    SmallVector<Instruction *> instructions, differences;
+    for (auto &inst:llvm::instructions(function)) {
+      instructions.push_back(&inst);
+      if (inst.getOpcode() == Instruction::Sub) differences.push_back(&inst);
+    }
     auto canRecover=[&](Operator *op)->std::optional<BaseOffset> {
       if (!op || op->getOpcode()!=Instruction::IntToPtr) return std::nullopt;
       auto *type=cast<PointerType>(op->getType());
@@ -126,6 +163,7 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         auto *result=canonical(constant);
         if (result!=constant) {operand.set(result);changed=true;}
       }
+    for (auto *inst : differences) changed |= separateByteIndex(inst, layout);
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };
