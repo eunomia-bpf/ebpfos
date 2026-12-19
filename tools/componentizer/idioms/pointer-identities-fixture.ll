@@ -1,6 +1,40 @@
 ; SPDX-License-Identifier: GPL-2.0-only
 target datalayout = "e-m:e-p:64:64-p1:64:64-p2:64:64:64:32-i64:64-n8:16:32:64-S128-ni:1"
 target triple = "x86_64-unknown-linux-gnu"
+; Only the taken edge may read the field, including the critical entry edge.
+define i32 @joined_read(ptr %a, ptr %b, i1 %pick, i1 %skip) {
+entry:
+  br i1 %pick, label %join, label %other
+other:
+  br i1 %skip, label %exit, label %join
+join:
+  %base = phi ptr [ %a, %entry ], [ %b, %other ]
+  %field = getelementptr i8, ptr %base, i64 8
+  %value = load i32, ptr %field
+  ret i32 %value
+exit:
+  ret i32 0
+}
+define void @joined_write(ptr %a, ptr %b, i1 %pick) {
+entry:
+  br i1 %pick, label %join, label %other
+other:
+  br label %join
+join:
+  %base = phi ptr [ %a, %entry ], [ %b, %other ]
+  store i32 7, ptr %base
+  ret void
+}
+define i32 @ordered_read(ptr %a, ptr %b, i1 %pick) {
+entry:
+  br i1 %pick, label %join, label %other
+other:
+  br label %join
+join:
+  %base = phi ptr [ %a, %entry ], [ %b, %other ]
+  %value = load volatile i32, ptr %base
+  ret i32 %value
+}
 define ptr @reverse_cursor(ptr %base, i64 %steps, i8 %byte) {
 entry:
   %empty = icmp eq i64 %steps, 0
