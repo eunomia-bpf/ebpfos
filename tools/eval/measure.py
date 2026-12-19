@@ -370,28 +370,34 @@ def prepare_census(argv):
     compiler = codegen.parent
     resolver = TargetBindings(tree/'inputs/native.vmlinux', census=compiler/'census-unit',
                               ids=compiler/'koperation-ids')
-    # All roots in one prepared unit share its globals and pool namespace.
+    # Roots sharing a load module share globals. A subset can also name
+    # distinct modules retained beside one another in the same directory.
     units = defaultdict(list)
     for entry in entries:
-        units[Path(entry['object']).parent].append(entry)
+        ir = entry.get('load_ir') or entry.get('ir') or Path(entry['object']).parent/'load.bc'
+        units[Path(ir)].append(entry)
     if args.dry_run:
         print(json.dumps(dict(entries=len(entries), units=len(units), codegen=str(codegen),
                               export=str(out/'export'))))
         return 0
 
-    def build(unit):
-        root = units[unit][0]
-        ir = Path(root.get('load_ir') or root.get('ir') or unit/'load.bc')
-        emitted = emit_retained_object(root, out/unit.name, resolver, ir=ir,
-                                       codegen=codegen, pool_namespace=unit.name,
+    names = [Path(group[0]['object']).parent.name for group in units.values()]
+    if len(set(names)) != len(names) or not all(names):
+        names = list(map(str, range(len(units))))
+
+    def build(item):
+        ir, name = item
+        group = units[ir]
+        emitted = emit_retained_object(group[0], out/name, resolver, ir=ir,
+                                       codegen=codegen, pool_namespace=name,
                                        native_image=resolver.image)
-        for entry in units[unit]:
+        for entry in group:
             entry.pop('constant_pool', None)
             entry.update(emitted)
-        return units[unit]
+        return group
 
     # The image plan groups roots by object. Keep pool ordinals in that order.
-    with thread_map(build, units, jobs=args.jobs) as built:
+    with thread_map(build, list(zip(units, names)), jobs=args.jobs) as built:
         entries = [entry for group in built for entry in group]
     # A verify-only load also covers inlined definitions with no live patch site.
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')

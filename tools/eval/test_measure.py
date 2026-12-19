@@ -318,6 +318,14 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 self.assertEqual(json.loads((export/'pools.json').read_text()), {'entry-2': 'new'})
                 self.assertEqual([line.split('\t')[:2] for line in (export/'image.tsv').read_text().splitlines()],
                                  [['object-0_7.o', 'left'], ['object-0_7.o', 'right'], ['object-0_8.o', 'other']])
+                entries[1]['object'] = str(p/'prepared/0_7/other.o')
+                (p/'subset.json').write_text(json.dumps(entries))
+                with patch.object(measure, 'emit_retained_object', side_effect=emit) as build:
+                    self.assertEqual(measure.prepare_census(['--tree', directory, '--out', str(p/'flat'),
+                        '--entries', str(p/'subset.json'), '--codegen', str(p/'current/bpf-codegen')]), 0)
+                self.assertEqual(build.call_count, 2)
+                self.assertEqual({call.kwargs['pool_namespace'] for call in build.call_args_list}, {'0', '1'})
+                self.assertEqual(json.loads((p/'flat/inputs/export/pools.json').read_text()), {'entry-2': 'new'})
                 self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
             argv, = launch.call_args.args
             self.assertIn(str(export/'files.json'), argv)
