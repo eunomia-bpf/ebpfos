@@ -316,6 +316,26 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual([(r['batch'], r['status']) for r in measure.table(combined/'entries.csv')],
                              [('batch-000', s) for s in ('verified', 'rejected', 'budget_exceeded')])
             self.assertEqual(json.loads((p/'diagnostics.json').read_text()), original)
+            # The whole-image retry uses a stable output path. It must also
+            # leave the original commands and pool ordinals usable for replay.
+            prepared = p/'inputs/prepared/export'
+            prepared.mkdir(parents=True)
+            (prepared/'files.json').write_bytes((batch/'files.json').read_bytes())
+            (p/'retry').mkdir()
+            (batch/'command.json').write_text(json.dumps([
+                '--verify-only', '--constant-pools', 'pools.json', '--load-cpu-seconds', '60']))
+            (batch/'pools.json').write_text(json.dumps({'entry-2': 'table.o'}))
+            with patch.object(subprocess, 'call', side_effect=replay):
+                self.assertEqual(measure.verified_census([
+                    '--tree', directory, '--out', directory, '--retry', '--jobs', '2']), 0)
+            checkpoint = p/'combined'
+            for name in ('receipt.json', 'diagnostics.json', 'progress.json'):
+                self.assertEqual(json.loads((checkpoint/name).read_text()),
+                                 json.loads((combined/name).read_text()))
+            plan = measure.replay_inputs(checkpoint, [batch.name], p/'checkpoint-plan')
+            self.assertEqual(plan['load_cpu_seconds'], '60')
+            self.assertEqual(json.loads(plan['constant_pools'].read_text()), {'entry-2': 'table.o'})
+            self.assertEqual(json.loads(plan['files'].read_text())['object-0.o'], 'custom.o')
             from tools.eval.whole_image.tiers import project_census_remainder
             summary = project_census_remainder('sample', combined, p/'report')
             self.assertEqual(summary['batches'], dict(complete=False, planned=1, collected=1))

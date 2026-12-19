@@ -375,10 +375,9 @@ def retry_census(out, *, log_space=False):
     each isolated retry. Parallelism is bounded by available guest memory.
     """
     from tools.common import census_diagnostics
-    original = census_diagnostics(out)
     truncated = None
     if log_space:
-        truncated = [r for r in original if r['status'] == 'incomplete'
+        truncated = [r for r in census_diagnostics(out) if r['status'] == 'incomplete'
                      and r.get('load_error') == -errno.ENOSPC
                      and (r.get('diagnostic_scope') == 'normal' or
                           (r.get('diagnostic_scope') == 'normal_userspace_syscall'
@@ -411,12 +410,19 @@ def retry_census(out, *, log_space=False):
         config=tree/'kernel.config', source_config=tree/'kernel.config')))
     if rc:
         return rc
+    return combine_census(out, run, run/'combined', selected=truncated,
+                          private_prototypes=options.get('private_prototypes'))
+
+
+def combine_census(out, run, combined, *, selected=None, private_prototypes=False):
+    """Join a completed retry to its original plan and preserve replay inputs."""
     from tools.aot.census_export import summarize_private_prototypes, summarize_verification
+    from tools.common import census_diagnostics
     # Keep both raw runs intact. The denominator still comes from the entire
     # original plan, including any entries the retry could not load.
-    rows = list(recovered_loads(original, census_diagnostics(run), selected=truncated))
-    combined = run/'combined'
-    combined.mkdir()
+    rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run), selected=selected))
+    progress = json.loads((out/'progress.json').read_text())
+    combined.mkdir(exist_ok=True)
     for batch in progress['completed_batches']:
         folder = combined/batch
         folder.mkdir(exist_ok=True)
@@ -431,7 +437,7 @@ def retry_census(out, *, log_space=False):
     prior = json.loads(receipt.read_text()) if receipt.is_file() else {}
     def comparison(name):
         return Path(prior[name]) if prior.get(name) else None
-    if options.get('private_prototypes'):
+    if private_prototypes:
         summarize_private_prototypes(combined, rows, comparison('control_census'))
     else:
         summarize_verification(combined, rows, previous=comparison('previous_census'),
@@ -580,25 +586,7 @@ def verified_census(argv):
     rc = subprocess.call(invocation)
     if rc or not args.retry:
         return rc
-    from tools.aot.census_export import summarize_verification
-    from tools.common import census_diagnostics
-    # Keep both raw runs intact. The denominator still comes from the entire
-    # original plan, including any entries the retry could not load.
-    rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run)))
-    combined = out/'combined'
-    combined.mkdir(exist_ok=True)
-    progress = json.loads((out/'progress.json').read_text())
-    for batch in progress['completed_batches']:
-        folder = combined/batch
-        folder.mkdir(exist_ok=True)
-        shutil.copyfile(out/batch/'image.tsv', folder/'image.tsv')
-    shutil.copyfile(run/'kernel.config', combined/'kernel.config')
-    summarize_verification(combined, rows, baseline_manifest=inputs/'export/manifest.json')
-    # Report the original batch count, retaining transport failures in either run.
-    retry_progress = json.loads((run/'progress.json').read_text())
-    progress['complete'] = progress['complete'] and retry_progress['complete']
-    (combined/'progress.json').write_text(json.dumps(progress, indent=2)+'\n')
-    return 0
+    return combine_census(out, run, out/'combined')
 
 
 def verification_rows(config):
