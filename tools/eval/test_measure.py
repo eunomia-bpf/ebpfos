@@ -335,7 +335,8 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             (extra/'files.json').write_text(json.dumps({'next.o': 'another.o'}))
             for folder in (batch, extra):
                 (folder/'command.json').write_text(json.dumps([
-                    '--private-prototypes', '--constant-pools', 'pools.json', '--load-cpu-seconds', '42']))
+                    '--private-prototypes', '--constant-pools', 'pools.json', '--load-cpu-seconds', '42',
+                    '--memory-mib', '6144']))
                 (folder/'pools.json').write_text(json.dumps({'entry-0': folder.name}))
             progress = json.loads((p/'progress.json').read_text())
             progress.update(planned_batches=2, completed_batches=[batch.name, extra.name])
@@ -345,6 +346,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             argv, = launch.call_args.args
             self.assertIn('--private-prototypes', argv)
             self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '42')
+            self.assertEqual(argv[argv.index('--memory-mib')+1], '12288')
             self.assertEqual(json.loads(Path(argv[argv.index('--constant-pools')+1]).read_text()),
                              {'entry-0': batch.name, 'entry-3': extra.name})
             private = Path(argv[argv.index('--output')+1])/'combined'
@@ -365,6 +367,8 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                       dict(original[1], status='load_infrastructure'), original[2]]
             (batch/'objects/verifications.json').write_text(json.dumps(landed))
             def isolated(argv):
+                self.assertEqual(argv[argv.index('--memory-mib')+1], '6144')
+                self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '42')
                 selection = Path(argv[argv.index('--retry-census')+1])
                 self.assertEqual(json.loads((selection/'diagnostics.json').read_text()), landed[:1])
                 retry = Path(argv[argv.index('--output')+1])

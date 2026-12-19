@@ -345,7 +345,8 @@ def replay_inputs(out, batches, run):
             # The primary run uses one loader and proof budget across all batches.
             options = dict(syscall_loader='--syscall-loader' in argv,
                            private_prototypes='--private-prototypes' in argv)
-            for flag in ('--load-cpu-seconds', '--verifier-log-level', '--timeout-seconds'):
+            for flag in ('--load-cpu-seconds', '--verifier-log-level', '--timeout-seconds',
+                         '--memory-mib'):
                 if flag in argv:
                     options[flag[2:].replace('-', '_')] = argv[argv.index(flag)+1]
         files.update(json.loads((folder/'files.json').read_text()))
@@ -379,6 +380,10 @@ def retry_census(out, *, killed_only=False):
     tree = inputs.parent
     run = out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
     options = replay_inputs(out, progress['completed_batches'], run)
+    # Isolating a killed load reclaims the rest of its batch. Keep that
+    # guest's footprint so a live census can still admit the retry.
+    if not killed_only or 'memory_mib' not in options:
+        options['memory_mib'] = 12288
     # A running census publishes its batch list after writing each batch's
     # verdicts. Use that same checkpoint for selection and the combined rows,
     # even if the primary finishes while the isolated guests run.
@@ -397,7 +402,7 @@ def retry_census(out, *, killed_only=False):
     rc = subprocess.call(command('tools.aot.census_export', dict(
         verify_only=True, retry_census=selection, driver=inputs/'exporter/image_export',
         kernel_image=kernel, run=run/'guests', output=run,
-        cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, **options,
+        cpus=2, batch_size=1, load_jobs=1, **options,
         native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
         config=tree/'kernel.config', source_config=tree/'kernel.config')))
     if rc:
