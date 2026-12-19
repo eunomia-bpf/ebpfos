@@ -441,7 +441,7 @@ def hint_body_controls(tree, physical_pairs, out, *, division_comparison=None):
         folder = out/Path(original['object']).parent.name/('on' if hint else 'off')
         ir = Path(original['object']).parent/'load.bc'
         emitted = emit_retained_object(original, folder, resolver, codegen=tree/'compiler/bpf-codegen',
-                 pool_namespace=folder.parent.name, source_invariants=True,
+                 ir=ir, pool_namespace=folder.parent.name, source_invariants=True,
                  codegen_options=('--type-btf='+str(tree/'inputs/native.vmlinux'),
                     '--llvm-option='+option+'='+str(hint).lower()))
         record = dict(original)
