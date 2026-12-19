@@ -334,6 +334,64 @@ def recovered_loads(original, retries):
             yield row
 
 
+def emit_retained_object(original, folder, resolver, **options):
+    """Rebind a retained module and take its constants only from the new emission."""
+    from tools.aot.bind_koperations import relocate
+    from tools.aot.constant_pools import pool
+    folder.mkdir(parents=True, exist_ok=True)
+    ir = Path(original['object']).parent/'load.bc'
+    bindings = resolver(ir, original['program'], folder/'target-bindings')
+    bound, obj, constants = (folder/name for name in ('bound.o', 'program.o', 'constants.o'))
+    relocate(original['object'], bound, bindings, ir=ir, **options)
+    record = dict(object=str(obj))
+    if pool(bound, obj, constants):
+        record['constant_pool'] = str(constants)
+    return record
+
+
+def prepare_census(argv):
+    """Re-emit prepared units for normal verification without publishing live targets."""
+    from runtime.link.image import prepare as prepare_image
+    from tools.aot.bind_koperations import TargetBindings
+    from tools.aot.prepare import prepare as prepare_export
+    from tools.common import thread_map
+    parser = argparse.ArgumentParser(prog='python3 -m tools.eval prepare-census',
+                                     description=prepare_census.__doc__)
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True, help='census output root')
+    parser.add_argument('--entries', type=Path, help='subset of the prepared entries')
+    parser.add_argument('--jobs', type=int, default=8)
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args(argv)
+    tree, out = args.tree.resolve(), args.out.resolve()/'inputs'
+    entries = json.loads((args.entries or tree/'inputs/prepared/entries.json').read_text())
+    compiler = tree/'compiler'
+    resolver = TargetBindings(tree/'inputs/native.vmlinux', census=compiler/'census-unit',
+                              ids=compiler/'koperation-ids')
+    # All roots in one prepared unit share its globals and pool namespace.
+    units = {Path(entry['object']).parent: entry for entry in entries}
+    if args.dry_run:
+        print(json.dumps(dict(entries=len(entries), units=len(units), export=str(out/'export'))))
+        return 0
+
+    def build(unit):
+        return emit_retained_object(units[unit], out/unit.name, resolver,
+                                    codegen=compiler/'bpf-codegen', pool_namespace=unit.name,
+                                    native_image=resolver.image)
+
+    with thread_map(build, units, jobs=args.jobs) as built:
+        objects = dict(zip(units, built))
+    for entry in entries:
+        emitted = objects[Path(entry['object']).parent]
+        entry.pop('constant_pool', None)
+        entry.update(emitted)
+    # A verify-only load also covers inlined definitions with no live patch site.
+    (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+    prepare_image(entries, out)
+    prepare_export(out, out/'export')
+    return 0
+
+
 def retry_census(out):
     """Recover unanswered loads from the existing verified-census make target.
 
@@ -345,10 +403,13 @@ def retry_census(out):
     kernel = Path(progress['kernel_image']['path'])
     inputs = kernel.parent
     tree = inputs.parent
+    files, pools = inputs/'prepared/export/files.json', inputs/'prepared/pools.json'
+    if (out/'inputs/export/files.json').is_file():
+        files, pools = out/'inputs/export/files.json', out/'inputs/export/pools.json'
     run = out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
     rc = subprocess.call(command('tools.aot.census_export', dict(
-        verify_only=True, retry_census=out, files=inputs/'prepared/export/files.json',
-        constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
+        verify_only=True, retry_census=out, files=files,
+        constant_pools=pools, driver=inputs/'exporter/image_export',
         kernel_image=kernel, run=run/'guests', output=run,
         cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, load_cpu_seconds=60,
         native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',

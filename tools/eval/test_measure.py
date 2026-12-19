@@ -319,9 +319,31 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                     dict(r, status='verified', first_error_class='verified', batch='batch-123') for r in original]))
                 return 0
             with patch.object(subprocess, 'call', side_effect=replay) as launch:
-                for _ in range(2):
-                    self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
+                self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
+                first, = launch.call_args.args
+                self.assertIn(str(p/'inputs/prepared/export/files.json'), first)
+                # Two roots share a unit. Its old constant pool must not survive
+                # a fresh emission with no pool, including on isolated replay.
+                entries = [dict(object=str(p/'prepared/0_7/bound.o'), target=name, program=name,
+                                tier='verified', constant_pool='old') for name in ('left', 'right')]
+                (p/'subset.json').write_text(json.dumps(entries))
+                def emit(entry, folder, resolver, **options):
+                    self.assertFalse(options.get('source_invariants'))
+                    folder.mkdir(parents=True)
+                    (folder/'program.o').touch()
+                    return dict(object=str(folder/'program.o'))
+                with patch.object(measure, 'emit_retained_object', side_effect=emit) as build:
+                    self.assertEqual(measure.prepare_census(['--tree', directory, '--out', directory,
+                        '--entries', str(p/'subset.json')]), 0)
+                build.assert_called_once()
+                export = p/'inputs/export'
+                self.assertEqual(json.loads((export/'pools.json').read_text()), {})
+                self.assertEqual([line.split('\t')[:2] for line in (export/'image.tsv').read_text().splitlines()],
+                                 [['object-0_7.o', name] for name in ('left', 'right')])
+                self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
             argv, = launch.call_args.args
+            self.assertIn(str(export/'files.json'), argv)
+            self.assertIn(str(export/'pools.json'), argv)
             combined, _ = p.glob('retry-*/combined')
             self.assertEqual(argv[argv.index('--load-jobs')+1], '1')
             self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '60')
