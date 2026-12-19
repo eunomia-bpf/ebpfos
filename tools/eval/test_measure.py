@@ -267,6 +267,9 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 'object-0.o\taudit_cb.23343\taudit_cb.23343\tauto\tframes-0.tsv\n'
                 'object-1.o\tgone\tgone\tauto\tframes-1.tsv\n'
                 + 'object-2.o\twide\twide\tauto\tframes-2.tsv\t0\ttable\n')
+            (batch/'files.json').write_text(json.dumps({'object-0.o': 'custom.o'}))
+            (batch/'command.json').write_text(json.dumps([
+                '--syscall-loader', '--load-cpu-seconds', '60', '--verifier-log-level', '2']))
             original = [dict(object=f'object-{i}.o', program=name, function=name,
                              status=status, first_error_class=status, native_sequence=False,
                              batch='batch-000', bodies=1)
@@ -280,7 +283,8 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             (p/'inputs/export/manifest.json').write_text('[]')
             def replay(argv):
                 retry = Path(argv[argv.index('--output')+1])
-                retry.mkdir()
+                self.assertEqual(json.loads(Path(argv[argv.index('--files')+1]).read_text())['object-0.o'],
+                                 'custom.o')
                 (retry/'progress.json').write_text(json.dumps(dict(complete=False)))
                 (retry/'kernel.config').write_text('')
                 (retry/'diagnostics.json').write_text(json.dumps([
@@ -296,6 +300,9 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual(argv[argv.index('--retry-census')+1], directory)
             self.assertEqual(argv[argv.index('--batch-size')+1], '1')
             self.assertEqual(argv[argv.index('--memory-mib')+1], '12288')
+            self.assertIn('--syscall-loader', argv)
+            self.assertNotIn('--constant-pools', argv)
+            self.assertEqual(argv[argv.index('--verifier-log-level')+1], '2')
             self.assertEqual(measure.census_definitions(combined), measure.census_definitions(p))
             self.assertEqual([(r['batch'], r['status']) for r in measure.table(combined/'entries.csv')],
                              [('batch-000', s) for s in ('verified', 'rejected', 'budget_exceeded')])
@@ -319,6 +326,30 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             totals={row['metric']:row['value'] for row in measure.summary_rows(rows,'passed')}
             self.assertEqual(totals['definitions'],3)
             self.assertEqual(totals['verified'],1)
+
+            # A private prototype run stays diagnostic. Pool numbering starts
+            # at zero again in the second batch of the selected plan.
+            extra = p/'batch-001'
+            extra.mkdir()
+            (extra/'image.tsv').write_text('next.o\tnext\tnext\tauto\tnext.tsv\n')
+            (extra/'files.json').write_text(json.dumps({'next.o': 'another.o'}))
+            for folder in (batch, extra):
+                (folder/'command.json').write_text(json.dumps([
+                    '--private-prototypes', '--constant-pools', 'pools.json', '--load-cpu-seconds', '42']))
+                (folder/'pools.json').write_text(json.dumps({'entry-0': folder.name}))
+            progress = json.loads((p/'progress.json').read_text())
+            progress.update(planned_batches=2, completed_batches=[batch.name, extra.name])
+            (p/'progress.json').write_text(json.dumps(progress))
+            with patch.object(subprocess, 'call', side_effect=replay) as launch:
+                self.assertEqual(measure.retry_census(p), 0)
+            argv, = launch.call_args.args
+            self.assertIn('--private-prototypes', argv)
+            self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '42')
+            self.assertEqual(json.loads(Path(argv[argv.index('--constant-pools')+1]).read_text()),
+                             {'entry-0': batch.name, 'entry-3': extra.name})
+            private = Path(argv[argv.index('--output')+1])/'combined'
+            self.assertEqual(json.loads((private/'accepted.json').read_text()), [])
+            self.assertFalse(json.loads((private/'receipt.json').read_text())['accepted_set_published'])
 
     def test_runtime_path_counts_publication_only_after_shared_workload_comparison(self):
         with tempfile.TemporaryDirectory() as directory:
