@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Recover constant byte offsets in integral pointer round trips.
 #include "fixed_global_array_indices.h"
-#include "pointer_predicates.h"
 #include "../btf_image_types.h"
 #include "source_initializer_witnesses.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -165,9 +164,7 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
     changed |= ebpfos::boundGlobalRecordFieldAccesses(function,
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
     SmallVector<Instruction *> instructions, differences;
-    SmallVector<SelectInst *> choices;
     for (auto &inst:llvm::instructions(function)) {
-      if (auto *select = dyn_cast<SelectInst>(&inst)) choices.push_back(select);
       changed |= alignStackSlot(inst, layout);
       if (inst.getOpcode() == Instruction::Sub || inst.getOpcode() == Instruction::Add)
         changed |= separateIntegerIndex(inst, layout);
@@ -214,8 +211,6 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         auto *result=canonical(constant);
         if (result!=constant) {operand.set(result);changed=true;}
       }
-    if (Triple(function.getParent()->getTargetTriple()).isBPF())
-      for (auto *select : choices) changed |= ebpfos::splitPointerSelect(*select);
     for (auto *inst : differences) changed |= separateByteIndex(inst, layout);
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
   }

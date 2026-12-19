@@ -165,6 +165,21 @@ inline bool splitPointerSelect(llvm::SelectInst &select) {
   } else splitPointerPredicate(select,left,right,either);
   return true;
 }
+
+// Run after optimization, which can rebuild selects from separate branches.
+inline unsigned lowerPointerSelects(llvm::Module &module) {
+  using namespace llvm;
+  if (!Triple(module.getTargetTriple()).isBPF()) return 0;
+  SmallVector<SelectInst *,16> choices;
+  for (auto &function : module)
+    for (auto &inst : instructions(function))
+      if (auto *select=dyn_cast<SelectInst>(&inst); select && select->getType()->isIntegerTy(1))
+        choices.push_back(select);
+  unsigned count=0;
+  for (auto *select : choices) count+=splitPointerSelect(*select);
+  return count;
+}
+
 // SelectionDAG can fold (p != NULL) | (q != NULL), or the corresponding
 // conjunction of zero tests, into an OR of the address registers. BPF retains
 // their pointer types: that operation is prohibited even when only its truth
