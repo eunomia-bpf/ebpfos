@@ -350,6 +350,32 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual(plan['load_cpu_seconds'], '42')
             self.assertEqual(json.loads(plan['constant_pools'].read_text()), {'entry-2': 'table.o'})
             self.assertEqual(json.loads(plan['files'].read_text())['object-0.o'], 'custom.o')
+            # Sharing a guest for missing symbols must neither coalesce
+            # interrupted proofs nor drop answers from either retry.
+            cases = [dict(r) for r in original]
+            cases[1].update(status='load_infrastructure', load_error=-2)
+            (checkpoint/'diagnostics.json').write_text(json.dumps(cases))
+            progress = json.loads((checkpoint/'progress.json').read_text())
+            (checkpoint/'progress.json').write_text(json.dumps(dict(progress, complete=True)))
+            def split_replay(argv):
+                output = Path(argv[argv.index('--output')+1])
+                selection = Path(argv[argv.index('--retry-census')+1])
+                selected = json.loads((selection/'diagnostics.json').read_text())
+                isolated = argv[argv.index('--batch-size')+1] == '1'
+                self.assertEqual(selected, [cases[0] if isolated else cases[1]])
+                self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '42')
+                output.mkdir(exist_ok=True)
+                replay(argv)
+                (output/'progress.json').write_text(json.dumps(dict(complete=isolated)))
+                (output/'diagnostics.json').write_text(json.dumps([dict(selected[0], status='verified')]))
+                return 0
+            with patch.object(subprocess, 'call', side_effect=split_replay) as launch:
+                self.assertEqual(measure.retry_census(checkpoint, checkpoint=True), 0)
+                self.assertEqual(launch.call_count, 2)
+            result = checkpoint/'combined'
+            self.assertEqual([r['status'] for r in measure.table(result/'entries.csv')],
+                             ['verified', 'verified', 'budget_exceeded'])
+            self.assertFalse(json.loads((result/'progress.json').read_text())['complete'])
             from tools.eval.whole_image.tiers import project_census_remainder
             summary = project_census_remainder('sample', combined, p/'report')
             self.assertEqual(summary['batches'], dict(complete=False, planned=1, collected=1))

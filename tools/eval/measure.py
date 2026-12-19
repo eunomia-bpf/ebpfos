@@ -369,6 +369,35 @@ def replay_inputs(out, batches, run, *, dry_run=False):
     return dict(files=plan/'files.json', **options)
 
 
+def retry_batches(out, run, *, dry_run=False):
+    """Keep interrupted proofs isolated. Missing relocations can share a guest."""
+    from tools.common import census_diagnostics
+    try:
+        rows = census_diagnostics(out)
+    except FileNotFoundError:
+        # A running census has only the incremental table for a preview.
+        if not dry_run:
+            raise
+        rows = table(out/'entries.csv')
+    pending = [r for r in rows if r['status'] in ('incomplete', 'load_infrastructure')]
+    # A load unit may contain more than one program. Keep the entire unit
+    # isolated if any of its unanswered loads could have exhausted the guest.
+    isolated = {r['object'] for r in pending if r['status'] != 'load_infrastructure'
+                or str(r.get('load_error')) != str(-errno.ENOENT)}
+    missing = [r for r in pending if r['object'] not in isolated]
+    if not missing or not isolated:
+        return [(run, out, 2048 if missing else 1)]
+    def selection(name, selected):
+        folder = run/'plan'/name
+        if not dry_run:
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder/'diagnostics.json').write_text(json.dumps(selected))
+        return folder
+    proofs = [r for r in pending if r['object'] in isolated]
+    return [(run, selection('isolated', proofs), 1),
+            (run/'missing', selection('missing', missing), 2048)]
+
+
 def retry_census(out, *, log_space=False, checkpoint=False, jobs=None, dry_run=False):
     """Recover unanswered loads from the existing verified-census make target.
 
@@ -405,29 +434,34 @@ def retry_census(out, *, log_space=False, checkpoint=False, jobs=None, dry_run=F
         options['verifier_log_level'] = 0
     else:
         options['memory_mib'] = 12288
-    invocation = command('tools.aot.census_export', dict(
+    groups = retry_batches(out, run, dry_run=dry_run) if checkpoint else [(run, selection, 1)]
+    invocations = [command('tools.aot.census_export', dict(
         verify_only=True, retry_census=selection, driver=inputs/'exporter/image_export',
-        kernel_image=kernel, run=run/'guests', output=run,
-        jobs=jobs, cpus=2, batch_size=1, load_jobs=1, **options,
+        kernel_image=kernel, run=folder/'guests', output=folder,
+        jobs=jobs, cpus=2, batch_size=size, load_jobs=1, **options,
         native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
         config=tree/'kernel.config', source_config=tree/'kernel.config'))
+        for folder, selection, size in groups]
     if dry_run:
-        print(json.dumps(invocation))
+        print(json.dumps(invocations[0] if len(invocations) == 1 else invocations))
         return 0
-    rc = subprocess.call(invocation)
-    if rc:
-        return rc
-    return combine_census(out, run, (out if checkpoint else run)/'combined', selected=truncated,
+    for invocation in invocations:
+        rc = subprocess.call(invocation)
+        if rc:
+            return rc
+    runs = [folder for folder, _, _ in groups]
+    return combine_census(out, runs, (out if checkpoint else run)/'combined', selected=truncated,
                           private_prototypes=options.get('private_prototypes'))
 
 
-def combine_census(out, run, combined, *, selected=None, private_prototypes=False):
+def combine_census(out, runs, combined, *, selected=None, private_prototypes=False):
     """Join a completed retry to its original plan and preserve replay inputs."""
     from tools.aot.census_export import summarize_private_prototypes, summarize_verification
     from tools.common import census_diagnostics
     # Keep both raw runs intact. The denominator still comes from the entire
     # original plan, including any entries the retry could not load.
-    rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run), selected=selected))
+    answers = (row for run in runs for row in census_diagnostics(run))
+    rows = list(recovered_loads(census_diagnostics(out), answers, selected=selected))
     progress = json.loads((out/'progress.json').read_text())
     combined.mkdir(exist_ok=True)
     for batch in progress['completed_batches']:
@@ -437,7 +471,7 @@ def combine_census(out, run, combined, *, selected=None, private_prototypes=Fals
         for name in ('image.tsv', 'files.json', 'command.json', 'pools.json'):
             if (out/batch/name).is_file():
                 shutil.copyfile(out/batch/name, folder/name)
-    shutil.copyfile(run/'kernel.config', combined/'kernel.config')
+    shutil.copyfile(runs[0]/'kernel.config', combined/'kernel.config')
     # A focused census can share the kernel image without using the whole
     # image's exports. Retain only the comparisons made by the original run.
     receipt = out/'receipt.json'
@@ -450,8 +484,8 @@ def combine_census(out, run, combined, *, selected=None, private_prototypes=Fals
         summarize_verification(combined, rows, previous=comparison('previous_census'),
                                baseline_manifest=comparison('target_export_manifest'))
     # Report the original batch count, retaining transport failures in either run.
-    retry_progress = json.loads((run/'progress.json').read_text())
-    progress['complete'] = progress['complete'] and retry_progress['complete']
+    progress['complete'] = progress['complete'] and all(
+        json.loads((run/'progress.json').read_text())['complete'] for run in runs)
     (combined/'progress.json').write_text(json.dumps(progress, indent=2)+'\n')
     print('census', combined)
     return 0
