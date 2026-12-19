@@ -110,6 +110,20 @@ __attribute__((section("component/helper"))) void helper(struct task *p, unsigne
         assert f'"component.write/current/{path}"' in emitted
     subprocess.run(['llvm-diff-18', ir, bound], check=True)
 
+    # Give only the native select entry a sleepable context. The helper's
+    # parameter and the component's own declaration cannot select a section.
+    native = tmp_path/'resident.o'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-c', '-x', 'c', '-', '-o', native],
+                   input=source.read_text().replace('void select(', '__attribute__((btf_decl_tag("fn:sleepable"))) void select(')
+                       .replace('helper(struct task *p,', 'helper(struct task *p __attribute__((btf_decl_tag("fn:sleepable"))),'),
+                   text=True, check=True)
+    for options, expected in [([], 'component/select'), (['--aot-pool-namespace=0'], 'component.s/select')]:
+        obj = tmp_path/'selected.o'
+        subprocess.run([toolchain.path('bpf-codegen'), '--type-btf='+str(native), *options,
+                        ir, '-o', obj], check=True)
+        sections = subprocess.check_output(['llvm-readelf-18', '-SW', obj], text=True)
+        assert expected in sections and 'component/helper' in sections
+
 
 def test_selected_cpu_reset_requests(tmp_path):
     # A unique caller selects the area. Only the actual writer requests
