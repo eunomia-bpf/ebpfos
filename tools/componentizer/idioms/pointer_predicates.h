@@ -159,7 +159,11 @@ inline bool splitPointerCondition(llvm::Instruction &condition) {
   bool paired=isa<SelectInst>(condition) && zeroTest(left,either) && zeroTest(right,either);
   auto *branch=condition.hasOneUse() ? dyn_cast<BranchInst>(*condition.user_begin()) : nullptr;
   if (branch && branch->getSuccessor(0)!=branch->getSuccessor(1)) {
-    if (!paired && !zeroTest(left,!either) && !zeroTest(right,!either)) return false;
+    // A pointer observed only for truth needs no refinement downstream.
+    auto guardsPointer=[&](Value *v) {
+      return zeroTest(v,!either) && !cast<ICmpInst>(v)->getOperand(0)->hasOneUse();
+    };
+    if (!paired && !guardsPointer(left) && !guardsPointer(right)) return false;
     // Preserve operand order so a select's masked RHS is never required
     // on the short-circuit edge.
     splitPredicateBranch(branch,left,right,either);

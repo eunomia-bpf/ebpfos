@@ -77,6 +77,10 @@ int main(int argc,char **argv) {
   b.CreateCondBr(condition,yes,no);
   b.SetInsertPoint(yes);b.CreateRet(b.getTrue());
   b.SetInsertPoint(no);b.CreateRet(b.getFalse());
+  assert(!ebpfos::lowerPointerSelects(m));
+  auto *ret=cast<ReturnInst>((either ? no : yes)->getTerminator());
+  b.SetInsertPoint(ret);
+  ret->setOperand(0,b.CreateLoad(bit,fn->getArg(0)));
   assert(ebpfos::lowerPointerSelects(m)==1);
   assert(!verifyModule(m,&errs()));
   auto *first=cast<BranchInst>(entry->getTerminator());
