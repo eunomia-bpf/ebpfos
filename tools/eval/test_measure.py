@@ -324,7 +324,15 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                                  [['object-0_7.o', 'left'], ['object-0_7.o', 'right'], ['object-0_8.o', 'other']])
                 entries[1]['object'] = str(p/'prepared/0_7/other.o')
                 (p/'subset.json').write_text(json.dumps(entries))
+                import fcntl
+                work = p/'llvm-bpf'
+                work.mkdir()
+                (work/'bin').symlink_to(p/'current')
                 def rebind(argv, log, *, env):
+                    with (work/'build.lock').open('a') as lock:
+                        with self.assertRaises(BlockingIOError):
+                            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
                     self.assertEqual(argv[1], '-load-pass-plugin='+str(p/'current/kernel-globals.so'))
                     self.assertEqual(argv[2], '-load-pass-plugin='+str(p/'current/offsets.so'))
                     self.assertEqual(argv[3], '-passes=ebpfos-native-kernel-globals,'
@@ -332,11 +340,14 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                     self.assertEqual(env['EBPFOS_NATIVE_IMAGE'], str(p/'inputs/native.vmlinux'))
                     self.assertEqual(env['EBPFOS_TYPE_BTF'], env['EBPFOS_NATIVE_IMAGE'])
                     argv[-1].write_text(str(argv[-3]))
-                with patch.object(measure, 'emit_retained_object', side_effect=emit) as build, \
+                with patch('tools.toolchain.HOME', p), \
+                        patch.object(measure, 'emit_retained_object', side_effect=emit) as build, \
                         patch('tools.common.run_logged', side_effect=rebind) as refresh:
                     self.assertEqual(measure.prepare_census(['--tree', directory, '--out', str(p/'flat'),
                         '--entries', str(p/'subset.json'), '--codegen', str(p/'current/bpf-codegen'),
                         '--rebind-globals', '--lower-offsets']), 0)
+                with (work/'build.lock').open('a') as lock:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 self.assertEqual(refresh.call_count, 2)
                 self.assertEqual(build.call_count, 2)
                 self.assertEqual({call.kwargs['pool_namespace'] for call in build.call_args_list}, {'0', '1'})
