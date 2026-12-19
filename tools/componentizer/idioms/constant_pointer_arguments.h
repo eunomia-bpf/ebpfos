@@ -147,20 +147,23 @@ enum class ConstantArgumentMode { RegisterPressure, IndexTable, RecordTable, Ent
 
 inline bool isEntrySelector(llvm::Argument &argument) {
   using namespace llvm;
+  auto controlsBranch = [](User *user) {
+    auto *cmp = dyn_cast<ICmpInst>(user);
+    if (!cmp) return false;
+    auto literal = [cmp](Value *value) {
+      return isa<ConstantInt>(value) || (cmp->isEquality() && isa<ConstantPointerNull>(value));
+    };
+    return (literal(cmp->getOperand(0)) || literal(cmp->getOperand(1))) &&
+           llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); });
+  };
   for (User *user : argument.users()) {
-    if (auto *cmp = dyn_cast<ICmpInst>(user); cmp && cmp->isEquality() &&
-        (isa<ConstantPointerNull>(cmp->getOperand(0)) || isa<ConstantPointerNull>(cmp->getOperand(1))) &&
-        llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); }))
-      return true;
+    if (isa<BranchInst>(user) || controlsBranch(user)) return true;
     if (auto *choice = dyn_cast<SwitchInst>(user); choice && choice->getCondition() == &argument)
       return true;
     auto *mask = dyn_cast<BinaryOperator>(user);
     if (!mask || mask->getOpcode() != Instruction::And || !isa<ConstantInt>(mask->getOperand(1)))
       continue;
-    for (User *use : mask->users())
-      if (auto *cmp = dyn_cast<ICmpInst>(use); cmp && isa<ConstantInt>(cmp->getOperand(1)) &&
-          llvm::any_of(cmp->users(), [](User *test) { return isa<BranchInst>(test); }))
-        return true;
+    if (llvm::any_of(mask->users(), controlsBranch)) return true;
   }
   return false;
 }

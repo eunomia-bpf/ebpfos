@@ -399,23 +399,29 @@ unsigned entry(struct record *p, unsigned i) { return choose(p, SELECTOR); }
     code = selector_code('3')
     assert ' + 12)' in code and ' + 16)' in code and code.count('*(u32 *)') == 2
 
-    selector.write_text("""
+    flag_source = """
 struct record { volatile unsigned value[16]; };
 __attribute__((section(".text"), noinline))
-unsigned choose(struct record *p, unsigned i, unsigned flags) {
-    if (flags & 2) p->value[i] = 42;
+unsigned choose(struct record *p, unsigned i, FLAG_TYPE flags) {
+    if (CONDITION) p->value[i] = 42;
     return p->value[0];
 }
 __attribute__((section("component/entry")))
 unsigned entry(struct record *p, unsigned i, unsigned flags) {
     return choose(p, i, SELECTOR);
 }
-""")
-    assert selector_code('flags') is None
-    for value in ('4', '6'):
-        code = selector_code(value)
-        assert 'if ' not in code and code.count('*(u32 *)') == (2 if value == '6' else 1)
-        assert ('<<=' in code) == (value == '6')
+"""
+    for flag_type, condition, disabled, enabled in (
+        ('unsigned', 'flags & 2', '4', '6'),
+        ('unsigned', 'flags > 4', '4', '6'),
+        ('_Bool', 'flags', '0', '1'),
+    ):
+        selector.write_text(flag_source.replace('CONDITION', condition).replace('FLAG_TYPE', flag_type))
+        assert selector_code('flags') is None
+        for value in (disabled, enabled):
+            code = selector_code(value)
+            assert 'if ' not in code and code.count('*(u32 *)') == (2 if value == enabled else 1)
+            assert ('<<=' in code) == (value == enabled)
 
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.
