@@ -395,7 +395,10 @@ def retry_census(out):
     for batch in progress['completed_batches']:
         folder = combined/batch
         folder.mkdir(exist_ok=True)
-        shutil.copyfile(out/batch/'image.tsv', folder/'image.tsv')
+        # A second retry needs the same inputs if the first guest also failed.
+        for name in ('image.tsv', 'files.json', 'command.json', 'pools.json'):
+            if (out/batch/name).is_file():
+                shutil.copyfile(out/batch/name, folder/name)
     shutil.copyfile(run/'kernel.config', combined/'kernel.config')
     if options.get('private_prototypes'):
         summarize_private_prototypes(combined, rows)
