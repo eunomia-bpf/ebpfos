@@ -326,20 +326,25 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 # a fresh emission with no pool, including on isolated replay.
                 entries = [dict(object=str(p/'prepared/0_7/bound.o'), target=name, program=name,
                                 tier='verified', constant_pool='old') for name in ('left', 'right')]
+                entries.insert(1, dict(object=str(p/'prepared/0_8/bound.o'), target='other',
+                                       program='other', tier='verified'))
                 (p/'subset.json').write_text(json.dumps(entries))
                 def emit(entry, folder, resolver, **options):
                     self.assertFalse(options.get('source_invariants'))
                     folder.mkdir(parents=True)
                     (folder/'program.o').touch()
-                    return dict(object=str(folder/'program.o'))
+                    result = dict(object=str(folder/'program.o'))
+                    if entry['program'] == 'other':
+                        result['constant_pool'] = 'new'
+                    return result
                 with patch.object(measure, 'emit_retained_object', side_effect=emit) as build:
                     self.assertEqual(measure.prepare_census(['--tree', directory, '--out', directory,
                         '--entries', str(p/'subset.json')]), 0)
-                build.assert_called_once()
+                self.assertEqual(build.call_count, 2)
                 export = p/'inputs/export'
-                self.assertEqual(json.loads((export/'pools.json').read_text()), {})
+                self.assertEqual(json.loads((export/'pools.json').read_text()), {'entry-2': 'new'})
                 self.assertEqual([line.split('\t')[:2] for line in (export/'image.tsv').read_text().splitlines()],
-                                 [['object-0_7.o', name] for name in ('left', 'right')])
+                                 [['object-0_7.o', 'left'], ['object-0_7.o', 'right'], ['object-0_8.o', 'other']])
                 self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
             argv, = launch.call_args.args
             self.assertIn(str(export/'files.json'), argv)
