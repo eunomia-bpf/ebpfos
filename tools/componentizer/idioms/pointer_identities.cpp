@@ -5,6 +5,7 @@
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -14,8 +15,7 @@ namespace {
 // Keep the first access through a joined pointer on its incoming edges.
 // The two addresses can have different verifier types even when the field
 // offset agrees. Execute exactly one access after the original branch.
-bool separateAccess(BasicBlock &block) {
-  Instruction *access = block.getFirstNonPHIOrDbg();
+bool separateAccess(Instruction *access, SelectInst *choice = nullptr) {
   auto *field = dyn_cast<GetElementPtrInst>(access);
   if (field) {
     if (!field->hasOneUse() || !field->hasAllConstantIndices()) return false;
@@ -26,7 +26,25 @@ bool separateAccess(BasicBlock &block) {
   if (!(load && load->isSimple()) && !(store && store->isSimple())) return false;
   Value *address = load ? load->getPointerOperand() : store->getPointerOperand();
   if (field && address != field) return false;
-  auto *phi = dyn_cast<PHINode>(field ? field->getPointerOperand() : address);
+  Value *root = field ? field->getPointerOperand() : address;
+  if (choice) {
+    if (choice != root || !choice->hasOneUse() || !choice->getCondition()->hasOneUse() ||
+        choice->getTrueValue() == choice->getFalseValue()) return false;
+    // Resolve the existing selection once. Freezing its condition prevents
+    // the new branch from introducing undefined behavior on poison.
+    IRBuilder<> builder(choice);
+    auto *condition = builder.CreateFreeze(choice->getCondition());
+    Instruction *yes, *no;
+    SplitBlockAndInsertIfThenElse(condition, choice, &yes, &no);
+    auto *selected = PHINode::Create(choice->getType(), 2, "selected.base", choice);
+    selected->addIncoming(choice->getTrueValue(), yes->getParent());
+    selected->addIncoming(choice->getFalseValue(), no->getParent());
+    choice->replaceAllUsesWith(selected);
+    choice->eraseFromParent();
+    root = selected;
+  }
+  auto &block = *access->getParent();
+  auto *phi = dyn_cast<PHINode>(root);
   if (!phi || phi->getParent() != &block || phi->getNumIncomingValues() != 2 ||
       phi->getIncomingBlock(0) == phi->getIncomingBlock(1) || phi->hasConstantValue()) return false;
   if (store)
@@ -85,7 +103,13 @@ struct PointerIdentities : PassInfoMixin<PointerIdentities> {
     }
     bool changed = !plans.empty();
     for (BasicBlock &block : function)
-      if (!block.phis().empty() && separateAccess(block)) changed = true;
+      if (!block.phis().empty() && separateAccess(block.getFirstNonPHIOrDbg())) changed = true;
+    SmallVector<SelectInst *> choices;
+    for (auto &inst : instructions(function))
+      if (auto *choice = dyn_cast<SelectInst>(&inst); choice && choice->getType()->isPointerTy())
+        choices.push_back(choice);
+    for (auto *choice : choices)
+      if (separateAccess(choice->getNextNonDebugInstruction(), choice)) changed = true;
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
