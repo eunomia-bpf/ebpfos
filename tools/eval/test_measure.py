@@ -300,6 +300,20 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual([(r['batch'], r['status']) for r in measure.table(combined/'entries.csv')],
                              [('batch-000', s) for s in ('verified', 'rejected', 'budget_exceeded')])
             self.assertEqual(json.loads((p/'diagnostics.json').read_text()), original)
+            from tools.eval import census_compare
+            # A combined retry has no per-batch verdict files. Keep separate
+            # program roots even when they target the same definition.
+            comparison = p/'comparison'
+            objects = comparison/'batch-000/objects'
+            objects.mkdir(parents=True)
+            roots = [original[0], dict(original[0], program='second')]
+            (objects/'verifications.json').write_text(json.dumps(roots))
+            (comparison/'progress.json').write_text(json.dumps(dict(completed_batches=['batch-000'])))
+            self.assertEqual(len(census_compare.load(comparison)), 2)
+            roots[1]['status'] = 'verified'
+            (comparison/'diagnostics.json.gz').write_bytes(gzip.compress(json.dumps(roots).encode()))
+            self.assertEqual(census_compare.load(comparison)[('object-0.o', 'second', 'audit_cb.23343')]
+                             ['status'], 'verified')
             from tools.eval.whole_image.tiers import project_census_remainder
             summary = project_census_remainder('sample', combined, p/'report')
             self.assertEqual(summary['batches'], dict(complete=False, planned=1, collected=1))
