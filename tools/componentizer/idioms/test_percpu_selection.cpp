@@ -180,6 +180,8 @@ int main(int argc,char **argv) {
   expect(!btf__add_field(data,"counter",value,128,0));
   int area=btf__add_var(data,"__percpu_area",BTF_VAR_GLOBAL_ALLOCATED,layout);
   int member=btf__add_var(data,"counter",BTF_VAR_GLOBAL_ALLOCATED,value);
+  int perCpu=btf__add_type_tag(data,"percpu",value);
+  expect(btf__add_var(data,"slot",BTF_VAR_GLOBAL_ALLOCATED,btf__add_ptr(data,perCpu))>0);
   unsigned size=0;auto *bytes=btf__raw_data(data,&size);
   {std::ofstream out(argv[1],std::ios::binary);out.write(static_cast<const char *>(bytes),size);}
   btf__free(data);
@@ -372,6 +374,25 @@ int main(int argc,char **argv) {
     expect(isa<CallInst>(left)==factored);
     if(nullArm)expect(isa<ConstantPointerNull>(select->getFalseValue()));
     else expect(isa<CallInst>(select->getFalseValue())==factored);
+  }
+  auto *key=symbol(word,"enabled"),*cpuSlot=symbol(builder.getPtrTy(),"slot");
+  bound.insert(key);bound.insert(cpuSlot);
+  for(bool positive:{true,false}) {
+    auto *f=Function::Create(FunctionType::get(wide,{word},false),
+        GlobalValue::ExternalLinkage,"guard",module);
+    IRBuilder<> b(BasicBlock::Create(context,"entry",f));
+    auto *yes=BasicBlock::Create(context,"yes",f),*no=BasicBlock::Create(context,"no",f);
+    auto *enabled=b.CreateLoad(word,key,true);
+    b.CreateCondBr(b.CreateICmpSGT(enabled,b.getInt32(0)),positive?yes:no,positive?no:yes);
+    b.SetInsertPoint(no);b.CreateRet(b.getInt64(0));
+    b.SetInsertPoint(yes);
+    auto *pointer=b.CreateLoad(b.getPtrTy(),cpuSlot);
+    auto *entry=b.CreateGEP(array,table,{b.getInt32(0),b.CreateSExt(f->getArg(0),wide)});
+    auto *sum=b.CreateAdd(b.CreateLoad(wide,entry),b.CreatePtrToInt(pointer,wide));
+    auto *read=b.CreateLoad(wide,b.CreateIntToPtr(sum,b.getPtrTy()),true);
+    b.CreateRet(read);
+    expect(ebpfos::native_set::selectKernelCpuInstances(module,true,image,bound)==!positive);
+    expect(isa<IntToPtrInst>(read->getPointerOperand())==positive);
   }
   expect(!verifyModule(module,&errs()));
   std::printf("CPU_SELECTION_CHECKS %u\n",checks);
