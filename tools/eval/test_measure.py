@@ -320,20 +320,34 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             # leave the original commands and pool ordinals usable for replay.
             prepared = p/'inputs/prepared/export'
             prepared.mkdir(parents=True)
-            (prepared/'files.json').write_bytes((batch/'files.json').read_bytes())
-            (p/'retry').mkdir()
+            (prepared/'files.json').write_text(json.dumps({'object-0.o': 'other.o'}))
+            common = ['--tree', directory, '--out', directory, '--jobs', '2']
+            with patch.object(subprocess, 'call', return_value=0) as launch:
+                self.assertEqual(measure.verified_census([*common, '--prepared', directory]), 0)
+                argv, = launch.call_args.args
+                self.assertEqual(Path(argv[argv.index('--files')+1]), p/'inputs/export/files.json')
+                self.assertEqual(Path(argv[argv.index('--constant-pools')+1]), p/'inputs/export/pools.json')
+                self.assertNotIn('--baseline-manifest', argv)
             (batch/'command.json').write_text(json.dumps([
-                '--verify-only', '--constant-pools', 'pools.json', '--load-cpu-seconds', '60']))
+                '--verify-only', '--constant-pools', 'pools.json', '--load-cpu-seconds', '42']))
             (batch/'pools.json').write_text(json.dumps({'entry-2': 'table.o'}))
-            with patch.object(subprocess, 'call', side_effect=replay):
-                self.assertEqual(measure.verified_census([
-                    '--tree', directory, '--out', directory, '--retry', '--jobs', '2']), 0)
+            with patch('sys.stdout', new_callable=io.StringIO) as preview:
+                self.assertEqual(measure.verified_census([*common, '--retry', '--dry-run']), 0)
+            self.assertFalse((p/'retry').exists())
+            with patch.object(subprocess, 'call', side_effect=replay) as launch:
+                self.assertEqual(measure.verified_census([*common, '--retry']), 0)
+                argv, = launch.call_args.args
+                self.assertEqual(argv, json.loads(preview.getvalue()))
+                self.assertEqual(argv[argv.index('--jobs')+1], '2')
+                self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '42')
+                self.assertEqual(json.loads(Path(argv[argv.index('--constant-pools')+1]).read_text()),
+                                 {'entry-2': 'table.o'})
             checkpoint = p/'combined'
             for name in ('receipt.json', 'diagnostics.json', 'progress.json'):
                 self.assertEqual(json.loads((checkpoint/name).read_text()),
                                  json.loads((combined/name).read_text()))
             plan = measure.replay_inputs(checkpoint, [batch.name], p/'checkpoint-plan')
-            self.assertEqual(plan['load_cpu_seconds'], '60')
+            self.assertEqual(plan['load_cpu_seconds'], '42')
             self.assertEqual(json.loads(plan['constant_pools'].read_text()), {'entry-2': 'table.o'})
             self.assertEqual(json.loads(plan['files'].read_text())['object-0.o'], 'custom.o')
             from tools.eval.whole_image.tiers import project_census_remainder

@@ -337,7 +337,7 @@ def recovered_loads(original, retries, *, selected=None):
             yield row
 
 
-def replay_inputs(out, batches, run):
+def replay_inputs(out, batches, run, *, dry_run=False):
     """Reassemble the selected plan, including batch-local constant pool indices."""
     files, pools, lines = {}, {}, []
     options = {}
@@ -357,17 +357,19 @@ def replay_inputs(out, batches, run):
                 pools[f'entry-{len(lines) + int(label.removeprefix("entry-"))}'] = path
         lines.extend((folder/'image.tsv').read_text().splitlines(keepends=True))
     plan = run/'plan'
-    plan.mkdir(parents=True)
-    (plan/'image.tsv').write_text(''.join(lines))
-    files['image.tsv'] = str(plan/'image.tsv')
-    (plan/'files.json').write_text(json.dumps(files))
     if pools:
-        (plan/'pools.json').write_text(json.dumps(pools))
         options['constant_pools'] = plan/'pools.json'
+    if not dry_run:
+        plan.mkdir(parents=True, exist_ok=True)
+        (plan/'image.tsv').write_text(''.join(lines))
+        files['image.tsv'] = str(plan/'image.tsv')
+        (plan/'files.json').write_text(json.dumps(files))
+        if pools:
+            (plan/'pools.json').write_text(json.dumps(pools))
     return dict(files=plan/'files.json', **options)
 
 
-def retry_census(out, *, log_space=False):
+def retry_census(out, *, log_space=False, checkpoint=False, jobs=None, dry_run=False):
     """Recover unanswered loads from the existing verified-census make target.
 
     For memory-heavy proofs use CENSUS_LOAD_JOBS=1 CENSUS_BATCH_SIZE=16 on
@@ -390,27 +392,32 @@ def retry_census(out, *, log_space=False):
     kernel = Path(progress['kernel_image']['path'])
     inputs = kernel.parent
     tree = inputs.parent
-    run = out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
-    options = replay_inputs(out, progress['completed_batches'], run)
+    run = out/'retry' if checkpoint else out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
+    options = replay_inputs(out, progress['completed_batches'], run, dry_run=dry_run)
     selection = out
     if log_space:
         # Even a statistics-only log can exhaust the larger syscall buffer.
         # Keep the original guest size and exporter control, and request the
         # same normal proof without a log buffer on the independent load.
         selection = run/'plan'
-        (selection/'diagnostics.json').write_text(json.dumps(truncated))
+        if not dry_run:
+            (selection/'diagnostics.json').write_text(json.dumps(truncated))
         options['verifier_log_level'] = 0
     else:
         options['memory_mib'] = 12288
-    rc = subprocess.call(command('tools.aot.census_export', dict(
+    invocation = command('tools.aot.census_export', dict(
         verify_only=True, retry_census=selection, driver=inputs/'exporter/image_export',
         kernel_image=kernel, run=run/'guests', output=run,
-        cpus=2, batch_size=1, load_jobs=1, **options,
+        jobs=jobs, cpus=2, batch_size=1, load_jobs=1, **options,
         native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
-        config=tree/'kernel.config', source_config=tree/'kernel.config')))
+        config=tree/'kernel.config', source_config=tree/'kernel.config'))
+    if dry_run:
+        print(json.dumps(invocation))
+        return 0
+    rc = subprocess.call(invocation)
     if rc:
         return rc
-    return combine_census(out, run, run/'combined', selected=truncated,
+    return combine_census(out, run, (out if checkpoint else run)/'combined', selected=truncated,
                           private_prototypes=options.get('private_prototypes'))
 
 
@@ -560,33 +567,33 @@ def verified_census(argv):
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=0, help='guest limit, zero sizes from available memory')
-    parser.add_argument('--retry', action='store_true',
-                        help='retry unanswered loads in --out on the same image, report in --out/combined')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--prepared', type=Path, help='output root of prepare-census')
+    source.add_argument('--retry', action='store_true',
+                        help='retry unanswered loads using the original batches in --out, report in --out/combined')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     tree, out = args.tree.resolve(), args.out.resolve()
-    run = out/'retry' if args.retry else out
+    if args.retry:
+        return retry_census(out, checkpoint=True, jobs=args.jobs, dry_run=args.dry_run)
     inputs = tree/'inputs'
+    export = args.prepared.resolve()/'inputs/export' if args.prepared else inputs/'prepared/export'
     # Concurrent proofs compete for unreclaimable slab. Keep the supervisor
     # on a second vCPU and reclaim all guest state at each batch boundary.
     # The normal 60 CPU seconds per load still apply, including on retries.
     invocation = command('tools.aot.census_export', dict(
-        verify_only=True, files=inputs/'prepared/export/files.json',
-        constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
-        kernel_image=inputs/'native.bzImage', run=run/'guests', output=run,
-        jobs=args.jobs, cpus=2, batch_size=1 if args.retry else 16,
-        memory_mib=12288 if args.retry else 6144,
-        retry_census=out if args.retry else None, load_jobs=1,
+        verify_only=True, files=export/'files.json',
+        constant_pools=export/'pools.json' if args.prepared else inputs/'prepared/pools.json',
+        driver=inputs/'exporter/image_export',
+        kernel_image=inputs/'native.bzImage', run=out/'guests', output=out,
+        jobs=args.jobs, cpus=2, batch_size=16, memory_mib=6144, load_jobs=1,
         load_cpu_seconds=60, native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
         config=tree/'kernel.config', source_config=tree/'kernel.config',
-        baseline_manifest=None if args.retry else inputs/'export/manifest.json', timeout_seconds=3600))
+        baseline_manifest=None if args.prepared else inputs/'export/manifest.json', timeout_seconds=3600))
     if args.dry_run:
         print(json.dumps(invocation))
         return 0
-    rc = subprocess.call(invocation)
-    if rc or not args.retry:
-        return rc
-    return combine_census(out, run, out/'combined')
+    return subprocess.call(invocation)
 
 
 def verification_rows(config):
