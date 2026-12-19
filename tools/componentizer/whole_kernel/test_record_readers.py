@@ -453,6 +453,25 @@ unsigned entry(struct record *p, unsigned i, unsigned flags) {
     code = selector_code('4')
     assert 'if ' not in code and code.count('*(u32 *)') == 1
 
+    array_source = """
+static const unsigned char table[] = {11, 22, 33, 44};
+static const unsigned char other[] = {22, 33, 44, 55};
+unsigned char writable[] = {11, 22, 33, 44};
+__attribute__((section(".text"), noinline))
+unsigned choose(const unsigned char *s, unsigned i) { return s[i & 3]; }
+__attribute__((section("component/entry")))
+unsigned entry(const unsigned char *p, unsigned i) { return choose(SELECTOR, i); }
+"""
+    selector.write_text(array_source)
+    assert selector_code('p') is None
+    assert selector_code('writable') is None
+    assert selector_code('table', aot=False) is None
+    assert '*(u8 *)' in selector_code('table')
+    selector.write_text(array_source.replace('choose(SELECTOR, i);',
+                                             'choose(SELECTOR, i) + choose(table, i + 1);'))
+    assert selector_code('other') is None
+    assert '*(u8 *)' in selector_code('table')
+
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.
     cast_source=tmp_path/'cast.c'

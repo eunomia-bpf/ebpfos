@@ -145,6 +145,15 @@ inline bool fixedIndexTableArgument(llvm::Argument &argument, llvm::Constant *va
 // dynamic calls, interposable storage, pointer fields and ordinary callees alone.
 enum class ConstantArgumentMode { RegisterPressure, IndexTable, RecordTable, EntrySelector };
 
+inline bool isEntryArray(llvm::Value *value) {
+  using namespace llvm;
+  auto *global = dyn_cast<GlobalVariable>(value);
+  if (!global || !global->isConstant() || !global->hasDefinitiveInitializer() ||
+      global->isInterposable() || global->isThreadLocal() || global->getAddressSpace()) return false;
+  auto *array = dyn_cast<ArrayType>(global->getValueType());
+  return array && array->getNumElements() && array->getElementType()->isIntegerTy();
+}
+
 inline bool isEntrySelector(llvm::Argument &argument) {
   using namespace llvm;
   auto controlsChoice = [](Value *condition) {
@@ -228,9 +237,11 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
     for (Argument &argument : original->args()) {
       unsigned index = argument.getArgNo();
       if (entrySelector && argument.getType()->isPointerTy()) {
-        // A literal null can disable an optional output. Use the usual
-        // pointer binding rules before treating it as a fixed selector.
-        if (!isa<ConstantPointerNull>(call->getArgOperand(index)) || !isEntrySelector(argument)) continue;
+        // Keep the actual array and its extent visible in the callee.
+        // A null argument still needs to control an optional path.
+        Value *actual = call->getArgOperand(index);
+        if (!isEntryArray(actual) &&
+            !(isa<ConstantPointerNull>(actual) && isEntrySelector(argument))) continue;
       } else if (entrySelector) {
         if (!isa<ConstantInt>(call->getArgOperand(index))) continue;
         if (isEntrySelector(argument)) bindsSelector = true;
@@ -285,7 +296,8 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
         for (unsigned i = 0; i < site->arg_size(); ++i) {
           Value *a = call->getArgOperand(i), *b = site->getArgOperand(i);
           if (a != b && (isa<ConstantInt, ConstantPointerNull>(a) ||
-                         isa<ConstantInt, ConstantPointerNull>(b))) return false;
+                         isa<ConstantInt, ConstantPointerNull>(b) ||
+                         isEntryArray(a) || isEntryArray(b))) return false;
         }
         return true;
       });
