@@ -7,6 +7,7 @@
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/Support/KnownBits.h"
@@ -407,7 +408,7 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
   for (Instruction &instruction : instructions(function))
     if (auto *gep = dyn_cast<GetElementPtrInst>(&instruction)) geps.push_back(gep);
   // Query loop ranges before modifying any expression used by the analysis.
-  struct IndexPlan { GetElementPtrInst *gep; unsigned operand; uint64_t count; };
+  struct IndexPlan { GetElementPtrInst *gep; unsigned operand; uint64_t count; uint64_t columns = 0; };
   SmallVector<IndexPlan, 8> plans;
   struct CountPlan { llvm::ICmpInst *comparison; unsigned side; uint64_t count; };
   SmallVector<CountPlan, 4> countPlans;
@@ -443,6 +444,28 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
     if (!integer ||
         !element->isSized() || layout.getTypeAllocSize(element).isScalable()) continue;
     uint64_t stride = layout.getTypeAllocSize(element).getFixedValue();
+    // Copying one complete cell witnesses its extent in the entire table.
+    // A negative column can reach the preceding row, so only the combined
+    // index can be bounded. Signed 32-bit indices and a table smaller than
+    // 2 GiB keep both scaled terms and their sum within signed 64 bits.
+    if (auto *inner = dyn_cast<ArrayType>(element); inner &&
+        gep->getNumIndices() == 3 && gep->hasOneUse() && stride &&
+        !gep->getPointerAddressSpace() && layout.getIndexSizeInBits(0) == 64 &&
+        array->getNumElements() <= INT32_MAX / stride) {
+      auto *copy = dyn_cast<MemCpyInst>(*gep->user_begin());
+      auto *length = copy ? dyn_cast<ConstantInt>(copy->getLength()) : nullptr;
+      auto narrow = [&](Value *value) {
+        return value->getType()->isIntegerTy(64) &&
+               ComputeNumSignBits(value, layout, 0, nullptr, gep) >= 33;
+      };
+      if (length && copy->getRawSource() == gep && !copy->isVolatile() &&
+          length->equalsInt(layout.getTypeAllocSize(inner->getElementType()).getFixedValue()) &&
+          narrow(index) && narrow(gep->getOperand(3))) {
+        plans.push_back({gep, operand, array->getNumElements() * inner->getNumElements(),
+                         inner->getNumElements()});
+        continue;
+      }
+    }
     // A whole scalar cell keeps the existing access graph. An exact scalar
     // field of a larger record may instead be accessed directly: its constant
     // displacement must stay wholly within one row of the actual allocation.
@@ -616,11 +639,17 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
         (exitsWhenTrue ? ICmpInst::ICMP_ULE : ICmpInst::ICMP_UGT));
     errs() << "FIXED_ARRAY_LOOP_COUNT " << function.getName() << " elements=" << count << '\n';
   }
-  for (auto [gep, operand, count] : plans) {
+  for (auto [gep, operand, count, columns] : plans) {
     Value *index = gep->getOperand(operand);
     IRBuilder<> builder(gep); builder.SetCurrentDebugLocation(gep->getDebugLoc());
-    gep->setOperand(operand, builder.CreateURem(index, ConstantInt::get(cast<IntegerType>(index->getType()),
-        count), "array.access.index"));
+    if (columns) {
+      index = builder.CreateAdd(builder.CreateMul(index, builder.getInt64(columns)),
+                                gep->getOperand(operand + 1), "array.cell.index");
+      gep->setOperand(operand, builder.getInt64(0));
+    }
+    gep->setOperand(columns ? operand + 1 : operand,
+        builder.CreateURem(index, ConstantInt::get(index->getType(), count),
+                          "array.access.index"));
     errs() << "FIXED_ARRAY_INDEX " << function.getName() << " global="
            << gep->getPointerOperand()->getName() << " elements=" << count << '\n';
   }
