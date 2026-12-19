@@ -96,6 +96,21 @@ def test_global_writes(tmp_path):
         'writer,write:kernel_global:bytes:7:1'}
 
     plugin = toolchain.path('offsets.so')
+    for pred, arms, split in [('ne', 'true, i1 %b', True), ('eq', '%b, i1 false', True),
+                              ('ne', '%b, i1 false', False), ('ne', 'true, i1 %flag', False)]:
+        fragment = f'''target triple = "bpf"
+        define i1 @test(ptr %p, ptr %q, i1 %flag) {{
+          %a = icmp {pred} ptr %p, null
+          %b = icmp {pred} ptr %q, null
+          %v = select i1 %a, i1 {arms}
+          ret i1 %v
+        }}'''
+        out = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
+            '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-'],
+            text=True, input=fragment)
+        assert ('freeze i1 %a' in out) == split
+        assert ('select i1 %a' in out) != split
+        assert out.count('icmp ') == 2
     slots = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
         '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-'],
         text=True, input='''define i64 @slots(i64 %value) {

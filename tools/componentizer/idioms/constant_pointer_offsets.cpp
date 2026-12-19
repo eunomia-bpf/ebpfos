@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Recover constant byte offsets in integral pointer round trips.
 #include "fixed_global_array_indices.h"
+#include "pointer_predicates.h"
 #include "../btf_image_types.h"
 #include "source_initializer_witnesses.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -211,6 +212,10 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         auto *result=canonical(constant);
         if (result!=constant) {operand.set(result);changed=true;}
       }
+    if (Triple(function.getParent()->getTargetTriple()).isBPF())
+      for (auto *inst : instructions)
+        if (auto *select = dyn_cast<SelectInst>(inst))
+          changed |= ebpfos::splitPointerSelect(*select);
     for (auto *inst : differences) changed |= separateByteIndex(inst, layout);
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
   }
