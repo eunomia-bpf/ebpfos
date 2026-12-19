@@ -389,6 +389,17 @@ int main() {
     auto *bits=b.CreatePtrToInt(field,b.getInt64Ty());
     auto *address=b.CreateIntToPtr(b.CreateAdd(bits,read),b.getPtrTy());
     auto *store=b.CreateStore(read,address);
+    auto *fixed=b.CreatePtrToInt(base,b.getInt64Ty());
+    auto *second=b.CreateGEP(b.getInt8Ty(),root,b.getInt64(48));
+    auto *condition=b.CreateICmpEQ(f->getArg(0),b.getInt64(0));
+    auto *choice=b.CreateSelect(condition,fixed,b.CreatePtrToInt(second,b.getInt64Ty()));
+    auto write=[&](Value *offset) {
+      auto *dest=b.CreateIntToPtr(b.CreateAdd(read,offset),b.getPtrTy());
+      return b.CreateStore(b.getInt64(1),dest);
+    };
+    auto *direct=write(fixed);
+    auto *either=write(choice);
+    auto *mixed=write(b.CreateSelect(condition,fixed,f->getArg(0)));
     b.CreateRet(address);
     expect(ebpfos::component_link::selectIndexedCpuObjects(*read,*root,7,matching?8:16)==matching);
     if (matching) {
@@ -400,6 +411,13 @@ int main() {
       expect(index->getOperand(1)==f->getArg(0) &&
              GetPointerBaseWithConstantOffset(index->getPointerOperand(),offset,m.getDataLayout())==cpu &&
              offset==32);
+      expect(GetPointerBaseWithConstantOffset(direct->getPointerOperand(),offset,m.getDataLayout())==cpu &&
+             offset==32);
+      auto *selected=cast<GetElementPtrInst>(either->getPointerOperand());
+      auto *delta=cast<SelectInst>(selected->getOperand(1));
+      expect(selected->getPointerOperand()==cpu && delta->getCondition()==condition &&
+             delta->getTrueValue()==b.getInt64(32) && delta->getFalseValue()==b.getInt64(48));
+      expect(isa<IntToPtrInst>(mixed->getPointerOperand()));
     } else expect(store->getValueOperand()==read && store->getPointerOperand()==address);
     expect(!verifyModule(m,&errs()));
   }
