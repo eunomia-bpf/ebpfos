@@ -327,6 +327,22 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual(totals['definitions'],3)
             self.assertEqual(totals['verified'],1)
 
+            with patch.object(subprocess, 'call', side_effect=replay) as launch:
+                self.assertEqual(measure.retry_census(p, log_space=True), 0)
+                launch.assert_not_called()
+                cases = [dict(r, diagnostic_scope='normal', load_error=-28) for r in original]
+                cases[1].update(status='incomplete', diagnostic_scope='private_prototypes')
+                cases[2].update(status='incomplete', load_error=-13)
+                (batch/'command.json').write_text(json.dumps(['--verify-only', '--load-cpu-seconds', '60']))
+                (p/'diagnostics.json').write_text(json.dumps(cases))
+                self.assertEqual(measure.measurement_main(['--retry-log-space', directory]), 0)
+                argv, = launch.call_args.args
+                selection = Path(argv[argv.index('--retry-census')+1])
+                self.assertEqual(json.loads((selection/'diagnostics.json').read_text()), [cases[0]])
+                self.assertEqual(argv[argv.index('--verifier-log-level')+1], '4')
+                self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '60')
+                (p/'diagnostics.json').write_text(json.dumps(original))
+
             # A private prototype run stays diagnostic. Pool numbering starts
             # at zero again in the second batch of the selected plan.
             extra = p/'batch-001'

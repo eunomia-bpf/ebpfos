@@ -7,6 +7,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from datetime import datetime, timezone
+import errno
 import gzip
 import io
 import json
@@ -364,21 +365,37 @@ def replay_inputs(out, batches, run):
     return dict(files=plan/'files.json', **options)
 
 
-def retry_census(out):
+def retry_census(out, *, log_space=False):
     """Recover unanswered loads from the existing verified-census make target.
 
     For memory-heavy proofs use CENSUS_LOAD_JOBS=1 CENSUS_BATCH_SIZE=16 on
     that target. Keep the same CPU budget and reclaim the entire guest after
     each isolated retry. Parallelism is bounded by available guest memory.
     """
+    from tools.common import census_diagnostics
+    if log_space:
+        truncated = [r for r in census_diagnostics(out) if r['status'] == 'incomplete'
+                     and r.get('diagnostic_scope') == 'normal'
+                     and r.get('load_error') == -errno.ENOSPC]
+        if not truncated:
+            print('No incomplete normal loads with ENOSPC')
+            return 0
     progress = json.loads((out/'progress.json').read_text())
     kernel = Path(progress['kernel_image']['path'])
     inputs = kernel.parent
     tree = inputs.parent
     run = out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
     options = replay_inputs(out, progress['completed_batches'], run)
+    selection = out
+    if log_space:
+        # The exporter records the level of its diagnostic retry. The original
+        # normal proof uses statistics only. Replay that load with the larger
+        # syscall log buffer and retain the exporter's result as the control.
+        selection = run/'plan'
+        (selection/'diagnostics.json').write_text(json.dumps(truncated))
+        options['verifier_log_level'] = 4
     rc = subprocess.call(command('tools.aot.census_export', dict(
-        verify_only=True, retry_census=out, driver=inputs/'exporter/image_export',
+        verify_only=True, retry_census=selection, driver=inputs/'exporter/image_export',
         kernel_image=kernel, run=run/'guests', output=run,
         cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, **options,
         native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
@@ -386,7 +403,6 @@ def retry_census(out):
     if rc:
         return rc
     from tools.aot.census_export import summarize_private_prototypes, summarize_verification
-    from tools.common import census_diagnostics
     # Keep both raw runs intact. The denominator still comes from the entire
     # original plan, including any entries the retry could not load.
     rows = list(recovered_loads(census_diagnostics(out), census_diagnostics(run)))
@@ -1475,9 +1491,12 @@ def measurement_main(argv=None):
     parser.add_argument('--republish', type=Path, action='extend', nargs='+', default=[],
                         help='publish a retained report under its tree configuration; rerun no stages')
     parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
-    parser.add_argument('--retry-census', type=Path,
+    retry = parser.add_mutually_exclusive_group()
+    retry.add_argument('--retry-census', type=Path,
                         help='retry unanswered loads of a retained make verified-census on its original '
                              'prepared image in fresh guests and write retry-*/combined')
+    retry.add_argument('--retry-log-space', type=Path,
+                       help='retry only normal census loads interrupted by ENOSPC with a larger verifier log')
     parser.add_argument('--verification-census', type=Path,
                         help='publish retained normal-load results as the build-time verification stage')
     parser.add_argument('--verdicts', type=Path,
@@ -1494,6 +1513,8 @@ def measurement_main(argv=None):
     args = parser.parse_args(argv)
     if args.retry_census:
         return retry_census(args.retry_census.resolve())
+    if args.retry_log_space:
+        return retry_census(args.retry_log_space.resolve(), log_space=True)
     if args.republish:
         for report in args.republish:
             republish_measurement(report, args.out, rung=args.rung)
