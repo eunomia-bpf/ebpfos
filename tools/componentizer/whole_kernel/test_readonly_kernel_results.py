@@ -2,6 +2,7 @@
 from tools import toolchain
 import csv
 import io
+import json
 import os
 import subprocess
 
@@ -116,11 +117,13 @@ def test_readonly_kernel_results(tmp_path):
     ir = subprocess.check_output([*flags, '-S', '-emit-llvm', '-o', '-'], text=True)
     ir = ir.replace('internal constant [4 x i8] c"abc\\00"', 'external constant [4 x i8], section ".ksyms"')
     plugin = toolchain.path('kernel-globals.so')
-    def check(candidate, name):
+    def check(candidate, name, origins=None):
         out = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
             '-passes=ebpfos-native-kernel-globals,verify', '-S', '-o', '-', '-'],
-            input=candidate, text=True, env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(image)})
+            input=candidate, text=True, env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(image),
+                                            'EBPFOS_RETAINED_ADDRESSES':json.dumps(origins or {})})
         assert '@'+name+' = external ' in out and 'ret ptr @'+name in out
+        return out
 
     check(ir, 'label.2')
     check(ir.replace('[4 x i8]', '[5 x i8]'), 'label.1')
@@ -169,3 +172,24 @@ def test_readonly_kernel_results(tmp_path):
     subprocess.run(['llvm-objcopy-18', '--add-symbol', f'__start_ro_after_init={address:#x}',
                     '--add-symbol', f'__end_ro_after_init={address+4:#x}', image], check=True)
     check(ir, 'counter.2')
+
+    source.write_text('static void callback(void) asm("callback.2");\n'
+                      'static void callback(void) {}\nint main(void) { callback(); return 0; }\n')
+    subprocess.run([*flags, '-no-pie', '-o', image], check=True)
+    def symbol(target):
+        return '__ebpfos_native_address_' + target.encode().hex().upper()
+    old = symbol('callback.1')
+    ir = subprocess.check_output(['clang-18', '-target', 'bpf', '-g', '-x', 'c', '-',
+                                  '-S', '-emit-llvm', '-o', '-'], text=True,
+        input=f'char {old} __attribute__((section(".ksyms"),btf_decl_tag("ksym:name:callback.1")));\n'
+              f'char *address(void) {{ return &{old}; }}\n')
+    ir = ir.replace('dso_local global i8 0', 'external global i8').replace('isDefinition: true', 'isDefinition: false')
+    origin = dict(unit=str(source), file=str(source), line=2, name='callback')
+    assert '!"ksym:name:callback.2"' in check(ir, symbol('callback.2'), {old:origin})
+    for wrong in [dict(origin, line=1), dict(origin, unit='/other.c'), dict(origin, name='other')]:
+        assert '!"ksym:name:callback.1"' in check(ir, old, {old:wrong})
+    check(ir, old, {old:dict(origin, file='/other.c')})
+    symbols = subprocess.check_output(['llvm-nm-18', image], text=True)
+    pc = next(row.split()[0] for row in symbols.splitlines() if row.endswith(' callback.2'))
+    subprocess.run(['llvm-objcopy-18', '--add-symbol', f'alias=0x{pc},local,function', image], check=True)
+    check(ir, old, {old:origin})

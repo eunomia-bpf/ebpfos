@@ -3,6 +3,7 @@
 #include "../native_import_names.h"
 #include "kernel_symbol_addresses.h"
 #include "native_dwarf_image.h"
+#include "llvm/ADT/StringSet.h"
 #include "llvm/DebugInfo/DWARF/DWARFContext.h"
 #include "llvm/DebugInfo/DWARF/DWARFDebugLine.h"
 #include "llvm/DebugInfo/DWARF/DWARFDie.h"
@@ -36,6 +37,11 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   // unit, file, line and C name can identify it in a DWARF 4 image.
   std::map<GlobalVariable *,Key> retained;
   std::set<std::string> units;
+  StringSet<> missing,stems;
+  auto numbered=[](StringRef target,StringRef name) {
+    auto [stem,number]=target.rsplit('.');
+    return stem==name && !number.empty() && number.find_first_not_of("0123456789")==StringRef::npos;
+  };
   if(const char *input=std::getenv("EBPFOS_RETAINED_ADDRESSES")) {
     auto parsed=json::parse(input);
     if(!parsed)consumeError(parsed.takeError());
@@ -47,9 +53,11 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
       auto unit=record->getString("unit"),file=record->getString("file"),name=record->getString("name");
       auto line=record->getInteger("line");
       if(!unit || !file || !name || name->empty() || !line || *line<=0 || *line>UINT32_MAX ||
-         !sys::path::is_absolute(*file) || !sys::path::is_absolute(*unit))continue;
+         !sys::path::is_absolute(*file) || !sys::path::is_absolute(*unit) ||
+         !numbered(nativeImportTarget(*global),*name))continue;
       Key source{file->str(),unsigned(*line),name->str(),unit->str()};
       retained.emplace(global,source);requested.insert(source);units.insert(unit->str());
+      missing.insert(nativeImportTarget(*global));stems.insert(*name);
     }
   }
   if(requested.empty() || !image || !*image)return 0;
@@ -60,16 +68,16 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   auto *object=&native->file;
   std::map<std::string,uint64_t> symbols;
   std::map<uint64_t,std::set<std::string>> addresses;
-  std::set<std::string> local,occupied;
+  StringSet<> local;
   bool symbolsRead=false;
   auto readSymbols=[&] {
     if(symbolsRead)return;
     symbolsRead=true;
     for(auto symbol:object->getBinary()->symbols()) {
-      if(!retained.empty()) {
+      if(!missing.empty()) {
         auto name=symbol.getName();
         if(!name)consumeError(name.takeError());
-        else occupied.insert(name->str());
+        else missing.erase(*name);
       }
       auto type=symbol.getType();
       if(!type){consumeError(type.takeError());continue;}
@@ -80,13 +88,14 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
         if(!address)consumeError(address.takeError());
         continue;
       }
-      symbols.emplace(name->str(),*address);
+      bool unique=symbols.emplace(name->str(),*address).second;
       addresses[*address].insert(name->str());
-      if(!retained.empty()) {
+      if(stems.contains(name->rsplit('.').first)) {
+        if(!unique){local.erase(*name);continue;}
         auto flags=symbol.getFlags();
         if(!flags)consumeError(flags.takeError());
         else if(!(*flags & (object::SymbolRef::SF_Global | object::SymbolRef::SF_Undefined)))
-          local.insert(name->str());
+          local.insert(*name);
       }
     }
   };
@@ -103,7 +112,9 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
       if(units.empty())continue;
       auto *file=unit->getUnitDIE().getName(DINameKind::ShortName);
       auto *dir=unit->getCompilationDir();
-      if(!file || !dir || !units.count(origin=sourceFilePath(dir,file)))continue;
+      if(!file || !dir)continue;
+      origin=sourceFilePath(dir,file);
+      if(!units.count(origin))continue;
     }
     // No declaration key can match a file absent from this line table.
     // Leave unrelated compilation units' DIE trees lazy in LLVM.
@@ -131,7 +142,7 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
             auto found=linkage?symbols.find(linkage):symbols.end();
             if(die.getLowAndHighPC(low,high,section)) {
               if(!origin.empty() && (found==symbols.end() || found->second!=low ||
-                  !local.count(found->first) || addresses[low].size()!=1))
+                  !local.contains(found->first) || !numbered(found->first,name) || addresses[low].size()!=1))
                 unresolved.insert(source);
               else if(found!=symbols.end() && found->second==low)
                 matches[source].insert(found->first);
@@ -150,7 +161,7 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   for(auto &[global,source]:retained) {
     auto found=matches.find(source);
     if(found==matches.end() || found->second.size()!=1 || unresolved.count(source) ||
-       occupied.count(nativeImportTarget(*global).str()))continue;
+       !missing.contains(nativeImportTarget(*global)))continue;
     const auto &actual=*found->second.begin();
     auto name=nativeFunctionAddressName(actual);
     SmallVector<DIGlobalVariableExpression *,1> descriptions;
