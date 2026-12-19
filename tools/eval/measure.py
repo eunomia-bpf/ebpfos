@@ -376,7 +376,9 @@ def prepare_census(argv):
         return 0
 
     def build(unit):
-        emitted = emit_retained_object(units[unit][0], out/unit.name, resolver, ir=unit/'load.bc',
+        root = units[unit][0]
+        ir = Path(root.get('load_ir') or root.get('ir') or unit/'load.bc')
+        emitted = emit_retained_object(root, out/unit.name, resolver, ir=ir,
                                        codegen=compiler/'bpf-codegen', pool_namespace=unit.name,
                                        native_image=resolver.image)
         for entry in units[unit]:
