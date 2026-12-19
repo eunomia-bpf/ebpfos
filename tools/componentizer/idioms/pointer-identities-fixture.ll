@@ -56,6 +56,45 @@ join:
   %value = load volatile i32, ptr %base
   ret i32 %value
 }
+; CHECK-LABEL: define i32 @computed_read(
+; CHECK: getelementptr i8, ptr %a, i64 4
+; CHECK-NEXT: {{.*}}load i32
+; CHECK: getelementptr i8, ptr %b, i64 4
+; CHECK-NEXT: {{.*}}load i32
+; CHECK: join:
+; CHECK-NEXT: %[[VALUE:[^ ]+]] = phi i32
+; CHECK-NEXT: %low = trunc i64 %x to i32
+; CHECK-NEXT: %sum = add i32 %low, 1
+; CHECK-NEXT: %result = xor i32 %[[VALUE]], %sum
+define i32 @computed_read(ptr %a, ptr %b, i1 %pick, i64 %x) {
+entry:
+  br i1 %pick, label %join, label %other
+other:
+  br label %join
+join:
+  %base = phi ptr [ %a, %entry ], [ %b, %other ]
+  %low = trunc i64 %x to i32
+  %field = getelementptr i8, ptr %base, i64 4
+  %sum = add i32 %low, 1
+  %value = load i32, ptr %field
+  %result = xor i32 %value, %sum
+  ret i32 %result
+}
+; CHECK-LABEL: define i32 @aliasing_write(
+; CHECK: %base = phi ptr
+; CHECK-NEXT: store i32 7, ptr %dest
+; CHECK-NEXT: %value = load i32, ptr %base
+define i32 @aliasing_write(ptr %a, ptr %b, ptr %dest, i1 %pick) {
+entry:
+  br i1 %pick, label %join, label %other
+other:
+  br label %join
+join:
+  %base = phi ptr [ %a, %entry ], [ %b, %other ]
+  store i32 7, ptr %dest
+  %value = load i32, ptr %base
+  ret i32 %value
+}
 ; CHECK-LABEL: define void @walk(
 ; CHECK: %[[FIRST:[^ ]+]] = load ptr, ptr %head
 ; CHECK-NEXT: br label %loop

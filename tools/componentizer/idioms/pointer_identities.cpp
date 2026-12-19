@@ -3,6 +3,7 @@
 #include "pointer_ssa_origin.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IRBuilder.h"
@@ -16,18 +17,23 @@ namespace {
 // The two addresses can have different verifier types even when the field
 // offset agrees. Execute exactly one access after the original branch.
 bool separateAccess(Instruction *access, SelectInst *choice = nullptr) {
-  auto *field = dyn_cast<GetElementPtrInst>(access);
-  if (field) {
-    if (!field->hasOneUse() || !field->hasAllConstantIndices()) return false;
-    access = field->getNextNonDebugInstruction();
-  }
+  // Look through pure calculations only. In particular, never move an
+  // access ahead of a call, a memory operation or a control transfer.
+  if (choice && isa<GetElementPtrInst>(access))
+    access = access->getNextNonDebugInstruction();
+  while (!choice && isa<BinaryOperator, CastInst, CmpInst, SelectInst, GetElementPtrInst>(access) &&
+         isSafeToSpeculativelyExecute(access))
+    access = access->getNextNonDebugInstruction();
   auto *load = dyn_cast<LoadInst>(access);
   auto *store = dyn_cast<StoreInst>(access);
   if (!(load && load->isSimple()) && !(store && store->isSimple())) return false;
   Value *address = load ? load->getPointerOperand() : store->getPointerOperand();
-  if (field && address != field) return false;
+  auto *field = dyn_cast<GetElementPtrInst>(address);
+  if (field && (field->getParent() != access->getParent() || !field->hasOneUse() ||
+                !field->hasAllConstantIndices())) return false;
   Value *root = field ? field->getPointerOperand() : address;
   if (choice) {
+    if (choice->getNextNonDebugInstruction() != (field ? field : access)) return false;
     if (choice != root || !choice->hasOneUse() || !choice->getCondition()->hasOneUse() ||
         choice->getTrueValue() == choice->getFalseValue()) return false;
     // Resolve the existing selection once. Freezing its condition prevents
