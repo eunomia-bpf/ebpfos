@@ -80,6 +80,7 @@ void variable(struct owner *p, unsigned i) { p[i].other = 6; }
 def test_entry_record_writes(tmp_path):
     source = tmp_path / 'entry.c'
     source.write_text(r"""
+struct span { unsigned char lead, bytes[7]; } span;
 struct times { unsigned long start, partial, published, other; };
 struct list_head { struct list_head *next, *prev; };
 struct task { unsigned long pad; struct times times; struct list_head node; void *foreign; } current;
@@ -109,6 +110,29 @@ __attribute__((section("component/helper"))) void helper(struct task *p, unsigne
     for path in ('times.start', 'node.next', 'node.prev'):
         assert f'"component.write/current/{path}"' in emitted
     subprocess.run(['llvm-diff-18', ir, bound], check=True)
+
+    # The seven-byte field starts at offset one. Keep aligned stack
+    # accesses in either direction and preserve volatile source transfers.
+    fixture = tmp_path/'copies.ll'
+    fixture.write_text('declare void @llvm.memcpy.p0.p0.i64(ptr,ptr,i64,i1 immarg)\n' + ''.join(
+        f'''define void @{name}(ptr "test.record"="span" %p, ptr %q) {{
+            %slot = alloca [8 x i8], align 8
+            call void @llvm.memcpy.p0.p0.i64(ptr %{dest}, ptr %{src}, i64 8, i1 {volatile})
+            ret void
+        }}\n''' for name, dest, src, volatile in [
+            ('read', 'slot', 'p', 'false'), ('write', 'p', 'slot', 'false'),
+            ('external', 'q', 'p', 'false'), ('unchanged', 'slot', 'p', 'true')]))
+    copies = tmp_path/'copies.bc'
+    subprocess.run([toolchain.path('test-idioms-test_typed_memory_fields'), fixture, image, copies],
+                   check=True)
+    lowered = subprocess.check_output(['llvm-dis-18', copies, '-o', '-'], text=True)
+    for name, widths in [('read', [8, 8, 16, 32]), ('write', [8, 8, 16, 32]),
+                         ('external', [8, 32, 16, 8])]:
+        body = lowered.split('define void @'+name+'(', 1)[1].split('}', 1)[0]
+        for op in ('load', 'store'):
+            assert [int(line.split('volatile i')[1].split(',')[0].split()[0])
+                    for line in body.splitlines() if op+' volatile' in line] == widths
+    assert lowered.count('call void @llvm.memcpy.') == 1
 
 
 def test_selected_cpu_reset_requests(tmp_path):
