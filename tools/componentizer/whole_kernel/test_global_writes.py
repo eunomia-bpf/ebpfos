@@ -20,6 +20,18 @@ extern struct row rows[8] __attribute__((section(".ksyms")));
 unsigned field(int offset) { return rows[offset].value; }
 void forwarded(int *pointer) { *pointer=1; }
 void caller(void) { forwarded(&scalar); }
+unsigned short distance(char *base, char *start, unsigned tail) {
+    return (base + tail) - start;
+}
+unsigned short remaining(char *end, char *base, unsigned used) {
+    return end - (base + used);
+}
+unsigned short span(char *end, unsigned tail, char *base, unsigned used) {
+    return (end + tail) - (base + used);
+}
+unsigned short scaled(int *base, int *start, unsigned tail) {
+    return (char *)(base + tail) - (char *)start;
+}
 '''
 
 
@@ -28,6 +40,14 @@ def test_global_writes(tmp_path):
     bc=tmp_path/'source.bc'
     subprocess.run(['clang-18','-target','bpf','-O1','-g','-fno-inline',
                     '-emit-llvm','-c',source,'-o',bc],check=True)
+    ir = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(toolchain.path('offsets.so')),
+        '-passes=function(ebpfos-constant-pointer-offsets),verify', bc, '-S', '-o', '-'], text=True)
+    body = ir.split('@distance(', 1)[1].split('}', 1)[0]
+    assert 'base.distance = sub i64' in body and 'add i64 %base.distance,' in body
+    assert 'sub i64 %base.distance,' in ir.split('@remaining(', 1)[1].split('}', 1)[0]
+    span = ir.split('@span(', 1)[1].split('}', 1)[0]
+    assert 'add i64 %base.distance,' in span and 'sub i64 %indexed.distance,' in span
+    assert 'base.distance' not in ir.split('@scaled(', 1)[1].split('}', 1)[0]
     run=subprocess.run([toolchain.path('test-whole_kernel-test_global_writes'),bc],
                        check=True,capture_output=True,text=True)
     assert set(run.stdout.splitlines()) == {
