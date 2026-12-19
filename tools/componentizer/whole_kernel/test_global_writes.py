@@ -48,6 +48,28 @@ def test_global_writes(tmp_path):
     span = ir.split('@span(', 1)[1].split('}', 1)[0]
     assert 'add i64 %base.distance,' in span and 'sub i64 %indexed.distance,' in span
     assert 'base.distance' not in ir.split('@scaled(', 1)[1].split('}', 1)[0]
+    # Retained integer expressions can have either association after optimization.
+    for inner, outer, expected in [
+        ('add i64 %i, %q', 'sub nsw i64 %p, %t', 'sub'),
+        ('sub i64 %i, %q', 'add nuw i64 %t, %p', 'add'),
+        ('sub i64 %q, %i', 'add i64 %t, %p', None),
+    ]:
+        fragment = f'''define i32 @delta(ptr %a, ptr %b, i32 %n) {{
+          %p = ptrtoint ptr %a to i64
+          %q = ptrtoint ptr %b to i64
+          %i = zext i32 %n to i64
+          %t = {inner}
+          %v = {outer}
+          %d = trunc i64 %v to i32
+          ret i32 %d
+        }}'''
+        result = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(toolchain.path('offsets.so')),
+            '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-'],
+            text=True, input=fragment)
+        if expected:
+            assert f'%v = {expected} i64 %base.distance, %i' in result
+        else:
+            assert 'base.distance' not in result
     run=subprocess.run([toolchain.path('test-whole_kernel-test_global_writes'),bc],
                        check=True,capture_output=True,text=True)
     assert set(run.stdout.splitlines()) == {
