@@ -184,7 +184,10 @@ def verifier_failure(text):
     found = None
     for line in tail:
         if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
-        if pattern.search(line) and not re.match(r'^\s*\d+:', line) and not ADMISSION.search(line):
+        # The kernel labels policy denials explicitly, including call edges
+        # whose target is printed without any generic error wording.
+        if (line.strip().startswith('safe policy: ') or
+                (pattern.search(line) and not re.match(r'^\s*\d+:', line) and not ADMISSION.search(line))):
             found = line.strip()
     if found is not None:
         return found, last_instruction
