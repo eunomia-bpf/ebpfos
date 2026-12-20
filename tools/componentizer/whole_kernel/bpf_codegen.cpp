@@ -24,6 +24,7 @@
 #include "record_readonly_results.h"
 #include "global_writes.h"
 #include "../idioms/constant_copy_bytes.h"
+#include "../idioms/constant_pointer_arguments.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/CodeGen/MachineModuleInfo.h"
 #include "llvm/CodeGen/Passes.h"
@@ -474,6 +475,8 @@ int main(int argc,char **argv) {
  }
  if(!poolNamespace.empty()) module->setModuleFlag(Module::Warning,"ebpfos.aot.pool.namespace",MDString::get(context,poolNamespace));
  if(!operationBindings.empty() && !bindKoperations(*module,operationBindings,names))return InputFailure;
+ if(!poolNamespace.empty())
+  ebpfos::specializeConstantPointerArguments(*module,ebpfos::ConstantArgumentMode::EntrySelector);
  retainKoperationNames(*module,names);
  std::string message;auto *target=TargetRegistry::lookupTarget("bpf",message);
  if(!target){errs()<<message<<'\n';return TargetFailure;}
