@@ -62,6 +62,7 @@ static void retainByteScanPointers(llvm::Function &function) {
   DominatorTree dominance(function);
   LoopInfo loops(dominance);
   SmallVector<Instruction *, 4> escaping;
+  SmallPtrSet<Value *, 4> scanned;
   for (Loop *loop : loops.getLoopsInPreorder()) {
     if (loop->getNumBlocks() != 1 || !loop->hasDedicatedExits()) continue;
     auto *header = loop->getHeader();
@@ -93,10 +94,34 @@ static void retainByteScanPointers(llvm::Function &function) {
             return global && global->isConstant();
           })) continue;
       escaping.push_back(&phi);
+      scanned.insert(phi.getIncomingValueForBlock(entry));
     }
   }
-  if (!escaping.empty())
-    formLCSSAForInstructions(escaping, dominance, loops, nullptr);
+  if (escaping.empty()) return;
+
+  // A reverse search of the same buffer can make strength reduction
+  // count bytes in the forward scan again. Keep the descending index
+  // separate from its uses after the search as well.
+  for (Loop *loop : loops.getLoopsInPreorder()) {
+    auto *latch = loop->getLoopLatch();
+    if (!latch) continue;
+    for (auto &index : loop->getHeader()->phis()) {
+      if (!index.getType()->isIntegerTy() ||
+          !PatternMatch::match(index.getIncomingValueForBlock(latch),
+              PatternMatch::m_Add(PatternMatch::m_Specific(&index),
+                                  PatternMatch::m_AllOnes())))
+        continue;
+      for (auto *user : index.users()) {
+        auto *addr = dyn_cast<GetElementPtrInst>(user);
+        if (!addr || !loop->contains(addr) || addr->getNumIndices() != 1 ||
+            !addr->getSourceElementType()->isIntegerTy(8) ||
+            !scanned.contains(addr->getPointerOperand())) continue;
+        escaping.push_back(&index);
+        break;
+      }
+    }
+  }
+  formLCSSAForInstructions(escaping, dominance, loops, nullptr);
 }
 
 // Retained AOT entries can predate the resident calling context. Only the

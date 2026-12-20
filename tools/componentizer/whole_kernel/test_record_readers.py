@@ -156,6 +156,58 @@ SLEEPABLE void claim(void) {}
         assert code.count('*(u8 *)') == 1
         assert ' -= r' in code.split('goto -')[-1]
 
+    # A backwards search that returns its index can reintroduce a running
+    # integer offset into the preceding length scan.
+    search = tmp_path/'reverse.ll'
+    search.write_text("""
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+target triple = "bpf"
+define i64 @reverse(ptr %base) section "component/reverse" {
+entry:
+  br label %scan
+scan:
+  %cursor = phi ptr [ %base, %entry ], [ %next, %scan ]
+  %byte = load i8, ptr %cursor
+  %nul = icmp eq i8 %byte, 0
+  %next = getelementptr i8, ptr %cursor, i64 1
+  br i1 %nul, label %end, label %scan
+end:
+  %p = ptrtoint ptr %cursor to i64
+  %q = ptrtoint ptr %base to i64
+  %length = sub i64 %p, %q
+  %n = trunc i64 %length to i32
+  %last = add i32 %n, -2
+  %ok = icmp sgt i32 %last, -1
+  br i1 %ok, label %start, label %absent
+start:
+  %initial = zext nneg i32 %last to i64
+  br label %search
+search:
+  %index = phi i64 [ %initial, %start ], [ %prev, %step ]
+  %addr = getelementptr i8, ptr %base, i64 %index
+  %c = load i8, ptr %addr
+  %match = icmp eq i8 %c, 58
+  br i1 %match, label %found, label %step
+step:
+  %prev = add nsw i64 %index, -1
+  %more = icmp sgt i64 %index, 0
+  br i1 %more, label %search, label %absent
+found:
+  %i = trunc i64 %index to i32
+  %result = add i32 %i, 1
+  %wide = sext i32 %result to i64
+  ret i64 %wide
+absent:
+  ret i64 %length
+}
+""")
+    subprocess.run([toolchain.path('bpf-codegen'), '--type-btf='+str(native),
+                    '-mcpu=v4', '--aot-pool-namespace=0', search, '-o', obj], check=True)
+    reverse = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/reverse', obj],
+                                      text=True)
+    assert ' += r' not in reverse.split('goto -')[0]
+    assert ' -= r' in reverse
+
 
 def test_selected_cpu_reset_requests(tmp_path):
     # A unique caller selects the area. Only the actual writer requests
