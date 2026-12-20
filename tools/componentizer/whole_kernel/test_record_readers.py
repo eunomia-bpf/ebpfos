@@ -144,6 +144,13 @@ int poll_byte(const volatile unsigned char *p, unsigned char value) {
         if (p[i] == value) return i;
     return -1;
 }
+__attribute__((section("component/read_prefix")))
+unsigned read_prefix(const unsigned char *p, unsigned n) {
+    unsigned sum = 0;
+    if (n > 4) n = 4;
+    for (unsigned i = 0; i < n; ++i) sum += p[i];
+    return sum;
+}
 """)
     ir, image, bound = (tmp_path / name for name in ('entry.bc', 'entry.o', 'bound.ll'))
     # Leave both loops intact without attaching an unroll-disable directive.
@@ -201,6 +208,17 @@ SLEEPABLE void claim(void) {}
                                          text=True)
         assert ' += r' not in narrow.split('goto -')[0]
         assert narrow.count('*(u8 *)') == 2
+        for name in ('find_byte', 'poll_byte', 'read_prefix'):
+            scan = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/'+name, obj],
+                                           text=True)
+            expanded = bool(options) and name != 'poll_byte'
+            assert scan.count('*(u8 *)') == (4 if expanded else 1)
+            if expanded:
+                # A mismatch or a short prefix must still stop further reads.
+                loads = scan.split('*(u8 *)')
+                assert all('if ' in gap for gap in loads[1:-1])
+                if name == 'read_prefix':
+                    assert 'if ' in loads[0]
     # The seven-byte field starts at offset one. Keep aligned stack
     # accesses in either direction and preserve volatile source transfers.
     fixture = tmp_path/'copies.ll'
@@ -223,15 +241,6 @@ SLEEPABLE void claim(void) {}
             assert [int(line.split('volatile i')[1].split(',')[0].split()[0])
                     for line in body.splitlines() if op+' volatile' in line] == widths
     assert lowered.count('call void @llvm.memcpy.') == 1
-    for name in ('find_byte', 'poll_byte'):
-            scan = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/'+name, obj],
-                                           text=True)
-            expanded = bool(options) and name == 'find_byte'
-            assert scan.count('*(u8 *)') == (4 if expanded else 1)
-            if expanded:
-                # Each subsequent read must still be guarded by a mismatch.
-                loads = scan.split('*(u8 *)')
-                assert all('if ' in gap for gap in loads[1:-1])
 
 
 def test_selected_cpu_reset_requests(tmp_path):

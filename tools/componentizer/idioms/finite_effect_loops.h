@@ -43,6 +43,11 @@ struct FiniteEffectLoops : llvm::PassInfoMixin<FiniteEffectLoops> {
         auto *latch=loop->getLoopLatch();
         if (!latch || !loop->isLoopExiting(latch)) continue;
         trips=evolution.getSmallConstantTripCount(loop,latch);
+        // A short variable-length read can have a proven maximum but no
+        // fixed count. Use the bound only as the expansion factor. LLVM
+        // retains the source exit test for each reachable shorter length.
+        if (!trips && loop->getExitingBlock()==latch)
+          trips=evolution.getSmallConstantMaxTripCount(loop);
         if (trips<2 || trips>8) continue;
       } else {
         if (loop->getExitingBlock() != loop->getLoopLatch()) continue;
