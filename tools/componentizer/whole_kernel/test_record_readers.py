@@ -391,7 +391,10 @@ __attribute__((section(".text"), noinline))
 unsigned choose(struct record *p, unsigned i) {
     unsigned v = p->value[i];
     switch (i) {
-    case 0: return v + p->value[2];
+    case 0: {
+        volatile unsigned saved = v;
+        return saved + p->value[2];
+    }
     case 3: return v - p->value[4];
     case 7: return v ^ p->value[9];
     default: return v;
@@ -405,7 +408,8 @@ unsigned entry(struct record *p, unsigned i) { return choose(p, SELECTOR); }
         body = subprocess.check_output([*common, '-DSELECTOR='+value, '-S', '-emit-llvm',
                                         selector, '-o', '-'], text=True)
         selector_ir.write_text(body.replace('i32 @choose(', 'fastcc i32 @choose('))
-        subprocess.run([toolchain.path('bpf-codegen'), *options, selector_ir, '-o', selector_obj], check=True)
+        subprocess.run([toolchain.path('bpf-codegen'), *options, '-stack-size-section',
+                        selector_ir, '-o', selector_obj], check=True)
         symbols = subprocess.check_output(['llvm-readelf-18', '-sW', selector_obj], text=True)
         assert any('GLOBAL' in line and line.endswith(' choose') for line in symbols.splitlines())
         copies = [line.split()[-1] for line in symbols.splitlines()
@@ -420,6 +424,12 @@ unsigned entry(struct record *p, unsigned i) { return choose(p, SELECTOR); }
     assert selector_code('i') is None
     code = selector_code('3')
     assert ' + 12)' in code and ' + 16)' in code and code.count('*(u32 *)') == 2
+    # Only the unselected arm needs storage for the volatile local.
+    frames = subprocess.check_output(['llvm-readelf-18', '--stack-sizes', selector_obj], text=True)
+    sizes = {name: int(size) for size, name in (line.split() for line in frames.splitlines()
+                                               if line.strip() and line.strip()[0].isdigit())}
+    assert sizes['choose'] > 0
+    assert [size for name, size in sizes.items() if name.startswith('__ebpfos_constant_args_')] == [0]
 
     selector.write_text("""
 struct record { volatile unsigned value[16]; };

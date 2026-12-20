@@ -360,6 +360,12 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module,
         ConstantFoldTerminator(&block, true);
       }
       removeUnreachableBlocks(*copy);
+      // The discarded arms can leave unused stack slots in the entry
+      // block. BPF frame layout still reserves space for those allocas.
+      if (entrySelector)
+        for (Instruction &inst : make_early_inc_range(copy->getEntryBlock()))
+          if (isa<AllocaInst>(inst) && isInstructionTriviallyDead(&inst))
+            inst.eraseFromParent();
       // Dead blocks may contain calls. Queue only surviving instructions.
       for (Instruction &instruction : instructions(*copy))
         if (auto *site = dyn_cast<CallInst>(&instruction)) pending.push_back(site);
