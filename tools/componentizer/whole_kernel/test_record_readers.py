@@ -156,6 +156,40 @@ SLEEPABLE void claim(void) {}
         assert code.count('*(u8 *)') == 1
         assert ' -= r' in code.split('goto -')[-1]
 
+    # Keep the two-block loop from the inlined string comparison intact.
+    compare = tmp_path/'compare.ll'
+    compare.write_text("""
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+target triple = "bpf"
+define i32 @compare(ptr %a, ptr %b) section "component/compare" {
+entry:
+  br label %loop
+loop:
+  %p = phi ptr [ %a, %entry ], [ %next, %step ]
+  %q = phi ptr [ %b, %entry ], [ %other, %step ]
+  %x = load i8, ptr %p
+  %y = load i8, ptr %q
+  %same = icmp eq i8 %x, %y
+  br i1 %same, label %step, label %different
+step:
+  %next = getelementptr i8, ptr %p, i64 1
+  %other = getelementptr i8, ptr %q, i64 1
+  %end = icmp eq i8 %x, 0
+  br i1 %end, label %done, label %loop
+different:
+  ret i32 1
+done:
+  ret i32 0
+}
+""")
+    subprocess.run([toolchain.path('bpf-codegen'), '--type-btf='+str(native),
+                    '--aot-pool-namespace=0', compare, '-o', obj], check=True)
+    code = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/compare', obj],
+                                   text=True)
+    assert code.count('*(u8 *)') == 2
+    assert ' += r' not in code
+    assert code.count(' += 0x1') == 2
+
 
 def test_selected_cpu_reset_requests(tmp_path):
     # A unique caller selects the area. Only the actual writer requests
