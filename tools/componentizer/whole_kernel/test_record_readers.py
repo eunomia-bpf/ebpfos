@@ -132,9 +132,23 @@ unsigned long fallback(const char *p) {
     while (*end) ++end;
     return end - start;
 }
+__attribute__((section("component/find_byte")))
+int find_byte(const unsigned char *p, unsigned char value) {
+    for (int i = 0; i < 4; ++i)
+        if (p[i] == value) return i;
+    return -1;
+}
+__attribute__((section("component/poll_byte")))
+int poll_byte(const volatile unsigned char *p, unsigned char value) {
+    for (int i = 0; i < 4; ++i)
+        if (p[i] == value) return i;
+    return -1;
+}
 """)
     ir, image, bound = (tmp_path / name for name in ('entry.bc', 'entry.o', 'bound.ll'))
-    flags = ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', source]
+    # Leave both loops intact without attaching an unroll-disable directive.
+    flags = ['clang-18', '-target', 'bpf', '-O1', '-funroll-loops', '-mllvm',
+             '-unroll-threshold=0', '-g', '-c', source]
     subprocess.run([*flags, '-emit-llvm', '-o', ir], check=True)
     subprocess.run([*flags, '-o', image], check=True)
     plugin = toolchain.path('btf-types.so')
@@ -209,6 +223,15 @@ SLEEPABLE void claim(void) {}
             assert [int(line.split('volatile i')[1].split(',')[0].split()[0])
                     for line in body.splitlines() if op+' volatile' in line] == widths
     assert lowered.count('call void @llvm.memcpy.') == 1
+    for name in ('find_byte', 'poll_byte'):
+            scan = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/'+name, obj],
+                                           text=True)
+            expanded = bool(options) and name == 'find_byte'
+            assert scan.count('*(u8 *)') == (4 if expanded else 1)
+            if expanded:
+                # Each subsequent read must still be guarded by a mismatch.
+                loads = scan.split('*(u8 *)')
+                assert all('if ' in gap for gap in loads[1:-1])
 
 
 def test_selected_cpu_reset_requests(tmp_path):
