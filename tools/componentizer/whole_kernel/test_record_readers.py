@@ -98,6 +98,16 @@ void helper(struct task *p, unsigned long now) {
     p->times.other = now;
 }
 __attribute__((section("component/claim"))) void different(void) {}
+extern int inspect(const unsigned char *);
+__attribute__((section("component/find_record")))
+long find_record(const unsigned char *base, const unsigned char *end) {
+    const unsigned char *p = base;
+    while (p < end) {
+        if (inspect(p)) return p - base;
+        p += 16;
+    }
+    return -1;
+}
 __attribute__((section("component/scan")))
 unsigned long scan(const unsigned char *p) {
     const unsigned char *end = p;
@@ -215,6 +225,12 @@ SLEEPABLE void claim(void) {}
         sections = subprocess.check_output(['llvm-readelf-18', '-SW', obj], text=True)
         assert expected in sections
         assert 'component/helper' in sections and 'component/claim' in sections
+        if options:
+            find = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/find_record',
+                                            obj], text=True)
+            assert ' += 0x10' in find
+            assert ' += r' not in find
+            assert ' -= r' in find
         fallback = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/fallback', obj],
                                            text=True)
         checksum = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/checksum', obj],
