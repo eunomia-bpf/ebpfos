@@ -133,10 +133,8 @@ static void retainByteScanPointers(llvm::Function &function) {
     if (!entry || !latch) continue;
     // Two cursors advanced together in a compare loop: keep each
     // pointer step separate so strength reduction cannot merge them.
-    if (loop->getNumBlocks() == 2) {
+    if (loop->getNumBlocks() == 2)
       retainComparisonPointers(*loop, entry);
-      continue;
-    }
     for (auto &phi : header->phis()) {
       if (!phi.getType()->isPointerTy()) continue;
       auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(latch));
