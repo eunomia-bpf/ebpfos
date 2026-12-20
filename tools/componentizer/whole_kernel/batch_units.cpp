@@ -412,11 +412,11 @@ int main(int argc, char **argv) {
     errs() << "CURSOR_RESULT_CONTRACTS functions=" << ebpfos::lowerCursorResultOffsets(*source) << '\n';
     errs() << "FINITE_SYMBOL_RESULT_CONTRACTS functions=" << ebpfos::lowerFiniteSymbolResults(*source) << '\n';
     errs() << "CONSTANT_INDEX_TABLE_SPECIALIZATIONS functions="
-           << ebpfos::specializeConstantPointerArguments(*source,true) << '\n';
+           << ebpfos::specializeConstantPointerArguments(*source,ebpfos::ConstantArgumentMode::IndexTable) << '\n';
     errs() << "NUMERIC_GRAPH_CONTRACTS arguments="
            << ebpfos::markNumericGraphContracts(*source) << '\n';
     errs() << "CONSTANT_RECORD_INPUT_SPECIALIZATIONS functions="
-           << ebpfos::specializeConstantPointerArguments(*source,false,true) << '\n';
+           << ebpfos::specializeConstantPointerArguments(*source,ebpfos::ConstantArgumentMode::RecordTable) << '\n';
     errs() << "CONSTANT_RECORD_INPUT_INLINE calls="
            << ebpfos::inlineConstantRecordArguments(*source) << '\n';
     unsigned addresses = 0;
