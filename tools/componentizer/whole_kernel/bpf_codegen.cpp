@@ -196,20 +196,16 @@ static void retainByteScanPointers(llvm::Function &function) {
             auto *global = dyn_cast<GlobalVariable>(base);
             return global && global->isConstant();
           })) continue;
-      // A second loop over the same buffer can make strength reduction
-      // share an integer index between the two loops, and an end-pointer
-      // branch already consumes the step on the way to the latch. Keep
-      // the step opaque on the backedge so the exit uses the cursor.
-      bool reusedStart = llvm::any_of(start->users(), [&](User *user) {
-        auto *other = dyn_cast<PHINode>(user);
-        return other && other->getParent() != header &&
-               loops.isLoopHeader(other->getParent());
-      });
-      if (switchCursor || endTest || reusedStart || fixedStride) {
-        auto *next = new FreezeInst(step, "scan.next", step->getNextNode());
-        next->setDebugLoc(step->getDebugLoc());
-        phi.setIncomingValueForBlock(latch, next);
-      }
+      // An inspected read, a second use of the length, a second loop
+      // over the same buffer (or a countdown from the scan's length), a
+      // switch cursor, a fixed stride, or an end-pointer branch already
+      // consuming the step can make strength reduction rebuild the address
+      // from an integer index. Only the backedge takes this value and the
+      // next iteration reads through it; keep the step opaque on the
+      // backedge. Constant pool alternatives retain their existing bounds.
+      auto *next = new FreezeInst(step, "scan.next", step->getNextNode());
+      next->setDebugLoc(step->getDebugLoc());
+      phi.setIncomingValueForBlock(latch, next);
       if (length || switchCursor || fixedStride) {
         escaping.push_back(&phi);
         scanned.insert(phi.getIncomingValueForBlock(entry));
