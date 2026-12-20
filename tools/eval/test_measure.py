@@ -104,6 +104,24 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             entries, causes = classify_loads(raw)
             self.assertEqual(entries, {'trusted': 1})
             self.assertEqual(causes, [('first', diagnostic)])
+            from tools.eval.whole_image.verifier_diagnostics import origin_batch
+            bounds = 'invalid access to memory, mem_size=1 off=1 size=1'
+            context = ('Validating read() func#0...\n0: (bf) r3 = r1 ; R1=mem(sz=1) R3=mem(sz=1)\n'
+                       '1: (0f) r3 += r2 ; R2=1 R3=mem(sz=1,imm=1)\n'
+                       '2: (71) r0 = *(u8 *)(r3 +0)\n' + bounds + '\n')
+            detail = 'R3 min value is outside of the allowed memory range\n'
+            batch = tree/'verifications.json'
+            batch.write_text(json.dumps([
+                dict(object='read.o', program='read', function='read', bodies=1, native_sequence=False,
+                     status='rejected', first_error_class='memory_bounds', instruction=2,
+                     first_diagnostic=bounds, diagnostic=log)
+                for log in (context + detail, context.replace('R2=1 ', '') + detail,
+                            context + 'verification time 1 usec\n' + detail)]))
+            origins, entries = origin_batch(batch)
+            self.assertEqual([(r['failed_register'], r['origin']) for r in origins],
+                             [(3, 'entry_argument'), (3, 'unknown')])
+            self.assertEqual(origins[0]['source_argument'], 1)
+            self.assertEqual([r['status'] for r in entries], ['rejected'] * 3)
             records = tree/'raw/verification-kvm/batch-000/run/objects'
             records.mkdir(parents=True)
             (records/'loads.csv.gz').write_bytes(raw.read_bytes())

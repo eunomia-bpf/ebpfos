@@ -292,6 +292,18 @@ def pointer_origin(text, regno, instruction):
             if old.get('origin') == 'stack_address':
                 regs[int(dest)] = dict(old, offset=old['offset'] + value)
             continue
+        # The log prints both operands after an indexed address addition.
+        # The unchanged source identifies which side supplied the buffer.
+        add = re.fullmatch(r'r(\d+) \+= r(\d+)', operation)
+        if add:
+            dest, src = map(int, add.groups())
+            operand = observed.get(src, '')
+            if observed.get(dest, '').startswith('mem('):
+                if operand.startswith('mem('):
+                    regs[dest] = dict(regs.get(src, unknown()))
+                    continue
+                if before.get(dest, '').startswith('mem(') and re.fullmatch(r'-?\d+', operand):
+                    continue
         dest = re.match(r'[rw](\d+) (?:=|[+*/&|^<>-]+=)', operation)
         if dest:
             regs[int(dest[1])] = fact('unknown', index, operation)
@@ -333,9 +345,19 @@ def origin_batch(path):
     rows = read_packed_json(path) if str(path).endswith('.gz') else json.loads(path.read_text())
     classified = []
     for row in rows:
-        match = re.match(r'R(\d+)\b', row['first_diagnostic'])
-        if (row['status'] != 'rejected' or not match or
-                row['first_error_class'] != 'pointer_provenance'):
+        if row['status'] != 'rejected' or row['first_error_class'] not in ('pointer_provenance', 'memory_bounds'):
+            continue
+        diagnostic = row['first_diagnostic']
+        match = re.match(r'R(\d+)\b', diagnostic)
+        if diagnostic.startswith('invalid access to memory, mem_size='):
+            # Only the continuation of the terminating diagnostic names
+            # the register. Earlier paths can fail on a different operand.
+            log = row['diagnostic'].partition('\nverification time ')[0].rstrip()
+            tail = log.rsplit('\n', 2)
+            if len(tail) >= 2 and tail[-2].strip() == diagnostic:
+                match = re.fullmatch(r'R(\d+) (?:min|max) value is outside of the allowed memory range',
+                                     tail[-1].strip())
+        if not match:
             continue
         origin = pointer_origin(row['diagnostic'], int(match[1]), row['instruction'])
         classified.append(dict(**{key: row[key] for key in
