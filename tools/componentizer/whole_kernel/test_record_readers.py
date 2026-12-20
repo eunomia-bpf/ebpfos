@@ -156,17 +156,22 @@ SLEEPABLE void claim(void) {}
         assert code.count('*(u8 *)') == 1
         assert ' -= r' in code.split('goto -')[-1]
 
-    # Keep the two-block loop from the inlined string comparison intact.
+    # Compare a field in each record with the same search key. Sharing
+    # an integer offset across the field and key loses both cursors.
     compare = tmp_path/'compare.ll'
     compare.write_text("""
 target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
 target triple = "bpf"
-define i32 @compare(ptr %a, ptr %b) section "component/compare" {
+define ptr @compare(ptr %first, ptr %key) section "component/compare" {
 entry:
+  br label %record
+record:
+  %node = phi ptr [ %first, %entry ], [ %link, %different ]
+  %field = getelementptr i8, ptr %node, i64 8
   br label %loop
 loop:
-  %p = phi ptr [ %a, %entry ], [ %next, %step ]
-  %q = phi ptr [ %b, %entry ], [ %other, %step ]
+  %p = phi ptr [ %field, %record ], [ %next, %step ]
+  %q = phi ptr [ %key, %record ], [ %other, %step ]
   %x = load i8, ptr %p
   %y = load i8, ptr %q
   %same = icmp eq i8 %x, %y
@@ -177,13 +182,17 @@ step:
   %end = icmp eq i8 %x, 0
   br i1 %end, label %done, label %loop
 different:
-  ret i32 1
+  %link = load ptr, ptr %node
+  %more = icmp ne ptr %link, null
+  br i1 %more, label %record, label %missing
+missing:
+  ret ptr null
 done:
-  ret i32 0
+  ret ptr %node
 }
 """)
     subprocess.run([toolchain.path('bpf-codegen'), '--type-btf='+str(native),
-                    '--aot-pool-namespace=0', compare, '-o', obj], check=True)
+                    '-mcpu=v4', '--aot-pool-namespace=0', compare, '-o', obj], check=True)
     code = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/compare', obj],
                                    text=True)
     assert code.count('*(u8 *)') == 2
