@@ -53,9 +53,9 @@
 #include <optional>
 
 namespace ebpfos {
-// Keep the pointer carried by a byte scan separate from the integer used
-// after the loop. Otherwise strength reduction can turn the load address
-// into a base plus an unbounded integer induction variable.
+// Keep a byte scan's cursor in pointer form through its exits. Otherwise
+// strength reduction can turn the load address into a base plus an
+// unbounded integer induction variable.
 static void retainByteScanPointers(llvm::Function &function) {
   using namespace llvm;
   if (function.size() < 2) return;
@@ -63,13 +63,20 @@ static void retainByteScanPointers(llvm::Function &function) {
   LoopInfo loops(dominance);
   SmallVector<Instruction *, 4> escaping;
   for (Loop *loop : loops.getLoopsInPreorder()) {
-    if (loop->getNumBlocks() != 1 || !loop->hasDedicatedExits()) continue;
     auto *header = loop->getHeader();
     auto *entry = loop->getLoopPredecessor();
-    if (!entry) continue;
+    auto *latch = loop->getLoopLatch();
+    if (!entry || !latch) continue;
+    // Several byte values can share a single increment block. The other
+    // cases may inspect the next byte or resume parsing at the cursor.
+    auto *dispatch = dyn_cast<SwitchInst>(header->getTerminator());
+    if (latch == header) {
+      if (loop->getNumBlocks() != 1 || !loop->hasDedicatedExits()) continue;
+    } else if (loop->getNumBlocks() != 2 || !dispatch ||
+               latch->getSingleSuccessor() != header) continue;
     for (auto &phi : header->phis()) {
       if (!phi.getType()->isPointerTy()) continue;
-      auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(header));
+      auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(latch));
       if (!step || step->getPointerOperand() != &phi ||
           !step->getSourceElementType()->isIntegerTy(8) ||
           step->getNumIndices() != 1 ||
@@ -78,9 +85,10 @@ static void retainByteScanPointers(llvm::Function &function) {
       bool readsByte = false, usedOutside = false;
       for (auto *user : phi.users()) {
         if (auto *load = dyn_cast<LoadInst>(user))
-          readsByte |= load->getParent() == header && load->getType()->isIntegerTy(8);
-        if (auto *bits = dyn_cast<PtrToIntInst>(user))
-          usedOutside |= bits->getParent() != header;
+          readsByte |= load->getParent() == header && load->getType()->isIntegerTy(8) &&
+                       (latch == header || dispatch->getCondition() == load);
+        if (latch == header ? isa<PtrToIntInst>(user) : isa<GetElementPtrInst>(user))
+          usedOutside |= !loop->contains(cast<Instruction>(user));
       }
       if (!readsByte || !usedOutside) continue;
       // Keep the indexed form for a bounded constant pool, including a
