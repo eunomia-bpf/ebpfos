@@ -24,6 +24,10 @@
 #include "record_readonly_results.h"
 #include "global_writes.h"
 #include "../idioms/constant_copy_bytes.h"
+#include "llvm/Analysis/LoopInfo.h"
+#include "llvm/IR/Dominators.h"
+#include "llvm/IR/PatternMatch.h"
+#include "llvm/Transforms/Utils/LoopUtils.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/CodeGen/MachineModuleInfo.h"
 #include "llvm/CodeGen/Passes.h"
@@ -48,6 +52,40 @@
 #include <optional>
 
 namespace ebpfos {
+// Keep the pointer carried by a byte scan separate from the integer used
+// after the loop. Otherwise strength reduction can turn the load address
+// into a base plus an unbounded integer induction variable.
+static void retainByteScanPointers(llvm::Function &function) {
+  using namespace llvm;
+  if (function.size() < 2) return;
+  DominatorTree dominance(function);
+  LoopInfo loops(dominance);
+  SmallVector<Instruction *, 4> escaping;
+  for (Loop *loop : loops.getLoopsInPreorder()) {
+    if (loop->getNumBlocks() != 1 || !loop->hasDedicatedExits()) continue;
+    auto *header = loop->getHeader();
+    for (auto &phi : header->phis()) {
+      if (!phi.getType()->isPointerTy()) continue;
+      auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(header));
+      if (!step || step->getPointerOperand() != &phi ||
+          !step->getSourceElementType()->isIntegerTy(8) ||
+          step->getNumIndices() != 1 ||
+          !PatternMatch::match(step->getOperand(1), PatternMatch::m_One()))
+        continue;
+      bool readsByte = false, usedOutside = false;
+      for (auto *user : phi.users()) {
+        if (auto *load = dyn_cast<LoadInst>(user))
+          readsByte |= load->getParent() == header && load->getType()->isIntegerTy(8);
+        if (auto *bits = dyn_cast<PtrToIntInst>(user))
+          usedOutside |= bits->getParent() != header;
+      }
+      if (readsByte && usedOutside) escaping.push_back(&phi);
+    }
+  }
+  if (!escaping.empty())
+    formLCSSAForInstructions(escaping, dominance, loops, nullptr);
+}
+
 // Retained AOT entries can predate the resident calling context. Only the
 // whole function's own native declaration can request a sleepable section.
 // Calls and component annotations never supply that permission. The kernel
@@ -517,6 +555,8 @@ int main(int argc,char **argv) {
   ebpfos::describeSourceInvariantDereferences(*module,&*facts);
  }
  ebpfos::materializeBooleanResults(*module);
+ if(!poolNamespace.empty())
+  for(Function &function:*module) ebpfos::retainByteScanPointers(function);
  SmallString<256> pendingPath;int outputDescriptor;
  sys::fs::file_status outputStatus;
  auto statusError=sys::fs::status(outputPath,outputStatus,false);
