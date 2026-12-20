@@ -103,6 +103,18 @@ unsigned long scan(const unsigned char *p) {
     while (*end) ++end;
     return end - p;
 }
+__attribute__((section("component/prefix")))
+int prefix(const unsigned char *key, const unsigned char *text, unsigned long size) {
+    const unsigned char *p = key;
+    while (*p) ++p;
+    unsigned long length = p - key;
+    for (unsigned long left = length; left; --left) {
+        unsigned char byte = *text++;
+        if (byte != *key++) return size == 0;
+        if (!byte) break;
+    }
+    return length == size;
+}
 __attribute__((section("component/fallback")))
 unsigned long fallback(const char *p) {
     const char *start = p ? p : "absent";
@@ -155,6 +167,12 @@ SLEEPABLE void claim(void) {}
         # Keep the byte load on the cursor and subtract the base on exit.
         assert code.count('*(u8 *)') == 1
         assert ' -= r' in code.split('goto -')[-1]
+        prefix = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/prefix', obj],
+                                         text=True)
+        # Reusing the length as a loop bound must not turn the first scan
+        # back into a variable offset from the original key.
+        assert ' += r' not in prefix.split('goto -')[0]
+        assert prefix.count('*(u8 *)') == 3
 
 
 def test_selected_cpu_reset_requests(tmp_path):

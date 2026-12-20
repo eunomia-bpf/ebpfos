@@ -53,6 +53,29 @@
 #include <optional>
 
 namespace ebpfos {
+// A second loop can count down the length of the same buffer. In that
+// case the two loops can share an integer induction variable even after
+// the scan's exit value has been separated.
+static bool lengthStartsLoop(llvm::PHINode &cursor, llvm::Value *base,
+                             const llvm::LoopInfo &loops) {
+  using namespace llvm;
+  for (auto *word : cursor.users()) {
+    if (!isa<PtrToIntInst>(word)) continue;
+    for (auto *use : word->users()) {
+      auto *length = dyn_cast<BinaryOperator>(use);
+      if (!length || length->getOpcode() != Instruction::Sub ||
+          length->getOperand(0) != word ||
+          !PatternMatch::match(length->getOperand(1),
+                               PatternMatch::m_PtrToInt(PatternMatch::m_Specific(base))))
+        continue;
+      for (auto *user : length->users())
+        if (auto *phi = dyn_cast<PHINode>(user); phi && loops.isLoopHeader(phi->getParent()) &&
+            phi->getParent() != cursor.getParent()) return true;
+    }
+  }
+  return false;
+}
+
 // Keep the pointer carried by a byte scan separate from the integer used
 // after the loop. Otherwise strength reduction can turn the load address
 // into a base plus an unbounded integer induction variable.
@@ -92,6 +115,13 @@ static void retainByteScanPointers(llvm::Function &function) {
             auto *global = dyn_cast<GlobalVariable>(base);
             return global && global->isConstant();
           })) continue;
+      if (lengthStartsLoop(phi, phi.getIncomingValueForBlock(entry), loops)) {
+        // Only the backedge consumes this value. The next iteration reads
+        // through it, so freezing preserves every defined scan address.
+        auto *next = new FreezeInst(step, "scan.next", step->getNextNode());
+        next->setDebugLoc(step->getDebugLoc());
+        phi.setIncomingValueForBlock(header, next);
+      }
       escaping.push_back(&phi);
     }
   }
