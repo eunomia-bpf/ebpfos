@@ -385,6 +385,23 @@ def test_verified_verdict_survives_the_one_trusted_export_load():
     assert exported_tier({'program': 'e', 'tier': '2'}, {}) == 'native'
 
 
+def test_terminal_safe_policy_diagnostic():
+    from tools.eval.whole_image.verifier_diagnostics import verifier_failure
+
+    call = '14: (8d) callx r0\n'
+    denial = 'safe policy: func#0 insn 14 verified -> unverified: <indirect>'
+    stats = 'verification time 363 usec\nprocessed 14 insns\n'
+    assert verifier_failure(call + denial + ' \n' + stats) == (denial, 14)
+    # A preflight check can report several call edges before any instruction.
+    first = 'safe policy: func#0 insn 40 verified -> unverified: invalidate_folio'
+    last = 'safe policy: func#0 insn 83 verified -> unverified: get_folio'
+    assert verifier_failure(first + '\n' + last + '\n' + stats) == (last, None)
+    # A source comment, a prior instruction or a later load cannot supply the cause.
+    for log in (call + '; ' + denial, denial + '\n' + call, call + stats + denial):
+        assert verifier_failure(log) == (
+            'no terminating verifier diagnostic (last instruction: instruction)', 14)
+
+
 def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypatch):
     import json
     import sys
@@ -845,7 +862,8 @@ int main(void) {
         writer = csv.DictWriter(table, fields, lineterminator='\n');writer.writeheader()
         for i, (tier, code, log) in enumerate([
                 ('verified', 0, ''), ('rejected', -13, "R1 invalid mem access 'scalar'"),
-                ('rejected', -28, 'truncated'), ('load_infrastructure', -2, ''),
+                ('rejected', -28, '14: (8d) callx r0\nsafe policy: func#0 insn 14 verified -> unver'),
+                ('load_infrastructure', -2, ''),
                 ('budget_exceeded', -62, 'load CPU budget exceeded: 60 seconds')]):
             writer.writerow(dict(function='root'+str(i),tier=tier,load_error=code,verified_error=code,
                                  program='entry-'+str(i),verifier_log_level=4,rejection=log,bodies=1))
