@@ -109,6 +109,13 @@ int poll_byte(const volatile unsigned char *p, unsigned char value) {
         if (p[i] == value) return i;
     return -1;
 }
+__attribute__((section("component/read_prefix")))
+unsigned read_prefix(const unsigned char *p, unsigned n) {
+    unsigned sum = 0;
+    if (n > 4) n = 4;
+    for (unsigned i = 0; i < n; ++i) sum += p[i];
+    return sum;
+}
 """)
     ir, image, bound = (tmp_path / name for name in ('entry.bc', 'entry.o', 'bound.ll'))
     # Leave both loops intact without attaching an unroll-disable directive.
@@ -145,15 +152,17 @@ SLEEPABLE void claim(void) {}
         sections = subprocess.check_output(['llvm-readelf-18', '-SW', obj], text=True)
         assert expected in sections
         assert 'component/helper' in sections and 'component/claim' in sections
-        for name in ('find_byte', 'poll_byte'):
+        for name in ('find_byte', 'poll_byte', 'read_prefix'):
             scan = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/'+name, obj],
                                            text=True)
-            expanded = bool(options) and name == 'find_byte'
+            expanded = bool(options) and name != 'poll_byte'
             assert scan.count('*(u8 *)') == (4 if expanded else 1)
             if expanded:
-                # Each subsequent read must still be guarded by a mismatch.
+                # A mismatch or a short prefix must still stop further reads.
                 loads = scan.split('*(u8 *)')
                 assert all('if ' in gap for gap in loads[1:-1])
+                if name == 'read_prefix':
+                    assert 'if ' in loads[0]
 
 
 def test_selected_cpu_reset_requests(tmp_path):
