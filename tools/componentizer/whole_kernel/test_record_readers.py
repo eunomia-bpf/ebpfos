@@ -167,6 +167,18 @@ unsigned read_prefix(const unsigned char *p, unsigned n) {
     for (unsigned i = 0; i < n; ++i) sum += p[i];
     return sum;
 }
+__attribute__((section("component/dispatch")))
+const unsigned char *dispatch(const unsigned char *p, const unsigned char **next) {
+    const unsigned char *start = p;
+    for (;;) {
+        switch (*p) {
+        case 9: case 32: ++p; continue;
+        case 0: *next = p + 1; return p == start ? 0 : start;
+        case 42: *next = p + 2 + p[1]; return start;
+        default: *next = p + 3; return start;
+        }
+    }
+}
 """)
     ir, image, bound = (tmp_path / name for name in ('entry.bc', 'entry.o', 'bound.ll'))
     # Leave both loops intact without attaching an unroll-disable directive.
@@ -244,6 +256,11 @@ SLEEPABLE void claim(void) {}
         # Preserve the advancing pointer and the original end comparison.
         assert '*(u8 *)' in search and 'goto -' in search
         assert ' != r' in search and ' += -0x1' not in search
+        dispatch = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/dispatch', obj],
+                                           text=True)
+        # No variable index in the scan. The exit still reads the length byte.
+        assert ' += r' not in dispatch.split('goto -')[0]
+        assert dispatch.count('*(u8 *)') == 2
     # The seven-byte field starts at offset one. Keep aligned stack
     # accesses in either direction and preserve volatile source transfers.
     fixture = tmp_path/'copies.ll'
