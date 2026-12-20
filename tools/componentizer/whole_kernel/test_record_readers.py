@@ -103,6 +103,13 @@ unsigned long scan(const unsigned char *p) {
     while (*end) ++end;
     return end - p;
 }
+__attribute__((section("component/fallback")))
+unsigned long fallback(const char *p) {
+    const char *start = p ? p : "absent";
+    const char *end = start;
+    while (*end) ++end;
+    return end - start;
+}
 """)
     ir, image, bound = (tmp_path / name for name in ('entry.bc', 'entry.o', 'bound.ll'))
     flags = ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', source]
@@ -137,12 +144,17 @@ SLEEPABLE void claim(void) {}
         sections = subprocess.check_output(['llvm-readelf-18', '-SW', obj], text=True)
         assert expected in sections
         assert 'component/helper' in sections and 'component/claim' in sections
-        if options:
-            code = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/scan', obj],
+        fallback = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/fallback', obj],
                                            text=True)
-            # Keep the byte load on the cursor and subtract the base on exit.
-            assert code.count('*(u8 *)') == 1
-            assert ' -= r' in code.split('goto -')[-1]
+        if not options:
+            indexed = fallback
+            continue
+        assert fallback == indexed
+        code = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/scan', obj],
+                                       text=True)
+        # Keep the byte load on the cursor and subtract the base on exit.
+        assert code.count('*(u8 *)') == 1
+        assert ' -= r' in code.split('goto -')[-1]
 
 
 def test_selected_cpu_reset_requests(tmp_path):

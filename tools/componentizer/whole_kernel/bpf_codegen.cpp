@@ -25,6 +25,7 @@
 #include "global_writes.h"
 #include "../idioms/constant_copy_bytes.h"
 #include "llvm/Analysis/LoopInfo.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/PatternMatch.h"
 #include "llvm/Transforms/Utils/LoopUtils.h"
@@ -64,6 +65,8 @@ static void retainByteScanPointers(llvm::Function &function) {
   for (Loop *loop : loops.getLoopsInPreorder()) {
     if (loop->getNumBlocks() != 1 || !loop->hasDedicatedExits()) continue;
     auto *header = loop->getHeader();
+    auto *entry = loop->getLoopPredecessor();
+    if (!entry) continue;
     for (auto &phi : header->phis()) {
       if (!phi.getType()->isPointerTy()) continue;
       auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(header));
@@ -79,7 +82,17 @@ static void retainByteScanPointers(llvm::Function &function) {
         if (auto *bits = dyn_cast<PtrToIntInst>(user))
           usedOutside |= bits->getParent() != header;
       }
-      if (readsByte && usedOutside) escaping.push_back(&phi);
+      if (!readsByte || !usedOutside) continue;
+      // Keep the indexed form for a bounded constant pool, including a
+      // literal fallback selected alongside a dynamic buffer. Stepping the
+      // pointer itself can hide the fixed limit on that path.
+      SmallVector<const Value *, 4> bases;
+      getUnderlyingObjects(phi.getIncomingValueForBlock(entry), bases);
+      if (llvm::any_of(bases, [](const Value *base) {
+            auto *global = dyn_cast<GlobalVariable>(base);
+            return global && global->isConstant();
+          })) continue;
+      escaping.push_back(&phi);
     }
   }
   if (!escaping.empty())
