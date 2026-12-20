@@ -54,7 +54,7 @@ inline llvm::GlobalVariable *fixedGlobalAllocation(llvm::Value *base) {
 // Scalarized record accesses retain one row address and constant field offsets.
 // Check the complete use graph before refining that row's existing index.
 inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
-                                           llvm::ScalarEvolution &evolution) {
+    llvm::ScalarEvolution &evolution, llvm::function_ref<bool(llvm::GlobalVariable &)> nativeArray) {
   using namespace llvm;
   const auto &layout = function.getParent()->getDataLayout();
   if (!Triple(function.getParent()->getTargetTriple()).isBPF() ||
@@ -103,10 +103,14 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     auto *row = dyn_cast<GetElementPtrInst>(&instruction);
     if (!row) continue;
     auto *global = fixedGlobalAllocation(row->getPointerOperand());
-    auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
-    if (!global || !global->hasDefinitiveInitializer() ||
-        global->isThreadLocal() || global->getAddressSpace() ||
-        global->getSection().contains("percpu")) continue;
+    bool resident = !global;
+    if (resident) global = dyn_cast<GlobalVariable>(row->getPointerOperand());
+    if (!global) continue;
+    auto *array = dyn_cast<ArrayType>(global->getValueType());
+    // Binding removes the initializer. Only recover a whole row of an
+    // exact resident array, never a scalar reinterpretation of its storage.
+    if (resident && (!array || row->getResultElementType() != array->getElementType() ||
+                     !nativeArray(*global))) continue;
     bool scalarView = row->getNumIndices() == 1 &&
         row->getSourceElementType()->isIntegerTy() &&
         (!array || row->getSourceElementType() != array->getElementType());
@@ -207,7 +211,7 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     }
     SmallVector<std::pair<Value *, uint64_t>, 8> pending{{row, offset}};
     SmallPtrSet<Value *, 16> seen;
-    bool accessed = false, supported = true;
+    bool accessed = false, supported = true, written = false;
     SmallVector<LoadInst *, 8> witnesses;
     SmallVector<CallBase *, 4> calls;
     while (!pending.empty() && supported) {
@@ -267,6 +271,7 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
             value->getIntegerBitWidth() > 64 || !isPowerOf2_32(value->getIntegerBitWidth()) ||
             layout.getTypeStoreSize(value) > stride - offset ||
             (!record && (offset || layout.getTypeStoreSize(value) != stride))) { supported = false; break; }
+        if (isa<StoreInst, AtomicRMWInst>(user)) written = true;
         if (auto *load = dyn_cast<LoadInst>(user)) witnesses.push_back(load);
         accessed = true;
       }
@@ -275,6 +280,10 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
       supported &= llvm::any_of(witnesses, [&](LoadInst *load) {
         return dominance.dominates(load, call);
       });
+    // A resident update can be one word RMW, one packed store, or a
+    // scalarized write through several field addresses. Ordinary reads and
+    // escaping addresses keep their existing lowering.
+    if (resident && (!written || !calls.empty())) continue;
     if (supported && accessed) plans.push_back({row, operand, count});
   }
   for (auto [row, operand, count] : plans) {
@@ -398,13 +407,26 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
   for (Instruction &instruction : instructions(function))
     if (auto *gep = dyn_cast<GetElementPtrInst>(&instruction)) geps.push_back(gep);
   // Query loop ranges before modifying any expression used by the analysis.
-  SmallVector<std::pair<GetElementPtrInst *, uint64_t>, 8> plans;
+  struct IndexPlan { GetElementPtrInst *gep; unsigned operand; uint64_t count; };
+  SmallVector<IndexPlan, 8> plans;
   struct CountPlan { llvm::ICmpInst *comparison; unsigned side; uint64_t count; };
   SmallVector<CountPlan, 4> countPlans;
   for (GetElementPtrInst *gep : geps) {
+    // GEP may index the row type directly when the outer zero was folded.
     auto *array = dyn_cast<ArrayType>(gep->getSourceElementType());
-    if (!array || !array->getNumElements() || gep->getNumIndices() < 2) continue;
-    Value *index = gep->getOperand(2);
+    unsigned operand = 2;
+    if (gep->getSourceElementType()->isStructTy()) {
+      auto *base = dyn_cast<GlobalVariable>(gep->getPointerOperand());
+      array = base ? dyn_cast<ArrayType>(base->getValueType()) : nullptr;
+      if (!array || array->getElementType() != gep->getSourceElementType()) continue;
+      operand = 1;
+    } else {
+      if (!array || gep->getNumIndices() < 2) continue;
+      auto *zero = dyn_cast<ConstantInt>(gep->getOperand(1));
+      if (!zero || !zero->isZero()) continue;
+    }
+    if (!array->getNumElements() || gep->getNumIndices() < operand) continue;
+    Value *index = gep->getOperand(operand);
     if (isa<Constant>(index)) continue;
     auto *global = fixedGlobalAllocation(gep->getPointerOperand());
     if (!global) {
@@ -416,18 +438,25 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
       global = dyn_cast<GlobalVariable>(gep->getPointerOperand());
       if (!global || global->getValueType() != array || !nativeArray(*global)) continue;
     } else if (global->getValueType() != array) continue;
-    auto *zero = dyn_cast<ConstantInt>(gep->getOperand(1));
     auto *integer = dyn_cast<IntegerType>(index->getType());
     Type *element = array->getElementType();
-    if (!zero || !zero->isZero() || !integer ||
+    if (!integer ||
         !element->isSized() || layout.getTypeAllocSize(element).isScalable()) continue;
     uint64_t stride = layout.getTypeAllocSize(element).getFixedValue();
     // A whole scalar cell keeps the existing access graph. An exact scalar
     // field of a larger record may instead be accessed directly: its constant
     // displacement must stay wholly within one row of the actual allocation.
     // Bounding that address changes no loaded/stored pointer capability.
-    bool fieldAccess = gep->getNumIndices() > 2;
+    bool fieldAccess = gep->getNumIndices() > operand;
     Type *field = gep->getResultElementType();
+    // LLVM can fold trailing zero indices at any record depth. The first
+    // member is at offset zero, so the displacement below is unchanged.
+    // Leave single-cell rows to the existing whole-cell access graph.
+    while (auto *record = dyn_cast<StructType>(field)) {
+      if (!record->getNumElements() || (!fieldAccess && record->getNumElements() == 1)) break;
+      field = record->getElementType(0);
+      fieldAccess = true;
+    }
     APInt displacement(layout.getIndexSizeInBits(0), 0);
     if (fieldAccess) {
       bool integerField = field->isIntegerTy() && field->getIntegerBitWidth() >= 8 &&
@@ -441,7 +470,7 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
           terms.begin()->second != stride || displacement.isNegative() ||
           displacement.getZExtValue() >= stride ||
           layout.getTypeStoreSize(field) > stride - displacement.getZExtValue()) continue;
-      for (unsigned i = 3; i < gep->getNumOperands(); ++i)
+      for (unsigned i = operand + 1; i < gep->getNumOperands(); ++i)
         if (!isa<ConstantInt>(gep->getOperand(i))) { field = nullptr; break; }
       if (!field) continue;
     }
@@ -512,7 +541,8 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
                 (fieldAccess ? layout.getTypeStoreSize(field) : stride)) {
           accessed = true; continue;
         }
-        if (fieldAccess) { supported = false; break; }
+        // A pointer join selects the address without changing its offset.
+        // Check all uses of the result at the original field width as well.
         if (auto *select = dyn_cast<SelectInst>(user); select && select->getType()->isPointerTy()) {
           pending.push_back(select); continue;
         }
@@ -523,7 +553,7 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
       }
     }
     if (!supported || !accessed) continue;
-    plans.emplace_back(gep, array->getNumElements());
+    plans.push_back({gep, operand, array->getNumElements()});
     // A zero-based unit-step loop that reads this row in its header before
     // any branch cannot execute beyond the allocation on a defined path.
     // Limit its existing scalar exit count to that extent. Early exits and
@@ -586,10 +616,10 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
         (exitsWhenTrue ? ICmpInst::ICMP_ULE : ICmpInst::ICMP_UGT));
     errs() << "FIXED_ARRAY_LOOP_COUNT " << function.getName() << " elements=" << count << '\n';
   }
-  for (auto [gep, count] : plans) {
-    Value *index = gep->getOperand(2);
+  for (auto [gep, operand, count] : plans) {
+    Value *index = gep->getOperand(operand);
     IRBuilder<> builder(gep); builder.SetCurrentDebugLocation(gep->getDebugLoc());
-    gep->setOperand(2, builder.CreateURem(index, ConstantInt::get(cast<IntegerType>(index->getType()),
+    gep->setOperand(operand, builder.CreateURem(index, ConstantInt::get(cast<IntegerType>(index->getType()),
         count), "array.access.index"));
     errs() << "FIXED_ARRAY_INDEX " << function.getName() << " global="
            << gep->getPointerOperand()->getName() << " elements=" << count << '\n';
