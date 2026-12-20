@@ -116,6 +116,36 @@ static void retainComparisonPointers(llvm::Loop &loop, llvm::BasicBlock *entry) 
   }
 }
 
+// A second loop can count down the length of the same buffer. In that
+// case the two loops can share an integer induction variable even after
+// the scan's exit value has been separated.
+static bool lengthStartsLoop(llvm::PHINode &cursor, llvm::Value *base,
+                             const llvm::LoopInfo &loops) {
+  using namespace llvm;
+  auto startsOtherLoop = [&](User *user) {
+    auto *phi = dyn_cast<PHINode>(user);
+    return phi && phi->getParent() != cursor.getParent() &&
+           loops.isLoopHeader(phi->getParent());
+  };
+  for (auto *word : cursor.users()) {
+    if (!isa<PtrToIntInst>(word)) continue;
+    for (auto *use : word->users()) {
+      auto *length = dyn_cast<BinaryOperator>(use);
+      if (!length || length->getOpcode() != Instruction::Sub ||
+          length->getOperand(0) != word ||
+          !PatternMatch::match(length->getOperand(1),
+                               PatternMatch::m_PtrToInt(PatternMatch::m_Specific(base))))
+        continue;
+      // A narrower count can still be strength-reduced with the scan.
+      for (auto *user : length->users())
+        if (startsOtherLoop(user) ||
+            (isa<TruncInst>(user) && llvm::any_of(user->users(), startsOtherLoop)))
+          return true;
+    }
+  }
+  return false;
+}
+
 // Keep the pointer carried by a byte scan separate from the integer used
 // after the loop. Otherwise strength reduction can turn the load address
 // into a base plus an unbounded integer induction variable.
@@ -187,7 +217,7 @@ static void retainByteScanPointers(llvm::Function &function) {
         return other && other->getParent() != header &&
                loops.isLoopHeader(other->getParent());
       });
-      if (endTest || reusedStart) {
+      if (endTest || reusedStart || lengthStartsLoop(phi, start, loops)) {
         auto *next = new FreezeInst(step, "scan.next", step->getNextNode());
         next->setDebugLoc(step->getDebugLoc());
         phi.setIncomingValueForBlock(latch, next);
