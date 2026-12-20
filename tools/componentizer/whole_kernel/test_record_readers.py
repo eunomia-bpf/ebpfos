@@ -97,6 +97,16 @@ void helper(struct task *p, unsigned long now) {
     p->times.other = now;
 }
 __attribute__((section("component/claim"))) void different(void) {}
+extern int inspect(const unsigned char *);
+__attribute__((section("component/find_record")))
+long find_record(const unsigned char *base, const unsigned char *end) {
+    const unsigned char *p = base;
+    while (p < end) {
+        if (inspect(p)) return p - base;
+        p += 16;
+    }
+    return -1;
+}
 __attribute__((section("component/scan")))
 unsigned long scan(const unsigned char *p) {
     const unsigned char *end = p;
@@ -109,6 +119,18 @@ unsigned long fallback(const char *p) {
     const char *end = start;
     while (*end) ++end;
     return end - start;
+}
+__attribute__((section("component/dispatch")))
+const unsigned char *dispatch(const unsigned char *p, const unsigned char **next) {
+    const unsigned char *start = p;
+    for (;;) {
+        switch (*p) {
+        case 9: case 32: ++p; continue;
+        case 0: *next = p + 1; return p == start ? 0 : start;
+        case 42: *next = p + 2 + p[1]; return start;
+        default: *next = p + 3; return start;
+        }
+    }
 }
 """)
     ir, image, bound = (tmp_path / name for name in ('entry.bc', 'entry.o', 'bound.ll'))
@@ -144,6 +166,12 @@ SLEEPABLE void claim(void) {}
         sections = subprocess.check_output(['llvm-readelf-18', '-SW', obj], text=True)
         assert expected in sections
         assert 'component/helper' in sections and 'component/claim' in sections
+        if options:
+            find = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/find_record',
+                                            obj], text=True)
+            assert ' += 0x10' in find
+            assert ' += r' not in find
+            assert ' -= r' in find
         fallback = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/fallback', obj],
                                            text=True)
         if not options:
@@ -155,6 +183,11 @@ SLEEPABLE void claim(void) {}
         # Keep the byte load on the cursor and subtract the base on exit.
         assert code.count('*(u8 *)') == 1
         assert ' -= r' in code.split('goto -')[-1]
+        dispatch = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/dispatch', obj],
+                                           text=True)
+        # No variable index in the scan. The exit still reads the length byte.
+        assert ' += r' not in dispatch.split('goto -')[0]
+        assert dispatch.count('*(u8 *)') == 2
 
 
 def test_selected_cpu_reset_requests(tmp_path):

@@ -53,9 +53,9 @@
 #include <optional>
 
 namespace ebpfos {
-// Keep the pointer carried by a byte scan separate from the integer used
-// after the loop. Otherwise strength reduction can turn the load address
-// into a base plus an unbounded integer induction variable.
+// Keep a fixed-stride cursor separate from addresses and distances derived
+// at scan exits. Otherwise strength reduction can turn a pointer step into
+// a base plus an unbounded integer induction variable.
 static void retainByteScanPointers(llvm::Function &function) {
   using namespace llvm;
   if (function.size() < 2) return;
@@ -63,26 +63,30 @@ static void retainByteScanPointers(llvm::Function &function) {
   LoopInfo loops(dominance);
   SmallVector<Instruction *, 4> escaping;
   for (Loop *loop : loops.getLoopsInPreorder()) {
-    if (loop->getNumBlocks() != 1 || !loop->hasDedicatedExits()) continue;
     auto *header = loop->getHeader();
     auto *entry = loop->getLoopPredecessor();
-    if (!entry) continue;
+    auto *latch = loop->getLoopLatch();
+    if (!entry || !latch) continue;
     for (auto &phi : header->phis()) {
       if (!phi.getType()->isPointerTy()) continue;
-      auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(header));
+      auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(latch));
       if (!step || step->getPointerOperand() != &phi ||
           !step->getSourceElementType()->isIntegerTy(8) ||
           step->getNumIndices() != 1 ||
-          !PatternMatch::match(step->getOperand(1), PatternMatch::m_One()))
+          !PatternMatch::match(step->getOperand(1), PatternMatch::m_StrictlyPositive()))
         continue;
-      bool readsByte = false, usedOutside = false;
+      bool inspected = false, usedOutside = false;
       for (auto *user : phi.users()) {
         if (auto *load = dyn_cast<LoadInst>(user))
-          readsByte |= load->getParent() == header && load->getType()->isIntegerTy(8);
-        if (auto *bits = dyn_cast<PtrToIntInst>(user))
-          usedOutside |= bits->getParent() != header;
+          inspected |= load->getParent() == header;
+        if (auto *call = dyn_cast<CallInst>(user))
+          inspected |= call->getParent() == header && call->getCalledFunction() &&
+                       !call->getCalledFunction()->isIntrinsic() &&
+                       llvm::is_contained(call->args(), &phi);
+        if (isa<PtrToIntInst, GetElementPtrInst>(user))
+          usedOutside |= !loop->contains(cast<Instruction>(user));
       }
-      if (!readsByte || !usedOutside) continue;
+      if (!inspected || !usedOutside) continue;
       // Keep the indexed form for a bounded constant pool, including a
       // literal fallback selected alongside a dynamic buffer. Stepping the
       // pointer itself can hide the fixed limit on that path.
