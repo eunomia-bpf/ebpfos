@@ -124,6 +124,38 @@ bool alignStackSlot(Instruction &inst, const DataLayout &layout) {
   return true;
 }
 
+
+// Keep the zero-extended index visible to the scaled address calculation.
+// For a one-based index the subtraction can otherwise make the multiplier
+// appear unbounded. Both offsets wrap at index width. The intermediate
+// address need not be in bounds, so neither new GEP carries that promise.
+bool separateNegativeBias(GetElementPtrInst &gep, const DataLayout &layout) {
+  if (!gep.getType()->isPointerTy() || gep.getPointerAddressSpace() ||
+      layout.getIndexSizeInBits(0) != 64 || layout.isNonIntegralAddressSpace(0))
+    return false;
+  for (Value *index : gep.indices()) {
+    auto *add = dyn_cast<BinaryOperator>(index);
+    if (!add || add->getOpcode() != Instruction::Add || !add->getType()->isIntegerTy(64) ||
+        !isa<ZExtInst>(add->getOperand(0))) continue;
+    auto *bias = dyn_cast<ConstantInt>(add->getOperand(1));
+    if (!bias || !bias->isNegative()) continue;
+    MapVector<Value *, APInt> terms;
+    APInt offset(64, 0);
+    if (!gep.collectOffset(layout, 64, terms, offset) || terms.size() != 1 ||
+        terms.begin()->first != index) return false;
+    SmallVector<Value *, 4> indices(gep.indices());
+    std::replace(indices.begin(), indices.end(), index, add->getOperand(0));
+    IRBuilder<> builder(&gep);
+    Value *base = builder.CreateGEP(gep.getSourceElementType(), gep.getPointerOperand(), indices);
+    APInt bytes = terms.begin()->second * bias->getValue();
+    gep.replaceAllUsesWith(builder.CreateGEP(builder.getInt8Ty(), base,
+        builder.getInt(bytes), "index.bias"));
+    gep.eraseFromParent();
+    return true;
+  }
+  return false;
+}
+
 struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
   std::unique_ptr<ebpfos::ImageTypes> types;
   // Binding drops the initializer. Match the allocated table and each
@@ -211,6 +243,10 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         auto *result=canonical(constant);
         if (result!=constant) {operand.set(result);changed=true;}
       }
+    if (Triple(function.getParent()->getTargetTriple()).isBPF())
+      for (auto *inst : instructions)
+        if (auto *gep = dyn_cast<GetElementPtrInst>(inst))
+          changed |= separateNegativeBias(*gep, layout);
     for (auto *inst : differences) changed |= separateByteIndex(inst, layout);
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
   }
