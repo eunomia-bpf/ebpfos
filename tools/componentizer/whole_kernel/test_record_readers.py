@@ -123,6 +123,20 @@ unsigned sum_bytes(const unsigned char *p) {
     unsigned sum = 0;
     for (unsigned left = end - p; left; --left)
         sum += *p++;
+__attribute__((section("component/find_byte")))
+int find_byte(const unsigned char *p, unsigned long size, unsigned char needle) {
+    const unsigned char *end = p + size;
+    if (p >= end) return 0;
+    do {
+        if (*p == needle) return 1;
+        ++p;
+    } while (p != end);
+    return 0;
+}
+__attribute__((section("component/checksum")))
+unsigned checksum(const unsigned char *p, const unsigned char *end) {
+    unsigned sum = 0;
+    do { sum += *p++; } while (p != end);
     return sum;
 }
 __attribute__((section("component/fallback")))
@@ -189,10 +203,14 @@ SLEEPABLE void claim(void) {}
         assert 'component/helper' in sections and 'component/claim' in sections
         fallback = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/fallback', obj],
                                            text=True)
+        checksum = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/checksum', obj],
+                                           text=True)
         if not options:
             indexed = fallback
+            counted = checksum
             continue
         assert fallback == indexed
+        assert checksum == counted
         code = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/scan', obj],
                                        text=True)
         # Keep the byte load on the cursor and subtract the base on exit.
@@ -219,6 +237,11 @@ SLEEPABLE void claim(void) {}
                 assert all('if ' in gap for gap in loads[1:-1])
                 if name == 'read_prefix':
                     assert 'if ' in loads[0]
+        search = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/find_byte', obj],
+                                         text=True)
+        # Preserve the advancing pointer and the original end comparison.
+        assert '*(u8 *)' in search and 'goto -' in search
+        assert ' != r' in search and ' += -0x1' not in search
     # The seven-byte field starts at offset one. Keep aligned stack
     # accesses in either direction and preserve volatile source transfers.
     fixture = tmp_path/'copies.ll'

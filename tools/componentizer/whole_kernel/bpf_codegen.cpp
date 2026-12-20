@@ -67,13 +67,13 @@ static void retainByteScanPointers(llvm::Function &function) {
   LoopInfo loops(dominance);
   SmallVector<Instruction *, 4> escaping;
   for (Loop *loop : loops.getLoopsInPreorder()) {
-    if (loop->getNumBlocks() != 1 || !loop->hasDedicatedExits()) continue;
     auto *header = loop->getHeader();
     auto *entry = loop->getLoopPredecessor();
-    if (!entry) continue;
+    auto *latch = loop->getLoopLatch();
+    if (!entry || !latch) continue;
     for (auto &phi : header->phis()) {
       if (!phi.getType()->isPointerTy()) continue;
-      auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(header));
+      auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(latch));
       if (!step || step->getPointerOperand() != &phi ||
           !step->getSourceElementType()->isIntegerTy(8) ||
           step->getNumIndices() != 1 ||
@@ -86,7 +86,24 @@ static void retainByteScanPointers(llvm::Function &function) {
         if (auto *bits = dyn_cast<PtrToIntInst>(user))
           usedOutside |= bits->getParent() != header;
       }
-      if (!readsByte || !usedOutside) continue;
+      bool length = loop->getNumBlocks() == 1 && loop->hasDedicatedExits() &&
+                    readsByte && usedOutside;
+      // A scan may compare the advanced pointer with its end before
+      // reading the next byte, or read the current byte and then advance.
+      auto *branch = dyn_cast<BranchInst>(step->getParent()->getTerminator());
+      auto *cmp = branch && branch->isConditional()
+                      ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
+      // Leave simple counted loops alone. In particular, a fixed-size
+      // checksum can rely on the counter to bound its last byte load.
+      bool endTest = latch != header && cmp && cmp->isEquality() &&
+                     ((cmp->getOperand(0) == step && loop->isLoopInvariant(cmp->getOperand(1))) ||
+                      (cmp->getOperand(1) == step && loop->isLoopInvariant(cmp->getOperand(0)))) &&
+                     loop->isLoopExiting(step->getParent()) &&
+                     (readsByte || llvm::any_of(step->users(), [&](User *user) {
+                       auto *load = dyn_cast<LoadInst>(user);
+                       return load && loop->contains(load) && load->getType()->isIntegerTy(8);
+                     }));
+      if (!length && !endTest) continue;
       // Keep the indexed form for a bounded constant pool, including a
       // literal fallback selected alongside a dynamic buffer. Stepping the
       // pointer itself can hide the fixed limit on that path.
@@ -98,18 +115,20 @@ static void retainByteScanPointers(llvm::Function &function) {
             return global && global->isConstant();
           })) continue;
       // A second loop over the same buffer can make strength reduction
-      // share an integer index between the two loops. Keep the pointer
-      // step independent on the backedge, where the next trip reads it.
-      if (llvm::any_of(start->users(), [&](User *user) {
-            auto *other = dyn_cast<PHINode>(user);
-            return other && other->getParent() != header &&
-                   loops.isLoopHeader(other->getParent());
-          })) {
+      // share an integer index between the two loops, and an end-pointer
+      // branch already consumes the step on the way to the latch. Keep
+      // the step opaque on the backedge so the exit uses the cursor.
+      bool reusedStart = llvm::any_of(start->users(), [&](User *user) {
+        auto *other = dyn_cast<PHINode>(user);
+        return other && other->getParent() != header &&
+               loops.isLoopHeader(other->getParent());
+      });
+      if (endTest || reusedStart) {
         auto *next = new FreezeInst(step, "scan.next", step->getNextNode());
         next->setDebugLoc(step->getDebugLoc());
-        phi.setIncomingValueForBlock(header, next);
+        phi.setIncomingValueForBlock(latch, next);
       }
-      escaping.push_back(&phi);
+      if (length) escaping.push_back(&phi);
     }
   }
   if (!escaping.empty())
