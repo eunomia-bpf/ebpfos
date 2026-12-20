@@ -406,6 +406,87 @@ def test_record_readers(tmp_path):
     subprocess.run(['llvm-diff-18', compiled/'0/lowered.bc', census/'0/load.bc',
                     'scalar.clone'], check=True)
 
+    # A constant switch selector can also index the caller's record. Keep
+    # the public body for other callers and specialize just the literal call.
+    selector, selector_ir, selector_obj = (tmp_path/name for name in ('selector.c', 'selector.ll', 'selector.o'))
+    selector.write_text("""
+struct record { volatile unsigned value[16]; };
+__attribute__((section(".text"), noinline))
+unsigned choose(struct record *p, unsigned i) {
+    unsigned v = p->value[i];
+    switch (i) {
+    case 0: {
+        volatile unsigned saved = v;
+        return saved + p->value[2];
+    }
+    case 3: return v - p->value[4];
+    case 7: return v ^ p->value[9];
+    default: return v;
+    }
+}
+__attribute__((section("component/entry")))
+unsigned entry(struct record *p, unsigned i) { return choose(p, SELECTOR); }
+""")
+    def selector_code(value, *, aot=True):
+        options = ['--aot-pool-namespace=0'] if aot else []
+        body = subprocess.check_output([*common, '-DSELECTOR='+value, '-S', '-emit-llvm',
+                                        selector, '-o', '-'], text=True)
+        selector_ir.write_text(body.replace('i32 @choose(', 'fastcc i32 @choose('))
+        subprocess.run([toolchain.path('bpf-codegen'), *options, '-stack-size-section',
+                        selector_ir, '-o', selector_obj], check=True)
+        symbols = subprocess.check_output(['llvm-readelf-18', '-sW', selector_obj], text=True)
+        assert any('GLOBAL' in line and line.endswith(' choose') for line in symbols.splitlines())
+        copies = [line.split()[-1] for line in symbols.splitlines()
+                  if 'FUNC' in line and 'LOCAL' in line and '__ebpfos_constant_args_choose' in line]
+        if not copies:
+            return None
+        copy, = copies
+        return subprocess.check_output(['llvm-objdump-18', '-d', '--no-print-imm-hex',
+                                        '--disassemble-symbols='+copy, selector_obj], text=True)
+
+    assert selector_code('3', aot=False) is None
+    assert selector_code('i') is None
+    code = selector_code('3')
+    assert ' + 12)' in code and ' + 16)' in code and code.count('*(u32 *)') == 2
+    # Only the unselected arm needs storage for the volatile local.
+    frames = subprocess.check_output(['llvm-readelf-18', '--stack-sizes', selector_obj], text=True)
+    sizes = {name: int(size) for size, name in (line.split() for line in frames.splitlines()
+                                               if line.strip() and line.strip()[0].isdigit())}
+    assert sizes['choose'] > 0
+    assert [size for name, size in sizes.items() if name.startswith('__ebpfos_constant_args_')] == [0]
+
+    selector.write_text("""
+struct record { volatile unsigned value[16]; };
+__attribute__((section(".text"), noinline))
+unsigned choose(struct record *p, unsigned i, unsigned flags) {
+    if (flags & 2) p->value[i] = 42;
+    return p->value[0];
+}
+__attribute__((section("component/entry")))
+unsigned entry(struct record *p, unsigned i, unsigned flags) {
+    return choose(p, i, SELECTOR);
+}
+""")
+    assert selector_code('flags') is None
+    assert selector_code('6') is None
+
+    # A masked subscript resolves both the guard and the field address.
+    selector.write_text("""
+struct record { volatile unsigned value[16]; };
+__attribute__((section(".text"), noinline))
+unsigned choose(struct record *p, unsigned long i) {
+    if (i & 2) p->value[i] = 42;
+    return p->value[0];
+}
+__attribute__((section("component/entry")))
+unsigned entry(struct record *p, unsigned long i) { return choose(p, SELECTOR); }
+""")
+    assert selector_code('i') is None
+    for value in ('4', '6'):
+        code = selector_code(value)
+        assert 'if ' not in code and code.count('*(u32 *)') == (2 if value == '6' else 1)
+        assert (' + 24)' in code) == (value == '6')
+
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.
     cast_source=tmp_path/'cast.c'
