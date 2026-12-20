@@ -59,6 +59,11 @@ namespace ebpfos {
 static bool lengthStartsLoop(llvm::PHINode &cursor, llvm::Value *base,
                              const llvm::LoopInfo &loops) {
   using namespace llvm;
+  auto startsOtherLoop = [&](User *user) {
+    auto *phi = dyn_cast<PHINode>(user);
+    return phi && phi->getParent() != cursor.getParent() &&
+           loops.isLoopHeader(phi->getParent());
+  };
   for (auto *word : cursor.users()) {
     if (!isa<PtrToIntInst>(word)) continue;
     for (auto *use : word->users()) {
@@ -68,9 +73,11 @@ static bool lengthStartsLoop(llvm::PHINode &cursor, llvm::Value *base,
           !PatternMatch::match(length->getOperand(1),
                                PatternMatch::m_PtrToInt(PatternMatch::m_Specific(base))))
         continue;
+      // A narrower count can still be strength-reduced with the scan.
       for (auto *user : length->users())
-        if (auto *phi = dyn_cast<PHINode>(user); phi && loops.isLoopHeader(phi->getParent()) &&
-            phi->getParent() != cursor.getParent()) return true;
+        if (startsOtherLoop(user) ||
+            (isa<TruncInst>(user) && llvm::any_of(user->users(), startsOtherLoop)))
+          return true;
     }
   }
   return false;

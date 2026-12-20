@@ -115,6 +115,15 @@ int prefix(const unsigned char *key, const unsigned char *text, unsigned long si
     }
     return length == size;
 }
+__attribute__((section("component/sum_bytes")))
+unsigned sum_bytes(const unsigned char *p) {
+    const unsigned char *end = p;
+    while (*end) ++end;
+    unsigned sum = 0;
+    for (unsigned left = end - p; left; --left)
+        sum += *p++;
+    return sum;
+}
 __attribute__((section("component/fallback")))
 unsigned long fallback(const char *p) {
     const char *start = p ? p : "absent";
@@ -173,6 +182,10 @@ SLEEPABLE void claim(void) {}
         # back into a variable offset from the original key.
         assert ' += r' not in prefix.split('goto -')[0]
         assert prefix.count('*(u8 *)') == 3
+        narrow = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/sum_bytes', obj],
+                                         text=True)
+        assert ' += r' not in narrow.split('goto -')[0]
+        assert narrow.count('*(u8 *)') == 2
 
 
 def test_selected_cpu_reset_requests(tmp_path):
