@@ -88,12 +88,25 @@ static void retainByteScanPointers(llvm::Function &function) {
       // Keep the indexed form for a bounded constant pool, including a
       // literal fallback selected alongside a dynamic buffer. Stepping the
       // pointer itself can hide the fixed limit on that path.
+      auto *start = phi.getIncomingValueForBlock(entry);
       SmallVector<const Value *, 4> bases;
-      getUnderlyingObjects(phi.getIncomingValueForBlock(entry), bases);
+      getUnderlyingObjects(start, bases);
       if (llvm::any_of(bases, [](const Value *base) {
             auto *global = dyn_cast<GlobalVariable>(base);
             return global && global->isConstant();
           })) continue;
+      // A second loop over the same buffer can make strength reduction
+      // share an integer index between the two loops. Keep the pointer
+      // step independent on the backedge, where the next trip reads it.
+      if (llvm::any_of(start->users(), [&](User *user) {
+            auto *other = dyn_cast<PHINode>(user);
+            return other && other->getParent() != header &&
+                   loops.isLoopHeader(other->getParent());
+          })) {
+        auto *next = new FreezeInst(step, "scan.next", step->getNextNode());
+        next->setDebugLoc(step->getDebugLoc());
+        phi.setIncomingValueForBlock(header, next);
+      }
       escaping.push_back(&phi);
     }
   }
