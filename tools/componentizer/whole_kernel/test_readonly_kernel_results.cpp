@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "readonly_results.h"
 #include "native_scalar_results.h"
+#include "../idioms/pointer_predicates.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/DebugInfo.h"
@@ -27,6 +28,36 @@ static void show(Module &module,unsigned phase) {
  }
 }
 int main(int argc,char **argv) {
+ // Preserve short-circuit null tests for both branches and returned values.
+ for(bool either:{false,true})for(unsigned mode=0;mode<5;++mode) {
+  LLVMContext context;Module m("null-tests",context);
+  m.setTargetTriple(mode==4 ? "x86_64" : "bpfel");
+  auto *ptr=PointerType::getUnqual(context);
+  auto *bit=Type::getInt1Ty(context);
+  auto *signature=FunctionType::get(bit,{ptr,ptr,bit},false);
+  auto *fn=Function::Create(signature,GlobalValue::ExternalLinkage,"test",m);
+  auto *entry=BasicBlock::Create(context,"entry",fn);
+  IRBuilder<> b(entry);
+  auto *left=either ? b.CreateIsNotNull(fn->getArg(0)) : b.CreateIsNull(fn->getArg(0));
+  Value *right=either ? b.CreateIsNotNull(fn->getArg(1)) : b.CreateIsNull(fn->getArg(1));
+  if(mode==2)right=fn->getArg(2);
+  if(mode==3)right=b.CreateNot(right);
+  auto *value=either ? b.CreateSelect(left,b.getTrue(),right) : b.CreateSelect(left,right,b.getFalse());
+  if(mode==0) {
+   auto *yes=BasicBlock::Create(context,"yes",fn),*no=BasicBlock::Create(context,"no",fn);
+   b.CreateCondBr(value,yes,no);
+   for(auto *block:{yes,no}) {
+    b.SetInsertPoint(block);
+    auto *phi=b.CreatePHI(bit,1);phi->addIncoming(fn->getArg(2),entry);
+    b.CreateRet(phi);
+   }
+  } else b.CreateRet(value);
+  assert(ebpfos::lowerPointerSelects(m)==unsigned(mode<2));
+  assert(!verifyModule(m,&errs()));
+  assert(!ebpfos::lowerPointerSelects(m));
+  if(mode==0)assert(cast<BranchInst>(entry->getTerminator())->getCondition()==left);
+  if(mode==1)assert(isa<FreezeInst>(cast<BranchInst>(entry->getTerminator())->getCondition()));
+ }
  // Materialize logical Boolean results, without deriving byte ranges
  // from a native field's source-only range metadata.
  for(unsigned bits:{1u,8u,16u,32u,64u})for(unsigned mode=0;mode<4;++mode) {

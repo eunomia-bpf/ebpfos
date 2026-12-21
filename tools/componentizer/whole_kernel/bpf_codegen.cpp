@@ -2,6 +2,7 @@
 #include "bpf_spill_layout.h"
 #include "fixed_arity_calls.h"
 #include "../idioms/image_nonnull_contracts.h"
+#include "../idioms/pointer_predicates.h"
 #include "../debug_linkage.h"
 #include "llvm/IR/IntrinsicsBPF.h"
 #include "llvm/IR/InlineAsm.h"
@@ -570,6 +571,7 @@ int main(int argc,char **argv) {
   if(!facts)return InputFailure;
   ebpfos::describeSourceInvariantDereferences(*module,&*facts);
  }
+ ebpfos::lowerPointerSelects(*module);
  ebpfos::materializeBooleanResults(*module);
  if(!poolNamespace.empty())
   for(Function &function:*module) ebpfos::retainByteScanPointers(function);
