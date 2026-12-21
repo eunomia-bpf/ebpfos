@@ -104,6 +104,27 @@ unsigned long scan(const unsigned char *p) {
     while (*end) ++end;
     return end - p;
 }
+__attribute__((section("component/prefix")))
+int prefix(const unsigned char *key, const unsigned char *text, unsigned long size) {
+    const unsigned char *p = key;
+    while (*p) ++p;
+    unsigned long length = p - key;
+    for (unsigned long left = length; left; --left) {
+        unsigned char byte = *text++;
+        if (byte != *key++) return size == 0;
+        if (!byte) break;
+    }
+    return length == size;
+}
+__attribute__((section("component/sum_bytes")))
+unsigned sum_bytes(const unsigned char *p) {
+    const unsigned char *end = p;
+    while (*end) ++end;
+    unsigned sum = 0;
+    for (unsigned left = end - p; left; --left)
+        sum += *p++;
+    return sum;
+}
 __attribute__((section("component/fallback")))
 unsigned long fallback(const char *p) {
     const char *start = p ? p : "absent";
@@ -156,6 +177,16 @@ SLEEPABLE void claim(void) {}
         # Keep the byte load on the cursor and subtract the base on exit.
         assert code.count('*(u8 *)') == 1
         assert ' -= r' in code.split('goto -')[-1]
+        prefix = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/prefix', obj],
+                                         text=True)
+        # Reusing the length as a loop bound must not turn the first scan
+        # back into a variable offset from the original key.
+        assert ' += r' not in prefix.split('goto -')[0]
+        assert prefix.count('*(u8 *)') == 3
+        narrow = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/sum_bytes', obj],
+                                         text=True)
+        assert ' += r' not in narrow.split('goto -')[0]
+        assert narrow.count('*(u8 *)') == 2
     # The seven-byte field starts at offset one. Keep aligned stack
     # accesses in either direction and preserve volatile source transfers.
     fixture = tmp_path/'copies.ll'
