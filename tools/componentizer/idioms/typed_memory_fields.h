@@ -3,6 +3,7 @@
 #include "../btf_image_types.h"
 #include "scalar_write_region.h"
 #include "llvm/ADT/STLFunctionalExtras.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/InstIterator.h"
@@ -86,11 +87,26 @@ inline unsigned lowerFieldMemoryCopies(llvm::Function &function,
     locate(memory->getRawDest());
     if(transfer)locate(transfer->getRawSource());
     if(!known || !valid || cuts.size()==2)continue;
+    // A field boundary can start an odd distance into a stack record.
+    // Choose a natural width at both stack endpoints before the individual
+    // accesses become volatile. Keep the original cuts and transfer order.
+    SmallVector<Align,2> stack;
+    auto stackEndpoint=[&](Value *ptr,MaybeAlign alignment) {
+      int64_t displacement;
+      auto *slot=dyn_cast<AllocaInst>(GetPointerBaseWithConstantOffset(
+          ptr,displacement,types.layout));
+      if(slot)stack.push_back(std::max(alignment.valueOrOne(),
+                                      commonAlignment(slot->getAlign(),displacement)));
+    };
+    stackEndpoint(memory->getRawDest(),memory->getDestAlign());
+    stackEndpoint(transfer->getRawSource(),transfer->getSourceAlign());
     struct Piece {uint64_t offset;unsigned bytes;};SmallVector<Piece,16> pieces;
     for(auto point=cuts.begin(),next=std::next(point);next!=cuts.end();++point,++next) {
       uint64_t offset=*point;
       while(offset<*next) {
         unsigned width=8;
+        for(Align base:stack)
+          width=std::min<uint64_t>(width,commonAlignment(base,offset).value());
         while(width>*next-offset)width/=2;
         pieces.push_back({offset,width});offset+=width;
       }
