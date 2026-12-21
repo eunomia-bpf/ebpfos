@@ -49,10 +49,11 @@ struct NaturalSpillAlignment : MachineFunctionPass {
    }
    if(valid && used && !frame.getObjectAllocation(index))selected.push_back(index);
   }
-  // Place narrow slots consecutively after existing wide objects. Merely
-  // changing alignment leaves holes between alternating wide/narrow slots.
+  // The verifier tracks a scalar spill only at an eight-byte-aligned
+  // offset. Keep each narrow slot at that offset so a reloaded value
+  // keeps its narrowed bounds.
   for(int old:selected) {
-   int replacement=frame.CreateSpillStackObject(4,Align(4));
+   int replacement=frame.CreateSpillStackObject(4,Align(8));
    for(auto &block:function)for(auto &instruction:block) {
     bool replaced=false;
     for(auto &operand:instruction.operands())
@@ -62,7 +63,7 @@ struct NaturalSpillAlignment : MachineFunctionPass {
      for(auto *access:instruction.memoperands())
       memory.push_back(function.getMachineMemOperand(
           MachinePointerInfo::getFixedStack(function,replacement),access->getFlags(),
-          access->getSize(),Align(4),access->getAAInfo(),access->getRanges(),
+          access->getSize(),Align(8),access->getAAInfo(),access->getRanges(),
           access->getSyncScopeID(),access->getSuccessOrdering(),access->getFailureOrdering()));
      instruction.setMemRefs(function,memory);
     }
