@@ -7,6 +7,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/IR/PatternMatch.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/KnownBits.h"
@@ -45,6 +46,30 @@ std::optional<BaseOffset> recover(Value *value,const DataLayout &layout,
   result->offset+=op->getOpcode()==Instruction::Sub?-constant->getValue():constant->getValue();
   return result;
 }
+// Integer reassociation can leave p - (i + q) or (i - q) + p before a
+// narrowing use. Keep the difference wide so only scalars see the index.
+bool separateIntegerIndex(Instruction &inst, const DataLayout &layout) {
+  using namespace PatternMatch;
+  if (!inst.getType()->isIntegerTy(64) || inst.use_empty() ||
+      layout.isNonIntegralAddressSpace(0) || layout.getPointerSizeInBits(0) != 64)
+    return false;
+  Value *p, *q, *index;
+  auto extended = m_CombineAnd(m_Value(index), m_ZExt(m_Value()));
+  auto left = m_PtrToInt(m_Value(p)), right = m_PtrToInt(m_Value(q));
+  if (!match(&inst, m_Sub(left, m_OneUse(m_c_Add(extended, right)))) &&
+      !match(&inst, m_c_Add(m_OneUse(m_Sub(extended, right)), left)))
+    return false;
+  if (p->getType()->getPointerAddressSpace() || q->getType()->getPointerAddressSpace())
+    return false;
+  IRBuilder<> builder(&inst);
+  Value *distance = builder.CreateSub(builder.CreatePtrToInt(p, inst.getType()),
+                                      builder.CreatePtrToInt(q, inst.getType()), "base.distance");
+  // Reassociation preserves the modular result, not intermediate no-wrap facts.
+  inst.dropPoisonGeneratingFlags();
+  inst.setOperand(0, distance);
+  inst.setOperand(1, index);
+  return true;
+}
 // A narrow distance (p + i) - (q + j) can select a 32-bit add on a pointer.
 // Subtract the bases first so only the scalar distance is indexed. Integral
 // byte GEP and subtraction wrap at the same width here. No common object,
@@ -79,6 +104,26 @@ bool separateByteIndex(Instruction *inst, const DataLayout &layout) {
   if (rhs) { right->eraseFromParent(); rhs->eraseFromParent(); }
   return true;
 }
+// The stack verifier needs natural alignment even for a packed source type.
+// Move the private slot, leaving field offsets and access semantics intact.
+bool alignStackSlot(Instruction &inst, const DataLayout &layout) {
+  auto *load = dyn_cast<LoadInst>(&inst);
+  auto *store = dyn_cast<StoreInst>(&inst);
+  if (!load && !store) return false;
+  Type *type = load ? load->getType() : store->getValueOperand()->getType();
+  if (!type->isIntegerTy() && !type->isPointerTy()) return false;
+  uint64_t width = layout.getTypeStoreSize(type).getFixedValue();
+  if (width != 2 && width != 4 && width != 8) return false;
+  Value *ptr = load ? load->getPointerOperand() : store->getPointerOperand();
+  int64_t offset;
+  auto *slot = dyn_cast<AllocaInst>(GetPointerBaseWithConstantOffset(ptr, offset, layout));
+  if (!slot || !slot->isStaticAlloca() || slot->isSwiftError() || slot->isUsedWithInAlloca() ||
+      slot->getAlign() >= Align(width) || offset % int64_t(width) != 0)
+    return false;
+  slot->setAlignment(Align(width));
+  return true;
+}
+
 struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
   std::unique_ptr<ebpfos::ImageTypes> types;
   // Binding drops the initializer. Match the allocated table and each
@@ -120,6 +165,9 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
     SmallVector<Instruction *> instructions, differences;
     for (auto &inst:llvm::instructions(function)) {
+      changed |= alignStackSlot(inst, layout);
+      if (inst.getOpcode() == Instruction::Sub || inst.getOpcode() == Instruction::Add)
+        changed |= separateIntegerIndex(inst, layout);
       instructions.push_back(&inst);
       if (inst.getOpcode() == Instruction::Sub) differences.push_back(&inst);
     }
