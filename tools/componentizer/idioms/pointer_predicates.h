@@ -4,6 +4,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/PatternMatch.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/TargetParser/Triple.h"
 
@@ -99,6 +100,86 @@ inline unsigned widenIndexPredicates(llvm::Function &function) {
   }
   return changed;
 }
+// Preserve both outgoing PHI edges. The short-circuit destination is
+// reachable from either test, the other destination only from the second.
+inline void splitPredicateBranch(llvm::BranchInst *branch,llvm::Value *left,
+                                 llvm::Value *right,bool disjunction) {
+  using namespace llvm;
+  auto *head=branch->getParent(),*yes=branch->getSuccessor(0),*no=branch->getSuccessor(1);
+  auto *rhs=BasicBlock::Create(branch->getContext(),"scalar.predicate.rhs",head->getParent(),head->getNextNode());
+  IRBuilder<> next(rhs);next.SetCurrentDebugLocation(branch->getDebugLoc());
+  next.CreateCondBr(right,yes,no);
+  for(BasicBlock *target:{yes,no})for(PHINode &phi:target->phis()) {
+    int index=phi.getBasicBlockIndex(head);
+    if(index<0)continue;
+    if(target==(disjunction ? yes : no))phi.addIncoming(phi.getIncomingValue(index),rhs);
+    else phi.setIncomingBlock(index,rhs);
+  }
+  IRBuilder<> first(branch);first.SetCurrentDebugLocation(branch->getDebugLoc());
+  first.CreateCondBr(left,disjunction ? yes : rhs,disjunction ? rhs : no);
+  branch->eraseFromParent();
+}
+
+inline void splitPointerPredicate(llvm::Instruction &result, llvm::Value *left,
+                                  llvm::Value *right, bool disjunction) {
+  using namespace llvm;
+  auto *head=result.getParent();
+  auto *tail=head->splitBasicBlock(&result,"pointer.predicate.join");
+  auto *rhs=BasicBlock::Create(result.getContext(),"pointer.predicate.rhs",head->getParent(),tail);
+  IRBuilder<> next(rhs);next.SetCurrentDebugLocation(result.getDebugLoc());
+  next.CreateBr(tail);
+  head->getTerminator()->eraseFromParent();
+  IRBuilder<> branch(head);branch.SetCurrentDebugLocation(result.getDebugLoc());
+  // A new branch must not make an unobserved poison condition immediate UB.
+  // Freeze only the Boolean; this creates no pointer or memory facts.
+  auto *condition=branch.CreateFreeze(left);
+  branch.CreateCondBr(condition,disjunction ? tail : rhs,disjunction ? rhs : tail);
+  auto *value=PHINode::Create(branch.getInt1Ty(),2,"pointer.predicate",&result);
+  value->setDebugLoc(result.getDebugLoc());
+  value->addIncoming(branch.getInt1(disjunction),head);
+  value->addIncoming(right,rhs);
+  IRBuilder<> builder(&result);
+  result.replaceAllUsesWith(builder.CreateZExtOrTrunc(value,result.getType()));
+  result.eraseFromParent();
+}
+
+// Short-circuit OR and AND also survive as Boolean selects. Keep the two
+// original null comparisons separate without speculating either operand.
+inline bool splitPointerSelect(llvm::SelectInst &select) {
+  using namespace llvm;
+  using namespace PatternMatch;
+  if (!select.getType()->isIntegerTy(1) || select.use_empty()) return false;
+  Value *left, *right;
+  bool either=match(&select,m_LogicalOr(m_Value(left),m_Value(right)));
+  if (!either && !match(&select,m_LogicalAnd(m_Value(left),m_Value(right)))) return false;
+  auto zeroTest=[&](Value *v) {
+    auto *cmp=dyn_cast<ICmpInst>(v);
+    return cmp && cmp->getPredicate()==(either ? ICmpInst::ICMP_NE : ICmpInst::ICMP_EQ) &&
+        isa<ConstantPointerNull>(cmp->getOperand(1));
+  };
+  if (!zeroTest(left) || !zeroTest(right)) return false;
+  auto *branch=select.hasOneUse() ? dyn_cast<BranchInst>(*select.user_begin()) : nullptr;
+  if (branch && branch->getSuccessor(0)!=branch->getSuccessor(1)) {
+    splitPredicateBranch(branch,left,right,either);
+    select.eraseFromParent();
+  } else splitPointerPredicate(select,left,right,either);
+  return true;
+}
+
+// Run after optimization, which can rebuild selects from separate branches.
+inline unsigned lowerPointerSelects(llvm::Module &module) {
+  using namespace llvm;
+  if (!Triple(module.getTargetTriple()).isBPF()) return 0;
+  SmallVector<SelectInst *,16> choices;
+  for (auto &function : module)
+    for (auto &inst : instructions(function))
+      if (auto *select=dyn_cast<SelectInst>(&inst); select && select->getType()->isIntegerTy(1))
+        choices.push_back(select);
+  unsigned count=0;
+  for (auto *select : choices) count+=splitPointerSelect(*select);
+  return count;
+}
+
 // SelectionDAG can fold (p != NULL) | (q != NULL), or the corresponding
 // conjunction of zero tests, into an OR of the address registers. BPF retains
 // their pointer types: that operation is prohibited even when only its truth
@@ -150,20 +231,9 @@ inline unsigned lowerPointerPredicates(llvm::Module &module) {
     }
     for(BranchInst *branch:ranges) {
       auto *binary=cast<BinaryOperator>(branch->getCondition());
-      auto *head=branch->getParent(),*yes=branch->getSuccessor(0),*no=branch->getSuccessor(1);
-      bool disjunction=binary->getOpcode()==Instruction::Or;
-      auto *rhs=BasicBlock::Create(module.getContext(),"scalar.predicate.rhs",&function,head->getNextNode());
-      IRBuilder<> next(rhs);next.SetCurrentDebugLocation(branch->getDebugLoc());
-      next.CreateCondBr(binary->getOperand(1),yes,no);
-      for(BasicBlock *target:{yes,no})for(PHINode &phi:target->phis()) {
-        int index=phi.getBasicBlockIndex(head);
-        if(index<0)continue;
-        if(target==(disjunction ? yes : no))phi.addIncoming(phi.getIncomingValue(index),rhs);
-        else phi.setIncomingBlock(index,rhs);
-      }
-      IRBuilder<> first(branch);first.SetCurrentDebugLocation(branch->getDebugLoc());
-      first.CreateCondBr(binary->getOperand(0),disjunction ? yes : rhs,disjunction ? rhs : no);
-      branch->eraseFromParent();binary->eraseFromParent();++count;
+      splitPredicateBranch(branch,binary->getOperand(0),binary->getOperand(1),
+                           binary->getOpcode()==Instruction::Or);
+      binary->eraseFromParent();++count;
       errs()<<"SCALAR_PREDICATE_CFG "<<function.getName()<<'\n';
     }
     // The input may already combine the two addresses. Recover the Boolean
@@ -198,25 +268,9 @@ inline unsigned lowerPointerPredicates(llvm::Module &module) {
         selected.push_back(binary);
     }
     for (BinaryOperator *binary:selected) {
-      auto *head=binary->getParent();
-      auto *tail=head->splitBasicBlock(binary,"pointer.predicate.join");
-      auto *rhs=BasicBlock::Create(module.getContext(),"pointer.predicate.rhs",&function,tail);
-      IRBuilder<> next(rhs);next.SetCurrentDebugLocation(binary->getDebugLoc());
-      next.CreateBr(tail);
-      head->getTerminator()->eraseFromParent();
-      IRBuilder<> branch(head);branch.SetCurrentDebugLocation(binary->getDebugLoc());
-      // A new branch must not make an unobserved poison condition immediate UB.
-      // Freeze only the Boolean; this creates no pointer or memory facts.
-      auto *condition=branch.CreateFreeze(pointerZero(binary->getOperand(0)));
-      bool disjunction=binary->getOpcode()==Instruction::Or;
-      branch.CreateCondBr(condition,disjunction ? tail : rhs,disjunction ? rhs : tail);
-      auto *value=PHINode::Create(branch.getInt1Ty(),2,"pointer.predicate",binary);
-      value->setDebugLoc(binary->getDebugLoc());
-      value->addIncoming(branch.getInt1(disjunction),head);
-      value->addIncoming(pointerZero(binary->getOperand(1)),rhs);
-      IRBuilder<> result(binary);result.SetCurrentDebugLocation(binary->getDebugLoc());
-      binary->replaceAllUsesWith(result.CreateZExtOrTrunc(value,binary->getType()));
-      binary->eraseFromParent();++count;
+      splitPointerPredicate(*binary,pointerZero(binary->getOperand(0)),
+                            pointerZero(binary->getOperand(1)),binary->getOpcode()==Instruction::Or);
+      ++count;
       errs()<<"POINTER_PREDICATE_CFG "<<function.getName()<<'\n';
     }
   }
