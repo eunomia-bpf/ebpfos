@@ -390,7 +390,7 @@ def readonly_result_cases():
     unstable = (storage, None, None)
     return {
         'readonly_result': [
-            ok, (short, short, short), readonly,
+            ok, (short, short, None), readonly,
             ('value_size=12 off=0 size=64', None, None),
             unstable, unstable, unstable,
             ('safe policy: invalid read-only result size', None, None),
@@ -398,7 +398,7 @@ def readonly_result_cases():
             (scalar, scalar, scalar), ok, unstable, unstable,
         ],
         'readonly_native': [
-            ok, ok, (end, end, end), readonly,
+            ok, ok, (end, end, None), readonly,
             ('mem_size=17 off=0 size=18', None, None), unstable, unstable, ok,
             ('safe policy: invalid scalar result span off=0 size=1', None, None),
             ('safe policy: invalid scalar result span off=0 size=17', None, None),
