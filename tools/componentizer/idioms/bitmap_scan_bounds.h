@@ -135,17 +135,24 @@ inline unsigned boundBitmapScans(llvm::Function &function) {
       if (!maximumNext || (cursorMask && cursorMask->getValue().getZExtValue()<maximumNext))continue;
       BinaryOperator *shift=nullptr;
       SmallVector<Value *,16> operands{filtered};
+      SmallVector<Value *,4> factors;
+      bool fixed=!join && loop->getLoopPreheader() && filtered->getParent()==loop->getHeader();
       SmallPtrSet<Value *,16> seen;
       while (!operands.empty()) {
         Value *operand=operands.pop_back_val();
         if (!seen.insert(operand).second)continue;
+        if (loop->isLoopInvariant(operand)) {
+          factors.push_back(operand);
+          continue;
+        }
         if (auto *candidate=dyn_cast<BinaryOperator>(operand);
             candidate && candidate->getOpcode()==Instruction::Shl && candidate->getOperand(1)==&cursor) {
           auto *all=dyn_cast<ConstantInt>(candidate->getOperand(0));
-          if (all && all->isMinusOne())shift=candidate;
+          if (all && all->isMinusOne()) {shift=candidate;continue;}
         }
         if (auto *mask=dyn_cast<BinaryOperator>(operand);mask && mask->getOpcode()==Instruction::And)
           for (Value *term:mask->operands())operands.push_back(term);
+        else fixed=false;
       }
       if (!shift)continue;
       // The source must leave this iteration when the filtered word is zero.
@@ -182,6 +189,23 @@ inline unsigned boundBitmapScans(llvm::Function &function) {
       iteration->addIncoming(ir.getInt64(0),outside);
       auto *advanced=ir.CreateAdd(iteration,ir.getInt64(1));iteration->addIncoming(advanced,latch);
       Value *source=branch->getCondition();if (continuation==1)source=ir.CreateNot(source);
+      // For a fixed word, advancing past cttz clears exactly its lowest
+      // set bit. Keep a changing word on the original cursor path.
+      if (fixed) {
+        IRBuilder<> entry(outside->getTerminator());
+        auto mask=APInt::getHighBitsSet(bits,bits-initial->getZExtValue());
+        Value *seed=ConstantInt::get(cursor.getType(),mask);
+        for (auto *term:factors)seed=entry.CreateAnd(seed,term);
+        auto *word=PHINode::Create(cursor.getType(),2,"bitmap.remaining",&*loop->getHeader()->begin());
+        word->addIncoming(entry.CreateFreeze(seed),outside);
+        filtered->replaceAllUsesWith(word);
+        Value *prior=ir.CreateSub(word,ConstantInt::get(word->getType(),1));
+        word->addIncoming(ir.CreateAnd(word,prior),latch);
+        // With no bits above the limit, only the top bit alone can
+        // advance the cursor to the limit. Keep the zero-word exit.
+        if (maximumNext<=bound)
+          source=ir.CreateICmpNE(word,ConstantInt::get(word->getType(),uint64_t(1)<<(bound-1)));
+      }
       uint64_t visits=bound-initial->getZExtValue();
       Value *again=ir.CreateAnd(source,ir.CreateICmpULT(advanced,ir.getInt64(visits)));
       if (continuation==1)again=ir.CreateNot(again);
