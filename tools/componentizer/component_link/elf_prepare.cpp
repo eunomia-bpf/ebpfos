@@ -106,7 +106,8 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
    for(auto &function:module)if(!function.isDeclaration()) {
     // Earlier module rewrites can have changed scalar operands or CFG.
     functions.invalidate(function,llvm::PreservedAnalyses::none());
-    ebpfos::FiniteEffectLoops partial(true);auto preserved=partial.run(function,functions);
+    ebpfos::FiniteEffectLoops partial(ebpfos::FiniteEffectLoops::Mode::PartialStores);
+    auto preserved=partial.run(function,functions);
     functions.invalidate(function,preserved);
     if(!preserved.areAllPreserved())changed=true;
     if(partial.unrolled) {

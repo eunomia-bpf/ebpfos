@@ -26,10 +26,12 @@
 #include "global_writes.h"
 #include "../idioms/constant_copy_bytes.h"
 #include "../idioms/constant_pointer_arguments.h"
+#include "../idioms/finite_effect_loops.h"
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/PatternMatch.h"
+#include "llvm/Passes/PassBuilder.h"
 #include "llvm/Transforms/Utils/LoopUtils.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/CodeGen/MachineModuleInfo.h"
@@ -112,6 +114,25 @@ static void retainByteScanPointers(llvm::Function &function) {
   }
   if (!escaping.empty())
     formLCSSAForInstructions(escaping, dominance, loops, nullptr);
+}
+
+// Late lowering exposes byte comparisons and packed integer reads. Expand
+// small counted scans before register allocation obscures their induction.
+static void expandByteReads(llvm::Module &module) {
+  llvm::LoopAnalysisManager loops;
+  llvm::FunctionAnalysisManager functions;
+  llvm::CGSCCAnalysisManager calls;
+  llvm::ModuleAnalysisManager modules;
+  llvm::PassBuilder builder;
+  builder.registerLoopAnalyses(loops);
+  builder.registerFunctionAnalyses(functions);
+  builder.registerCGSCCAnalyses(calls);
+  builder.registerModuleAnalyses(modules);
+  builder.crossRegisterProxies(loops,functions,calls,modules);
+  llvm::FunctionPassManager passes;
+  passes.addPass(FiniteEffectLoops(FiniteEffectLoops::Mode::ByteReads));
+  for (auto &function:module)
+    if (function.size()>1) passes.run(function,functions);
 }
 
 // Retained AOT entries can predate the resident calling context. Only the
@@ -552,6 +573,7 @@ int main(int argc,char **argv) {
  if(!Triple(module->getTargetTriple()).isBPF() || module->getDataLayout()!=machine->createDataLayout()) {
   errs()<<"BPF codegen requires the lowered target and data layout\n";return TargetFailure;
  }
+ if(!poolNamespace.empty()) ebpfos::expandByteReads(*module);
  ebpfos::retainNativeContextSlotAlignment(*module);
  ebpfos::normalizeNarrowScalarResults(*module);
  ebpfos::canonicalizeNativeSequenceConstants(*module);
