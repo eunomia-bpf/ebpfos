@@ -59,14 +59,34 @@ def test_global_writes(tmp_path):
     bc=tmp_path/'source.bc'
     subprocess.run(['clang-18','-target','bpf','-O1','-g','-fno-inline',
                     '-emit-llvm','-c',source,'-o',bc],check=True)
-    ir = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(toolchain.path('offsets.so')),
-        '-passes=function(ebpfos-constant-pointer-offsets),verify', bc, '-S', '-o', '-'], text=True)
+    offsets = ['opt-18', '-load-pass-plugin='+str(toolchain.path('offsets.so')),
+               '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-']
+    ir = subprocess.check_output([*offsets, bc], text=True)
     body = ir.split('@distance(', 1)[1].split('}', 1)[0]
     assert 'base.distance = sub i64' in body and 'add i64 %base.distance,' in body
     assert 'sub i64 %base.distance,' in ir.split('@remaining(', 1)[1].split('}', 1)[0]
     span = ir.split('@span(', 1)[1].split('}', 1)[0]
     assert 'add i64 %base.distance,' in span and 'sub i64 %indexed.distance,' in span
     assert 'base.distance' not in ir.split('@scaled(', 1)[1].split('}', 1)[0]
+    # A C frontend can already split a leading index. Exercise the retained
+    # aggregate GEP directly, including a packed three-byte record stride.
+    biased = '''
+        target triple = "bpf"
+        %table = type { i16, [8 x <{i8, i16}>] }
+        define ptr @field(ptr %base, i8 %slot) {
+            %i = zext i8 %slot to i64
+            %index = add i64 %i, -1
+            %p = getelementptr inbounds %table, ptr %base, i64 0, i32 1, i64 %index, i32 1
+            ret ptr %p
+        }
+    '''
+    for code in (biased, biased.replace('zext', 'sext'), biased.replace('-1', '1')):
+        result = subprocess.check_output([*offsets, '-'], input=code, text=True)
+        if code == biased:
+            assert 'i64 %i, i32 1' in result and 'index.bias = getelementptr i8' in result
+            assert ', i64 -3' in result and 'getelementptr inbounds' not in result
+        else:
+            assert 'i64 %index, i32 1' in result and 'index.bias' not in result
     run=subprocess.run([toolchain.path('test-whole_kernel-test_global_writes'),bc],
                        check=True,capture_output=True,text=True)
     assert set(run.stdout.splitlines()) == {
@@ -88,6 +108,27 @@ def test_global_writes(tmp_path):
     assert '%base = alloca [20 x i8], align 8' in slots
     assert '%packed = alloca [20 x i8], align 4' in slots
     assert 'store volatile i64 %value, ptr %field, align 4' in slots
+    # Retained aggregate GEPs with a one-based zext index keep the unsigned
+    # index visible; a signed or positive bias stays as it was.
+    biased = '''
+        target triple = "bpf"
+        %table = type { i16, [8 x <{i8, i16}>] }
+        define ptr @field(ptr %base, i8 %slot) {
+            %i = zext i8 %slot to i64
+            %index = add i64 %i, -1
+            %p = getelementptr inbounds %table, ptr %base, i64 0, i32 1, i64 %index, i32 1
+            ret ptr %p
+        }
+    '''
+    offsets = ['opt-18', '-load-pass-plugin='+str(plugin),
+               '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-']
+    for code in (biased, biased.replace('zext', 'sext'), biased.replace('-1', '1')):
+        result = subprocess.check_output([*offsets, '-'], input=code, text=True)
+        if code == biased:
+            assert 'i64 %i, i32 1' in result and 'index.bias = getelementptr i8' in result
+            assert ', i64 -3' in result and 'getelementptr inbounds' not in result
+        else:
+            assert 'i64 %index, i32 1' in result and 'index.bias' not in result
     image = tmp_path/'image.o'
     for storage, expected in [('unsigned char bytes[16]', 1), ('unsigned char bytes[32]', 0),
                               ('unsigned short bytes[16]', 0), ('unsigned char other[16]', 0),
@@ -97,8 +138,7 @@ def test_global_writes(tmp_path):
                               ('struct row {unsigned long key;} rows[8]', 0)]:
         subprocess.run(['clang-18', '-target', 'bpf', '-g', '-c', '-x', 'c', '-', '-o', image],
                        input=storage+';', text=True, check=True)
-        ir = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
-            '-passes=function(ebpfos-constant-pointer-offsets),verify', bc, '-S', '-o', '-'],
+        ir = subprocess.check_output([*offsets, bc],
             env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)}, text=True)
         assert ir.count('urem i64') == expected
         for name in ('address', 'loaded', 'partial', 'escaped', 'narrow', 'member', 'selected_address'):
