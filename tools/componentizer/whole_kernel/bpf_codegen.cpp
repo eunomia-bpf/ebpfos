@@ -57,6 +57,65 @@
 #include <optional>
 
 namespace ebpfos {
+static bool hasConstantBase(llvm::Value *pointer) {
+  using namespace llvm;
+  SmallVector<const Value *, 4> bases;
+  getUnderlyingObjects(pointer, bases);
+  return llvm::any_of(bases, [](const Value *base) {
+    auto *global = dyn_cast<GlobalVariable>(base);
+    return global && global->isConstant();
+  });
+}
+
+static bool hasByteStep(llvm::PHINode &phi, llvm::BasicBlock *latch) {
+  using namespace llvm;
+  auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(latch));
+  return step && step->getParent() == latch && step->getPointerOperand() == &phi &&
+         step->getSourceElementType()->isIntegerTy(8) &&
+         step->getNumIndices() == 1 &&
+         PatternMatch::match(step->getOperand(1), PatternMatch::m_One());
+}
+
+// Two strings advance together until a mismatch or a zero byte. Strength
+// reduction can replace both pointers with a single unbounded byte offset.
+static void retainComparisonPointers(llvm::Loop &loop, llvm::BasicBlock *entry) {
+  using namespace llvm;
+  auto *header = loop.getHeader();
+  auto *latch = loop.getLoopLatch();
+  if (!latch || latch == header) return;
+  auto *branch = dyn_cast<BranchInst>(header->getTerminator());
+  auto *back = dyn_cast<BranchInst>(latch->getTerminator());
+  if (!branch || !branch->isConditional() || !back || !back->isConditional()) return;
+  auto *equal = dyn_cast<ICmpInst>(branch->getCondition());
+  auto *end = dyn_cast<ICmpInst>(back->getCondition());
+  if (!equal || !equal->isEquality() || !end || !end->isEquality() ||
+      branch->getSuccessor(equal->getPredicate() == ICmpInst::ICMP_NE) != latch ||
+      back->getSuccessor(end->getPredicate() == ICmpInst::ICMP_EQ) != header ||
+      !PatternMatch::match(end->getOperand(1), PatternMatch::m_Zero()) ||
+      (end->getOperand(0) != equal->getOperand(0) &&
+       end->getOperand(0) != equal->getOperand(1))) return;
+  PHINode *cursors[2];
+  for (unsigned i = 0; i != 2; ++i) {
+    auto *load = dyn_cast<LoadInst>(equal->getOperand(i));
+    if (!load || !load->isSimple() || load->getParent() != header ||
+        !load->getType()->isIntegerTy(8)) return;
+    auto *phi = dyn_cast<PHINode>(load->getPointerOperand());
+    if (!phi || phi->getParent() != header || !hasByteStep(*phi, latch) ||
+        hasConstantBase(phi->getIncomingValueForBlock(entry))) return;
+    cursors[i] = phi;
+  }
+  if (cursors[0] == cursors[1]) return;
+  // Each backedge value is dereferenced on the next trip. Freezing it
+  // preserves every defined address and keeps the recurrences separate.
+  for (auto *phi : cursors) {
+    auto index = phi->getBasicBlockIndex(latch);
+    auto *step = cast<GetElementPtrInst>(phi->getIncomingValue(index));
+    auto *next = new FreezeInst(step, "cursor", step->getNextNode());
+    next->setDebugLoc(step->getDebugLoc());
+    phi->setIncomingValue(index, next);
+  }
+}
+
 // Keep the pointer carried by a byte scan separate from the integer used
 // after the loop. Otherwise strength reduction can turn the load address
 // into a base plus an unbounded integer induction variable.
@@ -72,6 +131,10 @@ static void retainByteScanPointers(llvm::Function &function) {
     auto *entry = loop->getLoopPredecessor();
     auto *latch = loop->getLoopLatch();
     if (!entry || !latch) continue;
+    // Two cursors advanced together in a compare loop: keep each
+    // pointer step separate so strength reduction cannot merge them.
+    if (loop->getNumBlocks() == 2)
+      retainComparisonPointers(*loop, entry);
     for (auto &phi : header->phis()) {
       if (!phi.getType()->isPointerTy()) continue;
       auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(latch));
