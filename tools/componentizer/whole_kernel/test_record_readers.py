@@ -125,6 +125,22 @@ unsigned sum_bytes(const unsigned char *p) {
         sum += *p++;
     return sum;
 }
+__attribute__((section("component/scan_needle")))
+int scan_needle(const unsigned char *p, unsigned long size, unsigned char needle) {
+    const unsigned char *end = p + size;
+    if (p >= end) return 0;
+    do {
+        if (*p == needle) return 1;
+        ++p;
+    } while (p != end);
+    return 0;
+}
+__attribute__((section("component/checksum")))
+unsigned checksum(const unsigned char *p, const unsigned char *end) {
+    unsigned sum = 0;
+    do { sum += *p++; } while (p != end);
+    return sum;
+}
 __attribute__((section("component/fallback")))
 unsigned long fallback(const char *p) {
     const char *start = p ? p : "absent";
@@ -189,10 +205,14 @@ SLEEPABLE void claim(void) {}
         assert 'component/helper' in sections and 'component/claim' in sections
         fallback = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/fallback', obj],
                                            text=True)
+        checksum = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/checksum', obj],
+                                           text=True)
         if not options:
             indexed = fallback
+            counted = checksum
             continue
         assert fallback == indexed
+        assert checksum == counted
         code = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/scan', obj],
                                        text=True)
         # Keep the byte load on the cursor and subtract the base on exit.
@@ -219,6 +239,11 @@ SLEEPABLE void claim(void) {}
                 assert all('if ' in gap for gap in loads[1:-1])
                 if name == 'read_prefix':
                     assert 'if ' in loads[0]
+        search = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/scan_needle', obj],
+                                         text=True)
+        # Preserve the advancing pointer and the original end comparison.
+        assert '*(u8 *)' in search and 'goto -' in search
+        assert ' != r' in search and ' += -0x1' not in search
     # The seven-byte field starts at offset one. Keep aligned stack
     # accesses in either direction and preserve volatile source transfers.
     fixture = tmp_path/'copies.ll'
@@ -241,6 +266,58 @@ SLEEPABLE void claim(void) {}
             assert [int(line.split('volatile i')[1].split(',')[0].split()[0])
                     for line in body.splitlines() if op+' volatile' in line] == widths
     assert lowered.count('call void @llvm.memcpy.') == 1
+
+    # A backwards search that returns its index can reintroduce a running
+    # integer offset into the preceding length scan.
+    search = tmp_path/'reverse.ll'
+    search.write_text("""
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+target triple = "bpf"
+define i64 @reverse(ptr %base) section "component/reverse" {
+entry:
+  br label %scan
+scan:
+  %cursor = phi ptr [ %base, %entry ], [ %next, %scan ]
+  %byte = load i8, ptr %cursor
+  %nul = icmp eq i8 %byte, 0
+  %next = getelementptr i8, ptr %cursor, i64 1
+  br i1 %nul, label %end, label %scan
+end:
+  %p = ptrtoint ptr %cursor to i64
+  %q = ptrtoint ptr %base to i64
+  %length = sub i64 %p, %q
+  %n = trunc i64 %length to i32
+  %last = add i32 %n, -2
+  %ok = icmp sgt i32 %last, -1
+  br i1 %ok, label %start, label %absent
+start:
+  %initial = zext nneg i32 %last to i64
+  br label %search
+search:
+  %index = phi i64 [ %initial, %start ], [ %prev, %step ]
+  %addr = getelementptr i8, ptr %base, i64 %index
+  %c = load i8, ptr %addr
+  %match = icmp eq i8 %c, 58
+  br i1 %match, label %found, label %step
+step:
+  %prev = add nsw i64 %index, -1
+  %more = icmp sgt i64 %index, 0
+  br i1 %more, label %search, label %absent
+found:
+  %i = trunc i64 %index to i32
+  %result = add i32 %i, 1
+  %wide = sext i32 %result to i64
+  ret i64 %wide
+absent:
+  ret i64 %length
+}
+""")
+    subprocess.run([toolchain.path('bpf-codegen'), '--type-btf='+str(native),
+                    '-mcpu=v4', '--aot-pool-namespace=0', search, '-o', obj], check=True)
+    reverse = subprocess.check_output(['llvm-objdump-18', '-d', '-j', 'component/reverse', obj],
+                                      text=True)
+    assert ' += r' not in reverse.split('goto -')[0]
+    assert ' -= r' in reverse
 
 
 def test_selected_cpu_reset_requests(tmp_path):
