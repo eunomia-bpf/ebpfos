@@ -135,6 +135,12 @@ static void retainByteScanPointers(llvm::Function &function) {
     // pointer step separate so strength reduction cannot merge them.
     if (loop->getNumBlocks() == 2)
       retainComparisonPointers(*loop, entry);
+    // A switch over the loaded byte may share one increment block (latch)
+    // for every case; the other cases inspect the next byte or resume at
+    // the cursor. Keep that two-block shape as a byte scan too.
+    auto *dispatch = dyn_cast<SwitchInst>(header->getTerminator());
+    bool switchScan = latch != header && loop->getNumBlocks() == 2 && dispatch &&
+                      latch->getSingleSuccessor() == header;
     for (auto &phi : header->phis()) {
       if (!phi.getType()->isPointerTy()) continue;
       auto *step = dyn_cast<GetElementPtrInst>(phi.getIncomingValueForBlock(latch));
@@ -146,12 +152,14 @@ static void retainByteScanPointers(llvm::Function &function) {
       bool readsByte = false, usedOutside = false;
       for (auto *user : phi.users()) {
         if (auto *load = dyn_cast<LoadInst>(user))
-          readsByte |= load->getParent() == header && load->getType()->isIntegerTy(8);
-        if (auto *bits = dyn_cast<PtrToIntInst>(user))
-          usedOutside |= bits->getParent() != header;
+          readsByte |= load->getParent() == header && load->getType()->isIntegerTy(8) &&
+                       (!switchScan || dispatch->getCondition() == load);
+        if (switchScan ? isa<GetElementPtrInst>(user) : isa<PtrToIntInst>(user))
+          usedOutside |= !loop->contains(cast<Instruction>(user));
       }
-      bool length = loop->getNumBlocks() == 1 && loop->hasDedicatedExits() &&
-                    readsByte && usedOutside;
+      bool switchCursor = switchScan && readsByte && usedOutside;
+      bool length = (loop->getNumBlocks() == 1 && loop->hasDedicatedExits() &&
+                     readsByte && usedOutside) || switchCursor;
       // A scan may compare the advanced pointer with its end before
       // reading the next byte, or read the current byte and then advance.
       auto *branch = dyn_cast<BranchInst>(step->getParent()->getTerminator());
@@ -187,12 +195,12 @@ static void retainByteScanPointers(llvm::Function &function) {
         return other && other->getParent() != header &&
                loops.isLoopHeader(other->getParent());
       });
-      if (endTest || reusedStart) {
+      if (switchCursor || endTest || reusedStart) {
         auto *next = new FreezeInst(step, "scan.next", step->getNextNode());
         next->setDebugLoc(step->getDebugLoc());
         phi.setIncomingValueForBlock(latch, next);
       }
-      if (length) {
+      if (length || switchCursor) {
         escaping.push_back(&phi);
         scanned.insert(phi.getIncomingValueForBlock(entry));
       }
