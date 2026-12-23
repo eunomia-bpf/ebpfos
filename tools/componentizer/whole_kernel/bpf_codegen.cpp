@@ -147,14 +147,21 @@ static void retainByteScanPointers(llvm::Function &function) {
       if (!step || step->getPointerOperand() != &phi ||
           !step->getSourceElementType()->isIntegerTy(8) ||
           step->getNumIndices() != 1 ||
-          !PatternMatch::match(step->getOperand(1), PatternMatch::m_One()))
+          !PatternMatch::match(step->getOperand(1), PatternMatch::m_StrictlyPositive()))
         continue;
-      bool readsByte = false, usedOutside = false;
+      bool unitStep = PatternMatch::match(step->getOperand(1), PatternMatch::m_One());
+      bool readsByte = false, inspected = false, usedOutside = false;
       for (auto *user : phi.users()) {
-        if (auto *load = dyn_cast<LoadInst>(user))
+        if (auto *load = dyn_cast<LoadInst>(user)) {
           readsByte |= load->getParent() == header && load->getType()->isIntegerTy(8) &&
                        (!switchScan || dispatch->getCondition() == load);
-        if (switchScan ? isa<GetElementPtrInst>(user) : isa<PtrToIntInst>(user))
+          inspected |= load->getParent() == header;
+        }
+        if (auto *call = dyn_cast<CallInst>(user))
+          inspected |= call->getParent() == header && call->getCalledFunction() &&
+                       !call->getCalledFunction()->isIntrinsic() &&
+                       llvm::is_contained(call->args(), &phi);
+        if (switchScan ? isa<GetElementPtrInst>(user) : isa<PtrToIntInst, GetElementPtrInst>(user))
           usedOutside |= !loop->contains(cast<Instruction>(user));
       }
       bool switchCursor = switchScan && readsByte && usedOutside;
@@ -175,7 +182,10 @@ static void retainByteScanPointers(llvm::Function &function) {
                        auto *load = dyn_cast<LoadInst>(user);
                        return load && loop->contains(load) && load->getType()->isIntegerTy(8);
                      }));
-      if (!length && !endTest) continue;
+      // A fixed positive stride whose cursor is inspected and then used
+      // outside the loop keeps its pointer recurrence as well.
+      bool fixedStride = !unitStep && inspected && usedOutside;
+      if (!length && !endTest && !fixedStride) continue;
       // Keep the indexed form for a bounded constant pool, including a
       // literal fallback selected alongside a dynamic buffer. Stepping the
       // pointer itself can hide the fixed limit on that path.
@@ -195,12 +205,12 @@ static void retainByteScanPointers(llvm::Function &function) {
         return other && other->getParent() != header &&
                loops.isLoopHeader(other->getParent());
       });
-      if (switchCursor || endTest || reusedStart) {
+      if (switchCursor || endTest || reusedStart || fixedStride) {
         auto *next = new FreezeInst(step, "scan.next", step->getNextNode());
         next->setDebugLoc(step->getDebugLoc());
         phi.setIncomingValueForBlock(latch, next);
       }
-      if (length || switchCursor) {
+      if (length || switchCursor || fixedStride) {
         escaping.push_back(&phi);
         scanned.insert(phi.getIncomingValueForBlock(entry));
       }
