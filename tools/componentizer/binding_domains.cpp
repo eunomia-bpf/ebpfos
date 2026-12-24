@@ -219,6 +219,7 @@ public:
 #ifndef EBPFOS_SOURCE_BINDING_DOMAINS_LIBRARY
 #define EBPFOS_OPERATIONS_TABLES_LIBRARY
 #include "operations_tables.cpp"
+#include "llvm/IR/DebugInfo.h"
 // Read-only entry-context graph. Unknown callbacks remain possible global entries.
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -253,7 +254,30 @@ std::string typeName(Type *type) {
 std::string signature(FunctionType *type) {
   std::string name;raw_string_ostream out(name);type->print(out);return name;
 }
-std::string slot(Value *pointer,const DataLayout &layout) {
+// Linking can fold distinct source records with identical field layouts.
+// Check both the initialized object and the access against their source types.
+bool matchesRecord(DIType *type,StructType *record,const DataLayout &layout) {
+  auto *source=dyn_cast_or_null<DICompositeType>(unqualified(type));
+  return source && source->getTag()==dwarf::DW_TAG_structure_type &&
+         source->getName()==typeName(record) &&
+         source->getSizeInBits()==layout.getTypeAllocSizeInBits(record);
+}
+bool recordBase(Value *base,StructType *record,const DataLayout &layout) {
+  SmallVector<DbgVariableIntrinsic *,4> users;
+  findDbgUsers(users,base);
+  bool matched=false;
+  for(auto *user:users) {
+    auto *debug=dyn_cast<DbgValueInst>(user);
+    if(!debug || debug->getValue()!=base || !debug->getExpression()->getElements().empty())continue;
+    auto *ptr=dyn_cast_or_null<DIDerivedType>(unqualified(debug->getVariable()->getType()));
+    if(!ptr || ptr->getTag()!=dwarf::DW_TAG_pointer_type ||
+       !matchesRecord(ptr->getBaseType(),record,layout))return false;
+    matched=true;
+  }
+  return matched;
+}
+using RecordCell = std::pair<StructType *,uint64_t>;
+std::string slot(Value *pointer,const DataLayout &layout,RecordCell *cell=nullptr) {
   int64_t offset=0;auto *storage=GetPointerBaseWithConstantOffset(pointer,offset,layout);
   if(auto *global=dyn_cast<GlobalVariable>(storage))if(offset>=0)
     return "storage:"+global->getName().str()+":"+std::to_string(uint64_t(offset)*8);
@@ -271,6 +295,9 @@ std::string slot(Value *pointer,const DataLayout &layout) {
       auto name=typeName(structure);
       if(!name.empty())answer=name+":"+std::to_string(index->getZExtValue());
       type=structure->getElementType(index->getZExtValue());
+      if(cell && !name.empty() && type->isPointerTy() && gep->getNumIndices()==2 &&
+         std::next(it)==gep->idx_end() && recordBase(gep->getPointerOperand(),structure,layout))
+        *cell={structure,layout.getStructLayout(structure)->getElementOffsetInBits(index->getZExtValue())};
     }else if(auto *array=dyn_cast<ArrayType>(type))type=array->getElementType();
     else break;
   }
@@ -314,16 +341,25 @@ struct Graph {
   void scan() {
     // Initialized callback paths have one implementation in Tables. Neither
     // eligibility nor the record/global spelling grants an execution kind.
+    std::map<RecordCell,Names> initializers;
     tableFacts=Tables(module).run({});
     for(auto &v:*tableFacts.getAsObject()->getArray("tables")) {
       auto &table=*v.getAsObject();auto symbol=table.getString("symbol").value();
+      auto *global=module.getNamedGlobal(symbol);
+      auto *record=global ? dyn_cast<StructType>(global->getValueType()) : nullptr;
+      SmallVector<DIGlobalVariableExpression *,2> debug;
+      if(record)global->getDebugInfo(debug);
+      if(debug.size()!=1 || !debug.front()->getExpression()->getElements().empty() ||
+         !matchesRecord(debug.front()->getVariable()->getType(),record,module.getDataLayout()))record=nullptr;
       for(auto &method:*table.getArray("methods"))if(auto name=method.getAsString())
         if(auto *f=module.getFunction(*name))reference(f,"","initialized callback:"+symbol.str());
       for(auto &binding:*table.getArray("bindings")) {
         auto &cell=*binding.getAsObject();auto name=cell.getString("function");
         auto offset=cell.getInteger("bit_offset");
-        if(name && offset)if(auto *f=module.getFunction(*name))
+        if(name && offset)if(auto *f=module.getFunction(*name)) {
           reference(f,"storage:"+symbol.str()+":"+std::to_string(*offset),"initialized callback:"+symbol.str());
+          if(record && *offset>=0)initializers[{record,uint64_t(*offset)}].insert(name->str());
+        }
       }
     }
     for(auto &alias:module.aliases()) {
@@ -374,7 +410,16 @@ struct Graph {
     for(auto &function:module)for(auto &instruction:instructions(function)) {
       auto *call=dyn_cast<CallBase>(&instruction);if(!call || call->isInlineAsm())continue;
       auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts());if(!load)continue;
-      auto field=slot(load->getPointerOperand(),module.getDataLayout());
+      RecordCell cell{};
+      auto field=slot(load->getPointerOperand(),module.getDataLayout(),&cell);
+      // Physical slots are shared by folded records. Connect only callers
+      // with matching source evidence to the initializer candidates, without
+      // closing the original field or changing its signature fallback.
+      if(auto found=initializers.find(cell);found!=initializers.end()) {
+        auto key="initializer:"+field;
+        edges.push_back({function.getName().str(),"@slot:"+key,"slot",false});
+        pools[key].insert(found->second.begin(),found->second.end());
+      }
       if(!field.empty() && (pools[field].empty() || openSlots.count(field)))edges.push_back({"@slot:"+field,"@type:"+signature(call->getFunctionType()),"open-slot",false});
     }
     for(auto &[field,targets]:pools)for(auto &target:targets)
