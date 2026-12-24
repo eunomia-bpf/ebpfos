@@ -133,23 +133,38 @@ struct ContainerReads : PassInfoMixin<ContainerReads> {
         if(rootFact!=facts.end() &&
             !__builtin_add_overflow(rootFact->second.offset,raw->offset,&nativeOffset) &&
             types.field(rootFact->second.object,nativeOffset,size.getFixedValue()))continue;
-        std::optional<View> selected;int64_t selectedOffset=0;bool conflict=false;
+        SmallVector<std::pair<int64_t,unsigned>,4> matches;
         for(View candidate:candidates) {
           int64_t offset;
           if(candidate.root!=raw->root || __builtin_sub_overflow(raw->offset,candidate.offset,&offset) ||
               !types.field(candidate.parent,offset,size.getFixedValue()))continue;
-          if(selected && (selected->parent!=candidate.parent || selected->offset!=candidate.offset)) {
+          matches.emplace_back(offset,candidate.parent);
+        }
+        if(matches.empty())continue;
+        // The same load can be described relative to a record and its
+        // enclosing structure. Starting with the nearest view, require a
+        // chain of exact embedded members. Equal layouts are insufficient.
+        llvm::sort(matches);
+        bool conflict=false;
+        for(unsigned i=1;i<matches.size();++i) {
+          auto [innerOffset,inner]=matches[i-1];
+          auto [outerOffset,outer]=matches[i];
+          if(matches[i-1]==matches[i])continue;
+          auto *record=types.image.type(outer);
+          if(!record || !btf_is_struct(record) ||
+             types.field(outer,outerOffset-innerOffset,0)!=inner ||
+             types.field(outer,outerOffset,size.getFixedValue())!=
+                 types.field(inner,innerOffset,size.getFixedValue())) {
             conflict=true;break;
           }
-          selected=candidate;selectedOffset=offset;
         }
         if(conflict){++ambiguous;continue;}
-        if(!selected)continue;
+        auto [selectedOffset,parent]=matches.front();
         // A source enclosing-record fact does not grant pointer authority.
         // Report the candidate without calling a native cast or replacing the
         // address. The component's idiom lowering must prove the full view.
-        errs()<<"btf_container_candidate\t"<<function.getName()<<'\t'<<selected->parent<<'\t'
-              <<selected->offset<<'\t'<<selectedOffset<<'\n';
+        errs()<<"btf_container_candidate\t"<<function.getName()<<'\t'<<parent<<'\t'
+              <<raw->offset-selectedOffset<<'\t'<<selectedOffset<<'\n';
         ++reads;
       }
     }
