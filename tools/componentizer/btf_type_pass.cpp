@@ -2643,6 +2643,31 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 
 
 
+// A conditional link update can target either a record slot or a
+// neighbor. Describe only the direct argument arm. The other arm has
+// no implied owner, and two different argument slots are ambiguous.
+static Argument *conditionalRecordSlot(Value *address,int64_t &offset,const DataLayout &layout) {
+  SmallVector<Value *,4> arms;
+  if(auto *phi=dyn_cast<PHINode>(address)) {
+    for(Value *input:phi->incoming_values())arms.push_back(input);
+  } else if(auto *select=dyn_cast<SelectInst>(address)) {
+    arms={select->getTrueValue(),select->getFalseValue()};
+  } else return nullptr;
+
+  int64_t suffix=offset;
+  Argument *slot=nullptr;
+  for(Value *arm:arms) {
+    int64_t delta=0;
+    auto *base=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(arm,delta,layout));
+    if(!base)continue;
+    if(__builtin_add_overflow(delta,suffix,&delta) ||
+       (slot && (slot!=base || offset!=delta)))return nullptr;
+    slot=base;
+    offset=delta;
+  }
+  return slot;
+}
+
 // A named resident object selects a layout for component.write requests.
 // Match whole integers and direct per-CPU pointer clears. No
 // pointer facts, permissions or executable instructions come from the tag.
@@ -2692,13 +2717,22 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           auto *ptr=image.type(image.strip(btf_params(proto)[owner->getArgNo()].type,false));
           if(!ptr || !btf_is_ptr(ptr) || image.strip(ptr->type,false)!=id)continue;
           bytes=module.getDataLayout().getPointerSize();
-        } else if(store && !slot) {
-          if(store->getPointerAddressSpace() || !store->getValueOperand()->getType()->isIntegerTy())continue;
-          arg=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
-              store->getPointerOperand(),offset,module.getDataLayout()));
+        } else if(store && (!slot || (cpu && function.hasLocalLinkage() &&
+                                    !isa<Constant>(store->getValueOperand())))) {
+          auto *valueType=store->getValueOperand()->getType();
+          if(store->getPointerAddressSpace() ||
+             (slot ? store->isAtomic() || valueType->getPointerAddressSpace() ||
+                     module.getDataLayout().getPointerSize()!=8 : !valueType->isIntegerTy()))continue;
+          auto *address=GetPointerBaseWithConstantOffset(
+              store->getPointerOperand(),offset,module.getDataLayout());
+          arg=dyn_cast<Argument>(address);
+          if(slot && !arg && store->getAlign()>=Align(8))
+            arg=conditionalRecordSlot(address,offset,module.getDataLayout());
+          else if(slot && store->isVolatile())continue;
           if(!arg || arg->getType()->getPointerAddressSpace())continue;
           auto *pointer=image.type(image.strip(btf_params(proto)[arg->getArgNo()].type,false));
           if(!pointer || !btf_is_ptr(pointer))continue;
+          if(slot && image.strip(pointer->type,false)==id)continue;
           if(image.strip(pointer->type,false)!=id) {
             // Attribute the request to the actual writer. Recover only
             // a single direct call with an unambiguous enclosing record.
@@ -2711,6 +2745,15 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
                 caller->getArgOperand(arg->getArgNo()),base,module.getDataLayout());
             if(base<0 || base>record->size || offset<0 || offset>record->size-base)continue;
             if(cpu) {
+              // Only request a pointer leaf of the exact record selected by
+              // the entry. Its replacement is checked at the actual store.
+              if(slot) {
+                auto member=types.field(id,base,0);
+                auto *child=image.type(image.strip(pointer->type,false));
+                if(caller->getFunction()->hasLocalLinkage() || !member || !child ||
+                   !btf_is_struct(child) || image.type(image.strip(*member,false))!=child ||
+                   uint64_t(offset)+8>child->size)continue;
+              }
               auto *value=dyn_cast<ConstantInt>(store->getValueOperand());
               if(isa<Constant>(store->getValueOperand()) &&
                  (!value || !value->isZero() || store->isVolatile()))continue;
@@ -2757,7 +2800,7 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
             offset+=base;
             arg=nullptr;
           }
-          unsigned bits=store->getValueOperand()->getType()->getIntegerBitWidth();
+          unsigned bits=slot?64:valueType->getIntegerBitWidth();
           if(bits%8)continue;
           bytes=bits/8;
         } else if(!cpu)continue;
