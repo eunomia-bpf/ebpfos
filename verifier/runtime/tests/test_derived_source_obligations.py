@@ -1575,6 +1575,42 @@ void connect(void) { timer_setup(0,callback,0); unlisted_registration(neutral); 
 
 
 
+def test_indirect_slot_keeps_table_initializers_and_open_targets(tmp_path):
+    """An indirect base can name an initialized record or another instance."""
+    source = tmp_path / 'records.c'
+    ir = tmp_path / 'records.ll'
+    source.write_text(r'''
+typedef int (*callback)(int);
+struct ops { callback other, invoke; };
+struct unrelated { callback other, invoke; };
+int first(int x) { return x; }
+int second(int x) { return x + 1; }
+int adjacent(int x) { return x + 2; }
+int foreign(int x) { return x + 3; }
+const struct ops a = { adjacent, first }, b = { 0, second };
+const struct unrelated c = { 0, foreign };
+int dispatch(const struct ops *p, int x) { return p->invoke(x); }
+int unrelated_call(const struct unrelated *p, int x) { return p->invoke(x); }
+''')
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-S', source, '-o', ir], check=True)
+    # Model record folding during linking while keeping distinct source types.
+    text = ir.read_text()
+    assert 'constant %struct.unrelated ' in text
+    ir.write_text(text.replace('constant %struct.unrelated ', 'constant %struct.ops ')
+                  .replace('getelementptr inbounds %struct.unrelated,', 'getelementptr inbounds %struct.ops,'))
+    graph = json.loads(subprocess.check_output([build('binding_domains.cpp'), ir]))
+    edges = graph['edges']
+    shared = '@slot:ops:1'
+    matched = '@slot:initializer:ops:1'
+    assert {e['from'] for e in edges if e['to'] == shared} == {'dispatch', 'unrelated_call'}
+    assert {e['from'] for e in edges if e['to'] == matched} == {'dispatch'}
+    assert {e['to'] for e in edges if e['from'] == matched} == {'first', 'second'}
+    assert any(e['from'] == shared and e['kind'] == 'open-slot' for e in edges)
+    assert not any(e['from'] == shared and e['kind'] == 'slot-target' for e in edges)
+    assert not any(e['binding_cut'] for e in edges)
+    assert {e['to'] for e in edges if e['from'] == '@slot:storage:a:64'} == {'first'}
+
+
 @pytest.fixture(scope='module')
 def immutable_callback_dispatch(tmp_path_factory, request):
     """Actual shared table facts resolve a call, without granting entry kinds."""
