@@ -15,9 +15,7 @@
 #include "buffer_mov_windows.h"
 using namespace llvm;
 // A memset over a large range as a loop of eight-byte stores, then a loop of the remaining
-// bytes. LLVM's scalar expansion stores one byte per iteration (4096 stores to clear a page),
-// and the BPF backend splits any store it cannot see aligned into single bytes, so the
-// stores are made at natural alignment. Every byte gets the same value, in another order.
+// bytes. LLVM's scalar expansion stores one byte per iteration (4096 stores to clear a page).
 static void expandWideMemSet(MemSetInst *set) {
   LLVMContext &context = set->getContext();
   Function *function = set->getFunction();
@@ -39,11 +37,7 @@ static void expandWideMemSet(MemSetInst *set) {
   builder.SetInsertPoint(wide);
   auto *word = builder.CreatePHI(wordType, 2, "memset.word");
   word->addIncoming(builder.getInt64(0), head);
-  // A stack object keeps its real alignment (the verifier requires aligned stack accesses);
-  // any other pointer is kernel memory, where an eight-byte store is valid at any address.
-  Align alignment = isa<AllocaInst>(getUnderlyingObject(set->getDest())) ?
-      std::min(set->getDestAlign().valueOrOne(), Align(8)) : Align(8);
-  builder.CreateAlignedStore(pattern, builder.CreateGEP(wordType, set->getDest(), word), alignment);
+  builder.CreateAlignedStore(pattern, builder.CreateGEP(wordType, set->getDest(), word), Align(8));
   Value *nextWord = builder.CreateAdd(word, builder.getInt64(1));
   word->addIncoming(nextWord, wide);
   builder.CreateCondBr(builder.CreateICmpNE(nextWord, words), wide, rest);
@@ -107,7 +101,13 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     for (MemSetInst *set : sets) {
       constantSets += isa<ConstantInt>(set->getLength());
       if (!ebpfos::expandLocalSuffixSet(*set)) {
-        if (set->isVolatile() || set->getDestAddressSpace()) expandMemSetAsLoop(set);
+        // A wide store with align 1 can still become a single BPF word
+        // store. Stack accesses must be aligned at the actual start of
+        // the fill, even when the allocation itself is word aligned.
+        bool unalignedStack = set->getDestAlign().valueOrOne() < Align(8) &&
+                              isa<AllocaInst>(getUnderlyingObject(set->getDest()));
+        if (set->isVolatile() || set->getDestAddressSpace() || unalignedStack)
+          expandMemSetAsLoop(set);
         else expandWideMemSet(set);
       }
       set->eraseFromParent();
