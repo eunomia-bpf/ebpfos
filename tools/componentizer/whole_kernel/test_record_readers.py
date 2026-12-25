@@ -735,6 +735,46 @@ unsigned entry(struct record *p, unsigned long i) { return choose(p, SELECTOR); 
         assert 'if ' not in code and code.count('*(u32 *)') == (2 if value == '6' else 1)
         assert (' + 24)' in code) == (value == '6')
 
+    # Repeated direct calls with matching literals share one copy; a differing
+    # literal keeps the original definition only.
+    selector.write_text("""
+struct record { volatile unsigned value[16]; };
+__attribute__((section(".text"), noinline))
+unsigned choose(struct record *p, unsigned i, unsigned flags) {
+    if (flags & 2) p->value[i] = 42;
+    return p->value[0];
+}
+__attribute__((section("component/entry")))
+unsigned entry(struct record *p, unsigned i, unsigned flags) {
+    return choose(p, i, 4) + choose(p, i + 1, 4);
+}
+""")
+    assert selector_code('4') is None
+
+    # Only a definitive immutable integer array global stays visible in the
+    # callee; dynamic and mutable pointer inputs keep their own calls.
+    selector.write_text("""
+static const unsigned char table[] = {11, 22, 33, 44};
+static const unsigned char other[] = {22, 33, 44, 55};
+unsigned char writable[] = {11, 22, 33, 44};
+__attribute__((section(".text"), noinline))
+unsigned choose(const unsigned char *s, unsigned i) { return s[i & 3]; }
+__attribute__((section("component/entry")))
+unsigned entry(const unsigned char *p, unsigned i) { return choose(SELECTOR, i); }
+""")
+    assert selector_code('p') is None
+    assert selector_code('writable') is None
+    assert selector_code('table', aot=False) is None
+    assert '*(u8 *)' in selector_code('table')
+    selector.write_text("""
+static const unsigned char table[] = {11, 22, 33, 44};
+__attribute__((section(".text"), noinline))
+unsigned choose(const unsigned char *s, unsigned i) { return s[i & 3]; }
+__attribute__((section("component/entry")))
+unsigned entry(const unsigned char *p, unsigned i) { return choose(table, i) + choose(table, i + 1); }
+""")
+    assert '*(u8 *)' in selector_code('other')
+
     # A cast of a loaded header belongs to that pointer's later verification,
     # rather than erasing the enclosing iterator's matched input type.
     cast_source=tmp_path/'cast.c'
