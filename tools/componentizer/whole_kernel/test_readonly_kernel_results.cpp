@@ -58,6 +58,36 @@ int main(int argc,char **argv) {
   if(mode==0)assert(cast<BranchInst>(entry->getTerminator())->getCondition()==left);
   if(mode==1)assert(isa<FreezeInst>(cast<BranchInst>(entry->getTerminator())->getCondition()));
  }
+ // A mixed pointer and flag guard can arrive as either a select or a
+ // Boolean operation. Only branches get split, retaining operand order.
+ for(bool either:{false,true})for(bool select:{false,true})for(bool swap:{false,true}) {
+  LLVMContext context;Module m("mixed-guard",context);m.setTargetTriple("bpfel");
+  auto *bit=Type::getInt1Ty(context);
+  auto *signature=FunctionType::get(bit,{PointerType::getUnqual(context),bit},false);
+  auto *fn=Function::Create(signature,GlobalValue::ExternalLinkage,"test",m);
+  auto *entry=BasicBlock::Create(context,"entry",fn);
+  auto *yes=BasicBlock::Create(context,"yes",fn),*no=BasicBlock::Create(context,"no",fn);
+  IRBuilder<> b(entry);
+  Value *left=either ? b.CreateIsNull(fn->getArg(0)) : b.CreateIsNotNull(fn->getArg(0));
+  Value *right=fn->getArg(1);
+  if(swap)std::swap(left,right);
+  auto *condition=select ? (either ? b.CreateSelect(left,b.getTrue(),right) :
+                                     b.CreateSelect(left,right,b.getFalse())) :
+                           (either ? b.CreateOr(left,right) : b.CreateAnd(left,right));
+  b.CreateCondBr(condition,yes,no);
+  b.SetInsertPoint(yes);b.CreateRet(b.getTrue());
+  b.SetInsertPoint(no);b.CreateRet(b.getFalse());
+  assert(!ebpfos::lowerPointerSelects(m));
+  auto *ret=cast<ReturnInst>((either ? no : yes)->getTerminator());
+  b.SetInsertPoint(ret);
+  ret->setOperand(0,b.CreateLoad(bit,fn->getArg(0)));
+  assert(ebpfos::lowerPointerSelects(m)==1);
+  assert(!verifyModule(m,&errs()));
+  auto *first=cast<BranchInst>(entry->getTerminator());
+  assert(first->getCondition()==left && first->getSuccessor(!either)==(either ? yes : no));
+  auto *second=cast<BranchInst>(first->getSuccessor(either)->getTerminator());
+  assert(second->getCondition()==right && second->getSuccessor(0)==yes && second->getSuccessor(1)==no);
+ }
  // Materialize logical Boolean results, without deriving byte ranges
  // from a native field's source-only range metadata.
  for(unsigned bits:{1u,8u,16u,32u,64u})for(unsigned mode=0;mode<4;++mode) {
