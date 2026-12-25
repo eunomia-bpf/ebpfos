@@ -118,6 +118,25 @@ def test_global_writes(tmp_path):
     assert '%base = alloca [20 x i8], align 8' in slots
     assert '%packed = alloca [20 x i8], align 4' in slots
     assert 'store volatile i64 %value, ptr %field, align 4' in slots
+    # A volatile word at a misaligned slot displacement splits into
+    # naturally aligned pieces; non-stack volatile words stay whole.
+    mixed = subprocess.check_output(['opt-18', '-load-pass-plugin='+str(plugin),
+        '-passes=function(ebpfos-constant-pointer-offsets),verify', '-S', '-o', '-'],
+        text=True, input='''define i64 @mixed(ptr %external, i64 %value) {
+          %base = alloca [20 x i8], align 4
+          %odd = getelementptr i8, ptr %base, i64 5
+          store volatile i64 %value, ptr %odd, align 1
+          %v = load volatile i64, ptr %odd, align 1
+          store volatile i64 %value, ptr %external, align 1
+          store volatile i32 7, ptr %base, align 4
+          ret i64 %v
+        }''')
+    body = mixed.split('@mixed(', 1)[1].split('}', 1)[0]
+    assert 'load volatile i8' in body and 'load volatile i16' in body and 'load volatile i32' in body
+    assert 'load volatile i64' not in body
+    assert body.count('store volatile i64') == 1
+    assert 'store volatile i64 %value, ptr %external, align 1' in body
+    assert 'store volatile i32' in body
     # Retained aggregate GEPs with a one-based zext index keep the unsigned
     # index visible; a signed or positive bias stays as it was.
     biased = '''
