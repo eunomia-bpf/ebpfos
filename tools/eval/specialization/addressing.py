@@ -407,8 +407,8 @@ def hint_body_controls(tree, physical_pairs, out, *, division_comparison=None):
     preparation and ordinary exporter. This is a focused JIT body comparison,
     with no new source extraction, image or full-function execution claim.
     """
-    from tools.aot.bind_koperations import TargetBindings, relocate
-    from tools.aot.constant_pools import pool
+    from tools.aot.bind_koperations import TargetBindings
+    from tools.eval.measure import emit_retained_object
     from tools.aot.frames import frames
     from tools.aot.export import export_units, csv_rows
     from tools.aot.prepare import prepare as prepare_export
@@ -439,20 +439,15 @@ def hint_body_controls(tree, physical_pairs, out, *, division_comparison=None):
     def build(item):
         original, hint = item
         folder = out/Path(original['object']).parent.name/('on' if hint else 'off')
-        folder.mkdir(parents=True, exist_ok=True)
         ir = Path(original['object']).parent/'load.bc'
-        bindings = resolver(ir, original['program'], folder/'target-bindings')
-        bound, obj, constants = (folder/name for name in ('bound.o', 'program.o', 'constants.o'))
-        relocate(original['object'], bound, bindings, codegen=tree/'compiler/bpf-codegen',
+        emitted = emit_retained_object(original, folder, resolver, codegen=tree/'compiler/bpf-codegen',
                  ir=ir, pool_namespace=folder.parent.name, source_invariants=True,
                  codegen_options=('--type-btf='+str(tree/'inputs/native.vmlinux'),
                     '--llvm-option='+option+'='+str(hint).lower()))
-        present = pool(bound, obj, constants)
-        record = dict(original, object=str(obj), **({'constant_pool':str(constants)} if present else {}))
-        if not present:
-            record.pop('constant_pool', None)
-        return record, dict(function=original['target'], **{switch:hint}, option=option,
-                            ir=str(ir), object=str(obj))
+        record = dict(original)
+        record.pop('constant_pool', None)
+        return {**record, **emitted}, dict(function=original['target'], **{switch:hint}, option=option,
+                                           ir=str(ir), object=emitted['object'])
     tasks = [(entry, hint) for entry in entries for hint in (False, True)]
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as workers:
         built = list(workers.map(build, tasks))

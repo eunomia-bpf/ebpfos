@@ -319,9 +319,75 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                     dict(r, status='verified', first_error_class='verified', batch='batch-123') for r in original]))
                 return 0
             with patch.object(subprocess, 'call', side_effect=replay) as launch:
-                for _ in range(2):
-                    self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
+                self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
+                first, = launch.call_args.args
+                self.assertIn(str(p/'inputs/prepared/export/files.json'), first)
+                # Two roots share a unit. Its old constant pool must not survive
+                # a fresh emission with no pool, including on isolated replay.
+                entries = [dict(object=str(p/'prepared/0_7/bound.o'), target=name, program=name,
+                                tier='verified', constant_pool='old') for name in ('left', 'right')]
+                entries.insert(1, dict(object=str(p/'prepared/0_8/bound.o'), target='other',
+                                       program='other', tier='verified', load_ir=str(p/'retained.bc')))
+                (p/'subset.json').write_text(json.dumps(entries))
+                def emit(entry, folder, resolver, **options):
+                    self.assertFalse(options.get('source_invariants'))
+                    self.assertEqual(options['codegen'], p/'current/bpf-codegen')
+                    self.assertEqual(resolver.inputs, (p/'inputs/native.vmlinux',
+                                      p/'current/census-unit', p/'current/koperation-ids'))
+                    source = p/('retained.bc' if entry['program'] == 'other' else 'prepared/0_7/load.bc')
+                    if folder.parent == p/'flat/inputs':
+                        self.assertEqual(options['ir'], folder/'load.bc')
+                        self.assertEqual(options['ir'].read_text(), str(source))
+                    else:
+                        self.assertEqual(options['ir'], source)
+                    folder.mkdir(parents=True, exist_ok=True)
+                    (folder/'program.o').touch()
+                    result = dict(object=str(folder/'program.o'))
+                    if entry['program'] == 'other':
+                        result['constant_pool'] = 'new'
+                    return result
+                with patch.object(measure, 'emit_retained_object', side_effect=emit) as build:
+                    self.assertEqual(measure.prepare_census(['--tree', directory, '--out', directory,
+                        '--entries', str(p/'subset.json'), '--codegen', str(p/'current/bpf-codegen')]), 0)
+                self.assertEqual(build.call_count, 2)
+                export = p/'inputs/export'
+                self.assertEqual(json.loads((export/'pools.json').read_text()), {'entry-2': 'new'})
+                self.assertEqual([line.split('\t')[:2] for line in (export/'image.tsv').read_text().splitlines()],
+                                 [['object-0_7.o', 'left'], ['object-0_7.o', 'right'], ['object-0_8.o', 'other']])
+                entries[1]['object'] = str(p/'prepared/0_7/other.o')
+                (p/'subset.json').write_text(json.dumps(entries))
+                import fcntl
+                work = p/'llvm-bpf'
+                work.mkdir()
+                (work/'bin').symlink_to(p/'current')
+                def rebind(argv, log, *, env):
+                    with (work/'build.lock').open('a') as lock:
+                        with self.assertRaises(BlockingIOError):
+                            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                    self.assertEqual(argv[1], '-load-pass-plugin='+str(p/'current/kernel-globals.so'))
+                    self.assertEqual(argv[2], '-load-pass-plugin='+str(p/'current/offsets.so'))
+                    self.assertEqual(argv[3], '-passes=ebpfos-native-kernel-globals,'
+                                              'function(ebpfos-constant-pointer-offsets),verify')
+                    self.assertEqual(env['EBPFOS_NATIVE_IMAGE'], str(p/'inputs/native.vmlinux'))
+                    self.assertEqual(env['EBPFOS_TYPE_BTF'], env['EBPFOS_NATIVE_IMAGE'])
+                    argv[-1].write_text(str(argv[-3]))
+                with patch('tools.toolchain.HOME', p), \
+                        patch.object(measure, 'emit_retained_object', side_effect=emit) as build, \
+                        patch('tools.common.run_logged', side_effect=rebind) as refresh:
+                    self.assertEqual(measure.prepare_census(['--tree', directory, '--out', str(p/'flat'),
+                        '--entries', str(p/'subset.json'), '--codegen', str(p/'current/bpf-codegen'),
+                        '--rebind-globals', '--lower-offsets']), 0)
+                with (work/'build.lock').open('a') as lock:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                self.assertEqual(refresh.call_count, 2)
+                self.assertEqual(build.call_count, 2)
+                self.assertEqual({call.kwargs['pool_namespace'] for call in build.call_args_list}, {'0', '1'})
+                self.assertEqual(json.loads((p/'flat/inputs/export/pools.json').read_text()), {'entry-2': 'new'})
+                self.assertEqual(measure.measurement_main(['--retry-census', directory]), 0)
             argv, = launch.call_args.args
+            self.assertIn(str(export/'files.json'), argv)
+            self.assertIn(str(export/'pools.json'), argv)
             combined, _ = p.glob('retry-*/combined')
             self.assertEqual(argv[argv.index('--load-jobs')+1], '1')
             self.assertEqual(argv[argv.index('--load-cpu-seconds')+1], '60')

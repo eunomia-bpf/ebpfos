@@ -334,6 +334,109 @@ def recovered_loads(original, retries):
             yield row
 
 
+def emit_retained_object(original, folder, resolver, *, ir, **options):
+    """Rebind a retained module and take its constants only from the new emission."""
+    from tools.aot.bind_koperations import relocate
+    from tools.aot.constant_pools import pool
+    folder.mkdir(parents=True, exist_ok=True)
+    bindings = resolver(ir, original['program'], folder/'target-bindings')
+    bound, obj, constants = (folder/name for name in ('bound.o', 'program.o', 'constants.o'))
+    relocate(original['object'], bound, bindings, ir=ir, **options)
+    record = dict(object=str(obj))
+    if pool(bound, obj, constants):
+        record['constant_pool'] = str(constants)
+    return record
+
+
+def prepare_census(argv):
+    """Re-emit prepared units for normal verification without publishing live targets."""
+    from contextlib import nullcontext
+    import fcntl
+    from runtime.link.image import prepare as prepare_image
+    from tools import toolchain
+    from tools.aot.bind_koperations import TargetBindings
+    from tools.aot.prepare import prepare as prepare_export
+    from tools.common import file_lock, run_logged, thread_map
+    parser = argparse.ArgumentParser(prog='python3 -m tools.eval prepare-census',
+                                     description=prepare_census.__doc__)
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True, help='census output root')
+    parser.add_argument('--entries', type=Path, help='subset of the prepared entries')
+    parser.add_argument('--codegen', type=Path,
+                        help='re-emit with this backend and its sibling binding programs')
+    parser.add_argument('--rebind-globals', action='store_true',
+                        help='refresh retained global relocations against the resident image')
+    parser.add_argument('--lower-offsets', action='store_true',
+                        help='apply current pointer offset lowering to retained modules')
+    parser.add_argument('--jobs', type=int, default=8)
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args(argv)
+    tree, out = args.tree.resolve(), args.out.resolve()/'inputs'
+    entries = json.loads((args.entries or tree/'inputs/prepared/entries.json').read_text())
+    codegen = args.codegen.resolve() if args.codegen else tree/'compiler/bpf-codegen'
+    compiler = codegen.parent
+    # Resolve locals from an earlier native link before recovering bounds.
+    # Retained inputs have already run the general optimization pipeline.
+    passes = {}
+    if args.rebind_globals:
+        passes['kernel-globals.so'] = 'ebpfos-native-kernel-globals'
+    if args.lower_offsets:
+        passes['offsets.so'] = 'function(ebpfos-constant-pointer-offsets)'
+    resolver = TargetBindings(tree/'inputs/native.vmlinux', census=compiler/'census-unit',
+                              ids=compiler/'koperation-ids')
+    # Roots sharing a load module share globals. A subset can also name
+    # distinct modules retained beside one another in the same directory.
+    units = defaultdict(list)
+    for entry in entries:
+        ir = entry.get('load_ir') or entry.get('ir') or Path(entry['object']).parent/'load.bc'
+        units[Path(ir)].append(entry)
+    if args.dry_run:
+        print(json.dumps(dict(entries=len(entries), units=len(units), codegen=str(codegen),
+                              rebind_globals=args.rebind_globals, lower_offsets=args.lower_offsets,
+                              export=str(out/'export'))))
+        return 0
+
+    names = [Path(group[0]['object']).parent.name for group in units.values()]
+    if len(set(names)) != len(names) or not all(names):
+        names = list(map(str, range(len(units))))
+
+    def build(item):
+        ir, name = item
+        group = units[ir]
+        folder = out/name
+        if passes:
+            folder.mkdir(parents=True, exist_ok=True)
+            source, ir = ir, folder/'load.bc'
+            run_logged(['opt-18', *('-load-pass-plugin='+str(compiler/plugin) for plugin in passes),
+                        '-passes='+','.join([*passes.values(), 'verify']), source, '-o', ir],
+                       folder/'lowering.log.gz', env={**os.environ,
+                           'EBPFOS_NATIVE_IMAGE': str(resolver.image),
+                           'EBPFOS_TYPE_BTF': str(resolver.image)})
+        emitted = emit_retained_object(group[0], folder, resolver, ir=ir,
+                                       codegen=codegen, pool_namespace=name,
+                                       native_image=resolver.image)
+        for entry in group:
+            entry.pop('constant_pool', None)
+            if passes:
+                entry['load_ir'] = str(ir)
+            entry.update(emitted)
+        return group
+
+    # The image plan groups roots by object. Keep pool ordinals in that order.
+    # An in-place relink can replace a binding executable between units.
+    # Share the build lock across readers until the last worker exits.
+    work = toolchain.HOME/'llvm-bpf'
+    guard = (file_lock(work/'build.lock', fcntl.LOCK_SH)
+             if compiler.resolve() == (work/'bin').resolve() else nullcontext())
+    with guard, thread_map(build, list(zip(units, names)), jobs=args.jobs) as built:
+        entries = [entry for group in built for entry in group]
+    # A verify-only load also covers inlined definitions with no live patch site.
+    (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+    prepare_image(entries, out)
+    prepare_export(out, out/'export')
+    return 0
+
+
 def retry_census(out):
     """Recover unanswered loads from the existing verified-census make target.
 
@@ -345,10 +448,13 @@ def retry_census(out):
     kernel = Path(progress['kernel_image']['path'])
     inputs = kernel.parent
     tree = inputs.parent
+    files, pools = inputs/'prepared/export/files.json', inputs/'prepared/pools.json'
+    if (out/'inputs/export/files.json').is_file():
+        files, pools = out/'inputs/export/files.json', out/'inputs/export/pools.json'
     run = out/datetime.now(timezone.utc).strftime('retry-%Y%m%dT%H%M%S.%fZ')
     rc = subprocess.call(command('tools.aot.census_export', dict(
-        verify_only=True, retry_census=out, files=inputs/'prepared/export/files.json',
-        constant_pools=inputs/'prepared/pools.json', driver=inputs/'exporter/image_export',
+        verify_only=True, retry_census=out, files=files,
+        constant_pools=pools, driver=inputs/'exporter/image_export',
         kernel_image=kernel, run=run/'guests', output=run,
         cpus=2, batch_size=1, memory_mib=12288, load_jobs=1, load_cpu_seconds=60,
         native=inputs/'native.o', objtool=tree/'build/tools/objtool/objtool',
