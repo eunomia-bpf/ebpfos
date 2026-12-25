@@ -123,6 +123,73 @@ bool alignStackSlot(Instruction &inst, const DataLayout &layout) {
   slot->setAlignment(Align(width));
   return true;
 }
+// A volatile narrow word at an odd offset in a private stack object keeps
+// its width through the backend (volatile stack accesses are not widened by
+// the target legality rule). Replace it with naturally aligned volatile
+// pieces of the same bytes in the same order. Only local stack memory can
+// split one word access into several; other volatile objects stay intact.
+bool splitVolatileStackAccess(Instruction &inst, const DataLayout &layout) {
+  auto *load = dyn_cast<LoadInst>(&inst);
+  auto *store = dyn_cast<StoreInst>(&inst);
+  if (!load && !store) return false;
+  auto *memory = load ? cast<Instruction>(load) : cast<Instruction>(store);
+  if (!memory->isVolatile() || memory->isAtomic() || !layout.isLittleEndian()) return false;
+  Type *type = load ? load->getType() : store->getValueOperand()->getType();
+  if (!type->isIntegerTy()) return false;
+  uint64_t width = layout.getTypeStoreSize(type).getFixedValue();
+  if (width != 2 && width != 4 && width != 8) return false;
+  Value *ptr = load ? load->getPointerOperand() : store->getPointerOperand();
+  int64_t offset;
+  auto *slot = dyn_cast<AllocaInst>(GetPointerBaseWithConstantOffset(ptr, offset, layout));
+  if (!slot || !slot->isStaticAlloca() || slot->isSwiftError() || slot->isUsedWithInAlloca())
+    return false;
+  Align base = std::min(slot->getAlign(), Align(8));
+  if (commonAlignment(base, offset).value() >= width) return false;
+  SmallVector<std::pair<uint64_t, uint64_t>, 8> pieces;
+  for (uint64_t pos = 0; pos < width;) {
+    uint64_t remaining = width - pos;
+    unsigned bits = width * 8;
+    while (bits > remaining * 8) bits /= 2;
+    while (bits > 8 && commonAlignment(base, offset + int64_t(pos)).value() < bits / 8)
+      bits /= 2;
+    pieces.push_back({pos, bits / 8});
+    pos += bits / 8;
+  }
+  if (pieces.size() == 1) return false;
+  IRBuilder<> builder(memory);
+  builder.SetCurrentDebugLocation(memory->getDebugLoc());
+  Type *word = builder.getIntNTy(width * 8);
+  auto address = [&](uint64_t pos) -> Value * {
+    return pos ? builder.CreateGEP(builder.getInt8Ty(), ptr, builder.getInt64(pos)) : ptr;
+  };
+  if (load) {
+    Value *value = builder.getIntN(width * 8, 0);
+    for (auto [pos, bytes] : pieces) {
+      auto *part = builder.CreateAlignedLoad(builder.getIntNTy(bytes * 8), address(pos),
+                                            Align(bytes), true);
+      part->setVolatile(true);
+      Value *extended = part;
+      if (bytes * 8 < width * 8) extended = builder.CreateZExt(part, word);
+      if (pos) extended = builder.CreateShl(extended, builder.getIntN(width * 8, pos * 8));
+      value = builder.CreateOr(value, extended);
+    }
+    load->replaceAllUsesWith(value);
+    load->eraseFromParent();
+  } else {
+    Value *value = store->getValueOperand();
+    if (value->getType() != word) value = builder.CreateZExtOrTrunc(value, word);
+    for (auto [pos, bytes] : pieces) {
+      Value *part = value;
+      if (pos) part = builder.CreateLShr(part, builder.getIntN(width * 8, pos * 8));
+      if (part->getType() != builder.getIntNTy(bytes * 8))
+        part = builder.CreateTrunc(part, builder.getIntNTy(bytes * 8));
+      auto *piece = builder.CreateAlignedStore(part, address(pos), Align(bytes), true);
+      piece->setVolatile(true);
+    }
+    store->eraseFromParent();
+  }
+  return true;
+}
 
 
 // Keep the zero-extended index visible to the scaled address calculation.
@@ -210,6 +277,12 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
       instructions.push_back(&inst);
       if (inst.getOpcode() == Instruction::Sub) differences.push_back(&inst);
     }
+    SmallVector<Instruction *, 8> split;
+    for (auto *inst:instructions)
+      if (splitVolatileStackAccess(*inst, layout)) { changed = true; split.push_back(inst); }
+    llvm::erase_if(instructions, [&](Instruction *inst) {
+      return llvm::is_contained(split, inst);
+    });
     auto canRecover=[&](Operator *op)->std::optional<BaseOffset> {
       if (!op || op->getOpcode()!=Instruction::IntToPtr) return std::nullopt;
       auto *type=cast<PointerType>(op->getType());
