@@ -143,26 +143,33 @@ inline void splitPointerPredicate(llvm::Instruction &result, llvm::Value *left,
   result.eraseFromParent();
 }
 
-// Short-circuit OR and AND also survive as Boolean selects. Keep the two
-// original null comparisons separate without speculating either operand.
-inline bool splitPointerSelect(llvm::SelectInst &select) {
+// Keep the null test on its own edge. In particular, (p && flag) and
+// (!p || flag) can otherwise branch on a scalar with no link back to p.
+inline bool splitPointerCondition(llvm::Instruction &condition) {
   using namespace llvm;
   using namespace PatternMatch;
-  if (!select.getType()->isIntegerTy(1) || select.use_empty()) return false;
   Value *left, *right;
-  bool either=match(&select,m_LogicalOr(m_Value(left),m_Value(right)));
-  if (!either && !match(&select,m_LogicalAnd(m_Value(left),m_Value(right)))) return false;
-  auto zeroTest=[&](Value *v) {
+  bool either=match(&condition,m_LogicalOr(m_Value(left),m_Value(right)));
+  if (!either && !match(&condition,m_LogicalAnd(m_Value(left),m_Value(right)))) return false;
+  auto zeroTest=[](Value *v, bool nonzero) {
     auto *cmp=dyn_cast<ICmpInst>(v);
-    return cmp && cmp->getPredicate()==(either ? ICmpInst::ICMP_NE : ICmpInst::ICMP_EQ) &&
+    return cmp && cmp->getPredicate()==(nonzero ? ICmpInst::ICMP_NE : ICmpInst::ICMP_EQ) &&
         isa<ConstantPointerNull>(cmp->getOperand(1));
   };
-  if (!zeroTest(left) || !zeroTest(right)) return false;
-  auto *branch=select.hasOneUse() ? dyn_cast<BranchInst>(*select.user_begin()) : nullptr;
+  bool paired=isa<SelectInst>(condition) && zeroTest(left,either) && zeroTest(right,either);
+  auto *branch=condition.hasOneUse() ? dyn_cast<BranchInst>(*condition.user_begin()) : nullptr;
   if (branch && branch->getSuccessor(0)!=branch->getSuccessor(1)) {
+    // A pointer observed only for truth needs no refinement downstream.
+    auto guardsPointer=[&](Value *v) {
+      return zeroTest(v,!either) && !cast<ICmpInst>(v)->getOperand(0)->hasOneUse();
+    };
+    if (!paired && !guardsPointer(left) && !guardsPointer(right)) return false;
+    // Preserve operand order so a select's masked RHS is never required
+    // on the short-circuit edge.
     splitPredicateBranch(branch,left,right,either);
-    select.eraseFromParent();
-  } else splitPointerPredicate(select,left,right,either);
+    condition.eraseFromParent();
+  } else if (paired) splitPointerPredicate(condition,left,right,either);
+  else return false;
   return true;
 }
 
@@ -170,13 +177,14 @@ inline bool splitPointerSelect(llvm::SelectInst &select) {
 inline unsigned lowerPointerSelects(llvm::Module &module) {
   using namespace llvm;
   if (!Triple(module.getTargetTriple()).isBPF()) return 0;
-  SmallVector<SelectInst *,16> choices;
+  SmallVector<Instruction *,16> choices;
   for (auto &function : module)
     for (auto &inst : instructions(function))
-      if (auto *select=dyn_cast<SelectInst>(&inst); select && select->getType()->isIntegerTy(1))
-        choices.push_back(select);
+      if (inst.getType()->isIntegerTy(1) && !inst.use_empty() &&
+          (isa<SelectInst>(inst) || inst.getOpcode()==Instruction::And || inst.getOpcode()==Instruction::Or))
+        choices.push_back(&inst);
   unsigned count=0;
-  for (auto *select : choices) count+=splitPointerSelect(*select);
+  for (auto *choice : choices) count+=splitPointerCondition(*choice);
   return count;
 }
 
