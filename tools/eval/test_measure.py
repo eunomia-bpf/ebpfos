@@ -122,6 +122,20 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                              [(3, 'entry_argument'), (3, 'unknown')])
             self.assertEqual(origins[0]['source_argument'], 1)
             self.assertEqual([r['status'] for r in entries], ['rejected'] * 3)
+            from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
+            for refusal, category in [
+                    ('R6 is ptr_sheaves access percpu memory: off=8', 'pointer_provenance'),
+                    ('R1 is ptr_extent access user memory: off=0', 'pointer_provenance'),
+                    ('misaligned stack access off 0+-20 size 8', 'memory_alignment'),
+                    ('reading from stack off -32+0 size 8, slot poisoned by dead code elimination', 'stack'),
+                    ('release kernel function drop expects refcounted PTR_TO_BTF_ID', 'ownership'),
+                    ('arg#0 is neither owning or non-owning ref', 'ownership')]:
+                log = f'214: (79) r2 = *(u64 *)(r6 +8)\n{refusal}\nverification time 1 usec\n'
+                self.assertEqual(verifier_failure(log), (refusal, 214))
+                self.assertEqual(classify(refusal), category)
+                continued = f'{refusal}\n215: (95) exit\nverification time 1 usec\n'
+                self.assertEqual(verifier_failure(continued),
+                                 ('no terminating verifier diagnostic (last instruction: instruction)', 215))
             records = tree/'raw/verification-kvm/batch-000/run/objects'
             records.mkdir(parents=True)
             (records/'loads.csv.gz').write_bytes(raw.read_bytes())

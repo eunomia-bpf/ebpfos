@@ -4,6 +4,9 @@ import re
 # An admission note: "func#N relies on verifier option A" (docs/design/verifier-scope.md).
 ADMISSION = re.compile(r"^func#\d+ relies on verifier option [A-F]\b")
 
+REFERENCE_ERROR = (r"^arg#\d+ is neither owning or non-owning ref$|"
+                   r"^release kernel function \S+ expects refcounted PTR_TO_BTF_ID$")
+
 DIAGNOSTIC = re.compile(r"native sequence requires|eBPFOS component context range crosses|Tracing programs must provide btf_id|invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
     r"not allowed|disallowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
     r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|min value is negative|max value is outside|must be|expected.*(?:type|pointer)|"
@@ -20,6 +23,10 @@ DIAGNOSTIC = re.compile(r"native sequence requires|eBPFOS component context rang
     r"^sleepable global function .* called in non-sleepable prog\b|"
     r"^kernel func \S+ requires RCU critical section protection\b|"
     r"^R\d+ tried to subtract pointer from scalar\b|"
+    r"^R\d+ is ptr_\S* access (?:percpu|user) memory: off=-?\d+$|"
+    r"^misaligned (?:flow keys|\w+) access off .+ size \d+$|"
+    r"^reading from stack off -?\d+\+\d+ size \d+, slot poisoned by dead code elimination$|"
+    rf"{REFERENCE_ERROR}|"
     r"^kernel btf_id\s*\d+ is not a function\b|"
     r"return value not void or scalar|replacement requires a scalar or void result|\bR\d+ !read_ok\b|invalid|cannot", re.I)
 
@@ -40,7 +47,7 @@ def classify(text):
     text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
     if text.startswith('recursive call '):
         return 'call_structure'
-    if text.startswith('misaligned context access'):
+    if re.match(r'^misaligned (?:flow keys|\w+) access\b', text):
         return 'memory_alignment'
     if re.search(r'invalid negative access|^negative offset ctx ptr', text):
         return 'memory_bounds'
@@ -101,13 +108,15 @@ def classify(text):
         return 'native_call_permission'
     if re.search(r'^native function \S+ requires a complete memory contract$', text):
         return 'native_call_contract'
-    if text == 'native prototype cannot transfer a modeled reference':
+    if text == 'native prototype cannot transfer a modeled reference' or re.match(REFERENCE_ERROR, text):
         return 'ownership'
     if re.fullmatch(r'global function \S+ cannot call native code with modeled resources held', text.strip()):
         return 'native_call_context'
     if re.search(r'^kernel func \S+ requires RCU critical section protection\b',text):
         return 'program_context'
     if re.search(r'^R\d+ tried to subtract pointer from scalar\b',text):
+        return 'pointer_provenance'
+    if re.match(r'^R\d+ is ptr_\S* access (?:percpu|user) memory:', text):
         return 'pointer_provenance'
     register_type = re.fullmatch(r'R\d+ type=\S+ expected=(.+)', text.strip())
     if register_type and any(re.fullmatch(r'fp|\w*ptr\w*', kind.strip())
