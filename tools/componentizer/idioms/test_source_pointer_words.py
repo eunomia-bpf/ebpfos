@@ -70,6 +70,126 @@ rows=[]
 
 
 
+def guarded_return_controls(tool, out):
+    """A checked source layout must not close the destination or grant a read."""
+    out.mkdir(parents=True, exist_ok=True)
+    source = out/'guard.c'
+    source.write_text("""struct slot { unsigned id; void *data; };
+struct other { unsigned id; void *data; };
+extern void *allocate(void);
+extern int again(void);
+__attribute__((noinline)) struct slot *make_slot(void) { return allocate(); }
+__attribute__((noinline)) struct other *make_other(void) { return allocate(); }
+void guarded(void *value) {
+ struct slot *p = make_slot();
+ if (p) p->data = value;
+}
+void joined(void *value) {
+ struct slot *p = 0;
+ do {
+  if (again()) p = make_slot();
+  else p = 0;
+ } while (again());
+ if (p) p->data = value;
+}
+void unchecked(void *value) {
+ struct slot *p = make_slot();
+ p->data = value;
+}
+void unrelated(void *value) {
+ struct slot *p = make_slot();
+ if (value) p->data = value;
+}
+void mixed(int choose, void *value) {
+ struct slot *p = choose ? make_slot() : (struct slot *)make_other();
+ if (p) p->data = value;
+}
+struct owner { int id; void *private_data; };
+struct buffer { int id; char *base; };
+extern void observe(struct slot *);
+void replace(struct owner *owner, struct buffer *a, struct buffer *b, unsigned n) {
+ struct slot *p = owner->private_data;
+ p->data = a->base;
+ observe(p);
+ p->data = b->base + n;
+}
+void merged(struct owner *owner, struct buffer *a, struct buffer *b, int choose) {
+ struct slot *p = owner->private_data;
+ char *left = a->base, *right = b->base;
+ p->data = choose ? left : right;
+}
+void volatile_input(struct owner *owner, volatile struct buffer *a) {
+ struct slot *p = owner->private_data;
+ p->data = a->base;
+}
+void volatile_owner(volatile struct owner *owner, struct buffer *a) {
+ struct slot *p = owner->private_data;
+ p->data = a->base;
+}
+void volatile_store(struct owner *owner, struct buffer *a) {
+ volatile struct slot *p = owner->private_data;
+ p->data = a->base;
+}
+void cleared(struct owner *owner) {
+ struct slot *p = owner->private_data;
+ p->data = 0;
+}
+""")
+    unit, image = out/'guard.bc', out/'guard.o'
+    common = ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-delete-null-pointer-checks']
+    for args, target in [(['-emit-llvm'], unit), ([], image)]:
+        run([*common, *args, '-c', source, '-o', target], out/(target.name+'.log'),
+            record=out/'commands.json', label=target.name)
+    run([tool.resolve(), '--input', unit, '--btf', image,
+         '--table', out/'fields.tsv', '--report', out/'report.tsv',
+         '--pointer-table', out/'pointers.tsv', '--nullability', out/'nulls.tsv',
+         '--writer-effects', out/'effects.tsv', '--writer-bounds', out/'bounds.tsv'],
+        out/'analysis.log', record=out/'commands.json', label='guarded-returns')
+
+    def table(name):
+        with (out/name).open() as data:
+            return list(csv.DictReader(data, delimiter='\t'))
+
+    effects = table('effects.tsv')
+    unknown = table('bounds.tsv.unknown.tsv')
+    pointers = table('pointers.tsv')
+    guards = table('bounds.tsv.guards.tsv')
+    assert sorted(r['function'] for r in guards) == ['guarded', 'joined']
+    for guard in guards:
+        assert int(guard['checked_base']) < int(guard['instruction'])
+        assert any(all(effect[key] == value for key, value in guard.items()
+                       if key != 'checked_base') for effect in effects)
+    for name in ('guarded', 'joined', 'unchecked', 'unrelated', 'mixed'):
+        row, = [r for r in effects if r['function'] == name and
+                r['effect'].endswith('layout_candidate')]
+        assert row['effect'] == 'source_aggregate_layout_candidate'
+        assert row['offset'] == '8' and row['bytes'] == '8', row
+        assert row['phase_obligation'] == '1' and row['read_promotion'] == '0', row
+        assert any(r['function'] == name and r['instruction'] == row['instruction'] and
+                   r['reason'] == 'unbound_destination_or_extent'
+                   for r in unknown), row
+        assert not any(r['function'] == name for r in pointers), row
+    first, second = table('bounds.tsv.sources.tsv')
+    for row in (first, second):
+        assert row['function'] == 'replace'
+        assert (row['type'], row['field'], row['offset']) == ('slot', 'data', '8')
+        assert (row['base_type'], row['base_field'], row['base_offset']) == ('owner', 'private_data', '8')
+        assert (row['value_type'], row['value_field'], row['value_offset']) == ('buffer', 'base', '8')
+        assert row['phase_obligation'] == '1' and row['read_promotion'] == '0'
+        assert any(r['function'] == 'replace' and r['instruction'] == row['instruction'] and
+                   r['reason'] == 'unbound_destination_or_extent' for r in unknown)
+    assert first['base_load'] == second['base_load']
+    assert int(first['base_load']) < int(first['value_load']) < int(first['instruction'])
+    assert int(first['instruction']) < int(second['value_load']) < int(second['instruction'])
+    assert [first['adjustment'], second['adjustment']] == ['direct', 'byte_gep']
+    assert not any(r['function'] == 'replace' for r in pointers)
+    for name in ('merged', 'volatile_input', 'volatile_owner', 'volatile_store', 'cleared'):
+        assert any(r['function'] == name and r['reason'] == 'unbound_destination_or_extent'
+                   for r in unknown), name
+    print('LOADED_SOURCE_CONTROLS 6 errors=0 read_promotions=0')
+    print('GUARDED_RETURN_CONTROLS 5 errors=0 read_promotions=0')
+
+
 def constructor_controls(tool, out):
     """Returned layout evidence stays separate from object/writer closure."""
     out.mkdir(parents=True, exist_ok=True)
@@ -284,4 +404,5 @@ def main():
         w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
     joined_destination_controls(a.tool, out)
     constructor_controls(a.tool, out/'constructors')
+    guarded_return_controls(a.tool, out/'guarded')
     print(f'SOURCE_POINTER_WORD_CONTROLS {len(rows)} errors=0 source_unchanged=1 read_promotions=0')

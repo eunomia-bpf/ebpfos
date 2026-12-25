@@ -823,6 +823,45 @@ static Binding sourceStorageBinding(Value *destination,const ebpfos::BTF &image,
   if(result.root)result.reason="";
   active.erase(destination);return result;
 }
+// Corroborate a layout candidate with the source of its guarded base.
+// A nonzero address is not an allocation or lifetime proof. Keep this
+// evidence out of loadingBindings and all writer authority tables.
+static Instruction *guardedReturnLayout(Value *destination, unsigned record, int64_t offset,
+                                Instruction &store, DominatorTree &dominance) {
+  if (!StorageTypes || !isa<StoreInst>(store))return nullptr;
+  int64_t displacement=0;
+  Value *base=GetPointerBaseWithConstantOffset(destination,displacement,StorageTypes->layout);
+  if (displacement!=offset || !base->getType()->isPointerTy() ||
+      base->getType()->getPointerAddressSpace())return nullptr;
+  // Single-input exit PHIs preserve the exact value checked inside a loop.
+  SmallPtrSet<Value *,8> seen;
+  while (auto *phi=dyn_cast<PHINode>(base)) {
+    if (phi->getNumIncomingValues()!=1)break;
+    if (!seen.insert(phi).second)return nullptr;
+    base=phi->getIncomingValue(0);
+  }
+  SmallVector<Value *,4> alternatives;
+  if (auto *phi=dyn_cast<PHINode>(base))
+    alternatives.append(phi->incoming_values().begin(),phi->incoming_values().end());
+  else if (auto *select=dyn_cast<SelectInst>(base))
+    alternatives={select->getTrueValue(),select->getFalseValue()};
+  else alternatives.push_back(base);
+  bool producer=false;
+  for (auto *value:alternatives) {
+    if (isa<ConstantPointerNull>(value))continue;
+    auto *call=dyn_cast<CallInst>(value);
+    auto *callee=call ? call->getCalledFunction():nullptr;
+    if (!callee || callee->isDeclaration() || call->hasOperandBundles() ||
+        call->getCallingConv()!=callee->getCallingConv() ||
+        call->getFunctionType()!=callee->getFunctionType() ||
+        ebpfos::sourceReturnStorage(*callee,*StorageTypes,true)!=record)return nullptr;
+    producer=true;
+  }
+  if(!producer || !ebpfos::image_nonnull_detail::sourceNonnullByBranch(base,store,dominance))
+    return nullptr;
+  return cast<Instruction>(base);
+}
+
 static std::vector<Binding> loadingBindingsImpl(Value *destination, Function &function,
     const btf_type *signature, const ebpfos::BTF &image, bool bounded,
     SmallPtrSetImpl<Value *> &joins) {
@@ -1265,6 +1304,57 @@ static std::optional<PointerField> pointerField(const ebpfos::BTF &image,
     unsigned root,uint64_t offset,unsigned bytes,std::set<unsigned> &active) {
   return storedField(image,root,offset,bytes,active,true);
 }
+static unsigned instructionNumber(Instruction *value,
+    DenseMap<const Instruction *,unsigned> &indices) {
+  if(indices.empty()) {
+    unsigned n=0;
+    for(auto &inst:instructions(value->getFunction()))indices[&inst]=n++;
+  }
+  return indices.find(value)->second;
+}
+
+// Link an unresolved pointer store to the two loads it actually uses.
+// The two records can have independent owners. Neither the loaded base nor
+// the byte displacement establishes a live allocation or a valid extent.
+static void recordLoadedSources(raw_ostream &out,StoreInst &store,unsigned site,
+    const ebpfos::Address &address,const ebpfos::BTF &image,
+    DenseMap<const Instruction *,unsigned> &indices) {
+  Value *value=store.getValueOperand();
+  if(!store.isSimple() || !value->getType()->isPointerTy() ||
+      value->getType()->getPointerAddressSpace())return;
+  const auto &layout=store.getModule()->getDataLayout();
+  int64_t offset=0;
+  auto *owner=dyn_cast<LoadInst>(GetPointerBaseWithConstantOffset(
+      store.getPointerOperand(),offset,layout));
+  if(!owner || !owner->isSimple() || offset!=address.offset)return;
+  auto *index=dyn_cast<GetElementPtrInst>(value);
+  if(index && (index->getNumIndices()!=1 || !index->getSourceElementType()->isIntegerTy(8)))return;
+  auto *source=dyn_cast<LoadInst>(index ? index->getPointerOperand():value);
+  if(!source || !source->isSimple())return;
+  unsigned bytes=layout.getPointerSize(0);
+  std::set<unsigned> path;
+  auto target=pointerField(image,address.object,offset,bytes,path);
+  if(!target || target->name.empty())return;
+  auto loadedField=[&](LoadInst *load)->std::optional<PointerField> {
+    auto cells=SourceAccesses->writes(load->getPointerOperand(),bytes);
+    if(cells.size()!=1)return {};
+    std::set<unsigned> active;
+    return pointerField(image,cells[0].object,cells[0].offset,bytes,active);
+  };
+  auto base=loadedField(owner),input=loadedField(source);
+  if(!base || base->name.empty() || !input || input->name.empty())return;
+  auto field=[&](const PointerField &f) {
+    out<<'\t'<<f.root<<'\t'<<image.name(f.root)<<'\t'<<f.name<<'\t'<<f.offset;
+  };
+  out<<store.getFunction()->getName()<<'\t'<<site;
+  field(*target);
+  out<<'\t'<<instructionNumber(owner,indices);
+  field(*base);
+  out<<'\t'<<instructionNumber(source,indices);
+  field(*input);
+  out<<'\t'<<(index ? "byte_gep" : "direct")<<"\t1\t0\n";
+}
+
 struct ScalarHintFact {
   uint64_t maximum=0,writes=0,guarded=0,initializers=0,byteMaximum=0;
   bool unproved=false,bytewise=false;
@@ -1345,6 +1435,15 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   raw_fd_ostream fieldReads(WriterBounds+".reads.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   fieldReads<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tbytes\tunresolved_storage\tread_promotion\n";
+  raw_fd_ostream guards(WriterBounds+".guards.tsv",ec);
+  if(ec){errs()<<ec.message()<<'\n';return 1;}
+  guards<<"function\tinstruction\tbtf_id\toffset\tbytes\tchecked_base\tphase_obligation\tread_promotion\n";
+  raw_fd_ostream sources(WriterBounds+".sources.tsv",ec);
+  if(ec){errs()<<ec.message()<<'\n';return 1;}
+  sources<<"function\tinstruction\tbtf_id\ttype\tfield\toffset"
+           "\tbase_load\tbase_btf_id\tbase_type\tbase_field\tbase_offset"
+           "\tvalue_load\tvalue_btf_id\tvalue_type\tvalue_field\tvalue_offset"
+           "\tadjustment\tphase_obligation\tread_promotion\n";
   raw_fd_ostream openWriters(WriterBounds+".unknown.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   openWriters<<"count_domain\tfunction\tinstruction\treason\tcallee\n";
@@ -1378,6 +1477,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
     DominatorTree dominance(function);
     std::set<std::tuple<unsigned,uint64_t,unsigned,std::string>> authority;
     std::set<std::tuple<Value *,unsigned,uint64_t>> summarized;
+    DenseMap<const Instruction *,unsigned> indices;
     unsigned instructionIndex=0;
     for (Instruction &instruction:instructions(function)) {
       unsigned site=instructionIndex++;
@@ -1569,6 +1669,11 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       // and the unknown writer; never mix it into a declaring field's values.
       if(bindings.empty() && SourceAccesses)
         for(auto address:SourceAccesses->writes(destination,bytes)) {
+          if(auto *store=dyn_cast<StoreInst>(&instruction))
+            recordLoadedSources(sources,*store,site,address,image,indices);
+          if(auto *base=guardedReturnLayout(destination,address.object,address.offset,instruction,dominance))
+            guards<<function.getName()<<'\t'<<site<<'\t'<<address.object<<'\t'<<address.offset
+                <<'\t'<<bytes<<'\t'<<instructionNumber(base,indices)<<"\t1\t0\n";
           effects<<function.getName()<<'\t'<<site<<"\tsource_aggregate_layout_candidate\t"
               <<address.object<<'\t'<<address.offset<<'\t'<<bytes<<"\t0\t1\t0\n";
           // The stored integer's branch bound is useful independently of
