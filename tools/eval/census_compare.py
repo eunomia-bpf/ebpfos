@@ -5,15 +5,15 @@ A census's verified count alone cannot say which mechanism moved a row, because
 `verified-inputs` re-lowers units whenever inputs/native.vmlinux moves: a kernel
 change and a corpus repair always arrive together (record:
 census-953-confound-20261118.md). This compares two census directories by
-object and prints each changed row with its old and new full diagnostic, sorted
+object, program and function and prints each changed row with its old and new full diagnostic, sorted
 into the buckets the record defines.
 
 Usage:
   python3 tools/eval/census_compare.py OLD NEW
 
-Both directories hold batch-NNN/objects/verifications.json with one row per
-object carrying `object`, `function`, `status` and `diagnostic` (full text;
-`entries.csv` has first_diagnostic only and must not be used).
+Read the full diagnostics from the census summary, including combined retries.
+For a run in progress, read completed batches. The abbreviated messages in
+`entries.csv` are insufficient to compare verifier paths.
 
 A row that keeps its status while its diagnostic changes is the normal shape
 of progress: the mechanism let the function past the insn that refused it and
@@ -23,21 +23,42 @@ they are noise. Only the lines two runs of one unchanged verdict may differ in
 are dropped (RUN_VARYING); per-function notes such as 'relies on verifier
 option A' can also reorder without a verdict change.
 """
-import glob
 import json
 import re
-import os
 import sys
 from collections import Counter
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from tools.common import census_diagnostics, retained_json
+
+
+def diagnostics(directory):
+    # Combined retries keep the original batch plans and write corrected
+    # verdicts only in the top-level diagnostics.
+    try:
+        yield from census_diagnostics(directory)
+        return
+    except FileNotFoundError:
+        pass
+    progress = directory/'progress.json'
+    if progress.is_file():
+        batches = [directory/name for name in json.loads(progress.read_text())['completed_batches']]
+    else:
+        batches = sorted(directory.glob('batch-*'))
+    for batch in batches:
+        try:
+            yield from retained_json(batch/'objects', 'verifications.json')
+        except FileNotFoundError:
+            # A transport failure can leave a batch without any verdicts.
+            continue
 
 
 def load(directory):
-    rows = {}
-    for path in sorted(glob.glob(os.path.join(directory, 'batch-*', 'objects', 'verifications.json'))):
-        with open(path) as handle:
-            for row in json.load(handle):
-                rows[row['object']] = row
-    return rows
+    return {(row['object'], row.get('program', row['function']), row['function']): row
+            for row in diagnostics(Path(directory))}
 
 
 # Text that differs between two runs of the same verdict. Comparing raw
@@ -110,9 +131,11 @@ def main(argv):
         print('   %6d  %s -> %s' % (value, a, b))
     print('changed rows, each by name:')
     for name, a, b in detail:
-        print('--- %s  %s -> %s' % (name, a['status'], b['status']))
+        obj, program, function = name
+        label = obj if program == function else '  '.join(name)
+        print('--- %s  %s -> %s' % (label, a['status'], b['status']))
         for label, row in (('old', a), ('new', b)):
-            lines = str(row['diagnostic']).strip().splitlines()
+            lines = str(row.get('diagnostic') or '').strip().splitlines()
             print('    %s: %s' % (label, lines[-1][:160] if lines else ''))
     return 0
 
