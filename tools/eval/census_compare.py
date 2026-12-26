@@ -131,7 +131,9 @@ def main(argv):
         print('   %6d  %s -> %s' % (value, a, b))
     print('changed rows, each by name:')
     for name, a, b in detail:
-        print('--- %s  %s -> %s' % ('  '.join(name), a['status'], b['status']))
+        obj, program, function = name
+        label = obj if program == function else '  '.join(name)
+        print('--- %s  %s -> %s' % (label, a['status'], b['status']))
         for label, row in (('old', a), ('new', b)):
             lines = str(row.get('diagnostic') or '').strip().splitlines()
             print('    %s: %s' % (label, lines[-1][:160] if lines else ''))
