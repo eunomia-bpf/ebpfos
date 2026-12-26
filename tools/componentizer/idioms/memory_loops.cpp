@@ -101,12 +101,11 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     for (MemSetInst *set : sets) {
       constantSets += isa<ConstantInt>(set->getLength());
       if (!ebpfos::expandLocalSuffixSet(*set)) {
-        // A wide store with align 1 can still become a single BPF word
-        // store. Stack accesses must be aligned at the actual start of
-        // the fill, even when the allocation itself is word aligned.
-        bool unalignedStack = set->getDestAlign().valueOrOne() < Align(8) &&
-                              isa<AllocaInst>(getUnderlyingObject(set->getDest()));
-        if (set->isVolatile() || set->getDestAddressSpace() || unalignedStack)
+        // The word loop stores at dest + word*8, so dest itself must be
+        // eight-byte aligned at run time. A dynamic offset into an aligned
+        // stack object still leaves the actual start unaligned.
+        bool unaligned = getKnownAlignment(set->getDest(), module.getDataLayout()) < Align(8);
+        if (set->isVolatile() || set->getDestAddressSpace() || unaligned)
           expandMemSetAsLoop(set);
         else expandWideMemSet(set);
       }
