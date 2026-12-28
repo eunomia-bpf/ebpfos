@@ -650,13 +650,14 @@ int main(void) {
 #include <string.h>
 typedef uint8_t u8;
 typedef uint32_t u32;
+typedef uint64_t u64;
 typedef int64_t s64;
 #define BPF_REG_SIZE 8
 enum {SCALAR_VALUE, PTR_TO_STACK, PTR_RESULT=7};
 enum {STACK_ZERO, STACK_INVALID, STACK_MISC, STACK_SPILL, STACK_POISON};
 struct tnum {uint64_t value, mask;};
 struct bpf_reg_state {int type, frameno;struct tnum var_off;s64 smin_value,smax_value;
- u32 mem_size,mem_stable;};
+ u32 mem_size,mem_stable;bool address_word;};
 struct bpf_stack_state {struct bpf_reg_state spilled_ptr;u8 slot_type[8];};
 struct bpf_func_state {u32 allocated_stack;struct bpf_stack_state stack[16];};
 struct bpf_native_abi {struct {u32 size;} args[1];u32 result_word_mask,result_words;};
@@ -700,6 +701,8 @@ static struct auxiliary *cur_aux(struct bpf_verifier_env *env) {return env->prog
 static const struct btf_type *btf_type_skip_modifiers(struct btf *btf,u32 id,void *unused)
 {return &return_type;}
 static const struct btf_type *btf_type_by_id(struct btf *btf,u32 id) {return &return_type;}
+static bool is_livepatch_component(const struct bpf_verifier_env *env) {return false;}
+static bool btf_scalar_record_return(struct btf *btf,u32 id) {return false;}
 static int bpf_native_abi_plan(struct btf *btf,const struct btf_type *p,
  struct bpf_native_abi *abi,bool trusted)
 {*abi=(struct bpf_native_abi){.args={{return_type.size}},.result_word_mask=3,.result_words=2};return 0;}
