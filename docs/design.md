@@ -121,6 +121,8 @@ program.
 
 **2026-11-22 (operator: "你可以实现, 但不要急着接入 pipeline").** The obligations of a changed version that the model's guarantees take as premises and the stock verifier leaves open (the differential effects contract, the admission conditions of safe switching, a verified verdict where a scope asks for verified code) are implemented as one standalone checker that reports per obligation. It is called by no pipeline and refuses nothing; adding it to admission still waits for the operator's word.
 
+**Current state (2026-12-31, `main`).** The historical 2026-11-04 and 2026-11-22 notes above remain verbatim for provenance. On current `main` (kernel pin `ebpfos/v7.1.8@342807e6f3d6`), verification separates two explicit publication policies: `BPF_POLICY_SAFE` enforces strict safety checks (rejecting 539/539 negative and forged-contract tests), while `BPF_POLICY_LIVEPATCH` supports trusted upstream live replacement and reaches 24,362 / 31,692 (76.9%, or 80.6% within verifier budgets) verified functions on `04-isolation` ([2026-12-26 census](../experiments/measure/rungs/04-isolation/2026-12-26/analysis.md)). As documented in [formal/Core/PaperClaims.lean](../formal/Core/PaperClaims.lean) (174 files, ~42K lines, 2,182 theorems and lemmas, zero `sorry` or custom axioms) and [formal/mapping.md](../formal/mapping.md), verified components do not themselves originate memory-safety violations, whereas calls crossing into `trusted` callees remain in the trusted tier.
+
  Admission comes only from static
 proof: type information the compiler loses is carried or recovered from BTF,
 and each kernel idiom has a lowering whose soundness is argued in
