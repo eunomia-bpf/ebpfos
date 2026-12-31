@@ -13,13 +13,13 @@ eBPFOS compiles Linux's own C source into eBPF components that the kernel's veri
 
 ## What eBPFOS supports
 
-- **All of Linux as eBPF.** Every C function of Linux 7.1.8 compiles to an eBPF program, and 66–70% pass the in-kernel verifier.
+- **All of Linux as eBPF.** Every C function of Linux 7.1.8 compiles to an eBPF program, and 66.8–76.9% pass the in-kernel verifier (24,362 of 31,692, or 76.9%, in `04-isolation`, and 80.6% within verifier budgets; the frozen `v0.1.0` bundle ships the `2026-11-20` baseline at 20,980 / 66.2%).
 - **Any function, replaced live.** 91.5–91.8% of the functions are each replaced and restored in the running kernel, with no hook prepared in advance.
 - **Whole subsystems.** A file system or a driver from another upstream release replaces the running one under load; upstream fixes publish one after another.
 - **Scoped versions.** A version is selected for the whole machine, a process tree, a cgroup, one object, or per request inside one application; versions run side by side over shared kernel objects.
 - **Verified and trusted tiers.** Each component records whether the in-kernel verifier accepted it; a container can run on a view of verified code only.
 - **Rollback.** Detaching a publication restores the earlier selection while applications keep running.
-- **Proved guarantees.** A Lean model of the running system proves four guarantees for these updates (164 files, about 30K lines, 1,704 theorems and lemmas, free of `sorry`).
+- **Proved guarantees.** A Lean 4 model of the running system proves four guarantees for these updates (174 files, ~42K lines, 2,182 theorems and lemmas, free of `sorry` and custom axioms).
 - **One command.** `ebpfos fetch`, `component build`, `list`, `publish`, `rollback` and `vm` cover the release bundle, components and guests; `ebpfos mcp` offers the first five to agents as tools.
 
 | Kernel configuration | C functions | Compiled to eBPF | Verified | Replaced and restored live |
@@ -27,7 +27,9 @@ eBPFOS compiles Linux's own C source into eBPF components that the kernel's veri
 | 01-minimal | 22,217 | 22,217 | 15,540 (69.9%) | 20,117 |
 | 02-network | 26,867 | 26,867 | 18,794 (70.0%) | 24,327 |
 | 03-filesystems | 30,738 | 30,738 | 20,539 (66.8%) | 28,132 (91.5%) |
-| 04-isolation | 31,692 | 31,692 | 20,980 (66.2%) | 29,094 (91.8%) |
+| 04-isolation | 31,692 | 31,692 | 24,362 (76.9%) | 29,094 (91.8%) |
+
+*`04-isolation` verification reflects the [2026-12-26 census](experiments/measure/rungs/04-isolation/2026-12-26/analysis.md) on `ebpfos/v7.1.8@f736aeb034` (80.6% of the 30,226 functions completing within verifier budgets); `01-minimal`, `02-network`, `03-filesystems`, and the prebuilt `v0.1.0` bundle use the [2026-11-20 baseline](experiments/measure/rungs/04-isolation/2026-11-20/analysis.md) (`20,980` / `66.2%` on `c6426300d8`).*
 
 ## How it works
 
@@ -70,7 +72,7 @@ Running Linux as linked eBPF costs 1.014× (Redis GET) to 1.142× (nginx) of the
 
 You need an x86-64 Linux host, Python 3.12 or newer, LLVM 18 (`clang-18`, `opt-18`), QEMU and access to `/dev/kvm`.
 The VM launcher also needs `cpio` and a C compiler (`cc`) with static libc development files.
-The release bundle supplies the prebuilt kernels and guest userspace.
+The release bundle supplies the prebuilt kernels and guest userspace. Use the sparse checkout below to skip the full historical experiment archive under `experiments/` and `archive/`.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eunomia-bpf/ebpfos.git
@@ -147,7 +149,7 @@ Security issues go to the private contact in [SECURITY.md](SECURITY.md).
 
 ```bibtex
 @software{ebpfos,
-  author = {{eBPFOS contributors}},
+  author = {Yusheng Zheng and Weichen Tao and Zhengjie Ji and Hao Sun and Jianchang Su and Wei Zhang and Andi Quinn and Dan Williams},
   title  = {{eBPFOS}: Turning All of {Linux} into Dynamically Composable {eBPF} Components},
   year   = {2026},
   url    = {https://github.com/eunomia-bpf/ebpfos}

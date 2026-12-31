@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-26",
+  "configuration": "04-isolation",
+  "kernel_branch": "ebpfos/v7.1.8",
+  "kernel_commit": "f736aeb034",
+  "ebpfos_pin_pr": 286,
+  "ebpfos_pin_commit": "ffc38bca6b",
+  "policy": "BPF_POLICY_LIVEPATCH",
+  "totals": {
+    "configured_c_definitions": 31692,
+    "compiled_to_ebpf": 31692,
+    "running_ebpf_from_boot": 31691,
+    "native_from_boot": 1,
+    "live_replaceable": 29094,
+    "within_verifier_budget_replay_set": 30226,
+    "verified": 24362,
+    "verified_share_all": 0.768711,
+    "verified_share_within_budgets": 0.805995,
+    "trusted": 7329,
+    "trusted_share_all": 0.231257,
+    "verified_with_single_run_oom_retry": 24434
+  },
+  "within_budget_replay_breakdown": {
+    "verified": 24362,
+    "rejected_classified": 3588,
+    "incomplete": 1495,
+    "load_infrastructure": 621,
+    "budget_exceeded": 160,
+    "excluded_from_30226_replay_set": 1465,
+    "non_classified_budget_or_load_limit_total": 3741
+  },
+  "classified_first_rejections": {
+    "pointer_provenance": 1756,
+    "other_unmodeled_helpers_and_asm": 582,
+    "offset_bounds": 548,
+    "program_context": 228,
+    "call_structure": 153,
+    "stack": 94,
+    "ownership": 73,
+    "btf_prototype": 71,
+    "memory_bounds": 47,
+    "loop_bound": 22,
+    "remaining_minor_classes": 14
+  },
+  "progression": [
+    {
+      "label": "2026-11-20 baseline (v0.1.0)",
+      "kernel_commit": "c6426300d8",
+      "verified": 20980,
+      "share_all": 0.662
+    },
+    {
+      "label": "pin62 (PR #258)",
+      "kernel_commit": "bac9a27f9a",
+      "verified": 23666,
+      "share_all": 0.7467,
+      "share_30226": 0.783
+    },
+    {
+      "label": "pm56 (PR #286, #105/#107-#119)",
+      "kernel_commit": "f736aeb034",
+      "verified": 24362,
+      "share_all": 0.7687,
+      "share_30226": 0.806
+    }
+  ],
+  "controls": {
+    "safe_policy_negative_suite_rejected": "539/539",
+    "isolated_tcp_cubic_latency_delta": "+0.65%",
+    "isolated_tcp_reno_latency_delta": "+0.20%",
+    "case5_verified_definitions": 1588,
+    "case5_verified_definitions_with_oom_retry": 1592
+  }
+}
