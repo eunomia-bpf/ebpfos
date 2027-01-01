@@ -174,7 +174,9 @@ def check_readers(request, tmp_path, group, cases, policies):
         if group in ('rq', 'fair'):
             if fair:
                 members = [name, 'update_cfs_rq_load_avg', '__update_load_avg_se',
-                           '__update_load_avg_cfs_rq', '__accumulate_pelt_segments']
+                           '__update_load_avg_cfs_rq', '__accumulate_pelt_segments',
+                           'reweight_eevdf', 'avg_vruntime', 'entity_lag',
+                           '__enqueue_entity', '__dequeue_entity', 'hrtick_start_fair']
             else:
                 owners.append('_update_idle_rq_clock_pelt')
                 members = owners.copy()
@@ -283,9 +285,10 @@ def check_readers(request, tmp_path, group, cases, policies):
             avg = sums + ['last_update_time', 'period_contrib']
             removed = ['removed.' + f for f in ('nr', 'load_avg', 'util_avg', 'runnable_avg')]
             writers = {
-                name: ['curr', 'next'],
+                name: ['curr', 'h_curr'],
                 'update_cfs_rq_load_avg': removed + ['avg.' + f for f in sums],
                 '__update_load_avg_cfs_rq': ['avg.' + f for f in avg],
+                'reweight_eevdf': ['h_nr_queued'],
             }
             expected = [(owner, 'runqueues.cfs.' + field)
                         for owner, fields in writers.items() for field in fields]
