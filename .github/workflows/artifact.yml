@@ -1,0 +1,29 @@
+name: Artifact verification
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "ARTIFACT.md"
+      - "README.md"
+      - "docs/**"
+      - "formal/**"
+      - "tools/verify_artifact.py"
+      - ".github/workflows/artifact.yml"
+  pull_request:
+    paths:
+      - "ARTIFACT.md"
+      - "README.md"
+      - "docs/**"
+      - "formal/**"
+      - "tools/verify_artifact.py"
+      - ".github/workflows/artifact.yml"
+  workflow_dispatch:
+
+jobs:
+  verify-artifact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run zero-hardware artifact provenance verifier
+        run: python3 tools/verify_artifact.py
