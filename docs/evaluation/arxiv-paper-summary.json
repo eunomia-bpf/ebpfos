@@ -1,0 +1,120 @@
+{
+  "paper": {
+    "title": "eBPFOS: Turning All of Linux into Dynamically Composable eBPF Components",
+    "paper_submodule": "paper",
+    "paper_repo": "yunwei37/ebpfos-paper",
+    "paper_commit": "6074d147820ff45a15432724e086d7fb3f5a6c0b",
+    "aligned_on": "2026-12-31"
+  },
+  "verification_coverage": {
+    "04_isolation_latest": {
+      "verified": 24362,
+      "total": 31692,
+      "verified_pct": 76.9,
+      "within_budgets_denominator": 30226,
+      "within_budgets_pct": 80.6,
+      "trusted_total": 7329,
+      "classified_refusals": 3588,
+      "budget_and_load_limits": 3741,
+      "compile_or_other": 1,
+      "classified_breakdown": {
+        "pointer_provenance": 1756,
+        "other_unmodeled_helpers_asm": 582,
+        "offset_bounds": 548,
+        "program_context": 228,
+        "call_structure": 153,
+        "stack": 94,
+        "ownership": 73,
+        "btf_prototype": 71,
+        "memory_bounds": 47,
+        "loop_bound": 22
+      },
+      "kernel_commit": "ebpfos/v7.1.8@f736aeb034",
+      "primary_records": [
+        "experiments/measure/rungs/04-isolation/2026-12-26/analysis.md",
+        "experiments/measure/rungs/04-isolation/2026-12-26/summary.json"
+      ],
+      "v0_1_0_bundle_baseline": {
+        "verified": 20980,
+        "total": 31692,
+        "verified_pct": 66.2,
+        "record": "experiments/measure/rungs/04-isolation/2026-11-20/analysis.md"
+      }
+    },
+    "earlier_rungs": {
+      "01_minimal": {
+        "verified": 15540,
+        "verified_pct": 69.9,
+        "record": "experiments/measure/rungs/01-minimal/2026-11-19/analysis.md"
+      },
+      "02_network": {
+        "verified": 18794,
+        "verified_pct": 70.0,
+        "record": "experiments/measure/rungs/02-network/2026-11-19/analysis.md"
+      },
+      "03_filesystems": {
+        "verified": 20539,
+        "verified_pct": 66.8,
+        "record": "experiments/measure/rungs/03-filesystems/2026-11-21/analysis.md"
+      }
+    }
+  },
+  "live_replacement_and_safety": {
+    "live_replacement_pct_range": [
+      91.5,
+      91.8
+    ],
+    "bpf_policy_safe_rejected": [
+      539,
+      539
+    ],
+    "deferred_completions": 104,
+    "executed_defs_verified_view": 1165,
+    "primary_records": [
+      "experiments/measure/rungs/04-isolation/2026-12-26/analysis.md",
+      "experiments/case5-verified-view/README.md"
+    ]
+  },
+  "performance_and_size": {
+    "tcp_cubic_delta_pct": 0.65,
+    "tcp_reno_delta_pct": 0.2,
+    "timer_overruns_pct_range": [
+      0.35,
+      0.59
+    ],
+    "bzimage_mb_ebpfos_vs_stock": [
+      6.7,
+      5.0
+    ],
+    "bzimage_ratio": 1.34,
+    "ext4_jit_mb": 24.2,
+    "bbr_convergence_s_before_after": [
+      10.8,
+      1.2
+    ],
+    "haproxy_speedup": 1.44,
+    "ipi_reduction_pct": 70.1,
+    "postgres_txns": 200179,
+    "primary_records": [
+      "experiments/perf/realtime/analysis.md",
+      "docs/evaluation/paper-numbers.md"
+    ]
+  },
+  "implementation_and_formal": {
+    "kernel_diff_vs_linux_7_1_8": {
+      "added_loc": 38731,
+      "removed_loc": 3710,
+      "files": 268,
+      "new_file_loc": 15517,
+      "new_files": 131
+    },
+    "lean4_formalization": {
+      "files": 174,
+      "loc": 42223,
+      "theorems_and_lemmas": 2182,
+      "sorry_count": 0,
+      "custom_axioms": 0,
+      "primary_record": "formal/README.md"
+    }
+  }
+}

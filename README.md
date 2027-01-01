@@ -7,6 +7,8 @@
 
 ![How eBPFOS works](docs/images/overview.svg)
 
+For the zero-hardware paper verification script (`python3 tools/verify_artifact.py`), structured arXiv provenance ledger (`docs/evaluation/arxiv-paper-summary.json`), and KVM reproduction guide, see [ARTIFACT.md](ARTIFACT.md).
+
 Linux runs every service on a machine over one kernel image.
 A kernel change reaches every process, so a change that speeds up one workload and slows another is taken or refused for the whole machine, and code differs per process only at extension points prepared in advance.
 eBPFOS compiles Linux's own C source into eBPF components that the kernel's verifier checks, and lets the running kernel publish a new version of any component for one machine, process tree, cgroup or object while everything else keeps its version.
