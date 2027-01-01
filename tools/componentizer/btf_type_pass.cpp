@@ -2689,8 +2689,15 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
     auto *cpu=area && area->variable==vars.front()?module.getNamedGlobal(object):nullptr;
     if(cpu && (!cpu->isDeclaration() || cpu->getSection()!=".ksyms" ||
                !cpu->getMetadata("ebpfos.percpu.area.root")))cpu=nullptr;
-    unsigned inc=cpu?koperation_data::descriptorId(module,"percpu_area_inc32"):0;
-    unsigned dec=cpu?koperation_data::descriptorId(module,"percpu_area_dec32"):0;
+    // inc/dec all integer widths: a 16/32/64/8-bit counter and the
+    // preemption count all lower to the area inc/dec with their width.
+    DenseMap<unsigned,unsigned> inc, dec;
+    if(cpu) for(unsigned bits:{8U,16U,32U,64U}) {
+      if(unsigned id=koperation_data::descriptorId(module,
+            "percpu_area_inc"+std::to_string(bits)))inc[id]=bits/8;
+      if(unsigned id=koperation_data::descriptorId(module,
+            "percpu_area_dec"+std::to_string(bits)))dec[id]=bits/8;
+    }
     for(Function &function:module) {
       if(function.isDeclaration() || !function.getSubprogram() || function.isVarArg())continue;
       auto ids=image.find(BTF_KIND_FUNC,function.getName());
@@ -2844,12 +2851,15 @@ struct FieldWriteRequests : PassInfoMixin<FieldWriteRequests> {
           bytes=8;
         } else if(auto *call=dyn_cast<CallInst>(&inst)) {
           unsigned op=ebpfos::koperationFunction(inst);
-          if(!op || inc==dec || (op!=inc && op!=dec) || call->arg_size()!=2 ||
+          auto found=inc.find(op);
+          bool is_dec=found==inc.end();
+          if(found==inc.end())found=dec.find(op);
+          if(!op || found==dec.end() || !call->arg_size() || call->arg_size()!=2 ||
              call->getArgOperand(0)!=cpu)continue;
           auto payload=ebpfos::koperationPayload(*call);
-          if(!payload || (*payload>>24)!=unsigned(op==dec))continue;
+          if(!payload || (*payload>>24)!=unsigned(is_dec))continue;
           offset=*payload & 0xffffff;
-          bytes=4;
+          bytes=found->second;
         } else continue;
         if(offset<0 || !bytes || bytes>8 || uint64_t(offset)+bytes>record->size)continue;
 
