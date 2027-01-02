@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Fixture for a private native body whose unused first C formal is removed.
 #include <linux/bpf.h>
 #include <linux/btf.h>

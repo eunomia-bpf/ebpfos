@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Retain original header declarations, supplied with the configured kernel's
  * -include options. This object adds types and addresses, never callable code.
  * resolve_btfids still requires the original executable assembly symbol.

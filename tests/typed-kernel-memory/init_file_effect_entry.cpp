@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Fixture only: inline the retained Linux body into private input buffers.
 // This is not native entry binding or a typed-kernel-pointer capability test.
 #include "../../tools/componentizer/idioms/source_argument_storage.h"

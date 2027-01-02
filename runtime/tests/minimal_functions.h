@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifdef NATIVE_ENTRY_NAMES
 long rt_min_a(long) __asm__("rt_min_native_a");
 long rt_min_b(long) __asm__("rt_min_native_b");

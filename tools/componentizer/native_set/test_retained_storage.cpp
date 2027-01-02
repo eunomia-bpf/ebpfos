@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Retained type vocabulary with one existing allocation and a checked FUNC.
 #include <bpf/btf.h>
 #include <gelf.h>

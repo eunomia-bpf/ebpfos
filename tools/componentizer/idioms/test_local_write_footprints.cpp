@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "percpu_local_bits.h"
 #include "writable_scalar_arguments.h"
 #include "llvm/IR/DIBuilder.h"

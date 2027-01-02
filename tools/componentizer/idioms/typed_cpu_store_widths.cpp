@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Standalone candidate measurement; the default compiler does not call the
 // additional selector-root helper. Existing scalar-width rules do the rewrite.
 #include "../btf_image_types.h"

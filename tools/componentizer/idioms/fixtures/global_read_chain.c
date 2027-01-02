@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Source global pointer cells retain their loads and ordering.
 typedef unsigned long word;
 struct node { struct node *volatile next; word value; };

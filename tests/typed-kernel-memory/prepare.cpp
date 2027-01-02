@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Diagnostic wrappers around original canonical IR; no product contracts.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/DenseSet.h"

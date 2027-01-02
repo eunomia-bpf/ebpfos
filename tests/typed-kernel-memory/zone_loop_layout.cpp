@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test fixture layout, taken from the selected Linux definition itself.
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Module.h"

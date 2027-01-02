@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic integer compiler control; no Linux closure or source replacement.
 typedef unsigned long u64;
 typedef unsigned __int128 u128;

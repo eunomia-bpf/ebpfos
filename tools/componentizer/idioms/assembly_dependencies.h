@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // MC-discovered source dependencies. This does not bind or lower a call ABI.
 #include "llvm/BinaryFormat/ELF.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <stdint.h>
 struct input { uint32_t n, reserved; uint64_t seed,result,calls,prefix,left,right; };
 struct input step_packet_input;

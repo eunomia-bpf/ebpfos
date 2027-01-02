@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Direct entry-body aliases let a transaction include its resident providers.
 // An alias skips only the existing ENDBR and reserved NOP, never a body operation.
 #include "../component_link/native_entry_slots.h"

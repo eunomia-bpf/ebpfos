@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef ARRAY_NATIVE_FIELDS_H
 #define ARRAY_NATIVE_FIELDS_H
 #include <asm/pgtable.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load diagnostics; execute valid private-object reads/insertion only after negatives.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

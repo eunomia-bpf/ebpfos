@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Synthetic callback objects for the scope-C compiler control, never Linux
 // replacement functions. scope-fields.def comes from the C++ compiler.
 #include <linux/bpf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "source_argument_storage.h"
 #include "scalar_write_region.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Identical native caller for a source member in the linked image. */
 #include <linux/module.h>
 #include <linux/lcm.h>

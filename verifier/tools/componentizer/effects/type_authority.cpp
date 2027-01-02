@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Optional F permission materialization; admission remains with the verifier.
 #include "type_authority_tables.h"
 int main(int argc, char **argv) {

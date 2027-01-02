@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Receive-side fixed GET snapshot. Table bytes are fetched from Redis before publication;
  * this first specialization is a read-only DB0 workload, not a coherent cache
  * for concurrent writers. Socket state is serialized by the existing lock. */

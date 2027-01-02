@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 typedef unsigned long long word;
 static word words[256]={
  1,255,0x1122334455667788ULL,7,19,23,41,0xfedcba9876543210ULL,

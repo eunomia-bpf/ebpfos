@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Metadata controls, not an execution fixture or an alternative type checker.
 #include "finalize_btf.h"
 #include <bpf/libbpf.h>

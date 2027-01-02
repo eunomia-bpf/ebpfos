@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Plain-spin candidate analysis. No native wrappers or semantic replacement.
 // A future lowering must implement the primitive and its full eBPF closure.
 #include <bpf/btf.h>

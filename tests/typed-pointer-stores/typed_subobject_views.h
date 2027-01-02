@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Diagnostic physical arguments for source-selected zero-offset subobjects.
 // The caller passes the same address; stock BTF global-call checks validate it.

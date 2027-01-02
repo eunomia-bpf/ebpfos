@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Decode return and register-preserving assembly wrappers with MC before the cut.
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DIBuilder.h"

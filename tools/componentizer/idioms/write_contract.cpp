@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Source field-write contracts and complete-closure fixture preparation.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/SmallPtrSet.h"

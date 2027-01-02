@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Diagnostic source with an existing allocation limit and live-object list. */
 #include <linux/module.h>
 #include <linux/slab.h>

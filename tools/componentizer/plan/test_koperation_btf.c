@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Construct test BTF metadata with libbpf; this fixture emits no program code.
 #include <bpf/btf.h>
 struct bpf_ebpfos_field_access;

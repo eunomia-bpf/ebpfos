@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Report same-image BTF FUNC prototype IDs and their coarse LLVM ABI shape.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

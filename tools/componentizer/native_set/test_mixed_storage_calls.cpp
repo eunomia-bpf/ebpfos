@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Fixed byte packets keep their own checked span beside a kernel object.
 #include "cpu_storage_calls.h"
 #include "llvm/IRReader/IRReader.h"

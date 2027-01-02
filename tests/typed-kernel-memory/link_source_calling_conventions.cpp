@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test adapter: C entry declarations must call an optimized LLVM definition
 // with its actual convention. Linux LTO can prune its original C interface.
 #include "llvm/Bitcode/BitcodeWriter.h"

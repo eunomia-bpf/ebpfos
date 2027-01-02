@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include "native_result_control.h"
 #define SEC(name) __attribute__((section(name), used))
 

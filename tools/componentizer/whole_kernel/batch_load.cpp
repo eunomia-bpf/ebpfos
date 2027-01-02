@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Measurement loader: libbpf and the guest's unmodified BPF_PROG_LOAD path.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

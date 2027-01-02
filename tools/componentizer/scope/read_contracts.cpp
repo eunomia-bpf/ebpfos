@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Diagnose function annotations blocking ordinary address-result analysis.
 // The annotation-free view exists only in this process; emit no IR or object.
 #include "../idioms/address_value_arguments.h"

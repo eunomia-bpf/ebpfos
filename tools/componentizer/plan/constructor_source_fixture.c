@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "constructor_fixture.h"
 const struct constructor_ops original_operations={.marker=13};
 int original_constructor(struct constructor_desc *description)

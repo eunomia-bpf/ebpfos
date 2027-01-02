@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Keep declared native entries callable with their original source C ABI.
 // The initialized address table prevents native IPO from dropping argument
 // slots. It adds no call, body adapter, dispatcher or executed check.

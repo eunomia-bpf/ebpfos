@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Host compiler diagnostics only; the returned addresses are never accessed. */
 #include <stdint.h>
 #include <stdio.h>

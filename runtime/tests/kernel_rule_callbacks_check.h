@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Both Linux callback prototypes share the admitted table/member cache rule. */
 static void callback_checks(struct btf *types, int btf, int operations_map,
                            int cgroup_program, int sampling_program)

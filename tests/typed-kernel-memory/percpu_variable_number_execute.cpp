@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // The source's zero-index branch must precede selection. Native GS names a
 // private word; the BPF arm reads the original, read-only Linux CPU-number slot.
 #include <cstdint>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Storage identity, bounds and excluded semantics, using LLVM objects and MC.
 #include "percpu_sources.h"
 #include "percpu_symbol_types.h"

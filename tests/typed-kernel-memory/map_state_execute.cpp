@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native Linux and component guests execute the same private-global source.
 #include <cstdio>
 #include <cstdint>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Measurement names distinguish LTO functions whose source debug names collide.
 #pragma once
 #include "../debug_linkage.h"

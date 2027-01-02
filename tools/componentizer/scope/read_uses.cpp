@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Inspect existing A argument records using the compiler's read-use analysis.
 // No contracts, instructions or option records are changed.
 #include "../idioms/checked_pointer_reads.h"

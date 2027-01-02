@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "kernel_rule.h"
 #include <unistd.h>
 #include <sys/syscall.h>

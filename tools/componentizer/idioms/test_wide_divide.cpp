@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Emit host arithmetic controls for the native DIV instruction's defined
 // domain. The companion harness compares quotient and remainder to divq.
 #include "wide_divide.h"

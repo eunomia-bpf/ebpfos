@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* RIP-relative vector loads and LEA followed by indexed scalar loads. */
 .text
 .globl cfg32

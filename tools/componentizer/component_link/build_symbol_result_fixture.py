@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 """Build the C++ finite-symbol observer using the ordinary graph fixture."""
 import argparse,json,subprocess,shutil
 from tools import toolchain

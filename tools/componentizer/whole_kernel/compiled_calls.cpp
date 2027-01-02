@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Retain direct-call and hardware-event dependencies introduced by compilation.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

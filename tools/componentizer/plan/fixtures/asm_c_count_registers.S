@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 .text
 .globl c_count_leaf1
 .type c_count_leaf1,@function

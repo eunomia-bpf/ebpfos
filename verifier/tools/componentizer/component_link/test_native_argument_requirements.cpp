@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Real BTF declarations compared with the existing kernel cold matcher.
 #include "native_argument_requirements.h"
 #include <cassert>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host diagnostic only: view ownership/publication are exercised in KVM.
 #include <assert.h>
 #include <stdbool.h>

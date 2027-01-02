@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Load-only callers of the declared original native bodies. Never execute.
 #ifdef NATIVE_KERNEL_TYPES
 #include NATIVE_KERNEL_TYPES

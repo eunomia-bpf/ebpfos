@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef RT_EPOCH_SNAPSHOT_H
 #define RT_EPOCH_SNAPSHOT_H
 #include "epoch_population.h"

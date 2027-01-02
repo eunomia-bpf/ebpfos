@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Transfer proven low bits through private read-only calls, not pointer trust.
 #pragma once
 #include "../debug_linkage.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Relocate exact source write declarations between equal native storage
 // layouts. This supplies field permissions, never a call ABI or pointer fact.
 #include "cpu_relocations.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Internal helpers for the LLVM matching-image BTF analysis.
 #ifndef EBPFOS_BTF_STORAGE_TYPES_H
 #define EBPFOS_BTF_STORAGE_TYPES_H

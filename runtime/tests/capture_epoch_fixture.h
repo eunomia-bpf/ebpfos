@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #include "epoch_capture.h"
 static int bad_workspace;
 module_param(bad_workspace,int,0600);

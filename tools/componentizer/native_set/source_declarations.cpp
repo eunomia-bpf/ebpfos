@@ -2,7 +2,7 @@
 #include "source_declaration_debug.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve actual extern C types which Clang omits from DWARF.
 // The LLVM source pass consumes these compile-time witnesses before lowering.
 // Fixed-signature imports need the same source evidence as variadic imports:

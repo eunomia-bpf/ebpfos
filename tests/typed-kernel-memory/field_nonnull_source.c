@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long word;
 struct slot { volatile const word *next; };
 static volatile word storage, other;

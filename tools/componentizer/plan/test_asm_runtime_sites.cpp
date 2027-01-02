@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host diagnostics only: real execution evidence comes from WK/KVM.
 #include "asm_inline_lifter.h"
 #include "llvm/AsmParser/Parser.h"

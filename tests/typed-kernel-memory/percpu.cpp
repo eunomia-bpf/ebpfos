@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // One original-storage CPU producer control. Negative/writer cases load only.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

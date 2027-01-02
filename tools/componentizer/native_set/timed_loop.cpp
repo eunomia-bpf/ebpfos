@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Compare the complete loop result/store prefix, including a timed escape. */
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Keep unsupported memory transfers as visible loops, without a native libcall.
 #include "local_suffix_sets.h"
 #include "llvm/ADT/SmallPtrSet.h"

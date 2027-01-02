@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "../idioms/readonly_record_arguments.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Verifier.h"

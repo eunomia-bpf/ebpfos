@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Same scalar packet interface in separate native and BPF guests.
 #include <cstdint>
 #include <cstdio>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Original source body for the matched lcm livepatch measurement. */
 #include <linux/module.h>
 #include <linux/livepatch.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../native_set/pointer_argument_layout.h"
 #include "checked_address_identity.h"

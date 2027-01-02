@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Discover existing native entry trace sites for the register-compatible set.
 #include "../btf_image.h"
 #include "native_scalar_record_abi.h"

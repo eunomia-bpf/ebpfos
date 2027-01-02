@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Included after SourceTypes: read-only code-reference sites, not a rebind pass.
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/Operator.h"

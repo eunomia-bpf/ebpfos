@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Metadata consumer controls; the shared effects reader owns the source facts.
 #include "field_authority.h"
 #include <bpf/bpf.h>

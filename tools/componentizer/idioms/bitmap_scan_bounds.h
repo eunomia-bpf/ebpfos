@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // A sparse bitmap cursor advances past the least remaining set bit.
 #pragma once
 #include "llvm/ADT/SmallPtrSet.h"

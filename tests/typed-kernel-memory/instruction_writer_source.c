@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // One native GS pointer result and balanced scalar updates of its pointee.
 // The offset comes from the selected image's task_struct BTF.
 #ifndef TASK_FIELD_OFFSET

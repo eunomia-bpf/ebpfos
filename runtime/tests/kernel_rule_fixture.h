@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef L6_FIXTURE_H
 #define L6_FIXTURE_H
 #include <linux/types.h>

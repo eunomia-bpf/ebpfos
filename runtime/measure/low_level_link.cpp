@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Drive real native program fds and entry links, with cold instruction readback.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

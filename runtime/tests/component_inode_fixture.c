@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Real inode creation/publication; methods expose distinct scalar errors. */
 #include <linux/module.h>
 #include <linux/fs.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Address identity needs neither a pointee layout nor dereference permission.
 typedef unsigned long word;
 typedef word (*callback)(word);

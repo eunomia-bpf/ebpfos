@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Original runtime-const macros, shared by native and compiler tests. */
 #ifdef P_RUNTIME_UNIT
 typedef int s32;

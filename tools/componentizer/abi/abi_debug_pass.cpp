@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Describe generated ABI parameters so LLVM emits valid defined-function BTF.
 #include "../debug_linkage.h"
 #include "../component_link/value_debug.h"

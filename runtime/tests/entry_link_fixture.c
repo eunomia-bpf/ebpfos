@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Native source fixtures for BPF entry-link ownership and retirement. */
 #include <linux/module.h>
 #include <linux/kprobes.h>

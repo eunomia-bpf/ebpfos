@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Add allocation descriptions without renumbering an already linked image's
 // function/type IDs. The native machine object and all FUNC graphs stay intact.
 #include "global_storage_views.h"

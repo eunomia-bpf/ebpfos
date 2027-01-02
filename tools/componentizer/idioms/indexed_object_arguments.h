@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "writable_scalar_arguments.h"
 #include "llvm/IR/IRBuilder.h"

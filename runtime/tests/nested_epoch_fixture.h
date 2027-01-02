@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Same source allocator, with nested integer fields beside live state. */
 static void nested_create(struct dyn_object *object,unsigned long seed,bool wide)
 {

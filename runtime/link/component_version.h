@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef RT_COMPONENT_VERSION_H
 #define RT_COMPONENT_VERSION_H
 #include <stddef.h>

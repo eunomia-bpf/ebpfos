@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* One cache-opcode family fixture; not a replacement for Linux code. */
 .text
 .globl cache_state

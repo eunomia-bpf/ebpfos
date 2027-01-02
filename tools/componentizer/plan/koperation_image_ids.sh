@@ -1,6 +1,6 @@
 # Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
 compiler_command() {
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 # Read KOperation BTF IDs from the image that will actually boot in KVM.
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)

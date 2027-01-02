@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Verification/load anchors; the entry link targets the named subprograms. */
 extern long __x64_sys_getpgid(unsigned long);
 extern long __x64_sys_getsid(unsigned long);

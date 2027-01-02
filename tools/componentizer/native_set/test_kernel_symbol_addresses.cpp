@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host BTF fixture and standalone-header build check, not a kernel image.
 #include "kernel_symbol_addresses.h"
 #include <cstdio>

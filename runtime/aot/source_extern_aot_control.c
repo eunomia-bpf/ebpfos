@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Link and execute the actual exported JIT objects with native ABI providers. */
 #include <stdint.h>
 #include <stdio.h>

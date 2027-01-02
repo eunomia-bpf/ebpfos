@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Private compiler-control data: the opaque instruction references object
 // without an LLVM operand; object in turn points to the restored word.
 #include <cstdint>

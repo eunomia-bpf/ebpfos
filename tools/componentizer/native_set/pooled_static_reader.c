@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #ifndef POOL_SIZE
 #define POOL_SIZE 4
 #endif

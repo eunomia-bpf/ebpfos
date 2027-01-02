@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native backing for generated, image-typed call frames. Only the generated
 // typed acquire/release entries are kfuncs; these untyped internals are not.
 #include <linux/slab.h>

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Use the Linux io_uring ABI directly; no second loader or rule system. */
 #include <linux/posix_types.h>
 #include <linux/io_uring.h>

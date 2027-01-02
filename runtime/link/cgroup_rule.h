@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef RT_CGROUP_RULE_H
 #define RT_CGROUP_RULE_H
 #include "kernel_rule.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* A generic bounded population callback; field conversion is linked from BTF. */
 #include "epoch_population.h"
 #define STRING_(s) #s

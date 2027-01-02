@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Discover component entry holders from original LLVM IR; describe their
 // native attachment prototypes from the execution image's BTF. Read-only.
 #include <llvm/Analysis/ValueTracking.h>

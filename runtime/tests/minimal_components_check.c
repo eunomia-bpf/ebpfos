@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "../link/component_version.h"
 #include <bpf/bpf.h>
 #include <stdio.h>

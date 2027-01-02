@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Identify constants whose source explicitly permits private copies.
 #include "../componentizer/idioms/constant_copy_bytes.h"
 #include "llvm/IRReader/IRReader.h"

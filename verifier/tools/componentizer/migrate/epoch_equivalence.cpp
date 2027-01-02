@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // An epoch-only contract for closed scalar globals under a field permutation.
 // The actual input IR is never changed or emitted. Temporary comparison
 // functions name fields in the original layout; stock LLVM compares them.

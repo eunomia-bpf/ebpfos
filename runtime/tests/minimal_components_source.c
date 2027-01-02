@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #define INTERNAL __attribute__((noinline,optnone))
 #define ENTRY __attribute__((noinline,optnone,patchable_function_entry(5,0)))
 #define MINIMAL_SOURCE_TABLE

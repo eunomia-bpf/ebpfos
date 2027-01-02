@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "generated_field_hints.h"
 #include "llvm/Support/FileSystem.h"
 #include <cassert>

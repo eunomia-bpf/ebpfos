@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only controls; failed comparisons still need write permission.
 #define main arithmetic_matrix_main
 #include "percpu_arithmetic.cpp"

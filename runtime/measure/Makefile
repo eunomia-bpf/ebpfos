@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 # Reuse the configured kernel tree for userspace workload products.
 ROOT := $(abspath $(dir $(realpath $(lastword $(MAKEFILE_LIST))))/../..)
 OUT := $(T)/inputs/workloads

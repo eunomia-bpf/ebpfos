@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Keep a nonzero guard on the same scalar quotient used by its guarded loop.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Dominators.h"

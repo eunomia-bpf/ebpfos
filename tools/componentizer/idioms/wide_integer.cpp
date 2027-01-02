@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // BPF has word arithmetic, but no 128-bit multiply or dynamic wide shift.
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"

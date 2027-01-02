@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Generated input maps cannot exempt an original Linux allocation.
 #include "../native_set/native_symbol_relocations.h"
 #include "source_native_storage.h"

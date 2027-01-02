@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned char __u8;
 typedef unsigned short __u16;
 typedef unsigned int __u32;

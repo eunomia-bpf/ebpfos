@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "readonly_argument_contracts.h"
 #include "image_nonnull_arguments.h"

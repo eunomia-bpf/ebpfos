@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Analyze enclosing-record read addresses without manufacturing authority.
 #define llvmGetPassPluginInfo ebpfosContainerTypeAnalysisPluginInfo
 #include "btf_type_pass.cpp"

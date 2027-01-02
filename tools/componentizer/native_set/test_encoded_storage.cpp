@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native vocabulary and complete retained-type comparison for encoded cells.
 #include "../btf_image.h"
 #include "global_storage_views.h"

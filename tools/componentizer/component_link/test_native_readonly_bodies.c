@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // One family: fixed-count read-only comparisons through the actual image body.
 typedef unsigned char u8;
 typedef unsigned int u32;

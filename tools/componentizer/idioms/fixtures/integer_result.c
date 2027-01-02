@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Multiword integer results, including a call that also needs scalar packets.
 typedef unsigned long long u64;
 typedef unsigned short u16;

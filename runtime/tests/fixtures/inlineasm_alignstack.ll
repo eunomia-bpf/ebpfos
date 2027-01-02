@@ -1,4 +1,4 @@
-; SPDX-License-Identifier: GPL-2.0-only
+; SPDX-License-Identifier: MIT
 ; One LLVM source body, compiled natively and by the BPF backend.
 source_filename = "inlineasm_alignstack.ll"
 target triple = "x86_64-unknown-linux-gnu"

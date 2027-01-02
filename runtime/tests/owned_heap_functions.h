@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Original portable C body; native adapters supply allocation and list life. */
 #include "owned_epoch_types.h"
 extern unsigned int v_heap_live;

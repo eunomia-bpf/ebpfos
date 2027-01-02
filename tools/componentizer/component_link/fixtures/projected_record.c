@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 typedef unsigned long word;
 struct opaque;
 struct value { word bits; };

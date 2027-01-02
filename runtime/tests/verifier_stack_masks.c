@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Exercise the kernel's actual bitmap and range functions against byte ranges. */
 #include <assert.h>
 #include <stdbool.h>

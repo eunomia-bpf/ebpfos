@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Run the image's own verifier/fixups and x86 JIT in the build guest. */
 #include <errno.h>
 #include <stdio.h>

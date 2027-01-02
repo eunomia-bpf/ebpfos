@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Host diagnostic: compare the existing C authority binder on actual ELF
  * func_info, before and after removing common rows that cannot bind. */
 #include <bpf/bpf.h>

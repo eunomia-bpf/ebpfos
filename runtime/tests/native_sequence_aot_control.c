@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* The functions below are the shared JIT's exported bodies, linked as ELF. */
 #include <linux/jump_label.h>
 #include <linux/module.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test-only exposure of the preparation analysis for retained module fixtures.
 #include "source_callable_abi.h"
 #include "llvm/Passes/PassBuilder.h"

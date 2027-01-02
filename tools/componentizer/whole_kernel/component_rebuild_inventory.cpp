@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Select a whole-image source class for rebuilding retained component outputs.
 #include "private_parameter_abi.h"
 #include "local_recursion.h"

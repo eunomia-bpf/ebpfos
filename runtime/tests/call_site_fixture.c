@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Task-context fixture for direct calls to an unpadded component entry. */
 #include <linux/module.h>
 #include <linux/kprobes.h>

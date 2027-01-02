@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Fixture vocabulary only; the allocations and source types come from C/DWARF.
 #include <bpf/btf.h>
 #include <gelf.h>

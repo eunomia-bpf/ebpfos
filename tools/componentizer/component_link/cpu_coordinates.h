@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../idioms/percpu_area_types.h"
 #include "../idioms/percpu_address.h"

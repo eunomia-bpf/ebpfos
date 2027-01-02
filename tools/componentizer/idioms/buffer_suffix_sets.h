@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "buffer_size_arguments.h"
 #include "unsigned_result_bounds.h"

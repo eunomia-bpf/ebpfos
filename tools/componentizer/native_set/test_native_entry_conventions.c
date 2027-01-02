@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Link against the generated native padding family. The C callers deliberately
 // have no LLVM visibility of the fastcc bodies: this checks the machine ABI.
 #include <stdbool.h>

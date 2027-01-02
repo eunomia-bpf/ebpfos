@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Stock diagnostic fentry observer, outside every replacement version. */
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>

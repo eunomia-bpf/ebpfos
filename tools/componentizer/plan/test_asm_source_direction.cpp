@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host query of source DF facts; no machine instruction is executed.
 #include "asm_file_binding.h"
 #include "llvm/IRReader/IRReader.h"

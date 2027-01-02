@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long long u64;
 typedef unsigned u32;
 extern u32 iter_div_u64_rem(u64, u32, u64 *);

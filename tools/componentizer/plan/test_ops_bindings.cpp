@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Build BTF fixtures; the driver also compiles and executes the emitted C.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

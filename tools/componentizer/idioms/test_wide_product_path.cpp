@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Guest correctness and code readback; intentionally collects no timings.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "constant_formal_calls.h"
 #include "../component_link/parameter_debug.h"
 #include "../idioms/source_initializer_witnesses.h"

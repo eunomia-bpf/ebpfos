@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "native_storage_inputs.h"
 #include "../btf/btf_debug_types.h"
 #include "../btf/btf_object_layout.h"

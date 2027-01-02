@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compare serialized compiler inputs, including ordinary SSA use-list order.
 // Detailed LLVM hashes are diagnostics, not an equivalence proof or admission.
 #include <llvm/IR/DebugInfo.h>

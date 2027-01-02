@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic ABI control: distinct immutable addresses occupy the same formal.
 typedef unsigned long word;
 static volatile word cells[4];

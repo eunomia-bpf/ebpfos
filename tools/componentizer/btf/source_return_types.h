@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Carry the source return view before ordinary inlining erases the C cast.
 #pragma once
 #include "../idioms/integer_result_abi.h"

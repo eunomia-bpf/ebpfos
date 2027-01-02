@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Record typed callback tables and inline assembly beside E2's in-Kbuild IR.
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DataLayout.h"

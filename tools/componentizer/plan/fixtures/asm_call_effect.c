@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 #include <stdint.h>
 uint64_t call_count;
 __attribute__((noinline)) void call_effect(void) { ++call_count; }

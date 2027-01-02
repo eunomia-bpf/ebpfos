@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../idioms/image_nonnull_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"

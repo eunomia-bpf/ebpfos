@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Place source members in caller context while preserving independently checked
 // reader contracts. Making an untrusted reader static erases its BTF entry
 // contract; an address reloaded from component storage then becomes a scalar

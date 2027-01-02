@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Lift x86 unsigned pointer/word clipping without inventing memory provenance.
 #include "../plan/asm_barrier.h"
 #include "../plan/asm_lifter.h"

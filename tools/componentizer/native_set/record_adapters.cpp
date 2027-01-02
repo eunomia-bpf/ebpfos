@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // One image-driven logical C adapter for every declared native boundary.
 // Generated source is an input to ABI/layout checking, not registration proof.
 #include "../btf_image.h"

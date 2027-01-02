@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Identical storage declarations for source analysis and the native guest. */
 #ifndef LAYOUT_POPULATION_SOURCE_H
 #define LAYOUT_POPULATION_SOURCE_H

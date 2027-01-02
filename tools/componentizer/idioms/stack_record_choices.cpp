@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Expose fixed local record alternatives to ordinary scalar replacement.
 // Keep each memory operation at its source point and execute exactly one arm.
 #include "llvm/Analysis/ValueTracking.h"

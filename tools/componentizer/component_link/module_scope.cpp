@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Retain an entire source module, including its owned callback/data tables.
 // This is source selection only, before the normal compiler and verifier.
 #include "llvm/Bitcode/BitcodeWriter.h"

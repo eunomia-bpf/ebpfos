@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #ifndef EBPFOS_IMAGE_NONNULL_ASSEMBLY_H
 #define EBPFOS_IMAGE_NONNULL_ASSEMBLY_H
 #include "assembly_dependencies.h"

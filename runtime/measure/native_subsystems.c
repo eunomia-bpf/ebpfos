@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Userspace callers for functional coverage across native entry switches. */
 #define _GNU_SOURCE
 #include <arpa/inet.h>

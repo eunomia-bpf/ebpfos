@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* A measurement caller, identical in every baseline arm. */
 #include <linux/module.h>
 #include <linux/math.h>

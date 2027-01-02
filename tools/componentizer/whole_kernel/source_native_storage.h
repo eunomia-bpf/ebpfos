@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "native_sequence_inputs.h"
 #include "../component_link/private_subprograms.h"

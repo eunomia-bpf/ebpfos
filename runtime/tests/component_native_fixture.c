@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Separate resident source-built versions; no invocation adapter. */
 #include <linux/module.h>
 #define BODY __attribute__((__noinline__,optnone)) __visible

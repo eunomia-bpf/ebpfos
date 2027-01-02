@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Whole-image source write declarations. No instruction or BTF is rewritten.
 #include "../btf_image.h"
 #include "percpu_symbol_types.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* A small built-in control for native boot-time section processing. */
 #undef MODULE
 #include <linux/module.h>

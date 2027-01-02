@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // The same C state transitions are compiled separately for the native oracle.
 typedef int encoded_word;
 static encoded_word ordinary;

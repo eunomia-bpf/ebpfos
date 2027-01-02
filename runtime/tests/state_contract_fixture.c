@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Native controlled owners for real ext4 inode and Linux-allocated sock.
  * Control ioctls are test entry points, not checks on product call paths. */
 #include <linux/module.h>

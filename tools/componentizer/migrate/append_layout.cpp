@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Evolve an argument-owned source record from BTF. Tail addition preserves
 // addresses; a prefix addition relocates each retained scalar memory access.
 // Direct calls retain the complete object base, so every changed callee maps

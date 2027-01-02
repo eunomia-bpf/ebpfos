@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <linux/module.h>
 #include <linux/kprobes.h>
 extern const char hex_asc[17],hex_asc_upper[17];

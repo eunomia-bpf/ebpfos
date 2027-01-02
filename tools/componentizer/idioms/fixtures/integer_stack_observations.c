@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long word;
 struct pending { void *guard; unsigned flags, state; };
 static word flag_word(word state)

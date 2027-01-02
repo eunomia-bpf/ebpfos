@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "native_scalar_record_abi.h"
 #include "../btf/btf_object_layout.h"

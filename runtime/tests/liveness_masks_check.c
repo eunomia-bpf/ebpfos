@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Focused verifier tests: deep ancestor reads and reused liveness instances. */
 #include <bpf/bpf.h>
 #include <linux/bpf.h>

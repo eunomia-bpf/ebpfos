@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Join source definitions by their declaration and compilation unit, not a
 // linker-assigned numeric suffix. All renaming precedes native code generation.
 #include "../debug_linkage.h"

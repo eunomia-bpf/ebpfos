@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Package compiler-selected resident bodies as one ordinary libbpf object.
 #include "../debug_linkage.h"
 #include "../native_import_names.h"

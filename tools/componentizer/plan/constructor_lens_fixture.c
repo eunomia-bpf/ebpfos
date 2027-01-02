@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "constructor_fixture.h"
 #if defined(LENS_WRONG_RECORD)
 const struct constructor_other_ops *owner_operations(struct constructor_desc *description)

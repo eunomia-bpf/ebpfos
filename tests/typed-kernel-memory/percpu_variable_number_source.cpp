@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Generate one identical GS instruction-family source for the native and BPF
 // arms. Only the template handle differs: native private GS test storage, or
 // the compiler's existing checked binding to Linux's original CPU area.

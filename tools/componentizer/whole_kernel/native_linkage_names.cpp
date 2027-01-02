@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Keep native linkage names and original boot captures for compiled readers.
 #include "../native_linkage_metadata.h"
 #include "../component_link/parameter_debug.h"

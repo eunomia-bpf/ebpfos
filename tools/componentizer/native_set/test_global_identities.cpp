@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host compiler controls, with no verifier or execution claim.
 #include "../btf_image_types.h"
 #include "global_identities.h"

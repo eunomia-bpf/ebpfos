@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 """Load scoped native-set callers in KVM and retain compressed verifier evidence."""
 import argparse
 import base64

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Discover existing, read-only, typed Linux function-call cells from BTF/ELF.
 #include "../btf_image.h"
 #include <llvm/Support/JSON.h>

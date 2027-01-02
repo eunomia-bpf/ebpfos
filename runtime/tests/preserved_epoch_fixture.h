@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Private source population with real live list, lock and reference fields. */
 static LIST_HEAD(preserved_objects);
 static const struct rt_epoch_range preserved_ranges[]=GM_PRESERVED_RANGES;

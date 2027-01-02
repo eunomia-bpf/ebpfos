@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compile a closed native epoch from its actual old/new C frontend inputs.
 #include "nominal_population.h"
 #include "../native_set/native_entry_convention.h"

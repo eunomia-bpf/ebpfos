@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test input adapter: preserve every body and retarget the fixture's scalar ABI.
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DebugInfoMetadata.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // A Source unit carries the debug types its code can depend on, so a kernel
 // type change reaches the units that use that type (tools/aot/units.mk).

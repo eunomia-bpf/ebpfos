@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test the actual ConstantMerge result after compiler-local symbol renaming.
 #include "../idioms/source_initializer_witnesses.h"
 #include "source_static_variables.h"

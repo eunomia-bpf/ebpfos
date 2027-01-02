@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic BTF control: a forward enum appears in a nested callback signature.
 // Its complete definition belongs to the matching kernel image. No callback
 // is executed; ordinary scalar field accesses exercise the unchanged body.

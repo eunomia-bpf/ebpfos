@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic ABI control: five aliased memory inputs plus dynamic scalar inputs.
 typedef unsigned long word;
 static volatile word cells[5];

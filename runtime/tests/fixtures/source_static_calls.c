@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Exercise a direct, mutable call site with the native eight-argument ABI.
  * The key and site are allocated together by the existing NativeSequence
  * section loader. No static-call trampoline is emitted. */

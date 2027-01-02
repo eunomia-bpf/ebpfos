@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long u64;
 struct returned_record {u64 left; void *pointer; u64 marker,right;};
 struct returned_input {u64 choose,value,result,prefix;};

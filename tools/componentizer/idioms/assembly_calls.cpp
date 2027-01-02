@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read-only MC dependency inventory, not an assembly lifter or code generator.
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/InstIterator.h"

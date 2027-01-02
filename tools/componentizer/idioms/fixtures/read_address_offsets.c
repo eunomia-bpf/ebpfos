@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic address-offset/encoded-word control; source-owned storage in both VMs.
 typedef unsigned long word;
 struct view { const void *base; };

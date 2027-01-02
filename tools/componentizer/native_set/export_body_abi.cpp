@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Export the actual optimized Linux body through an ordinary C entry. No
 // missing argument values or function bodies are reconstructed.
 #include "declarations.h"

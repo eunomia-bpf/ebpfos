@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // One real native RCU lookup family. Invalid lifetime controls are load-only.
 #define _GNU_SOURCE
 #include <bpf/bpf.h>

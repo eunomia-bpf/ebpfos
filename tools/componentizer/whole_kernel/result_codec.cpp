@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compress completed experiment records; never changes BPF code or verdicts.
 #include <zstd.h>
 #include <zlib.h>

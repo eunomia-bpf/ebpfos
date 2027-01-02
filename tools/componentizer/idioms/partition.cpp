@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Analysis-only partition of LLVM structure inventory with measured call edges.
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"

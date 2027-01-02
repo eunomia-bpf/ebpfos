@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read-only address-observation census. No migration or admission rule.
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/IR/Constants.h"

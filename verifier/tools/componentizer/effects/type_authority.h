@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Option F's permission decision only. The verifier must still check the
 // destination, field bounds, stored value, address space and modeled lifetime.

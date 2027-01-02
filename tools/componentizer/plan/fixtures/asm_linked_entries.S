@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Linked-entry family: wrapper and body have separate exact extents. */
 .macro WRAPPER name
 .text

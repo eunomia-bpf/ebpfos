@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Scalar source of the same binary low-bit search retained by assembly lifting.
 static __attribute__((always_inline)) inline unsigned first_bit(unsigned word)
 {

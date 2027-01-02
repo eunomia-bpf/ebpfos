@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Closed private caller paths to actual syscall roots. Native staged code only.
 #include "../native_import_names.h"
 #include "unit_types.h"

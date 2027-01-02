@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Express coupled pointer/count recurrences using the existing pointer origin.
 #include "pointer_ssa_origin.h"
 #include "llvm/Analysis/LoopInfo.h"

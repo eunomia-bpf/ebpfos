@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // An address is observed as integer fields; exports build all input storage.
 typedef unsigned long long u64;
 struct observations { unsigned long start, end; void *opaque; };

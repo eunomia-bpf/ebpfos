@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Private storage for the instruction-family control, outside the gitlink. */
 #include <linux/percpu.h>
 struct ebpfos_percpu_store_sample {

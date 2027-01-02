@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Diagnostic readback only. Call once after admission, outside the call path.
 #include <bpf/bpf.h>

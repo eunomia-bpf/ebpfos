@@ -1,4 +1,4 @@
-; SPDX-License-Identifier: GPL-2.0-only
+; SPDX-License-Identifier: MIT
 ; Retain the captured-byte/pointer PHIs and two exits found in the BTF query.
 target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"
 define i64 @bounded_pointer_scan(ptr %input, ptr %output) {

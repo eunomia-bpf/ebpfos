@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Address-only forwarding: the existing native prototype owns the object type.
 struct task_struct;
 typedef unsigned short umode_t;

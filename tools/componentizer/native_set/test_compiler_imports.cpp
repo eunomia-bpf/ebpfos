@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "compiler_imports.h"
 #include "call_witness.h"
 #include "kernel_symbol_addresses.h"

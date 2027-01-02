@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Only execute the bounded TCP pair under explicit safe field grants.
 #include "../../tools/componentizer/idioms/field_authority.h"
 #include <bpf/bpf.h>

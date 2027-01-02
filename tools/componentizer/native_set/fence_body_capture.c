@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Emit the original statement macros as small native functions. These
  * diagnostic definitions are not linked or registered; caller imports and
  * execution/context contracts must be resolved separately.

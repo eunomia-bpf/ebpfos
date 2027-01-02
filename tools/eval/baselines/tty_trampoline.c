@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Comparison fixture: ftrace IP redirection to the unchanged configured C. */
 #include <linux/module.h>
 #include <linux/ftrace.h>

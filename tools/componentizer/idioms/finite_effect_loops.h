@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Expose small, statically bounded memory operations.
 #pragma once
 #include "llvm/Analysis/AssumptionCache.h"

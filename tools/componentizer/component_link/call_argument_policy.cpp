@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compose a pure scalar policy with one existing checked stateful boundary.
 // This checks the added code's effect shape; it is not a BPF verifier or a
 // proof of the native boundary's semantic domain or shared-state invariants.

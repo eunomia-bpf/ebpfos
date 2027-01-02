@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "joined_writer_offsets.h"
 #include "../whole_kernel/fixed_writer_addresses.h"
 #include "llvm/IR/IRBuilder.h"

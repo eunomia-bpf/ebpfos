@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Record independent load verdicts; optionally execute accepted test objects.
 #include <bpf/libbpf.h>
 #include <bpf/bpf.h>

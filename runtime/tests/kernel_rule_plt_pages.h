@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Read the actual hardware root. No mapping is installed or split. */
 #include <linux/mm.h>
 #include <linux/slab.h>

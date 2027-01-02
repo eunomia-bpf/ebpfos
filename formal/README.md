@@ -8,9 +8,11 @@ shared-memory instance is in `Instances/PluginHost/`. The storage-and-message
 instance is in `Instances/RollingUpgrade/`; executable native illustrations
 are in `Instances/Examples/`.
 
-This directory can be copied into its own repository unchanged. It requires
-only the pinned Lean toolchain; it has no dependency on parent files, kernel
-sources, Python tools or downloaded proof libraries.
+This directory can be copied into its own repository unchanged under the MIT
+License ([LICENSE](LICENSE)): downstream MIT projects may copy and adapt the
+`Core/` modules directly. It requires only the pinned Lean toolchain; it has no
+dependency on parent files, kernel sources, Python tools or downloaded proof
+libraries.
 
 Build with Lean 4.19.0, without third-party proof libraries or project axioms:
 

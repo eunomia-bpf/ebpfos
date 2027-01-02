@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* A declaration tag cannot grant a second native result register. */
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>

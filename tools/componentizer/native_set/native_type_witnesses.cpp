@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Retain actual C declaration types without recompiling existing native code.
 #include "../component_link/unit_types.h"
 #include <llvm/Bitcode/BitcodeWriter.h>

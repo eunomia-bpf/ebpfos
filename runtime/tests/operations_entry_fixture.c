@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Source-built object lifetime controls; not Linux-source admissions. */
 #include <linux/module.h>
 #include <linux/fs.h>

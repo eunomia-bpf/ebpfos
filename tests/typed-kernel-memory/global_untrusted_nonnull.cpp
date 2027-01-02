@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only controls for checked, read-only, untrusted non-NULL globals.
 // No program in this matrix is executed.
 #include <bpf/btf.h>

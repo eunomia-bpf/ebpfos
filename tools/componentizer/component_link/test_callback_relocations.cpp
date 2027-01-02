@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Recover callback type identity from actual named source table fields.
 #include "storage_relocations.h"
 #include <filesystem>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Old values, both scratch registers and failed/successful GS comparisons.
 // Native Linux uses private GS storage. The BPF guest uses the private CPU
 // carrier outside the kernel gitlink. No rejected program is executed.

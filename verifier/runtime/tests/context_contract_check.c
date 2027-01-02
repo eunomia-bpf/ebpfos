@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #define _GNU_SOURCE
 #include "../link/context_admission.h"
 #include "../../../runtime/link/component_version.h"

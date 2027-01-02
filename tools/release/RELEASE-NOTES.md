@@ -114,8 +114,10 @@ restored 953; refused 0; pipeline_bugs 17,918. `hello` returns 0, 63001, 0 with 
 
 ## Licenses
 
-The kernel and the repository are GPL-2.0-only (see `LICENSE`); `ebpfos-source.tar.gz`
-is the corresponding source of the kernel images. The root file system in the bundle carries
+Original eBPFOS code is MIT-licensed, with kernel-loadable eBPF/kernel-interface units dual
+MIT/GPL-2.0-only and the Linux `kernel/` submodule and upstream-derived files under
+GPL-2.0-only (see `LICENSE` and `LICENSES/`); `ebpfos-source.tar.gz` is the corresponding source
+of the kernel images. The root file system in the bundle carries
 BusyBox (GPL-2.0), Python 3.12 and clang/LLVM 18 from Ubuntu; their sources come with
 `apt source busybox python3.12 llvm-toolchain-18` on Ubuntu 24.04.
 

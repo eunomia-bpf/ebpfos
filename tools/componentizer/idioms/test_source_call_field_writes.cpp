@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "source_call_field_writes.h"
 #include "pointer_field_postconditions.h"
 #include "llvm/Analysis/AssumptionCache.h"

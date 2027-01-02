@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Expose native C entries with their original prototypes and contexts; retain
 // the separate diagnostic load-entry interface for compiler controls.
 #include "../btf_image.h"

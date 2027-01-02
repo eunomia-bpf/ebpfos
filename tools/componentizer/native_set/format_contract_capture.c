@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Parse with the matching kernel configuration and format_contracts.cpp.
 #include <linux/seq_file.h>
 #include <linux/seq_buf.h>

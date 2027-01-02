@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Report a named BTF FUNC parameter's pointer target in one ELF image.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

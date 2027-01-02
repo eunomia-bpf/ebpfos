@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef INTEGER_RECORD_TEST_H
 #define INTEGER_RECORD_TEST_H
 struct record_byte { unsigned char value; };

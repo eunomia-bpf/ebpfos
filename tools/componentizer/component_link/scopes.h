@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compiler placement evidence for explicit stock scope kfuncs, not a proof.
 // Cyclic CFGs/call graphs and unequal exit effects remain unresolved.
 // This is compiler placement evidence, never an admission proof.

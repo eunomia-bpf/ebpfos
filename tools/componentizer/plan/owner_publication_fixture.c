@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "constructor_fixture.h"
 #ifndef OWNER_NO_ATTRIBUTES
 #define OWNER_ALLOC __attribute__((malloc,alloc_size(1)))

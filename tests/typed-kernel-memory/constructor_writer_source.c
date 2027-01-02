@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Sequential constructor observations only. These private address words
 // supply no pointee, lifetime, publication or non-null reader capability.
 typedef unsigned long word;

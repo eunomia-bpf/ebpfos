@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 #include <stdint.h>
 struct pair { uint32_t neighbor, value; };
 void unknown_writer(struct pair *p) { p->value ^= 0xdeadbeefU; }

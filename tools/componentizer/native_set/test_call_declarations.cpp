@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host binding controls only: original native functions are never executed.
 #include "call_declarations.h"
 #include "declarations.h"

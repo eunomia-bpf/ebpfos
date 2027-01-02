@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read-only batch analyzer. Never linked into the compiler, kernel or runtime.
 #include "tools/componentizer/effects/contract.h"
 #include "llvm/Analysis/MemoryBuiltins.h"

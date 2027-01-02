@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "context_admission.h"
 int rt_entry_link_context(int btf_fd,const uint32_t *targets,const int *programs,uint32_t count,
  const struct rt_context_program *certificate,struct rt_context_error *error)

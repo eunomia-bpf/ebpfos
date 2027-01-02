@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #define main image_link_main
 #include "../link/image_link.c"
 #undef main

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #define SEC(name) __attribute__((section(name), used))
 #define KSYM __attribute__((section(".ksyms")))
 typedef unsigned long long word;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long word;
 __attribute__((noinline))
 word v_readonly_bytes(const unsigned char *bytes, word start)

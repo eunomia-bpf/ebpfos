@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Duplicate BTF tags: exact source parameters, not a first-name lookup. */
 #include <bpf/btf.h>
 #include <stdio.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Diagnostic only: test the original per-CPU DATASEC as a pointer pointee.
 // No program is executed and no native storage binding is a product export.
 #include <bpf/btf.h>

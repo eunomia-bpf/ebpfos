@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Called under the existing TCP receive serialization or accept's lock_sock.
  * Complete replies are queued before consuming their complete request. No
  * wait, user copy, task work, new hook or kernel helper is introduced. */

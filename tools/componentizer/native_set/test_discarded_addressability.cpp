@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "initializer_references.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/InstIterator.h"

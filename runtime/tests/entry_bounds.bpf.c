@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* The TCP subsystem promotes only the socket argument to tcp_sock. */
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #pragma once
 struct bit_count_context {
  unsigned long input,reserved[21],counts[25];

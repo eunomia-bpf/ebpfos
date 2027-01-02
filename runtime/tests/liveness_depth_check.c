@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Follow one ancestor stack pointer through the maximum static call depth. */
 #include <bpf/bpf.h>
 #include <linux/bpf.h>

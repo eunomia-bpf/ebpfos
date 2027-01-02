@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include "frame_probe.h"
 #define NOINLINE __attribute__((noinline))
 #define SEC(name) __attribute__((section(name),used))

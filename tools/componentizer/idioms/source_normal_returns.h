@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "source_assembly_value_effects.h"
 #include "llvm/IR/InstIterator.h"

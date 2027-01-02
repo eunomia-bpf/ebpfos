@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Keep original IR storage when present and the configured C declaration.
 // Assembly-defined objects need only the declaration; storage stays native.
 #include "llvm/IRReader/IRReader.h"

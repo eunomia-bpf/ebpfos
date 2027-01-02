@@ -2,7 +2,7 @@
 #include "source_declaration_debug.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Passes/PassBuilder.h"
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Focused compiler fixture: the production declaration binder, without storage.
 #include "source_static_functions.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

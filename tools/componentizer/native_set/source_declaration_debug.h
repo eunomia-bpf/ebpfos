@@ -4,7 +4,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Support/KnownBits.h"
 #include "llvm/ADT/SmallVector.h"
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/ADT/SmallPtrSet.h"

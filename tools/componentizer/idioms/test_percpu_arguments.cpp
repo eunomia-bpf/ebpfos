@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Real canonical scheduler bodies linked with the test caller, supplied by argv.
 #include "percpu_sources.h"
 #include "llvm/IRReader/IRReader.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Complete stored function-pointer prototypes without variable descriptions.
 #include <bpf/btf.h>
 #include <gelf.h>

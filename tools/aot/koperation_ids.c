@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Bind compiler KOperation names and declared payload ID fields to image BTF. */
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

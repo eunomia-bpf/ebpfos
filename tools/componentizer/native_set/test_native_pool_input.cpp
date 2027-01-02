@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Pick a real private constant with a file-static C declaration for the
 // compiler fixture. This reads source metadata; it grants no storage rights.
 #include "llvm/IR/DebugInfoMetadata.h"

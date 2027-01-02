@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "state_contract.h"
 #include <errno.h>
 #include <string.h>

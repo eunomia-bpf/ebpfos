@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 unsigned long fixed_pointer_loop(const unsigned long *input,unsigned long *output) {
   const unsigned long *end=input+8;
   unsigned long answer=0;

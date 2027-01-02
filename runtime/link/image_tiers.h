@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Transaction receipts. No code here runs on a kernel call path. */
 #include <sys/mman.h>
 #include <sys/stat.h>

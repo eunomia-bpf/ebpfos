@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Read-only planning for the existing L1 native-entry ABI. This examines the
 // emitted BTF, not the source DI signature: memory-contract lowering can change

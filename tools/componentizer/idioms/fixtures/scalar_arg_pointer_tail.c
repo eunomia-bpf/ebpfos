@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic ABI control: pointers occur after the original register arguments.
 typedef unsigned long word;
 word six_with_unused(const word *, const word *, void *, void *, void *, word);

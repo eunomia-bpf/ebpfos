@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Global pointer/count ABI controls. Rejected programs are never executed.
 #include <bpf/btf.h>
 #include <bpf/bpf.h>

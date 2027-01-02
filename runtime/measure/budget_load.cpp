@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Focused budget measurements start with the existing maximum verbose buffer.
 // Reuse the census loader's contracts, verdicts and retained-success reader.
 // This saves repeated verification after smaller diagnostic buffers fill.

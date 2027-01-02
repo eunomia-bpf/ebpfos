@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long long u64;
 struct returning_input { u64 n, seed, which, record[128]; } returning_input;
 extern u64 outer_group(u64, u64, void *) __asm__("outer.group");

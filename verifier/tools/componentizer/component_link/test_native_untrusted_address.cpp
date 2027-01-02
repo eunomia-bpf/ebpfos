@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Binding compatibility,not a verifier or execution test.
 #include "native_entry_abi.h"
 #include <cassert>

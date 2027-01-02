@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Only the bounded TCP pair runs, on guest loopback with both grants.
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>

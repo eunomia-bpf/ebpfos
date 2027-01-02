@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Host semantic/exclusion controls, not kernel algorithms or admission proof. */
 #include <stdint.h>
 #include <stdio.h>

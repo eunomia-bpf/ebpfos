@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* The tracepoint argument is trusted. Acquiring a reference does not
  * grant general permission to pass the result to another kernel call.
  */

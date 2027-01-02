@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Report the existing native manager's BTF name requirement before a batch.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: MIT
 /* Read Clang's AST JSON, preserving kernel capability and cleanup metadata. */
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/raw_ostream.h"

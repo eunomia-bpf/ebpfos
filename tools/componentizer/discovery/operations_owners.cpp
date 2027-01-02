@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Shared immutable table objects keep their address. Entry binding is local
 // to that object only when no other owner or caller can reach the function.
 #include "llvm/IR/Constants.h"

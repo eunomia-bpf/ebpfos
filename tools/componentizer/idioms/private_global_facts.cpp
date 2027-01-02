@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Recover constant slot facts before every call to a closed leaf.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Constants.h"

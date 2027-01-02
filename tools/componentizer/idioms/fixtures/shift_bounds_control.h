@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 struct shift_request { unsigned long mode, input, limit, result; };
 static __attribute__((noinline)) unsigned long shift_control(unsigned long mode,
     unsigned char n, unsigned char limit)

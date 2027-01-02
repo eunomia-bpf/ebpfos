@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Relocate original object fields and object-keyed or cached additions.
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/Verifier.h"

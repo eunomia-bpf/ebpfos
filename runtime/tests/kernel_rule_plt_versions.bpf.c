@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #ifndef L6_PLT_SYMBOL
 #define L6_PLT_SYMBOL l6_plt_target
 #endif

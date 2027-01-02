@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "tools/componentizer/idioms/checked_pointer_reads.h"
 #include "tools/componentizer/idioms/readonly_argument_contracts.h"
 #ifdef CANDIDATE

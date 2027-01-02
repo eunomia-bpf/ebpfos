@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 """Replay complete export classes on a consumer's native IR and catalogs.
 
 All IR and definition transformations run in the existing C++ generators.

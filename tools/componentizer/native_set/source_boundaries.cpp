@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve declared C call boundaries before source optimization in the eBPF
 // preparation build. The ordinary native image does not use this plugin.
 // This does not import a function: the later NativeSet pass still checks the

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compact diagnostic arm of the same libbpf/field-authority loader. The
 // verbose arm separately retains the named global-function verdict.
 #define main preserved_measurement_main

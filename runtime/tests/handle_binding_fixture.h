@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef HANDLE_BINDING_FIXTURE_H
 #define HANDLE_BINDING_FIXTURE_H
 #include <linux/types.h>

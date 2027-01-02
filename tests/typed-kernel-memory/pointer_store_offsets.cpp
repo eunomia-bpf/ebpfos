@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only pointer-store displacement controls. Never execute these stores.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

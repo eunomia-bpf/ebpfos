@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve a source function's completed BTF prototype on identical native IR.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../componentizer/debug_linkage.h"
 #include "llvm/Analysis/AssumptionCache.h"

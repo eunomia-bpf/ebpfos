@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Source input shared by the original, candidate and separate Native oracle. */
 #ifndef DF_LOGICAL
 #define DF_LOGICAL 0

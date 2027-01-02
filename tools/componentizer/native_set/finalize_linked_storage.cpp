@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Rebind allocation coordinates after the final kallsyms link, without changing
 // nominal IDs, adding storage, or moving the allocated native BTF section.
 #include "../btf_image.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve source addresses and proven native call ABIs, without entry padding.
 #include "native_entry_convention.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "../../tools/componentizer/idioms/image_nonnull_contracts.h"
 #include "../../tools/componentizer/idioms/image_global_pointer_cells.h"
 #include "llvm/IRReader/IRReader.h"

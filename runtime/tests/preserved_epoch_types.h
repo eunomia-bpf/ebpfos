@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef PRESERVED_EPOCH_TYPES_H
 #define PRESERVED_EPOCH_TYPES_H
 #include <linux/list.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "bit_count_fixture.h"
 #ifdef BIT_COUNT_MIN_SIZE
 #define SIGNED_SIZE __attribute__((minsize))

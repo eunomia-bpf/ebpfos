@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Native source-owner diagnostic. No ordinary method calls the side table. */
 #include <linux/module.h>
 #include <linux/proc_fs.h>

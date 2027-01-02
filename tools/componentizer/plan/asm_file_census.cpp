@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read-only join of the saved M2 graph and the configured machine image.
 #include "asm_object.h"
 #include "asm_module_symbols.h"

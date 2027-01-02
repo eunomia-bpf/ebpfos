@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #pragma once
 // Parse the shared X-macro list as data; do not generate source/prototypes.
 #include "llvm/ADT/SmallVector.h"

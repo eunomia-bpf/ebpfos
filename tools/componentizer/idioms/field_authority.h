@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 #ifndef EBPFOS_FIELD_AUTHORITY_H
 #define EBPFOS_FIELD_AUTHORITY_H
 #include <stddef.h>

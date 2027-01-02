@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host fixture vocabulary: actual native ELF/DWARF supplies the allocations.
 #include <bpf/btf.h>
 #include <gelf.h>

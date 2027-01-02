@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Prepare an already lowered census unit for build-time admission and export.
 #include "../componentizer/whole_kernel/trusted_entry.h"
 #include "../componentizer/whole_kernel/btf_function_names.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Recover constant byte offsets in integral pointer round trips.
 #include "fixed_global_array_indices.h"
 #include "../btf_image_types.h"

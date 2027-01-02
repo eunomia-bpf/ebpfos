@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Exact source forwarding to an already registered stock scope kfunc. This
 // generates compiler aliases, never registrations or pointer permissions.
 #include "declarations.h"

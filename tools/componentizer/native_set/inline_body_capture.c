@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Configured source-emission diagnostic. Taking an original inline function's
  * address retains its original out-of-line body and declaration. No wrapper,
  * prototype or assembly sequence is rewritten. This object is not registered

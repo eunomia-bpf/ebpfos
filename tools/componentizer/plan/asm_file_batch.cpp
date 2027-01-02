@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Standalone batch and a module-pass entry point for WK's preparation stage.
 #include "asm_file_batch.h"
 #include "asm_file_closure.h"

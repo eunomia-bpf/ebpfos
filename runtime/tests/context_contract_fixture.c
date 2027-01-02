@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Diagnostic original owner. Its Linux calls already provide exclusion,
  * lifetime and context; link checks add no instruction to these paths. */
 #include <linux/module.h>

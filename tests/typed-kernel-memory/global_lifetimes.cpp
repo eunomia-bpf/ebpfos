@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only RCU/reference publication and read-only borrowing controls. No program in this file is executed.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

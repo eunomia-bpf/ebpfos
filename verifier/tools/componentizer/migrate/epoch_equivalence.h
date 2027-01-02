@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "llvm/IR/Module.h"
 #include "llvm/Support/JSON.h"

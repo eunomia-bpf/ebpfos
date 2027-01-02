@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host BTF vocabulary and exact ELF coordinates; no kernel execution.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

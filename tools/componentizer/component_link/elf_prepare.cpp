@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Prepare BPF objects for libbpf's ordinary ELF linker.
 #include "../debug_linkage.h"
 #include "../native_import_names.h"

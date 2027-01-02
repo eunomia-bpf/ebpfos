@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Scoped diagnostic: wrap canonical SHA IR; never rewrite its source body.
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"

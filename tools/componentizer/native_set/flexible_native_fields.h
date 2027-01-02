@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef FLEXIBLE_NATIVE_FIELDS_H
 #define FLEXIBLE_NATIVE_FIELDS_H
 #include <linux/mm_types.h>

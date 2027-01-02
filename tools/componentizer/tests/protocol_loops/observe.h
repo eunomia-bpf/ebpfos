@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef PROTOCOL_OBSERVE_H
 #define PROTOCOL_OBSERVE_H
 struct cell { unsigned flag, pad; unsigned long long value; };

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 """Match the permanent text and format ranges without renumbering warnings."""
 import struct
 from types import SimpleNamespace

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Cut a discovered component from native source IR. Calls leaving the group
 // keep their original ABI and bind to the native entry, not a per-call adapter.
 #include "../native_set/native_entry_convention.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Retain source operations before inlining, including operations compiled out
 // by a Linux configuration. This produces facts; it admits no executable code.

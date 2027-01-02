@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Audit the native register ABI of a linked library without changing it.
 // An erased scalar formal can receive a pointer-sized word without a cast,
 // memory capability or executable adapter. Packet arguments remain distinct.

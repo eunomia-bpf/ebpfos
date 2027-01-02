@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Exercise the actual ABI/liveness eligibility predicate, not BPF acceptance. */
 #include <assert.h>
 #include <stdbool.h>

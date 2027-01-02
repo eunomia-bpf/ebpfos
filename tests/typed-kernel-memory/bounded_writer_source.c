@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Private pointer representations are never dereferenced. This checks the
 // selected NULL write and neighboring words, not a kernel pointer contract.
 typedef unsigned long word;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Describe compiled imports with their provider's physical BPF prototype,
 // after checking the original source ABI. An erased implementation result may
 // be bound only when every direct caller discards the original C result.

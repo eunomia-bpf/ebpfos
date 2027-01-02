@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "atomic_rcu_regions.h"
 #include "native_readonly_bodies.h"
 #include "../native_set/global_object_uses.h"

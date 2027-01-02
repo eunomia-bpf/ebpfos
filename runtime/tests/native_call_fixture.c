@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <linux/bpf.h>
 #include <linux/bpf_operations.h>
 #include <linux/btf.h>

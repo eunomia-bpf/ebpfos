@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Discover a source allocation/table/publication association, not its lifetime.
 #pragma once
 #include <llvm/ADT/DenseMap.h>

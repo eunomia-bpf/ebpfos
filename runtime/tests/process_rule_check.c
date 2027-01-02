@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #define _GNU_SOURCE
 #include "../link/kernel_rule.h"
 #include "../link/entry_bpf.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only controls for single-instruction GS arithmetic and ordinary field authority.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 .section .fixup,"ax",@progbits
 .type movzx_recovery,@notype
 movzx_recovery:

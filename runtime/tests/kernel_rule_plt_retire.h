@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Held verified callers use the existing rule and entry interfaces. */
 struct plt_gate { unsigned entered, left, expired; };
 struct plt_held { pthread_t thread; _Atomic int tid, start, done; long old, next; };

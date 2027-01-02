@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Use the actual configured source header, including its layout attributes.
 #include <linux/sched.h>
 #ifndef CASE

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #define SEC(name) __attribute__((section(name), used))
 __attribute__((noinline)) unsigned long aot_smoke(unsigned long x)
 {

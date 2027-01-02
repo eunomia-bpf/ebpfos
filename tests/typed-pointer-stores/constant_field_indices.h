@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Diagnostic IR legalization: branch to constant slots of a small record array.
 // Keep the original dynamic block as fallback: no bounds are invented, masked,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Measure a component through the production image loader, without publishing
  * or executing it. The same object is tried separately in each requested tier.
  */

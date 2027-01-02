@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 extern const unsigned char source_local_table[32];
 __attribute__((noinline)) unsigned long local_static_read(unsigned long input)
 {

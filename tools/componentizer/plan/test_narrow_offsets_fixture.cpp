@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test input transformation: removing inbounds weakens an optimization promise
 // without changing any address computed by this instruction-family program.
 #include "llvm/IR/InstIterator.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load diagnostics, and execution only of the private-object read case.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

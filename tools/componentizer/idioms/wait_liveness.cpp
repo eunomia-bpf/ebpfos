@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read-only SSA liveness at declared scheduling calls, not restart lowering.
 #include "llvm/IR/CFG.h"
 #include "llvm/ADT/STLExtras.h"

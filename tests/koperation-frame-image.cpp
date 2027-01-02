@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Matching-image diagnostic. Frame addresses remain scalar observations.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

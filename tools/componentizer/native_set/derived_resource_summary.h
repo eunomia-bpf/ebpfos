@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "derived_resource_flow.h"
 #include "../discovery/binding_domains.h"

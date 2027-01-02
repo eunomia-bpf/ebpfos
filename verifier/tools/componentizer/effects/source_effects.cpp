@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Source effects reader; the shared resolver is also used by differential admission.
 #include "source_effects_core.h"
 #include "llvm/Support/Base64.h"

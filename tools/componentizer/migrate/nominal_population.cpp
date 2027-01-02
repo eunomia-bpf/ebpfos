@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "nominal_population.h"
 int main(int argc,char **argv) {
  if(argc!=4){llvm::errs()<<"nominal-population SOURCE.bc SOURCE_RECORDS.json OUTPUT.json\n";return 2;}

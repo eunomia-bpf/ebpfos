@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Recover omitted static VAR descriptions from actual native IR and encoded
 // complete type graphs. This describes types, not storage or write authority.
 #include "../btf_image_types.h"

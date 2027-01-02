@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Attach original-source allocation/writer ownership to final components.
 #include "../whole_kernel/owned_types.h"
 #include "../btf/btf_model.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Ordinary kfunc registration for compiler-generated native field entries.
 // scope-fields.def lists entries, never possible callback targets.
 #include <linux/bpf.h>

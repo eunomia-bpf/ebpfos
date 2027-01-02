@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Direct source uses, not library contracts. Inlined names describe the
 // available debug scope; missing scopes remain unknown, never effect-free.

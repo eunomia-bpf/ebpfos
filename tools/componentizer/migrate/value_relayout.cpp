@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Recompile pointer-owned integer records and statically allocated local samples.
 // Packed loads/stores keep their widths; only their register representation
 // changes when retained fields move inside a machine word.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* A real socket and sock, with ordinary native allocation and destruction. */
 #include <linux/module.h>
 #include <linux/net.h>
