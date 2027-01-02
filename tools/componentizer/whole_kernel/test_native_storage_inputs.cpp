@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "native_storage_inputs.h"
 #include <cassert>
 #include <fstream>

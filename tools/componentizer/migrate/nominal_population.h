@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Pair nominal C discovery with the actual LLVM global allocation and uses.
 #pragma once
 #include "llvm/Analysis/ValueTracking.h"

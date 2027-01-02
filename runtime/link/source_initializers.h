@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef RT_SOURCE_INITIALIZERS_H
 #define RT_SOURCE_INITIALIZERS_H
 #include "btf_slots.h"

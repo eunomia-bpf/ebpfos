@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long word;
 static volatile word storage, other;
 static volatile const word *cell = &storage;

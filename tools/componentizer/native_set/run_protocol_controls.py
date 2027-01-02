@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 """Build native-set load-only protocol callers; optionally run the loader in a guest."""
 import argparse
 import json

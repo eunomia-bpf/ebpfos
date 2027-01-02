@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Identical IR for a formal template pointer in the native and BPF arms.
 struct ebpfos_percpu_store_sample {
   unsigned long before;

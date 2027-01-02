@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Test driver; the two scheduler function definitions come from canonical IR. */
 #ifdef NATIVE_ORACLE
 #define _GNU_SOURCE

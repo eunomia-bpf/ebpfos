@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 struct alpha {unsigned int value;long count;};
 struct beta {unsigned int value;long count;};
 struct nested {struct alpha payload;unsigned long tag;};

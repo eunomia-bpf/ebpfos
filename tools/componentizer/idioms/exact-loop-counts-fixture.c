@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 unsigned long dynamic_pointer(const unsigned char *input,unsigned char *output,unsigned count) {
   if (!count) return 0;
   const unsigned char *end=input+2UL*count;

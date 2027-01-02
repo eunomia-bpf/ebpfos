@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* CALL family: the caller's constant selects the original ELF symbol. */
 .text
 .globl selected_leaf_1

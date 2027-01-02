@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test the whole-image preparation contract without changing executable IR.
 #include "address_value_arguments.h"
 #include "writable_source_record_arguments.h"

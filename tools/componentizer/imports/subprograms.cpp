@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve each surviving C definition as a callable BPF global subprogram.
 #include "llvm/IR/Module.h"
 #include "llvm/ADT/SmallVector.h"

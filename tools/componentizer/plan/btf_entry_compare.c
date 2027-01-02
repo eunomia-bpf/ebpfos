@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compare one ops-slot BTF prototype with its named function in one vmlinux.
 #include <stdio.h>
 #include <stdlib.h>

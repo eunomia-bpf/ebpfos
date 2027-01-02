@@ -2,7 +2,7 @@
 
 **Turning all of Linux into dynamically composable eBPF components: the running kernel replaces any function for one service at a time.**
 
-[![License: GPL-2.0-only](https://img.shields.io/badge/license-GPL--2.0--only-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/eunomia-bpf/ebpfos?include_prereleases)](https://github.com/eunomia-bpf/ebpfos/releases)
 
 ![How eBPFOS works](docs/images/overview.svg)
@@ -160,4 +160,15 @@ Security issues go to the private contact in [SECURITY.md](SECURITY.md).
 
 ## License
 
-eBPFOS is released under [GPL-2.0-only](LICENSE), except where a file's SPDX identifier states another license ([LICENSES](LICENSES/)); the Linux submodule and other dependencies keep their own terms.
+All original code in `eunomia-bpf/ebpfos` (`formal/`, `verifier/`, `tools/`,
+`runtime/`, `scripts/`, `docs/`, `examples/`, `tests/`) is licensed under the
+**MIT License** ([LICENSE](LICENSE) / [LICENSES/MIT](LICENSES/MIT)).
+
+Original eBPF programs and kernel-interface C/header units intended to load into
+the Linux kernel (`*.bpf.c` and kernel-facing interface files) are dual-licensed
+under **MIT OR GPL-2.0-only** (`SPDX-License-Identifier: GPL-2.0-only OR MIT`),
+preserving Linux kernel BPF loader compatibility.
+
+The `kernel/` submodule (`eunomia-bpf/ebpfos-linux`, derived from upstream Linux)
+and any verbatim upstream Linux-derived files retain their upstream
+**GPL-2.0-only** license ([LICENSES/GPL-2.0-only](LICENSES/GPL-2.0-only)).

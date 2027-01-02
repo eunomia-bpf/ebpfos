@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "stock_helper_reads.h"
 #include "../idioms/source_initializer_witnesses.h"

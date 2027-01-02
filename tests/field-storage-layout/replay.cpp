@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Retain an actual Linux scalar-field reader/writer on private replay storage.
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/IRBuilder.h"

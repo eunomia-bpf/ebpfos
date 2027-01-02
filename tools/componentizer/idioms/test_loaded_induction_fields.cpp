@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #define main field_write_table_main
 #include "field_write_table.cpp"
 #undef main

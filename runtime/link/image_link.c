@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Load the complete prepared set, publish one entry link, run, then restore.
  * No per-call dispatch or accounting is installed. Trusted frame records are
  * compiler inputs, not verifier proofs. Source/component checks precede this.

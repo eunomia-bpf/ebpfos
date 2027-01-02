@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Separate native guest: original canonical LRU IR, source list insertion.
  * Layouts below match canonical BTF inspected with pahole; assertions follow.
  */

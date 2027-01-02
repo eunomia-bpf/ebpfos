@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Arithmetic control only: no timers, kernel state or native entry binding.
 typedef unsigned long long u64;
 struct values { u64 a, b, low, high; } volatile values = {1, 1, 0, 0};

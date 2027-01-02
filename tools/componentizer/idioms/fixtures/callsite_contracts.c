@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Compiler control: a private input backed by a caller's live stack object.
 typedef unsigned long word;
 struct v_call_record { word value, stamp; };

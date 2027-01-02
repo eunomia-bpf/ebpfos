@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Admission control: even a failed x86 CMPXCHG requires writable memory.
 typedef unsigned long u64;
 const u64 frozen __attribute__((aligned(8), section(".rodata.local"))) = 7;

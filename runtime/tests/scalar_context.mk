@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 # Shared persistent SDK fixture and its positive trampoline guest tools.
 obj-m := scalar_context_fixture.o
 ROOT ?= $(abspath $(dir $(realpath $(lastword $(MAKEFILE_LIST))))/../..)

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Keep large immutable scalar muxes from making every constant live at once.
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IRBuilder.h"

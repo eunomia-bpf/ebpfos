@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Full x86 source barriers, then verifier-visible BPF full-order exchanges.
 #include "../plan/asm_lifter.h"
 #include "va_list_copies.h"

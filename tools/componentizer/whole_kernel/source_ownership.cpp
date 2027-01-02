@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read original debug source ownership without changing bodies.
 #include "../component_link/unit_types.h"
 #include "llvm/IR/Module.h"

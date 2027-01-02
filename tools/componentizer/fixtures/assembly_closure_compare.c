@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native diagnostics only; compares full original and selected IR executions.
 #include <inttypes.h>
 #include <stdio.h>

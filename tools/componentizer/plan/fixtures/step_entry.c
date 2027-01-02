@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Host-only checkpoint boundary; no native caller adapter or argument helper.
  * The section exercises the retained loop pass's fixture context, not a
  * production entry contract or a verifier pointer-trust claim.

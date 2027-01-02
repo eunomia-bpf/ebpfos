@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Assemble original module-level assembly, without compiling or rewriting C.
 #include "asm_module_symbols.h"
 #include "llvm/IRReader/IRReader.h"

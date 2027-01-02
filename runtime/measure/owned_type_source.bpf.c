@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Source has an allocation contract, but no owned-type annotation.
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>

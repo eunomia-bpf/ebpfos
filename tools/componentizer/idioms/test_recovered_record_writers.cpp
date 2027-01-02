@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "writer_argument_contracts.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Diagnostic writer driver: clone one real direct-call unit unchanged, supply private
 // source-sized records, and observe scalar fields / within-record link identity.
 // Absolute addresses from independently owned guests are never compared.

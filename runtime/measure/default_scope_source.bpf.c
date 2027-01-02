@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #ifndef NATIVE_SOURCE
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>

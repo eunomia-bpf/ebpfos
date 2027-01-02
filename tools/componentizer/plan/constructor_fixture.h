@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 struct constructor_ops {unsigned long marker;int (*decision)(int);};
 struct constructor_other_ops {unsigned long marker;int (*decision)(int);};
 struct constructor_owner {unsigned long unrelated;struct constructor_ops operations;};

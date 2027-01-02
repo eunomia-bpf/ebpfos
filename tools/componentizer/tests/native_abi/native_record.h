@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef P_NATIVE_RECORD_H
 #define P_NATIVE_RECORD_H
 #include "record_result.h"

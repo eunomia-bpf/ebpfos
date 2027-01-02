@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Check standalone entry metadata with the shared BTF layout and tag readers.
 #include "native_entry_abi.h"
 #include <bpf/libbpf.h>

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Compiler fixtures; not replacements for Linux functions. */
 .text
 .globl saved_call

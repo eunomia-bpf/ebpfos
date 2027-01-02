@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 .text
 .globl indexed_frame_state
 .type indexed_frame_state,@function

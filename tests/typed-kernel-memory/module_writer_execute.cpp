@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native witness for a writer whose body exists only in module assembly.
 // Link with test_pointer_field_facts.py's module-asm-writer.c.
 #include <cstdio>

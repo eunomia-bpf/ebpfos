@@ -67,7 +67,7 @@ def sources(kernel,revision,destination):
             _,start,end=found[0]
             body=instrument(original[start:end],function,version)
             path=folder/(function+'.c')
-            path.write_text('// SPDX-License-Identifier: GPL-2.0-only\n'+body.strip()+'\n')
+            path.write_text('// SPDX-License-Identifier: MIT\n'+body.strip()+'\n')
             result.append(dict(label=label,version=version,function=function,path=str(path),
                 source='mm/filemap.c',revision=revision,start_line=original.count('\n',0,start)+1))
     (destination/'sources.json').write_text(json.dumps(result,indent=2)+'\n')

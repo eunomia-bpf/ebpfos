@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef EBPFOS_AOT_EXPORT_H
 #define EBPFOS_AOT_EXPORT_H
 #include <errno.h>

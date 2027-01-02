@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Fixture-free descriptor admissions only. These counter writes never execute.
 #define main private_matrix_main
 #include "percpu_arithmetic.cpp"

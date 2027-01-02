@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef P_SCALAR_CALLS_H
 #define P_SCALAR_CALLS_H
 #include "types.h"

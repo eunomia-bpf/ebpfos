@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* A two-word native result can bind only through the checked entry service. */
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>

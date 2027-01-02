@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Positive source effects become stock kfunc checks. Absence of an effect is
 // never a proof of atomic safety, locking, RCU protection or reference ownership.
 #include "declarations.h"

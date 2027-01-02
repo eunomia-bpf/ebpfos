@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../idioms/user_address_values.h"
 #include "llvm/IR/DebugProgramInstruction.h"

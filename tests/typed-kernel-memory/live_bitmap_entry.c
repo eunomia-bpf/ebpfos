@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long word;
 extern word find_group(const word *, word, word, void *) __asm__("_find_next_bit.group");
 struct bitmap_input {

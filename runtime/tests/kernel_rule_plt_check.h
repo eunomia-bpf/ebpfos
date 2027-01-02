@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Included after the existing rule controller's helpers. */
 #include <pthread.h>
 #include <stdatomic.h>

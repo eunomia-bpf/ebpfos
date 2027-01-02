@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Ordinary verified subprograms. No bounds, version or permission test is
  * inserted into any field-access body. Load anchors are test drivers only.
  * field_key32, field_key64 and field_private32 rely on ordinary BTF-sized

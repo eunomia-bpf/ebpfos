@@ -1,4 +1,4 @@
-; SPDX-License-Identifier: GPL-2.0-only
+; SPDX-License-Identifier: MIT
 source_filename = "original-module.c"
 target triple = "x86_64-unknown-linux-gnu"
 module asm ".text"

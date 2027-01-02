@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "native_context_alignment.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/IR/Verifier.h"

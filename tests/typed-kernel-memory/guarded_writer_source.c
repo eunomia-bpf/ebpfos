@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Private pointer representations are never dereferenced. The source NULL
 // check tests store-site address evidence, not a kernel pointee or lifetime.
 typedef unsigned long word;

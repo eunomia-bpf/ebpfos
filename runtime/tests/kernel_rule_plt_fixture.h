@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Direct calls through the same source entry in task, timer and kthread
  * contexts. This extends the rule fixture; it installs no binding system. */
 #include <linux/kthread.h>

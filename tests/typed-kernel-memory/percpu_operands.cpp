@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Correct-BTF global contracts around actual compiler-emitted GS operations.
 // Only admitted reads execute. Writer and negative controls are load-only.
 #include <cstdio>

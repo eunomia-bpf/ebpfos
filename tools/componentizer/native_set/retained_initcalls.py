@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 """Keep native source initcall order when only standalone objects are rebuilt."""
 import re
 

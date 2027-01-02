@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Load-only checks for reference ownership on native call results. */
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve aligned pointer encodings and recover their scalar tag bits.
 #include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"

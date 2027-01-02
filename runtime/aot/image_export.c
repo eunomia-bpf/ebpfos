@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Use the production component loader and its real source/stack/tier contracts.
  * No links are created: this process only admits and exports build artifacts.
  */

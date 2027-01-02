@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #ifndef HELLO_RESULT
 #define HELLO_RESULT 63001
 #endif

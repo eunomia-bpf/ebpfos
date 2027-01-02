@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 # Reuse a matched L7/L8 kernel; one F7 module build, never another kernel link.
 set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)

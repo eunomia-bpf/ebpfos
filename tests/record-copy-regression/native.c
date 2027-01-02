@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Link the original canonical IR function; this file supplies private inputs.
 #include <stdint.h>
 #include <stdio.h>

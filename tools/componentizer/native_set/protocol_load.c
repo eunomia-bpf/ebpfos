@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Opens and loads one caller; never attaches or calls BPF_PROG_TEST_RUN.
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Private per-CPU storage only; rejected controls are never executed.
 #include <cstdio>
 #include <cstdint>

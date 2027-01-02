@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native vocabulary for C void pointer declarations and their qualifiers.
 #include <bpf/btf.h>
 #include <gelf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "array_native_fields.h"
 unsigned long flexible_read(unsigned long input);
 __attribute__((__visibility__("default"))) noinline unsigned long flexible_read(unsigned long input)

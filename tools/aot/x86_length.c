@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Use the kernel's instruction decoder for native PC-relative field lengths. */
 #include <asm/insn.h>
 

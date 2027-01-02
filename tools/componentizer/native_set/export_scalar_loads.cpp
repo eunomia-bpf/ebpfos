@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Give an optimized load projection its own checked C prototype.
 // Original native functions are retained without changing their instructions.
 #include "declarations.h"

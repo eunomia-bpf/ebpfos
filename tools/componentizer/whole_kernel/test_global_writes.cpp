@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "global_writes.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Verifier.h"

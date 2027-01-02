@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Resolve retained typed IR against an execution image before ELF emission.
 // Only image-local instruction bindings and named per-CPU coordinates change.
 #include "cpu_relocations.h"

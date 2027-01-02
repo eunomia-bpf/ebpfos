@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only controls; execution uses the separate native six-argument caller.
 #include <bpf/libbpf.h>
 #include <stdio.h>

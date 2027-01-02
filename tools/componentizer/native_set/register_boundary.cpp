@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Bulk native registration metadata from a generated boundary and original BTF.
 // No bodies, prototypes, parameter tags or indirect target sets are invented.
 #include "../btf_image.h"

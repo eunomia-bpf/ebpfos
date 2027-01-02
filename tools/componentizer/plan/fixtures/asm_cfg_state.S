@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* MC control-flow family: dead privileged/fault bytes remain native source. */
 .text
 .macro COMPUTE name,suffix,di,si,ax

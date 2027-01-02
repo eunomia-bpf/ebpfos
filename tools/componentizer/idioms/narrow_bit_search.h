@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Recover a low-byte binary search without guessing from a function name.
 #pragma once
 #include "shared_scalar_calls.h"

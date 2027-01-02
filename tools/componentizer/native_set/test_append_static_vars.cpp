@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Host fixture BTF for test_append_static_vars.py; never loaded or executed.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Diagnostic wrapper around the real canonical tk_xtime_add, never a body rewrite.
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IRReader/IRReader.h"

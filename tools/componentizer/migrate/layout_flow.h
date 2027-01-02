@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Source facts for layout populations and opaque lifetime calls. No tier choice.
 #ifndef EBPFOS_LAYOUT_FLOW_H
 #define EBPFOS_LAYOUT_FLOW_H

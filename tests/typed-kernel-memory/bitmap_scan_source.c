@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Every selected source index contributes, in order, to the returned trace.
 #ifndef BITMAP_INITIAL_CURSOR
 #define BITMAP_INITIAL_CURSOR 0

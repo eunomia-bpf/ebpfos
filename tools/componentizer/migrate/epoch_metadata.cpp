@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Cold descriptors from the actual fixed-address ELF, BTF and source layouts.
 #include "nominal_population.h"
 #include "../native_set/native_data.h"

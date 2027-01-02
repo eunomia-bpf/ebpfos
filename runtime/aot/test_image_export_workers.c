@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Exercise the production fork/reaper with real worker losses. A lost load is
  * retried: an image-path object takes the trusted tier, a verify-only object
  * keeps its tier because verification is its whole purpose. A batch that loses

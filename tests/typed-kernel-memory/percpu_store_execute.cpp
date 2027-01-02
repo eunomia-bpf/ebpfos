@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Same original source body; separate Linux/native-GS and L1/BPF guests.
 #include <algorithm>
 #include <cstdio>

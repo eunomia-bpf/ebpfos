@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Remove unused trailing scalar formals from closed, compiler-private bodies.
 // Keep pointer formals, source interfaces, checks and body computations intact.
 #include "../native_import_names.h"

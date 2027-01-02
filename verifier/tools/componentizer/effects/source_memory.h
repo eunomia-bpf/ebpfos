@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Source read/write and frame queries shared by differential admission.
 #include "llvm/ADT/DenseMap.h"

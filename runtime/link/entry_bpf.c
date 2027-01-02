@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* The entry-link API uses the normal BPF command and object namespace. */
 #include <linux/bpf.h>
 #include <unistd.h>

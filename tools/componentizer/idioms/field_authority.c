@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 #include "field_authority.h"
 #include <bpf/btf.h>
 #include <errno.h>

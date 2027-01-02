@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // A source NULL guard dominates the private callee, which writes its object.
 typedef unsigned long word;
 struct v_guarded_record { word value, stamp; };

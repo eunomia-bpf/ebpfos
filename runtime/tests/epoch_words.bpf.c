@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Test anchors only. Every leaf uses ordinary BTF-sized memory/arg:nonnull;
  * no verifier-scope option or added check runs in an original leaf body. */
 #define EPOCH_BPF

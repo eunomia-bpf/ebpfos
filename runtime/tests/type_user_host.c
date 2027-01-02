@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 extern unsigned long rt_users_read(unsigned long),rt_users_add(unsigned long),rt_users_offset(unsigned long);
 unsigned char v_users_values[64] __attribute__((aligned(8)));
 void v_users_pause(void){}

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef STEP_ENTRY_FIXTURE_H
 #define STEP_ENTRY_FIXTURE_H
 #include <stdint.h>

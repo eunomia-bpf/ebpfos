@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long u64;
 struct private_child { struct private_child *next,*prev; u64 left,words[4],right; };
 struct returned_record {u64 left;void *pointer;u64 marker,right;};

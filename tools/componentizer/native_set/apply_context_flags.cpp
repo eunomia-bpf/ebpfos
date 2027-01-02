@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Apply stock context/reference contracts to linked registration metadata.
 // Release requires and consumes an already-owned pointer; it creates no new
 // reference. Acquire/nullable results come from the recorded stock contract.

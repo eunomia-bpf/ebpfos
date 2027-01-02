@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Safety-policy profile fixtures: B1 sleepable calls, B2 lock pairing and
  * B3 allowlisted field writes, loaded under both admission profiles.
  */

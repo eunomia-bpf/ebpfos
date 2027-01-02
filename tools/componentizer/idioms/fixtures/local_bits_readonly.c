@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // OR with zero changes no value, but the instruction still needs write authority.
 const unsigned short frozen __attribute__((aligned(2),section(".rodata.local"))) = 7;
 __attribute__((section("syscall"),used))

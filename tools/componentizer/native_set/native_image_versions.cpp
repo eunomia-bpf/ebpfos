@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compile resident native versions from source IR, sharing the original data
 // and calling unchanged kernel symbols. No runtime generator or code cache.
 #include "native_entry_convention.h"

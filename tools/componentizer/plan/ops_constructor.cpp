@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Retarget an original operations-table store through an owner's typed lens.
 #include "../debug_linkage.h"
 #include "ops_publication.h"

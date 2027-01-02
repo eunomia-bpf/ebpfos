@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "component_link/native_readonly_bodies.h"
 // Recover source type descriptions from matching-image BTF. These descriptions
 // are not verifier provenance, allocation bounds, ownership or pointer trust.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Configured-build diagnostic, not linked into the kernel or registered.
  * Keep source declarations through typed address variables. No prototypes
  * are written here; original bodies and call/context contracts stay separate.

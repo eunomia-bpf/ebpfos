@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Stock admission of one real source body, then private-object execution.
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>

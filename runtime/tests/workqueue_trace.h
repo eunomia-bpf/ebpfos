@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 #ifndef RT_TEST_WORKQUEUE_TRACE_H
 #define RT_TEST_WORKQUEUE_TRACE_H
 #include <errno.h>

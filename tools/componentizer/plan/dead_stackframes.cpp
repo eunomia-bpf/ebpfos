@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Drop stack save/restore pairs after inlining removes all dynamic allocas.
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/InstIterator.h"

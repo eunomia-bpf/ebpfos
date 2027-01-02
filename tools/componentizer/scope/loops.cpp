@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Experimental source-loop contract selection. No executable instruction edit.
 #include "protocol_loops.h"
 #include <llvm/Bitcode/BitcodeWriter.h>

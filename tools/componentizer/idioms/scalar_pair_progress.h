@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Proved progress for unsigned pairs and pure contracted mask scans.
 #pragma once
 #include "llvm/ADT/SmallPtrSet.h"

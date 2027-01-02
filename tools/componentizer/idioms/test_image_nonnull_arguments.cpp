@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "image_nonnull_contracts.h"
 #include "scalar_source_storage.h"
 #include "llvm/AsmParser/Parser.h"

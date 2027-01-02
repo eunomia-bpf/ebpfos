@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: MIT
 """Check publication of prepared clocks and filesystem readers."""
 import csv
 import gzip

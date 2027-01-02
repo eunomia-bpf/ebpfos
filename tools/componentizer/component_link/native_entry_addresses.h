@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../idioms/address_value_arguments.h"
 #include "../btf/btf_object_layout.h"

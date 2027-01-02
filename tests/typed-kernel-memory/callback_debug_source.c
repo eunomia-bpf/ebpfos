@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <stdint.h>
 extern uint64_t callback_debug_observe(uint64_t);
 __attribute__((noinline)) uint64_t callback_debug_counted(uint64_t token,uint64_t seed) {

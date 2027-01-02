@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Small bootstrap entry for image-ID discovery before a pass plugin exists.
 // The LLVM pass and this entry use the same MC-encoded C++ recipe catalog.
 #include "koperation_data.h"

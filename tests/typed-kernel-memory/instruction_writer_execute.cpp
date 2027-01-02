@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Separate native Linux and L1 guests execute the same source function.
 #include <cstdio>
 #include <cstdlib>

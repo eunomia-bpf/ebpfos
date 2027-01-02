@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef RT_STATIC_POPULATION_H
 #define RT_STATIC_POPULATION_H
 #include "epoch_capture.h"

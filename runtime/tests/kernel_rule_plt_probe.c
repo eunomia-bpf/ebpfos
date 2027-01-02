@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* The same direct-call probe builds on stock, current and PLT kernels.
  * All rule and entry operations use the existing userspace controller. */
 #include <linux/module.h>

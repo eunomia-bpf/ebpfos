@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Argument-ABI control: mixed scalar widths, with every tail value observable.
 typedef unsigned long long u64;
 struct input { u64 argument[5], result; };

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Run the existing compiler rule, then name measurement BTF functions uniquely.
 #define llvmGetPassPluginInfo wkOriginalSubprogramsPlugin
 #include "../component_link/subprograms.cpp"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Refuse erased native text variants on a constant source body. A constant
 // return alone is not a completion witness for mutable alternatives/jump sites.
 #include "llvm/IR/IntrinsicInst.h"

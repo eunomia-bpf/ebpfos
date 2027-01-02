@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "subprograms.h"
 #include "stack_borrows.h"
 #include "register_results.h"

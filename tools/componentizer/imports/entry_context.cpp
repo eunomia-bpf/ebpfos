@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Analyze compiled component preemption effects; never manufacture a native caller.
 #include "../plan/asm_barrier.h"
 #include "llvm/IR/InlineAsm.h"

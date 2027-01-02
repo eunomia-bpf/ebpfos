@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Interpret x86 metadata-only sections before the instruction lifter runs.
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/InlineAsm.h"

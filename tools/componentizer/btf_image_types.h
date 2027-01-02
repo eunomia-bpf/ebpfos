@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Shared source BTF/debug matching. These are source type descriptions, not
 // verifier provenance, bounds, ownership, or permission to call a function.

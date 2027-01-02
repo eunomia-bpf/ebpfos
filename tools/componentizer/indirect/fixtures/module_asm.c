@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Ordinary C return effect; no kernel function or body is replaced here.
 extern void asm_return_leaf(void);
 asm(".text\n.globl asm_return_leaf\n.type asm_return_leaf,@function\n"

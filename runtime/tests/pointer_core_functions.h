@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 typedef unsigned long pc_word;
 struct pc_cookie {pc_word magic,inverse;};
 #ifdef PC_VMLINUX

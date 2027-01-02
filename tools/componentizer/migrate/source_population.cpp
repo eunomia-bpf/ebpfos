@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Nominal C records and their users, before LLVM merges equal layouts.
 #include "clang/AST/Attr.h"
 #include "clang/AST/ParentMapContext.h"

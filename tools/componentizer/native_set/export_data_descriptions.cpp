@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Describe real strong ELF objects through their configured C typeof witnesses.
 // COMMON descriptions resolve to those objects; they supply no new storage.
 #include "data_descriptions.h"

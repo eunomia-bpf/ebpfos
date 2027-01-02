@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 .text
 .globl query_cpuid_pair
 .type query_cpuid_pair,@function

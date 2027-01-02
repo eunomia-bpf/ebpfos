@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Differential fixture only: retain a proved native array's initializer in
 // independent map storage. This does not demonstrate in-place Linux access.
 #include "llvm/Bitcode/BitcodeWriter.h"

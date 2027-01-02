@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: MIT
 /* Expand LLVM zero counts to integer operations for the BPF v3 backend. */
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/IRBuilder.h"

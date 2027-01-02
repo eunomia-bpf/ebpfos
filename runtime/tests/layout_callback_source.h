@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Same source in the native image, module and replacement versions. */
 #ifndef LAYOUT_CALLBACK_TYPES
 #define LAYOUT_CALLBACK_TYPES

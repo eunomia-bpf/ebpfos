@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "component_version.h"
 #include "cgroup_rule.h"
 #include "btf_slots.h"

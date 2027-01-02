@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Separate Linux native oracle or ordinary libbpf test-run, with every private
 // object byte read back. Only declared graph pointer slots are normalized.
 #ifndef NATIVE_ORACLE

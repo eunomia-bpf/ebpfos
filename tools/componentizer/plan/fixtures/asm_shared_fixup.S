@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* MOV family: original shared recovery code, also reached by a plain branch. */
 .section .fixup,"ax",@progbits
 .type shared_recovery,@notype

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Focused boundary timing diagnostic, not a replacement entry or admission gain.
 // Every target uses this same body. The original symbol is a direct kfunc call.
 #include <linux/bpf.h>

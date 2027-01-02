@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "debug_linkage.h"
 #include "clang/Basic/CodeGenOptions.h"

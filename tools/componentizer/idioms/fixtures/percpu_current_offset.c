@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Linux arch_raw_cpu_ptr form; current, explicit and GS views share state. */
 #ifdef NATIVE_ORACLE
 #define _GNU_SOURCE

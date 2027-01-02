@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "type_user_layout.h"
 extern struct rt_layout v_users_values[4];
 extern void v_users_pause(void);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Observe Linux-source entry calls and restoration off the source call path. */
 #include <linux/module.h>
 #include <linux/bsearch.h>

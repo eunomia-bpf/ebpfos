@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Source progress for a carried bitmap that clears its selected low bit.
 #pragma once
 #include "llvm/ADT/SmallPtrSet.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native type vocabulary; allocation coordinates come from the fixture ELF.
 #include <bpf/btf.h>
 #include <gelf.h>

@@ -1,4 +1,4 @@
-; SPDX-License-Identifier: GPL-2.0-only
+; SPDX-License-Identifier: MIT
 ; Opaque pointers permit a mismatched call type: the importer must still
 ; discover that call and apply its unchanged source/native ABI checks.
 @alias = alias i32 (i32), ptr @native

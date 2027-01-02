@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "writable_record_arguments.h"
 #include "writable_scalar_arguments.h"

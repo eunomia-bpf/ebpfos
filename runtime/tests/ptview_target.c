@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Separate TU and page: the caller really executes a direct call, and its
  * timing code cannot prefetch the changed entry page by sharing that page. */
 #include <linux/compiler.h>

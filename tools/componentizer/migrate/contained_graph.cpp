@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Migrate retained object values. Typed graph references are rebased through
 // subobject identity; opaque union storage retains its representation under caller-owned leases.
 #include "value_layout.h"

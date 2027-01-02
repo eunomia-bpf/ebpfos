@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Real calls through the tracing trampoline, including a sleeping old body. */
 struct trampoline_program {
  struct bpf_object *object;

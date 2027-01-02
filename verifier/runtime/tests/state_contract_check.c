@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #define _GNU_SOURCE
 #include "../link/state_admission.h"
 #include "../../../runtime/link/entry_bpf.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // BTF-derived record migration emitted through the actual C field types.
 #include "value_layout.h"
 #include "llvm/Support/raw_ostream.h"

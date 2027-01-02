@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only controls. No negative case executes a kernel write.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

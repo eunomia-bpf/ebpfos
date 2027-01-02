@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <stdint.h>
 volatile uint64_t scalar_observed, scalar_seen;
 #define STEP(N) do { __typeof__(x) old=x; int high=old>=((__typeof__(x))1<<N); \

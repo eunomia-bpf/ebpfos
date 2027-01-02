@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef MEMORY_MOVE_FIXTURE_H
 #define MEMORY_MOVE_FIXTURE_H
 struct memory_move_block { unsigned char bytes[1025]; };

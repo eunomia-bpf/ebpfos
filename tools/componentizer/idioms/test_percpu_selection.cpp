@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "percpu_sources.h"
 #include "bitmap_scan_bounds.h"
 #include "../native_set/kernel_percpu_storage.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "context_contract.h"
 #include <errno.h>
 #include <stdlib.h>

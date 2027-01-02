@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Compiler fixture; not a Linux stack or RCU implementation. */
 typedef unsigned long long u64;
 extern volatile unsigned char fixture_begin[16] __attribute__((aligned(8)));

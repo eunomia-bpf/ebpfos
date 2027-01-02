@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Host checks for ownership binding, not verifier admission. */
 #include "field_authority.h"
 #include <bpf/btf.h>

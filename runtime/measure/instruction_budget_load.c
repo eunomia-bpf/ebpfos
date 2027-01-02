@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // A compact bounded loop exercises the processed-instruction budget.
 #include <bpf/bpf.h>
 #include <errno.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Exercise symbolic-ID operands and reject a changed symbolic value in KVM. */
 #include <bpf/libbpf.h>
 #include <bpf/bpf.h>

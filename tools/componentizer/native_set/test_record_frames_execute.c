@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Generic class PoC executor; loads and runs the generated BPF entry.
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>

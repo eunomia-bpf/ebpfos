@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Retain an init/exit body only when none of its executable dependencies expire.
 #include "declarations.h"
 #include "debug_scalar_arguments.h"

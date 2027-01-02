@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../plan/asm_barrier.h"
 #include "../plan/asm_lifter.h"

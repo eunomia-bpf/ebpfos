@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Bootstrap/compiler use of libbpf's standard BPF static linker.
 #include <bpf/libbpf.h>
 #include <cstdio>

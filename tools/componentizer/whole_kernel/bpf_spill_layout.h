@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Pack isolated four-byte BPF scalar spills after wide frame objects.
 #pragma once
 #include "llvm/CodeGen/MachineFrameInfo.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Original source methods. The owner already holds the inode/socket lock.
  * No version checks an invariant or performs an admission operation here. */
 #include <linux/fs.h>

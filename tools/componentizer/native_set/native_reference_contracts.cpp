@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Inherit existing stock reference contracts only through an exact forwarding
 // body and the image's complete logical prototype. A pointee type alone does
 // not identify the reference-count domain.

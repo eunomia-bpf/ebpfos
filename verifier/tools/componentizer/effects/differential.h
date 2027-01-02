@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Paired source IR, forward dependence slicing, and the existing source resolver.
 #include "source_effects_core.h"

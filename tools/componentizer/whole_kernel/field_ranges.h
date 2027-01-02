@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "llvm/ADT/ScopeExit.h"
 #include "owned_types.h"

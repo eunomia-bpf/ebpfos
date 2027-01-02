@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "derived_resource_flow.h"
 #include <cassert>
 using namespace ebpfos::contexts;

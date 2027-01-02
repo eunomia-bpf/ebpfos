@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only harness: no generated program is attached or executed.
 #include "../debug_linkage.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

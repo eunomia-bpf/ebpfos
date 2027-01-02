@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "computed_scalar_vars.h"
 #include "debug_scalar_arguments.h"

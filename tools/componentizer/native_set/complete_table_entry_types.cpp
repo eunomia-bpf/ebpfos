@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Retain missing callable types from actual homogeneous function-pointer tables.
 // Optimized wrappers may carry an inlined callee's debug prototype instead.
 #include <bpf/btf.h>

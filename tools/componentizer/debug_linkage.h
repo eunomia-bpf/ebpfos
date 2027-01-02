@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Keep emitted BTF callable visibility consistent with LLVM internalization.
 #pragma once
 #include "llvm/ADT/DenseMap.h"

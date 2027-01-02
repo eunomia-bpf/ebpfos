@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <asm/types.h>
 typedef __u16 __be16;typedef __u32 __be32;typedef __u32 __wsum;
 #include "native_types.h"

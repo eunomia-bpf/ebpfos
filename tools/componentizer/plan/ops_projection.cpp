@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compile an owner's declared BTF field path to a read-only LLVM projection.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

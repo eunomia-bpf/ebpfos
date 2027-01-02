@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 #ifndef RT_CONTEXT_CONTRACT_H
 #define RT_CONTEXT_CONTRACT_H
 #include <stddef.h>

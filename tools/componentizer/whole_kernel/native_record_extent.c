@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test inputs use the configured native headers, including generated config.
 #include <linux/fs.h>
 #include <linux/mm_types.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #pragma once
 struct frame_context { unsigned long seed,reserved[21],observations[5]; };
 #ifdef __cplusplus

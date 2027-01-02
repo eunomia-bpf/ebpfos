@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Native callers for differential checks of integer record result registers.
  * Build the kernel arm as an extra diagnostic object, never a replacement.
  */

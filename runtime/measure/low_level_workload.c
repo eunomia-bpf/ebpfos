@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Userspace reference workloads for live native entry replacement. */
 #define _GNU_SOURCE
 #include <errno.h>

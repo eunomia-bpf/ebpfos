@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long word;
 #ifdef __bpf__
 extern _Bool bpf_numeric_comparison(unsigned,word,word)

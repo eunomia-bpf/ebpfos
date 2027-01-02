@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* A configured source shape absent from the discovery guest's native BTF. */
 struct l9_source_only {
  void (*callback)(struct l9_source_only *);

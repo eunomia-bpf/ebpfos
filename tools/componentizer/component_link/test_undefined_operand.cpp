@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "undefined_operand.h"
 #include <llvm/AsmParser/Parser.h>
 #include <llvm/IR/InstIterator.h>

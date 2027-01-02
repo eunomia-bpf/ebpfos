@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test-only separation/reassembly of original bodies and their type metadata.
 #include "writable_scalar_arguments.h"
 #include "writable_source_record_arguments.h"

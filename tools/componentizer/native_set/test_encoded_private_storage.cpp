@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // KVM differential fixture only: replace already-bound native imports with
 // independent map cells. Native allocation identity is tested by the binder;
 // this fixture tests executable normalization, not in-place Linux binding.

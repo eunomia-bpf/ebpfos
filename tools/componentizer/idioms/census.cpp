@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Measurement only: inspect the native IR; never change it or grant authority.
 #include "stock_helper_reads.h"
 #include "llvm/Analysis/LoopInfo.h"

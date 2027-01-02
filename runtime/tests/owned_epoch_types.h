@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef OWNED_EPOCH_TYPES_H
 #define OWNED_EPOCH_TYPES_H
 #ifdef RT_DYNAMIC_GROW

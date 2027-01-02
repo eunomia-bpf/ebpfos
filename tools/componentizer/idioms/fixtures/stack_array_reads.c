@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic aligned private-array read control; all input state uses its exports.
 typedef unsigned long long u64;
 typedef unsigned array_four[4];

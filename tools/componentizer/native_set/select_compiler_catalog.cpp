@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Registration can retain several exports; compiler source lookup is unique.
 #include "declarations.h"
 #include "failed_native_selection.h"

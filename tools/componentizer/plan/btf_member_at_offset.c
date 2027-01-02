@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Report same-size BTF struct members at an LLVM GEP byte offset.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

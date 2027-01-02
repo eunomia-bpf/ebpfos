@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "percpu_local_bits.h"
 #include "percpu_sources.h"
 #include "llvm/IR/Verifier.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Native diagnostics and object inspection. The control never selects a view
  * or adopts a Linux object; ordinary dispatch belongs to the shared runtime. */
 #include <linux/ebpfos_ptview.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Lower explicit typed export bindings to construction-time operations stores.
 // This does not infer that an object owns its table or a reference to its view.
 #include <bpf/btf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include <linux/compiler.h>
 unsigned long f8_native_probe(void);
 unsigned long f8_task(unsigned long);

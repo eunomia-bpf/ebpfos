@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Use production verifier-first loading and compiler frame records. */
 #define main native_result_image_link_main
 #include "../link/image_link.c"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Per-function compilation units, or complete source closures for diagnostics.
 #include "../native_set/extracted_declarations.h"
 #include "../sections/native_sections.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "asm_inline_constraints.h"
 #include "asm_user_window_opcode.h"

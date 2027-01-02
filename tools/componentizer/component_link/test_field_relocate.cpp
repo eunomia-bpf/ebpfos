@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native type-identity controls, including image-local wrapper names.
 #define main field_relocate_main
 #include "field_relocate.cpp"

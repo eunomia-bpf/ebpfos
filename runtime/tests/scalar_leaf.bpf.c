@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Whole native-callable leaves, compiled by the ordinary LLVM backend. */
 #ifdef PROFILE_RESULT
 __attribute__((__noinline__)) int probes_profile_seq_show(void) { return PROFILE_RESULT; }

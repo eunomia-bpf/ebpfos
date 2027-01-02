@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Resolve source component entries against the execution image's real BTF.
 #include "../btf_image.h"
 #include "llvm/Support/JSON.h"

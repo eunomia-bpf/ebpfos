@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Control-plane observations only: no hooks, counters or wrappers on I/O. */
 #include <linux/module.h>
 #include <linux/fs.h>

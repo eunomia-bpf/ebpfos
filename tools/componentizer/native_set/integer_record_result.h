@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../component_link/native_scalar_record_abi.h"
 #include <llvm/IR/Type.h>

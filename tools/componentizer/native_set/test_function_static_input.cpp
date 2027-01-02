@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Fixture only: retain one real source declaration under a different LLVM
 // spelling, and link a reader against it. The production binder must recover
 // the actual native allocation; the test creates no replacement storage.

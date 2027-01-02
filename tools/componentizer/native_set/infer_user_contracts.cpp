@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Infer native address contracts from image source bodies and checked leaves.
 // No executable IR, image type ID, prototype or native binding is changed.
 #include "declarations.h"

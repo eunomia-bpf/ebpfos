@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "jit_readback.h"
 #include <bpf/libbpf.h>
 #include <sched.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Audit ordinary component calls and the image-local instruction relocations
 // retained in compiled IR. No bytecode, bodies or contracts are rewritten.
 #include "../../../../tools/componentizer/btf_image.h"

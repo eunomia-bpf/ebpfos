@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef RT_ENUM_EPOCH_TYPES_H
 #define RT_ENUM_EPOCH_TYPES_H
 #ifdef RT_ENUM_MEANING

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Export selected, internally optimized functions through the source C ABI.
 // The default keeps the implementation's convention; --inline-entry emits
 // one C body and updates its existing direct callers at compile time.

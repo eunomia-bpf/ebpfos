@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Refresh retained image storage without replacing its nominal type graph.
 #include "../btf_image.h"
 #include "static_data_identity.h"

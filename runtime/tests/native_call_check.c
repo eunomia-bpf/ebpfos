@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #define _GNU_SOURCE
 /* Load actual objects; execute only the explicitly requested fixture objects. */
 #include <bpf/libbpf.h>

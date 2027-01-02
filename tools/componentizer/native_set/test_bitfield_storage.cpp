@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native record vocabulary for bitfield storage, without variable entries.
 #include <bpf/btf.h>
 #include <gelf.h>

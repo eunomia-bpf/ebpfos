@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Source declarations and their surviving native copies, without BPF admission.
 #include "../debug_linkage.h"
 #include "../native_import_names.h"

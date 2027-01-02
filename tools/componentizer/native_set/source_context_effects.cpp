@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Harvest positive source effects even when diagnostics are compiled out.
 // Selected exact macro scopes retain their original bodies until the LLVM
 // importer can bind an existing stock operation; unselected builds stay intact.

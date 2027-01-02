@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Actual assembly leaves, with count returned in RCX and unused pointer
  * outputs in RDI/RSI. They do not dereference either pointer input.
  */

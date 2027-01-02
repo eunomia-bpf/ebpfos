@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Test inputs and a native oracle, not a dispatcher on the compiler path.
 #include <linux/bpf.h>
 #include <linux/btf.h>

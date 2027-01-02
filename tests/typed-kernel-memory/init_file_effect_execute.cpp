@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Separate-guest byte comparison, not execution at the original kernel entry.
 #include <cstdio>
 #include <cstdint>

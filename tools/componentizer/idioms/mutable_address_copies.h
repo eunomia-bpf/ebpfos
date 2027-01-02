@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "record_representation_transfers.h"
 #include "numeric_pointer_reads.h"

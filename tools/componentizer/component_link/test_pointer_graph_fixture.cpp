@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Call original IR on declaratively initialized private objects; observe pointers
 // as object/offset pairs. This test supplies no native lifetime or context.
 #include <llvm/IRReader/IRReader.h>

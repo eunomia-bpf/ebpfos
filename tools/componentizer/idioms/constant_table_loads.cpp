@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Select the actual contents of small immutable tables, retaining pointer roots.
 #include "constant_record_tables.h"
 #include "constant_copy_bytes.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Native differential controls for the C6 JIT test. */
 #include <linux/bpf.h>
 #include <linux/filter.h>

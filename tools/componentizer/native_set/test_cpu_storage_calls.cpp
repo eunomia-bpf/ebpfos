@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Controls on measured native calls, using the actual image's BTF contracts.
 #include "cpu_storage_calls.h"
 #include "llvm/IRReader/IRReader.h"

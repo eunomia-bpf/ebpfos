@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Same original source IR for native Linux and the compiler pipeline. */
 struct ebpfos_percpu_store_sample {
   unsigned long before;

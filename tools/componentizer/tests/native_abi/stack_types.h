@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef P_NATIVE_STACK_TYPES_H
 #define P_NATIVE_STACK_TYPES_H
 #include "types.h"

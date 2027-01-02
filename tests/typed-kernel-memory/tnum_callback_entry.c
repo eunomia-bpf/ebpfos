@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long u64;
 struct tnum_callback_input {
  u64 size,value,mask;unsigned char bytes[80];int result;unsigned pad;

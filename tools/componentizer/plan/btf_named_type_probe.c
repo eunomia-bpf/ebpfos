@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Report named aggregate availability in one same-image BTF read.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

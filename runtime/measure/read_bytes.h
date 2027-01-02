@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 #ifndef RT_MEASURE_READ_BYTES_H
 #define RT_MEASURE_READ_BYTES_H
 #include <string.h>

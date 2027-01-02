@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Give retained original private C bodies unique linker/BTF names. No call,
 // parameter, instruction or type is reconstructed; all owning-unit references
 // follow the same LLVM Function value.

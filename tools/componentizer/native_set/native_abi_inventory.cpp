@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read the physical native entries after LTO. This is an inventory, not a
 // registration decision: debug information alone does not prove an ABI.
 #include "../debug_linkage.h"

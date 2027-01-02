@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Inventory target-dependent calls in normal x86 Kbuild IR.
 #include "asm_barrier.h"
 #include "../abi/variadic_abi.h"

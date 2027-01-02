@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "source_memory_effects.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Guest-only timing for the two-entry diagnostic component. */
 #define _GNU_SOURCE
 #include <bpf/bpf.h>

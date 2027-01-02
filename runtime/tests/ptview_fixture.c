@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* L8 Native diagnostic owner. ext4's dispatch itself gains no resolver or
  * view test; its table address is unchanged. The read wrapper preserves I/O. */
 #include <linux/ebpfos_ptview.h>

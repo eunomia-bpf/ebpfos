@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read-only view/object-flow census. No ownership or admission authority.
 #include "../btf_image.h"
 #include "llvm/Analysis/ValueTracking.h"

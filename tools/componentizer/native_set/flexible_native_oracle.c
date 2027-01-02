@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Native differential oracle only; no hook or extra call in compiled code. */
 #include <linux/module.h>
 #include <linux/miscdevice.h>

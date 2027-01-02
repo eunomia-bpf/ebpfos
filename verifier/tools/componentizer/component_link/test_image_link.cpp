@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Relinking controls: preserve source guards and bind only named storage.
 #define main image_link_main
 #include "../../../../tools/componentizer/component_link/image_link.cpp"

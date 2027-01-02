@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 struct task_struct;
 typedef unsigned short umode_t;
 typedef struct { unsigned int val; } kuid_t;

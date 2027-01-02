@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Host transport diagnostics: execute libbpf, intercept only its syscall. */
 #include <bpf/bpf.h>
 #include <linux/bpf.h>

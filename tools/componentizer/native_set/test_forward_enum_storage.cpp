@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // A stored callback's nominal enum is not an enum value or a call ABI.
 #include "../btf/btf_object_layout.h"
 #include "compiler_imports.h"

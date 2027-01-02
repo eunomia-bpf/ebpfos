@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve C-produced type IDs; omit only fixture variable descriptions.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

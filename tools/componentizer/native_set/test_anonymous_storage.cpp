@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native type vocabulary; allocations and DWARF come from real C objects.
 #include <bpf/btf.h>
 #include <gelf.h>

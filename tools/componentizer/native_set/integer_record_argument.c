@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Record arguments are outside the single-register result change.
 #include "integer_record_test.h"
 extern struct record_bool record_bool(unsigned long);

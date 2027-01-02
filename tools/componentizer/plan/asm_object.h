@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #pragma once
 #include "asm_lifter.h"
 #include "llvm/MC/MCDisassembler/MCDisassembler.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // One boundary family: native Linux's existing syscall caller versus verified
 // eBPF's direct native put_timespec64 call, including complete accessible bytes.
 #define _GNU_SOURCE

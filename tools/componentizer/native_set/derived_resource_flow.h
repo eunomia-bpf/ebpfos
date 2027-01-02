@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Must-held resource analysis over a complete source CFG. This is a finite
 // metadata analysis for link contracts, never a function-selection screen.

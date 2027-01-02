@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read-only link analysis: copying a table must not change pointer comparisons.
 #include "llvm/ADT/APInt.h"
 #include "llvm/ADT/MapVector.h"

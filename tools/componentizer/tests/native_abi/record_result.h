@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef P_RECORD_RESULT_H
 #define P_RECORD_RESULT_H
 #include "stack_types.h"

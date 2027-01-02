@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include <stdint.h>
 #include <stdio.h>
 typedef uint64_t (*division)(uint64_t, uint64_t, uint64_t *);

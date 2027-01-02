@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Dispatch-only controls reuse the rule loader, entry linker and probe. */
 static int plt_task_choices(const pid_t *pids,const unsigned *choices,unsigned count)
 {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Join configured source facts across the image. This is metadata derivation,
 // not a compiler/verifier admission screen and not a coverage measurement.
 #include <llvm/Support/CommandLine.h>

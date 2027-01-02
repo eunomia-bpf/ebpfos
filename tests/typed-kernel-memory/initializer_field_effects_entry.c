@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 typedef unsigned long u64;
 struct child { u64 left,words[4],right; };
 struct parent { struct child *child; void *reserved; u64 marker; };

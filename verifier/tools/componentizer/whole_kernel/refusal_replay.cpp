@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compare a pass before/after a refusal deletion on retained whole-image units.
 // This is a compiler diagnostic; it does not load or execute any BPF program.
 #include "llvm/Bitcode/BitcodeReader.h"

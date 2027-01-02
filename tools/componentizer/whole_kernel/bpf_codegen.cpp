@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "bpf_spill_layout.h"
 #include "fixed_arity_calls.h"
 #include "../idioms/image_nonnull_contracts.h"

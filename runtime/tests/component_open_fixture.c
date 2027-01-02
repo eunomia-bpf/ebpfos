@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Exercise real bad_file_ops and regular/delegating filesystem open paths. */
 #include <linux/module.h>
 #include <linux/fs.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Compose supplied live populations into one stopped layout transaction.
 #ifndef EBPFOS_GROUP_MIGRATION_H
 #define EBPFOS_GROUP_MIGRATION_H

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Exercise the same entry from real fput task_work and io_uring executors. */
 #include <linux/anon_inodes.h>
 #include <linux/perf_event.h>

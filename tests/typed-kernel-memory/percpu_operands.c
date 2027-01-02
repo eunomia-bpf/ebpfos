@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Instruction-family control, using the same IR in the BPF and native arms.
 #ifndef CPU_NUMBER_OFFSET
 #error CPU_NUMBER_OFFSET must come from the matching image BTF

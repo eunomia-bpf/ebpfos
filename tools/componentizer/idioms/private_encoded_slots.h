@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve a proven private encoded word's pointer base as compiler state.
 #pragma once
 #include "llvm/ADT/MapVector.h"

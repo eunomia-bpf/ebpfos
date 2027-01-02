@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // GlobalOpt splits this storage; each export still uses ordinary C values.
 typedef unsigned long long u64;
 struct record { u64 first; struct { u64 low, high; } nested; u64 last; };

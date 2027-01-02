@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "percpu_instance_expression.h"
 #include "bounded_writer_offsets.h"

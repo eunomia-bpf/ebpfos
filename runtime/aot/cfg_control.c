@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Exercise trusted CFG structure with raw instructions, before compiler DCE. */
 #include <errno.h>
 #include <linux/bpf.h>

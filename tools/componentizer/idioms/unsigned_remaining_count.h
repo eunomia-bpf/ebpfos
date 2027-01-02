@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../plan/koperation_result.h"
 #include "llvm/Analysis/LazyValueInfo.h"

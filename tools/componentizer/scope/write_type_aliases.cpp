@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Report equal-sized source/IR record-name mismatches at writes.
 // Explicit source casts can also differ; a mismatch alone proves no error.
 // This reader emits no authority, annotations, bitcode or admission decision.

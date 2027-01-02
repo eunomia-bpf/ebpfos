@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Resolve absent native imports from the census's already compiled bodies.
 #include "source_imports.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

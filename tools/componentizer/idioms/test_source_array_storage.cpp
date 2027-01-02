@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // The real KVM regression exercises writer emission; these controls isolate
 // the source-array evidence from width, pointer and interior-address guesses.
 #define main field_write_table_program_main

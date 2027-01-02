@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "memory_effects.h"
 #include "../idioms/native_memory_effects.h"
 #include "../btf_image.h"

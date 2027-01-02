@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // A variadic callee at a fixed arity is a fixed-argument function.
 //
 // The verifier accepts a callee only with fixed arguments, while a kernel

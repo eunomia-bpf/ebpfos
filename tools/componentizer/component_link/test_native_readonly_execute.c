@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // The native oracle is linked from selected, unchanged image C bodies.
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>

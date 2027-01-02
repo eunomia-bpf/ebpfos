@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // A negative control removes only the compiler's loop declaration.
 #include "../debug_linkage.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

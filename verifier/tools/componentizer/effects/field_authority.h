@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Consume the shared source-effects result. No LLVM scan or alternative
 // effects analysis lives here. Only exact scalar writes to direct arguments

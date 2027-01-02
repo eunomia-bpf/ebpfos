@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "source_pointer_words.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/IR/Module.h"

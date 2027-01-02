@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test fixture: reuse the actual emitted GS producer from the selected Linux
 // body. No field rights or pointer assumptions are manufactured here.
 #include "../../tools/componentizer/plan/koperation_result.h"

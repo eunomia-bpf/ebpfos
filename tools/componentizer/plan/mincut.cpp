@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Integer-capacity s/t min-cut for the ownership graph. Input: N E, then E
 // directed edges (from, to, capacity). Nodes 0/1 are source/sink.
 #include <algorithm>

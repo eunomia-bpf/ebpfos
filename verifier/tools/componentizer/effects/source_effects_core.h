@@ -1,5 +1,5 @@
 #pragma once
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Source effects for co-running native or eBPF versions. No IR rewriting.
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/ValueTracking.h"

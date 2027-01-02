@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Selected wire template; mutable Memcached invalidates it once per arm. */
 #ifndef RC_MEMCACHED_MUTABLE
 #define RC_MEMCACHED_MUTABLE 0

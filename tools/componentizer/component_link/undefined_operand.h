@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Handle explicit LLVM undefined values at executable semantic boundaries.
 #pragma once
 #include <llvm/IR/Instructions.h>

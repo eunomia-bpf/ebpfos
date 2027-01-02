@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "native_symbol_relocations.h"
 #include "source_static_functions.h"
 #include "llvm/Passes/PassBuilder.h"

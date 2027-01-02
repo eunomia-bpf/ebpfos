@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Second independent population for the multi-population epoch diagnostic. */
 static union {struct v_epoch_old old;struct v_epoch_new next;} second_objects[3];
 static void *second_targets[3];static unsigned char second_backup[3*BYTES];

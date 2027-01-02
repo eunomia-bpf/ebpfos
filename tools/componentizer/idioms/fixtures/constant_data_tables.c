@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
 #ifdef RECORD_FIELD_ACCESS

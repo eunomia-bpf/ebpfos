@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 #ifndef TYPE_USER_LAYOUT_H
 #define TYPE_USER_LAYOUT_H
 #ifdef RT_LAYOUT_NEW

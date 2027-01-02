@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Keep generated VAR/DATASEC descriptions consistent with the actual ELF.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

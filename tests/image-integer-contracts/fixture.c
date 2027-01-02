@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Private storage for testing a generated caller contract, not a Linux entry.
 typedef unsigned long u64;
 struct buffer { u64 input, cells[8], seen; unsigned char padding[944]; };

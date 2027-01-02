@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Generic unused-input ABI control; operation-table contents are never read.
 typedef unsigned long word;
 typedef word (*callback)(void *,void *,void *,void *,void *,word);

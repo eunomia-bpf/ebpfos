@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Ordinary IPA promotes a private record input and removes an unused input.
 typedef unsigned long long u64;
 struct record { unsigned short value; };

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../scope/tiers.h"
 // Shared source read-only argument proof. Describe it before outlining hides

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Signature-based differential driver. Source bodies and storage are cloned;
 // the driver supplies scalar values, unobserved pointers or source-described
 // storage for constant-offset integer and pointer-field reads, and records results.

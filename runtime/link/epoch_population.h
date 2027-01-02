@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef RT_EPOCH_POPULATION_H
 #define RT_EPOCH_POPULATION_H
 /* Snapshot/commit buffers contain this header followed by count records.

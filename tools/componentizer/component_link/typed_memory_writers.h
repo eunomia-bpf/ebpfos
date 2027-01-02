@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "memory_call_contracts.h"
 #include "../idioms/image_nonnull_arguments.h"

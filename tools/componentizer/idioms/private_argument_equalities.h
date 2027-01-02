@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Preserve an equality already established by every direct private caller.
 #pragma once
 #include "../debug_linkage.h"

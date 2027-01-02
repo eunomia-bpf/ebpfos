@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Exact integer fields of a global record array; inputs use its own exports.
 typedef unsigned long long u64;
 struct row {

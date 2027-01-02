@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* End-to-end read(2) control, shared by the L8 controller's native/view boots. */
 struct l8_read_ready { uint64_t pfn[2]; int failures; };
 struct l8_read_trial {

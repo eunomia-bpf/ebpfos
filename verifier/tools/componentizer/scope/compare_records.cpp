@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read scope records and compare the rest of serialized compiler units.
 // This diagnostic emits no bitcode and establishes no verifier admission.
 #include <llvm/IR/Constants.h>

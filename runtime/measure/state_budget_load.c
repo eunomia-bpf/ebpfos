@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // A finite loop keeps one unexplored exit for each iteration.
 #include <bpf/bpf.h>
 #include <errno.h>

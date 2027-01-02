@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "constructor_fixture.h"
 #include <assert.h>
 extern int original_constructor(struct constructor_desc *);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 __attribute__((__noinline__)) long entry_target_a(long value) { return value + 301; }

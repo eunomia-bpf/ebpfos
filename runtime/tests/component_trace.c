@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Measurement only: ordinary libbpf fentry links onto the JIT global methods. */
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Native owner protocol for first-access conversion; ordinary methods are direct. */
 #include <linux/module.h>
 #include <linux/kprobes.h>

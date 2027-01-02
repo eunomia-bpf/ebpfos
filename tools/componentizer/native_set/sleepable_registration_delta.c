@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Cold additions to a retained image's native set. The generated definition
  * list contains only previously unregistered original BTF FUNC prototypes.
  * This deliberately supports sleepable syscall components only. */

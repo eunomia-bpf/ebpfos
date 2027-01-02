@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "scalar_write_region.h"
 #include <cstdio>
 #include <cstdlib>

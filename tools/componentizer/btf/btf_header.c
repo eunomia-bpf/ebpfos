@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 /* Emit the actual prototype's type closure through libbpf, without C parsing. */
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

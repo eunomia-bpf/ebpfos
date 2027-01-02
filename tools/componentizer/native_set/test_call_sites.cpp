@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Differential enumeration against the original complete-module predicate.
 #include "call_sites.h"
 #include "llvm/IR/InstIterator.h"

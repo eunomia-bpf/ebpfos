@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "narrow_atomic_bits.h"
 #include "../plan/koperation_result.h"
 #include "llvm/IR/Verifier.h"

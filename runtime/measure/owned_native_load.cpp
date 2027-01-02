@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only native object tests. Never attach or execute these task writers.
 #include "../../tools/componentizer/idioms/field_authority.h"
 #include <bpf/bpf.h>

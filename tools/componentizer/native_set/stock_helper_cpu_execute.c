@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Read-only differential: emitted CPU/task helpers versus getcpu/getpid.
 #define _GNU_SOURCE
 #include <bpf/bpf.h>

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Process-at-open plus file-object selection uses the existing operations map. */
 #include "../link/btf_slots.h"
 static int plt_file_rule(int process,unsigned type)

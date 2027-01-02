@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <stdint.h>
 struct input {
     uint64_t words[16], start, result[6], left, right;

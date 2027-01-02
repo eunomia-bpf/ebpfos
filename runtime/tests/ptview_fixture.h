@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef PTVIEW_FIXTURE_H
 #define PTVIEW_FIXTURE_H
 #include <linux/types.h>

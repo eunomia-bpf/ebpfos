@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Exercise native module patchers on actual A1 objects. Test module only. */
 #include <linux/module.h>
 #include <linux/jump_label.h>

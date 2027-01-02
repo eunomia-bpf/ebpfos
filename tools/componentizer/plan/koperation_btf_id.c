@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include <bpf/btf.h>
 struct bpf_ebpfos_field_access;
 #include <bpf/libbpf.h>

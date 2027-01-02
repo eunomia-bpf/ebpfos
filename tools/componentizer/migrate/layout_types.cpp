@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Classify requested source layouts before choosing a physical layout change.
 #include "../component_link/unit_types.h"
 #include "../btf_image_types.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 typedef unsigned long word;
 struct local_record { word count;void *pointer; };
 __attribute__((noinline)) word local_template(word x)

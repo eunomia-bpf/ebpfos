@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* Borrow entry fds from distinct component objects for one cold transaction. */
 static int epoch_components(struct rt_component_version *const *versions,size_t count,
  struct rt_component_version *view)

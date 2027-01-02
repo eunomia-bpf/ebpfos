@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../componentizer/native_import_names.h"
 #include "../componentizer/native_set/kernel_symbol_addresses.h"

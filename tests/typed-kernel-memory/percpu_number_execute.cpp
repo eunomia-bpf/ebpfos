@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Each record selects one CPU. Native Linux executes the identical GS read
 // against a private template whose selected value is that CPU's number.
 #include <cstdint>

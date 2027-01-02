@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 #include "../idioms/scalar_shift_counts.h"
 #include "llvm/ADT/SmallVector.h"

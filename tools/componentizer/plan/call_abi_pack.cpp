@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Pack direct internal calls above BPF's five-register ABI into an IR frame.
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/IRBuilder.h"

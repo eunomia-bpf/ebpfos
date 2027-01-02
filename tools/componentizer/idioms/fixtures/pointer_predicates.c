@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // Null, alias and distinct-object predicates; no pointer is dereferenced.
 typedef unsigned long word;
 static word cells[2];

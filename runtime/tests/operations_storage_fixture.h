@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Separate source units deliberately retain the same local ELF name. */
 struct v_storage_operations {long (*step)(long);long (*other)(long);};
 extern long v_ops_step(long),v_ops_other(long);

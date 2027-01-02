@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Outline pure scalar calculations without losing facts needed by addresses.
 #pragma once
 #include "../debug_linkage.h"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Emit standard field CO-RE relocations for static scalar record users.
 #include "field_records.h"
 #include "object_roots.h"

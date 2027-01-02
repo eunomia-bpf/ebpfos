@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Expose the production preparation rule directly to its compiler controls.
 #include "finite_recursion.h"
 #include <llvm/Passes/PassBuilder.h>

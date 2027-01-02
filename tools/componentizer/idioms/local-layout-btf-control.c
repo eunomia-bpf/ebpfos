@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Test-only BTF variants: duplicate a tag or change its declared field offset.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

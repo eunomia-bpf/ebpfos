@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Link a BTF-generated conversion into an ordinary BPF epoch callback.
 #include "group_migration.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

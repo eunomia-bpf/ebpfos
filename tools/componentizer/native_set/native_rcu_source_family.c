@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 // One source-scope/reference family. It uses the actual configured Linux
 // primitive definitions; the compiler must retain their stock scope calls.
 #include <linux/sched.h>

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef RT_BTF_SLOTS_H
 #define RT_BTF_SLOTS_H
 #include "entry_bpf.h"

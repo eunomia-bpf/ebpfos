@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "loaded_exports.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>

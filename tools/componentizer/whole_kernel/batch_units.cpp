@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "../native_import_names.h"
 #include "llvm/ADT/StringExtras.h"
 // Bounded per-function extraction for the whole-image measurement.

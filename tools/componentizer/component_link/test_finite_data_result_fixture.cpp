@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Build a source-IR fixture, then observe returned bytes/nullness without
 // exporting address bits. Kernel function instructions remain unchanged.
 #include "llvm/Analysis/ValueTracking.h"

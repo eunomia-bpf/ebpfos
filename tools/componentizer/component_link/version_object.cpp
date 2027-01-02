@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Namespace prepared definitions and specialize recorded source inputs.
 // The publisher owns assumption validity; the original entry ABI is retained.
 #include "llvm/Bitcode/BitcodeWriter.h"

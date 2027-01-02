@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #define SEC(name) __attribute__((section(name),used))
 struct request { unsigned function,seed; };
 struct answer { int result; unsigned untouched; unsigned long values[5]; };

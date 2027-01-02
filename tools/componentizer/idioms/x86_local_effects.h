@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #pragma once
 #include "../plan/koperation_binding.h"
 #include "../plan/koperation_emitter.h"

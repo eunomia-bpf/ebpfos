@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only real-field controls. No stores in this file are executed.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

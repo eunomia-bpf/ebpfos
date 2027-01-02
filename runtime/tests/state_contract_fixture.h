@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 #ifndef F7_STATE_FIXTURE_H
 #define F7_STATE_FIXTURE_H
 #include <linux/ioctl.h>

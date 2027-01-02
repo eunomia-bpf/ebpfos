@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include <stdint.h>
 #include <stdio.h>
 extern unsigned decode(uint64_t seed, uint64_t out[2]);

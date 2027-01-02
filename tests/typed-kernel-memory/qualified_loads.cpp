@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Generic BTF field-qualification controls. All programs load only.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

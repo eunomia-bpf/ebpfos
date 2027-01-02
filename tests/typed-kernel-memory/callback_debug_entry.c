@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 #include <stdint.h>
 extern uint64_t callback_debug_counted(uint64_t,uint64_t);
 extern volatile uint64_t callback_debug_effects;

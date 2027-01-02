@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "../btf_image_types.h"
 #include "source_initializer_witnesses.h"
 #include "llvm/IR/Operator.h"

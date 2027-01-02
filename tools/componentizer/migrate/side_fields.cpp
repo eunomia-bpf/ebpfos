@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Split added scalar fields of static objects from their original storage.
 // Original fields remain native imports; only additions become BPF data.
 #include "llvm/Analysis/ValueTracking.h"

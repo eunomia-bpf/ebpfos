@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #pragma once
 // Recover an ordinary-memory atomic bitwise update from its strong-CAS expansion.
 // There is no iteration bound: the winning old word is the RMW's old word.

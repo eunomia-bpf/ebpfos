@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* A focused owner with an existing operation mutex and a real NET_RX NAPI
  * callback. This does not install quiescence hooks into arbitrary objects. */
 #include <linux/bpf_operations.h>

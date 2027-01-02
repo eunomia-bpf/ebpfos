@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* Ordinary private globals: no substitute for native kernel objects. */
 struct words { unsigned long a,b,c,d; };
 struct io { struct words input, output; };

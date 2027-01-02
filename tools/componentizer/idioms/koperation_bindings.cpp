@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Resolve instruction descriptors, never native Linux function imports.
 #include "koperation_descriptors.h"
 #include "../plan/koperation_data.h"

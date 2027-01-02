@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Replace pure unsigned repeated subtraction with its quotient/remainder.
 #pragma once
 #include "llvm/Analysis/LoopInfo.h"

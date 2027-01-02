@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 #include "checked_pointer_reads.h"
 #include "readonly_argument_contracts.h"
 #include "llvm/IR/DIBuilder.h"

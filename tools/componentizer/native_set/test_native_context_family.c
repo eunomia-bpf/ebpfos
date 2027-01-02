@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // One native boundary family. Unsafe-context controls are load-only; the
 // separate source lifetime/copy families execute their valid contexts.
 #include <bpf/bpf.h>

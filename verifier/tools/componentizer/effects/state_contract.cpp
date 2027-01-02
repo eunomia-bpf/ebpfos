@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Derive scalar shared-state summaries from original source IR and native BTF.
 // This is a link contract checker, not an executable-code safety verifier.
 #include <llvm/Analysis/ValueTracking.h>

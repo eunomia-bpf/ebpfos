@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Private-buffer body fixture; never an original kernel entry or ABI proof.
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/IRBuilder.h"

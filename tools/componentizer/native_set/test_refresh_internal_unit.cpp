@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Mutate the real native guard unit/aggregate, never replacement kernel bodies.
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/DIBuilder.h"

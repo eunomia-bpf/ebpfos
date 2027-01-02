@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Load-only qualified global pointer stores. Never changes current_task.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>

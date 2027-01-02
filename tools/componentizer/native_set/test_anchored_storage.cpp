@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Native child IDs are fixed by matched field and named-alias edges.
 #include <bpf/btf.h>
 #include <gelf.h>

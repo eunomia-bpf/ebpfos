@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: MIT */
 /* Paired controls use this same controller and the same probe on all kernels. */
 #include <linux/perf_event.h>
 struct plt_cpu_counter { int fd, error; uint64_t enabled, running; };

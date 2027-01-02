@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: MIT
 // Bind configured C storage geometry to its original LLVM allocations.
 #include "../debug_linkage.h"
 #include "../btf/btf_model.h"

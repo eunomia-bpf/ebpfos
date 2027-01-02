@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 /* One stock timed-loop family; no kernel function replacement. */
 #include "bpf_experimental.h"
 

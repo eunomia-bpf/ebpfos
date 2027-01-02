@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
 /* The same source is compiled natively and through the LLVM BPF backend. */
 #ifndef INLINEASM_CASES_H
 #define INLINEASM_CASES_H
